@@ -52,6 +52,10 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `ozelgun.js`, `gorseller/ozel/`, `vakitler.json` | Özel gün temaları (`?tarih=YYYY-AA-GG` önizleme, `?tarih=kapat` çıkış), özel gün görselleri, Ramazan sayaçları için namaz vakitleri. Bkz. ARAYUZ-PLANI.md Ek 8 |
 | `.github/scripts/unievi_guncelle.py`, `.github/workflows/unievi.yml` | Üniversite Evi menüsünü otomatik okuma. unievi.firat.edu.tr yurt dışını engellediği için site sahibinin bilgisayarındaki self-hosted runner'da (`runs-on: [self-hosted, Windows, turkiye]`) çalışır. **Başka hiçbir iş akışı self-hosted runner kullanmaz; `pull_request` ile tetiklenen iş akışlarında asla kullanılmaz** (depo herkese açık). Testleri `.github/scripts/test/` |
 | `istekler/` | Site sahibinin isteklerinin kendi yazdığı tam metinleri. İlgili göreve başlamadan önce okunur |
+| `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Haber ekleme tarifi `GEMINI.md`'de |
+| `askeri-yemek-*/` | Askerî öğrencilere özel bağlantılı yemek listesi (sitemap'te yok) |
+| `hesap-silme/`, `iletisim.html`, `kullanim-kosullari.html` | Hesap ve veri silme (Google Play şartı), iletişim, kullanım koşulları |
+| `GEMINI.md`, `GUVENLIK-RAPORU.md`, `ILERLEME.md` | Gemini kuralları (kısa içerik işleri), güvenlik denetimi raporu, iş sırası ve durum |
 | `sw.js` | Service worker (önbellek). `SURUM` sabiti var |
 | `firebase/firestore.rules` | Firestore güvenlik kuralları (16 Kasım 2026'da Firebase konsolundaki yayındaki sürümden kopyalandı). Depodaki dosya Firebase'e **otomatik yüklenmez**; değişiklikler site sahibi tarafından konsoldan yayınlanır. Kuralı değiştiren PR, konsola yapıştırılacak tam metni ve neyin değiştiğini açıkça yazar |
 | `gorseller/`, `ikonlar/`, `favicon.svg` | Logo, ikon, avatar, yemek fotoğrafları |
