@@ -111,3 +111,21 @@ gerçek kişi, sporcu, siyasetçi, takım forması/logosu, kurum amblemi çizdir
 - Metin içinde 1-2 site içi bağlantı: ilgili KampüsCepte haberi, akademik takvim ya da ders sayfası.
 - Anahtar kelime doldurma yok; doğal, akıcı Türkçe. Yalnızca arama için üretilmiş, okura yeni bilgi vermeyen içerik yayımlanmaz.
 - Hız önemli: resmî duyuru o gün çıktıysa haber aynı gün yayımlanır; `saat` gerçek yayın saatidir.
+
+## Bekleyen konu istekleri (site sahibi)
+Bir tur başlarken bu listeye bak. Buradaki konu, o turun iki haberinden önce gelir. Yazılıp yayımlanan maddeyi aynı PR'da listeden sil.
+Haberin konusu yalnızca beklentiyse ya da resmî karar yoksa da yazılır. Ama yönergenin bütün doğruluk kuralları geçerlidir.
+
+- **30 Kasım 2026 (sabah turu): KYK burs ve kredi zammı 2027.** "KYK bursu ne kadar olacak 2027", "KYK burs zammı ne zaman açıklanacak" çok aranıyor.
+  Başlık örneği: "KYK burs zammı 2027: Burs ne kadar olacak, ne zaman açıklanacak?". Kategori: Eğitim.
+  İçerik: şu anki burs/kredi tutarları (GSB/KYK resmî kaynağı), önceki yılların zam tarihleri ve oranları (resmî açıklamalardan),
+  2027 için resmî bir açıklama varsa o; yoksa bunu açıkça söyle, `kesinlesmemis: true` yaz ve tahmin rakamı uydurma.
+  `/haberler/kyk-aralik-odemesi-2026.html` haberine bağlantı ver. Sonda "Sık sorulan sorular".
+- **30 Kasım 2026 (sabah turu): Asgari ücret zammı 2027.** "Asgari ücret ne kadar olacak 2027", "asgari ücret ne zaman açıklanacak" çok aranıyor.
+  Başlık örneği: "Asgari ücret 2027 ne kadar olacak? Tespit Komisyonu ne zaman toplanıyor?". Kategori: Ekonomi.
+  İçerik: şu anki net ve brüt asgari ücret (ÇSGB resmî kaynağı), Asgari Ücret Tespit Komisyonu'nun toplantı takvimi ve yapısı,
+  TÜİK enflasyon verileri, tarafların (işçi ve işveren konfederasyonları, hükümet) kendi açıklamaları eşit ağırlıkta.
+  Rakam beklentileri ancak kaynağıyla ve "beklenti" olarak yazılır, başlıkta kesin gibi sunulmaz, `kesinlesmemis: true`.
+  `/haberler/ocak-2027-memur-zammi.html` haberine bağlantı ver. Sonda "Sık sorulan sorular".
+- İki haber de tıklanabilir ve aranabilir olmalı: başlık, insanların arama kutusuna yazdığı soruyla başlar (yukarıdaki "Aranan haberler ve Google'da üst sıra" bölümü).
+  Ama tıklama tuzağı yok. Başlıktaki soru metinde dürüstçe cevaplanır; cevap henüz yoksa bu da açıkça söylenir.
