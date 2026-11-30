@@ -1,5 +1,134 @@
 [
  {
+  "slug": "tuik-ekim-2026-issizlik-orani",
+  "baslik": "TÜİK Ekim 2026 işsizlik oranı: Yüzde 8,3'e indi, atıl işgücü yükseldi",
+  "tarih": "30 Kasım 2026",
+  "iso": "2026-11-30",
+  "saat": "13.20",
+  "kategori": "Ekonomi",
+  "gorsel": "tuik-ekim-2026-issizlik-orani-foto.webp",
+  "w": 739,
+  "h": 415,
+  "alt": "Kalabalık bir İstanbul caddesinde yürüyen insanlar",
+  "aciklama": "TÜİK verilerine göre ekim ayında işsizlik oranı yüzde 8,3'e indi; geniş tanımlı işsizliği gösteren atıl işgücü oranı ise yüzde 31,6'ya çıktı.",
+  "gorsel_kaynak": "Site sahibinin sağladığı görsel",
+  "one_cikan": true,
+  "ozet": "TÜİK'e göre ekim 2026'da işsizlik oranı 0,1 puan düşerek yüzde 8,3 oldu. İşsiz sayısı 2 milyon 937 bine indi, atıl işgücü oranı yüzde 31,6'ya çıktı.",
+  "govde": [
+   "<p>Türkiye İstatistik Kurumu (TÜİK), <b>Ekim 2026</b> işgücü istatistiklerini bugün (<b>30 Kasım 2026</b>) saat 10.00'da açıkladı. Mevsim etkilerinden arındırılmış verilere göre 15 ve daha yukarı yaştaki nüfusta <b>işsizlik oranı bir önceki aya göre 0,1 puan azalarak yüzde 8,3</b> oldu. İşsiz sayısı 29 bin kişi azalarak <b>2 milyon 937 bine</b> geriledi. Aynı dönemde istihdam edilenlerin sayısı 131 bin kişi artarak 32 milyon 582 bine yükseldi. Buna karşın zamana bağlı eksik istihdamı ve potansiyel işgücünü de hesaba katan <b>atıl işgücü oranı 0,4 puan artarak yüzde 31,6</b>'ya çıktı.</p>",
+   "<div class=\"hb-rakam\"><div><b>%8,3</b><span>işsizlik oranı (eylülde %8,4)</span></div><div><b>2,94 milyon</b><span>işsiz (29 bin azaldı)</span></div><div><b>32,58 milyon</b><span>istihdam (131 bin arttı)</span></div><div><b>%31,6</b><span>atıl işgücü oranı (0,4 puan arttı)</span></div></div>",
+   "<h2>İşsizlik oranı ne kadar oldu?</h2>",
+   "<p>Ekim ayında işsizlik oranı yüzde 8,3 olarak ölçüldü. Eylül ayındaki oran yüzde 8,4'tü. Oran, cinsiyete göre belirgin biçimde ayrışıyor: <b>erkeklerde yüzde 6,8</b>, <b>kadınlarda yüzde 11,1</b>. Erkeklerde işsiz sayısı 1 milyon 602 bin, kadınlarda 1 milyon 335 bin olarak açıklandı.</p>",
+   "<p>Yılın ilk on ayında aylık işsizlik oranı yüzde 7,7 ile yüzde 8,4 arasında dalgalandı. En düşük oran haziranda (yüzde 7,7), en yüksek oranlar ise şubat ve eylülde (yüzde 8,4) görüldü. Ekim 2025'te işsizlik oranı yüzde 8,4'tü.</p>",
+   "<h2>Gençlerde işsizlik kaç oldu?</h2>",
+   "<p>Üniversite öğrencilerini ve yeni mezunları en çok ilgilendiren gösterge olan <b>15-24 yaş grubundaki işsizlik oranı 0,5 puan düşerek yüzde 14,4</b> oldu. Genç işsizliği de cinsiyete göre farklı: genç erkeklerde yüzde 10,5, genç kadınlarda yüzde 22,3. Genç kadınlardaki oran, genç erkeklerdekinin iki katından fazla.</p>",
+   "<h2>İstihdam ve işgücüne katılım nasıl değişti?</h2>",
+   "<ul><li><b>İstihdam oranı</b> 0,2 puan artarak yüzde 48,5 oldu. Bu oran erkeklerde yüzde 65,8, kadınlarda yüzde 31,6.</li><li><b>İşgücü</b> 102 bin kişi artarak 35 milyon 519 bin kişiye ulaştı.</li><li><b>İşgücüne katılma oranı</b> 0,1 puan artarak yüzde 52,8 oldu. Oran erkeklerde yüzde 70,6, kadınlarda yüzde 35,5.</li><li>İstihdamdakilerin <b>haftalık ortalama fiilî çalışma süresi</b> 41,8 saat olarak açıklandı; eylüle göre geriledi.</li></ul>",
+   "<h2>Atıl işgücü neden yükseldi, ne anlama geliyor?</h2>",
+   "<p>Manşet işsizlik oranı yalnızca son dört hafta içinde iş arayan ve hemen işbaşı yapabilecek durumdaki kişileri sayar. Atıl işgücü oranı ise buna iki grubu daha ekler: daha fazla çalışmak isteyip yeterli saat bulamayanlar (<b>zamana bağlı eksik istihdam</b>) ve çalışmaya hazır olduğu hâlde iş aramayan ya da iş arayıp hemen başlayamayanlar (<b>potansiyel işgücü</b>). Bu yüzden kamuoyunda \"geniş tanımlı işsizlik\" olarak da anılıyor.</p>",
+   "<p>Ekim verisinde bu oran yüzde 31,6'ya çıktı. Alt göstergelere bakıldığında zamana bağlı eksik istihdam ile işsizlerin birleşik oranı yüzde 21,1, potansiyel işgücü ile işsizlerin birleşik oranı yüzde 20,5 oldu. Manşet işsizlik düşerken atıl işgücünün artması, işsiz sayısındaki azalmanın tek başına iş piyasasındaki tüm durgunluğu yansıtmadığını gösteriyor. Ekonomistler bu iki göstergenin birbirinden ayrılmasını uzun süredir yakından izliyor.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Not</b> Bu haberdeki tüm oranlar TÜİK'in mevsim etkilerinden arındırılmış verileridir. Bir önceki aya ait bazı değerler TÜİK tarafından revize edilebildiği için önceki haberlerdeki rakamlarla küçük farklar görülebilir.</p></div>",
+   "<h2>Öğrenciler ve iş arayanlar için ne anlama geliyor?</h2>",
+   "<p>Genç işsizliğindeki yarım puanlık düşüş olumlu bir sinyal olsa da yüzde 14,4'lük oran genel işsizlik oranının hâlâ yaklaşık 1,7 katı. Mezuniyet sonrası iş arayacak öğrenciler için staj, yarı zamanlı iş ve kamu personel alımlarını takip etmek önemini koruyor. Asgari ücret görüşmeleri de aralık ayında başlayacak; süreçle ilgili bilinenleri <a href=\"/haberler/asgari-ucret-2027-ne-kadar-olacak.html\">2027 asgari ücret haberimizde</a> derledik.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Ekim 2026 işsizlik oranı kaç?</b> Mevsim etkilerinden arındırılmış verilere göre yüzde 8,3.</p>",
+   "<p><b>Türkiye'de kaç kişi işsiz?</b> Ekim 2026 itibarıyla 2 milyon 937 bin kişi.</p>",
+   "<p><b>Genç işsizlik oranı ne kadar?</b> 15-24 yaş grubunda yüzde 14,4.</p>",
+   "<p><b>Kasım ayı işsizlik verileri ne zaman açıklanacak?</b> TÜİK'in takvimine göre 30 Aralık 2026'da.</p>"
+  ],
+  "kaynak": "TÜİK İşgücü İstatistikleri, Ekim 2026 bülteni (30 Kasım 2026; Yeni Şafak, Takvim, Kısa Dalga, Alomaliye ve Endeks24 haberleri üzerinden); Anadolu Ajansı 30 Kasım 2026 gündem başlıkları (Memurlar.net)",
+  "kaynaklar": [
+   {
+    "ad": "Yeni Şafak: İşsizlik oranı ekimde yüzde 8,3 oldu",
+    "url": "https://www.yenisafak.com/ekonomi/issizlik-orani-ekimde-yuzde-83-oldu-tuik-verileri-4877917"
+   },
+   {
+    "ad": "Takvim: TÜİK ekim 2026 işsizlik oranını açıkladı",
+    "url": "https://www.takvim.com.tr/ekonomi/2026/11/30/tuik-issiz-sayisi-ekim-ayinda-29-bin-azaldi"
+   },
+   {
+    "ad": "Kısa Dalga: TÜİK ekim ayı işsizlik oranını açıkladı",
+    "url": "https://kisadalga.net/haber/ekonomi/tuik-ekim-ayi-issizlik-oranini-acikladi-141998"
+   },
+   {
+    "ad": "Alomaliye: İşgücü İstatistikleri, Ekim 2026",
+    "url": "https://www.alomaliye.com/2026/11/30/issizlik-orani-aciklandi-ekim-2026/"
+   },
+   {
+    "ad": "Endeks24: Ekimde işsizlik yüzde 8,3'e gerilerken geniş tanımlı işsizlik yükseldi",
+    "url": "https://www.endeks24.com/ekimde-issizlik-yuzde-8-3-e-gerilerken-genis-tanimli-issizlik-yukseldi"
+   },
+   {
+    "ad": "Memurlar.net (AA): 30 Kasım 2026'dan önemli gündem başlıkları",
+    "url": "https://memurlar.net/haber/1185630/30-kasim-2026-dan-onemli-gundem-basliklari.html"
+   }
+  ]
+ },
+ {
+  "slug": "besiktas-galatasaray-derbisi-saat-kacta-hangi-kanalda",
+  "baslik": "Beşiktaş-Galatasaray derbisi saat kaçta, hangi kanalda? Hakem Oğuzhan Çakır",
+  "tarih": "30 Kasım 2026",
+  "iso": "2026-11-30",
+  "saat": "13.20",
+  "kategori": "Spor",
+  "gorsel": "besiktas-galatasaray-derbisi-saat-kacta-hangi-kanalda-foto.webp",
+  "w": 750,
+  "h": 422,
+  "alt": "Yeşil saha zemini üzerinde Beşiktaş ve Galatasaray armaları ve takım adları",
+  "aciklama": "Trendyol Süper Lig'in 13. haftasında Beşiktaş ile Galatasaray bu akşam 21.00'de Tüpraş Stadyumu'nda karşılaşıyor.",
+  "gorsel_kaynak": "Site sahibinin sağladığı görsel",
+  "ozet": "Beşiktaş-Galatasaray derbisi bu akşam 21.00'de Tüpraş Stadyumu'nda, beIN SPORTS 1'den canlı. Hakem Oğuzhan Çakır; lider Galatasaray 31, Beşiktaş 25 puanda.",
+  "govde": [
+   "<p>Trendyol Süper Lig'in 13. haftasının kapanış maçında <b>Beşiktaş</b>, <b>bugün (30 Kasım 2026 Pazartesi) saat 21.00'de</b> <b>Galatasaray</b>'ı Tüpraş Stadyumu'nda konuk ediyor. Karşılaşma <b>beIN SPORTS 1</b>'den canlı yayımlanacak; yayın şifreli. Maçı <b>Oğuzhan Çakır</b> yönetecek. Derbiye lider Galatasaray 31, Beşiktaş 25 puanla giriyor; iki takım arasında 6 puan fark var.</p>",
+   "<div class=\"hb-rakam\"><div><b>21.00</b><span>başlama saati</span></div><div><b>beIN SPORTS 1</b><span>canlı yayın</span></div><div><b>31</b><span>Galatasaray'ın puanı (lider)</span></div><div><b>25</b><span>Beşiktaş'ın puanı</span></div></div>",
+   "<h2>Maç saat kaçta, nerede, hangi kanalda?</h2>",
+   "<ul><li><b>Tarih:</b> 30 Kasım 2026 Pazartesi</li><li><b>Saat:</b> 21.00</li><li><b>Stat:</b> Tüpraş Stadyumu, İstanbul</li><li><b>Yayın:</b> beIN SPORTS 1 (şifreli)</li><li><b>Hakem:</b> Oğuzhan Çakır; yardımcıları Anıl Usta ve Bersan Duran, dördüncü hakem Alper Akarsu</li></ul>",
+   "<h2>Puan durumu: Derbi zirveyi nasıl etkiler?</h2>",
+   "<p>Galatasaray ligde oynadığı 12 maçta 10 galibiyet, 1 beraberlik ve 1 yenilgiyle 31 puan topladı ve zirvede bulunuyor. Beşiktaş ise 12 maçta 8 galibiyet, 1 beraberlik ve 3 yenilgiyle 25 puanda. Beşiktaş kazanırsa aradaki fark 3 puana iner; Galatasaray kazanırsa fark 9 puana çıkar. Beraberlik hâlinde fark 6 puan olarak kalır.</p>",
+   "<p>Haftanın diğer maçlarında Fenerbahçe, Erzurumspor FK'yı 3-0 yendi. Zirve yarışındaki Trabzonspor da derbiden önce, saat 19.00'da İzmir'de Göztepe'ye konuk oluyor. Bu iki maçın sonucu, haftayı zirvede kimin hangi farkla kapatacağını belirleyecek. Haftanın programını <a href=\"/haberler/super-lig-13-hafta-programi-derbi.html\">Süper Lig 13. hafta haberimizde</a> paylaşmıştık.</p>",
+   "<h2>Eksik oyuncular kimler?</h2>",
+   "<p>Maç öncesi haberlere göre Galatasaray'da <b>Rafael Leão</b> sakatlığı nedeniyle forma giyemeyecek. <b>Victor Osimhen</b> ve <b>Roland Sallai</b>'nin durumuyla ilgili haberler birbirinden farklı; iki oyuncunun kadroda yer alıp almayacağı resmî kadro açıklanınca kesinleşecek. Beşiktaş'ta <b>Emmanuel Agbadou</b>'nun hafif sakatlığı nedeniyle durumu belirsiz.</p>",
+   "<p>Kart sınırı da derbinin konularından biri. Beşiktaş'ta Emirhan Topçu, Amir Murillo ve Leandro Trossard; Galatasaray'da Davinson Sánchez ve Roland Sallai sarı kart sınırında. Bu oyunculardan kart görenler bir sonraki lig maçında takımlarını yalnız bırakacak.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Not</b> İlk 11'ler maçtan yaklaşık bir saat önce kulüplerce açıklanır. Basında yer alan muhtemel 11'ler tahmindir; bu yüzden haberimizde yer verilmedi.</p></div>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Beşiktaş-Galatasaray maçı saat kaçta?</b> Bugün, 30 Kasım 2026 Pazartesi, saat 21.00'de.</p>",
+   "<p><b>Derbi hangi kanalda?</b> beIN SPORTS 1'den şifreli olarak yayımlanacak.</p>",
+   "<p><b>Maçın hakemi kim?</b> Oğuzhan Çakır.</p>",
+   "<p><b>Derbi nerede oynanacak?</b> Beşiktaş'ın iç sahası Tüpraş Stadyumu'nda.</p>"
+  ],
+  "kaynak": "CNN Türk (27 Kasım 2026); Sabah (30 Kasım 2026); Timeturk (30 Kasım 2026); Boldmedya (30 Kasım 2026); Yeni Asır (30 Kasım 2026); Fanatik (30 Kasım 2026); Anadolu Ajansı 30 Kasım 2026 gündem başlıkları (Memurlar.net)",
+  "kaynaklar": [
+   {
+    "ad": "CNN Türk: Beşiktaş-Galatasaray derbi maçı ne zaman, saat kaçta, hangi kanalda?",
+    "url": "https://www.cnnturk.com/spor/futbol/besiktas-galatasaray-derbi-maci-ne-zaman-besiktas-galatasaray-maci-saat-kacta-hangi-kanalda-3499008"
+   },
+   {
+    "ad": "Sabah: Beşiktaş Galatasaray maçı ne zaman, saat kaçta?",
+    "url": "https://www.sabah.com.tr/yasam/besiktas-galatasaray-maci-ne-zaman-saat-kacta-derbi-bugun-7712294"
+   },
+   {
+    "ad": "Timeturk: Beşiktaş-Galatasaray maçı saat kaçta? Eksik oyuncular",
+    "url": "https://www.timeturk.com/besiktas-galatasaray-maci-saat-kacta-muhtemel-11ler-ve-eksik-oyuncular"
+   },
+   {
+    "ad": "Boldmedya: Beşiktaş-Galatasaray derbisinde dev hesaplaşma",
+    "url": "https://boldmedya.com/2026/11/30/besiktas-galatasaray-derbisi-saat-kanal-eksikler/"
+   },
+   {
+    "ad": "Yeni Asır: Süper Lig güncel puan durumu",
+    "url": "https://www.yeniasir.com.tr/spor/2026/11/29/super-lig-guncel-puan-durumu-belli-oldu-derbi-oncesi-zirvede-buyuk-heyecan"
+   },
+   {
+    "ad": "Fanatik: Beşiktaş-Galatasaray derbisi ne zaman, hangi kanalda?",
+    "url": "https://www.fanatik.com.tr/besiktas/live-besiktas-galatasaray-derbisi-ne-zaman-saat-kacta-hangi-kanalda-muhtemel-11ler-2646358"
+   },
+   {
+    "ad": "Memurlar.net (AA): 30 Kasım 2026'dan önemli gündem başlıkları",
+    "url": "https://memurlar.net/haber/1185630/30-kasim-2026-dan-onemli-gundem-basliklari.html"
+   }
+  ]
+ },
+ {
   "slug": "ispanya-secim-sonuclari-2026-sag-blok-kazandi",
   "baslik": "İspanya seçim sonuçları 2026: Sağ blok kazandı, Sánchez yenilgiyi kabul etti",
   "tarih": "30 Kasım 2026",
