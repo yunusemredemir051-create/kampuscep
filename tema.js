@@ -273,22 +273,27 @@
   } catch (e) {}
 })();
 
-/* Site güncellenince (yeni service worker devreye girince) açık sayfa bir kez kendini yeniler; eski sürüm ekranda kalmaz.
-   Kullanıcı bir kutuya yazı yazıyorsa yenilemez, sayfa bir dahaki açılışta zaten güncel gelir. */
+/* Site güncellenince sayfa KULLANICI KULLANIRKEN yenilenmez (eskiden her yayında — günde 4-5 kez — ekran durduk yere yenileniyordu).
+   Yeni sürüm arkada sessizce iner; açık sayfa yalnızca uygulama/sekme en az 10 dk arka planda kalıp geri açıldığında
+   bir kez yenilenir — kullanıcı için bu zaten "uygulamayı yeniden açmak" demektir. Sayfa değiştirince de yeni sürüm gelir. */
 (function () {
   try {
     if (!("serviceWorker" in navigator)) return;
-    var ilk = !navigator.serviceWorker.controller, yenilendi = false;
+    var ilk = !navigator.serviceWorker.controller, yeniSurum = false, gizlendi = 0, sonKontrol = Date.now();
+    var BEKLE = 10 * 60e3, KONTROL = 30 * 60e3;
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (ilk) { ilk = false; return; }
-      if (yenilendi) return;
-      var a = document.activeElement;
-      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
-      yenilendi = true; location.reload();
+      yeniSurum = true;                       // hemen yenileme yok; bir dahaki "geri açılışta"
     });
-    /* Sayfa arka plandan geri gelince yeni sürüm var mı diye bak */
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+      if (document.visibilityState === "hidden") { gizlendi = Date.now(); return; }
+      var uzun = gizlendi && Date.now() - gizlendi >= BEKLE;
+      var a = document.activeElement, yaziyor = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+      if (yeniSurum && uzun && !yaziyor) { yeniSurum = false; location.reload(); return; }
+      /* Yeni sürüm kontrolü en fazla yarım saatte bir (her uygulamaya dönüşte ağ isteği atılmasın) */
+      if (Date.now() - sonKontrol < KONTROL) return;
+      sonKontrol = Date.now();
+      navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
     });
   } catch (e) {}
 })();

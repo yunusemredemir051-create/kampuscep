@@ -1,13 +1,13 @@
 /* KampüsCepte service worker — sayfalar hızlı açılsın, internet yokken de çalışsın.
-   - Sayfalar (HTML): önce internetten; 3 sn içinde cevap gelmezse önbellekteki kopya gösterilir (arkada yenisi iner).
+   - Sayfalar (HTML): önce internetten; 1,8 sn içinde cevap gelmezse önbellekteki kopya gösterilir (arkada yenisi iner).
    - veri.js ve .json dosyaları (menüler, vakitler): her zaman önce internetten — menü hep güncel kalır.
    - Sürüm numaralı (?v=) JS ve CSS: önbellekten anında, arkada yenisi iner. Dosyayı değiştirince ?v= numarasını artır.
    - Sürüm numarasız JS: önce internetten, olmazsa önbellekten.
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten. */
-const SURUM = "kc-v318";
+const SURUM = "kc-v319";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
-               "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/nunito-latin.woff2", "yazitipi/nunito-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html"];
-const SAYFA_BEKLE = 3000;
+               "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/nunito-latin.woff2", "yazitipi/nunito-latin-ext.woff2", "kodatolye.js", "vize.js"];
+const SAYFA_BEKLE = 1800;   // yavaş bağlantıda 1,8 sn sonra kayıtlı kopya açılır, yenisi arkada iner
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SURUM).then(c => c.addAll(TEMEL)).then(() => self.skipWaiting()));
@@ -48,7 +48,7 @@ self.addEventListener("fetch", e => {
   const yazitipi = u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com";
   if (u.origin !== location.origin && !yazitipi) return;      // Firebase, WhatsApp vb. hiç karışma
 
-  // Sayfalar: önce internet, 3 sn'de gelmezse önbellek (internet cevabı yine de önbelleğe yazılır)
+  // Sayfalar: önce internet, 1,8 sn'de gelmezse önbellek (internet cevabı yine de önbelleğe yazılır)
   if (r.mode === "navigate") {
     const p = ag(e, r, false, true);
     e.respondWith(new Promise(coz => {
