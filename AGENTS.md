@@ -55,6 +55,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Haber ekleme tarifi `GEMINI.md`'de |
 | `askeri-yemek-*/` | Askerî öğrencilere özel bağlantılı yemek listesi (sitemap'te yok) |
 | `hesap-silme/`, `iletisim.html`, `kullanim-kosullari.html` | Hesap ve veri silme (Google Play şartı), iletişim, kullanım koşulları |
+| `CHATGPT.md`, `tasarim/` | ChatGPT'nin proje talimatı; ChatGPT'den gelen brief ve görsellerin teslim klasörü (AGENTS.md 11. bölüm) |
 | `GEMINI.md`, `GUVENLIK-RAPORU.md`, `ILERLEME.md` | Gemini kuralları (kısa içerik işleri), güvenlik denetimi raporu, iş sırası ve durum |
 | `sw.js` | Service worker (önbellek). `SURUM` sabiti var |
 | `firebase/firestore.rules` | Firestore güvenlik kuralları (16 Kasım 2026'da Firebase konsolundaki yayındaki sürümden kopyalandı). Depodaki dosya Firebase'e **otomatik yüklenmez**; değişiklikler site sahibi tarafından konsoldan yayınlanır. Kuralı değiştiren PR, konsola yapıştırılacak tam metni ve neyin değiştiğini açıkça yazar |
@@ -187,3 +188,20 @@ Site sahibi ve Hocam her seferinde yalnızca şunu yazabilir: **"Sıradaki adım
 6. **Aynı anda tek madde.** Kendi kendine birden fazla maddeyi art arda yapma; PR'ı kendin birleştirme.
 7. Site sahibi sırayı değiştirmek isterse (örn. "önce Ek 9'u yapalım") `ILERLEME.md`'deki sırayı buna göre güncelle.
 8. "Neredeyiz?" diye sorulursa `ILERLEME.md`'ye göre tamamlananları, açık olanı ve sıradaki 3 maddeyi özetle.
+
+## 11. ChatGPT ile iş bölümü
+
+Site sahibi ChatGPT'yi tasarım ve içerik ortağı olarak kullanır (bağlamı: `CHATGPT.md`). `ILERLEME.md`'deki her madde
+kimin işi olduğunu gösteren bir etiket taşır:
+
+- **[Codex]** — yalnızca Codex.
+- **[ChatGPT → Codex]** — maddeye başlamadan önce `tasarim/brief-<madde-no>-*.md` var mı bak. **Varsa** ona göre uygula
+  (brief ile AGENTS.md çelişirse AGENTS.md geçerlidir; çelişkiyi PR'da yaz). **Yoksa** site sahibine "Bu madde için önce
+  ChatGPT'den brief/görsel alınması planlanmış; brief olmadan mı ilerleyeyim, bekleyeyim mi?" diye sor.
+- **[Codex → ChatGPT → Codex]** — önce gereken görsel/metin listesini (ölçü, konu, üslup ve ChatGPT'ye yapıştırılacak hazır
+  istem metniyle) çıkar, maddeyi `[!]` yap ve bekle; görseller `tasarim/gorseller/` altına gelince yerleştir.
+- **İkinci göz:** Site sahibi bir PR'ı ChatGPT'ye inceletebilir. Gelen yorumları değerlendir; katılmadığın yerde gerekçeni yaz.
+
+Kurallar: `tasarim/` altındaki görseller site sahibinin onayıyla gelmiş sayılır ve onun görselleri gibi korunur
+(sıkıştırılmış kopyası siteye konur, asıl dosya `tasarim/`'de kalır). ChatGPT görseli yoksa yerine kendi illüstrasyonunu
+uydurma; CSS/SVG ile sade bir yer tutucu kullan ve eksik görseli listele.
