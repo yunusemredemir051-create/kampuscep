@@ -21,13 +21,14 @@ const yurtlar = [
 ];
 
 /* NOT: Eski tarihli menüleri SİLME. Aynı menü tekrar çıkınca eski günlerin puan/beğenileri bu listelerden bulunup yeni güne eklenir.
-   ================= KYK ORTAK KASIM 2026 MENÜSÜ =================
+   ================= KYK ORTAK KASIM–ARALIK 2026 MENÜSÜ =================
    Tüm Elazığ KYK yurtlarında kahvaltı ve akşam ana menüleri aynıdır.
    Farklılık sadece İl Müdürlüğü notunda belirtilen yurt gruplarına göre
    özel menü (Lahmacun vb.) tarihlerindedir:
    - 08.11 - 20.11: Ahmet Kabaklı
    - 02.11 - 17.11: Sare Ana, Harput, İzzetpaşa
    - 11.11 - 27.11: Ömer Bilginoğlu, Fethi Sekin, Fırat
+   Aralık: 02.12–17.12 Ahmet Kabaklı · 07.12–24.12 Sare Ana, Harput, İzzetpaşa · 11.12–29.12 Ömer Bilginoğlu, Fethi Sekin, Fırat
    ===================================================================== */
 const kykAnaMenu = {
   kahvaltiNotu: "Al götür kahvaltı her gün 10.30'a kadar verilir.",
@@ -114,19 +115,82 @@ const kykAnaMenu = {
   "2026-11-29": { kahvalti: ["Menemen", "Patates kızartma", "Peynirli börek", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
                   aksam: ["Mercimek çorbası", "Somon (balık) / Soslu karışık kızartma", "Mevsim salata", "Helva"] },
   "2026-11-30": { kahvalti: ["Haşlanmış yumurta", "Patates salatası", "Sade poğaça", "Kaşar peynir", "Siyah / yeşil zeytin", "Çay"],
-                  aksam: ["Tarhana çorbası / Mısır çorbası", "Hamburger köfte + patates / Tavuk burger / Ispanak kavurma", "Şehriyeli pirinç pilavı", "Tulumba tatlısı"] }
+                  aksam: ["Tarhana çorbası / Mısır çorbası", "Hamburger köfte + patates / Tavuk burger / Ispanak kavurma", "Şehriyeli pirinç pilavı", "Tulumba tatlısı"] },
+  /* Aralık 2026 (GSB Elazığ İl Müdürlüğü Aralık ayı kahvaltı ve akşam yemeği menüsü) */
+  "2026-12-01": { kahvalti: ["Kaşarlı omlet", "Sosis kızartma", "Dere otlu poğaça", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mercimek çorbası / Şehriye çorbası", "Fırında tavuk biftek / Mücver / Etli dolma", "Soslu makarna", "Mevsim salata"] },
+  "2026-12-02": { kahvalti: ["Haşlanmış yumurta", "Patates kavurması", "Simit", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Tarhana çorbası / Yayla çorbası", "Etli kuru fasulye / Mevsim soslu karışık kızartma / Tavuk çöp şiş", "Gökkuşağı pirinç pilavı", "Cevizli baklava", "Turşu"] },
+  "2026-12-03": { kahvalti: ["Sucuklu omlet", "Mevsim sebzeleri söğüş", "Milföy börek", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Domates çorbası / Düğün çorbası", "Fırında Diana köfte / Çıtır tavuk + patates kızartması / Mevsim türlü", "Şehriyeli bulgur pilavı", "Mevsim salata"] },
+  "2026-12-04": { kahvalti: ["Haşlanmış yumurta", "Patates kızartma", "Karışık pizza", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Ezogelin çorbası / Tutmaç çorbası", "Tavuk tantuni / Taze fasulye / Karnıyarık", "Soslu makarna", "Haydari"] },
+  "2026-12-05": { kahvalti: ["Peynirli omlet", "Karışık kızartma", "Simit", "Domates-salatalık", "Labne peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Terbiyeli sebze çorbası / Domates çorbası", "Orman kebabı / Ispanak yemeği / Şinitzel", "Şehriyeli pirinç pilavı", "Cacık"] },
+  "2026-12-06": { kahvalti: ["Haşlanmış yumurta", "Sosis kızartma", "Peynirli börek", "Reçel", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mercimek çorbası / Ayran aşı çorbası", "Fırında tavuk pirzola / Yoğurtlu mantı / Arap tava", "Sebzeli bulgur pilavı", "Mandalina / elma"] },
+  "2026-12-07": { kahvalti: ["Sade omlet", "Patates salatası", "Zeytinli / peynirli açma", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Şehriye çorbası / Yayla çorbası", "Etli kuru fasulye / Mevsim türlü / Nugget", "Şehriyeli pirinç pilavı", "Yoğurt", "Brownie"] },
+  "2026-12-08": { kahvalti: ["Haşlanmış yumurta", "Mevsim sebzeleri söğüş", "Kek", "Bal", "Tereyağı", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Tarhana çorbası / Mercimek çorbası", "Tavuk döner / Karışık sebze graten", "Sade pirinç pilavı", "Ayran"] },
+  "2026-12-09": { kahvalti: ["Menemen", "Patates kızartma", "Milföy börek", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mısır çorbası / Yayla çorbası", "Kuşbaşılı patlıcan kebabı / Tavuk kavurma / Bezelye yemeği", "Şehriyeli bulgur pilavı", "Cevizli baklava"] },
+  "2026-12-10": { kahvalti: ["Haşlanmış yumurta", "Salçalı sosis", "Sade poğaça", "Kaşar peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mercimek çorbası", "Balık / Soslu karışık kızartma", "Mevsim salata", "Helva"] },
+  "2026-12-11": { kahvalti: ["Kaşarlı omlet", "Haşlanmış patates", "Domates-salatalık", "Simit", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Tarhana çorbası / Domates çorbası", "Ekmek arası köfte / Tavuk sote / Yoğurtlu mantı", "Sebzeli bulgur pilavı", "Ayran veya meyve suyu"] },
+  "2026-12-12": { kahvalti: ["Haşlanmış yumurta", "Karışık kızartma", "Peynirli / ıspanaklı börek", "Krem peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mercimek çorbası / Şehriye çorbası", "Fırında sebzeli tavuk ızgara / Mevsim türlü / Etli dolma", "Soslu makarna", "Mandalina / elma"] },
+  "2026-12-13": { kahvalti: ["Sucuklu omlet", "Patates kızartma", "Mozaik kek", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Ezogelin çorbası / Sebze çorbası", "Çiftlik kebabı / Şinitzel / Ispanak kavurma", "Garnitürlü pirinç pilavı", "Havuç tarator"] },
+  "2026-12-14": { kahvalti: ["Haşlanmış yumurta", "Mevsim sebzeleri söğüş", "Sade poğaça", "Reçel", "Labne peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Dövme çorbası / Süzme çorbası", "Tavuk çöp şiş / Sebze graten / Etli bezelye", "Soslu makarna", "Mevsim salata"] },
+  "2026-12-15": { kahvalti: ["Sade omlet", "Patates kızartma", "Milföy börek", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Yayla çorbası / Ezogelin çorbası", "Hamburger köfte + patates / Tavuk burger / Yoğurtlu karnabahar", "Şehriyeli bulgur pilavı", "Pembe sultan"] },
+  "2026-12-16": { kahvalti: ["Haşlanmış yumurta", "Sosis kızartma", "Simit", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Tarhana çorbası / Düğün çorbası", "Soslu fırında tavuk / Mevsim türlü / Karışık musakka", "Soslu makarna", "Şekerpare"] },
+  "2026-12-17": { kahvalti: ["Peynirli omlet", "Patates salatası", "Karışık pizza", "Labne peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Ezogelin çorbası / Tutmaç çorbası", "Çiftlik köfte / Tavuk kavurma / Sebze graten", "Şehriyeli pirinç pilavı", "Ayran"] },
+  "2026-12-18": { kahvalti: ["Haşlanmış yumurta", "Karışık kızartma", "Dere otlu poğaça", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mercimek çorbası / Ayran aşı çorbası", "Etli kuru fasulye / Mücver / Nugget", "Erişte pilavı", "Cevizli baklava", "Turşu"] },
+  "2026-12-19": { kahvalti: ["Sucuklu omlet", "Sosis kızartma", "Peynirli / ıspanaklı börek", "Kaşar peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Ezogelin çorbası / Mısır çorbası", "Tavuk tantuni / Taze fasulye / Karnıyarık", "Soslu makarna", "Ayran"] },
+  "2026-12-20": { kahvalti: ["Haşlanmış yumurta", "Patates kavurması", "Pişi", "Domates-salatalık", "Reçel", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Süzme çorbası / Yayla çorbası", "Patlıcan parmak kebabı / Yoğurtlu mantı / Tavuk baget kızartma", "Sebzeli bulgur pilavı", "Cacık"] },
+  "2026-12-21": { kahvalti: ["Kaşarlı omlet", "Salçalı sosis", "Zeytinli / peynirli açma", "Labne peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Dövme çorbası / Ayran aşı çorbası", "Tavuk döner / Karışık sebze graten", "Nohutlu pirinç pilavı", "Mandalina / elma"] },
+  "2026-12-22": { kahvalti: ["Haşlanmış yumurta", "Patates kızartma", "Sade kek", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Sebze çorbası / Süzme çorbası", "Kavurma / Bezelye yemeği / Tavuk çöp şiş", "Şehriyeli pirinç pilavı", "Haydari"] },
+  "2026-12-23": { kahvalti: ["Menemen", "Patates salatası", "Simit", "Krem peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mercimek çorbası", "Balık / Soslu karışık kızartma", "Mevsim salata", "Helva"] },
+  "2026-12-24": { kahvalti: ["Haşlanmış yumurta", "Domates-salatalık", "Patates kızartma", "Peynirli / ıspanaklı börek", "Kaşar peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Tarhana çorbası / Domates çorbası", "Rosto köfte / Sulu patates / Şinitzel", "Şehriyeli bulgur pilavı", "Kısır"] },
+  "2026-12-25": { kahvalti: ["Sade omlet", "Karışık kızartma", "Kek", "Sürülebilir çikolata", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mercimek çorbası / Ayran aşı çorbası", "Etli kuru fasulye / Dolma / Tavuk kavurma", "Şehriyeli pirinç pilavı", "Yoğurt", "Tulumba"] },
+  "2026-12-26": { kahvalti: ["Haşlanmış yumurta", "Mevsim sebzeleri söğüş", "Sade poğaça", "Bal", "Tereyağı", "Reçel", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Terbiyeli sebze çorbası / Şehriye çorbası", "Tavuk tantuni / Etli yoğurtlu mantı / Taze fasulye", "Soslu makarna", "Ayran"] },
+  "2026-12-27": { kahvalti: ["Peynirli omlet", "Patates salatası", "Milföy börek", "Krem peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Tarhana çorbası / Yayla çorbası", "Orman kebabı / Ispanak yemeği / Külbastı", "Sebzeli bulgur pilavı", "Mevsim salata"] },
+  "2026-12-28": { kahvalti: ["Haşlanmış yumurta", "Sosis kızartma", "Dere otlu poğaça", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Dövme çorbası / Domates çorbası", "Hamburger köfte + patates / Tavuk burger / Yoğurtlu karnabahar", "Soslu makarna", "Ayran veya meyve suyu"] },
+  "2026-12-29": { kahvalti: ["Sucuklu omlet", "Patates kavurması", "Pişi", "Reçel", "Beyaz peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Mercimek çorbası / Ayran aşı çorbası", "Etli kuru fasulye / Mevsim soslu karışık kızartma / Tavuk çöp şiş", "Şehriyeli pirinç pilavı", "Cevizli baklava", "Turşu"] },
+  "2026-12-30": { kahvalti: ["Haşlanmış yumurta", "Salçalı sosis", "Karışık pizza", "Labne peynir", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Tarhana çorbası / Mısır çorbası", "Çıtır tavuk / Ispanak kavurma / Güveç", "Soslu makarna", "Mandalina / elma"] },
+  "2026-12-31": { kahvalti: ["Kaşarlı omlet", "Patates kızartma", "Peynirli börek", "Reçel", "Siyah / yeşil zeytin", "Çay"],
+                  aksam: ["Yayla çorbası / Ezogelin çorbası", "Tas kebabı / Tavuk kavurma / Bezelye yemeği", "Şehriyeli bulgur pilavı", "Puding"] }
 };
 
 /* İl Müdürlüğü notu: bazı yurt gruplarına belirli tarihlerde özel akşam menüsü verilir.
    Menü listesi DEĞİŞMEZ; yalnızca ilgili yurdun ilgili günlerinde kısa bir not gösterilir. */
 const kykOzelAralik = {
-  "ahmet-kabakli":   ["2026-11-08", "2026-11-20"],
-  "sare-ana":        ["2026-11-02", "2026-11-17"],
-  "harput":          ["2026-11-02", "2026-11-17"],
-  "izzetpasa":       ["2026-11-02", "2026-11-17"],
-  "omer-bilginoglu": ["2026-11-11", "2026-11-27"],
-  "fethi-sekin":     ["2026-11-11", "2026-11-27"],
-  "firat":           ["2026-11-11", "2026-11-27"]
+  "ahmet-kabakli":   [["2026-11-08", "2026-11-20"], ["2026-12-02", "2026-12-17"]],
+  "sare-ana":        [["2026-11-02", "2026-11-17"], ["2026-12-07", "2026-12-24"]],
+  "harput":          [["2026-11-02", "2026-11-17"], ["2026-12-07", "2026-12-24"]],
+  "izzetpasa":       [["2026-11-02", "2026-11-17"], ["2026-12-07", "2026-12-24"]],
+  "omer-bilginoglu": [["2026-11-11", "2026-11-27"], ["2026-12-11", "2026-12-29"]],
+  "fethi-sekin":     [["2026-11-11", "2026-11-27"], ["2026-12-11", "2026-12-29"]],
+  "firat":           [["2026-11-11", "2026-11-27"], ["2026-12-11", "2026-12-29"]]
 };
 const kykOzelNot = (bas, bit) => {
   const g = t => t.slice(8, 10) + "." + t.slice(5, 7);
@@ -135,12 +199,13 @@ const kykOzelNot = (bas, bit) => {
 
 /* Her yurt için ortak takvimden kendi menüsünü üretir; not yalnızca o yurdun özel tarih aralığındaki günlere eklenir. */
 function kykYurtMenusu(yurtId) {
-  const [bas, bit] = kykOzelAralik[yurtId] || ["", ""];
+  const araliklar = kykOzelAralik[yurtId] || [];
   const m = { kahvaltiNotu: kykAnaMenu.kahvaltiNotu };
   Object.keys(kykAnaMenu).forEach(k => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
     const gun = Object.assign({}, kykAnaMenu[k]);
-    if (bas && k >= bas && k <= bit) gun.aksamNotu = kykOzelNot(bas, bit);
+    const a = araliklar.find(([bas, bit]) => k >= bas && k <= bit);
+    if (a) gun.aksamNotu = kykOzelNot(a[0], a[1]);
     m[k] = gun;
   });
   return m;
