@@ -7,7 +7,14 @@
  "teknoloji": [],
  "saglik": [],
  "dunya": [],
- "spor": [],
+ "spor": [
+  {
+   "dosya": "havuz/spor-1.webp",
+   "alt": "Gün batımında boş bir stadyumda orta saha çizgisinin üzerinde duran beyaz futbol topu, arkada lacivert koltuklu tribünler ve yanan projektörler",
+   "prompt": "Realistic editorial news photograph, landscape 16:9. A single plain white football resting on the center circle of a green grass pitch inside an empty stadium in Türkiye at dusk, empty stands softly blurred in the background, floodlights glowing. Natural light, shallow depth of field, muted natural colors with small navy blue (seats) and warm yellow (floodlight glow) accents. Calm open grass area on the left side for a headline. No people, no readable text, no numbers, no logos, no brands, no team crests, no flags, no advertising boards text.",
+   "son_kullanim": "2026-12-06"
+  }
+ ],
  "yasam": [],
  "universite-ve-kampus": []
 }
