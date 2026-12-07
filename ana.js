@@ -76,7 +76,9 @@ const varsayilanOgun = dakika < (haftaSonu(new Date()) ? 750 : 720) ? "kahvalti"
    ===================================================================== */
 function olayBitis(o) { return T(o.bit || o.bas); }
 function siradaki(tur) {
-  return takvim.find(o => o.tur === tur && olayBitis(o) >= bugun);
+  /* Mazeret sınavları yalnızca sınava giremeyenleri ilgilendirir; "Sınava X gün" sayaçlarında sıradaki sınav sayılmaz
+     (takvim listesinde görünmeye devam eder). */
+  return takvim.find(o => o.tur === tur && olayBitis(o) >= bugun && !(tur === "sinav" && /mazeret/i.test(o.ad)));
 }
 function kalanYazi(o) {
   const b = T(o.bas), e = olayBitis(o);
