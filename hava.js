@@ -14,30 +14,79 @@
      Site sahibi "sil" diyene kadar açık; kaldırmak için KAR_BIRIKIMI = false yapılır. Hareketsiz olduğu için
      "hareketi azalt" açık cihazlarda da görünür. */
   var KAR_BIRIKIMI = true;
+  /* Kar yüzeyi gerçek piksel genişliğinde çizilir (esnetilmez): tümsekler telefonda da bilgisayarda da doğal boyutta.
+     Profil = birkaç dalganın toplamı + kenarlarda ve karakterlerin ayağında savrulmuş kar tepecikleri (sabit, her açılışta aynı). */
+  function profil(w, H) {
+    var p = [], tepeler = [[0.0, 0.05, 1.55], [0.09, 0.05, 0.35], [0.33, 0.09, 0.28], [0.57, 0.04, 0.3], [0.71, 0.05, 0.42], [0.9, 0.04, 0.35], [1.0, 0.05, 1.45]];
+    for (var x = 0; x <= w + 4; x += 4) {
+      var u = x / w;
+      var y = 0.3
+        + 0.035 * Math.sin(x / 140 + 0.9) + 0.025 * Math.sin(x / 71 + 2.4)
+        + 0.018 * Math.sin(x / 29 + 1.3) * Math.sin(x / 53 + 0.2) + 0.006 * Math.sin(x / 11 + 0.4);
+      for (var k = 0; k < tepeler.length; k++) {
+        var t = tepeler[k], d = (u - t[0]) / t[1];
+        y += 0.42 * t[2] * Math.exp(-d * d);
+      }
+      p.push([x, H - H * Math.max(0.18, Math.min(0.97, y))]);
+    }
+    return p;
+  }
+  function yol(p, H, kay) {
+    var d = "M0," + (H + 2) + " L" + p[0][0] + "," + (p[0][1] + kay);
+    for (var i = 1; i < p.length; i++) {
+      var a = p[i - 1], b = p[i];
+      d += " Q" + a[0] + "," + (a[1] + kay) + " " + ((a[0] + b[0]) / 2) + "," + ((a[1] + b[1]) / 2 + kay);
+    }
+    return d + " L" + p[p.length - 1][0] + "," + (H + 2) + " Z";
+  }
+  function birikimCiz(afis) {
+    var w = Math.round(afis.clientWidth), H = w < 600 ? 38 : 52;
+    var p = profil(w, H), ust = "M" + p[0][0] + "," + p[0][1];
+    for (var i = 1; i < p.length; i++) ust += " L" + p[i][0] + "," + p[i][1];
+    var parilti = "";
+    for (var s = 0, n = Math.round(w / 18); s < n; s++) {                 // yüzeye yakın küçük parıltılar (kar kristali)
+      var q = p[(s * 37 + 11) % p.length], r = 0.5 + ((s * 7) % 5) * 0.18;
+      parilti += '<circle cx="' + q[0] + '" cy="' + (q[1] + 2 + (s * 13 % 7)) + '" r="' + r.toFixed(2) + '" fill="#fff" opacity="' + (0.55 + (s % 4) * 0.12).toFixed(2) + '"/>';
+    }
+    return '<svg width="' + w + '" height="' + (H + 2) + '" viewBox="0 0 ' + w + " " + (H + 2) + '"><defs>' +
+      '<linearGradient id="kb-g" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f5f8fd"/>' +
+        '<stop offset=".75" stop-color="#e2e9f5"/><stop offset="1" stop-color="#cfd9ec"/></linearGradient>' +
+      '<filter id="kb-doku" x="0" y="0" width="100%" height="100%">' +                 // ince kar dokusu
+        '<feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/>' +
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 .62  0 0 0 0 .69  0 0 0 0 .84  0 0 0 -.9 .42" result="g"/>' +
+        '<feComposite in="g" in2="SourceGraphic" operator="in" result="d"/>' +
+        '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter>' +
+      '<filter id="kb-bulanik"><feGaussianBlur stdDeviation="1.6"/></filter>' +
+      '<filter id="kb-isik" x="0" y="-20%" width="100%" height="140%">' +   // kabarık hacim: kenarlar yuvarlak ışık alır
+        '<feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="y"/>' +
+        '<feDiffuseLighting in="y" surfaceScale="5" diffuseConstant="1.18" lighting-color="#ffffff" result="l">' +
+          '<feDistantLight azimuth="250" elevation="52"/></feDiffuseLighting>' +
+        '<feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1=".92" k2="0" k3=".1" k4=".04" result="m"/>' +
+        '<feComposite in="m" in2="SourceAlpha" operator="in"/></filter></defs>' +
+      '<path d="' + yol(p, H, 3) + '" fill="#9fb0d3" opacity=".45" filter="url(#kb-bulanik)"/>' +   // altta kalan gölge katmanı
+      '<g filter="url(#kb-doku)"><path d="' + yol(p, H, 0) + '" fill="url(#kb-g)" filter="url(#kb-isik)"/></g>' +
+      '<path d="' + ust + '" fill="none" stroke="#b9c6e2" stroke-width="1.2" opacity=".55" transform="translate(0 2.2)"/>' + // tepe altındaki kıvrım gölgesi
+      '<path d="' + ust + '" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>' +                         // tepe ışığı
+      parilti + "</svg>";
+  }
   function birikim() {
     var afis = document.querySelector("#ana .afis");
     if (!afis || afis.querySelector(".kar-birikimi")) return;
-    var W = 1000, H = 34, x = 0, d = "M0," + H + " L0,22", i = 0;
-    var tepe = [19, 13, 17, 9, 15, 11, 18, 12, 8, 16, 12, 19, 10, 14, 17, 11, 15, 9, 13, 18];   // sabit dizi: her açılışta aynı şekil
-    while (x < W) {
-      var w = 42 + (i * 37 % 29), y = tepe[i % tepe.length];
-      d += " Q" + (x + w / 2) + "," + (y - 7) + " " + Math.min(x + w, W) + "," + (y + 3);
-      x += w; i++;
-    }
-    d += " L" + W + "," + H + " Z";
     var css = document.createElement("style");
     css.textContent =
-      ".kar-birikimi{position:absolute;left:0;right:0;bottom:-1px;height:30px;z-index:3;pointer-events:none}" +
-      ".kar-birikimi svg{display:block;width:100%;height:100%;filter:drop-shadow(0 -1px 2px rgba(40,55,110,.18))}" +
-      "@media (min-width:900px){.kar-birikimi{height:36px}}";
+      ".kar-birikimi{position:absolute;left:0;right:0;bottom:-2px;z-index:3;pointer-events:none;line-height:0}" +
+      ".kar-birikimi svg{display:block;filter:drop-shadow(0 -2px 3px rgba(25,35,80,.22))}";
     document.head.appendChild(css);
     var k = document.createElement("div");
     k.className = "kar-birikimi"; k.setAttribute("aria-hidden", "true");
-    k.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none"><defs>' +
-      '<linearGradient id="kbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/>' +
-      '<stop offset=".55" stop-color="#f3f6fc"/><stop offset="1" stop-color="#dfe6f4"/></linearGradient></defs>' +
-      '<path d="' + d + '" fill="url(#kbg)"/></svg>';
+    k.innerHTML = birikimCiz(afis);
     afis.appendChild(k);
+    var son = afis.clientWidth, zam;
+    addEventListener("resize", function () {
+      clearTimeout(zam);
+      zam = setTimeout(function () { if (afis.clientWidth !== son) { son = afis.clientWidth; k.innerHTML = birikimCiz(afis); } }, 150);
+    });
   }
   if (KAR_BIRIKIMI) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", birikim); else birikim();
