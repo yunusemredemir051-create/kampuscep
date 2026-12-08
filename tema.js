@@ -214,7 +214,17 @@
   var meta = document.querySelector('meta[name="theme-color"]');
   var ilkRenk = meta ? meta.getAttribute("content") : "#f4f5f7";
 
-  function tercih() { var t = oku("kc-tema"); return t === "koyu" || t === "sistem" ? t : "acik"; }
+  /* Elazığ'da kar yağarken (ya da son 6 saatte yağdıysa) tema kendiliğinden koyu açılır.
+     Yalnızca kullanıcı henüz bir tema seçmemişse geçerlidir; açık/koyu/sistem seçen herkesin seçimi korunur.
+     Hava bilgisi hava.js'nin tarayıcıda sakladığı sonuçtan (kc-hava2) okunur; 3 saatten eskiyse dikkate alınmaz. */
+  function karVar() {
+    try {
+      var h = JSON.parse(oku("kc-hava2"));
+      if (!h || Date.now() - h.t > 3 * 3600 * 1000) return false;
+      return [71, 73, 75, 77, 85, 86].indexOf(h.kod) !== -1 || h.kar > 0 || h.son6 > 0 || (h.yagis > 0 && h.sicaklik <= 1);
+    } catch (e) { return false; }
+  }
+  function tercih() { var t = oku("kc-tema"); return t === "koyu" || t === "sistem" || t === "acik" ? t : (karVar() ? "koyu" : "acik"); }
   function dugmeler() {
     var t = tercih();
     var b = document.querySelectorAll("[data-tema-sec]");
@@ -236,6 +246,7 @@
   window.kcTema = { ayarla: function (t) { yaz("kc-tema", t); uygula(); }, tercih: tercih };
   uygula();
   if (mq) { if (mq.addEventListener) mq.addEventListener("change", uygula); else if (mq.addListener) mq.addListener(uygula); }
+  addEventListener("kc-hava", function () { if (!oku("kc-tema")) uygula(); });   // hava.js yeni hava bilgisini aldığında
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-tema-sec],[data-tema-degistir]");
