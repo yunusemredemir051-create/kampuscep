@@ -167,7 +167,9 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", birikim); else birikim();
   }
 
-  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+  /* "Hareketi azalt" açıksa kar taneleri düşmez; hava yine okunur (karda koyu tema için) */
+  var hareketsiz = false;
+  try { hareketsiz = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
 
   /* önizleme anahtarı */
   var onizleme = null;
@@ -179,6 +181,7 @@
   } catch (e) {}
 
   function yagdir(not) {
+    if (hareketsiz) return;
     if (document.querySelector(".ozel-sayfa-kar, .hava-kar")) return;   // yılbaşı karı varsa ikinci kat ekleme
     var css = document.createElement("style");
     css.textContent =
@@ -235,6 +238,7 @@
       var yeni = { t: Date.now(), kod: c.weather_code, kar: c.snowfall || 0, son6: son6,
         yagis: c.precipitation || 0, sicaklik: c.temperature_2m == null ? 99 : c.temperature_2m };
       try { localStorage.setItem(SAKLA, JSON.stringify(yeni)); } catch (e) {}
+      try { dispatchEvent(new CustomEvent("kc-hava", { detail: yeni })); } catch (e) {}   // tema.js: karda koyu tema
       if (karMi(yeni)) yagdir(notu(yeni));
     }).catch(function () {});
   }
