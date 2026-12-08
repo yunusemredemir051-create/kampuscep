@@ -6,7 +6,14 @@
  "ekonomi": [],
  "teknoloji": [],
  "saglik": [],
- "dunya": [],
+ "dunya": [
+  {
+   "dosya": "havuz/dunya-1.webp",
+   "alt": "Akşam ışığında bir çalışma odasında duvara asılı büyük dünya haritası, ahşap masa üzerinde masa küresi ve gözlük, solda şehir manzaralı pencere",
+   "prompt": "Realistic editorial news photograph, landscape 16:9. A large old printed world map pinned on a wall in a quiet international newsroom, with a desk globe and a pair of reading glasses on a wooden desk in the foreground in focus, soft evening light from a window. Natural light, shallow depth of field, muted natural colors with small navy blue (oceans on the map) and warm yellow (desk lamp glow) accents. Calm open area on the left side for a headline. No people, no readable text, no place names, no numbers, no logos, no brands, no emblems, no flags.",
+   "son_kullanim": "2026-12-08"
+  }
+ ],
  "spor": [
   {
    "dosya": "havuz/spor-1.webp",
