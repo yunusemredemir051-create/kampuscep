@@ -1,6 +1,13 @@
 {
  "_aciklama": "Kategori başına genel kapak görselleri (istekler/haber-editoryal.md > Görsel). Dosyalar gorseller/haberler/havuz/ içinde. Her öğe: {\"dosya\": \"havuz/ekonomi-1.webp\", \"alt\": \"...\", \"prompt\": \"...\", \"son_kullanim\": \"2026-11-27\"}",
- "turkiye-gundemi": [],
+ "turkiye-gundemi": [
+  {
+   "dosya": "havuz/turkiye-gundemi-1.webp",
+   "alt": "Kış güneşinin yüksek pencerelerden süzüldüğü, cilalı mermer zeminli uzun bir kamu binası koridoru; sağda koyu ahşap kapılar, duvar lambaları ve lacivert bekleme bankları",
+   "prompt": "Realistic editorial news photograph, landscape 16:9. A long, quiet marble corridor inside a modern public institution building in Türkiye, with tall dark wooden doors on the right side, a row of plain benches, and soft winter daylight falling through high windows onto the polished floor. Natural light, shallow depth of field, muted natural colors with small navy blue (benches, door shadows) and warm yellow (sunlight patches, wall lamps) accents. Calm open wall area on the left side for a headline. No people, no faces, no readable text, no numbers, no signs, no logos, no brands, no emblems, no flags, no portraits, no statues.",
+   "son_kullanim": "2026-12-09"
+  }
+ ],
  "memur-ve-kamu": [],
  "egitim": [],
  "ekonomi": [],
