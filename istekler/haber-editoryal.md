@@ -3,6 +3,10 @@
 Bu dosya haber üreten her ajanın uyacağı kurallardır. Site sahibinin istek metinleri: `istekler/haberler.md` (23 Kasım 2026,
 tasarım), `istekler/haber-platformu.md` (27 Kasım 2026, Türkiye haber platformuna dönüşüm). Çelişkide en yeni karar geçerlidir.
 
+**10 Aralık 2026 kararı (site sahibi):** Haber yayını durduruldu; otomatik haber turları kapatıldı ve haberler uygulama ana sayfasından
+(haber bölümü, yan menü ve mobil menüdeki "Haberler" bağlantısı) kaldırıldı. Yayımlanmış haber sayfaları adresleri bozulmasın diye yerinde duruyor.
+Site sahibi yeniden istemedikçe yeni haber yayımlanmaz.
+
 **27 Kasım 2026 kararı:** KampüsCepte Haberler yalnızca kampüs haberleri yayımlayan bir pano değildir. Memurlar.net gibi Türkiye ve dünya
 gündemini, kamu, eğitim, ekonomi, teknoloji, sağlık, spor ve yaşam haberlerini birlikte sunan bir haber platformudur. Öğrenciler,
 memurlar, kamu personeli adayları ve vatandaşların günlük hayatını doğrudan etkileyen haberler önceliklidir.
