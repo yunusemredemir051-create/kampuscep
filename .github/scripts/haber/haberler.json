@@ -1,5 +1,1148 @@
 [
  {
+  "slug": "11-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
+  "baslik": "11 Aralık okullar tatil mi? Ankara ve Eskişehir'de kar tatili",
+  "tarih": "10 Aralık 2026",
+  "iso": "2026-12-10",
+  "saat": "21.10",
+  "kategori": "Eğitim",
+  "gorsel": "11-aralik-okullar-tatil-mi-kar-tatili-olan-iller-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Akşam saatlerinde yoğun kar altında boş bir okul bahçesi; karla kaplı banklar, kapalı lacivert demir bahçe kapısına asılı bir atkı, arkada ışıkları yanan apartmanlar ve sokak lambaları",
+  "aciklama": "Yoğun kar, buzlanma ve don uyarıları nedeniyle Ankara ve Eskişehir valilikleri 11 Aralık Cuma günü il genelinde eğitime bir gün ara verdi.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "one_cikan": true,
+  "ozet": "11 Aralık Cuma Ankara ve Eskişehir'de il genelinde okullar tatil. Ankara'da üniversiteler kapsam dışında; Elazığ'da bu saate kadar kar tatili kararı yok.",
+  "kaynak": "Ankara Valiliğinin 10 Aralık 2026 akşamı yayımladığı basın duyurusu ve Eskişehir Valiliğinin kararı (Habertürk, MEB Personel, Cumhuriyet, Sanayi Gazetesi ve Güncel Eğitim aktarımıyla); Ankara'daki üniversiteler için Haber Ankara; Elazığ için Haberler.com; Van için Haber Dairesi",
+  "kaynaklar": [
+   {
+    "ad": "Habertürk: Valilikten açıklama geldi, Ankara'da 11 Aralık Cuma okullar tatil",
+    "url": "https://www.haberturk.com/bilgi/foto/valilikten-beklenen-aciklama-geldi-yarin-ankara-da-okullar-tatil-mi-ankara-da-11-aralik-cuma-gunu-okul-var-mi-3934013"
+   },
+   {
+    "ad": "MEB Personel: Valiliklerden peş peşe açıklamalar, 11 Aralık Cuma 2 ilde okullar tatil",
+    "url": "https://mebpersonel.com/meb-personel/valiliklerden-pes-pese-aciklamalar-11-aralik-cuma-2-ilimizde-okullar-h145312.html"
+   },
+   {
+    "ad": "Güncel Eğitim: Ankara ve Eskişehir'e kar tatili",
+    "url": "https://www.guncelegitim.com/haber/ankara-ve-eskisehire-kar-tatili-iste-11-aralik-cuma-kar-tatili-ilan-edilen-il-ve-ilceler-30101.html"
+   },
+   {
+    "ad": "Sanayi Gazetesi: 11 Aralık Cuma kar tatili olan iller",
+    "url": "https://sanayigazetesi.com.tr/yasam/yarin-okullar-tatil-mi-11-aralik-cuma-kar-tatili-olan-iller-aciklandi-273034"
+   },
+   {
+    "ad": "Cumhuriyet: 11 Aralık Cuma okul var mı, kar tatili olan iller",
+    "url": "https://www.cumhuriyet.com.tr/egitim/yarin-okullar-tatil-mi-11-aralik-cuma-gunu-okul-var-mi-yok-mu-ders-yapilacak-mi-iste-kar-tatili-olan-iller-2563856"
+   },
+   {
+    "ad": "Haber Ankara: Ankara'daki üniversiteler tatil mi?",
+    "url": "https://www.haberankara.com/haber/ankaradaki-universiteler-tatil-mi-kar-tatili-var-mi-325595"
+   },
+   {
+    "ad": "Haberler.com: Elazığ'da 11 Aralık Cuma okullar tatil mi?",
+    "url": "https://www.haberler.com/haber/elazig-okullar-tatil-mi-11-aralik-cuma-yarin-20512669-haberi/"
+   },
+   {
+    "ad": "Haber Dairesi: Van'da 11 Aralık'ta okul var mı?",
+    "url": "https://haberdairesi.com/guncel/vanda-yarin-okullar-tatil-mi-vanda-yarin-11-aralik-okul-var-mi-gozler-valilikte-199204h"
+   }
+  ],
+  "govde": [
+   "<p>Yoğun kar yağışı, buzlanma ve don uyarıları nedeniyle <b>11 Aralık 2026 Cuma</b> günü iki büyükşehirde okullar tatil edildi. <b>Ankara Valiliği</b> il genelinde, <b>Eskişehir Valiliği</b> ise il merkezi ve tüm ilçelerde eğitim ve öğretime bir gün ara verdi. Kararlar 10 Aralık Perşembe akşamı, meteoroloji uyarılarının ardından duyuruldu. Ara yalnızca cuma gününü kapsıyor; hafta sonunun ardından pazartesi için yeni bir karar açıklanmazsa okullar normal düzende açılacak.</p>",
+   "<div class=\"hb-rakam\"><div><b>2</b><span>ilde il genelinde okullar tatil</span></div><div><b>1</b><span>günlük ara (11 Aralık Cuma)</span></div><div><b>0</b><span>Elazığ için açıklanan kar tatili kararı</span></div></div>",
+   "<h2>Ankara'da okullar tatil mi?</h2>",
+   "<p>Evet. Ankara Valiliği, Meteoroloji Genel Müdürlüğünden alınan verilere göre cuma sabahından itibaren kuvvetli kar, buzlanma ve don beklendiğini belirterek il genelinde eğitime bir gün ara verdi. Valiliğin duyurusuna göre karar şu kurumları kapsıyor:</p>",
+   "<ul><li>Millî Eğitim Bakanlığına bağlı resmî ve özel bütün örgün ve yaygın eğitim kurumları,</li><li>Kur'an kursları,</li><li>kamu kurumlarına ait kreş, gündüz bakımevi ve çocuk birimleri.</li></ul>",
+   "<p>Kararın gerekçesi olarak özellikle ulaşımda yaşanabilecek aksaklıklar ve öğrencilerle vatandaşların güvenliği gösterildi. Meteoroloji uyarılarına göre Ankara'da cuma günü kuvvetli kar bekleniyor, ilin kuzey kesimlerinde yağışın yer yer yoğun olacağı belirtiliyor.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Kamu personeline idari izin</b> Ankara'da valiliğe bağlı kamu kurumlarında çalışan gaziler, engelli personel ve engelli yakını olanlar, hamileler, ağır kronik hastalığı olanlar ile çocuğu kreş, anaokulu ya da ilkokula giden kadın personel 11 Aralık'ta idari izinli sayılacak. Eskişehir'de ise engelli ve hamile kamu personeli izinli olacak.</p></div>",
+   "<h2>Eskişehir'de hangi ilçelerde okullar tatil?</h2>",
+   "<p>Eskişehir'de karar il merkezi dahil bütün ilçeleri kapsıyor. Vali Erdinç Yılmaz, yoğun kar yağışı ve buzlanma riski nedeniyle cuma günü bir gün süreyle eğitime ara verildiğini duyurdu. Böylece Odunpazarı ve Tepebaşı'nın yanı sıra Sivrihisar, Alpu, Çifteler, Mahmudiye, Seyitgazi, Mihalıççık ve diğer ilçelerde de okullarda ders yapılmayacak.</p>",
+   "<h2>Ankara'da üniversiteler tatil mi?</h2>",
+   "<p>Valilik kararları üniversiteleri kapsamıyor. Ankara'daki üniversitelerde derslerin ve sınavların yapılıp yapılmayacağına her üniversitenin rektörlüğü karar veriyor. Haberin hazırlandığı saate kadar ODTÜ, Hacettepe, Gazi ve Ankara Üniversitesi gibi kurumlardan cuma günü için genel bir ders iptali duyurusu aktarılmadı. Öğrencilerin, özellikle ara sınavı olanların, kendi üniversitelerinin ve fakültelerinin resmî duyurularını takip etmesi gerekiyor.</p>",
+   "<h2>Elazığ'da yarın okullar tatil mi?</h2>",
+   "<p>Elazığ Valiliğinden 11 Aralık Cuma için bir kar tatili kararı duyurulmadı; bu nedenle okulların normal düzende açık olması bekleniyor. Tahminlere göre kentte cuma günü hafif kar yağışı, gündüz 2, gece eksi 8 derece civarında sıcaklık bekleniyor. Sabah saatlerinde buzlanma ve don riski bulunduğu için servisle okula giden öğrencilerin ailelerine dikkatli olmaları öneriliyor. Bu haftanın tablosu için <a href=\"/haberler/10-aralik-okullar-tatil-mi-kar-tatili-olan-iller.html\">10 Aralık kar tatili haberimize</a> bakabilirsiniz.</p>",
+   "<h2>Diğer illerde durum ne?</h2>",
+   "<p>Meteoroloji; Bolu, Kütahya, Afyonkarahisar, Uşak, Bursa'nın güneydoğusu ve Bilecik'in güneyi için de kuvvetli kar uyarısı yaptı. Ancak akşam saatlerinde derlenen listelere göre bu iller için il genelinde bir tatil kararı açıklanmadı. 10 Aralık'ta bazı ilçelerinde eğitime ara verilen Van'da da cuma günü için yeni bir karar duyurulmadı; perşembe günkü karar yalnızca o günü kapsıyordu. Tatil kararları gece ya da sabah erken saatlerde ilçe kaymakamlıkları tarafından da verilebiliyor; velilerin yalnızca valilik ve kaymakamlıkların resmî hesaplarından yapılan duyurulara itibar etmesi önemli.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Tatil günü telafi edilecek mi?</b> Basına yansıyan valilik açıklamalarında telafiye ilişkin bir bilgi yer almıyor; telafi programları gerekirse il millî eğitim müdürlükleri tarafından ayrıca duyuruluyor.</p>",
+   "<p><b>Özel okullar da tatil mi?</b> Ankara'da karar resmî kurumlarla birlikte özel eğitim kurumlarını da kapsıyor. Eskişehir'de karar il merkezi ve tüm ilçelerdeki okullar için açıklandı; özel kurumlar için okul yönetimlerinin duyurusuna bakılmalı.</p>"
+  ]
+ },
+ {
+  "slug": "putin-yil-sonu-basin-toplantisi-2026",
+  "baslik": "Putin yıl sonu basın toplantısı 2026: Akkuyu, Donetsk ve ABD mesajı",
+  "tarih": "10 Aralık 2026",
+  "iso": "2026-12-10",
+  "saat": "21.10",
+  "kategori": "Dünya",
+  "gorsel": "havuz/dunya-2.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Basın toplantısı öncesi boş bir salonda ahşap kürsü üzerinde mikrofonlar, arkada lacivert perde önünde tripodlara kurulu televizyon kameraları ve boş sandalye sıraları",
+  "aciklama": "Rusya Devlet Başkanı Putin, Moskova'daki yıl sonu basın toplantısında Ukrayna'daki savaş için tarih vermedi; Akkuyu projesinin plana uygun ilerlediğini söyledi.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "ozet": "Putin, 10 Aralık'taki yıl sonu basın toplantısında savaşın bitişi için tarih vermedi, Akkuyu'nun plana uygun ilerlediğini söyledi ve ABD'ye iş birliği çağrısı yaptı.",
+  "kaynak": "Rusya Devlet Başkanı Vladimir Putin'in 10 Aralık 2026'da Moskova'da düzenlediği yıl sonu basın toplantısı ve \"Yılın Sonuçları\" programı (Anadolu Ajansı aktarımıyla Milliyet, AFP aktarımıyla CNN Türk, Gazete Oksijen, Hibya Haber Ajansı ve The Moscow Times)",
+  "kaynaklar": [
+   {
+    "ad": "Milliyet (AA): Putin, Erdoğan'ın Akkuyu talimatını açıkladı",
+    "url": "https://www.milliyet.com.tr/dunya/putin-erdoganin-akkuyu-talimatini-acikladi-hedefler-koydu-gorevler-verdi-7718843"
+   },
+   {
+    "ad": "Gazete Oksijen: Putin'den Akkuyu Nükleer Santrali açıklaması",
+    "url": "https://gazeteoksijen.com/dunya/putinden-akkuyu-nukleer-santrali-aciklamasi-erdogan-belirli-gorevler-verdi-yerine-getiriliyor-299017"
+   },
+   {
+    "ad": "CNN Türk (AFP): Putin'den Avrupa'ya Kaliningrad mesajı",
+    "url": "https://www.cnnturk.com/dunya/galeri/son-dakika-putinden-avrupaya-kaliningrad-mesaji-askeri-varligi-guclendirecegiz-3505008"
+   },
+   {
+    "ad": "Hibya Haber Ajansı: Putin, Rusya-ABD ilişkilerinin geliştirilmesi Washington'ın kararına bağlı",
+    "url": "https://hibya.com/putin-rusyaabd-iliskilerinin-gelistirilmesi-washingtonin-kararina-bagli-1121439"
+   },
+   {
+    "ad": "The Moscow Times: Putin holds year-end press conference and call-in show (canlı yayın akışı)",
+    "url": "https://www.themoscowtimes.com/2026/12/10/as-it-happened-putin-holds-year-end-press-conference-and-call-in-show-a812494"
+   }
+  ],
+  "govde": [
+   "<p>Rusya Devlet Başkanı <b>Vladimir Putin</b>, 10 Aralık Perşembe günü Moskova'da gazetecilerin ve vatandaşların sorularını yanıtladığı geleneksel <b>yıl sonu basın toplantısını</b> yaptı. Saatler süren programda Putin, Ukrayna'daki savaşın ne zaman biteceğine dair bir tarih vermedi; Türkiye'deki <b>Akkuyu Nükleer Güç Santrali</b> projesinin plana uygun ilerlediğini söyledi ve ABD ile ilişkilerde sıradaki adımın Washington'a ait olduğunu savundu.</p>",
+   "<p>Basın toplantısı, Rusya'da her yıl aralık ayında düzenlenen ve canlı yayınlanan \"Yılın Sonuçları\" programıyla birleşik biçimde yapıldı. Kremlin'e programdan önce milyonlarca soru iletildiği bildirildi. Aşağıdaki açıklamaların tamamı Putin'e ait; özellikle cepheye ilişkin rakamlar bağımsız kaynaklarca doğrulanmış değil.</p>",
+   "<h2>Putin Akkuyu hakkında ne dedi?</h2>",
+   "<p>Türkiye açısından en dikkat çeken bölüm Akkuyu oldu. Putin, Cumhurbaşkanı Recep Tayyip Erdoğan'ın santralin inşaatını yürütenlere belirli hedefler koyduğunu ve görevler verdiğini anlatarak bunların yerine getirildiğini söyledi.</p>",
+   "<blockquote class=\"hb-alinti\"><p>Cumhurbaşkanı Recep Tayyip Erdoğan, inşaatı yürütenlere belirli hedefler koydu ve görevler verdi. Bunların hepsi yerine getiriliyor.</p><cite>Vladimir Putin, Rusya Devlet Başkanı</cite></blockquote>",
+   "<p>Anadolu Ajansının aktardığına göre Putin, projenin maliyetinin yaklaşık 25 milyar dolar olduğunu ve bu maliyeti Rusya'nın karşıladığını, Rosatom'un proje şirketinde önemli pay alacak ortaklar bulduğunu, inşaat işlerinin en az yüzde 30'unun Türk şirketlerince yapıldığını da söyledi. Putin, Türkiye ile nükleer enerjide iş birliğini sürdürmeye açık olduklarını vurguladı.</p>",
+   "<h2>Ukrayna'da savaş ne zaman bitecek?</h2>",
+   "<p>Savaşın bitişine ilişkin soruya Putin tarih vermedi. Rusya'nın Donetsk bölgesinin tamamını kontrol altına alacağını, ancak bunun ne zaman olacağının ayrı bir mesele olduğunu söyledi; sonraki adımlara bu hedefe ulaşıldıktan sonra karar verileceğini belirtti. Putin, Rus güçlerinin bu yıl başından bu yana 8 bin kilometrekareden fazla alanı ele geçirdiğini ileri sürdü. Bazı Batılı analistler, Putin'in cephedeki ilerlemeye ilişkin rakamlarını abartılı buluyor.</p>",
+   "<h2>Kaliningrad ve Avrupa'ya ne mesaj verdi?</h2>",
+   "<p>Putin, Polonya ile Litvanya arasında kalan Kaliningrad bölgesinin ekonomik ve askerî dayanıklılığının artırılacağını açıkladı. AFP'nin aktardığına göre Putin, bölgeye \"hiç kimsenin Kaliningrad'ı ilhak etmeyi aklından bile geçirmemesini sağlayacak\" unsurlar konuşlandırılacağını söyledi. AA'nın aktarımına göre ise Putin, Rusya'nın Avrupa'ya saldırı planı olmadığını, Ukrayna, Rusya ve Avrupa için güvenlik güvencelerine ihtiyaç bulunduğunu dile getirdi. Putin ayrıca Rusya'nın nükleer cephaneliğinin NATO ülkelerinin toplam kapasitesinin çok üzerinde olduğunu iddia etti.</p>",
+   "<h2>ABD ile ilişkiler için ne söyledi?</h2>",
+   "<p>Putin, Rusya ile ABD arasındaki ilişkilerin normalleşmesi için adım atma sorumluluğunun Washington'da olduğunu savundu ve mevcut ABD yönetiminden olumlu sinyaller aldıklarını söyledi. Önceki ABD yönetimlerini NATO'nun doğuya genişlemesi ve Rus diplomatik mülklerine el konulması nedeniyle eleştiren Putin, iki ülkenin yapay zekâ ve veri merkezleri, Alaska'da sıvılaştırılmış doğal gaz projeleri, nükleer silah kontrolü ve terörle mücadelede iş birliği yapabileceğini öne sürdü.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Arka plan</b> Rusya'nın Şubat 2022'de Ukrayna'ya başlattığı savaş, beşinci yılına yaklaşıyor. ABD arabuluculuğundaki barış görüşmeleri, tarafların ateşkes koşullarındaki ayrılıkları nedeniyle sonuç vermiş değil.</p></div>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Putin'in yıl sonu basın toplantısı ne zaman yapıldı?</b> 10 Aralık 2026 Perşembe günü Moskova'da, Türkiye saatiyle öğle saatlerinde başladı.</p>",
+   "<p><b>Akkuyu için yeni bir tarih açıklandı mı?</b> Hayır. Putin projenin plana uygun ilerlediğini ve planlandığı gibi devreye alınmasını umduğunu söyledi; yeni bir tarih vermedi.</p>",
+   "<p><b>Savaşın sona ermesi için bir takvim verildi mi?</b> Hayır. Putin, Donetsk'in tamamının kontrol altına alınmasını öncelik olarak gösterdi, ancak bir tarih belirtmedi.</p>"
+  ]
+ },
+ {
+  "slug": "merkez-bankasi-faiz-karari-aralik-2026-sabit",
+  "baslik": "Merkez Bankası faiz kararı açıklandı: Politika faizi yüzde 36'da sabit",
+  "tarih": "10 Aralık 2026",
+  "iso": "2026-12-10",
+  "saat": "14.09",
+  "kategori": "Ekonomi",
+  "gorsel": "merkez-bankasi-faiz-karari-aralik-2026-sabit-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Kış öğleden sonrası ışığın vurduğu boş bir toplantı salonu; cilalı ahşap masada lacivert dosyalar, su bardakları ve dolma kalem, arkada lacivert deri koltuklar ve karlı şehir manzaralı pencereler",
+  "aciklama": "TCMB Para Politikası Kurulu, yılın son toplantısında politika faizini yüzde 36'da sabit tuttu; bir sonraki faiz kararı 21 Ocak 2027'de.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "son_dakika": true,
+  "one_cikan": true,
+  "ozet": "TCMB yılın son toplantısında politika faizini yüzde 36'da sabit tuttu. Gecelik borç verme faizi yüzde 39, borçlanma faizi yüzde 34,5'te kaldı.",
+  "govde": [
+   "<p>Türkiye Cumhuriyet Merkez Bankası (TCMB) Para Politikası Kurulu (PPK), 2026'nın son faiz kararını bugün, <b>10 Aralık 2026 Perşembe</b> günü saat 14.00'te açıkladı. Kurul, politika faizi olan bir hafta vadeli repo ihale faiz oranını <b>yüzde 36'da sabit</b> tuttu. Gecelik borç verme faizi <b>yüzde 39</b>'da, gecelik borçlanma faizi ise <b>yüzde 34,5</b>'te bırakıldı. Karar, ekonomistlerin büyük çoğunluğunun beklentisiyle uyumlu oldu.</p>",
+   "<div class=\"hb-rakam\"><div><b>%36</b><span>politika faizi (değişmedi)</span></div><div><b>%39</b><span>gecelik borç verme faizi</span></div><div><b>%34,5</b><span>gecelik borçlanma faizi</span></div><div><b>21 Ocak</b><span>bir sonraki faiz kararı (2027)</span></div></div>",
+   "<h2>Merkez Bankası faizi neden sabit tuttu?</h2>",
+   "<p>Kurul karar metninde, aylık dalgalanmalara rağmen son dönem enflasyon verilerinin <b>ana eğilimdeki gerilemeyi teyit ettiğini</b> belirtti. Metne göre iç talepteki zayıflık sürüyor ve arz şoklarının fiyatlara yansıması sınırlı kalıyor. Öte yandan enerji fiyatlarında bir miktar gevşeme görülse de jeopolitik gerginlikler enflasyon üzerindeki <b>yukarı yönlü riskleri canlı tutuyor</b>; küresel finansal belirsizlik artmış, risk iştahı zayıflamış durumda. Kurul bu nedenle enflasyon üzerindeki yukarı yönlü risklere karşı ihtiyatlı duruşunu vurguladı.</p>",
+   "<blockquote class=\"hb-alinti\"><p>Enflasyon görünümünde belirgin ve kalıcı bir bozulma olması durumunda para politikası duruşu sıkılaştırılacaktır.</p><cite>TCMB Para Politikası Kurulu karar metni, 10 Aralık 2026</cite></blockquote>",
+   "<h2>Bundan sonra faiz indirimi olacak mı?</h2>",
+   "<p>Kurul, ileriye dönük bir tarih vermedi. Karar metnine göre faiz adımlarının büyüklüğü ve zamanlaması, enflasyonun gerçekleşmesi, ana eğilimi ve beklentiler dikkate alınarak <b>toplantı bazında</b> ve ihtiyatlı bir yaklaşımla belirlenecek. Kurul, fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşunun talep, kur ve beklenti kanalları üzerinden dezenflasyonu güçlendireceğini de yineledi.</p>",
+   "<p>Likidite tarafında ise Kurul, likidite koşullarının yakından izlenmeye ve likidite yönetimi araçlarının etkin biçimde kullanılmaya devam edileceğini açıkladı. Kredi ya da mevduat piyasalarında öngörülenin dışında gelişmeler olması durumunda parasal aktarım mekanizmasının <b>ek makroihtiyati adımlarla</b> destekleneceği de karar metninde yer aldı.</p>",
+   "<h2>Faiz kararı öncesinde ne olmuştu?</h2>",
+   "<p>TCMB, politika faizini en son <b>22 Ekim 2026</b>'da 100 baz puan indirerek yüzde 37'den yüzde 36'ya çekmişti. Bu indirim, ocak ayından bu yana ilk faiz indirimiydi. Ardından 26 Kasım'da bir hafta vadeli repo ihalelerine geçici olarak ara verildi; bankalar fonlamayı yüzde 39'luk gecelik borç verme faizinden almaya başladı. Bu adım piyasada fiilî bir sıkılaştırma olarak değerlendirildi ve aralıkta indirim beklentileri zayıfladı. Kararın arka planını ve bankaların tahminlerini <a href=\"/haberler/tcmb-faiz-karari-aralik-2026-ne-zaman.html\">8 Aralık tarihli haberimizde</a> ayrıntılı olarak aktarmıştık.</p>",
+   "<p>TÜİK verilerine göre tüketici fiyatları kasımda aylık yüzde 1,11 arttı, yıllık enflasyon yüzde 30,08 oldu. TCMB'nin orta vadeli enflasyon hedefi yüzde 5.</p>",
+   "<h2>Faiz kararı vatandaşı nasıl etkiler?</h2>",
+   "<p>Politika faizi, bankaların kredi ve mevduat faizlerini belirlerken baz aldığı temel göstergedir. Faizin sabit kalması, kredi kartı, ihtiyaç ve konut kredisi faizlerinde kısa vadede belirgin bir indirim beklentisinin şimdilik ertelendiği anlamına geliyor. Mevduat faizleri de büyük ölçüde mevcut düzeyini koruyabilir. Ancak bankaların uyguladığı oranları politika faizinin yanı sıra fonlama maliyeti ve rekabet de belirliyor. Bu haber yatırım tavsiyesi değildir.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Takvim</b> Bu toplantının özeti TCMB tarafından 17 Aralık'ta yayımlanacak. 2027'nin ilk faiz kararı 21 Ocak'ta, sonraki kararlar 18 Mart, 22 Nisan ve 10 Haziran'da açıklanacak.</p></div>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Merkez Bankası faiz kararı ne oldu?</b> Politika faizi yüzde 36'da sabit tutuldu.</p>",
+   "<p><b>Gecelik faizler değişti mi?</b> Hayır. Gecelik borç verme faizi yüzde 39, borçlanma faizi yüzde 34,5 olarak kaldı.</p>",
+   "<p><b>Bir sonraki faiz kararı ne zaman?</b> 21 Ocak 2027 Perşembe günü.</p>",
+   "<p><b>TCMB faiz artırımı yapabilir mi?</b> Kurul, enflasyon görünümünde belirgin ve kalıcı bir bozulma olursa para politikasının sıkılaştırılacağını belirtti.</p>"
+  ],
+  "kaynak": "TCMB Para Politikası Kurulu'nun 10 Aralık 2026 faiz kararı ve karar metni (FXStreet Türkiye, Hisse.net, CGTN Türk ve Ekonomim aktarımıyla); TCMB 2026-45 sayılı basın duyurusu (22 Ekim kararı); QNB Invest (2027 PPK takvimi)",
+  "kaynaklar": [
+   {
+    "ad": "Ekonomim: Merkez Bankası faiz kararını açıkladı",
+    "url": "https://www.ekonomim.com/ekonomi/merkez-bankasi-faiz-kararini-acikladi-haberi-936654"
+   },
+   {
+    "ad": "FXStreet Türkiye: TCMB politika faizini yüzde 36 seviyesinde sabit tuttu",
+    "url": "https://www.fxstreet.com.tr/news/son-dakika-tcmb-politika-faizini-36-seviyesinde-sabit-tuttu-202612101104"
+   },
+   {
+    "ad": "Hisse.net: Merkez Bankası 2026 yılının son faiz kararını açıkladı",
+    "url": "https://www.hisse.net/haber/merkez-bankasi-2026-yilinin-son-faiz-kararini-acikladi-sabit-tuttu-111226"
+   },
+   {
+    "ad": "CGTN Türk: Merkez Bankası faizi yüzde 36'da sabit tuttu",
+    "url": "https://www.cgtnturk.com/merkez-bankasi-yilin-son-faiz-kararinda-faizi-sabit-tuttu"
+   },
+   {
+    "ad": "TCMB: Faiz Oranlarına İlişkin Basın Duyurusu (2026-45, 22 Ekim)",
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Basin/2026/DUY2026-45"
+   },
+   {
+    "ad": "QNB Invest: TCMB 2026-2027 faiz kararı takvimi",
+    "url": "https://www.qnbinvest.com.tr/investodak/qnbarastirma/tcmb-2026-2027-faiz-karari-takvimi-aciklandi-yatirimcilar-icin-kritik-tarihler"
+   }
+  ]
+ },
+ {
+  "slug": "leverkusen-besiktas-trabzonspor-jablonec-maci-saat-kacta",
+  "baslik": "Leverkusen-Beşiktaş ve Trabzonspor-Jablonec maçı saat kaçta, hangi kanalda?",
+  "tarih": "10 Aralık 2026",
+  "iso": "2026-12-10",
+  "saat": "14.09",
+  "kategori": "Spor",
+  "gorsel": "havuz/spor-3.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Gece ışıkları yanan boş bir stadyumda kale ağlarının içinde duran beyaz futbol topu, arkada lacivert koltuklu tribünler",
+  "aciklama": "Trabzonspor Konferans Ligi'nde 20.45'te Jablonec'i ağırlıyor, Beşiktaş Avrupa Ligi'nde 23.00'te Leverkusen deplasmanında. İki maç da TRT 1'de.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "ozet": "Trabzonspor-Jablonec maçı bu akşam 20.45'te, Leverkusen-Beşiktaş maçı 23.00'te başlıyor. İki karşılaşma da TRT 1'den şifresiz yayımlanacak.",
+  "govde": [
+   "<p>Türk futbolu bu akşam Avrupa'da iki maça çıkıyor. <b>Trabzonspor</b>, UEFA Konferans Ligi lig aşamasının 5. maçında bugün, <b>10 Aralık 2026 Perşembe</b> günü saat <b>20.45</b>'te Çekya ekibi <b>Jablonec</b>'i Papara Park'ta ağırlayacak. <b>Beşiktaş</b> ise UEFA Avrupa Ligi lig aşamasının 6. maçında Türkiye saatiyle <b>23.00</b>'te Almanya'da <b>Bayer Leverkusen</b>'e konuk olacak. İki karşılaşma da <b>TRT 1</b>'den canlı ve şifresiz yayımlanacak; maçlar tabii platformundan da izlenebilecek.</p>",
+   "<div class=\"hb-rakam\"><div><b>20.45</b><span>Trabzonspor-Jablonec (TRT 1)</span></div><div><b>23.00</b><span>Leverkusen-Beşiktaş (TRT 1)</span></div><div><b>9</b><span>Trabzonspor'un puanı (8. sıra)</span></div><div><b>10</b><span>Beşiktaş'ın puanı (7. sıra)</span></div></div>",
+   "<h2>Trabzonspor-Jablonec maçı saat kaçta, hangi kanalda?</h2>",
+   "<p>Bordo-mavililerin Konferans Ligi'ndeki iç saha maçı <b>20.45</b>'te başlayacak ve TRT 1'den yayımlanacak. Karşılaşmayı İngiliz hakem <b>John Brooks</b> yönetecek; yardımcılıkları Neil Davies ve Akil Howson yapacak.</p>",
+   "<h2>Trabzonspor puan durumunda kaçıncı?</h2>",
+   "<p>Trabzonspor lig aşamasında oynadığı 4 maçta 3 galibiyet ve 1 yenilgiyle <b>9 puan</b> topladı ve <b>8. sırada</b> bulunuyor. Rakip Jablonec ise 1 galibiyet, 2 beraberlik ve 1 yenilgiyle 5 puanla 18. sırada. Bordo-mavililerin bu sezon Konferans Ligi'nde aldığı sonuçlar şöyle:</p>",
+   "<ul><li><b>1. maç:</b> KuPS 2-4 Trabzonspor (deplasman)</li><li><b>2. maç:</b> Trabzonspor 2-0 Hearts (iç saha)</li><li><b>3. maç:</b> Trabzonspor 0-1 Freiburg (iç saha)</li><li><b>4. maç:</b> CSKA Sofya 1-2 Trabzonspor (deplasman)</li></ul>",
+   "<p>Trabzonspor'da sakatlıkları nedeniyle Aral Şimşir, Arseniy Batagov ve Franculino Dju'nun bu maçta forma giymesi beklenmiyor. Okay Yokuşlu, Umut Nayır, Metehan Mimaroğlu, Ali Habeşoğlu ve Cihan Çanak da maçın kadrosunda yer almayacak oyuncular arasında gösteriliyor. Kesin kadro maçtan önce açıklanacak.</p>",
+   "<h2>Leverkusen-Beşiktaş maçı saat kaçta, hangi kanalda?</h2>",
+   "<p>Beşiktaş'ın Avrupa Ligi'ndeki deplasman maçı Leverkusen'in iç saha maçlarını oynadığı <b>BayArena</b>'da, Türkiye saatiyle <b>23.00</b>'te başlayacak ve TRT 1'den canlı yayımlanacak. Maçın hakemi İsviçreli <b>Urs Schnyder</b>.</p>",
+   "<h2>Beşiktaş puan durumunda kaçıncı?</h2>",
+   "<p>Beşiktaş lig aşamasındaki ilk 5 maçında 3 galibiyet, 1 beraberlik ve 1 yenilgi aldı; <b>10 puanla 7. sırada</b> yer alıyor. Galibiyetlerinden biri, Olympique Marseille karşısında alınan 4-1'lik sonuçtu. Ev sahibi Leverkusen ise 5 maçta 4 galibiyet ve 1 yenilgiyle 12 puan toplayarak <b>4. sırada</b>. Siyah-beyazlılar Almanya'dan galibiyetle dönerse puanını 13'e çıkaracak ve doğrudan son 16 turuna yükselen ilk 8 yarışında elini güçlendirecek.</p>",
+   "<p>Beşiktaş bu deplasmana önemli eksiklerle çıkıyor. Tedavileri süren <b>Dušan Vlahović</b> ve <b>Amir Murillo</b> kadroda yer almayacak. Evinde geçirdiği kaza sonucu sağ ayak bileğinde kırık oluşan <b>Emmanuel Agbadou</b> da bu maçta forma giyemeyecek.</p>",
+   "<h2>Lig aşamasında sıralama neden önemli?</h2>",
+   "<p>Avrupa Ligi ve Konferans Ligi'nde lig aşaması 36 takımla oynanıyor. Her iki turnuvada da ilk 8 sırayı alan takımlar doğrudan son 16 turuna yükseliyor, 9. ile 24. sıra arasındaki takımlar play-off turu oynuyor, 25. sıra ve sonrası ise elenerek turnuvaya veda ediyor. Avrupa Ligi'nde her takım lig aşamasında 8, Konferans Ligi'nde ise 6 maç oynuyor. Bu nedenle Beşiktaş'ın bu maçtan sonra 2, Trabzonspor'un ise 1 maçı kalacak. Bu akşamki sonuçlar, iki takımın da ilk 8 hesabında belirleyici olacak.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Aynı akşam iki maç</b> Trabzonspor maçı normal süresiyle 22.40 civarında biteceği için Beşiktaş maçıyla çakışmıyor; iki karşılaşmayı da aynı kanaldan art arda izlemek mümkün. Galatasaray'ın bu haftaki Şampiyonlar Ligi maçının ayrıntılarını <a href=\"/haberler/aek-galatasaray-mac-sonucu-3-3.html\">AEK-Galatasaray haberimizde</a> bulabilirsiniz.</p></div>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Beşiktaş maçı saat kaçta?</b> Leverkusen-Beşiktaş maçı bugün Türkiye saatiyle 23.00'te başlayacak.</p>",
+   "<p><b>Trabzonspor maçı saat kaçta?</b> Trabzonspor-Jablonec maçı bugün saat 20.45'te Papara Park'ta oynanacak.</p>",
+   "<p><b>Maçlar şifresiz mi?</b> Evet. İki karşılaşma da TRT 1'den şifresiz yayımlanacak, tabii platformundan da izlenebilecek.</p>",
+   "<p><b>Maçların hakemleri kim?</b> Trabzonspor maçını İngiliz John Brooks, Beşiktaş maçını İsviçreli Urs Schnyder yönetecek.</p>"
+  ],
+  "kaynak": "NTV Spor, A Spor ve Sabah (Leverkusen-Beşiktaş maç ve yayın bilgileri, puan durumu, eksikler); NTV Spor, Ajansspor ve Hürriyet (Trabzonspor-Jablonec maç ve yayın bilgileri, sonuçlar, puan durumu, eksikler)",
+  "kaynaklar": [
+   {
+    "ad": "NTV: Bayer Leverkusen-Beşiktaş maçı ne zaman, saat kaçta ve hangi kanalda?",
+    "url": "https://www.ntv.com.tr/sporskor/galeri-bayer-leverkusen-besiktas-maci-ne-zaman-saat-kacta-ve-hangi-kanalda-besiktas-ilk-8-icin-sahada-1754823"
+   },
+   {
+    "ad": "A Spor: Bayer Leverkusen-Beşiktaş maçı saat kaçta, hangi kanalda?",
+    "url": "https://www.aspor.com.tr/besiktas/2026/12/10/bayer-leverkusen-besiktas-maci-saat-kacta-hangi-kanalda"
+   },
+   {
+    "ad": "Sabah: Bayer Leverkusen-Beşiktaş maçı ne zaman, hangi kanalda?",
+    "url": "https://www.sabah.com.tr/yasam/bayer-leverkusen-besiktas-maci-ne-zaman-saat-kacta-hangi-kanalda-avrupa-ligi-mac-kanali-netlesti-7719246"
+   },
+   {
+    "ad": "NTV: Trabzonspor-Jablonec Konferans Ligi maçı ne zaman, saat kaçta ve hangi kanalda?",
+    "url": "https://www.ntv.com.tr/sporskor/galeri-trabzonspor-jablonec-konferans-ligi-maci-ne-zaman-saat-kacta-ve-hangi-kanalda-1754833"
+   },
+   {
+    "ad": "Ajansspor: Trabzonspor-Jablonec maçı ne zaman, hangi kanalda?",
+    "url": "https://ajansspor.com/haber/trabzonspor-jablonec-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740339"
+   },
+   {
+    "ad": "Hürriyet: Trabzonspor-Jablonec maçı ne zaman, hangi kanalda, saat kaçta?",
+    "url": "https://www.hurriyet.com.tr/sporarena/trabzonspor-jablonec-maci-ne-zaman-hangi-kanalda-saat-kacta-43408712"
+   }
+  ]
+ },
+ {
+  "slug": "gss-prim-borcu-silindi-resmi-gazete-7599",
+  "baslik": "GSS prim borcu affı yürürlükte: 2017 öncesi borçlar siliniyor",
+  "tarih": "10 Aralık 2026",
+  "iso": "2026-12-10",
+  "saat": "08.10",
+  "kategori": "Türkiye Gündemi",
+  "gorsel": "gss-prim-borcu-silindi-resmi-gazete-7599-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Sabah güneşinin dantel perdeden süzüldüğü bir mutfak masasında iple bağlanmış eski zarf ve fatura destesi, yanında gözlük, ince belli bardakta çay ve ters çevrilmiş bir telefon; masa örtüsünün kenarı lacivert örgü",
+  "aciklama": "7599 sayılı Kanun 10 Aralık 2026'da Resmî Gazete'de yayımlandı; 1 Ocak 2017 öncesine ait ödenmemiş GSS primlerinin tahsilinden vazgeçildi.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "son_dakika": true,
+  "one_cikan": true,
+  "ozet": "GSS prim borcu affı 10 Aralık'ta Resmî Gazete'de yayımlanarak yürürlüğe girdi. 1 Ocak 2017 öncesi primler ve gecikme cezaları artık tahsil edilmeyecek.",
+  "govde": [
+   "<p>Genel sağlık sigortası (GSS) prim borçlarına ilişkin düzenlemeyi içeren <b>7599 sayılı Kanun</b>, <b>10 Aralık 2026</b> tarihli ve <b>33456 sayılı Resmî Gazete</b>'de yayımlanarak yürürlüğe girdi. Kanuna göre primini kendisi ödemesi gereken GSS'lilerin <b>1 Ocak 2017'den önceki</b> dönemlere ait ödenmemiş primleri ile bunlara bağlı gecikme cezası ve gecikme zammı artık tahsil edilmeyecek. TBMM Genel Kurulu'nda 3 Aralık'ta kabul edilen kanun, yaklaşık <b>2,2 milyon kişiyi</b> doğrudan ilgilendiriyor.</p>",
+   "<div class=\"hb-rakam\"><div><b>2,2 milyon</b><span>düzenlemeden yararlanacak kişi</span></div><div><b>5,63 milyar TL</b><span>tahsilinden vazgeçilen prim borcu</span></div><div><b>1 Ocak 2017</b><span>bu tarihten önceki dönemler kapsamda</span></div><div><b>10 Aralık</b><span>Resmî Gazete'de yayım ve yürürlük</span></div></div>",
+   "<h2>Hangi GSS borçları siliniyor?</h2>",
+   "<p>Düzenleme, 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu'na eklenen geçici bir maddeyle yapıldı. Kapsamda, kanunun 60. maddesinin birinci fıkrasının (g) bendi uyarınca GSS'li sayılan, yani başka bir yoldan sigortalı olmadığı için primini kendisi ödemekle yükümlü kişiler var. Kanun metninde \"silme\" yerine <b>\"tahsilinden vazgeçilme\"</b> ifadesi kullanılıyor; uygulamadaki sonuç, bu dönemlere ait borcun istenmemesi.</p>",
+   "<ul><li><b>Kapsamda olanlar:</b> 1 Ocak 2017'den önceki aylara ait ödenmemiş GSS primleri ve bu primlere bağlı gecikme cezası ile gecikme zammı.</li><li><b>Kapsam dışında kalanlar:</b> 1 Ocak 2017 ve sonrasına ait prim borçları. Bu dönemlerin tahsilatı sürecek.</li><li><b>Daha önce ödenenler:</b> Kanunun yayımlandığı tarihe kadar bu dönemler için ödenmiş primler <b>iade edilmeyecek</b> ve başka borçlara <b>mahsup edilmeyecek</b>.</li></ul>",
+   "<p>Kapsamdaki kişi sayısı ve borç tutarı, teklifin Meclis görüşmeleri sırasında AK Parti Grup Başkanı Abdullah Güler tarafından açıklanmıştı. Güler'in verdiği rakamlara göre düzenlemeden <b>2 milyon 199 bin 869 kişi</b> yararlanacak ve toplam <b>5 milyar 627 milyon 666 bin lira</b> prim borcunun tahsilinden vazgeçilecek. Teklifin Genel Kurul'daki seyrini <a href=\"/haberler/gss-prim-borcu-affi-meclis-genel-kurul.html\">28 Kasım tarihli haberimizde</a> anlatmıştık.</p>",
+   "<h2>Başvuru yapmak gerekiyor mu?</h2>",
+   "<p>Haberin yayımlandığı saate kadar Sosyal Güvenlik Kurumu (SGK), düzenlemenin nasıl uygulanacağına ilişkin bir duyuru yayımlamadı; dilekçe ya da elektronik başvuru istenip istenmeyeceği konusunda resmî bir açıklama yok. Kapsamdaki kişiler, uygulama başladıktan sonra borç durumlarını e-Devlet'teki SGK hizmetlerinden kontrol edebilir. Borç dökümünde 2017 öncesine ait kalem görünmeye devam ederse sosyal güvenlik il müdürlükleri ve sosyal güvenlik merkezlerinden ya da ALO 170 hattından bilgi alınabilir.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>2017 sonrası borcunuz varsa</b> Bu kanun 2017 ve sonrasına ait GSS borçlarını kapsamıyor. Bu dönemlere ait borcu olanların ödeme yükümlülüğü devam ediyor; eski dönem için yaptığınız ödemeler de yeni borçlardan düşülmeyecek.</p></div>",
+   "<h2>7599 sayılı Kanun'da başka neler var?</h2>",
+   "<p>\"Yenilenebilir Enerji Kaynaklarının Elektrik Enerjisi Üretimi Amaçlı Kullanımına İlişkin Kanun ile Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun\" adını taşıyan torba düzenleme, GSS dışında da çok sayıda kişiyi ilgilendiren hükümler içeriyor:</p>",
+   "<ul><li><b>İstihdam teşviki:</b> İşsizlik Sigortası Kanunu'ndaki ilave istihdam ile kadın, genç ve mesleki eğitim belgesi olan işsizlerin istihdamına yönelik teşvikin süresi <b>31 Aralık 2028</b>'e uzatıldı. Cumhurbaşkanı bu süreyi 31 Aralık 2029'a kadar uzatabilecek.</li><li><b>Çırak ve stajyer desteği:</b> Mesleki eğitim gören çırak, aday çırak ve stajyerlerin ücretlerine verilen devlet desteğini uzatma yetkisi yeniden düzenlendi; destek her seferinde bir eğitim-öğretim yılı olmak üzere toplam 15 yıla kadar uzatılabilecek.</li><li><b>Polis ve jandarma adayları:</b> Anayasa Mahkemesinin iptal kararları sonrasında polis meslek eğitimi ile jandarma ve sahil güvenlik kadrolarına aday kabul şartları (yaş, öğrenim, sınav ve sağlık koşulları) kanunla yeniden belirlendi.</li><li><b>Yenilenebilir enerji:</b> Yenilenebilir enerji kaynak alanları ve bağlantı kapasitelerinin tahsisi yarışma yoluyla yapılacak; yöntem ve şartlar şartnamelerle belirlenecek.</li><li><b>Kurumlar vergisi:</b> Elektrik üretimi yapan kurumlar indirimli oran uygulamasına alındı; kıymetli maden, petrol rafinerisi, tütün mamulü ve alkollü içki üreticileri ise bu uygulamanın dışında tutuldu. Değişiklik 2027 ve sonraki dönem kazançlarına uygulanacak.</li></ul>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>GSS prim borcu affı Resmî Gazete'de yayımlandı mı?</b> Evet. 7599 sayılı Kanun 10 Aralık 2026 tarihli ve 33456 sayılı Resmî Gazete'de yayımlandı ve aynı gün yürürlüğe girdi.</p>",
+   "<p><b>Hangi yılların GSS borcu siliniyor?</b> 1 Ocak 2017'den önceki, yani Aralık 2016 ve öncesine ait ödenmemiş primler ile gecikme cezası ve zamları.</p>",
+   "<p><b>Daha önce ödediğim GSS primi geri verilecek mi?</b> Hayır. Kanuna göre yayım tarihine kadar ödenen primler iade edilmeyecek ve başka borçlara mahsup edilmeyecek.</p>",
+   "<p><b>2017 sonrası GSS borçları da silinecek mi?</b> Hayır. Bu kanun yalnızca 2017 öncesi dönemleri kapsıyor; sonraki dönem borçlarının tahsilatı sürüyor.</p>"
+  ],
+  "kaynak": "10 Aralık 2026 tarihli ve 33456 sayılı Resmî Gazete'de yayımlanan 7599 sayılı Kanun (Sözcü, Aydınlık, gzt.com ve Gazeteniz Olsun aktarımıyla); kişi sayısı ve borç tutarı için AK Parti Grup Başkanı Abdullah Güler'in TBMM görüşmelerinde açıkladığı rakamlar; uygulama ayrıntıları için Milli Gazete",
+  "kaynaklar": [
+   {
+    "ad": "Sözcü: GSS borçlarını silen kanun Resmî Gazete'de yayımlandı",
+    "url": "https://www.sozcu.com.tr/gss-borclarini-silen-kanun-resmi-gazetede-yayimlandi-p388277"
+   },
+   {
+    "ad": "Aydınlık: 2,2 milyon kişinin GSS borcu silinecek, düzenleme yürürlüğe girdi",
+    "url": "https://www.aydinlik.com.tr/haber/gss-prim-borclari-siliniyor-kimler-duzenlemeden-yararlanacak-602949"
+   },
+   {
+    "ad": "gzt.com: Resmî Gazete'de yayımlandı, 2,2 milyon kişinin GSS borcu silindi",
+    "url": "https://www.gzt.com/ekonomi/resmi-gazetede-yayimlandi-22-milyon-kisinin-gss-borcu-silindi-4287940"
+   },
+   {
+    "ad": "Gazeteniz Olsun: 10 Aralık Resmî Gazete kararları",
+    "url": "https://www.gazetenizolsun.com/10-aralik-resm-gazete-kararlari-aciklandi-2027-cezalari-belli-oldu/703713"
+   },
+   {
+    "ad": "Milli Gazete: GSS borç affı başvurusu nereden yapılır?",
+    "url": "https://www.milligazete.com.tr/gss-borc-affi-basvurusu-nereden-yapilir-sgkya-dilekce-vermek-gerekiyor-mu"
+   }
+  ]
+ },
+ {
+  "slug": "regaip-kandili-2026-uc-aylar-basladi",
+  "baslik": "Regaip Kandili bu akşam: Üç aylar başladı, Ramazan 8 Şubat'ta",
+  "tarih": "10 Aralık 2026",
+  "iso": "2026-12-10",
+  "saat": "08.10",
+  "kategori": "Yaşam",
+  "gorsel": "havuz/yasam-1.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Akşam alacakaranlığında taş evlerle çevrili Arnavut kaldırımlı eski bir sokak; ışıkları yanan dükkân vitrinleri ve sokak lambaları, önde ahşap masada buharı tüten iki bardak çay, uzakta bir minare",
+  "aciklama": "Diyanet takvimine göre üç aylar 10 Aralık Perşembe günü başladı; Regaip Kandili aynı akşam idrak ediliyor.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "ozet": "Regaip Kandili 10 Aralık Perşembe akşamı idrak ediliyor; üç aylar da bugün başladı. Diyanet takvimine göre Ramazan 8 Şubat, bayram 9 Mart 2027'de.",
+  "govde": [
+   "<p>Diyanet İşleri Başkanlığının dinî günler takvimine göre Recep, Şaban ve Ramazan aylarından oluşan <b>üç aylar</b> bugün, <b>10 Aralık 2026 Perşembe</b> günü başladı. Yılın ilk kandili olan <b>Regaip Kandili</b> de bu akşam, yani Perşembe'yi Cuma'ya bağlayan gece idrak edilecek. Takvime göre <b>2027 Ramazan ayı 8 Şubat Pazartesi</b> günü başlayacak, <b>Ramazan Bayramı</b> ise <b>9 Mart Salı</b> günü kutlanacak.</p>",
+   "<div class=\"hb-rakam\"><div><b>10 Aralık</b><span>üç ayların başlangıcı ve Regaip Kandili</span></div><div><b>4 Ocak</b><span>Miraç Kandili</span></div><div><b>22 Ocak</b><span>Berat Kandili</span></div><div><b>8 Şubat</b><span>Ramazan'ın ilk günü (2027)</span></div></div>",
+   "<h2>Regaip Kandili ne zaman, hangi gün?</h2>",
+   "<p>Regaip Kandili, Recep ayının ilk Cuma gecesine verilen addır. Bu yıl Recep ayının ilk günü ile bu gece aynı tarihe denk geldi; bu nedenle üç ayların başlangıcı ve yılın ilk kandili 10 Aralık'ta birleşti. Hicri takvimde gün akşamla başladığından kandil gecesi, Perşembe akşam namazı vaktiyle başlayıp Cuma sabahına kadar sürer.</p>",
+   "<p>Tarihler, Diyanet İşleri Başkanlığı Vakit Hesaplama Bölümünün yayımladığı dinî günler takvimine dayanıyor. Anadolu Ajansına konuşan Diyanet İşleri Başkanlığı Din Hizmetleri Uzmanı Mustafa Yaşar, üç ayların Kur'an okumak, kaza namazlarını kılmak ve sadaka vermek gibi ibadetlerin yoğunlaştığı bir dönem olarak görüldüğünü anlattı.</p>",
+   "<h2>2026-2027 kandil ve bayram takvimi</h2>",
+   "<p>Diyanet takvimine göre üç aylar boyunca idrak edilecek kandiller ve Ramazan dönemine ilişkin tarihler şöyle:</p>",
+   "<ul><li><b>Regaip Kandili:</b> 10 Aralık 2026 Perşembe</li><li><b>Miraç Kandili:</b> 4 Ocak 2027 Pazartesi</li><li><b>Berat Kandili:</b> 22 Ocak 2027 Cuma</li><li><b>Ramazan'ın ilk günü (ilk oruç):</b> 8 Şubat 2027 Pazartesi</li><li><b>Kadir Gecesi:</b> 5 Mart 2027 Cuma</li><li><b>Ramazan Bayramı arifesi:</b> 8 Mart 2027 Pazartesi</li><li><b>Ramazan Bayramı:</b> 9-11 Mart 2027 (Salı-Perşembe)</li><li><b>Kurban Bayramı:</b> 16-19 Mayıs 2027 (arife 15 Mayıs Cumartesi)</li></ul>",
+   "<div class=\"kutu-bilgi\"><p><b>Kandil günleri resmî tatil değil</b> Kandiller resmî tatil sayılmaz; 10 ve 11 Aralık'ta kandil nedeniyle okullarda, üniversitelerde ve kamu kurumlarında bir tatil uygulanmıyor. Resmî tatil yalnızca bayram günleri ile bayram arifesinin öğleden sonrası için geçerli. Tam liste için <a href=\"/haberler/2027-resmi-tatiller.html\">2027 resmî tatiller haberimize</a> bakabilirsiniz.</p></div>",
+   "<h2>Öğrenciler için takvim ne anlama geliyor?</h2>",
+   "<p>2027 Ramazan ayı şubatın ikinci haftasında başlayıp mart başında bittiği için birçok üniversitede bahar döneminin ilk haftaları oruç dönemine denk gelecek. Ramazan Bayramı'nın 9-11 Mart'ta, yani hafta içinde olması da bayramı ailesiyle geçirmek isteyen öğrenciler için ulaşım planını öne çıkarıyor. Ara sınav ve ders programlarının bayramla çakışıp çakışmayacağını her üniversite kendi akademik takviminde belirleyecek; öğrencilerin bölümlerinin duyurularını takip etmesi gerekiyor.</p>",
+   "<p>Elazığ'da kalan öğrenciler, iftar ve sahur saatlerini Ramazan yaklaştıkça Diyanet'in il bazlı imsakiyesinden takip edebilir. Kış aylarında gün kısa olduğu için 2027 Ramazan'ında oruç süresi, yaz aylarına denk gelen yıllara göre belirgin biçimde kısa olacak.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Regaip Kandili bu akşam mı?</b> Evet. Diyanet takvimine göre Regaip Kandili 10 Aralık 2026 Perşembe akşamı idrak ediliyor.</p>",
+   "<p><b>Üç aylar ne zaman başladı?</b> 10 Aralık 2026 Perşembe günü. Recep ve Şaban'ın ardından Ramazan ayı 8 Şubat 2027'de başlayacak.</p>",
+   "<p><b>Miraç ve Berat kandilleri ne zaman?</b> Miraç Kandili 4 Ocak 2027 Pazartesi, Berat Kandili 22 Ocak 2027 Cuma günü.</p>",
+   "<p><b>2027 Ramazan Bayramı kaç gün, hangi günlerde?</b> Üç gün sürecek bayram 9 Mart Salı başlayıp 11 Mart Perşembe sona erecek; arife 8 Mart Pazartesi.</p>"
+  ],
+  "kaynak": "Diyanet İşleri Başkanlığı Vakit Hesaplama Bölümünün dinî günler takvimi (Anadolu Ajansı'nın 4 Aralık 2026 tarihli haberi, Memurlar.net ve Sabah aktarımıyla); Diyanet Din Hizmetleri Uzmanı Mustafa Yaşar'ın AA'ya açıklaması",
+  "kaynaklar": [
+   {
+    "ad": "Haberler.com (AA): Regaip Kandili 10 Aralık akşamı idrak edilecek, üç aylar da aynı gün başlıyor",
+    "url": "https://www.haberler.com/guncel/regaip-kandili-10-aralik-aksami-idrak-edilecek-uc-20490989-haberi/"
+   },
+   {
+    "ad": "Memurlar.net: Üç aylar 10 Aralık'ta başlayacak",
+    "url": "https://www.memurlar.net/haber/1186132/uc-aylar-10-aralik-ta-baslayacak.html"
+   },
+   {
+    "ad": "Sabah: 2026-2027 Diyanet takvimi, kandil tarihleri",
+    "url": "https://www.sabah.com.tr/yasam/regaip-kandili-ne-zaman-hangi-gune-denk-geliyor-2026-2027-diyanet-kandil-tarihleri-belli-oldu-7708178"
+   }
+  ]
+ },
+ {
+  "slug": "10-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
+  "baslik": "10 Aralık okullar tatil mi? Karabük ve Bolu'da 6 ilçede kar tatili",
+  "tarih": "9 Aralık 2026",
+  "iso": "2026-12-09",
+  "saat": "21.01",
+  "kategori": "Eğitim",
+  "gorsel": "10-aralik-okullar-tatil-mi-kar-tatili-olan-iller-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Akşam saatlerinde karla kaplı, ormanlık bir köy yolunun kenarında bekleyen beyaz servis minibüsü; arkada ışıkları yanan karlı çatılı köy evleri ve sisli dağlar, sağdaki ahşap çitte lacivert bir atkı",
+  "aciklama": "Yoğun kar ve buzlanma nedeniyle 10 Aralık Perşembe günü Karabük'te 3, Bolu'da 3 ilçede eğitime bir gün ara verildi; Karabük merkez ve 2 ilçede yalnızca taşımalı eğitim durdu.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "one_cikan": true,
+  "ozet": "10 Aralık Perşembe Safranbolu, Eflani, Ovacık, Gerede, Mengen ve Dörtdivan'da okullar tatil. Karabük merkezde taşımalı eğitim durdu, Elazığ'da karar yok.",
+  "kaynak": "Karabük Valiliği'nin ve Bolu'nun Gerede, Mengen, Dörtdivan kaymakamlıklarının 9 Aralık 2026 akşamı yaptığı açıklamalar (Anadolu Ajansı ve DHA aktarımıyla Memurlar.net, CNN Türk, Evrensel, A Haber); Kastamonu ilçeleri için Kastamonu İstiklal Gazetesi; Van için TGRT Haber derlemesi",
+  "kaynaklar": [
+   {
+    "ad": "Memurlar.net (AA/DHA): Kar yağışı eğitimi vurdu, iki ilde perşembe okullar tatil",
+    "url": "https://www.memurlar.net/haber/1186700/kar-yagisi-egitimi-vurdu-iki-ilde-persembe-okullar-tatil.html"
+   },
+   {
+    "ad": "CNN Türk: Eğitime kar engeli, tatil haberleri peş peşe geldi",
+    "url": "https://www.cnnturk.com/turkiye/egitime-kar-engeli-tatil-haberleri-pes-pese-geldi-3504621"
+   },
+   {
+    "ad": "Evrensel: Karabük ve Bolu'da bazı ilçelerde eğitime ara verildi",
+    "url": "https://www.evrensel.net/haber/6013236/karabuk-ve-bolu-da-bazi-ilcelerde-egitime-ara-verildi"
+   },
+   {
+    "ad": "A Haber: 10 Aralık Perşembe eğitime ara verilen iller (canlı)",
+    "url": "https://www.ahaber.com.tr/gundem/canli/iste-10-aralik-persembe-egitime-ara-verilen-iller"
+   },
+   {
+    "ad": "Kastamonu İstiklal: Kastamonu'da 5 ilçede kar tatili kararı alındı",
+    "url": "https://www.kastamonuistiklal.com/kastamonuda-5-ilcede-kar-tatili-karari-alindi"
+   },
+   {
+    "ad": "TGRT Haber: Van'da 10 Aralık'ta okullar tatil mi?",
+    "url": "https://www.tgrthaber.com/egitim/van-okullar-tatil-mi-10-aralik-van-valiligi-son-dakika-okullar-tatil-aciklamasi-yapt-3376215"
+   }
+  ],
+  "govde": [
+   "<p>Yoğun kar yağışı ve buzlanma nedeniyle <b>10 Aralık Perşembe</b> günü iki ilde bazı ilçelerde eğitime bir gün ara verildi. Karabük Valiliği, <b>Safranbolu, Eflani ve Ovacık</b>'ta ilçe genelinde eğitimi durdurdu; il merkezi, Yenice ve Eskipazar'da ise yalnızca <b>taşımalı eğitim</b> yapılmayacak. Bolu'da <b>Gerede, Mengen ve Dörtdivan</b> kaymakamlıkları da ilçelerindeki tüm okullarda eğitime ara verdi. Kararlar 9 Aralık akşamı saat 20.00'den sonra peş peşe duyuruldu.</p>",
+   "<div class=\"hb-rakam\"><div><b>6</b><span>ilçede tüm okullar tatil</span></div><div><b>3</b><span>yerleşimde yalnızca taşımalı eğitim durdu (Karabük)</span></div><div><b>1</b><span>günlük ara (10 Aralık Perşembe)</span></div></div>",
+   "<h2>Karabük'te hangi ilçelerde okullar tatil?</h2>",
+   "<p>Karabük Valiliği, Meteoroloji Genel Müdürlüğünden alınan bilgiler doğrultusunda kararı açıkladı. Valiliğin duyurusuna göre karar iki ayrı kapsamda uygulanacak:</p>",
+   "<ul><li><b>İlçe genelinde eğitime ara:</b> Safranbolu, Eflani ve Ovacık. Bu ilçelerde bütün okullarda perşembe günü ders yapılmayacak.</li><li><b>Yalnızca taşımalı eğitime ara:</b> Karabük merkez, Yenice ve Eskipazar. Bu yerlerde okula servisle giden öğrenciler için ara verildi; diğer öğrenciler için eğitim normal sürecek.</li></ul>",
+   "<h2>Bolu'da hangi ilçelerde okullar tatil?</h2>",
+   "<p>Bolu'da kararı il geneli için valilik değil, ilçe kaymakamlıkları aldı. Gerede, Mengen ve Dörtdivan'da resmî ve özel bütün eğitim kurumlarında eğitime bir gün ara verildi. Kapsama rehabilitasyon merkezleri, motorlu taşıt sürücü kursları ve Kur'an kursları da dahil. Bolu merkez ve diğer ilçeler için bu saate kadar bir ara kararı duyurulmadı.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Kamu personeli için idari izin</b> Bolu'daki üç ilçede hamile ve engelli kamu personeli ile kreş, anaokulu ya da özel eğitime giden çocuğu olan kadın personel 10 Aralık'ta idari izinli sayılacak. Sağlık ve güvenlik gibi 24 saat hizmet veren birimlerde çalışanların durumunu birim amirleri belirleyecek.</p></div>",
+   "<h2>Kastamonu ve Van'da durum ne?</h2>",
+   "<p>Kastamonu'da il geneli için bir karar yok. Yerel basında yer alan bilgilere göre bazı ilçe kaymakamlıkları, ilçe hıfzıssıhha kurulu kararlarıyla perşembe günü yüz yüze eğitime ara verdi: Kastamonu İstiklal Gazetesi Ağlı, Araç, İhsangazi ve Küre'de tüm okullarda, İnebolu'da ise köy okulları ve taşımalı eğitimde ara verildiğini aktardı. Farklı yayın organlarında ilçe listeleri birbirini tam tutmadığı için Kastamonu'daki veliler kendi kaymakamlığının duyurusunu esas almalı.</p>",
+   "<p>9 Aralık Çarşamba günü il genelinde okulların tatil edildiği Van'da ise valilik, haberin yayımlandığı saate kadar 10 Aralık için yeni bir karar açıklamadı. Çarşamba günkü karar yalnızca o günü kapsıyordu; yeni bir duyuru gelmezse okullar perşembe günü açık olacak.</p>",
+   "<h2>Elazığ'da yarın okullar tatil mi?</h2>",
+   "<p>Elazığ Valiliğinden 10 Aralık Perşembe için bir kar tatili kararı duyurulmadı; akşam saatlerinde derlenen listelerde Elazığ yer almıyor. Valilik, bu haftanın başında sosyal medyada yayılan tatil iddialarının asılsız olduğunu açıklamış ve yalnızca resmî kanallardan yapılan duyurulara itibar edilmesini istemişti. Önceki günün tablosu için <a href=\"/haberler/9-aralik-okullar-tatil-mi-kar-tatili-olan-iller.html\">9 Aralık kar tatili haberimize</a> bakabilirsiniz.</p>",
+   "<p>Valilik kararları genellikle ilk ve ortaöğretim kurumlarını kapsar. Üniversitelerde derslerin yapılıp yapılmayacağına ise ilgili üniversite karar verir; öğrencilerin kendi üniversitelerinin duyurularını takip etmesi gerekir. Kararlar gece ya da sabah erken saatlerde de güncellenebilir.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>10 Aralık'ta hangi illerde okullar tatil?</b> Haberin yayımlandığı saat itibarıyla resmî olarak duyurulan kararlar Karabük (Safranbolu, Eflani, Ovacık; merkez, Yenice ve Eskipazar'da taşımalı eğitim) ve Bolu'dadır (Gerede, Mengen, Dörtdivan). Kastamonu'da da bazı ilçelerde ara verildiği bildirildi.</p>",
+   "<p><b>İstanbul ve Ankara'da okullar tatil mi?</b> İki il için de 10 Aralık'a yönelik bir tatil kararı açıklanmadı.</p>",
+   "<p><b>Taşımalı eğitime ara verilmesi ne demek?</b> Okula servisle gelen öğrenciler o gün okula gitmez; okulun bulunduğu yerde oturan öğrenciler için eğitim normal devam eder.</p>",
+   "<p><b>Tatil kararları nereden kontrol edilir?</b> En doğru bilgi il valiliğinin, ilçe kaymakamlığının ve il millî eğitim müdürlüğünün internet sitesi ile resmî sosyal medya hesaplarındadır.</p>"
+  ]
+ },
+ {
+  "slug": "ziraat-turkiye-kupasi-5-eleme-turu-mac-programi",
+  "baslik": "Türkiye Kupası 5. eleme turu programı: Maçlar 22-24 Aralık'ta",
+  "tarih": "9 Aralık 2026",
+  "iso": "2026-12-09",
+  "saat": "21.01",
+  "kategori": "Spor",
+  "gorsel": "havuz/spor-2.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Maç öncesi boş bir kapalı spor salonunda parlak ahşap parke üzerinde duran beyaz top, arkada lacivert koltuklu tribünler ve yanan salon ışıkları",
+  "aciklama": "Ziraat Türkiye Kupası 5. Eleme Turu'nda 32 takım, 22-24 Aralık'ta oynanacak 16 maçta bir üst tur için mücadele edecek.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "ozet": "Ziraat Türkiye Kupası 5. eleme turu 22-24 Aralık'ta: Fenerbahçe 22, Galatasaray 23, Beşiktaş ve Trabzonspor 24 Aralık'ta sahaya çıkıyor.",
+  "kaynak": "Türkiye Futbol Federasyonu'nun 5. Eleme Turu kura duyuruları (2-4 Aralık 2026); maç programı için 9 Aralık 2026 tarihli Anadolu Ajansı (Yeni Şafak aktarımı), Demirören Haber Ajansı (Memurlar.net aktarımı) ve İhlas Haber Ajansı (Haberler.com aktarımı) haberleri; NTV Spor",
+  "kaynaklar": [
+   {
+    "ad": "TFF: Ziraat Türkiye Kupası 5. Eleme Turu kura çekimi yapıldı",
+    "url": "https://www.tff.org/default.aspx?pageID=267&ftxtID=52093"
+   },
+   {
+    "ad": "TFF: 5. Eleme Turu kura çekimi 4 Aralık'ta yapılacak",
+    "url": "https://www.tff.org/default.aspx?pageID=267&ftxtID=52061"
+   },
+   {
+    "ad": "Yeni Şafak (AA): Ziraat Türkiye Kupası'nda 5. tur maç programı açıklandı",
+    "url": "https://www.yenisafak.com/spor/ziraat-turkiye-kupasinda-5-tur-mac-programi-aciklandi-4881576"
+   },
+   {
+    "ad": "Memurlar.net (DHA): 5. Eleme Turu maç programı açıklandı",
+    "url": "https://www.memurlar.net/haber/1186688/ziraat-turkiye-kupasi-5-eleme-turu-mac-programi-aciklandi.html"
+   },
+   {
+    "ad": "Haberler.com (İHA): 5. Eleme Turu'nda 16 maç 22-24 Aralık'ta oynanacak",
+    "url": "https://www.haberler.com/spor/ziraat-turkiye-kupasi-5-eleme-turu-nda-16-mac-22-20508878-haberi/"
+   },
+   {
+    "ad": "NTV Spor: Türkiye Kupası'nda 5. eleme turu ne zaman?",
+    "url": "https://www.ntvspor.net/futbol/galeri-turkiye-kupasinda-5-eleme-turu-ne-zaman-mac-programi-aciklandi-434486"
+   }
+  ],
+  "govde": [
+   "<p>Türkiye Futbol Federasyonu (TFF), Ziraat Türkiye Kupası 5. Eleme Turu'nun maç programını 9 Aralık'ta açıkladı. <b>32 takımın</b> yer aldığı turda <b>16 maç</b>, <b>22, 23 ve 24 Aralık</b> tarihlerinde oynanacak. Fenerbahçe 22 Aralık Salı akşamı Erzincan Futbol Yatırımları ile, Galatasaray 23 Aralık Çarşamba akşamı Muşspor ile, Trabzonspor ve Beşiktaş ise 24 Aralık Perşembe günü sırasıyla Sebatspor ve Eskişehirspor ile karşılaşacak.</p>",
+   "<div class=\"hb-rakam\"><div><b>32</b><span>takım</span></div><div><b>16</b><span>maç</span></div><div><b>3</b><span>gün: 22-24 Aralık</span></div><div><b>5</b><span>takım kupaya bu turda katıldı</span></div></div>",
+   "<h2>Türkiye Kupası 5. eleme turu ne zaman?</h2>",
+   "<p>Tur, 22 Aralık Salı günü başlayıp 24 Aralık Perşembe günü sona erecek. TFF'nin açıklamasına göre bu turda 4. Eleme Turu'nu geçen <b>27 takıma</b>, kupaya bu aşamada katılan <b>5 takım</b> eklendi. Eşleşmeler 4 Aralık'ta TFF Riva Hasan Doğan Milli Takımlar Kamp ve Eğitim Tesisleri'nde, kulüp temsilcilerinin katılımıyla çekilen kurayla belirlendi. Maçları kazanan 16 takım kupada bir üst aşamaya yükselecek.</p>",
+   "<h2>22 Aralık Salı maç programı</h2>",
+   "<ul><li><b>14.30</b> Konyaspor - Ümraniyespor</li><li><b>16.30</b> Kasımpaşa - Malatya Yeşilyurtspor</li><li><b>18.00</b> Adana 01 FK - Amed Sportif Faaliyetler</li><li><b>18.30</b> İstanbul Başakşehir - Bursaspor</li><li><b>20.30</b> Fenerbahçe - Erzincan Futbol Yatırımları</li></ul>",
+   "<h2>23 Aralık Çarşamba maç programı</h2>",
+   "<ul><li><b>13.00</b> Bandırmaspor - Gençlerbirliği</li><li><b>15.00</b> Sivasspor - Samsunspor</li><li><b>16.00</b> Erzurumspor FK - Antalyaspor</li><li><b>17.00</b> Fatih Karagümrük - Çaykur Rizespor</li><li><b>19.00</b> Alanyaspor - 1461 Trabzon FK</li><li><b>20.30</b> Galatasaray - Muşspor</li></ul>",
+   "<h2>24 Aralık Perşembe maç programı</h2>",
+   "<ul><li><b>13.00</b> Gaziantep FK - Balıkesirspor</li><li><b>15.00</b> Ankara Keçiörengücü - Kocaelispor</li><li><b>17.00</b> Göztepe - Çorum FK</li><li><b>19.00</b> Trabzonspor - Sebatspor</li><li><b>20.30</b> Beşiktaş - Eskişehirspor</li></ul>",
+   "<p>Programda saatler Türkiye saatiyle verilmiştir. Kulüp adlarında sponsor ekleri kısaltılarak yazılmıştır.</p>",
+   "<h2>Hangi maçlar öne çıkıyor?</h2>",
+   "<p>Kurada köklü kulüpleri karşı karşıya getiren eşleşmeler de çıktı. 23 Aralık'taki <b>Sivasspor - Samsunspor</b>, <b>Erzurumspor FK - Antalyaspor</b>, <b>Fatih Karagümrük - Çaykur Rizespor</b> ve <b>Bandırmaspor - Gençlerbirliği</b> maçları ile 24 Aralık'taki <b>Ankara Keçiörengücü - Kocaelispor</b> karşılaşması, iki profesyonel kulübün aynı eşleşmede karşılaştığı maçlar arasında. Bu eşleşmelerde iki takımdan biri kupaya bu turda veda edecek.</p>",
+   "<p>İstanbul'un üç büyük kulübü ile Trabzonspor'un maçları, her günün akşam saatlerine yerleştirildi. Galatasaray, Şampiyonlar Ligi'ndeki son maçında Atina'da AEK ile 3-3 berabere kalmıştı; maçın ayrıntıları için <a href=\"/haberler/aek-galatasaray-mac-sonucu-3-3.html\">AEK-Galatasaray maç sonucu haberimize</a> bakabilirsiniz.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Yayın bilgisi</b> TFF'nin açıkladığı programda maçların hangi kanaldan yayımlanacağına dair bilgi yer almıyor. Yayın planı, maç haftası yaklaştığında yayıncı kuruluş tarafından duyurulacak.</p></div>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Fenerbahçe'nin kupa maçı ne zaman?</b> Fenerbahçe, 22 Aralık Salı saat 20.30'da Erzincan Futbol Yatırımları ile karşılaşacak.</p>",
+   "<p><b>Galatasaray kupada kiminle oynayacak?</b> Galatasaray, 23 Aralık Çarşamba saat 20.30'da Muşspor ile karşılaşacak.</p>",
+   "<p><b>Beşiktaş ve Trabzonspor'un rakibi kim?</b> 24 Aralık Perşembe günü Trabzonspor saat 19.00'da Sebatspor ile, Beşiktaş saat 20.30'da Eskişehirspor ile karşılaşacak.</p>"
+  ]
+ },
+ {
+  "slug": "asgari-ucret-2027-ilk-toplanti-turk-is-katilmadi",
+  "baslik": "2027 asgari ücret ilk toplantısı yapıldı: TÜRK-İŞ masaya oturmadı",
+  "tarih": "9 Aralık 2026",
+  "iso": "2026-12-09",
+  "saat": "12.48",
+  "kategori": "Ekonomi",
+  "gorsel": "asgari-ucret-2027-ilk-toplanti-turk-is-katilmadi-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Kış sabahı karlı tepelere bakan geniş pencereli bir toplantı salonunda uzun ahşap masa, masada boş isimlikler, lacivert dosyalar ve su bardakları, yanında boş lacivert koltuklar",
+  "aciklama": "Asgari Ücret Tespit Komisyonu 2027 için ilk kez toplandı; işçi tarafını temsil eden TÜRK-İŞ toplantıya katılmadı.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "one_cikan": true,
+  "ozet": "2027 asgari ücreti için ilk toplantı 9 Aralık'ta hükümet ve işveren heyetleriyle yapıldı. TÜRK-İŞ katılmadı, net 46 bin lira talep etti. Rakam konuşulmadı.",
+  "kaynak": "NTV (9 Aralık 2026, TÜRK-İŞ'in katılmama kararı ve Ergün Atalay'ın açıklaması); CNBC-e / Anadolu Ajansı (9 Aralık 2026, Bakan Vedat Işıkhan'ın açıklamaları ve toplantı saati); TGRT Haber (9 Aralık 2026, komisyonun yapısı, karar usulü ve mevcut asgari ücret); Milliyet Uzmanpara (9 Aralık 2026); Anadolu Ajansı (2 Aralık 2026, toplantı daveti)",
+  "kaynaklar": [
+   {
+    "ad": "NTV: TÜRK-İŞ asgari ücret talebini açıkladı, \"Toplantıya katılmayacağız\"",
+    "url": "https://ntv.com.tr/ntvpara/turk-is-asgari-ucret-talebini-acikladi-toplantiya-katilmayacagiz-1754637"
+   },
+   {
+    "ad": "CNBC-e (AA): Asgari ücrette ilk toplantı tamamlandı, Işıkhan'dan TÜRK-İŞ'i ziyaret vurgusu",
+    "url": "https://www.cnbce.com/haberler/asgari-ucrette-ilk-toplanti-tamamlandi-isikhandan-turk-isi-ziyaret-vurgusu-h43606"
+   },
+   {
+    "ad": "TGRT Haber: Asgari ücret pazarlığı başladı",
+    "url": "https://www.tgrthaber.com/ekonomi/asgari-ucret-tespit-komisyonu-bugun-saat-1030da-toplaniyor-turk-is-kararini-verdi-3376065"
+   },
+   {
+    "ad": "Milliyet Uzmanpara: TÜRK-İŞ Asgari Ücret Tespit Komisyonu'na katılmıyor",
+    "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/son-dakika-turk-is-asgari-ucret-komisyonuna-katilmiyor-7717798"
+   },
+   {
+    "ad": "Anadolu Ajansı: Asgari Ücret Tespit Komisyonu ilk toplantısını 9 Aralık'ta yapacak",
+    "url": "https://www.aa.com.tr/tr/gundem/asgari-ucret-tespit-komisyonu-ilk-toplantisini-9-aralikta-yapacak/4144854"
+   }
+  ],
+  "govde": [
+   "<p>2027'de geçerli olacak asgari ücreti belirleyecek <b>Asgari Ücret Tespit Komisyonu</b>, ilk toplantısını bugün saat <b>10.30</b>'da Ankara'da Çalışma ve Sosyal Güvenlik Bakanlığı'nda yaptı. Daha önce 11.00 olarak duyurulan toplantıya hükümet ve işveren heyetleri katıldı; işçi tarafını temsil eden <b>TÜRK-İŞ</b> ise geçen yıl olduğu gibi masaya oturmadı. İlk görüşmede bir ücret rakamı konuşulmadı, ikinci toplantının tarihi de henüz açıklanmadı.</p>",
+   "<div class=\"hb-rakam\"><div><b>28.075,50 TL</b><span>2026 net asgari ücret</span></div><div><b>33.030 TL</b><span>2026 brüt asgari ücret</span></div><div><b>46.000 TL</b><span>TÜRK-İŞ'in 2027 net talebi</span></div><div><b>1 Ocak 2027</b><span>yeni ücretin yürürlüğe gireceği tarih</span></div></div>",
+   "<h2>TÜRK-İŞ neden toplantıya katılmadı?</h2>",
+   "<p>TÜRK-İŞ, bu sabah topladığı Başkanlar Kurulu'nda komisyona katılmama kararı aldı. Konfederasyon, işçi kesiminin karar sürecinde yeterli söz hakkı olmadığını ve komisyonun yapısının değiştirilmesi gerektiğini savunuyor; geçen yıl da aynı gerekçeyle toplantılara katılmamıştı. TÜRK-İŞ Genel Başkanı Ergün Atalay, NTV'nin aktardığı açıklamasında kararlarının değişmediğini söyledi:</p>",
+   "<blockquote class=\"hb-alinti\"><p>Bu yapı değişmediği müddetçe katılmayacağımızı söylemiştik, bugün de aynı noktadayız.</p><cite>Ergün Atalay, TÜRK-İŞ Genel Başkanı</cite></blockquote>",
+   "<p>TÜRK-İŞ masaya oturmasa da taleplerini Bakanlığa iletti. Atalay'ın açıkladığı talep, 2027 için <b>net 46 bin lira</b> asgari ücret ve yıl içindeki enflasyon kaybının <b>temmuz ayında</b> telafi edilmesi. 46 bin liralık talep, bugünkü net asgari ücrete göre yaklaşık yüzde 64'lük bir artış anlamına geliyor.</p>",
+   "<h2>Bakan Işıkhan ne dedi?</h2>",
+   "<p>Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan, Anadolu Ajansı'nın aktardığı açıklamalarında çalışanların satın alma gücünü ve refahını korumayı önemsediklerini söyledi. Işıkhan, toplantının ardından Bakanlıkta TÜRK-İŞ Genel Başkan Yardımcıları Ramazan Ağar ve İrfan Kabaloğlu ile görüştü ve işçi tarafının taleplerini komisyona taşıyacağını belirtti: \"Konfederasyonlarımızı ziyaret edeceğiz. Teklifleri kendilerinden dinleyip komisyona ileteceğim.\" Gazetecilerin rakam sorusuna ise \"Rakam yok\" yanıtını verdi.</p>",
+   "<p>Işıkhan, net asgari ücretin 2002'de 184 lira olduğunu, 2026'da 28 bin 75 liraya çıktığını hatırlattı ve işverene verilen asgari ücret desteğinin bu yıl da süreceğini açıkladı. 2026'da bu destek aylık <b>1.270 lira</b> olarak uygulanıyor. İşveren tarafını temsil eden TİSK'ten ise ilk toplantıda somut bir zam teklifi gelmedi.</p>",
+   "<h2>Komisyon nasıl karar veriyor?</h2>",
+   "<p>Asgari Ücret Tespit Komisyonu işçi, işveren ve hükümetten beşer temsilci olmak üzere <b>15 üyeden</b> oluşuyor. Komisyon en az 10 üyeyle toplanıyor ve kararlarını oy çokluğuyla alıyor; oyların eşit çıkması hâlinde komisyon başkanının bulunduğu taraf çoğunluğu sağlamış sayılıyor. Bu nedenle TÜRK-İŞ'in katılmaması, hükümet ve işveren temsilcilerinin karar almasını engellemiyor. Bakanlık da toplantı takvimini mevzuata uygun şekilde sürdüreceğini açıkladı.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Resmî bilgi ve beklenti ayrımı</b> Bugünkü toplantıda bir ücret önerisi ya da karar açıklanmadı. Bazı yayın organlarında yer alan zam oranı senaryoları yalnızca hesaplamadır; 2027 asgari ücretinin ne kadar olacağı komisyonun kararıyla belli olacak.</p></div>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>2027 asgari ücreti ne zaman açıklanacak?</b> Kesin bir tarih yok. Komisyon ikinci toplantının tarihini henüz duyurmadı. Yeni ücret 1 Ocak 2027'den itibaren geçerli olacak.</p>",
+   "<p><b>Şu anki asgari ücret ne kadar?</b> 2026 için brüt 33.030 lira, net 28.075,50 lira. Bu tutar 2025'teki net 22.104 liraya göre yüzde 27 artışla belirlenmişti.</p>",
+   "<p><b>TÜRK-İŞ katılmazsa karar çıkar mı?</b> Evet. Komisyon en az 10 üyeyle toplanabildiği için hükümet ve işveren temsilcileri oy çokluğuyla karar alabiliyor.</p>",
+   "<p>Komisyonun bu yılki takvimini ilk kez duyurduğumuz habere <a href=\"/haberler/asgari-ucret-komisyonu-9-aralik-toplaniyor.html\">buradan</a>, yarın açıklanacak Merkez Bankası faiz kararına ilişkin ayrıntılara <a href=\"/haberler/tcmb-faiz-karari-aralik-2026-ne-zaman.html\">buradan</a> ulaşabilirsiniz.</p>"
+  ]
+ },
+ {
+  "slug": "anayasa-mahkemesi-yeni-baskani-muhterem-ince",
+  "baslik": "Anayasa Mahkemesi'nin yeni başkanı Muhterem İnce oldu: 9 oyla seçildi",
+  "tarih": "9 Aralık 2026",
+  "iso": "2026-12-09",
+  "saat": "12.48",
+  "kategori": "Türkiye Gündemi",
+  "gorsel": "havuz/turkiye-gundemi-1.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Kış güneşinin yüksek pencerelerden süzüldüğü, cilalı mermer zeminli uzun bir kamu binası koridoru; sağda koyu ahşap kapılar, duvar lambaları ve lacivert bekleme bankları",
+  "aciklama": "Anayasa Mahkemesi Genel Kurulu, Muhterem İnce'yi dört yıl süreyle Mahkeme Başkanı seçti.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "ozet": "Anayasa Mahkemesi Genel Kurulu bugün Muhterem İnce'yi 9 oyla dört yıllığına başkan seçti. Kadir Özkaya'nın üyelik süresi 22 Aralık'ta doluyor.",
+  "kaynak": "Anayasa Mahkemesi resmî internet sitesi (Muhterem İnce üye özgeçmişi); NTV (9 Aralık 2026, seçim sonucu, özgeçmiş ve İnce'nin ilk mesajı); Sabah (9 Aralık 2026, oylama saati ve Kadir Özkaya'nın görev süresi); Cumhuriyet (9 Aralık 2026, oy dağılımı ve salt çoğunluk şartı)",
+  "kaynaklar": [
+   {
+    "ad": "Anayasa Mahkemesi: Muhterem İnce (üye özgeçmişi)",
+    "url": "https://www.anayasa.gov.tr/en/justices/justices/muhterem-ince"
+   },
+   {
+    "ad": "NTV: Anayasa Mahkemesi'nin yeni başkanı belli oldu, Muhterem İnce'den ilk mesaj",
+    "url": "https://www.ntv.com.tr/turkiye/anayasa-mahkemesinin-yeni-baskani-belli-oldu-muhterem-inceden-ilk-mesaj-1754602"
+   },
+   {
+    "ad": "Sabah: Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
+    "url": "https://www.sabah.com.tr/gundem/2026/12/09/son-dakika-anayasa-mahkemesi-baskanligina-muhterem-ince-secildi"
+   },
+   {
+    "ad": "Cumhuriyet: Anayasa Mahkemesi'nin yeni başkanı Muhterem İnce oldu",
+    "url": "https://www.cumhuriyet.com.tr/turkiye/son-dakika-anayasa-mahkemesi-nin-yeni-baskani-muhterem-ince-oldu-2563343"
+   }
+  ],
+  "govde": [
+   "<p>Anayasa Mahkemesi (AYM) Genel Kurulu, bugün yaptığı gizli oylamayla Mahkeme üyesi <b>Muhterem İnce</b>'yi dört yıl süreyle Anayasa Mahkemesi Başkanı seçti. Saat 10.00'da başlayan oylamada 15 üyenin tamamı oy kullandı. İnce <b>9 oy</b> alarak seçim için gereken salt çoğunluğu sağladı. Seçim, mevcut Başkan <b>Kadir Özkaya</b>'nın 12 yıllık üyelik süresinin <b>22 Aralık 2026</b>'da dolması nedeniyle yapıldı.</p>",
+   "<div class=\"hb-rakam\"><div><b>9</b><span>Muhterem İnce'nin aldığı oy</span></div><div><b>8</b><span>seçilmek için gereken en az oy</span></div><div><b>4 yıl</b><span>başkanlık görev süresi</span></div><div><b>22 Aralık</b><span>Kadir Özkaya'nın üyeliğinin sona ereceği tarih</span></div></div>",
+   "<h2>Oylama nasıl sonuçlandı?</h2>",
+   "<p>Genel Kurul'daki oylamada iki üye öne çıktı. Muhterem İnce 9 oy alırken diğer aday <b>Yusuf Şevki Hakyemez</b> 3 oyda kaldı; 3 oy ise geçersiz sayıldı. Mahkeme 15 üyeden oluştuğu için başkan seçilebilmek için en az 8 oy gerekiyor. İnce bu eşiği aşarak seçildi.</p>",
+   "<p>Görev süresi dolmak üzere olan Kadir Özkaya, üyeliğinin sona ermesi nedeniyle aday olamadı; ancak görevi sürdüğü için oylamaya katıldı. Özkaya, 2014'te AYM üyeliğine seçilmiş, 2024'ten bu yana da Mahkeme'nin başkanlığını yürütüyordu. Başkanlık görevinin İnce'ye hangi gün devredileceğine ilişkin ayrıntı, bugünkü açıklamalarda yer almadı.</p>",
+   "<h2>Muhterem İnce kimdir?</h2>",
+   "<p>Anayasa Mahkemesi'nin resmî internet sitesindeki özgeçmişe göre Muhterem İnce, 1 Ocak 1971'de Çanakkale'de doğdu. İlk ve orta öğrenimini Balıkesir'in Edremit ilçesinde tamamladı. 1993'te İstanbul Üniversitesi Siyasal Bilgiler Fakültesi'nden mezun oldu, 2000'de Kırıkkale Üniversitesi Sosyal Bilimler Enstitüsü'nde yüksek lisansını bitirdi.</p>",
+   "<ul><li>1997-2009 yılları arasında Sulakyurt, Samsat, Narman ve Eceabat'ta kaymakam olarak çalıştı.</li><li>İçişleri Bakanlığı'nda eğitim dairesi başkanlığı ve Personel Genel Müdürlüğü görevlerinde bulundu.</li><li>2016'da Artvin Valisi oldu; aynı yıl İçişleri Bakanlığı Müsteşarlığına getirildi.</li><li>8 Ağustos 2018'de İçişleri Bakan Yardımcısı olarak atandı.</li><li>29 Haziran 2022'de TBMM tarafından Sayıştay üyeliğine, 5 Ekim 2022'de ise Anayasa Mahkemesi üyeliğine seçildi; 17 Ekim 2022'de AYM'de göreve başladı.</li></ul>",
+   "<h2>İnce'nin ilk mesajı</h2>",
+   "<p>İnce, seçimin ardından sosyal medya hesabından yaptığı paylaşımda şunları yazdı:</p>",
+   "<blockquote class=\"hb-alinti\"><p>Üyelerimizin teveccühleri ile Anayasa Mahkemesi Başkanı olarak seçilmiş bulunuyorum. Hukuk ve adalet yolculuğumun bu safhasında Allah'tan yardım ve kolaylık dilerim.</p><cite>Muhterem İnce</cite></blockquote>",
+   "<div class=\"kutu-bilgi\"><p><b>AYM başkanı nasıl seçilir?</b> Anayasa Mahkemesi, başkanını kendi üyeleri arasından, gizli oyla ve üye tam sayısının salt çoğunluğuyla dört yıl için seçer. Süresi biten başkan, üyelik süresi ve yaş sınırı elverdiği ölçüde yeniden seçilebilir. Üyeler ise on iki yıllık bir süre için görev yapar.</p></div>",
+   "<h2>Anayasa Mahkemesi ne iş yapar?</h2>",
+   "<p>Anayasa Mahkemesi, kanunların ve Cumhurbaşkanlığı kararnamelerinin Anayasa'ya uygunluğunu denetleyen yüksek mahkemedir. Vatandaşların temel hak ve özgürlüklerinin ihlal edildiği iddiasıyla yaptığı bireysel başvuruları inceler, siyasi partilerle ilgili davalara bakar ve Yüce Divan sıfatıyla belirli üst düzey görevlileri yargılar. Mahkeme başkanı, Genel Kurul'a başkanlık eder ve Mahkeme'yi temsil eder.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Anayasa Mahkemesi'nin yeni başkanı kim?</b> Muhterem İnce. AYM Genel Kurulu onu 9 Aralık 2026'da dört yıllığına seçti.</p>",
+   "<p><b>Kadir Özkaya neden aday olmadı?</b> Özkaya'nın 12 yıllık üyelik süresi 22 Aralık 2026'da doluyor. Süresi dolan üye yeniden başkan adayı olamıyor.</p>",
+   "<p><b>İnce kaç oy aldı?</b> 15 üyenin katıldığı oylamada 9 oy aldı. Diğer aday Yusuf Şevki Hakyemez 3 oy aldı, 3 oy geçersiz sayıldı.</p>",
+   "<p>Türkiye gündemindeki diğer gelişmeleri <a href=\"/haberler/?kategori=turkiye-gundemi\">Türkiye Gündemi</a> sayfamızdan takip edebilirsiniz.</p>"
+  ]
+ },
+ {
+  "slug": "9-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
+  "baslik": "9 Aralık okullar tatil mi? 6 ilde kar tatili, Elazığ'da karar yok",
+  "tarih": "9 Aralık 2026",
+  "iso": "2026-12-09",
+  "saat": "07.56",
+  "kategori": "Eğitim",
+  "gorsel": "9-aralik-okullar-tatil-mi-kar-tatili-olan-iller-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Karla kaplı boş bir okul bahçesi ve arkasında ışıkları sönük iki katlı okul binası; ön planda karlı demir bahçe kapısı, alçak duvarın üzerinde lacivert bir atkı ve küçük çizmeler, arkada karlı dağlar",
+  "aciklama": "Kar ve buzlanma nedeniyle 9 Aralık Çarşamba günü 6 ilde il genelinde, çok sayıda ilde ise bazı ilçelerde ya da yalnızca taşımalı eğitimde okullar tatil edildi.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "one_cikan": true,
+  "son_dakika": true,
+  "ozet": "9 Aralık Çarşamba Ağrı, Aksaray, Ardahan, Bitlis, Kars ve Van'da okullar tatil. Elazığ Valiliği tatil kararı almadı, sahte paylaşımlara karşı uyardı.",
+  "kaynak": "Valiliklerin 8-9 Aralık 2026 açıklamaları (Anadolu Ajansı aktarımıyla TRT Haber ve Memurlar.net); Demirören Haber Ajansı 9 Aralık kar tatili derlemesi; Akşam 9 Aralık listesi; Elazığ Valiliği İl Basın ve Halkla İlişkiler Müdürlüğü'nün 8 Aralık açıklaması (Gazete Memur, Ayışığı Gazetesi ve Haberler.com aktarımıyla)",
+  "kaynaklar": [
+   {
+    "ad": "TRT Haber (AA): Birçok ilde eğitime kar engeli",
+    "url": "https://www.trthaber.com/haber/turkiye/bircok-ilde-egitime-kar-engeli-965889.html"
+   },
+   {
+    "ad": "DHA: Bazı il ve ilçelerde eğitime kar engeli",
+    "url": "https://www.dha.com.tr/gundem/egitime-kar-engeli-2997106"
+   },
+   {
+    "ad": "Memurlar.net: Yedi ilde yarın okullar tatil edildi",
+    "url": "https://www.memurlar.net/haber/1186586/yedi-ilde-yarin-okullar-tatil-edildi.html"
+   },
+   {
+    "ad": "Akşam: 9 Aralık Çarşamba kar tatili olan il ve ilçeler",
+    "url": "https://aksam.com.tr/pusula/9-aralik-carsamba-kar-tatili-olan-il-ve-ilceler-bugun-okullar-tatil-mi/haber-1720871"
+   },
+   {
+    "ad": "Gazete Memur: Elazığ'da 9 Aralık'ta okullar tatil değil, valilik yalanladı",
+    "url": "https://gazetememur.com/egitim/elazigdaki-tatil-paylasimi-sahte-cikti-valilikten-9-aralik-uyarisi,XzCc3CpyY0ClHMjWEXiJ_Q"
+   },
+   {
+    "ad": "Ayışığı Gazetesi: \"9 Aralık'ta okullar tatil\" paylaşımı, Elazığ Valiliği ne dedi?",
+    "url": "https://ayisigigazetesi.com/haber/9-aralikta-okullar-tatil-paylasimi-yayildi-elazig-valiligi-ne-dedi-7044"
+   },
+   {
+    "ad": "Haberler.com: Elazığ'da 9 Aralık Çarşamba okullar tatil mi?",
+    "url": "https://www.haberler.com/haber/elazig-okullar-tatil-mi-9-aralik-carsamba-yarin-20505073-haberi/"
+   }
+  ],
+  "govde": [
+   "<p>Doğu Anadolu ve Karadeniz'de etkisini sürdüren kar yağışı ve buzlanma nedeniyle valilikler salı akşamı ve gece boyunca yeni kararlar açıkladı. Anadolu Ajansı'nın gece 02.40'ta güncellenen derlemesine göre <b>9 Aralık 2026 Çarşamba</b> günü <b>Ağrı, Aksaray, Ardahan, Bitlis, Kars ve Van</b>'da il genelinde eğitime bir gün ara verildi. <b>Elazığ'da</b> ise valilik bugün için tatil kararı almadı; sosyal medyada yayılan \"okullar tatil\" paylaşımlarının gerçeği yansıtmadığını duyurdu.</p>",
+   "<div class=\"hb-rakam\"><div><b>6</b><span>il genelinde eğitime ara verilen il</span></div><div><b>4</b><span>yalnızca taşımalı eğitimin il genelinde durduğu il</span></div><div><b>1 gün</b><span>tatil süresi: 9 Aralık Çarşamba</span></div><div><b>3. gün</b><span>Erzurum merkezde üst üste tatil</span></div></div>",
+   "<h2>Hangi illerde okullar il genelinde tatil?</h2>",
+   "<p>Valilik kararlarına göre <b>Ağrı, Aksaray, Ardahan, Bitlis, Kars ve Van</b>'da resmî ve özel bütün okullar bugün kapalı. Kararlar ilden ile küçük farklarla anaokullarını, özel eğitim ve rehabilitasyon merkezlerini, halk eğitim merkezlerini ve Kur'an kurslarını da kapsıyor. Ardahan'da tatil üst üste ikinci güne uzadı ve Ardahan Üniversitesi'nde de eğitime ara verildi. Aksaray Valiliği kararı yollardaki buzlanma ve ulaşım aksaklıklarına dayandırdı.</p>",
+   "<p><b>Erzurum</b>'da merkez ilçeler <b>Aziziye, Palandöken ve Yakutiye</b>'de okullar üst üste üçüncü gün kapalı; diğer ilçelerin durumunu kaymakamlıklar belirliyor. <b>Şırnak</b>'ta merkez ile Beytüşşebap ve Uludere'de eğitime ara verildi. <b>Karabük, Gümüşhane, Düzce ve Artvin</b>'de ise il genelinde yalnızca taşımalı eğitim durduruldu; Gümüşhane'nin Kürtün, Düzce'nin Yığılca ve Artvin'in Murgul ilçelerinde bütün okullar kapalı.</p>",
+   "<h2>Hangi illerde yalnızca bazı ilçeler tatil?</h2>",
+   "<ul>",
+   "<li><b>Ordu:</b> Akkuş, Aybastı, Çamaş, Çatalpınar, Çaybaşı, Gölköy, Gürgentepe, İkizce, Kabadüz, Kabataş, Korgan, Kumru, Mesudiye, Perşembe ve Ulubey'de bütün okullar; Altınordu, Fatsa ve Ünye'de bazı okullar.</li>",
+   "<li><b>Samsun:</b> Bafra, Terme, 19 Mayıs, Salıpazarı, Alaçam, Ayvacık, Asarcık ve Yakakent'te bütün okullar; Atakum, Canik, Vezirköprü, Çarşamba ve bazı ilçelerde taşımalı eğitim.</li>",
+   "<li><b>Kastamonu:</b> Küre, Şenpazar, Ağlı, Azdavay, İnebolu ve Pınarbaşı'nda bütün okullar; Doğanyurt'ta taşımalı eğitim.</li>",
+   "<li><b>Sinop:</b> Merkez, Ayancık, Dikmen, Gerze, Türkeli ve Erfelek.</li>",
+   "<li><b>Giresun:</b> Çanakçı, Doğankent, Eynesil, Görele, Güce ve Tirebolu'da bütün okullar; bazı ilçelerde köy ve belde okulları.</li>",
+   "<li><b>Trabzon:</b> Tonya, Şalpazarı, Düzköy, Çarşıbaşı ve Çaykara.</li>",
+   "<li><b>Rize:</b> Güneysu, Kalkandere, İkizdere ve Çamlıhemşin'de bütün okullar; Çayeli, Ardeşen ve Fındıklı'da taşımalı eğitim.</li>",
+   "<li><b>Siirt:</b> Eruh, Pervari ve Tillo'da bütün okullar; Baykan ve Şirvan'da taşımalı eğitim.</li>",
+   "<li><b>Diğer kararlar:</b> Kahramanmaraş'ta Göksun, Erzincan'da Tercan, Bolu'da Gerede, Konya'da Hadim, Ereğli ve Halkapınar; Malatya'da Arguvan, Arapgir ve Kuluncak ile Hakkari'de Şemdinli ve Yüksekova'da taşımalı eğitim; Muş'ta Malazgirt ve Bulanık'ta taşımalı eğitim ve köy okulları; Sakarya'da Hendek, Akyazı ve Karasu'nun bazı mahallelerinde taşımalı eğitim.</li>",
+   "</ul>",
+   "<h2>Elazığ'da okullar tatil mi?</h2>",
+   "<p>Hayır, valilik bugün için tatil kararı açıklamadı. Elazığ Valiliği İl Basın ve Halkla İlişkiler Müdürlüğü salı akşamı yaptığı açıklamada, bazı sosyal medya hesaplarının valiliğin önceki basın duyurusunu değiştirerek 9 Aralık'ta il merkezinde okulların tatil olduğunu iddia ettiğini, ancak böyle bir kararın bulunmadığını bildirdi. Valilik, il merkezinde eğitime yalnızca <a href=\"/haberler/8-aralik-okullar-tatil-mi-kar-tatili-olan-iller.html\">8 Aralık Salı günü</a> bir gün ara verildiğini hatırlattı ve veli ile öğrencilerden yalnızca valiliğin resmî internet sitesi ile kurumsal sosyal medya hesaplarını esas almalarını istedi.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Fırat Üniversitesi'nde ders var mı?</b> Haberin yayımlandığı saatte Fırat Üniversitesi'nin kar nedeniyle ders iptali ya da uzaktan eğitim kararı haberlere yansımadı. Kesin bilgi için üniversitenin ve fakültenizin resmî duyurularını takip edin.</p></div>",
+   "<h2>Kamu personeline idari izin var mı?</h2>",
+   "<p>Okulların kapandığı illerin çoğunda valilikler bazı kamu çalışanlarını da bir gün idari izinli saydı. Kapsam genellikle hamile, engelli ve ağır kronik hastalığı olan personel ile kreşe, anaokuluna ya da ilkokula giden çocuğu olan kadın personeli içeriyor. Erzurum'da 10 yaşına kadar çocuğu olan, Van ve Bitlis'te 0-6 yaş arası çocuğu olan anneler izinli sayıldı; Aksaray gazileri de kapsama aldı. Sağlık, güvenlik ve 24 saat hizmet veren birimlerde durumu birim amirleri belirliyor. Ağrı'da ayrıca motosiklet ve motokuryelerin trafiğe çıkışı 10 Aralık sabah 08.00'e kadar yasaklandı.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>9 Aralık Çarşamba hangi illerde okullar tamamen tatil?</b> Ağrı, Aksaray, Ardahan, Bitlis, Kars ve Van'da. Erzurum'da merkez ilçeler, Şırnak'ta merkez, Beytüşşebap ve Uludere de tatil.</p>",
+   "<p><b>Elazığ'da bugün okul var mı?</b> Valilik 9 Aralık için tatil kararı almadı; okullar açık. Yeni bir karar olursa valiliğin resmî hesaplarından duyurulacak.</p>",
+   "<p><b>Kar tatili telafi edilecek mi?</b> Telafi programını il millî eğitim müdürlükleri belirler; ilinizdeki duyuruyu takip edin.</p>",
+   "<p><b>Bu liste kesin mi?</b> Liste, yayın saatine kadar açıklanmış valilik ve kaymakamlık kararlarına dayanıyor. Sabah saatlerinde yeni ilçe kararları gelebilir; bulunduğunuz yerin valilik ve kaymakamlık hesaplarını kontrol edin.</p>"
+  ]
+ },
+ {
+  "slug": "aek-galatasaray-mac-sonucu-3-3",
+  "baslik": "AEK-Galatasaray maç sonucu: 3-3, Barış Alper'in iki golü yetmedi",
+  "tarih": "9 Aralık 2026",
+  "iso": "2026-12-09",
+  "saat": "07.56",
+  "kategori": "Spor",
+  "gorsel": "havuz/spor-1.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Gün batımında boş bir stadyumda orta saha çizgisinin üzerinde duran beyaz futbol topu, arkada lacivert koltuklu tribünler ve yanan projektörler",
+  "aciklama": "Galatasaray, Şampiyonlar Ligi'nin 6. haftasında Atina'da AEK ile 3-3 berabere kaldı ve puanını 10'a çıkardı.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "ozet": "Galatasaray, Şampiyonlar Ligi'nde AEK deplasmanında 3-2 öndeyken 90+2'de gol yedi, maç 3-3 bitti. Sarı-kırmızılılar 10 puana yükseldi.",
+  "kaynak": "ESPN maç merkezi (AEK Athens 3-3 Galatasaray, 8 Aralık 2026); Cumhuriyet ve ANKA Haber Ajansı maç raporları (8-9 Aralık 2026); Takvim Şampiyonlar Ligi puan durumu; Fotomaç ve Milliyet fikstür bilgileri; Ajansspor",
+  "kaynaklar": [
+   {
+    "ad": "ESPN: AEK Athens 3-3 Galatasaray maç merkezi",
+    "url": "https://www.espn.com/soccer/match/_/gameId/401915289/galatasaray-aek-athens"
+   },
+   {
+    "ad": "Cumhuriyet: Galatasaray Atina'da 90+2'de yıkıldı",
+    "url": "https://www.cumhuriyet.com.tr/spor/galatasaray-atina-da-90-2-de-yikildi-aek-3-3-galatasaray-2563184"
+   },
+   {
+    "ad": "ANKA: Galatasaray Şampiyonlar Ligi'nde AEK ile 3-3 berabere kaldı",
+    "url": "https://ankahaber.net/haber/galatasaray-sampiyonlar-ligi-nde-aek-ile-3-3-berabere-kaldi-0b69c4e1"
+   },
+   {
+    "ad": "Takvim: Şampiyonlar Ligi puan durumu (6. hafta)",
+    "url": "https://www.takvim.com.tr/galeri/spor/sampiyonlar-ligi-puan-durumu-6-hafta"
+   },
+   {
+    "ad": "Fotomaç: Galatasaray'ın Şampiyonlar Ligi'nde kalan maçları",
+    "url": "https://www.fotomac.com.tr/galatasaray/2026/11/24/galatasaray-ilk-8-askina-iste-cimbomun-devler-liginde-kalan-maclari"
+   },
+   {
+    "ad": "Milliyet: LASK Linz-Fenerbahçe maçı ne zaman, hangi kanalda?",
+    "url": "https://www.milliyet.com.tr/galeri/lask-linz-fenerbahce-sampiyonlar-ligi-maci-ne-zaman-saat-kacta-hangi-kanalda-sampiyonlar-ligi-fenerbahce-kalan-maclari-ve-puan-7716207"
+   },
+   {
+    "ad": "Ajansspor: LASK-Fenerbahçe maçı ne zaman, hangi kanalda?",
+    "url": "https://ajansspor.com/haber/lask-fenerbahce-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740300"
+   }
+  ],
+  "govde": [
+   "<p>Galatasaray, UEFA Şampiyonlar Ligi lig aşamasının 6. maçında dün akşam Atina'da AEK ile <b>3-3</b> berabere kaldı. İlk yarısı 1-1 biten karşılaşmada <b>Barış Alper Yılmaz</b>'ın iki golüyle 3-2 öne geçen sarı-kırmızılılar, uzatmanın ikinci dakikasında Zini'nin golüyle galibiyeti kaçırdı. Bu sonuçla Galatasaray'ın puanı <b>10</b>'a yükseldi.</p>",
+   "<div class=\"hb-rakam\"><div><b>3-3</b><span>maç sonucu (ilk yarı 1-1)</span></div><div><b>10</b><span>Galatasaray'ın 6 maçtaki puanı</span></div><div><b>90+2</b><span>AEK'nin beraberlik golünün dakikası</span></div><div><b>2</b><span>lig aşamasında kalan maç</span></div></div>",
+   "<h2>AEK-Galatasaray maçının golleri</h2>",
+   "<p>Maçın ilk golü 25. dakikada geldi: Davinson Sánchez'in yaptığı faulün ardından verilen penaltıyı <b>Luka Jović</b> gole çevirdi. Galatasaray ilk yarının bitimine dört dakika kala <b>Lucas Torreira</b>'nın golüyle eşitliği yakaladı. Hem Torreira'nın hem de Jović'in ilk yarıda attığı birer gol ofsayt gerekçesiyle geçersiz sayıldı.</p>",
+   "<p>İkinci yarıya hızlı başlayan Galatasaray, 49. dakikada Barış Alper Yılmaz'ın golüyle ilk kez öne geçti. AEK 66. dakikada <b>Zini</b> ile skoru eşitledi; Barış Alper ise üç dakika sonra ikinci golünü atarak skoru 3-2'ye taşıdı. Sarı-kırmızılıların üç puana çok yaklaştığı maçta Zini, 90+2'de bir kez daha sahneye çıktı ve skoru 3-3'e getirdi. Karşılaşmanın son anlarında AEK'den Lazaros Rota ve Galatasaray'dan Barış Alper Yılmaz kırmızı kart gördü.</p>",
+   "<ul><li><b>25'</b> Luka Jović (penaltı): 1-0 AEK</li><li><b>41'</b> Lucas Torreira: 1-1</li><li><b>49'</b> Barış Alper Yılmaz: 1-2</li><li><b>66'</b> Zini: 2-2</li><li><b>69'</b> Barış Alper Yılmaz: 2-3</li><li><b>90+2'</b> Zini: 3-3</li></ul>",
+   "<h2>Galatasaray puan durumunda kaçıncı?</h2>",
+   "<p>Salı akşamı oynanan maçların ardından Galatasaray, 6 maçta 3 galibiyet, 1 beraberlik ve 2 yenilgiyle topladığı 10 puan ve 12 attığı, 12 yediği golle <b>12. sırada</b> bulunuyor. AEK ise 4 puanda kaldı. Haftanın kalan maçları bu akşam oynanacağı için sıralama değişebilir. Lig aşamasını ilk 8'de bitiren takımlar doğrudan son 16 turuna yükseliyor; Galatasaray salı akşamı itibarıyla ilk 8'in son basamağındaki takımların 1 puan gerisinde.</p>",
+   "<p>Lig aşamasını 9 ile 24. sıralar arasında tamamlayan takımlar ise son 16 turuna çıkmak için iki maçlı play-off oynuyor. Bu tabloda Galatasaray'ın kalan iki maçta alacağı sonuçlar, doğrudan son 16 ile play-off turu arasındaki farkı belirleyecek. Son dakikalarda gördüğü kırmızı kart nedeniyle UEFA Disiplin Kurulu'nun vereceği karar da Barış Alper Yılmaz'ın Feyenoord maçında forma giyip giyemeyeceğini netleştirecek.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Kalan maçlar</b> Galatasaray, lig aşamasının 7. maçında <b>19 Ocak 2027</b>'de RAMS Park'ta Feyenoord'u ağırlayacak, son maçta ise <b>27 Ocak 2027</b>'de Paris Saint-Germain'e konuk olacak. Süper Lig'deki sıradaki maç 12 Aralık Cumartesi Eyüpspor deplasmanında.</p></div>",
+   "<p>Maçtan önceki yayın bilgileri ve iki takımın durumu için <a href=\"/haberler/aek-galatasaray-maci-saat-kacta-hangi-kanalda.html\">AEK-Galatasaray maç öncesi haberimize</a> bakabilirsiniz.</p>",
+   "<h2>Fenerbahçe bu akşam LASK deplasmanında</h2>",
+   "<p>Şampiyonlar Ligi'nde haftanın ikinci Türk temsilcisi Fenerbahçe, bu akşam Avusturya'da LASK Linz'e konuk olacak. Karşılaşma Türkiye saatiyle <b>23.00</b>'te başlayacak ve <b>TRT 1</b>'den şifresiz yayımlanacak. 5 maçta 8 puan toplayan sarı-lacivertliler bu maçın ardından lig aşamasında Villarreal'i ağırlayacak, son maçta ise Atlético Madrid'e konuk olacak.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>AEK-Galatasaray maçı kaç kaç bitti?</b> Maç 3-3 berabere bitti; ilk yarı 1-1 sona erdi.</p>",
+   "<p><b>Galatasaray'ın gollerini kim attı?</b> Lucas Torreira (41') ve iki kez Barış Alper Yılmaz (49', 69').</p>",
+   "<p><b>Galatasaray'ın bir sonraki Şampiyonlar Ligi maçı ne zaman?</b> 19 Ocak 2027'de RAMS Park'ta Feyenoord ile.</p>"
+  ]
+ },
+ {
+  "slug": "tcmb-faiz-karari-aralik-2026-ne-zaman",
+  "baslik": "TCMB faiz kararı ne zaman? Aralık 2026 PPK kararı 10 Aralık'ta",
+  "tarih": "8 Aralık 2026",
+  "iso": "2026-12-08",
+  "saat": "20.53",
+  "kategori": "Ekonomi",
+  "gorsel": "tcmb-faiz-karari-aralik-2026-ne-zaman-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Kış günü karlı tepelere bakan geniş pencereli bir toplantı salonunda, cilalı ahşap masa üzerinde lacivert dosyalar, su bardağı, kapalı dizüstü bilgisayar ve kalemli boş kâğıt destesi; arkada boş lacivert deri koltuklar",
+  "aciklama": "Merkez Bankası Para Politikası Kurulu yılın son faiz kararını 10 Aralık'ta açıklayacak; politika faizi şu anda yüzde 36.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "one_cikan": true,
+  "kesinlesmemis": true,
+  "ozet": "Merkez Bankası yılın son faiz kararını 10 Aralık Perşembe günü açıklayacak. Politika faizi yüzde 36; büyük bankalar faizin sabit kalmasını bekliyor.",
+  "kaynak": "TCMB 2026 yılı duyuru takvimi (PPK kararı 10 Aralık, toplantı özeti 17 Aralık); TCMB Faiz Oranlarına İlişkin Basın Duyurusu 2026-45 (22 Ekim 2026); Anadolu Ajansı (26 Kasım 2026, Türk lirası likidite yönetimi ve zorunlu karşılık adımları); Strateji ve Bütçe Başkanlığı (3 Aralık 2026, TÜİK Kasım ayı TÜFE verisi); CNBC-e (8 Aralık 2026, beş bankanın faiz beklentileri); Forbes Türkiye (7 Aralık 2026, JPMorgan ve Goldman Sachs beklentileri); Yeni Şafak (karar saati)",
+  "kaynaklar": [
+   {
+    "ad": "TCMB: 2026 yılı duyuru takvimi",
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/takvim"
+   },
+   {
+    "ad": "TCMB: Faiz Oranlarına İlişkin Basın Duyurusu (2026-45)",
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Basin/2026/DUY2026-45"
+   },
+   {
+    "ad": "Strateji ve Bütçe Başkanlığı: 2026 Kasım ayı tüketici ve üretici fiyat gelişmeleri",
+    "url": "https://www.sbb.gov.tr/2026-yili-kasim-ayi-tuketici-ve-uretici-fiyat-gelismeleri-aciklandi/"
+   },
+   {
+    "ad": "Anadolu Ajansı: TCMB'den Türk lirası likidite yönetimi ve zorunlu karşılıklara ilişkin yeni adımlar",
+    "url": "https://www.aa.com.tr/tr/ekonomi/tcmbden-turk-lirasi-likidite-yonetimi-ve-zorunlu-karsiliklara-iliskin-yeni-adimlar/4139619"
+   },
+   {
+    "ad": "CNBC-e: Gözler Merkez Bankası'nın faiz kararında, 5 dev bankadan tahminler",
+    "url": "https://www.cnbce.com/haberler/gozler-merkez-bankasinin-faiz-kararinda-5-dev-bankadan-dikkat-ceken-tahminler-g43518"
+   },
+   {
+    "ad": "Forbes Türkiye: JPMorgan ve Goldman Sachs'tan TCMB tahmini",
+    "url": "https://www.forbes.com.tr/para-yatirim/jpmorgan-ve-goldman-sachs-tan-tcmb-tahmini-faiz-sabit-kalacak-indirimler-ertelendi"
+   },
+   {
+    "ad": "Yeni Şafak: Merkez Bankası faiz kararı ne zaman? Aralık 2026 PPK toplantısı",
+    "url": "https://www.yenisafak.com/merkez-bankasi-faiz-karari-ne-zaman-aralik-2026-ppk-toplantisi-ve-beklentiler-h-4879994"
+   }
+  ],
+  "govde": [
+   "<p>Türkiye Cumhuriyet Merkez Bankası (TCMB) Para Politikası Kurulu (PPK), 2026'nın son faiz kararını <b>10 Aralık 2026 Perşembe</b> günü açıklayacak. TCMB'nin resmî duyuru takvimine göre toplantının özeti de <b>17 Aralık</b>'ta yayımlanacak. Karar metninin, Kurul'un önceki toplantılarında olduğu gibi saat <b>14.00</b>'te duyurulması bekleniyor. Haftalık repo ihale faizi olan politika faizi şu anda <b>yüzde 36</b>.</p>",
+   "<div class=\"hb-rakam\"><div><b>10 Aralık</b><span>PPK faiz kararı</span></div><div><b>%36</b><span>mevcut politika faizi</span></div><div><b>%30,08</b><span>Kasım yıllık enflasyon (TÜİK)</span></div><div><b>17 Aralık</b><span>toplantı özeti</span></div></div>",
+   "<div class=\"kutu-bilgi\"><p><b>Resmî bilgi ve beklenti ayrımı</b> Karar tarihi, mevcut faiz oranları ve enflasyon verisi TCMB ile TÜİK'in resmî açıklamalarına dayanıyor. Bankaların faiz tahminleri ise yalnızca beklentidir; Kurul'un ne karar vereceği 10 Aralık'ta belli olacak.</p></div>",
+   "<h2>Politika faizi şu anda yüzde kaç?</h2>",
+   "<p>Kurul son faiz kararını <b>22 Ekim 2026</b>'da açıkladı. TCMB'nin 2026-45 sayılı basın duyurusuna göre politika faizi yüzde 37'den <b>yüzde 36</b>'ya indirildi. Aynı kararla gecelik borç verme faizi yüzde 40'tan <b>yüzde 39</b>'a, gecelik borçlanma faizi ise yüzde 35,5'ten <b>yüzde 34,5</b>'e çekildi. Kurul o duyuruda, enflasyonun ana eğiliminde gerilemenin sürdüğünü, ancak jeopolitik gerginliklere bağlı yüksek enerji fiyatlarının yukarı yönlü risk oluşturduğunu belirtmiş; kararların toplantı bazında, enflasyon verisi ve beklentilere bakılarak verileceğini, enflasyon görünümünde belirgin ve kalıcı bir bozulma olursa para politikasının sıkılaştırılacağını vurgulamıştı. Orta vadeli enflasyon hedefi <b>yüzde 5</b>.</p>",
+   "<h2>Ekim kararından sonra ne değişti?</h2>",
+   "<p>Ekim indiriminin ardından piyasa koşulları değişti. Anadolu Ajansı'nın 26 Kasım tarihli haberine göre TCMB, açık piyasa işlemleri kapsamındaki <b>bir hafta vadeli repo ihalelerine geçici olarak ara verdi</b>. Aynı gün Türk lirası zorunlu karşılıklara uygulanan faiz ya da ücretlendirme oranı, Bankanın ağırlıklı ortalama fonlama maliyetinin yüzde 86'sından <b>yüzde 90</b>'ına çıkarıldı. Repo ihalelerinin durmasıyla bankalar fonlamayı daha pahalı olan gecelik borç verme faizinden almaya başladı; Forbes Türkiye'nin aktardığına göre etkin fonlama faizi böylece yaklaşık 300 baz puan artarak <b>yüzde 39</b>'a yükseldi. Politika faizi kâğıt üzerinde değişmese de bu adım, piyasada fiilî bir sıkılaştırma olarak yorumlandı. Banka rezervlerindeki düşüşün nedenlerini daha önce <a href=\"/haberler/tcmb-rezervleri-neden-dustu-karahan.html\">TCMB Başkanı Karahan'ın açıklamalarıyla</a> aktarmıştık.</p>",
+   "<p>Enflasyon cephesinde ise TÜİK'in 3 Aralık'ta açıkladığı verilere göre tüketici fiyatları Kasım'da aylık <b>yüzde 1,11</b> arttı; yıllık enflasyon bir önceki aya göre 0,31 puan yükselerek <b>yüzde 30,08</b> oldu.</p>",
+   "<h2>Bankalar faiz kararı için ne bekliyor?</h2>",
+   "<p>CNBC-e'nin 8 Aralık'ta derlediği değerlendirmelere göre büyük yatırım bankalarının çoğu Aralık'ta bir faiz indirimi beklemiyor. Aşağıdakiler bankaların kendi tahminleridir, kesinleşmiş bilgi değildir:</p>",
+   "<ul><li><b>JPMorgan:</b> Aralık ve Ocak için öngördüğü 100'er baz puanlık indirim beklentisini geri çekti. Repo ihalelerinin Şubat'ta yeniden başlamasını, indirimlerin 18 Mart'taki toplantıda sürmesini bekliyor.</li><li><b>Goldman Sachs:</b> Politika faizinin Aralık'ta yüzde 36'da sabit kalmasını bekliyor; faiz değişikliğinin ancak repo kanalı yeniden açıldıktan sonra gelebileceğini belirtiyor.</li><li><b>Morgan Stanley:</b> İndirimlerin Mart'ta yeniden başlamasını öngörüyor; politika faizi için 2027 sonu tahmini yüzde 27,5.</li><li><b>Deutsche Bank:</b> Ocak ve Şubat'ta bekleme dönemi öngörüyor, faiz artırımı beklemiyor.</li><li><b>ING:</b> Son sıkılaştırma adımlarının Aralık'ta indirim ihtimalini fiilen ortadan kaldırdığını değerlendiriyor.</li></ul>",
+   "<h2>Faiz kararı neden önemli?</h2>",
+   "<p>Politika faizi; kredi ve mevduat faizlerinden kredi kartı ve taşıt kredisi maliyetlerine, döviz kurundan şirketlerin borçlanma koşullarına kadar pek çok alanı etkiliyor. 10 Aralık kararı, aynı hafta başlayacak <a href=\"/haberler/asgari-ucret-komisyonu-9-aralik-toplaniyor.html\">2027 asgari ücret görüşmeleriyle</a> birlikte yılın son haftalarındaki ekonomi gündeminin en önemli başlıklarından biri olacak. Bu haber yatırım tavsiyesi içermez.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Merkez Bankası faiz kararı ne zaman açıklanacak?</b> TCMB takvimine göre 10 Aralık 2026 Perşembe günü; karar metninin saat 14.00'te yayımlanması bekleniyor.</p>",
+   "<p><b>Şu anki politika faizi kaç?</b> 22 Ekim 2026 kararından bu yana yüzde 36.</p>",
+   "<p><b>Toplantı özeti ne zaman yayımlanacak?</b> 17 Aralık 2026'da.</p>",
+   "<p><b>2026'da başka PPK toplantısı var mı?</b> Hayır; 10 Aralık toplantısı yılın son faiz toplantısı.</p>"
+  ]
+ },
+ {
+  "slug": "israil-eisenkot-hukumeti-guvenoyu-ne-zaman",
+  "baslik": "İsrail'de Eisenkot hükümeti güvenoyuna gidiyor: Oylama en geç 14 Aralık'ta",
+  "tarih": "8 Aralık 2026",
+  "iso": "2026-12-08",
+  "saat": "20.53",
+  "kategori": "Dünya",
+  "gorsel": "havuz/dunya-1.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Akşam ışığında bir çalışma odasında duvara asılı büyük dünya haritası, ahşap masa üzerinde masa küresi ve gözlük, solda şehir manzaralı pencere",
+  "aciklama": "İsrail'de hükümeti kurduğunu açıklayan Gadi Eisenkot'un kabinesi Knesset'te güvenoyuna sunulacak; Netanyahu yeni hükümet onaylanana kadar görevde kalıyor.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "kesinlesmemis": true,
+  "ozet": "İsrail'de Gadi Eisenkot'un kurduğu hükümet Knesset'te güvenoyuna sunulacak. Oylama en geç 14 Aralık'ta yapılmalı; basit çoğunluk yetiyor.",
+  "kaynak": "Anadolu Ajansı (7 Aralık 2026, Eisenkot'un Knesset'e bildirimi ve güvenoyu süresi); The Times of Israel (7 Aralık 2026, hükümet kurma süreci, sandalye sayıları ve olası senaryolar); The Jerusalem Post (8 Aralık 2026, canlı gelişmeler); Cumhuriyet (8 Aralık 2026)",
+  "kaynaklar": [
+   {
+    "ad": "Anadolu Ajansı: Israel's Eisenkot informs Knesset of gov't formation",
+    "url": "https://www.aa.com.tr/en/middle-east/israel-s-eisenkot-informs-knesset-of-govt-formation-clearing-way-for-swearing-in-within-week/4150468"
+   },
+   {
+    "ad": "The Times of Israel: Eisenkot announced he formed a government. What happens now?",
+    "url": "https://www.timesofisrael.com/eisenkot-announced-he-formed-a-government-what-happens-now/"
+   },
+   {
+    "ad": "The Jerusalem Post: Israel politics live updates (8 Aralık 2026)",
+    "url": "https://www.jpost.com/israel-election-2026/2026-12-08/live-updates-917460"
+   },
+   {
+    "ad": "Cumhuriyet: Netanyahu döneminin sonu mu? Eisenkot hükümeti güvenoyuna gidiyor",
+    "url": "https://www.cumhuriyet.com.tr/dunya/netanyahu-doneminin-sonu-mu-eisenkot-hukumeti-guvenoyuna-gidiyor-2563072"
+   }
+  ],
+  "govde": [
+   "<p>İsrail'de hükümet kurma görevini üstlenen Yaşar (Yashar) Partisi lideri <b>Gadi Eisenkot</b>, kurduğu hükümeti Knesset'in (İsrail meclisi) güvenoyuna sunmaya hazırlanıyor. Anadolu Ajansı'nın aktardığına göre Eisenkot, 6 Aralık akşamı Cumhurbaşkanı Isaac Herzog'a, 7 Aralık'ta da Knesset Başkanı Matan Kahana'ya hükümeti kurduğunu resmen bildirdi. Bu bildirimle başlayan yedi günlük süre nedeniyle güvenoyu oylamasının <b>en geç 14 Aralık</b>'ta yapılması gerekiyor. İsrail basınına göre Eisenkot, hükümetin <b>10 Aralık Perşembe</b> öğleden sonra yemin etmesini hedefliyor; bu tarih henüz kesinleşmiş değil.</p>",
+   "<div class=\"hb-rakam\"><div><b>120</b><span>Knesset'teki toplam sandalye</span></div><div><b>47</b><span>Eisenkot'un hükümet bloğundaki milletvekili</span></div><div><b>53</b><span>Netanyahu'nun koalisyonunun sandalyesi</span></div><div><b>14 Aralık</b><span>güvenoyu için son gün</span></div></div>",
+   "<div class=\"kutu-bilgi\"><p><b>Resmî bilgi ve beklenti ayrımı</b> Eisenkot'un hükümeti kurduğunu bildirmesi ve güvenoyu süresi resmî süreçtir. Partilerin oylamada nasıl davranacağı ve yemin tarihi ise İsrail basınının aktardığı beklentilerdir; sonuç Knesset'teki oylamayla belli olacak.</p></div>",
+   "<h2>Eisenkot hükümeti nasıl kuruldu?</h2>",
+   "<p>The Times of Israel'e göre İsrail'de <b>27 Ekim 2026</b>'da yapılan genel seçimde Başbakan Binyamin Netanyahu'nun liderliğindeki koalisyon 120 sandalyelik Knesset'te <b>53</b> sandalyede kaldı ve hükümet kurmak için gereken çoğunluğu sağlayamadı. Seçimde Likud 27, Eisenkot'un Yaşar Partisi 21 sandalye kazandı. Cumhurbaşkanı Herzog hükümet kurma görevini Eisenkot'a verdi. Eisenkot, kendisine tanınan sürenin dolmasına yaklaşık üç saat kala, 6 Aralık gecesi hükümeti kurduğunu açıkladı.</p>",
+   "<p>The Jerusalem Post'un aktardığına göre bu süreçte Naftali Bennett'in de içinde bulunduğu ittifakta ayrılık yaşandı; Bennett, Arap partilerin desteğine dayanan bir azınlık hükümetine destek vermeyi reddetti, ittifaktan altı milletvekili ise Yaşar'a katıldı. Böylece Yaşar'ın sandalye sayısı 27'ye çıkarak Likud'la eşitlendi.</p>",
+   "<h2>Güvenoyu için kaç oy gerekiyor?</h2>",
+   "<p>İsrail'de yeni hükümetin göreve başlaması için Knesset'te güvenoyu alması şart. Ancak bunun için 61 milletvekilinin desteği gerekmiyor; oylamaya katılanların <b>basit çoğunluğu</b> yeterli. Bu nedenle çekimser kalan ya da oylamaya katılmayan milletvekilleri sonucu doğrudan etkiliyor.</p>",
+   "<p>The Times of Israel ve Cumhuriyet'in aktardığı tabloya göre Eisenkot'un 47 milletvekilinden oluşan bloğu, dışarıdan desteğe dayanan bir azınlık hükümeti olarak yola çıkıyor:</p>",
+   "<ul><li><b>Birleşik Arap Listesi (Ra'am, 8 sandalye):</b> Hükümet lehine oy vermesi bekleniyor.</li><li><b>Ortak Liste (11 sandalye):</b> Oylamada çekimser kalması bekleniyor.</li><li><b>Birleşik Tora Yahudiliği (7 sandalye):</b> Hükümete katılması için görüşmeler sürüyor; ana anlaşmazlık konusu ultra-Ortodoks gençlerin askerlik muafiyeti.</li><li><b>Yaşar'dan iki milletvekili:</b> Chili Tropper ve Elyasaf Peretz'in tutumu belirsiz. İsrail basınına göre Tropper istifayı düşünüyor.</li></ul>",
+   "<p>Cumhuriyet'in aktardığına göre Netanyahu, Eisenkot bloğundaki muhalif milletvekillerine istifa etmek ya da çekimser kalmak yerine hükümete karşı oy vermeleri çağrısında bulundu. Jerusalem Post, Netanyahu'nun Ben-Gvir'in partisini dışarıda bırakan bir ulusal birlik hükümeti arayışında olduğunu, Ben-Gvir'in ise yeni seçim istediğini yazdı.</p>",
+   "<h2>Güvenoyu çıkmazsa ne olacak?</h2>",
+   "<p>The Times of Israel'in aktardığı yasal sürece göre hükümet güvenoyu alamazsa Cumhurbaşkanı Herzog'un üç gün içinde başka bir milletvekiline hükümet kurma görevi vermesi ya da hükümet kurulamayacağını Knesset'e bildirmesi gerekiyor. Görev verilen milletvekilinin 28 günü olacak; bu da sonuçsuz kalırsa Knesset'in salt çoğunlukla üçüncü bir isim önermesi için üç haftalık süre başlıyor. Tüm aşamalar başarısız olursa İsrail 90 gün içinde yeniden sandığa gidecek. Yeni hükümet güvenoyu alana kadar Netanyahu başbakan olarak görevini sürdürüyor.</p>",
+   "<h2>Gadi Eisenkot kimdir?</h2>",
+   "<p>Eisenkot, 2015-2019 yıllarında İsrail Genelkurmay Başkanlığı yaptı. 7 Ekim 2023 saldırılarının ardından savaş kabinesine katıldı, Haziran 2024'te kabineden ayrıldı. Dünya gündemindeki diğer gelişmeler için <a href=\"/haberler/?kategori=dunya\">Dünya</a> kategorisine bakabilirsiniz.</p>"
+  ]
+ },
+ {
+  "slug": "bekir-bozdag-hayatini-kaybetti",
+  "baslik": "Bekir Bozdağ hayatını kaybetti: Cenazesi 9 Aralık'ta Ankara'da",
+  "tarih": "8 Aralık 2026",
+  "iso": "2026-12-08",
+  "saat": "12.52",
+  "kategori": "Türkiye Gündemi",
+  "gorsel": "bekir-bozdag-hayatini-kaybetti-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Kapalı bir kış gününde sütunlu taş bir kamu binasının ıslak merdivenleri önünde ayak üzerinde duran, lacivert kurdeleli beyaz karanfil ve krizantem çelengi",
+  "aciklama": "Eski Adalet Bakanı ve AK Parti Şanlıurfa Milletvekili Bekir Bozdağ 61 yaşında hayatını kaybetti; cenazesi 9 Aralık'ta TBMM'deki törenin ardından kılınacak namazla uğurlanacak.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "one_cikan": true,
+  "ozet": "Eski Adalet Bakanı Bekir Bozdağ 8 Aralık sabahı 61 yaşında hayatını kaybetti. Cenazesi 9 Aralık'ta TBMM'deki törenin ardından Ankara'da uğurlanacak.",
+  "kaynak": "TRT Haber (8 Aralık 2026, vefat ve özgeçmiş; Cumhurbaşkanı Erdoğan ve MHP Genel Başkanı Bahçeli'nin taziye mesajları); NTV (8 Aralık 2026, vefat, cenaze programı ve taziye mesajları); Memurlar.net (8 Aralık 2026); Yeni Akit (8 Aralık 2026, cenaze programı)",
+  "kaynaklar": [
+   {
+    "ad": "TRT Haber: Eski Adalet Bakanı Bekir Bozdağ hayatını kaybetti",
+    "url": "https://www.trthaber.com/haber/gundem/eski-adalet-bakani-bekir-bozdag-hayatini-kaybetti-965772.html"
+   },
+   {
+    "ad": "NTV: Bekir Bozdağ hayatını kaybetti",
+    "url": "https://www.ntv.com.tr/turkiye/bekir-bozdag-hayatini-kaybetti-1754429"
+   },
+   {
+    "ad": "NTV: Siyasilerden Bekir Bozdağ için taziye mesajları",
+    "url": "https://www.ntv.com.tr/turkiye/siyasilerden-bekir-bozdag-icin-taziye-mesajlari-vakur-durusu-her-daim-saygiyla-anilacak-1754434"
+   },
+   {
+    "ad": "TRT Haber: Cumhurbaşkanı Erdoğan'dan Bozdağ için başsağlığı mesajı",
+    "url": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogandan-bozdag-icin-bassagligi-mesaji-965806.html"
+   },
+   {
+    "ad": "TRT Haber: Bahçeli'den Bozdağ için taziye mesajı",
+    "url": "https://www.trthaber.com/haber/gundem/bahceliden-bozdag-icin-taziye-mesaji-965784.html"
+   },
+   {
+    "ad": "Memurlar.net: Bozdağ vefat etti",
+    "url": "https://www.memurlar.net/haber/1186517/15-temmuz-da-kursuden-burada-olmektir-demisti-bozdag-vefat-etti.html"
+   },
+   {
+    "ad": "Yeni Akit: Bekir Bozdağ'ın cenaze programı belli oldu",
+    "url": "https://www.yeniakit.com.tr/haber/bekir-bozdagin-cenaze-programi-belli-oldu-2037917.html"
+   }
+  ],
+  "govde": [
+   "<p>Eski Adalet Bakanı, eski Başbakan Yardımcısı ve AK Parti Şanlıurfa Milletvekili <b>Bekir Bozdağ</b>, <b>8 Aralık 2026 Salı</b> sabahı <b>61 yaşında</b> hayatını kaybetti. TRT Haber ve NTV'nin haberlerine göre Bozdağ, bir süredir tedavi gördüğü hastanede vefat etti. Ölüm haberini ilk olarak eski Sağlık Bakanı Fahrettin Koca sosyal medya hesabından duyurdu. Bozdağ'ın sağlık durumuyla ilgili resmî bir açıklama yapılmadı; Bozdağ, 6 Ekim 2026'da sağlık sorunları nedeniyle TBMM Başkanvekilliği görevinden ayrılmıştı.</p>",
+   "<div class=\"hb-rakam\"><div><b>61</b><span>yaşında hayatını kaybetti</span></div><div><b>6 dönem</b><span>milletvekilliği (5'i Yozgat, 1'i Şanlıurfa)</span></div><div><b>4 hükümet</b><span>Adalet Bakanı olarak görev yaptı</span></div><div><b>9 Aralık</b><span>cenaze töreni, Ankara</span></div></div>",
+   "<h2>Bekir Bozdağ'ın cenazesi ne zaman, nerede?</h2>",
+   "<p>NTV ve Yeni Akit'in aktardığı programa göre Bozdağ için <b>9 Aralık Çarşamba</b> günü önce Türkiye Büyük Millet Meclisi'nde tören düzenlenecek. Cenaze namazı aynı gün öğle namazının ardından Ankara'daki <b>Ahmet Hamdi Akseki Camii</b>'nde kılınacak. Yeni Akit, Bozdağ'ın Ankara'da toprağa verileceğini yazdı; defin yapılacak mezarlık henüz açıklanmadı.</p>",
+   "<h2>Bekir Bozdağ kimdir?</h2>",
+   "<p>Bekir Bozdağ, 1965'te Yozgat'ın Akdağmadeni ilçesinde doğdu. Uludağ Üniversitesi İlahiyat Fakültesi ile Selçuk Üniversitesi Hukuk Fakültesi'nden mezun oldu; Uludağ Üniversitesi Sosyal Bilimler Enstitüsü'nde Dinler Tarihi alanında yüksek lisans yaptı. Bir süre serbest avukatlık yaptıktan sonra siyasete Fazilet Partisi Yozgat teşkilatında başladı. AK Parti'nin kuruluşunda Yozgat'ta görev aldı; partide il ve bölge koordinatörlüğü, Merkez Karar ve Yönetim Kurulu üyeliği ve seçim işlerinden sorumlu Genel Başkan Yardımcılığı yaptı.</p>",
+   "<p>Bozdağ, TBMM'nin 22, 23, 24, 26 ve 27. dönemlerinde Yozgat, 28. dönemde ise Şanlıurfa milletvekili olarak Meclis'e girdi. 23. dönemde AK Parti Grup Başkanvekilliği, 27. dönemde Anayasa Komisyonu Başkanlığı yaptı.</p>",
+   "<h2>Hangi görevlerde bulundu?</h2>",
+   "<ul><li><b>Başbakan Yardımcılığı:</b> 61. Hükümet; 65. Hükümet'te ayrıca Hükümet Sözcüsü</li><li><b>Adalet Bakanlığı:</b> 61, 62, 64 ve 65. hükümetler; NTV'ye göre Cumhurbaşkanlığı hükümet sisteminin ilk Adalet Bakanı</li><li><b>TBMM Başkanvekilliği:</b> Haziran 2023 - Ekim 2026</li><li><b>Cumhurbaşkanı Fahri Başdanışmanlığı</b></li></ul>",
+   "<p>Bozdağ, 15 Temmuz 2016 darbe girişimi gecesi bombalanan Meclis'te Genel Kurul kürsüsünden yaptığı konuşmayla da hatırlanıyor. Memurlar.net'in hatırlattığına göre o gece yaşananları daha sonra \"Asırlık Gece\" belgeselinde de anlattı. Haziran 2023'te başladığı TBMM Başkanvekilliği döneminde Genel Kurul oturumlarını yöneten isimlerden biri oldu; bu görevden, sağlık sorunlarını gerekçe göstererek 6 Ekim 2026'da ayrıldı. Bozdağ'ın sağlık durumuna ilişkin ayrıntılar kamuoyuyla paylaşılmadı.</p>",
+   "<h2>Taziye mesajları</h2>",
+   "<p>Bozdağ'ın vefatının ardından siyaset dünyasından çok sayıda başsağlığı mesajı geldi. Cumhurbaşkanı Recep Tayyip Erdoğan, mesajında Bozdağ'ın bakanlık ve milletvekilliği görevlerini ve 15 Temmuz gecesi Meclis'teki tutumunu anarak ailesine, AK Parti camiasına ve Yozgat ile Şanlıurfa halkına başsağlığı diledi. TBMM Başkanı Numan Kurtulmuş, Bozdağ'ı \"devlet ve siyaset hayatımızın saygın isimlerinden\" biri olarak andı.</p>",
+   "<blockquote class=\"hb-alinti\"><p>Sayın Bozdağ'a Allah'tan rahmet; ailesine, yakınlarına, sevenlerine başsağlığı ve sabır diliyorum.</p><cite>Devlet Bahçeli, MHP Genel Başkanı</cite></blockquote>",
+   "<p>AK Parti Sözcüsü Ömer Çelik, Bozdağ'ın hukuk ve siyaset dünyasındaki duruşunun saygıyla anılacağını belirtti. Adalet Bakanı Akın Gürlek, İçişleri Bakanı Mustafa Çiftçi ve Sağlık Bakanı Kemal Memişoğlu da taziye mesajı yayımladı. Gün içinde gelen diğer mesajlar ve cenaze töreniyle ilgili gelişmeler <a href=\"/haberler/?kategori=turkiye-gundemi\">Türkiye Gündemi</a> sayfamızda takip edilebilir.</p>"
+  ]
+ },
+ {
+  "slug": "2026-yds-2-sonuclari-aciklandi",
+  "baslik": "2026 YDS/2 sonuçları açıklandı: ÖSYM sonuçları iki gün erken duyurdu",
+  "tarih": "8 Aralık 2026",
+  "iso": "2026-12-08",
+  "saat": "12.52",
+  "kategori": "Eğitim",
+  "gorsel": "2026-yds-2-sonuclari-aciklandi-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Karlı çatılara bakan bir yurt odasında ahşap çalışma masası: dizüstü bilgisayar, lacivert kapaklı kitap, gözlük, ters duran telefon, sarı ataşla tutturulmuş kartlar ve ince belli bardakta çay",
+  "aciklama": "22 Kasım'da yapılan 2026-YDS/2'nin sonuçları 8 Aralık'ta saat 11.00'de açıklandı; puanlar sonuc.osym.gov.tr adresinden öğreniliyor.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "son_dakika": true,
+  "ozet": "2026-YDS/2 sonuçları 8 Aralık saat 11.00'de açıklandı. Adaylar puanlarını sonuc.osym.gov.tr'den T.C. kimlik numarası ve şifreyle öğrenebiliyor.",
+  "kaynak": "ÖSYM duyurusu (8 Aralık 2026, Anadolu Ajansı ve Memurlar.net aracılığıyla); ÖSYM 2026-YDS/2 Başvuru Kılavuzu (puanlama, seviyeler, geçerlilik ve itiraz kuralları)",
+  "kaynaklar": [
+   {
+    "ad": "ÖSYM 2026 YDS/2 Başvuru Kılavuzu",
+    "url": "https://dokuman.osym.gov.tr/web/2026/9/basvuru-kilavuzu-8g5h1l-29160339.pdf"
+   },
+   {
+    "ad": "Anadolu Ajansı: Yabancı Dil Bilgisi Seviye Tespit Sınavı sonuçları açıklandı",
+    "url": "https://www.aa.com.tr/tr/gundem/yabanci-dil-bilgisi-seviye-tespit-sinavi-sonuclari-aciklandi/4151453"
+   },
+   {
+    "ad": "Memurlar.net: 2026-YDS/2 sınav sonuçları açıklandı",
+    "url": "https://www.memurlar.net/haber/1186531/2026-yds-2-sinav-sonuclari-aciklandi.html"
+   }
+  ],
+  "govde": [
+   "<p>Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM), 22 Kasım'da yapılan 2026 Yabancı Dil Bilgisi Seviye Tespit Sınavı'nın (<b>2026-YDS/2</b>) değerlendirme işlemlerini tamamladı ve sonuçları <b>8 Aralık 2026 Salı</b> günü saat <b>11.00</b>'de açıkladı. Adaylar puanlarını <b>sonuc.osym.gov.tr</b> adresinden T.C. kimlik numarası ve aday şifreleriyle görebiliyor. ÖSYM takviminde sonuç günü 10 Aralık Perşembe olarak planlanmıştı; sonuçlar böylece iki gün erken ilan edilmiş oldu.</p>",
+   "<div class=\"hb-rakam\"><div><b>11.00</b><span>sonuçların erişime açıldığı saat</span></div><div><b>80 soru</b><span>çoktan seçmeli dillerde test</span></div><div><b>5 yıl</b><span>sonucun geçerlilik süresi</span></div><div><b>10 gün</b><span>kılavuzdaki itiraz süresi</span></div></div>",
+   "<h2>YDS/2 sonucu nasıl öğrenilir?</h2>",
+   "<p>Sonuçlar yalnızca internetten ilan ediliyor. ÖSYM kılavuzuna göre adaylara basılı sonuç belgesi gönderilmiyor; sonuç sisteminde yayımlanan bilgiler adaya tebliğ edilmiş sayılıyor. Puanınızı ÖSYM Sonuç Açıklama Sistemi'nden ya da ÖSYM'nin mobil uygulamasından öğrenebilir, gerekli olduğunda sonuç belgesini aynı sistemden kendiniz alabilirsiniz. Şifresini unutan adaylar, ÖSYM'nin aday işlemleri sistemi üzerinden yeni şifre oluşturabiliyor.</p>",
+   "<h2>YDS puanı nasıl hesaplandı, hangi seviye kaç puan?</h2>",
+   "<p>2026-YDS/2 sınavı Almanca, Arapça, Fransızca, İngilizce ve Rusça dillerinde yapıldı. Kılavuza göre değerlendirmede <b>yalnızca doğru cevaplar</b> dikkate alınıyor, yanlışlar doğruları götürmüyor ve puan 100 üzerinden hesaplanıyor. Puanlar beş seviyeye ayrılıyor:</p>",
+   "<ul><li><b>A:</b> 90-100 puan</li><li><b>B:</b> 80-89 puan</li><li><b>C:</b> 70-79 puan</li><li><b>D:</b> 60-69 puan</li><li><b>E:</b> 50-59 puan</li></ul>",
+   "<p>Lisansüstü başvurularda, akademik kadro ilanlarında ve kamuda yabancı dil tazminatında istenen alt sınır kurumdan kuruma değişiyor. Bu nedenle puanınızı başvurmayı düşündüğünüz ilandaki şartla karşılaştırmak gerekiyor.</p>",
+   "<h2>Sonuca itiraz edilebilir mi?</h2>",
+   "<p>Evet. ÖSYM kılavuzunda, sınav sonuçlarına ilişkin itirazların sonuçların açıklanmasının ertesi gününden başlayarak <b>10 gün içinde</b> yapılması gerektiği belirtiliyor. Bu kurala göre son gün 18 Aralık'a denk geliyor. İtiraz ücretleri ÖSYM Yönetim Kurulu tarafından belirlenip kurumun internet sitesinde duyuruluyor; süre dolduktan sonra yapılan başvurular dikkate alınmıyor.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Puan yetmediyse yıl bitmeden bir şans daha var</b> Yılın son elektronik yabancı dil sınavı e-YDS 2026/12 (İngilizce) için başvurular 10 Aralık'ta kapanıyor; sınav 19 Aralık'ta yapılacak. Takvimin ayrıntılarını <a href=\"/haberler/yds-2-sonuclari-ne-zaman-2026.html\">YDS/2 sonuç takvimi haberimizde</a> bulabilirsiniz.</p></div>",
+   "<h2>Sonuç kaç yıl geçerli?</h2>",
+   "<p>Kılavuza göre yabancı dil sınavı sonuçları <b>sınav tarihinden itibaren beş yıl</b> geçerli. Yani 22 Kasım 2026'da alınan puan, kurumların aksi yönde bir kuralı yoksa Kasım 2031'e kadar kullanılabilecek. Bazı kurumlar kendi mevzuatına göre daha kısa süre öngörebildiği için ilan metnini okumak önemli. 2027'de yapılacak YDS, YÖKDİL ve ALES oturumlarının tarihlerini <a href=\"/haberler/osym-2027-ales-yds-yokdil-kpss-tarihleri.html\">2027 sınav haritası haberimizde</a> bir arada bulabilirsiniz.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>YDS/2 sonuçları açıklandı mı?</b> Evet, 8 Aralık 2026 saat 11.00'de açıklandı.</p>",
+   "<p><b>Sonuçlara nereden bakılır?</b> sonuc.osym.gov.tr adresinden ya da ÖSYM mobil uygulamasından, T.C. kimlik numarası ve aday şifresiyle.</p>",
+   "<p><b>Yanlışlar doğruları götürüyor mu?</b> Hayır, yalnızca doğru cevaplar değerlendiriliyor.</p>",
+   "<p><b>Sonuç belgesi eve gelir mi?</b> Hayır, ÖSYM basılı belge göndermiyor; belge sonuç sisteminden alınıyor.</p>"
+  ]
+ },
+ {
+  "slug": "8-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
+  "baslik": "8 Aralık okullar tatil mi? 16 ilde kar tatili, Elazığ merkezde okul yok",
+  "tarih": "8 Aralık 2026",
+  "iso": "2026-12-08",
+  "saat": "08.05",
+  "kategori": "Eğitim",
+  "gorsel": "8-aralik-okullar-tatil-mi-kar-tatili-olan-iller-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Yoğun kar altında boş bir kaldırım ve ışıkları sönük okul binası; korkuluğa lacivert bir atkı asılı, duvara ahşap bir kızak yaslanmış, arkada karlı dağlar",
+  "aciklama": "Kar ve buzlanma nedeniyle 8 Aralık Salı günü 16 ilde il genelinde, 23 ilde ise bazı ilçelerde ya da yalnızca taşımalı eğitimde okullar tatil edildi.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "one_cikan": true,
+  "son_dakika": true,
+  "ozet": "8 Aralık Salı 16 ilde il genelinde okullar tatil. Elazığ'da merkezde eğitime bir gün ara verildi; İstanbul'da okullar açık. İşte il il liste.",
+  "govde": [
+   "<p>Doğu Anadolu'dan Karadeniz'e uzanan kar yağışı ve buzlanma nedeniyle valilikler 7 Aralık Pazartesi akşamı ve gece boyunca peş peşe karar açıkladı. Yeni Şafak'ın sabah 07.31'de güncellenen derlemesine göre <b>8 Aralık 2026 Salı</b> günü <b>16 ilde il genelinde</b>, <b>23 ilde</b> ise yalnızca bazı ilçelerde ya da taşımalı eğitimde okullara bir gün ara verildi. <b>Elazığ'da il merkezindeki</b> bütün okullar kapalı. <b>İstanbul'da</b> ise okullar açık.</p>",
+   "<div class=\"hb-rakam\"><div><b>16</b><span>il genelinde eğitime ara verilen il</span></div><div><b>23</b><span>ilçe ya da taşımalı eğitimle sınırlı karar alınan il</span></div><div><b>1 gün</b><span>tatil süresi: 8 Aralık Salı</span></div><div><b>39</b><span>İstanbul'da okulların açık olduğu ilçe</span></div></div>",
+   "<h2>Hangi illerde okullar il genelinde tatil?</h2>",
+   "<p>Valilik kararlarına göre şu 16 ilde bütün okullar bugün kapalı: <b>Ağrı, Ardahan, Bayburt, Bingöl, Düzce, Erzincan, Erzurum, Gümüşhane, Kars, Kayseri, Malatya, Muş, Niğde, Samsun, Van ve Zonguldak</b>. Kararlar genellikle resmî ve özel okulları, anaokullarını, özel eğitim ve rehabilitasyon merkezlerini, kursları ve 4-6 yaş Kur'an kurslarını kapsıyor. Düzce Valiliği kararın üniversiteleri kapsamadığını ayrıca belirtti. Düzce, Bayburt ve Erzincan'da motosiklet ve benzeri iki tekerlekli araçların trafiğe çıkışı da bir gün kısıtlandı. Kayseri'de eğitime pazartesi öğleden sonra başlayan ara salı günü de sürüyor.</p>",
+   "<h2>Elazığ'da okullar tatil mi?</h2>",
+   "<p>Evet, il merkezinde. Elazığ Valiliği, buzlanma ve don riski ile ulaşımda yaşanabilecek aksaklıklar nedeniyle il merkezindeki <b>resmî ve özel okullar, kurslar, kreşler ve rehabilitasyon merkezlerinde</b> eğitime 8 Aralık Salı günü bir gün ara verdi. Aynı açıklamayla il merkezinde motosiklet, motokurye ve benzeri iki tekerlekli araçların trafiğe çıkışı da bir gün süreyle kısıtlandı.</p>",
+   "<p>Valilik kararı ilçeleri kapsamıyor; ilçelerdeki durumu kaymakamlıklar belirliyor. TRT Haber ve Yeni Şafak'ın derlemelerinde <b>Karakoçan</b> da eğitime ara verilen yerler arasında yer alıyor. Ağın, Alacakaya, Arıcak, Baskil, Keban, Kovancılar, Maden, Palu ve Sivrice'deki veliler kendi kaymakamlıklarının duyurusunu takip etmeli.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Fırat Üniversitesi'nde ders var mı?</b> Elazığ Valiliğinin açıklamasında üniversiteler yer almıyor. Haberin yayımlandığı saatte Fırat Üniversitesi'nin kar nedeniyle ders iptali ya da uzaktan eğitim kararı haberlere yansımadı. Kesin bilgi için yalnızca üniversitenin ve fakültenizin resmî duyurularını esas alın.</p></div>",
+   "<h2>Hangi illerde yalnızca bazı ilçeler tatil?</h2>",
+   "<ul>",
+   "<li><b>Ordu:</b> Altınordu, Ünye ve Fatsa dahil 18 ilçe.</li>",
+   "<li><b>Giresun:</b> 12 ilçede bütün okullar; Bulancak, Keşap ve Piraziz'de köy ve belde okulları ile taşımalı öğrenciler.</li>",
+   "<li><b>Konya:</b> Akşehir, Ereğli, Derbent ve Yunak'ın da aralarında olduğu 11 ilçe.</li>",
+   "<li><b>Sivas:</b> Akıncılar, Altınyayla, Divriği, Gölova, Gürün, Koyulhisar, Şarkışla ve Ulaş; merkezde yalnızca taşımalı eğitim.</li>",
+   "<li><b>Bitlis:</b> Merkez ve Tatvan'da bütün okullar; Ahlat, Güroymak, Mutki ve Hizan'da taşımalı eğitim.</li>",
+   "<li><b>Tunceli:</b> Ovacık, Nazımiye ve Pülümür.</li>",
+   "<li><b>Kahramanmaraş:</b> Afşin, Elbistan, Ekinözü, Çağlayancerit, Göksun ve Nurhak.</li>",
+   "<li><b>Bolu:</b> Gerede, Yeniçağa, Dörtdivan, Göynük, Mudurnu ve merkez.</li>",
+   "<li><b>Kastamonu:</b> Küre, Ağlı ve İnebolu'da bütün okullar; Cide ve Devrekani'de taşımalı eğitim.</li>",
+   "<li><b>Trabzon:</b> Tonya, Şalpazarı, Düzköy ve Köprübaşı.</li>",
+   "<li><b>Karaman:</b> Başyayla, Sarıveliler ve Ayrancı.</li>",
+   "<li><b>Kocaeli, Sakarya ve Nevşehir:</b> İl genelinde yalnızca taşımalı eğitime ara verildi. Sakarya'da Hendek ve Akyazı'da bütün okullar kapalı.</li>",
+   "<li><b>Diğer kararlar:</b> Çanakkale'de Gökçeada'da bütün okullar, Yenice'de taşımalı eğitim; Artvin'de Ardanuç, Şavşat ve Yusufeli, Tokat'ta Reşadiye, Bilecik'te Gölpazarı'nda taşımalı eğitim; Afyonkarahisar'da İhsaniye; Kırşehir'de Akçakent ve Çiçekdağı; Çankırı ve Sinop'ta bazı ilçelerde taşımalı eğitim; Karabük'te Eflani.</li>",
+   "</ul>",
+   "<h2>İstanbul'da bugün okullar tatil mi?</h2>",
+   "<p>Hayır. İstanbul Valisi Davut Gül pazartesi akşamı sosyal medya hesabından yaptığı paylaşımda 39 ilçenin tamamında okulların salı günü açık olacağını duyurdu ve kar tatilinin kar yağan günlere saklanacağını söyledi. Pazartesi günü Çatalca ve Silivri'de tam gün, Arnavutköy'de ise öğleden sonra eğitime ara verilmişti.</p>",
+   "<h2>Kamu personeline idari izin var mı?</h2>",
+   "<p>Okulların kapandığı illerin çoğunda valilikler bazı kamu çalışanlarını da bir gün idari izinli saydı. Kapsam ilden ile değişse de genellikle hamile, engelli ve ağır kronik hastalığı olan personel ile kreşe ya da anaokuluna giden çocuğu olan kadın personel izinli sayılıyor. Elazığ'da da bu gruplar idari izinli; sağlık, güvenlik ve 24 saat hizmet veren birimlerde durumu birim amirleri belirleyecek.</p>",
+   "<p>Dünkü kararlar için <a href=\"/haberler/7-aralik-okullar-tatil-mi-kar-tatili-olan-iller.html\">7 Aralık kar tatili haberimize</a> bakabilirsiniz. Kar yağışının sürdüğü illerde çarşamba günü için yeni kararlar genellikle akşam saatlerinde açıklanıyor.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>8 Aralık Salı hangi illerde okullar tamamen tatil?</b> Ağrı, Ardahan, Bayburt, Bingöl, Düzce, Erzincan, Erzurum, Gümüşhane, Kars, Kayseri, Malatya, Muş, Niğde, Samsun, Van ve Zonguldak'ta.</p>",
+   "<p><b>Elazığ'da ilçelerde okul var mı?</b> Valilik kararı yalnızca il merkezini kapsıyor. Karakoçan'da da eğitime ara verildi; diğer ilçeler için kaymakamlık duyurularına bakın.</p>",
+   "<p><b>Kar tatili telafi edilecek mi?</b> Telafi programı il millî eğitim müdürlüklerince belirlenir; ilinizdeki duyuruyu takip edin.</p>",
+   "<p><b>Kararı nereden doğrulamalıyım?</b> Bulunduğunuz ilin valiliği ve ilçe kaymakamlığının resmî internet sitesi ile sosyal medya hesaplarından. Bu listedeki bilgiler yayın saatinde açıklanmış kararlara dayanıyor.</p>"
+  ],
+  "kaynak": "Valiliklerin 7-8 Aralık 2026 açıklamaları (Anadolu Ajansı aktarımıyla TRT Haber ve Memurlar.net); Habertürk ve Yeni Şafak 8 Aralık kar tatili listeleri; Elazığ Valiliği açıklaması (TEKHA ve Haberler.com aktarımıyla); İstanbul Valisi Davut Gül'ün açıklaması (Sabah ve Hürriyet aktarımıyla)",
+  "kaynaklar": [
+   {
+    "ad": "TRT Haber: Birçok ilde eğitime kar molası",
+    "url": "https://www.trthaber.com/haber/turkiye/bircok-ilde-egitime-kar-molasi-965754.html"
+   },
+   {
+    "ad": "Memurlar.net: Kar nedeniyle salı günü okulların tatil edildiği il ve ilçeler",
+    "url": "https://www.memurlar.net/haber/1186470/kar-nedeniyle-sali-gunu-okullarin-tatil-edildigi-il-ve-ilceler.html"
+   },
+   {
+    "ad": "Habertürk: Birçok ilde eğitime kar molası verildi",
+    "url": "https://www.haberturk.com/gundem/bircok-ilde-egitime-kar-molasi-verildi-3933090"
+   },
+   {
+    "ad": "Yeni Şafak: 8 Aralık 2026 Salı kar tatili olan il ve ilçelerin tam listesi",
+    "url": "https://www.yenisafak.com/gundem/8-aralik-2026-sali-gunu-hangi-illerde-okullar-tatil-iste-valiliklerin-kar-tatili-acikladigi-il-ve-ilcelerin-tam-listesi-4881011"
+   },
+   {
+    "ad": "TEKHA: Elazığ merkezde okullar tatil edildi, motosiklet trafiğine kısıtlama",
+    "url": "https://tekha.com.tr/elazig-merkezde-okullar-tatil-edildi-motosiklet-ve-motokurye-trafigine-kisitlama-getirildi"
+   },
+   {
+    "ad": "Haberler.com: Elazığ'da 8 Aralık Salı okullar tatil mi?",
+    "url": "https://www.haberler.com/haber/elazig-okullar-tatil-mi-8-aralik-sali-bugun-20502254-haberi/"
+   },
+   {
+    "ad": "Sabah: İstanbul'da 8 Aralık Salı okullar tatil mi? Vali Davut Gül açıkladı",
+    "url": "https://www.sabah.com.tr/yasam/bugun-istanbulda-okullar-tatil-mi-8-aralik-sali-vali-davut-gul-acikladi-7717664"
+   },
+   {
+    "ad": "Hürriyet: İstanbul'da kar, okulların tatil edildiği iller (canlı)",
+    "url": "https://hurriyet.com.tr/gundem/live-istanbulda-kar-bastirdi-3-ilcede-egitime-ara-verildi-donduran-soguklar-geldi-iste-okullarin-tatil-edildigi-iller-kar-yagisi-icin-43404193"
+   }
+  ]
+ },
+ {
+  "slug": "aek-galatasaray-maci-saat-kacta-hangi-kanalda",
+  "baslik": "AEK-Galatasaray maçı saat kaçta, hangi kanalda? Maç TRT 1'de şifresiz",
+  "tarih": "8 Aralık 2026",
+  "iso": "2026-12-08",
+  "saat": "08.05",
+  "kategori": "Spor",
+  "gorsel": "havuz/spor-3.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Gece ışıkları yanan boş bir stadyumda kale ağlarının içinde duran beyaz futbol topu, arkada lacivert koltuklu tribünler",
+  "aciklama": "Galatasaray, Şampiyonlar Ligi lig aşamasının 6. maçında bu akşam Atina'da AEK'e konuk oluyor.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "ozet": "AEK-Galatasaray maçı bu akşam 23.00'te Atina'da oynanacak ve TRT 1'den şifresiz yayımlanacak. 9 puanlı Galatasaray 14. sırada, 12 puan peşinde.",
+  "govde": [
+   "<p>Galatasaray, UEFA Şampiyonlar Ligi lig aşamasının 6. maçında bugün, <b>8 Aralık 2026 Salı</b> akşamı Yunanistan'ın AEK takımına konuk oluyor. Atina'daki <b>Allwyn Arena</b>'da oynanacak karşılaşma Türkiye saatiyle <b>23.00</b>'te başlayacak ve <b>TRT 1</b>'den canlı, şifresiz yayımlanacak.</p>",
+   "<div class=\"hb-rakam\"><div><b>23.00</b><span>başlama saati (TSİ)</span></div><div><b>TRT 1</b><span>şifresiz yayın</span></div><div><b>9</b><span>Galatasaray'ın 5 maçtaki puanı</span></div><div><b>14.</b><span>lig aşamasındaki sırası</span></div></div>",
+   "<h2>AEK-Galatasaray maçı hangi kanalda?</h2>",
+   "<p>Karşılaşma TRT 1'den canlı ve şifresiz yayımlanacak; izlemek için ücretli bir platform aboneliği gerekmiyor. Maçın hakem ve ilk 11 bilgileri karşılaşmadan önce açıklanacak.</p>",
+   "<h2>Galatasaray puan durumunda kaçıncı?</h2>",
+   "<p>Okan Buruk'un öğrencileri lig aşamasında oynadığı 5 maçta 3 galibiyet ve 2 mağlubiyetle <b>9 puan</b> topladı ve 36 takımlı tabloda <b>14. sırada</b> yer alıyor. Sarı-kırmızılılar ilk iki maçını kaybettikten sonra son üç Avrupa maçını kazandı. Bu serinin son halkası, 24 Kasım'da Aston Villa karşısında Deniz Gül'ün golüyle alınan 1-0'lık galibiyetti; o haftanın tüm sonuçlarını <a href=\"/haberler/avrupa-kupalari-turk-takimlari-4te-4.html\">Avrupa kupaları haberimizde</a> derlemiştik.</p>",
+   "<p>Ev sahibi AEK'in teknik direktörü Marko Nikolić. Galatasaray bu deplasmandan galibiyetle dönerse puanını <b>12</b>'ye çıkaracak.</p>",
+   "<h2>Galatasaray Şampiyonlar Ligi'nde hangi sonuçları aldı?</h2>",
+   "<p>Sarı-kırmızılılar lig aşamasına iki yenilgiyle başladı, ardından üç maçlık galibiyet serisi yakaladı:</p>",
+   "<ul>",
+   "<li><b>1. maç:</b> Sporting 3-1 Galatasaray (deplasman)</li>",
+   "<li><b>2. maç:</b> Galatasaray 1-4 Barcelona (iç saha)</li>",
+   "<li><b>3. maç:</b> Lille 2-4 Galatasaray (deplasman, 21 Ekim)</li>",
+   "<li><b>4. maç:</b> Galatasaray 2-0 Stuttgart (iç saha, 3 Kasım)</li>",
+   "<li><b>5. maç:</b> Galatasaray 1-0 Aston Villa (iç saha, 24 Kasım)</li>",
+   "</ul>",
+   "<p>Galatasaray bu beş maçta 9 gol attı, kalesinde 9 gol gördü. Takımın deplasmandaki tek galibiyeti Fransa'da Lille karşısında geldi; Atina maçı, sarı-kırmızılılara deplasmandaki ikinci galibiyeti için fırsat sunuyor.</p>",
+   "<h2>Bu maç Galatasaray için neden önemli?</h2>",
+   "<p>Yeni formatta lig aşaması 36 takımla ve her takım için 8 maç olarak oynanıyor. İlk 8'i bitiren takımlar doğrudan son 16 turuna yükseliyor; 9. ile 24. sıra arasındakiler play-off turu oynuyor, 25. sıra ve sonrası ise Avrupa kupalarına veda ediyor. Galatasaray'ın bu maçtan sonra lig aşamasında iki maçı kalacak. Bu nedenle Atina'da alınacak sonuç, hem play-off hattında kalma hem de üst sıralara yaklaşma hesabında belirleyici olacak.</p>",
+   "<p>Galatasaray, Atina'ya Süper Lig'deki galibiyetin ardından gidiyor. Sarı-kırmızılılar 4 Aralık Cuma akşamı sahasında Çaykur Rizespor'u 3-2 yendi. Teknik heyetin, iki maç arasındaki kısa süre nedeniyle kadroda bazı değişikliklere gidip gitmeyeceği ise maç saatinde netleşecek.</p>",
+   "<h2>Osimhen AEK maçında oynayacak mı?</h2>",
+   "<p>Sakatlığı nedeniyle yaklaşık bir aydır forma giyemeyen Victor Osimhen'in Atina'da sahada olması beklenmiyor. Teknik direktör Okan Buruk, 4 Aralık'taki Çaykur Rizespor maçını 3-2 kazandıktan sonra yaptığı açıklamada Nijeryalı forvetin henüz antrenmanlara başlamadığını, oyuncuyu tamamen hazır olduğunda kullanacaklarını söyledi.</p>",
+   "<blockquote class=\"hb-alinti\"><p>Osimhen daha antrenmanlara başlamadı.</p><cite>Okan Buruk, Galatasaray Teknik Direktörü</cite></blockquote>",
+   "<p>Galatasaray'ın kesin kadrosu ve ilk 11'i maçtan önce belli olacak.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>AEK-Galatasaray maçı ne zaman?</b> Bugün, 8 Aralık 2026 Salı günü.</p>",
+   "<p><b>Maç saat kaçta başlayacak?</b> Türkiye saatiyle 23.00'te.</p>",
+   "<p><b>Maç şifresiz mi?</b> Evet, TRT 1'den şifresiz yayımlanacak.</p>",
+   "<p><b>Maç nerede oynanacak?</b> Yunanistan'ın başkenti Atina'da, AEK'in iç saha maçlarını oynadığı Allwyn Arena'da.</p>"
+  ],
+  "kaynak": "Milli Gazete, Haber7 ve A Spor maç ve yayın bilgileri; beIN SPORTS (Okan Buruk'un Osimhen açıklaması); UEFA maç sayfası (teknik direktörler); Küre Ansiklopedi ve Flashscore (önceki maç sonuçları)",
+  "kaynaklar": [
+   {
+    "ad": "UEFA: AEK Athens - Galatasaray maç sayfası",
+    "url": "https://www.uefa.com/uefachampionsleague/match/2049650--aek-athens-vs-galatasaray/lineups/"
+   },
+   {
+    "ad": "Milli Gazete: AEK-Galatasaray maçı şifresiz mi? 8 Aralık maç saati ve yayın kanalları",
+    "url": "https://www.milligazete.com.tr/aek-galatasaray-maci-sifresiz-mi-tabiiden-izlenir-mi-8-aralik-mac-saati-ve-yayin-kanallari"
+   },
+   {
+    "ad": "Haber7: AEK-Galatasaray Şampiyonlar Ligi maçının yayın bilgileri",
+    "url": "https://spor.haber7.com/spor/haber/3682789-aek-galatasaray-sampiyonlar-ligi-macinin-yayin-bilgileri-osimhen-oynayacak-mi"
+   },
+   {
+    "ad": "A Spor: AEK-Galatasaray maçı ne zaman?",
+    "url": "https://www.aspor.com.tr/galatasaray/2026/12/01/aek-galatasaray-maci-ne-zaman-aek-galatasaray-tarihi-ve-saati"
+   },
+   {
+    "ad": "Flashscore: Lille-Galatasaray maç raporu",
+    "url": "https://www.flashscore.com/news/soccer-champions-league-lille-galatasaray-report-2026-10-21/AJRbMure/"
+   },
+   {
+    "ad": "beIN SPORTS: Okan Buruk'tan Osimhen açıklaması",
+    "url": "https://beinsports.com.tr/haber/okan-buruktan-osimhen-aciklamasi-aek-macinda-oynayacak-mi"
+   }
+  ]
+ },
+ {
   "slug": "kktc-secim-sonuclari-2026-ctp-birinci-parti",
   "baslik": "KKTC seçim sonuçları 2026: CTP yüzde 40 oyla birinci, 25 sandalye kazandı",
   "tarih": "7 Aralık 2026",

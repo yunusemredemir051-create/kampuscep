@@ -14,6 +14,9 @@
      düğmesinin üstünde duran kar. Hava durumundan bağımsız, sabit süsleme.
      Site sahibi "sil" diyene kadar açık; kaldırmak için KAR_BIRIKIMI = false yapılır. Hareketsiz olduğu için
      "hareketi azalt" açık cihazlarda da görünür. */
+  /* "Hareketi azalt" açıksa kar taneleri ve kar parçaları sıçramaz; hava yine okunur (karda koyu tema için) */
+  var hareketsiz = false;
+  try { hareketsiz = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var KAR_BIRIKIMI = true;
   /* Kar yüzeyi gerçek piksel genişliğinde çizilir (esnetilmez): tümsekler telefonda da bilgisayarda da doğal boyutta.
      Profil = birkaç dalganın toplamı + savrulmuş kar tepecikleri ([konum 0–1, genişlik, yükseklik]; sabit, her açılışta aynı). */
@@ -72,29 +75,140 @@
           '<feDistantLight azimuth="250" elevation="52"/></feDiffuseLighting>' +
         '<feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1=".92" k2="0" k3=".1" k4=".04" result="m"/>' +
         '<feComposite in="m" in2="SourceAlpha" operator="in"/></filter></defs>' +
-      (ince ? "" : '<path d="' + golge + '" fill="#9fb0d3" opacity=".45" filter="url(#' + n + 'b)"/>') +
-      '<g filter="url(#' + n + 'd)"><path d="' + govde + '" fill="url(#' + n + 'g)" filter="url(#' + n + 'i)"/></g>' +
-      '<path d="' + ust + '" fill="none" stroke="#b9c6e2" stroke-width="1.2" opacity=".55" transform="translate(0 2.2)"/>' +
-      '<path d="' + ust + '" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>' +
+      (ince ? "" : '<path class="kb-golge" d="' + golge + '" fill="#9fb0d3" opacity=".45" filter="url(#' + n + 'b)"/>') +
+      '<g filter="url(#' + n + 'd)"><path class="kb-govde" d="' + govde + '" fill="url(#' + n + 'g)" filter="url(#' + n + 'i)"/></g>' +
+      '<path class="kb-ust" d="' + ust + '" fill="none" stroke="#b9c6e2" stroke-width="1.2" opacity=".55" transform="translate(0 2.2)"/>' +
+      '<path class="kb-ust" d="' + ust + '" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>' +
       parilti + "</svg>";
   }
+  /* Var olan kar çiziminin yalnızca yollarını günceller (filtreler yeniden kurulmaz; oynarken akıcı kalır). */
+  function yollariGuncelle(svg, p, altYol) {
+    var ust = "M" + p[0][0].toFixed(1) + "," + p[0][1].toFixed(1);
+    for (var i = 1; i < p.length; i++) ust += " L" + p[i][0].toFixed(1) + "," + p[i][1].toFixed(1);
+    var g = svg.querySelector(".kb-govde"), s = svg.querySelector(".kb-golge"), u = svg.querySelectorAll(".kb-ust");
+    if (g) g.setAttribute("d", altYol(0));
+    if (s) s.setAttribute("d", altYol(3));
+    for (var k = 0; k < u.length; k++) u[k].setAttribute("d", ust);
+  }
+
+  /* ---------------- KARLA OYNAMA ----------------
+     Kara dokununca: kar o noktadan oyulur, küçük kar parçaları sıçrar, hafif "kart kurt" sesi ve kısa titreşim.
+     Parmağı sürükleyince kar yol yol açılır. Oyuklar birkaç saniyede yavaşça yeniden kar dolar.
+     Ses, sitenin ses ayarına uyar (Ayarlar'da ses kapalıysa çalmaz). */
+  var ses = null, gurultu = null;
+  function sesAcik() { try { return localStorage.getItem("kc-ses") !== "0"; } catch (e) { return true; } }
+  function karSesi(guc) {
+    if (!sesAcik()) return;
+    try {
+      if (!ses) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ses = new AC(); }
+      if (ses.state === "suspended") ses.resume();
+      if (!gurultu) {
+        var n = Math.floor(ses.sampleRate * 0.5); gurultu = ses.createBuffer(1, n, ses.sampleRate);
+        var d = gurultu.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      }
+      var z = ses.currentTime, ana = ses.createGain(); ana.gain.value = 0.55 * guc; ana.connect(ses.destination);
+      var tane = guc > 0.7 ? 6 : 3;                                            // kar ezilmesi: art arda kısa hışırtı taneleri
+      for (var t = 0; t < tane; t++) {
+        var b = z + t * (0.018 + Math.random() * 0.02), uz = 0.025 + Math.random() * 0.03;
+        var src = ses.createBufferSource(); src.buffer = gurultu;
+        var f = ses.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 0.9; f.frequency.value = 900 + Math.random() * 1800;
+        var lp = ses.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3800;
+        var g = ses.createGain(); g.gain.setValueAtTime(0.0001, b); g.gain.linearRampToValueAtTime(0.35 + Math.random() * 0.3, b + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, b + uz);
+        src.connect(f); f.connect(lp); lp.connect(g); g.connect(ana); src.start(b, Math.random() * 0.4, uz + 0.02);
+      }
+      if (guc > 0.7) {                                                          // dokunuşta yumuşak, tok bir alt ses
+        var o = ses.createOscillator(), og = ses.createGain(); o.type = "sine";
+        o.frequency.setValueAtTime(170, z); o.frequency.exponentialRampToValueAtTime(90, z + 0.08);
+        og.gain.setValueAtTime(0.0001, z); og.gain.linearRampToValueAtTime(0.18, z + 0.005); og.gain.exponentialRampToValueAtTime(0.0001, z + 0.1);
+        o.connect(og); og.connect(ana); o.start(z); o.stop(z + 0.12);
+      }
+    } catch (e) {}
+  }
+  function titret(ms) { if (sesAcik() && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
+
+  var parcaKatman = null, parcalar = [], parcaDongu = false;
+  function karSicrat(cx, cy, adet) {
+    if (hareketsiz) return;
+    if (!parcaKatman) { parcaKatman = document.createElement("div"); parcaKatman.className = "kar-parca"; parcaKatman.setAttribute("aria-hidden", "true"); document.body.appendChild(parcaKatman); }
+    for (var i = 0; i < adet && parcalar.length < 90; i++) {
+      var e = document.createElement("i"), b = 2.5 + Math.random() * 4;
+      e.style.width = e.style.height = b.toFixed(1) + "px";
+      parcaKatman.appendChild(e);
+      parcalar.push({ e: e, x: cx + (Math.random() - 0.5) * 10, y: cy, vx: (Math.random() - 0.5) * 3.2, vy: -(2.2 + Math.random() * 3.4), o: 1, t: 0 });
+    }
+    if (!parcaDongu) { parcaDongu = true; requestAnimationFrame(parcaAdim); }
+  }
+  function parcaAdim() {
+    for (var i = parcalar.length - 1; i >= 0; i--) {
+      var q = parcalar[i]; q.t++; q.vy += 0.22; q.vx *= 0.985; q.x += q.vx; q.y += q.vy; q.o = Math.max(0, 1 - q.t / 46);
+      q.e.style.transform = "translate(" + q.x.toFixed(1) + "px," + q.y.toFixed(1) + "px)"; q.e.style.opacity = q.o.toFixed(2);
+      if (q.o <= 0) { q.e.remove(); parcalar.splice(i, 1); }
+    }
+    if (parcalar.length) requestAnimationFrame(parcaAdim); else parcaDongu = false;
+  }
+
+  /* Ortak oyun bağlayıcı: svg'deki kar gövdesine dokunma/sürükleme → kaz(x, güç) çağrılır, sonra yeniden çizilir.
+     kaz true dönerse yeniden çizim gerekir; dol() oyukları biraz doldurur, hâlâ oyuk varsa true döner. */
+  function oyunBagla(kap, kaz, dol, ciz) {
+    var basili = false, sonSes = 0, bekliyor = false, dolum = null;
+    function cizIste() { if (bekliyor) return; bekliyor = true; requestAnimationFrame(function () { bekliyor = false; ciz(); }); }
+    function doldur() {
+      if (dolum) return;
+      dolum = setInterval(function () { var devam = dol(); cizIste(); if (!devam) { clearInterval(dolum); dolum = null; } }, 140);
+    }
+    function vur(ev, guc) {
+      var svg = kap.querySelector("svg"); if (!svg) return;
+      var r = svg.getBoundingClientRect(), x = ev.clientX - r.left;
+      if (kaz(x, guc, ev.clientY - r.top)) { cizIste(); doldur(); }
+      karSicrat(ev.clientX, ev.clientY, guc > 0.7 ? 18 : 4);
+      var simdi = Date.now();
+      if (guc > 0.7 || simdi - sonSes > 90) { sonSes = simdi; karSesi(guc); }
+    }
+    kap.addEventListener("pointerdown", function (ev) {
+      if (!ev.target.closest || !ev.target.closest(".kb-govde")) return;
+      basili = true; try { ev.target.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault(); titret(10); vur(ev, 1);
+    });
+    kap.addEventListener("pointermove", function (ev) { if (basili) vur(ev, 0.55); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (o) { kap.addEventListener(o, function () { basili = false; }); });
+  }
+
   /* Bir kutunun kenarına kar şeridi: alt = kutunun içinde alt kenara oturur (afiş), ust = kutunun üstüne yağmış kar (Bugün/Yarın düğmesi) */
   var UST_TEPELER = [[0.12, 0.05, 0.35], [0.36, 0.07, 0.25], [0.55, 0.04, 0.3], [0.8, 0.06, 0.35]];
-  function seritCiz(el, buyuk, kucuk, taban, ust) {
-    var w = Math.round(el.clientWidth), H = w < 600 ? kucuk : buyuk;
-    var p = profil(w, H, ust ? UST_TEPELER : KENAR_TEPELER, taban, ust ? 14 : 0);
-    return karSvg(w, H, p, function (kay) { return yol(p, H, kay); }, ust);
-  }
   function serit(el, sinif, buyuk, kucuk, taban, ust) {
     if (!el || el.querySelector("." + sinif)) return;
     var k = document.createElement("div");
     k.className = "kar-serit " + sinif; k.setAttribute("aria-hidden", "true");
-    k.innerHTML = seritCiz(el, buyuk, kucuk, taban, ust);
+    var w, H, p0, oyuk;
+    function kur() {
+      w = Math.round(el.clientWidth); H = w < 600 ? kucuk : buyuk;
+      p0 = profil(w, H, ust ? UST_TEPELER : KENAR_TEPELER, taban, ust ? 14 : 0);
+      oyuk = p0.map(function () { return 0; });
+      k.innerHTML = karSvg(w, H, p0, function (kay) { return yol(p0, H, kay); }, ust);
+    }
+    function simdiki() { return p0.map(function (q, i) { return [q[0], H - (H - q[1]) * (1 - oyuk[i])]; }); }
+    kur();
     el.appendChild(k);
+    oyunBagla(k, function (x, guc) {
+      var r = (ust ? 14 : 22) * (guc > 0.7 ? 1 : 0.75), i0 = x / 4, deg = false;
+      for (var i = Math.max(0, Math.floor(i0 - r / 2)); i <= Math.min(oyuk.length - 1, Math.ceil(i0 + r / 2)); i++) {
+        var d = (i - i0) / (r / 4), y = (guc > 0.7 ? 0.8 : 0.6) * Math.exp(-d * d);
+        if (y > oyuk[i]) { oyuk[i] = Math.min(0.92, oyuk[i] * 0.5 + y); deg = true; }
+      }
+      return deg;
+    }, function () {
+      var kalan = false;
+      for (var i = 0; i < oyuk.length; i++) { if (oyuk[i] > 0.004) { oyuk[i] *= 0.975; kalan = true; } else oyuk[i] = 0; }
+      return kalan;
+    }, function () {
+      var p = simdiki(), svg = k.querySelector("svg");
+      if (svg) yollariGuncelle(svg, p, function (kay) { return yol(p, H, kay); });
+    });
     var son = el.clientWidth, zam;
     addEventListener("resize", function () {
       clearTimeout(zam);
-      zam = setTimeout(function () { if (el.clientWidth !== son) { son = el.clientWidth; k.innerHTML = seritCiz(el, buyuk, kucuk, taban, ust); } }, 150);
+      zam = setTimeout(function () { if (el.clientWidth !== son) { son = el.clientWidth; kur(); } }, 150);
     });
   }
   /* Bina çatısına kar: görselin saydam olmayan ilk pikselleri sütun sütun okunur (çatı, kule, ağaç tepeleri);
@@ -113,17 +227,18 @@
           for (var j = 0; j < ch; j++) if (v[(j * cw + i) * 4 + 3] > 120) { y = j; break; }
           ust.push(y);
         }
-        var o = gw / cw, kal = Math.max(3.5, gw / 26), p = [], dolu = [];
+        var o = gw / cw, kal = Math.max(3.5, gw / 26), p = [], dolu0 = [];
         for (var i2 = 0; i2 < cw; i2++) {
-          var y0 = ust[i2]; if (y0 < 0) { dolu.push(0); p.push([i2 * o, 0]); continue; }
+          var y0 = ust[i2]; if (y0 < 0) { dolu0.push(0); p.push([i2 * o, 0]); continue; }
           var e = Math.abs((ust[Math.min(cw - 1, i2 + 1)] < 0 ? y0 : ust[Math.min(cw - 1, i2 + 1)]) - (ust[Math.max(0, i2 - 1)] < 0 ? y0 : ust[Math.max(0, i2 - 1)]));
           var t = kal * Math.max(0, 1 - e / 6) * (0.75 + 0.25 * Math.sin(i2 / 3.1) * Math.sin(i2 / 7.3 + 1));
-          dolu.push(t); p.push([i2 * o, y0 * o]);
+          dolu0.push(t); p.push([i2 * o, y0 * o]);
         }
+        var oyuk = dolu0.map(function () { return 0; }), dolu = dolu0.slice();
         /* üst yüzey = çatı çizgisi − kalınlık; alt kenar = çatı çizgisi (kar çatının üstüne oturur) */
-        var yuz = p.map(function (q, k2) { return [q[0], q[1] - dolu[k2]]; });
+        var yuzey = function () { return p.map(function (q, k2) { return [q[0], q[1] - dolu[k2]]; }); };
         var d = function (kay) {
-          var s2 = "", acik = false;
+          var yuz = yuzey(), s2 = "", acik = false;
           for (var k3 = 0; k3 < p.length; k3++) {
             if (dolu[k3] < 0.6) { if (acik) { s2 += " Z"; acik = false; } continue; }
             if (!acik) { s2 += " M" + p[k3][0].toFixed(1) + "," + (p[k3][1] + 1.5).toFixed(1); acik = true; }
@@ -140,8 +255,23 @@
         kap.className = "kar-bina"; img.parentNode.insertBefore(kap, img); kap.appendChild(img);
         var k = document.createElement("span");
         k.className = "kar-cati"; k.setAttribute("aria-hidden", "true");
-        k.innerHTML = karSvg(Math.round(gw), Math.round(gh), yuz, d).replace(/<circle[^>]*>/g, "");
+        k.innerHTML = karSvg(Math.round(gw), Math.round(gh), yuzey(), d).replace(/<circle[^>]*>/g, "");
         kap.appendChild(k);
+        oyunBagla(k, function (x, guc) {
+          var i0 = x / o, r = (guc > 0.7 ? 9 : 6) / o, deg = false;
+          for (var i3 = Math.max(0, Math.floor(i0 - r)); i3 <= Math.min(cw - 1, Math.ceil(i0 + r)); i3++) {
+            var dd = (i3 - i0) / (r / 2), y3 = (guc > 0.7 ? 0.9 : 0.6) * Math.exp(-dd * dd);
+            if (y3 > oyuk[i3]) { oyuk[i3] = Math.min(0.95, y3); deg = true; }
+          }
+          return deg;
+        }, function () {
+          var kalan = false;
+          for (var i4 = 0; i4 < cw; i4++) { if (oyuk[i4] > 0.004) { oyuk[i4] *= 0.975; kalan = true; } else oyuk[i4] = 0; }
+          return kalan;
+        }, function () {
+          for (var i5 = 0; i5 < cw; i5++) dolu[i5] = dolu0[i5] * (1 - oyuk[i5]);
+          var svg = k.querySelector("svg"); if (svg) yollariGuncelle(svg, yuzey(), d);
+        });
       } catch (e) {}
     };
     if (img.complete && img.naturalWidth) calis(); else img.addEventListener("load", calis, { once: true });
@@ -156,7 +286,12 @@
       ".gun-sec{position:relative}" +
       ".kar-bina{position:relative;display:inline-block;flex:none;line-height:0}" +
       ".kar-cati{position:absolute;left:0;top:0;pointer-events:none}" +
-      ".kar-cati svg{display:block;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(25,35,80,.25))}";
+      ".kar-cati svg{display:block;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(25,35,80,.25))}" +
+      ".kar-serit svg,.kar-cati svg{pointer-events:none}" +
+      ".kb-govde{pointer-events:visiblePainted;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}" +   // yalnızca karın kendisi dokunulabilir
+      ".kar-parca{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}" +
+      ".kar-parca i{position:absolute;left:0;top:0;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;" +
+        "box-shadow:0 0 0 .5px rgba(96,112,170,.4),0 1px 3px rgba(60,80,150,.35);will-change:transform,opacity}";
     document.head.appendChild(css);
     serit(document.querySelector("#ana .afis"), "kar-afis", 52, 38, 0.3);       // ana sayfa: karşılama kartının alt kenarı
     serit(document.querySelector(".gun-sec"), "kar-ust", 20, 16, 0.48, true);          // yurt sayfaları: Bugün/Yarın düğmesinin üstü
@@ -167,9 +302,6 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", birikim); else birikim();
   }
 
-  /* "Hareketi azalt" açıksa kar taneleri düşmez; hava yine okunur (karda koyu tema için) */
-  var hareketsiz = false;
-  try { hareketsiz = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
 
   /* önizleme anahtarı */
   var onizleme = null;

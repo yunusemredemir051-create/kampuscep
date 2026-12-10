@@ -1,26 +1,59 @@
 {
  "_aciklama": "Kategori başına genel kapak görselleri (istekler/haber-editoryal.md > Görsel). Dosyalar gorseller/haberler/havuz/ içinde. Her öğe: {\"dosya\": \"havuz/ekonomi-1.webp\", \"alt\": \"...\", \"prompt\": \"...\", \"son_kullanim\": \"2026-11-27\"}",
- "turkiye-gundemi": [],
+ "turkiye-gundemi": [
+  {
+   "dosya": "havuz/turkiye-gundemi-1.webp",
+   "alt": "Kış güneşinin yüksek pencerelerden süzüldüğü, cilalı mermer zeminli uzun bir kamu binası koridoru; sağda koyu ahşap kapılar, duvar lambaları ve lacivert bekleme bankları",
+   "prompt": "Realistic editorial news photograph, landscape 16:9. A long, quiet marble corridor inside a modern public institution building in Türkiye, with tall dark wooden doors on the right side, a row of plain benches, and soft winter daylight falling through high windows onto the polished floor. Natural light, shallow depth of field, muted natural colors with small navy blue (benches, door shadows) and warm yellow (sunlight patches, wall lamps) accents. Calm open wall area on the left side for a headline. No people, no faces, no readable text, no numbers, no signs, no logos, no brands, no emblems, no flags, no portraits, no statues.",
+   "son_kullanim": "2026-12-09"
+  }
+ ],
  "memur-ve-kamu": [],
  "egitim": [],
  "ekonomi": [],
  "teknoloji": [],
  "saglik": [],
- "dunya": [],
+ "dunya": [
+  {
+   "dosya": "havuz/dunya-1.webp",
+   "alt": "Akşam ışığında bir çalışma odasında duvara asılı büyük dünya haritası, ahşap masa üzerinde masa küresi ve gözlük, solda şehir manzaralı pencere",
+   "prompt": "Realistic editorial news photograph, landscape 16:9. A large old printed world map pinned on a wall in a quiet international newsroom, with a desk globe and a pair of reading glasses on a wooden desk in the foreground in focus, soft evening light from a window. Natural light, shallow depth of field, muted natural colors with small navy blue (oceans on the map) and warm yellow (desk lamp glow) accents. Calm open area on the left side for a headline. No people, no readable text, no place names, no numbers, no logos, no brands, no emblems, no flags.",
+   "son_kullanim": "2026-12-08"
+  },
+  {
+   "dosya": "havuz/dunya-2.webp",
+   "alt": "Basın toplantısı öncesi boş bir salonda ahşap kürsü üzerinde mikrofonlar, arkada lacivert perde önünde tripodlara kurulu televizyon kameraları ve boş sandalye sıraları",
+   "prompt": "Realistic editorial news photograph, landscape 16:9. An empty international press conference hall before a briefing: rows of plain chairs, several unbranded microphones clustered on a wooden lectern in sharp focus, television cameras on tripods softly blurred at the back, heavy navy blue curtains. Natural light mixed with warm stage lights, shallow depth of field, muted natural colors with small navy blue (curtains, chairs) and warm yellow (stage light glow) accents. Calm open area on the left side for a headline. No people, no faces, no readable text, no numbers, no logos, no brands, no emblems, no flags, no national symbols.",
+   "son_kullanim": "2026-12-10"
+  }
+ ],
  "spor": [
   {
    "dosya": "havuz/spor-1.webp",
    "alt": "Gün batımında boş bir stadyumda orta saha çizgisinin üzerinde duran beyaz futbol topu, arkada lacivert koltuklu tribünler ve yanan projektörler",
    "prompt": "Realistic editorial news photograph, landscape 16:9. A single plain white football resting on the center circle of a green grass pitch inside an empty stadium in Türkiye at dusk, empty stands softly blurred in the background, floodlights glowing. Natural light, shallow depth of field, muted natural colors with small navy blue (seats) and warm yellow (floodlight glow) accents. Calm open grass area on the left side for a headline. No people, no readable text, no numbers, no logos, no brands, no team crests, no flags, no advertising boards text.",
-   "son_kullanim": "2026-12-06"
+   "son_kullanim": "2026-12-09"
   },
   {
    "dosya": "havuz/spor-2.webp",
    "alt": "Maç öncesi boş bir kapalı spor salonunda parlak ahşap parke üzerinde duran beyaz top, arkada lacivert koltuklu tribünler ve yanan salon ışıkları",
    "prompt": "Realistic editorial news photograph, landscape 16:9. An empty modern indoor sports arena in Türkiye before a match: polished wooden court with plain painted lines, a single plain ball resting on the floor near the center line, empty spectator seats softly blurred in the background, arena lights glowing. Natural light mixed with warm arena lighting, shallow depth of field, muted natural colors with small navy blue (seats) and warm yellow (light glow) accents. Calm open court area on the left side for a headline. No people, no readable text, no numbers, no scoreboard text, no logos, no brands, no team crests, no flags, no advertising boards text.",
-   "son_kullanim": "2026-12-07"
+   "son_kullanim": "2026-12-09"
+  },
+  {
+   "dosya": "havuz/spor-3.webp",
+   "alt": "Gece ışıkları yanan boş bir stadyumda kale ağlarının içinde duran beyaz futbol topu, arkada lacivert koltuklu tribünler",
+   "prompt": "Realistic editorial news photograph, landscape 16:9. Close view of an empty football goal at night in a stadium in Türkiye: white goal net slightly moving, a plain white ball resting in the net, green grass with fresh white lines, empty stands and glowing floodlights softly blurred in the background. Natural light from floodlights, shallow depth of field, muted natural colors with small navy blue (seats) and warm yellow (floodlight glow) accents. Calm open dark grass area on the left side for a headline. No people, no readable text, no numbers, no logos, no brands, no team crests, no flags, no advertising boards text.",
+   "son_kullanim": "2026-12-10"
   }
  ],
- "yasam": [],
+ "yasam": [
+  {
+   "dosya": "havuz/yasam-1.webp",
+   "alt": "Akşam alacakaranlığında taş evlerle çevrili Arnavut kaldırımlı eski bir sokak; ışıkları yanan dükkân vitrinleri ve sokak lambaları, önde ahşap masada buharı tüten iki bardak çay, uzakta bir minare",
+   "prompt": "Realistic editorial news photograph, landscape 16:9. Early evening in an old stone neighborhood of a city in Türkiye: a quiet cobblestone street with warm yellow lights glowing from shop windows and street lamps, a few steaming glasses of tea on a small café table in the foreground in focus, the deep navy blue dusk sky above the rooftops. Everyday social life atmosphere, peaceful and inviting. Natural light, shallow depth of field, muted natural colors with small navy blue and warm yellow accents. Calm open area on the left side for a headline. No people, no faces, no readable text, no signs, no numbers, no logos, no brands, no emblems, no flags.",
+   "son_kullanim": "2026-12-10"
+  }
+ ],
  "universite-ve-kampus": []
 }
