@@ -214,7 +214,7 @@
   function karMotoru(kap, adim, taban, h0, enCok, yaricap, ciz) {
     var n = h0.length, m = h0.slice(), r = h0.map(function () { return 1; });
     var iz = h0.map(function (_, i) { var b = puruzlu(Math.floor(i / 4) + 97), c = puruzlu(Math.floor(i / 4) + 98), u = (i % 4) / 4; return 0.35 * puruzlu(i) + 0.65 * (b + (c - b) * u); }); // küreğin bıraktığı düzensiz iz
-    var egim = Math.max(0.9, adim * 0.8);            // taze karın doğal eğimi (komşu sütun farkı, px)
+    var egim = Math.max(1.1, adim * 1.05);           // taze karın doğal eğimi (komşu sütun farkı, px); kar yapışkandır, sıvı gibi yayılmaz
     var basili = false, aktif = false, birakT = 0, son = null, sonT = 0, yon = 0, hiz = 0;
     var kare = 0, kutle = 0, toplam = 0, once = 0, yuk = 0, atla = false, sonTit = 0;
     function zemin(i) { return i >= 0 && i < n && taban(i) != null; }
@@ -280,13 +280,13 @@
       var i, a, dm;
       for (i = 1; i < n - 1; i++) {                     // tepeler hafifçe yuvarlanır (kütle korunur)
         if (!zemin(i - 1) || !zemin(i) || !zemin(i + 1)) continue;
-        var e = 0.07 * (fark(i - 1) - 2 * fark(i) + fark(i + 1));
+        var e = 0.025 * (fark(i - 1) - 2 * fark(i) + fark(i + 1));   // düşük: tepeler su gibi akmasın, yavaşça otursun
         dm = e * r[i];
         if (dm < 0) dm = -Math.min(-dm, m[i]);
         else dm = Math.min(dm, 2 * m[i - 1], 2 * m[i + 1]);
         m[i] += dm; m[i - 1] -= dm / 2; m[i + 1] -= dm / 2;
       }
-      for (var t = 0; t < 4; t++) {                     // çığ: doğal eğimi aşan fazla kar komşuya kayar
+      for (var t = 0; t < 2; t++) {                     // çığ: doğal eğimi aşan fazla kar komşuya kayar
         var ileri = t % 2 === 0;
         for (a = 0; a < n - 1; a++) {
           i = ileri ? a : n - 2 - a;
@@ -303,10 +303,11 @@
         if (fz > 0.05) { dm = fz * r[i] * 0.35; m[i] -= dm; dok(i + dis, dm, dis); }
       }
     }
-    function dondur(f) {                                // kar yavaşça doğal hâline döner
-      var k = 1 - Math.pow(0.982, f), kalan = false;
+    function dondur(f) {                                // kar, yeniden yağıyormuş gibi yavaş ve düzenli doğal hâline döner
+      var k = 1 - Math.pow(0.996, f), kalan = false;   // (site sahibinin arkadaşı: "hızlı doluyor, sıvı gibi"; 10 Aralık 2026)
       for (var i = 0; i < n; i++) {
-        m[i] += (h0[i] - m[i]) * k; r[i] += (1 - r[i]) * k;
+        var d = h0[i] - m[i], adm = Math.min(Math.abs(d), (0.022 + Math.abs(d) * 0.0015) * f);   // saniyede ~1,5 px: çukur karla yavaşça dolar
+        m[i] += d > 0 ? adm : -adm; r[i] += (1 - r[i]) * k;
         if (Math.abs(m[i] - h0[i]) > 0.03 || r[i] - 1 > 0.004) kalan = true; else { m[i] = h0[i]; r[i] = 1; }
       }
       return kalan;
@@ -319,7 +320,7 @@
         hiz *= Math.pow(0.9, f); kurekAyarla(kutle, hiz);
         if (kutle > 1.5 && zaman - sonTit > 110) { sonTit = zaman; titret(Math.min(12, 3 + kutle)); }   // ağır kar itilirken hafif titreşim
       }
-      else if (zaman - birakT > 1000 && !dondur(f)) { aktif = false; once = 0; ciz(kalin); return; }
+      else if (zaman - birakT > 3500 && !dondur(f)) { aktif = false; once = 0; ciz(kalin); return; }
       if (!atla) { var c0 = performance.now(); ciz(kalin); yuk = yuk * 0.9 + (performance.now() - c0) * 0.1; }
       atla = yuk > 7 ? !atla : false;                  // yavaş cihazda çizim her iki karede bir (fizik her karede)
       requestAnimationFrame(dongu);
@@ -773,7 +774,7 @@
       var e = document.createElement("i"), b = r(3, 7);
       e.style.left = r(0, 100) + "vw"; e.style.width = e.style.height = b + "px";
       e.style.opacity = r(.4, .85); e.style.setProperty("--x", r(-30, 40) + "px");
-      e.style.animationDuration = r(9, 18) + "s"; e.style.animationDelay = -r(0, 18) + "s";
+      e.style.animationDuration = r(14, 26) + "s"; e.style.animationDelay = -r(0, 26) + "s";   // yavaş, süzülen kar
       k.appendChild(e);
     }
     document.body.appendChild(k);
