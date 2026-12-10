@@ -388,15 +388,20 @@
     }
     kur();
     el.appendChild(k);
+    /* Kutunun genişliği değişince (yazı tipi/CSS geç yüklendi, ekran döndü, pencere büyüdü) kar yeniden kurulur;
+       böylece kar hiçbir zaman kutudan kısa ya da taşkın kalmaz. */
     var son = el.clientWidth, zam;
-    addEventListener("resize", function () {
+    function olc() {
       clearTimeout(zam);
       zam = setTimeout(function () {
-        if (el.clientWidth === son) return;
+        if (Math.round(el.clientWidth) === Math.round(son)) return;
         son = el.clientWidth;
         var yeni = k.cloneNode(false); k.replaceWith(yeni); k = yeni; kur();   // eski dinleyiciler eski öğeyle gider
-      }, 150);
-    });
+        if (api.yenilendi) api.yenilendi();
+      }, 120);
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(olc).observe(el); else addEventListener("resize", olc);
+    addEventListener("load", olc);
     return api;
   }
   /* Bina çatısına kar: görselin saydam olmayan ilk pikselleri sütun sütun okunur (çatı, kule, ağaç tepeleri);
@@ -657,16 +662,31 @@
   }
   function zemin(sonra) {                               // sayfanın en altı: kar zemini + kardan adam
     if (!sonra || document.querySelector(".kar-zemin")) return;
+    /* Dış kutu sayfa akışında yer tutar ama genişliği kapsayıcıya bağlıdır (sayfayı genişletmez).
+       Kar, kardan adam ve dolgu iç katmandadır; iç katman mutlak konumludur ve ekranın iki ucuna uzanır.
+       Mutlak konumlu öğe kapsayıcının boyut hesabına girmediği için sayfa hiçbir durumda yana taşmaz. */
+    var dis = document.createElement("div");
+    dis.className = "kar-zemin";
     var z = document.createElement("div");
-    z.className = "kar-zemin";
-    sonra.parentNode.insertBefore(z, sonra.nextSibling);
-    function tamGenislik() {                            // kar ekranın bir ucundan öbür ucuna uzansın (kenar boşluklarına takılmasın)
-      z.style.marginLeft = "0px"; z.style.width = "";
-      var sol = z.getBoundingClientRect().left;
-      z.style.marginLeft = (-sol) + "px"; z.style.width = document.documentElement.clientWidth + "px";
+    z.className = "kar-zemin-ic";
+    dis.appendChild(z);
+    sonra.parentNode.insertBefore(dis, sonra.nextSibling);
+    var dolgu = document.createElement("div");          // şeridin altından sayfanın en dibine kadar kar
+    dolgu.className = "kar-dolgu"; dolgu.setAttribute("aria-hidden", "true");
+    z.appendChild(dolgu);
+    function yerlestir() {
+      var vw = document.documentElement.clientWidth, r = dis.getBoundingClientRect();
+      z.style.left = (-r.left) + "px"; z.style.width = vw + "px";
+      dolgu.style.height = "0px";
+      var alt = r.bottom + scrollY;
+      var dip = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      dolgu.style.height = Math.max(0, Math.ceil(dip - alt)) + "px";
     }
-    tamGenislik();
-    addEventListener("resize", tamGenislik);           // şeridin kendi yeniden kurulumundan önce çalışır
+    yerlestir();
+    var bekle;
+    function yeniden() { clearTimeout(bekle); bekle = setTimeout(yerlestir, 60); }
+    if ("ResizeObserver" in window) { var ro = new ResizeObserver(yeniden); ro.observe(dis); ro.observe(document.body); }
+    addEventListener("resize", yeniden); addEventListener("load", yeniden);
     var s = serit(z, "kar-taban", 60, 46, 0.5);
     if (s) kardanAdam(z, s);
   }
@@ -690,8 +710,10 @@
       ".kar-parca i.tp{margin:-3px 0 0 -3px;border-radius:46% 54% 50% 48%;" +                                   // düşen kar topağı
         "background:radial-gradient(circle at 36% 30%,#fff 0,#f3f6fc 45%,#d5deef 100%);box-shadow:0 1px 2px rgba(40,55,110,.35)}" +
       /* sayfa altı kar zemini ve kardan adam */
-      ".kar-zemin{position:relative;height:178px;margin-top:8px;overflow:visible}" +
+      ".kar-zemin{position:relative;height:178px;margin-top:8px;min-width:0}" +
+      ".kar-zemin-ic{position:absolute;top:0;left:0;width:100%;height:100%}" +
       ".kar-taban{bottom:0}" +
+      ".kar-dolgu{position:absolute;left:0;right:0;top:100%;margin-top:-2px;background:linear-gradient(#e2e9f5,#d7e0ef 120px,#cfd8ea);pointer-events:none}" +
       ".kardan-adam{position:absolute;left:0;top:0;width:88px;height:126px;z-index:4;transform-origin:50% 100%;cursor:grab;" +
         "touch-action:none;-webkit-tap-highlight-color:transparent;will-change:transform;filter:drop-shadow(0 2px 3px rgba(25,35,80,.22))}" +
       ".kardan-adam svg{display:block;overflow:visible}.kardan-adam.tutuldu{cursor:grabbing}" +
