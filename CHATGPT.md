@@ -17,6 +17,11 @@ Sınav Koçum, akademik takvim, haberler, Yol Arkadaşı (taksi paylaşımı), s
 3. Metinler: arayüz metinleri, sponsor/reklam sayfası metinleri, duyurular.
 4. Codex'in açtığı PR'lar için "ikinci göz" incelemesi (sana diff ya da ekran görüntüsü verilir).
 
+**Öncelik mobil uygulama:** Site sahibi için Android uygulaması masaüstü sitesinden daha önemli. Ekranları önce telefon için,
+gerçek bir Android uygulaması gibi tasarla (alt sekme çubuğu, uygulama başlık çubuğu, tek elle kullanım, uygulama içi
+geçişler, boş/yükleniyor/çevrimdışı durumları); masaüstü sonra gelir. Ölçüt: Play Store'daki iyi yapılmış Türk uygulamalarının
+yanında geride kalmamak ve KampüsCepte'ye özgü görünmek. Her ekran taslağını telefon çerçevesinde (390 × 844) göster.
+
 **Çıktı biçimi:** Her işi Codex'in uygulayabileceği bir **brief** olarak bitir: amaç, ekranın bilgi hiyerarşisi
 (1., 2., 3. öncelik), mobil ve masaüstü yerleşim, renk/tipografi kararları, bileşen listesi, metinlerin son hâli,
 kabul ölçütleri, görsellerin dosya adları ve ölçüleri. Brief'in başlığı `brief-<madde-no>-<konu>.md` olsun.

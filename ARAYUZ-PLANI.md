@@ -39,6 +39,7 @@ Arayüz adımlarından bağımsız ek görevler: **Ek 1 (temiz adresler)**, **Ek
 - [ ] Koyu mod ve en az iki takım temasında (örn. Galatasaray, Beşiktaş) okunaklı mı?
 - [ ] Logo, avatarlar ve `gorseller/` çizimleri aynen duruyor mu?
 - [ ] Bütün düğmeler, linkler, giriş, yorum, puanlama eskisi gibi çalışıyor mu? Konsolda hata yok mu?
+- [ ] Mobilde Ek 7'deki "web sitesi gibi davranmıyor" kabul testinden geçti mi (Android uygulamasında, gerçek telefonda)?
 - [ ] Özel gün temaları yeni tasarımda bozulmadı mı? En az şu önizlemelerle kontrol et: `?tarih=2026-11-24` (Öğretmenler Günü),
       `?tarih=2027-02-15` (Ramazan), `?tarih=2027-11-10` (10 Kasım); sonra `?tarih=kapat`.
 - [ ] Önceki adımlarda kurulan bileşenler (başlık, liste satırı, düğme, sekme) yeniden kullanıldı mı, yenisi icat edilmedi mi?
@@ -517,6 +518,26 @@ reddedebilir. Bu görev Play yayını için de önemlidir.
 6. **Performans ve test:** düşük ve orta segment cihaz profillerinde (emülatörde düşük RAM/CPU profili ve mümkünse gerçek
    bir ucuz cihazda) açılış süresi, kaydırma akıcılığı ve bellek ölçülür; önce/sonra değerleri PR'a yazılır.
    Farklı ekran boyutları (küçük telefon, büyük telefon, tablet) ekran görüntüleriyle kontrol edilir.
+
+### "Web sitesi gibi davranmıyor" kabul testi (her aşamada, gerçek telefonda)
+
+Site sahibinin en önemli beklentisi: kullanıcı uygulamayı açtığında Chrome'da açılmış bir site değil, gerçek bir Android
+uygulaması kullandığını hissetmeli. Ek 7'nin her aşaması ve mobilde her ekran (Adım 2–13) şu listeden geçmeden PR açılmaz;
+PR'a maddelerin sonucu ve telefon ekran kaydı (kısa video ya da GIF) eklenir:
+
+- [ ] Açılışta beyaz ekran, tarayıcı yükleme çubuğu, adres çubuğu ya da "Chrome'da çalıştırılıyor" türü bir şey görünmüyor; yerel açılış ekranından doğrudan uygulamaya geçiliyor.
+- [ ] Sekme/sayfa geçişlerinde sayfa baştan yüklenmiyor, ekran beyaza dönmüyor; geçiş uygulama içi animasyonla oluyor.
+- [ ] Geri tuşu: açık panel/sayfa kapanır → önceki ekran → ana sayfada iki kez basınca çıkış. Hiçbir zaman beklenmedik bir web sayfasına dönmüyor.
+- [ ] Uzun basınca metin seçimi/bağlam menüsü, dokunurken mavi vurgu, çift dokununca yakınlaşma, sayfanın kenarlardan esnemesi yok (metin kutuları hariç).
+- [ ] Durum çubuğu ve gezinme çubuğu temanın renginde; içerik çentiğin ya da gezinme çubuğunun altında kalmıyor.
+- [ ] Alt sekme çubuğu sabit; başlık çubuğu kaydırırken uygulama gibi davranıyor; dokunma hedefleri ≥ 48 dp.
+- [ ] İnternet yokken son görülen menü ve notlar açılıyor; bağlantı uyarısı sade ve uygulama içi (toast ya da tarayıcı hata sayfası değil).
+- [ ] Klavye açılınca alanlar görünür kalıyor, düzen kaymıyor.
+- [ ] Harici bağlantılar uygulamanın içinde değil, telefonun tarayıcısında açılıyor; uygulamanın kendi sayfaları ise asla tarayıcıya atmıyor.
+- [ ] Orta segment bir telefonda kaydırma takılmıyor; soğuk açılış süresi ölçülüp PR'a yazılıyor.
+
+Tasarımda ölçüt: Play Store'daki iyi yapılmış Türk uygulamaları (bankacılık, yemek siparişi, ulaşım) ile yan yana
+konduğunda geride kalmayan, KampüsCepte'ye özgü bir görünüm. Masaüstünün küçültülmüş hâli kabul edilmez.
 
 ### Kurallar
 
