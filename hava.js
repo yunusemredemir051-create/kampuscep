@@ -21,9 +21,11 @@
   /* Kar yüzeyi gerçek piksel genişliğinde çizilir (esnetilmez): tümsekler telefonda da bilgisayarda da doğal boyutta.
      Profil = birkaç dalganın toplamı + savrulmuş kar tepecikleri ([konum 0–1, genişlik, yükseklik]; sabit, her açılışta aynı). */
   var KENAR_TEPELER = [[0.0, 0.05, 1.55], [0.09, 0.05, 0.35], [0.33, 0.09, 0.28], [0.57, 0.04, 0.3], [0.71, 0.05, 0.42], [0.9, 0.04, 0.35], [1.0, 0.05, 1.45]];
-  function profil(w, H, tepeler, taban, uclar) {
+  function profil(w, H, tepeler, taban, uclar, adim) {
     var p = [];
-    for (var x = 0; x <= w + 4; x += 4) {
+    adim = adim || 4;
+    for (var sx = 0, sn = Math.ceil(w / adim); sx < sn; sx++) {
+      var x = (sx + 0.5) * adim;
       var u = x / w;
       var y = taban
         + 0.035 * Math.sin(x / 140 + 0.9) + 0.025 * Math.sin(x / 71 + 2.4)
@@ -208,121 +210,243 @@
 
   function puruzlu(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }   // sütuna özgü sabit rastgele sayı
 
-  /* Kar motoru. kap: svg'yi taşıyan öğe; adim: sütunlar arası px; taban(i): karın oturduğu çizginin svg içindeki y'si
-     (o sütunda zemin yoksa null); h0: başlangıç kalınlıkları; enCok: bir sütunda birikebilecek en fazla kar;
-     yaricap: küreğin (parmak ucunun) yarı genişliği (px); ciz(kalin): kalin(i) ile o anki kalınlığı okuyup yeniden çizer. */
-  function karMotoru(kap, adim, taban, h0, enCok, yaricap, ciz) {
-    var n = h0.length, m = h0.slice(), r = h0.map(function () { return 1; });
-    var iz = h0.map(function (_, i) { var b = puruzlu(Math.floor(i / 4) + 97), c = puruzlu(Math.floor(i / 4) + 98), u = (i % 4) / 4; return 0.35 * puruzlu(i) + 0.65 * (b + (c - b) * u); }); // küreğin bıraktığı düzensiz iz
-    var egim = Math.max(1.1, adim * 1.05);           // taze karın doğal eğimi (komşu sütun farkı, px); kar yapışkandır, sıvı gibi yayılmaz
-    var basili = false, aktif = false, birakT = 0, son = null, sonT = 0, yon = 0, hiz = 0;
-    var kare = 0, kutle = 0, toplam = 0, once = 0, yuk = 0, atla = false, sonTit = 0;
+  /* Kar motoru. kap: dokunma yüzeyini (svg) taşıyan öğe; adim: sütunlar arası px; taban(i): karın oturduğu çizginin
+     svg içindeki y'si (o sütunda zemin yoksa null); h0: başlangıç kalınlıkları; enCok: bir sütunda birikebilecek en fazla
+     kar; yaricap: küreğin (parmak ucunun) yarı genişliği (px); ciz(kalin, ek): yeniden çizer.
+     secenek.domTopak: kopan topaklar sahnede yuvarlanmak yerine sayfaya düşer (çatı gibi dar yerler için).
+
+     Gerçek kar hissi için:
+     - Kar yapışkandır: komşu sütunlar arasında oldukça dik fark taşıyabilir (yaklaşık 60°). Sıvı gibi yayılmaz.
+       Bu sınır aşılınca fazlası akmaz, topak olarak kopar.
+     - Kürek (parmak) karı önüne yığar. Yığının bir kısmı topak topak kopar; topaklar yerçekimiyle uçar, sekip yuvarlanır,
+       durunca düştüğü yerde karla birleşip küçük bir tümsek bırakır. Kenardan çıkan topak sayfaya düşer.
+     - Kürek geçen yerde pürüzlü, düzensiz kenarlı bir iz kalır (bozuk[i]: o sütunun ne kadar karıştırıldığı).
+     - Bırakınca 3,5 sn sonra çukurların üstüne gerçekten kar taneleri yağar; her tane düştüğü yere kar ekler.
+       Yığınlar yavaşça sıkışıp oturur. */
+  function karMotoru(kap, adim, taban, h0, enCok, yaricap, ciz, secenek) {
+    secenek = secenek || {};
+    var n = h0.length, m = h0.slice(), r = h0.map(function () { return 1; }), bozuk = h0.map(function () { return 0; });
+    var iz = h0.map(function (_, i) { var b = puruzlu(Math.floor(i / 4) + 97), c = puruzlu(Math.floor(i / 4) + 98), u = (i % 4) / 4; return 0.35 * puruzlu(i) + 0.65 * (b + (c - b) * u); });
+    var tutunma = Math.max(2, adim * 1.5);            // yapışkan kar: komşu sütun farkı bu kadara kadar dik durur (~50°)
+    var topaklar = [], yagis = [], kopacak = 0, kopEsik = 20, sonOn = 0, sonYn = 1;
+    var basili = false, aktif = false, birakT = -1e9, son = null, sonT = 0, yon = 0, hiz = 0;
+    var kare = 0, kutle = 0, toplam = 0, once = 0, yuk = 0, atla = false, sonTit = 0, sonDus = 0;
+    var tabanEnAlt = 0; for (var q0 = 0; q0 < n; q0++) if (taban(q0) != null) tabanEnAlt = Math.max(tabanEnAlt, taban(q0));
+    var ek = { topaklar: topaklar, yagis: yagis, bozuk: bozuk, r: r };
     function zemin(i) { return i >= 0 && i < n && taban(i) != null; }
     function yuks(i) { return m[i] / r[i]; }
     function kalin(i) { return Math.max(0, m[i] / r[i]); }
     function fark(i) { return yuks(i) - h0[i]; }      // başlangıca göre: + yığın, − açılmış yer
+    function yuzeyY(x) {                                // x noktasındaki kar yüzeyinin y'si (sütunlar arası ara değer); zemin yoksa null
+      var c = x / adim - 0.5, a = Math.floor(c), t = c - a;
+      var A = zemin(a) ? taban(a) - kalin(a) : null, B = zemin(a + 1) ? taban(a + 1) - kalin(a + 1) : null;
+      if (A == null && B == null) return null; if (A == null) return B; if (B == null) return A;
+      return A + (B - A) * t;
+    }
     function svgKutu() { var s = kap.querySelector("svg"); return s ? [s.getBoundingClientRect(), s.viewBox.baseVal.y] : null; }
-    function ekran(i, y) { var k = svgKutu(); return k ? [k[0].left + (i + 0.5) * adim, k[0].top + y - k[1]] : [0, 0]; }
+    function ekranXY(x, y) { var k = svgKutu(); return k ? [k[0].left + x, k[0].top + y - k[1]] : [0, 0]; }
+    function ekran(i, y) { return ekranXY((i + 0.5) * adim, y); }
     function ekle(j, dm, rho) {                         // j sütununa dm kütle ekle; yoğunluk kütleye göre karışır
       var t = m[j] + dm; if (t <= 0) return;
       r[j] = (m[j] * r[j] + dm * rho) / t; m[j] = t;
     }
-    function dok(j, dm, yn) {                           // zemini olmayan yere gelen kar topak topak düşer
+    function dok(j, dm, yn) {                           // zemini olmayan yere gelen kar topak topak sayfaya düşer
       if (dm < 0.12) return;
-      var k = Math.max(0, Math.min(n - 1, j)), b = zemin(k) ? taban(k) : 0, e = ekran(j, b - kalin(k));
-      for (var s = 0, adet = Math.min(7, Math.ceil(dm / 1.6)); s < adet; s++)
+      var k = Math.max(0, Math.min(n - 1, j)), b = zemin(k) ? taban(k) : tabanEnAlt, e = ekran(j, b - kalin(k));
+      for (var s = 0, adet = Math.min(6, Math.ceil(dm / 2.5)); s < adet; s++)
         tane(e[0] + (Math.random() - 0.5) * 4, e[1] + Math.random() * 3, (yn || 0) * (0.3 + Math.random() * 0.7) + (Math.random() - 0.5) * 0.4,
-          0.2 + Math.random() * 0.6, Math.min(10, 3 + Math.sqrt(dm / adet) * 2 + Math.random() * 2.5), true);
+          0.2 + Math.random() * 0.6, Math.min(10, 3 + Math.sqrt(dm / adet) * 1.8 + Math.random() * 2), true);
     }
     function koy(j, dm, rho, yn) {                      // dm kütleyi j'ye bırak; sütun dolarsa ilerideki sütuna taşar
       for (var s = 0; s < 10 && dm > 0.0005; s++, j += yn) {
         if (!zemin(j)) { dok(j, dm, yn); return; }
         var bos = (enCok - yuks(j)) * rho; if (bos <= 0) continue;
-        var al = Math.min(dm, bos); ekle(j, al, rho); dm -= al;
+        var al = Math.min(dm, bos); ekle(j, al, rho); dm -= al; bozuk[j] = 1;
       }
       if (dm > 0.0005) dok(j, dm, yn);
     }
+    function topakEkle(x, y, vx, vy, dm) {              // sahneye bir kar topağı koy (ya da çatıda sayfaya düşür)
+      if (dm <= 0.05) return;
+      if (secenek.domTopak || topaklar.length > 26) {
+        var c = Math.round(x / adim - 0.5);
+        if (secenek.domTopak) { dok(c < 0 ? -1 : c >= n ? n : c, dm, vx > 0 ? 1 : -1); return; }
+        if (zemin(c)) { ekle(c, dm, 1.1); bozuk[c] = 1; } return;
+      }
+      var rad = Math.max(1.6, Math.sqrt(dm * adim / Math.PI) * 1.15), sekil = [];
+      for (var j = 0; j < 8; j++) sekil.push(0.78 + Math.random() * 0.34);
+      topaklar.push({ x: x, y: y, vx: vx, vy: vy, m: dm, rad: rad, a: Math.random() * 6.28, va: (vx >= 0 ? 1 : -1) * (0.04 + Math.random() * 0.1),
+        sek: 0, t: 0, sekil: sekil });
+    }
+    function topakAt(col, yn, v, dm) {                  // küreğin önündeki yığından kopan topak(lar)
+      var parca = dm > 60 ? 3 : dm > 28 ? 2 : 1, sp = Math.min(5, v * 16.7);
+      for (var p = 0; p < parca; p++) {
+        var c = Math.max(0, Math.min(n - 1, col + yn * (p + 2))), x = (c + 0.5) * adim + (Math.random() - 0.5) * adim * 2;
+        var ys = yuzeyY(x); if (ys == null) ys = tabanEnAlt;
+        topakEkle(x, ys - 1.5, yn * (0.9 + sp * (0.75 + Math.random() * 0.5)), -(0.6 + Math.random() * 1.3 + sp * 0.35), dm / parca * (0.7 + Math.random() * 0.6));
+      }
+      var simdi = performance.now();
+      if (basili && simdi - sonTit > 120) { sonTit = simdi; titret(4); }
+    }
     function kure(fx, fy, yn, v) {                      // parmak hizasının üstündeki karı küreğin önüne taşı
       var i0 = fx / adim - 0.5, ri = yaricap / adim, itilen = 0, sol = 0, sag = 0;
-      var on = Math.round(i0 + yn * (ri * 0.8 + 1)), savur = Math.min(6, Math.round(v * 4));
-      var sik = 0.015 + 0.03 * Math.max(0, 1 - v);    // yavaş itilen kar daha çok sıkışır
+      var on = Math.round(i0 + yn * (ri * 0.75 + 1)), savur = Math.min(6, Math.round(v * 4));
+      var sik = 0.02 + 0.04 * Math.max(0, 1 - v);     // yavaş itilen kar daha çok sıkışır
       for (var i = Math.max(0, Math.floor(i0 - ri)); i <= Math.min(n - 1, Math.ceil(i0 + ri)); i++) {
         var u = (i - i0) / ri; if (!zemin(i) || Math.abs(u) > 1) continue;
-        var izin = Math.max(0, taban(i) - fy) + u * u * yaricap * 0.8 + 0.2 + iz[i] * 2.3;   // ağız yuvarlak; dipte ince, düzensiz kar kalır
+        var izin = Math.max(0, taban(i) - fy) + u * u * yaricap * 0.8 + 0.25 + iz[i] * 2.4;   // ağız yuvarlak; dipte ince, düzensiz kar kalır
         var hi = yuks(i); if (hi <= izin) continue;
-        var dm = (hi - izin) * r[i] * (0.55 + 0.25 * Math.min(1, v)); m[i] -= dm; itilen += dm;
-        var rho = Math.min(1.3, r[i] + sik);
-        if (yn) { koy(on, dm * 0.65, rho, yn); koy(on + yn * savur, dm * 0.35, rho, yn); }
+        var dm = (hi - izin) * r[i] * (Math.abs(u) < 0.7 ? 1 : 0.6 + 0.3 * Math.min(1, v)); m[i] -= dm; itilen += dm; bozuk[i] = 1;   // küreğin ortası karı tamamen alır: iz tabanı düzgün
+        var rho = Math.min(1.35, r[i] + sik);
+        if (yn) {
+          dm *= 0.78;                                    // karın bir kısmı küreğin iki yanına (ekranın derinliğine) açılır; yalnızca önüne yığılan görünür
+          var kop = dm * (0.18 + 0.22 * Math.min(1, v)); kopacak += kop; dm -= kop;   // hızlı itince daha çok topak kopar
+          koy(on, dm * 0.7, rho, yn); koy(on + yn * savur, dm * 0.3, rho, yn);
+        }
         else if (i < i0) sol += dm; else sag += dm;
       }
       if (!yn && itilen) { koy(Math.floor(i0 - ri) - 1, sol, 1.25, -1); koy(Math.ceil(i0 + ri) + 1, sag, 1.25, 1); }
-      if (itilen > 0.35 && !hareketsiz) {               // ince toz: küreğin önünden, hareket yönünde, hızla orantılı
-        var adet = Math.min(7, Math.floor(itilen * (0.25 + v) * 0.9 + Math.random() * 1.2));
+      if (yn) { sonOn = on; sonYn = yn; }
+      if (kopacak > kopEsik) { topakAt(on, yn || sonYn, v, kopacak); kopacak = 0; kopEsik = 12 + Math.random() * 34; }
+      if (itilen > 0.5 && !hareketsiz && Math.random() < 0.5) {   // ince toz: az ve yalnızca kar gerçekten itilince
+        var adet = Math.min(3, Math.floor(itilen * (0.2 + v) * 0.35 + Math.random()));
         for (var t = 0; t < adet; t++) {
           var c = Math.max(0, Math.min(n - 1, on)), e = ekran(c, (zemin(c) ? taban(c) : 0) - kalin(c));
-          tane(e[0] + (Math.random() - 0.5) * 6, e[1] + 1, yn * (0.6 + v * 2.4) * Math.random() + (Math.random() - 0.5) * 0.8,
-            -(0.6 + v * 2) * (0.4 + Math.random() * 0.7), 1.4 + Math.random() * 2.4, false);
+          tane(e[0] + (Math.random() - 0.5) * 6, e[1] + 1, yn * (0.4 + v * 1.8) * Math.random() + (Math.random() - 0.5) * 0.6,
+            -(0.4 + v * 1.4) * (0.4 + Math.random() * 0.7), 1.1 + Math.random() * 1.6, false);
         }
       }
       return itilen;
+    }
+    function kopanlariBirak() {                         // parmak kalkınca henüz kopmamış kar küreğin önüne bırakılır
+      if (kopacak > 0) { koy(sonOn, kopacak, 1.2, sonYn); kopacak = 0; }
     }
     function bastir(fx) {                               // tek dokunuş: parmağın altındaki kar sıkışıp çöker, bir miktarı yana kayar
       var i0 = fx / adim - 0.5, ri = yaricap * 0.6 / adim, sol = 0, sag = 0;
       for (var i = Math.max(0, Math.floor(i0 - ri)); i <= Math.min(n - 1, Math.ceil(i0 + ri)); i++) {
         var u = (i - i0) / ri; if (!zemin(i) || Math.abs(u) > 1) continue;
         var w = 1 - u * u;
-        r[i] = Math.min(1.9, r[i] * (1 + 0.5 * w));
-        var dm = m[i] * 0.14 * w; m[i] -= dm; if (i < i0) sol += dm; else sag += dm;
+        r[i] = Math.min(1.9, r[i] * (1 + 0.5 * w)); bozuk[i] = Math.max(bozuk[i], 0.6);
+        var dm = m[i] * 0.12 * w; m[i] -= dm; if (i < i0) sol += dm; else sag += dm;
       }
       koy(Math.floor(i0 - ri) - 1, sol, 1.2, -1); koy(Math.ceil(i0 + ri) + 1, sag, 1.2, 1);
     }
-    function yay() {
-      var i, a, dm;
-      for (i = 1; i < n - 1; i++) {                     // tepeler hafifçe yuvarlanır (kütle korunur)
-        if (!zemin(i - 1) || !zemin(i) || !zemin(i + 1)) continue;
-        var e = 0.025 * (fark(i - 1) - 2 * fark(i) + fark(i + 1));   // düşük: tepeler su gibi akmasın, yavaşça otursun
-        dm = e * r[i];
-        if (dm < 0) dm = -Math.min(-dm, m[i]);
-        else dm = Math.min(dm, 2 * m[i - 1], 2 * m[i + 1]);
-        m[i] += dm; m[i - 1] -= dm / 2; m[i + 1] -= dm / 2;
-      }
-      for (var t = 0; t < 2; t++) {                     // çığ: doğal eğimi aşan fazla kar komşuya kayar
+    function ufala() {                                  // fazla dik yer akmaz, ufalanır: küçük fazlalık komşuya kayar, büyüğü topak olur
+      for (var t = 0; t < 2; t++) {
         var ileri = t % 2 === 0;
-        for (a = 0; a < n - 1; a++) {
-          i = ileri ? a : n - 2 - a;
-          if (!zemin(i) || !zemin(i + 1) || Math.abs(taban(i) - taban(i + 1)) > egim * 3) continue;
-          var f = fark(i) - fark(i + 1), sinir = egim * (0.85 + 0.6 * (Math.min(r[i], r[i + 1]) - 1));   // sıkışmış kar daha dik durur
-          if (f > sinir) { dm = Math.min((f - sinir) / 2 * r[i], m[i]); m[i] -= dm; ekle(i + 1, dm, r[i]); }
-          else if (f < -sinir) { dm = Math.min((-f - sinir) / 2 * r[i + 1], m[i + 1]); m[i + 1] -= dm; ekle(i, dm, r[i + 1]); }
+        for (var a = 0; a < n - 1; a++) {
+          var i = ileri ? a : n - 2 - a;
+          if (!zemin(i) || !zemin(i + 1) || Math.abs(taban(i) - taban(i + 1)) > adim * 4) continue;
+          var f = fark(i) - fark(i + 1), sinir = tutunma * (1 + 0.5 * (Math.min(r[i], r[i + 1]) - 1));   // sıkışmış kar daha dik durur
+          if (Math.abs(f) <= sinir) continue;
+          var ust = f > 0 ? i : i + 1, alt = f > 0 ? i + 1 : i, dm = Math.min((Math.abs(f) - sinir) / 2 * r[ust], m[ust]);
+          m[ust] -= dm; bozuk[ust] = Math.max(bozuk[ust], 0.5);
+          if (dm > 3 && Math.random() < 0.18) {              // arada bir küçük bir parça ufalanıp yuvarlanır
+            var x = (ust + 0.5) * adim, ys = taban(ust) - kalin(ust), dt = Math.min(dm, 5);
+            topakEkle(x, ys - 1, (alt - ust) * (0.5 + Math.random() * 0.7), -0.3 - Math.random() * 0.5, dt);
+            if (dm > dt) ekle(alt, dm - dt, r[ust]);
+          } else ekle(alt, dm, r[ust]);
         }
       }
-      for (i = 0; i < n; i++) {                         // kenardaki fazla kar dışarı dökülür
-        if (!zemin(i)) continue;
-        var dis = !zemin(i - 1) ? -1 : !zemin(i + 1) ? 1 : 0; if (!dis) continue;
-        var fz = fark(i) - egim * 1.4;
-        if (fz > 0.05) { dm = fz * r[i] * 0.35; m[i] -= dm; dok(i + dis, dm, dis); }
+      for (var y2 = 1; y2 < n - 1; y2++) {               // sivri tepeler hafifçe yuvarlanır (yalnızca tepe; yamaçlar akmaz)
+        if (!zemin(y2 - 1) || !zemin(y2) || !zemin(y2 + 1)) continue;
+        var tf = fark(y2) - (fark(y2 - 1) + fark(y2 + 1)) / 2 - tutunma * 0.15;
+        if (tf > 0.05) { var td = Math.min(tf * 0.4 * r[y2], m[y2]); m[y2] -= td; ekle(y2 - 1, td / 2, r[y2]); ekle(y2 + 1, td / 2, r[y2]); }
+      }
+      for (var k = 0; k < n; k++) {                     // kenardaki fazla kar dışarı dökülür
+        if (!zemin(k)) continue;
+        var dis = !zemin(k - 1) ? -1 : !zemin(k + 1) ? 1 : 0; if (!dis) continue;
+        var fz = fark(k) - tutunma * 1.2;
+        if (fz > 0.3) { var d2 = fz * r[k] * 0.4; m[k] -= d2; dok(k + dis, d2, dis); }
       }
     }
-    function dondur(f) {                                // kar, yeniden yağıyormuş gibi yavaş ve düzenli doğal hâline döner
-      var k = 1 - Math.pow(0.996, f), kalan = false;   // (site sahibinin arkadaşı: "hızlı doluyor, sıvı gibi"; 10 Aralık 2026)
-      for (var i = 0; i < n; i++) {
-        var d = h0[i] - m[i], adm = Math.min(Math.abs(d), (0.022 + Math.abs(d) * 0.0015) * f);   // saniyede ~1,5 px: çukur karla yavaşça dolar
-        m[i] += d > 0 ? adm : -adm; r[i] += (1 - r[i]) * k;
-        if (Math.abs(m[i] - h0[i]) > 0.03 || r[i] - 1 > 0.004) kalan = true; else { m[i] = h0[i]; r[i] = 1; }
+    function dusSes(q) {
+      var simdi = performance.now(); if (simdi - sonDus < 70) return; sonDus = simdi;
+      sesPatlat(0.1, 520, 160, Math.min(0.16, 0.03 + q.m * 0.0025));
+    }
+    function otur(q) {                                  // yere oturan topak karla birleşir: düştüğü yerde küçük bir tümsek bırakır
+      var c = q.x / adim - 0.5, gen = Math.max(1.5, q.rad * 2.2 / adim), ag = [], top = 0, j;   // yayvan oturur: sivri tepe olmaz
+      for (j = Math.floor(c - gen); j <= Math.ceil(c + gen); j++) { var u = (j - c) / gen, w = Math.abs(u) < 1 ? Math.pow(Math.cos(u * Math.PI / 2), 2) : 0; if (w > 0) { ag.push([j, w]); top += w; } }
+      for (j = 0; j < ag.length; j++) {
+        var cc = ag[j][0], pay = q.m * ag[j][1] / top;
+        if (zemin(cc)) { ekle(cc, pay, 1.12); bozuk[cc] = 1; } else dok(cc, pay, q.vx > 0 ? 1 : -1);
       }
-      return kalan;
+    }
+    function topakAdim(f) {
+      for (var k = topaklar.length - 1; k >= 0; k--) {
+        var q = topaklar[k]; q.t += f;
+        q.vy += 0.32 * f; q.x += q.vx * f; q.y += q.vy * f; q.a += q.va * f;
+        var col = Math.floor(q.x / adim);
+        if (col < 0 || col >= n) {                      // sahnenin dışına çıktı: sayfaya düşer
+          var e = ekranXY(q.x, q.y); tane(e[0], e[1], q.vx, Math.max(0, q.vy), Math.min(10, q.rad * 2), true);
+          topaklar.splice(k, 1); continue;
+        }
+        var ys = yuzeyY(q.x);
+        if (ys == null) { if (q.y > tabanEnAlt + 30) { var e2 = ekranXY(q.x, q.y); tane(e2[0], e2[1], q.vx, q.vy, Math.min(10, q.rad * 2), true); topaklar.splice(k, 1); } continue; }
+        var alt = q.y + q.rad * 0.6;
+        if (alt >= ys) {
+          q.y = ys - q.rad * 0.6;
+          if (q.vy > 1.3 && q.sek < 2) {               // sert iniş: hafifçe seker
+            q.vy *= -0.28; q.vx *= 0.62; q.va *= 0.6; q.sek++; dusSes(q);
+            if (!hareketsiz && q.m > 6 && Math.random() < 0.6) { var e3 = ekranXY(q.x, q.y + q.rad * 0.5); tane(e3[0], e3[1], (Math.random() - 0.5) * 1.2, -0.4 - Math.random() * 0.6, 1 + Math.random() * 1.2, false); }
+          } else {                                      // yuvarlanır: yüzeyin eğimine göre hızlanır, sürtünmeyle durur
+            q.vy = 0;
+            var sa = yuzeyY(q.x + adim * 2), so = yuzeyY(q.x - adim * 2), eg = sa != null && so != null ? (sa - so) / (4 * adim) : 0;
+            q.vx += eg * 0.32 * f; q.vx *= Math.pow(0.85, f); q.va = q.vx / Math.max(1.5, q.rad);
+            if (Math.abs(q.vx) < 0.22 || q.t > 75) { otur(q); dusSes(q); topaklar.splice(k, 1); }
+          }
+        }
+      }
+    }
+    function yagisAdim(f) {                             // yağan kar taneleri düştükleri yere kar ekler
+      for (var k = yagis.length - 1; k >= 0; k--) {
+        var q = yagis[k]; q.t += f;
+        q.y += q.vy * f; q.x += (q.vx + Math.sin(q.t * 0.05 + q.s * 9) * 0.18) * f;
+        var ys = yuzeyY(q.x);
+        if (ys == null) { if (q.t > 400) yagis.splice(k, 1); continue; }
+        if (q.y >= ys - 0.5) {
+          var c = Math.round(q.x / adim - 0.5);
+          for (var j = -2; j <= 2; j++) { var cc = c + j, pw = [0.12, 0.22, 0.32, 0.22, 0.12][j + 2]; if (zemin(cc) && yuks(cc) < h0[cc]) ekle(cc, Math.min(q.m * pw, (h0[cc] - yuks(cc)) * r[cc]), 1); }
+          yagis.splice(k, 1);
+        }
+      }
+    }
+    function dondur(f) {                                // çukurlara kar yağar, yığınlar yavaşça sıkışıp oturur
+      var kalan = false, ustY = svgKutu() ? svgKutu()[1] : -40;
+      for (var i = 0; i < n; i++) {
+        if (!zemin(i)) continue;
+        var d = h0[i] - yuks(i);
+        if (d > 0.04) {
+          kalan = true;
+          if (hareketsiz) { m[i] += Math.min(d, 0.025 * f) * r[i]; }
+          else if (yagis.length < 120 && Math.random() < 0.011 * f * Math.min(1, 0.35 + d / 4)) {   // seyrek, ince kar yağışı
+            var ys0 = taban(i) - kalin(i);
+            yagis.push({ x: (i + Math.random()) * adim, y: Math.max(ustY, ys0 - 26 - Math.random() * 34), vy: 0.32 + Math.random() * 0.3,
+              vx: (Math.random() - 0.5) * 0.15, m: 1.5 + Math.random() * 1.1, s: Math.random(), t: 0, b: 0.6 + Math.random() * 0.7 });
+          }
+        } else if (d < -0.04) {
+          kalan = true;
+          var in_ = Math.min(-d, (0.012 + -d * 0.0025) * f); m[i] -= in_ * r[i];
+        } else if (Math.abs(d) <= 0.04) { m[i] = h0[i] * r[i]; }
+        if (r[i] > 1.001) { r[i] += (1 - r[i]) * 0.004 * f; kalan = true; } else r[i] = 1;
+        if (bozuk[i] > 0.01) { bozuk[i] *= Math.pow(d > 0.04 ? 0.999 : 0.985, f); kalan = true; } else bozuk[i] = 0;
+      }
+      if (!kalan) for (var j = 0; j < n; j++) { m[j] = h0[j]; r[j] = 1; bozuk[j] = 0; }
+      return kalan || yagis.length > 0 || topaklar.length > 0;
     }
     function dongu(zaman) {
       var f = once ? Math.min(3, (zaman - once) / 16.7) : 1; once = zaman;
-      yay();
+      ufala(); topakAdim(f); yagisAdim(f);
       kutle += (kare - kutle) * 0.3; kare = 0;
       if (basili) {
         hiz *= Math.pow(0.9, f); kurekAyarla(kutle, hiz);
-        if (kutle > 1.5 && zaman - sonTit > 110) { sonTit = zaman; titret(Math.min(12, 3 + kutle)); }   // ağır kar itilirken hafif titreşim
+        if (kutle > 2 && zaman - sonTit > 140) { sonTit = zaman; titret(Math.min(10, 3 + kutle * 0.6)); }   // ağır kar itilirken hafif titreşim
       }
-      else if (zaman - birakT > 3500 && !dondur(f)) { aktif = false; once = 0; ciz(kalin); return; }
-      if (!atla) { var c0 = performance.now(); ciz(kalin); yuk = yuk * 0.9 + (performance.now() - c0) * 0.1; }
-      atla = yuk > 7 ? !atla : false;                  // yavaş cihazda çizim her iki karede bir (fizik her karede)
+      else {
+        if (kopacak > 0 && zaman - birakT > 250) kopanlariBirak();   // kardan adam/ipucu itmeyi bitirdi: bekleyen kar yerine konur
+        if (zaman - birakT > 3500 && !dondur(f)) { aktif = false; once = 0; ciz(kalin, ek); return; }
+      }
+      if (!atla) { var c0 = performance.now(); ciz(kalin, ek); yuk = yuk * 0.9 + (performance.now() - c0) * 0.1; }
+      atla = yuk > 8 ? !atla : false;                  // yavaş cihazda çizim her iki karede bir (fizik her karede)
       requestAnimationFrame(dongu);
     }
     function baslat() { if (!aktif) { aktif = true; once = 0; requestAnimationFrame(dongu); } }
@@ -333,7 +457,7 @@
       var v = uz / Math.max(4, t - sonT); sonT = t;
       hiz = hiz * 0.6 + Math.min(3, v) * 0.4;
       yon = Math.abs(dx) < Math.abs(dy) * 0.35 ? 0 : dx > 0 ? 1 : -1;
-      for (var s = 1, adet = Math.max(1, Math.ceil(uz / (adim * 0.6))); s <= adet; s++) {
+      for (var s = 1, adet = Math.max(1, Math.ceil(uz / (adim * 0.8))); s <= adet; s++) {
         var it = kure(son[0] + dx * s / adet, son[1] + dy * s / adet, yon, hiz); kare += it; toplam += it;
       }
       son = p;
@@ -343,8 +467,8 @@
       basili = true; try { ev.target.setPointerCapture(ev.pointerId); } catch (e) {}
       ev.preventDefault(); oynadi();
       son = konum(ev); sonT = ev.timeStamp; hiz = 0; toplam = 0;
-      bastir(son[0]); titret(15); sesPatlat(0.18, 800, 200, 0.45); kurekBaslat();
-      for (var s = 0; s < 9; s++) tane(ev.clientX + (Math.random() - 0.5) * 16, ev.clientY - 2, (Math.random() - 0.5) * 2, -(0.6 + Math.random() * 1.4), 1.4 + Math.random() * 2.2, false);
+      bastir(son[0]); titret(12); sesPatlat(0.16, 700, 190, 0.38); kurekBaslat();
+      for (var s = 0; s < 4; s++) tane(ev.clientX + (Math.random() - 0.5) * 12, ev.clientY - 2, (Math.random() - 0.5) * 1.4, -(0.4 + Math.random() * 0.9), 1.2 + Math.random() * 1.6, false);
       baslat();
     });
     kap.addEventListener("pointermove", function (ev) {
@@ -356,16 +480,141 @@
     });
     function birakti() {
       if (!basili) return;
-      basili = false; birakT = performance.now(); kurekDurdur();
-      if (toplam > 3) sesPatlat(0.3, 520, 140, Math.min(0.4, 0.08 + toplam * 0.005));   // yığın yerine oturur
+      basili = false; birakT = performance.now(); kurekDurdur(); kopanlariBirak();
+      if (toplam > 3) sesPatlat(0.3, 480, 130, Math.min(0.32, 0.06 + toplam * 0.004));   // yığın yerine oturur
       baslat();
     }
     ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (o) { kap.addEventListener(o, birakti); });
     /* Dışarıdan kullanım (kardan adam, ipucu gösterimi): aynı fizikle kar itme ve bastırma */
     return {
-      n: n, adim: adim, kalin: kalin,
+      n: n, adim: adim, kalin: kalin, ek: ek,
       kure: function (fx, fy, yn, v) { var it = kure(fx, fy, yn, v); birakT = performance.now(); baslat(); return it; },
+      bitir: function () { kopanlariBirak(); birakT = performance.now(); baslat(); },
       bas: function (fx) { bastir(fx); birakT = performance.now(); baslat(); }
+    };
+  }
+
+  /* ---------------- KARIN GÖRÜNTÜSÜ (tuval) ----------------
+     Şerit karlar (afiş altı, Bugün/Yarın üstü, sayfa altı) tuvale (canvas) çizilir; dokunma için üstünde görünmez bir
+     svg yolu durur. Gerçek kara benzemesi için:
+     - Tanecikli doku (önceden üretilmiş gürültü deseni), ışık sol üstten: ışığa bakan yüzler parlak, arkası mavimsi gölge.
+     - Çukur içleri ve dar yarıklar ortam gölgesiyle mavimsi; sıkışmış kar daha gri ve düz.
+     - Üst kenar pürüzlü: karıştırılan (bozuk) yerlerde ufalanmış, düzensiz.
+     - Parlak tepe çizgisi, altında ince gölge; ara ara pırıldayan kar kristalleri.
+     - Kopan topaklar düzensiz, gölgeli küçük kar parçaları; yağan kar taneleri yumuşak beyaz noktalar. */
+  var DOKU = null, RAMPA = {};
+  function doku() {
+    if (DOKU) return DOKU;
+    var c = document.createElement("canvas"); c.width = c.height = 160; var x = c.getContext("2d"), i;
+    for (i = 0; i < 2200; i++) { x.fillStyle = "rgba(105,125,180," + (0.025 + Math.random() * 0.075).toFixed(3) + ")"; x.fillRect(Math.random() * 160, Math.random() * 160, 0.8 + Math.random() * 1.2, 0.8 + Math.random() * 1.2); }
+    for (i = 0; i < 420; i++) { x.fillStyle = "rgba(255,255,255," + (0.35 + Math.random() * 0.55).toFixed(2) + ")"; x.fillRect(Math.random() * 160, Math.random() * 160, 1, 1); }
+    for (i = 0; i < 90; i++) { x.fillStyle = "rgba(90,110,170," + (0.05 + Math.random() * 0.06).toFixed(3) + ")"; x.beginPath(); x.arc(Math.random() * 160, Math.random() * 160, 1 + Math.random() * 2.2, 0, 6.283); x.fill(); }
+    return (DOKU = c);
+  }
+  function rampa(renk) {                                // 1 px genişliğinde, yukarıdan aşağı sönen dikey şerit
+    if (RAMPA[renk]) return RAMPA[renk];
+    var c = document.createElement("canvas"); c.width = 1; c.height = 32; var x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 32);
+    g.addColorStop(0, "rgba(" + renk + ",1)"); g.addColorStop(0.45, "rgba(" + renk + ",.45)"); g.addColorStop(1, "rgba(" + renk + ",0)");
+    x.fillStyle = g; x.fillRect(0, 0, 1, 32); return (RAMPA[renk] = c);
+  }
+  function karTuval(k, w, H, pay, adim, n, ince) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1), Ht = H + 2 + pay;
+    k.innerHTML = '<canvas class="kar-tuval" width="' + Math.round(w * dpr) + '" height="' + Math.round(Ht * dpr) + '" style="width:' + w + 'px;height:' + Ht + 'px"></canvas>' +
+      '<svg class="kar-vur" width="' + w + '" height="' + Ht + '" viewBox="0 ' + (-pay) + " " + w + " " + Ht + '"><path class="kb-govde" fill="#000" fill-opacity="0"/></svg>';
+    var cv = k.querySelector("canvas"), cx = cv.getContext("2d"), vur = k.querySelector(".kb-govde"), desen = null;
+    var puruz = [], parilti = [], ys = new Array(n), yd = new Array(n), gol = new Array(n), i;
+    for (i = 0; i < n; i++) {                           // pürüz: birkaç sütun boyunca yumuşak geçen değer gürültüsü (testere dişi olmasın)
+      var b0 = Math.floor(i / 3), u0 = (i % 3) / 3, s0 = (1 - Math.cos(u0 * Math.PI)) / 2;
+      var A0 = puruzlu(b0 + 40) - 0.5, B0 = puruzlu(b0 + 41) - 0.5;
+      var b1 = Math.floor(i / 8), u1 = (i % 8) / 8, s1 = (1 - Math.cos(u1 * Math.PI)) / 2;
+      puruz.push((A0 + (B0 - A0) * s0) * 1.0 + ((puruzlu(b1 + 300) - 0.5) + ((puruzlu(b1 + 301) - 0.5) - (puruzlu(b1 + 300) - 0.5)) * s1) * 0.9 + (puruzlu(i * 3 + 1) - 0.5) * 0.18);
+    }
+    for (i = 0; i < n; i++) if (puruzlu(i * 7 + 3) < 0.07) parilti.push([i, puruzlu(i * 11 + 5), puruzlu(i * 13 + 2) * 6.283]);
+    function topakCiz(q) {
+      var j, a, rr, px, py, ca = Math.cos(q.a), sa = Math.sin(q.a);
+      cx.beginPath();
+      for (j = 0; j < 8; j++) { a = j / 8 * 6.283; rr = q.rad * q.sekil[j]; px = Math.cos(a) * rr; py = Math.sin(a) * rr; var X = q.x + px * ca - py * sa, Y = q.y + px * sa + py * ca; j ? cx.lineTo(X, Y) : cx.moveTo(X, Y); }
+      cx.closePath();
+      var g = cx.createRadialGradient(q.x - q.rad * 0.35, q.y - q.rad * 0.45, q.rad * 0.1, q.x, q.y, q.rad * 1.2);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(0.55, "#eef2fa"); g.addColorStop(1, "#c3cee6");
+      cx.fillStyle = g; cx.shadowColor = "rgba(25,35,80,.32)"; cx.shadowBlur = 2.5; cx.shadowOffsetY = 1; cx.fill();
+      cx.shadowColor = "transparent"; cx.shadowBlur = 0; cx.shadowOffsetY = 0;
+    }
+    return function ciz(kalin, ek) {
+      var t = performance.now(), bz = ek ? ek.bozuk : null, rr = ek ? ek.r : null, kl, x;
+      for (i = 0; i < n; i++) {
+        kl = kalin(i);
+        yd[i] = H - kl;                                  // pürüzsüz yüzey (ışık hesabı bunun üstünden)
+        ys[i] = yd[i] + (kl > 1.2 ? puruz[i] * (0.5 + (bz ? bz[i] : 0) * 1.5) : 0);
+        if (ys[i] > H) ys[i] = H;
+      }
+      var s = "M0," + (H + 14); for (i = 0; i < n; i++) s += " L" + ((i + 0.5) * adim).toFixed(1) + "," + ys[i].toFixed(1);
+      vur.setAttribute("d", s + " L" + w + "," + (H + 14) + " Z");
+      cx.setTransform(dpr, 0, 0, dpr, 0, pay * dpr); cx.clearRect(0, -pay, w, Ht);
+      var ust = new Path2D(); ust.moveTo(0, ys[0]); for (i = 0; i < n; i++) ust.lineTo((i + 0.5) * adim, ys[i]); ust.lineTo(w, ys[n - 1]);
+      var govde = new Path2D(ust); govde.lineTo(w, H + 2); govde.lineTo(0, H + 2); govde.closePath();
+      var g = cx.createLinearGradient(0, H - H * 1.25, 0, H);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, "#f4f7fc"); g.addColorStop(1, ince ? "#e4eaf6" : "#d8e1f0");
+      cx.fillStyle = g; cx.shadowColor = "rgba(20,30,70,.3)"; cx.shadowBlur = 6; cx.shadowOffsetY = -1; cx.fill(govde);
+      cx.shadowColor = "transparent"; cx.shadowBlur = 0; cx.shadowOffsetY = 0;
+      cx.save(); cx.clip(govde);
+      if (!desen) desen = cx.createPattern(doku(), "repeat");
+      cx.fillStyle = desen; cx.fillRect(0, -pay, w, Ht);
+      for (i = 0; i < n; i++) {                         // ışık: yüzey eğiminden; komşularla yumuşatılır (çizgi çizgi olmasın)
+        var e0 = (yd[Math.min(n - 1, i + 2)] - yd[Math.max(0, i - 2)]) / (4 * adim);
+        gol[i] = (-0.55 * e0 + 0.835) / Math.sqrt(e0 * e0 + 1);
+      }
+      /* Işık ve gölge, yüzey boyunca kalın şeritler olarak çizilir (sütun sütun değil): eğimli yerlerde
+         merdiven/çizgi deseni oluşmaz. Benzer koyulukta parçalar tek yolda toplanır (az çizim çağrısı). */
+      var KAT = 5, katlar = { g: [], l: [], o: [], s: [] }, kk;
+      for (kk = 0; kk < KAT; kk++) { katlar.g.push(new Path2D()); katlar.l.push(new Path2D()); katlar.o.push(new Path2D()); katlar.s.push(new Path2D()); }
+      var sonKat = { g: -1, l: -1, o: -1, s: -1 };          // aynı koyuluktaki ardışık parçalar tek çizgi olur (üst üste binme boncuk yapmasın)
+      function parca(ad, deger, ust1) {
+        var kat = katlar[ad];
+        if (deger <= 0.02) { sonKat[ad] = -1; return; }
+        var b = Math.min(KAT - 1, Math.floor(deger / ust1 * KAT));
+        if (sonKat[ad] !== b) kat[b].moveTo(i * adim + adim * 0.5, ys[i]);
+        kat[b].lineTo((i + 1) * adim + adim * 0.5, ys[i + 1]); sonKat[ad] = b;
+      }
+      for (i = 0; i < n - 1; i++) {
+        if (H - ys[i] < 0.4 && H - ys[i + 1] < 0.4) continue;
+        var d = (gol[Math.max(0, i - 2)] + gol[Math.max(0, i - 1)] * 2 + gol[i] * 3 + gol[i + 1] * 2 + gol[Math.min(n - 1, i + 2)]) / 9;
+        parca("g", Math.min(0.5, (0.8 - d) * 1.2), 0.5);
+        parca("l", Math.min(0.55, (d - 0.9) * 5), 0.55);
+        var c = yd[i] - (yd[Math.max(0, i - 6)] + yd[Math.min(n - 1, i + 6)]) / 2;      // çukur içi: ortam gölgesi
+        parca("o", Math.min(0.42, (c - 0.8) * 0.045), 0.42);
+        if (rr) parca("s", Math.min(0.38, ((rr[i] + rr[i + 1]) / 2 - 1.03) * 0.9), 0.38);   // sıkışmış kar: gri ve düz
+      }
+      cx.lineJoin = "round"; cx.lineCap = "butt";
+      function boya(kat, renk, ust1, kalinliklar) {
+        for (var b = 0; b < KAT; b++) {
+          var a = ust1 * (b + 0.5) / KAT;
+          for (var z = 0; z < kalinliklar.length; z++) {
+            cx.strokeStyle = "rgba(" + renk + "," + (a * kalinliklar[z][1]).toFixed(3) + ")"; cx.lineWidth = kalinliklar[z][0]; cx.stroke(kat[b]);
+          }
+        }
+      }
+      boya(katlar.o, "110,130,190", 0.42, [[22, 0.28], [9, 0.32]]);
+      boya(katlar.s, "160,172,205", 0.38, [[24, 0.4]]);
+      boya(katlar.g, "125,145,200", 0.5, [[16, 0.3], [6, 0.4]]);
+      boya(katlar.l, "255,255,255", 0.55, [[11, 0.55], [4, 0.5]]);
+      cx.lineCap = "butt";
+      cx.globalAlpha = 1;
+      cx.restore();
+      cx.save(); cx.translate(0, 1.4); cx.strokeStyle = "rgba(140,158,205,.38)"; cx.lineWidth = 1; cx.stroke(ust); cx.restore();
+      cx.strokeStyle = "rgba(255,255,255,.96)"; cx.lineWidth = 1.1; cx.stroke(ust);
+      for (i = 0; i < parilti.length; i++) {             // pırıldayan kar kristalleri
+        var p = parilti[i]; kl = H - ys[p[0]]; if (kl < 4) continue;
+        var a = 0.25 + 0.75 * Math.pow(Math.max(0, Math.sin(t * 0.0018 + p[2])), 12);
+        var px = (p[0] + 0.5) * adim, py = ys[p[0]] + 2 + p[1] * Math.min(kl * 0.55, 14);
+        cx.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")"; cx.fillRect(px - 0.6, py - 0.6, 1.2, 1.2);
+        if (a > 0.75) { cx.fillRect(px - 2.2, py - 0.25, 4.4, 0.5); cx.fillRect(px - 0.25, py - 2.2, 0.5, 4.4); }
+      }
+      if (ek) {
+        for (i = 0; i < ek.topaklar.length; i++) topakCiz(ek.topaklar[i]);
+        cx.fillStyle = "rgba(255,255,255,.95)"; cx.strokeStyle = "rgba(110,130,185,.35)"; cx.lineWidth = 0.5;
+        for (i = 0; i < ek.yagis.length; i++) { var y = ek.yagis[i]; cx.beginPath(); cx.arc(y.x, y.y, y.b, 0, 6.283); cx.fill(); cx.stroke(); }
+      }
     };
   }
 
@@ -378,14 +627,12 @@
     var w, H, p0, api = { el: el };
     function kur() {
       w = Math.round(el.clientWidth); H = w < 600 ? kucuk : buyuk;
-      p0 = profil(w, H, ust ? UST_TEPELER : KENAR_TEPELER, taban, ust ? 14 : 0);
-      k.innerHTML = karSvg(w, H, p0, function (kay) { return yol(p0, H, kay); }, ust, Math.ceil(H * 1.7));
+      var ad = w > 900 ? 3 : 2;                         // sütun genişliği: ince sütunlar = ufalanan, pürüzlü kenar
+      p0 = profil(w, H, ust ? UST_TEPELER : KENAR_TEPELER, taban, ust ? 14 : 0, ad);
+      var cizici = karTuval(k, w, H, Math.ceil(H * 1.7), ad, p0.length, ust);
       api.H = H; api.k = k;
-      api.motor = karMotoru(k, 4, function () { return H; }, p0.map(function (q) { return H - q[1]; }), H * 2.6, ust ? 17 : 26,
-        function (kalin) {
-          var p = p0.map(function (q, i) { return [q[0], H - kalin(i)]; }), svg = k.querySelector("svg");
-          if (svg) yollariGuncelle(svg, p, function (kay) { return yol(p, H, kay); }, kalin);
-        });
+      api.motor = karMotoru(k, ad, function () { return H; }, p0.map(function (q) { return H - q[1]; }), H * 1.9, ust ? 17 : 26, cizici);
+      cizici(api.motor.kalin, api.motor.ek);
     }
     kur();
     el.appendChild(k);
@@ -454,7 +701,7 @@
         karMotoru(k, o, function (i) { return ust[i] < 0 ? null : p[i][1]; }, dolu0, kal * 2.8, 14, function (kalin) {
           for (var i5 = 0; i5 < cw; i5++) dolu[i5] = ust[i5] < 0 ? 0 : kalin(i5);
           var svg = k.querySelector("svg"); if (svg) yollariGuncelle(svg, yuzey(), d);
-        });
+        }, { domTopak: true });
       } catch (e) {}
     };
     if (img.complete && img.naturalWidth) calis(); else img.addEventListener("load", calis, { once: true });
@@ -696,9 +943,10 @@
     var css = document.createElement("style");
     css.textContent =
       ".kar-serit{position:absolute;left:0;right:0;z-index:3;pointer-events:none;line-height:0}" +
-      ".kar-serit svg{display:block;filter:drop-shadow(0 -2px 3px rgba(25,35,80,.22))}" +
+      ".kar-serit svg{display:block;position:relative}" +
+      ".kar-serit canvas{position:absolute;left:0;bottom:0;display:block;pointer-events:none}" +
       ".kar-afis{bottom:-2px}" +
-      ".kar-ust{bottom:calc(100% - 3px)}.kar-ust svg{filter:drop-shadow(0 1px 1.5px rgba(25,35,80,.16))}" +
+      ".kar-ust{bottom:calc(100% - 3px)}" +
       ".gun-sec{position:relative}" +
       ".kar-bina{position:relative;display:inline-block;flex:none;line-height:0}" +
       ".kar-cati{position:absolute;left:0;top:0;pointer-events:none}" +
