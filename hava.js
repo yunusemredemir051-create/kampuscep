@@ -165,9 +165,9 @@
   }
   function kurekAyarla(kutle, hiz) {                   // kutle: karede itilen kar (yumuşatılmış), hiz: px/ms
     if (!kurek) return;
-    var z = ses.currentTime, km = Math.min(1, Math.sqrt(kutle) / 3.2), hz = Math.min(1, hiz);
-    kurek.g1.gain.setTargetAtTime(0.0001 + km * (0.1 + 0.22 * hz), z, 0.06);
-    kurek.g2.gain.setTargetAtTime(0.0001 + km * 0.42, z, 0.09);
+    var z = ses.currentTime, km = Math.min(1, Math.sqrt(kutle) / 2.6), hz = Math.min(1, hiz);
+    kurek.g1.gain.setTargetAtTime(0.0001 + km * (0.16 + 0.32 * hz), z, 0.06);
+    kurek.g2.gain.setTargetAtTime(0.0001 + km * 0.6, z, 0.09);
     kurek.bp.frequency.setTargetAtTime(380 + hz * 520 + km * 120, z, 0.1);
   }
   function kurekDurdur() {
@@ -181,7 +181,7 @@
      (ağır, yerçekimiyle düşer). Hepsi tek katmanda, transform ile taşınır (yeniden yerleşim yok). */
   var parcaKatman = null, parcalar = [], parcaDongu = false, parcaOnce = 0;
   function tane(x, y, vx, vy, boy, topak) {
-    if (hareketsiz || parcalar.length >= 140) return;
+    if (hareketsiz || parcalar.length >= 240) return;
     if (!parcaKatman) { parcaKatman = document.createElement("div"); parcaKatman.className = "kar-parca"; parcaKatman.setAttribute("aria-hidden", "true"); document.body.appendChild(parcaKatman); }
     var e = document.createElement("i");
     e.style.width = e.style.height = boy.toFixed(1) + "px";
@@ -214,9 +214,9 @@
   function karMotoru(kap, adim, taban, h0, enCok, yaricap, ciz) {
     var n = h0.length, m = h0.slice(), r = h0.map(function () { return 1; });
     var iz = h0.map(function (_, i) { var b = puruzlu(Math.floor(i / 4) + 97), c = puruzlu(Math.floor(i / 4) + 98), u = (i % 4) / 4; return 0.35 * puruzlu(i) + 0.65 * (b + (c - b) * u); }); // küreğin bıraktığı düzensiz iz
-    var egim = Math.max(0.75, adim * 0.62);           // taze karın doğal eğimi (komşu sütun farkı, px)
+    var egim = Math.max(0.9, adim * 0.8);            // taze karın doğal eğimi (komşu sütun farkı, px)
     var basili = false, aktif = false, birakT = 0, son = null, sonT = 0, yon = 0, hiz = 0;
-    var kare = 0, kutle = 0, toplam = 0, once = 0, yuk = 0, atla = false;
+    var kare = 0, kutle = 0, toplam = 0, once = 0, yuk = 0, atla = false, sonTit = 0;
     function zemin(i) { return i >= 0 && i < n && taban(i) != null; }
     function yuks(i) { return m[i] / r[i]; }
     function kalin(i) { return Math.max(0, m[i] / r[i]); }
@@ -230,9 +230,9 @@
     function dok(j, dm, yn) {                           // zemini olmayan yere gelen kar topak topak düşer
       if (dm < 0.12) return;
       var k = Math.max(0, Math.min(n - 1, j)), b = zemin(k) ? taban(k) : 0, e = ekran(j, b - kalin(k));
-      for (var s = 0, adet = Math.min(4, Math.ceil(dm / 2.2)); s < adet; s++)
+      for (var s = 0, adet = Math.min(7, Math.ceil(dm / 1.6)); s < adet; s++)
         tane(e[0] + (Math.random() - 0.5) * 4, e[1] + Math.random() * 3, (yn || 0) * (0.3 + Math.random() * 0.7) + (Math.random() - 0.5) * 0.4,
-          0.2 + Math.random() * 0.6, Math.min(7, 2.6 + Math.sqrt(dm / adet) * 1.6 + Math.random() * 1.5), true);
+          0.2 + Math.random() * 0.6, Math.min(10, 3 + Math.sqrt(dm / adet) * 2 + Math.random() * 2.5), true);
     }
     function koy(j, dm, rho, yn) {                      // dm kütleyi j'ye bırak; sütun dolarsa ilerideki sütuna taşar
       for (var s = 0; s < 10 && dm > 0.0005; s++, j += yn) {
@@ -244,24 +244,24 @@
     }
     function kure(fx, fy, yn, v) {                      // parmak hizasının üstündeki karı küreğin önüne taşı
       var i0 = fx / adim - 0.5, ri = yaricap / adim, itilen = 0, sol = 0, sag = 0;
-      var on = Math.round(i0 + yn * (ri * 0.8 + 1)), savur = Math.min(3, Math.round(v * 2.4));
-      var sik = 0.02 + 0.04 * Math.max(0, 1 - v);    // yavaş itilen kar daha çok sıkışır
+      var on = Math.round(i0 + yn * (ri * 0.8 + 1)), savur = Math.min(6, Math.round(v * 4));
+      var sik = 0.015 + 0.03 * Math.max(0, 1 - v);    // yavaş itilen kar daha çok sıkışır
       for (var i = Math.max(0, Math.floor(i0 - ri)); i <= Math.min(n - 1, Math.ceil(i0 + ri)); i++) {
         var u = (i - i0) / ri; if (!zemin(i) || Math.abs(u) > 1) continue;
         var izin = Math.max(0, taban(i) - fy) + u * u * yaricap * 0.8 + 0.2 + iz[i] * 2.3;   // ağız yuvarlak; dipte ince, düzensiz kar kalır
         var hi = yuks(i); if (hi <= izin) continue;
         var dm = (hi - izin) * r[i] * (0.55 + 0.25 * Math.min(1, v)); m[i] -= dm; itilen += dm;
-        var rho = Math.min(1.45, r[i] + sik);
+        var rho = Math.min(1.3, r[i] + sik);
         if (yn) { koy(on, dm * 0.65, rho, yn); koy(on + yn * savur, dm * 0.35, rho, yn); }
         else if (i < i0) sol += dm; else sag += dm;
       }
       if (!yn && itilen) { koy(Math.floor(i0 - ri) - 1, sol, 1.25, -1); koy(Math.ceil(i0 + ri) + 1, sag, 1.25, 1); }
       if (itilen > 0.35 && !hareketsiz) {               // ince toz: küreğin önünden, hareket yönünde, hızla orantılı
-        var adet = Math.min(3, Math.floor(itilen * v * 0.5 + Math.random() * 0.8));
+        var adet = Math.min(7, Math.floor(itilen * (0.25 + v) * 0.9 + Math.random() * 1.2));
         for (var t = 0; t < adet; t++) {
           var c = Math.max(0, Math.min(n - 1, on)), e = ekran(c, (zemin(c) ? taban(c) : 0) - kalin(c));
-          tane(e[0], e[1] + 1, yn * (0.4 + v * 1.6) * Math.random() + (Math.random() - 0.5) * 0.5,
-            -(0.3 + v * 1.3) * (0.4 + Math.random() * 0.6), 1.2 + Math.random() * 1.8, false);
+          tane(e[0] + (Math.random() - 0.5) * 6, e[1] + 1, yn * (0.6 + v * 2.4) * Math.random() + (Math.random() - 0.5) * 0.8,
+            -(0.6 + v * 2) * (0.4 + Math.random() * 0.7), 1.4 + Math.random() * 2.4, false);
         }
       }
       return itilen;
@@ -304,7 +304,7 @@
       }
     }
     function dondur(f) {                                // kar yavaşça doğal hâline döner
-      var k = 1 - Math.pow(0.972, f), kalan = false;
+      var k = 1 - Math.pow(0.982, f), kalan = false;
       for (var i = 0; i < n; i++) {
         m[i] += (h0[i] - m[i]) * k; r[i] += (1 - r[i]) * k;
         if (Math.abs(m[i] - h0[i]) > 0.03 || r[i] - 1 > 0.004) kalan = true; else { m[i] = h0[i]; r[i] = 1; }
@@ -315,7 +315,10 @@
       var f = once ? Math.min(3, (zaman - once) / 16.7) : 1; once = zaman;
       yay();
       kutle += (kare - kutle) * 0.3; kare = 0;
-      if (basili) { hiz *= Math.pow(0.9, f); kurekAyarla(kutle, hiz); }
+      if (basili) {
+        hiz *= Math.pow(0.9, f); kurekAyarla(kutle, hiz);
+        if (kutle > 1.5 && zaman - sonTit > 110) { sonTit = zaman; titret(Math.min(12, 3 + kutle)); }   // ağır kar itilirken hafif titreşim
+      }
       else if (zaman - birakT > 1000 && !dondur(f)) { aktif = false; once = 0; ciz(kalin); return; }
       if (!atla) { var c0 = performance.now(); ciz(kalin); yuk = yuk * 0.9 + (performance.now() - c0) * 0.1; }
       atla = yuk > 7 ? !atla : false;                  // yavaş cihazda çizim her iki karede bir (fizik her karede)
@@ -339,8 +342,8 @@
       basili = true; try { ev.target.setPointerCapture(ev.pointerId); } catch (e) {}
       ev.preventDefault();
       son = konum(ev); sonT = ev.timeStamp; hiz = 0; toplam = 0;
-      bastir(son[0]); titret(8); sesPatlat(0.14, 700, 220, 0.3); kurekBaslat();
-      for (var s = 0; s < 3; s++) tane(ev.clientX + (Math.random() - 0.5) * 10, ev.clientY - 2, (Math.random() - 0.5) * 0.8, -(0.3 + Math.random() * 0.5), 1.2 + Math.random() * 1.4, false);
+      bastir(son[0]); titret(15); sesPatlat(0.18, 800, 200, 0.45); kurekBaslat();
+      for (var s = 0; s < 9; s++) tane(ev.clientX + (Math.random() - 0.5) * 16, ev.clientY - 2, (Math.random() - 0.5) * 2, -(0.6 + Math.random() * 1.4), 1.4 + Math.random() * 2.2, false);
       baslat();
     });
     kap.addEventListener("pointermove", function (ev) {
@@ -353,7 +356,7 @@
     function birakti() {
       if (!basili) return;
       basili = false; birakT = performance.now(); kurekDurdur();
-      if (toplam > 3) sesPatlat(0.3, 520, 140, Math.min(0.28, 0.06 + toplam * 0.004));   // yığın yerine oturur
+      if (toplam > 3) sesPatlat(0.3, 520, 140, Math.min(0.4, 0.08 + toplam * 0.005));   // yığın yerine oturur
       baslat();
     }
     ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (o) { kap.addEventListener(o, birakti); });
@@ -369,8 +372,8 @@
     function kur() {
       w = Math.round(el.clientWidth); H = w < 600 ? kucuk : buyuk;
       p0 = profil(w, H, ust ? UST_TEPELER : KENAR_TEPELER, taban, ust ? 14 : 0);
-      k.innerHTML = karSvg(w, H, p0, function (kay) { return yol(p0, H, kay); }, ust, Math.ceil(H * 0.75));
-      karMotoru(k, 4, function () { return H; }, p0.map(function (q) { return H - q[1]; }), H * 1.7, ust ? 13 : 18,
+      k.innerHTML = karSvg(w, H, p0, function (kay) { return yol(p0, H, kay); }, ust, Math.ceil(H * 1.7));
+      karMotoru(k, 4, function () { return H; }, p0.map(function (q) { return H - q[1]; }), H * 2.6, ust ? 17 : 26,
         function (kalin) {
           var p = p0.map(function (q, i) { return [q[0], H - kalin(i)]; }), svg = k.querySelector("svg");
           if (svg) yollariGuncelle(svg, p, function (kay) { return yol(p, H, kay); }, kalin);
@@ -404,7 +407,7 @@
           for (var j = 0; j < ch; j++) if (v[(j * cw + i) * 4 + 3] > 120) { y = j; break; }
           ust.push(y);
         }
-        var o = gw / cw, kal = Math.max(3.5, gw / 26), p = [], dolu0 = [];
+        var o = gw / cw, kal = Math.max(5, gw / 17), p = [], dolu0 = [];
         for (var i2 = 0; i2 < cw; i2++) {
           var y0 = ust[i2]; if (y0 < 0) { dolu0.push(0); p.push([i2 * o, 0]); continue; }
           var e = Math.abs((ust[Math.min(cw - 1, i2 + 1)] < 0 ? y0 : ust[Math.min(cw - 1, i2 + 1)]) - (ust[Math.max(0, i2 - 1)] < 0 ? y0 : ust[Math.max(0, i2 - 1)]));
@@ -434,7 +437,7 @@
         k.className = "kar-cati"; k.setAttribute("aria-hidden", "true");
         k.innerHTML = karSvg(Math.round(gw), Math.round(gh), yuzey(), d).replace(/<circle[^>]*>/g, "");
         kap.appendChild(k);
-        karMotoru(k, o, function (i) { return ust[i] < 0 ? null : p[i][1]; }, dolu0, kal * 2.4, 10, function (kalin) {
+        karMotoru(k, o, function (i) { return ust[i] < 0 ? null : p[i][1]; }, dolu0, kal * 2.8, 14, function (kalin) {
           for (var i5 = 0; i5 < cw; i5++) dolu[i5] = ust[i5] < 0 ? 0 : kalin(i5);
           var svg = k.querySelector("svg"); if (svg) yollariGuncelle(svg, yuzey(), d);
         });
@@ -461,8 +464,8 @@
       ".kar-parca i.tp{margin:-3px 0 0 -3px;border-radius:46% 54% 50% 48%;" +                                   // düşen kar topağı
         "background:radial-gradient(circle at 36% 30%,#fff 0,#f3f6fc 45%,#d5deef 100%);box-shadow:0 1px 2px rgba(40,55,110,.35)}";
     document.head.appendChild(css);
-    serit(document.querySelector("#ana .afis"), "kar-afis", 52, 38, 0.3);       // ana sayfa: karşılama kartının alt kenarı
-    serit(document.querySelector(".gun-sec"), "kar-ust", 20, 16, 0.48, true);          // yurt sayfaları: Bugün/Yarın düğmesinin üstü
+    serit(document.querySelector("#ana .afis"), "kar-afis", 64, 48, 0.3);       // ana sayfa: karşılama kartının alt kenarı
+    serit(document.querySelector(".gun-sec"), "kar-ust", 26, 21, 0.48, true);          // yurt sayfaları: Bugün/Yarın düğmesinin üstü
     var bina = document.querySelector(".baslik-g img.yurt-b");                   // yurt sayfaları: bina çatısı
     if (bina) cati(bina);
   }
