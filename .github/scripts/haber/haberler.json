@@ -1,5 +1,133 @@
 [
  {
+  "slug": "11-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
+  "baslik": "11 Aralık okullar tatil mi? Ankara ve Eskişehir'de kar tatili",
+  "tarih": "10 Aralık 2026",
+  "iso": "2026-12-10",
+  "saat": "21.10",
+  "kategori": "Eğitim",
+  "gorsel": "11-aralik-okullar-tatil-mi-kar-tatili-olan-iller-foto.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Akşam saatlerinde yoğun kar altında boş bir okul bahçesi; karla kaplı banklar, kapalı lacivert demir bahçe kapısına asılı bir atkı, arkada ışıkları yanan apartmanlar ve sokak lambaları",
+  "aciklama": "Yoğun kar, buzlanma ve don uyarıları nedeniyle Ankara ve Eskişehir valilikleri 11 Aralık Cuma günü il genelinde eğitime bir gün ara verdi.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "one_cikan": true,
+  "ozet": "11 Aralık Cuma Ankara ve Eskişehir'de il genelinde okullar tatil. Ankara'da üniversiteler kapsam dışında; Elazığ'da bu saate kadar kar tatili kararı yok.",
+  "kaynak": "Ankara Valiliğinin 10 Aralık 2026 akşamı yayımladığı basın duyurusu ve Eskişehir Valiliğinin kararı (Habertürk, MEB Personel, Cumhuriyet, Sanayi Gazetesi ve Güncel Eğitim aktarımıyla); Ankara'daki üniversiteler için Haber Ankara; Elazığ için Haberler.com; Van için Haber Dairesi",
+  "kaynaklar": [
+   {
+    "ad": "Habertürk: Valilikten açıklama geldi, Ankara'da 11 Aralık Cuma okullar tatil",
+    "url": "https://www.haberturk.com/bilgi/foto/valilikten-beklenen-aciklama-geldi-yarin-ankara-da-okullar-tatil-mi-ankara-da-11-aralik-cuma-gunu-okul-var-mi-3934013"
+   },
+   {
+    "ad": "MEB Personel: Valiliklerden peş peşe açıklamalar, 11 Aralık Cuma 2 ilde okullar tatil",
+    "url": "https://mebpersonel.com/meb-personel/valiliklerden-pes-pese-aciklamalar-11-aralik-cuma-2-ilimizde-okullar-h145312.html"
+   },
+   {
+    "ad": "Güncel Eğitim: Ankara ve Eskişehir'e kar tatili",
+    "url": "https://www.guncelegitim.com/haber/ankara-ve-eskisehire-kar-tatili-iste-11-aralik-cuma-kar-tatili-ilan-edilen-il-ve-ilceler-30101.html"
+   },
+   {
+    "ad": "Sanayi Gazetesi: 11 Aralık Cuma kar tatili olan iller",
+    "url": "https://sanayigazetesi.com.tr/yasam/yarin-okullar-tatil-mi-11-aralik-cuma-kar-tatili-olan-iller-aciklandi-273034"
+   },
+   {
+    "ad": "Cumhuriyet: 11 Aralık Cuma okul var mı, kar tatili olan iller",
+    "url": "https://www.cumhuriyet.com.tr/egitim/yarin-okullar-tatil-mi-11-aralik-cuma-gunu-okul-var-mi-yok-mu-ders-yapilacak-mi-iste-kar-tatili-olan-iller-2563856"
+   },
+   {
+    "ad": "Haber Ankara: Ankara'daki üniversiteler tatil mi?",
+    "url": "https://www.haberankara.com/haber/ankaradaki-universiteler-tatil-mi-kar-tatili-var-mi-325595"
+   },
+   {
+    "ad": "Haberler.com: Elazığ'da 11 Aralık Cuma okullar tatil mi?",
+    "url": "https://www.haberler.com/haber/elazig-okullar-tatil-mi-11-aralik-cuma-yarin-20512669-haberi/"
+   },
+   {
+    "ad": "Haber Dairesi: Van'da 11 Aralık'ta okul var mı?",
+    "url": "https://haberdairesi.com/guncel/vanda-yarin-okullar-tatil-mi-vanda-yarin-11-aralik-okul-var-mi-gozler-valilikte-199204h"
+   }
+  ],
+  "govde": [
+   "<p>Yoğun kar yağışı, buzlanma ve don uyarıları nedeniyle <b>11 Aralık 2026 Cuma</b> günü iki büyükşehirde okullar tatil edildi. <b>Ankara Valiliği</b> il genelinde, <b>Eskişehir Valiliği</b> ise il merkezi ve tüm ilçelerde eğitim ve öğretime bir gün ara verdi. Kararlar 10 Aralık Perşembe akşamı, meteoroloji uyarılarının ardından duyuruldu. Ara yalnızca cuma gününü kapsıyor; hafta sonunun ardından pazartesi için yeni bir karar açıklanmazsa okullar normal düzende açılacak.</p>",
+   "<div class=\"hb-rakam\"><div><b>2</b><span>ilde il genelinde okullar tatil</span></div><div><b>1</b><span>günlük ara (11 Aralık Cuma)</span></div><div><b>0</b><span>Elazığ için açıklanan kar tatili kararı</span></div></div>",
+   "<h2>Ankara'da okullar tatil mi?</h2>",
+   "<p>Evet. Ankara Valiliği, Meteoroloji Genel Müdürlüğünden alınan verilere göre cuma sabahından itibaren kuvvetli kar, buzlanma ve don beklendiğini belirterek il genelinde eğitime bir gün ara verdi. Valiliğin duyurusuna göre karar şu kurumları kapsıyor:</p>",
+   "<ul><li>Millî Eğitim Bakanlığına bağlı resmî ve özel bütün örgün ve yaygın eğitim kurumları,</li><li>Kur'an kursları,</li><li>kamu kurumlarına ait kreş, gündüz bakımevi ve çocuk birimleri.</li></ul>",
+   "<p>Kararın gerekçesi olarak özellikle ulaşımda yaşanabilecek aksaklıklar ve öğrencilerle vatandaşların güvenliği gösterildi. Meteoroloji uyarılarına göre Ankara'da cuma günü kuvvetli kar bekleniyor, ilin kuzey kesimlerinde yağışın yer yer yoğun olacağı belirtiliyor.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Kamu personeline idari izin</b> Ankara'da valiliğe bağlı kamu kurumlarında çalışan gaziler, engelli personel ve engelli yakını olanlar, hamileler, ağır kronik hastalığı olanlar ile çocuğu kreş, anaokulu ya da ilkokula giden kadın personel 11 Aralık'ta idari izinli sayılacak. Eskişehir'de ise engelli ve hamile kamu personeli izinli olacak.</p></div>",
+   "<h2>Eskişehir'de hangi ilçelerde okullar tatil?</h2>",
+   "<p>Eskişehir'de karar il merkezi dahil bütün ilçeleri kapsıyor. Vali Erdinç Yılmaz, yoğun kar yağışı ve buzlanma riski nedeniyle cuma günü bir gün süreyle eğitime ara verildiğini duyurdu. Böylece Odunpazarı ve Tepebaşı'nın yanı sıra Sivrihisar, Alpu, Çifteler, Mahmudiye, Seyitgazi, Mihalıççık ve diğer ilçelerde de okullarda ders yapılmayacak.</p>",
+   "<h2>Ankara'da üniversiteler tatil mi?</h2>",
+   "<p>Valilik kararları üniversiteleri kapsamıyor. Ankara'daki üniversitelerde derslerin ve sınavların yapılıp yapılmayacağına her üniversitenin rektörlüğü karar veriyor. Haberin hazırlandığı saate kadar ODTÜ, Hacettepe, Gazi ve Ankara Üniversitesi gibi kurumlardan cuma günü için genel bir ders iptali duyurusu aktarılmadı. Öğrencilerin, özellikle ara sınavı olanların, kendi üniversitelerinin ve fakültelerinin resmî duyurularını takip etmesi gerekiyor.</p>",
+   "<h2>Elazığ'da yarın okullar tatil mi?</h2>",
+   "<p>Elazığ Valiliğinden 11 Aralık Cuma için bir kar tatili kararı duyurulmadı; bu nedenle okulların normal düzende açık olması bekleniyor. Tahminlere göre kentte cuma günü hafif kar yağışı, gündüz 2, gece eksi 8 derece civarında sıcaklık bekleniyor. Sabah saatlerinde buzlanma ve don riski bulunduğu için servisle okula giden öğrencilerin ailelerine dikkatli olmaları öneriliyor. Bu haftanın tablosu için <a href=\"/haberler/10-aralik-okullar-tatil-mi-kar-tatili-olan-iller.html\">10 Aralık kar tatili haberimize</a> bakabilirsiniz.</p>",
+   "<h2>Diğer illerde durum ne?</h2>",
+   "<p>Meteoroloji; Bolu, Kütahya, Afyonkarahisar, Uşak, Bursa'nın güneydoğusu ve Bilecik'in güneyi için de kuvvetli kar uyarısı yaptı. Ancak akşam saatlerinde derlenen listelere göre bu iller için il genelinde bir tatil kararı açıklanmadı. 10 Aralık'ta bazı ilçelerinde eğitime ara verilen Van'da da cuma günü için yeni bir karar duyurulmadı; perşembe günkü karar yalnızca o günü kapsıyordu. Tatil kararları gece ya da sabah erken saatlerde ilçe kaymakamlıkları tarafından da verilebiliyor; velilerin yalnızca valilik ve kaymakamlıkların resmî hesaplarından yapılan duyurulara itibar etmesi önemli.</p>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Tatil günü telafi edilecek mi?</b> Basına yansıyan valilik açıklamalarında telafiye ilişkin bir bilgi yer almıyor; telafi programları gerekirse il millî eğitim müdürlükleri tarafından ayrıca duyuruluyor.</p>",
+   "<p><b>Özel okullar da tatil mi?</b> Ankara'da karar resmî kurumlarla birlikte özel eğitim kurumlarını da kapsıyor. Eskişehir'de karar il merkezi ve tüm ilçelerdeki okullar için açıklandı; özel kurumlar için okul yönetimlerinin duyurusuna bakılmalı.</p>"
+  ]
+ },
+ {
+  "slug": "putin-yil-sonu-basin-toplantisi-2026",
+  "baslik": "Putin yıl sonu basın toplantısı 2026: Akkuyu, Donetsk ve ABD mesajı",
+  "tarih": "10 Aralık 2026",
+  "iso": "2026-12-10",
+  "saat": "21.10",
+  "kategori": "Dünya",
+  "gorsel": "havuz/dunya-2.webp",
+  "w": 1600,
+  "h": 900,
+  "alt": "Basın toplantısı öncesi boş bir salonda ahşap kürsü üzerinde mikrofonlar, arkada lacivert perde önünde tripodlara kurulu televizyon kameraları ve boş sandalye sıraları",
+  "aciklama": "Rusya Devlet Başkanı Putin, Moskova'daki yıl sonu basın toplantısında Ukrayna'daki savaş için tarih vermedi; Akkuyu projesinin plana uygun ilerlediğini söyledi.",
+  "gorsel_kaynak": "Temsilî görsel",
+  "ozet": "Putin, 10 Aralık'taki yıl sonu basın toplantısında savaşın bitişi için tarih vermedi, Akkuyu'nun plana uygun ilerlediğini söyledi ve ABD'ye iş birliği çağrısı yaptı.",
+  "kaynak": "Rusya Devlet Başkanı Vladimir Putin'in 10 Aralık 2026'da Moskova'da düzenlediği yıl sonu basın toplantısı ve \"Yılın Sonuçları\" programı (Anadolu Ajansı aktarımıyla Milliyet, AFP aktarımıyla CNN Türk, Gazete Oksijen, Hibya Haber Ajansı ve The Moscow Times)",
+  "kaynaklar": [
+   {
+    "ad": "Milliyet (AA): Putin, Erdoğan'ın Akkuyu talimatını açıkladı",
+    "url": "https://www.milliyet.com.tr/dunya/putin-erdoganin-akkuyu-talimatini-acikladi-hedefler-koydu-gorevler-verdi-7718843"
+   },
+   {
+    "ad": "Gazete Oksijen: Putin'den Akkuyu Nükleer Santrali açıklaması",
+    "url": "https://gazeteoksijen.com/dunya/putinden-akkuyu-nukleer-santrali-aciklamasi-erdogan-belirli-gorevler-verdi-yerine-getiriliyor-299017"
+   },
+   {
+    "ad": "CNN Türk (AFP): Putin'den Avrupa'ya Kaliningrad mesajı",
+    "url": "https://www.cnnturk.com/dunya/galeri/son-dakika-putinden-avrupaya-kaliningrad-mesaji-askeri-varligi-guclendirecegiz-3505008"
+   },
+   {
+    "ad": "Hibya Haber Ajansı: Putin, Rusya-ABD ilişkilerinin geliştirilmesi Washington'ın kararına bağlı",
+    "url": "https://hibya.com/putin-rusyaabd-iliskilerinin-gelistirilmesi-washingtonin-kararina-bagli-1121439"
+   },
+   {
+    "ad": "The Moscow Times: Putin holds year-end press conference and call-in show (canlı yayın akışı)",
+    "url": "https://www.themoscowtimes.com/2026/12/10/as-it-happened-putin-holds-year-end-press-conference-and-call-in-show-a812494"
+   }
+  ],
+  "govde": [
+   "<p>Rusya Devlet Başkanı <b>Vladimir Putin</b>, 10 Aralık Perşembe günü Moskova'da gazetecilerin ve vatandaşların sorularını yanıtladığı geleneksel <b>yıl sonu basın toplantısını</b> yaptı. Saatler süren programda Putin, Ukrayna'daki savaşın ne zaman biteceğine dair bir tarih vermedi; Türkiye'deki <b>Akkuyu Nükleer Güç Santrali</b> projesinin plana uygun ilerlediğini söyledi ve ABD ile ilişkilerde sıradaki adımın Washington'a ait olduğunu savundu.</p>",
+   "<p>Basın toplantısı, Rusya'da her yıl aralık ayında düzenlenen ve canlı yayınlanan \"Yılın Sonuçları\" programıyla birleşik biçimde yapıldı. Kremlin'e programdan önce milyonlarca soru iletildiği bildirildi. Aşağıdaki açıklamaların tamamı Putin'e ait; özellikle cepheye ilişkin rakamlar bağımsız kaynaklarca doğrulanmış değil.</p>",
+   "<h2>Putin Akkuyu hakkında ne dedi?</h2>",
+   "<p>Türkiye açısından en dikkat çeken bölüm Akkuyu oldu. Putin, Cumhurbaşkanı Recep Tayyip Erdoğan'ın santralin inşaatını yürütenlere belirli hedefler koyduğunu ve görevler verdiğini anlatarak bunların yerine getirildiğini söyledi.</p>",
+   "<blockquote class=\"hb-alinti\"><p>Cumhurbaşkanı Recep Tayyip Erdoğan, inşaatı yürütenlere belirli hedefler koydu ve görevler verdi. Bunların hepsi yerine getiriliyor.</p><cite>Vladimir Putin, Rusya Devlet Başkanı</cite></blockquote>",
+   "<p>Anadolu Ajansının aktardığına göre Putin, projenin maliyetinin yaklaşık 25 milyar dolar olduğunu ve bu maliyeti Rusya'nın karşıladığını, Rosatom'un proje şirketinde önemli pay alacak ortaklar bulduğunu, inşaat işlerinin en az yüzde 30'unun Türk şirketlerince yapıldığını da söyledi. Putin, Türkiye ile nükleer enerjide iş birliğini sürdürmeye açık olduklarını vurguladı.</p>",
+   "<h2>Ukrayna'da savaş ne zaman bitecek?</h2>",
+   "<p>Savaşın bitişine ilişkin soruya Putin tarih vermedi. Rusya'nın Donetsk bölgesinin tamamını kontrol altına alacağını, ancak bunun ne zaman olacağının ayrı bir mesele olduğunu söyledi; sonraki adımlara bu hedefe ulaşıldıktan sonra karar verileceğini belirtti. Putin, Rus güçlerinin bu yıl başından bu yana 8 bin kilometrekareden fazla alanı ele geçirdiğini ileri sürdü. Bazı Batılı analistler, Putin'in cephedeki ilerlemeye ilişkin rakamlarını abartılı buluyor.</p>",
+   "<h2>Kaliningrad ve Avrupa'ya ne mesaj verdi?</h2>",
+   "<p>Putin, Polonya ile Litvanya arasında kalan Kaliningrad bölgesinin ekonomik ve askerî dayanıklılığının artırılacağını açıkladı. AFP'nin aktardığına göre Putin, bölgeye \"hiç kimsenin Kaliningrad'ı ilhak etmeyi aklından bile geçirmemesini sağlayacak\" unsurlar konuşlandırılacağını söyledi. AA'nın aktarımına göre ise Putin, Rusya'nın Avrupa'ya saldırı planı olmadığını, Ukrayna, Rusya ve Avrupa için güvenlik güvencelerine ihtiyaç bulunduğunu dile getirdi. Putin ayrıca Rusya'nın nükleer cephaneliğinin NATO ülkelerinin toplam kapasitesinin çok üzerinde olduğunu iddia etti.</p>",
+   "<h2>ABD ile ilişkiler için ne söyledi?</h2>",
+   "<p>Putin, Rusya ile ABD arasındaki ilişkilerin normalleşmesi için adım atma sorumluluğunun Washington'da olduğunu savundu ve mevcut ABD yönetiminden olumlu sinyaller aldıklarını söyledi. Önceki ABD yönetimlerini NATO'nun doğuya genişlemesi ve Rus diplomatik mülklerine el konulması nedeniyle eleştiren Putin, iki ülkenin yapay zekâ ve veri merkezleri, Alaska'da sıvılaştırılmış doğal gaz projeleri, nükleer silah kontrolü ve terörle mücadelede iş birliği yapabileceğini öne sürdü.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Arka plan</b> Rusya'nın Şubat 2022'de Ukrayna'ya başlattığı savaş, beşinci yılına yaklaşıyor. ABD arabuluculuğundaki barış görüşmeleri, tarafların ateşkes koşullarındaki ayrılıkları nedeniyle sonuç vermiş değil.</p></div>",
+   "<h2>Sık sorulan sorular</h2>",
+   "<p><b>Putin'in yıl sonu basın toplantısı ne zaman yapıldı?</b> 10 Aralık 2026 Perşembe günü Moskova'da, Türkiye saatiyle öğle saatlerinde başladı.</p>",
+   "<p><b>Akkuyu için yeni bir tarih açıklandı mı?</b> Hayır. Putin projenin plana uygun ilerlediğini ve planlandığı gibi devreye alınmasını umduğunu söyledi; yeni bir tarih vermedi.</p>",
+   "<p><b>Savaşın sona ermesi için bir takvim verildi mi?</b> Hayır. Putin, Donetsk'in tamamının kontrol altına alınmasını öncelik olarak gösterdi, ancak bir tarih belirtmedi.</p>"
+  ]
+ },
+ {
   "slug": "merkez-bankasi-faiz-karari-aralik-2026-sabit",
   "baslik": "Merkez Bankası faiz kararı açıklandı: Politika faizi yüzde 36'da sabit",
   "tarih": "10 Aralık 2026",
