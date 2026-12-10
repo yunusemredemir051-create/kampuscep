@@ -224,7 +224,21 @@
       return [71, 73, 75, 77, 85, 86].indexOf(h.kod) !== -1 || h.kar > 0 || h.son6 > 0 || (h.yagis > 0 && h.sicaklik <= 1);
     } catch (e) { return false; }
   }
-  function tercih() { var t = oku("kc-tema"); return t === "koyu" || t === "sistem" || t === "acik" ? t : (karVar() ? "koyu" : "acik"); }
+  /* KARDA HERKESE KOYU (site sahibinin kararı, 8 Aralık 2026): kar yağarken herkes koyu temayla açar, daha önce
+     açık seçmiş olanlar da. Kişinin kendi seçimi (kc-tema) silinmez; kar bitince herkes eski seçimine döner.
+     Kar sürerken düğmeye basan kişinin seçimi ayrı tutulur (kc-tema-kar) ve kar bitince unutulur.
+     Kapatmak için KARDA_HERKESE_KOYU = false: o zaman yalnızca tema seçmemiş kişiler karda koyu görür. */
+  var KARDA_HERKESE_KOYU = true;
+  function gecerli(t) { return t === "koyu" || t === "sistem" || t === "acik"; }
+  function tercih() {
+    var t = oku("kc-tema"), kar = karVar();
+    if (KARDA_HERKESE_KOYU) {
+      var k = oku("kc-tema-kar");
+      if (kar) return gecerli(k) ? k : "koyu";
+      if (k) yaz("kc-tema-kar", null);
+    }
+    return gecerli(t) ? t : (kar ? "koyu" : "acik");
+  }
   function dugmeler() {
     var t = tercih();
     var b = document.querySelectorAll("[data-tema-sec]");
@@ -243,10 +257,10 @@
     } catch (e) {}
     dugmeler();
   }
-  window.kcTema = { ayarla: function (t) { yaz("kc-tema", t); uygula(); }, tercih: tercih };
+  window.kcTema = { ayarla: function (t) { yaz(KARDA_HERKESE_KOYU && karVar() ? "kc-tema-kar" : "kc-tema", t); uygula(); }, tercih: tercih };
   uygula();
   if (mq) { if (mq.addEventListener) mq.addEventListener("change", uygula); else if (mq.addListener) mq.addListener(uygula); }
-  addEventListener("kc-hava", function () { if (!oku("kc-tema")) uygula(); });   // hava.js yeni hava bilgisini aldığında
+  addEventListener("kc-hava", function () { if (KARDA_HERKESE_KOYU || !oku("kc-tema")) uygula(); });   // hava.js yeni hava bilgisini aldığında
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-tema-sec],[data-tema-degistir]");
