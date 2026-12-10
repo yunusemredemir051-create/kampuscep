@@ -49,17 +49,18 @@
   }
   var kimlik = 0;
   /* Ortak kar çizimi: p = üst yüzey noktaları, H = tabanın y'si. Aynı katmanlar her yerde: gölge, kabarık gövde, doku, tepe ışığı, parıltı. */
-  function karSvg(w, H, p, altYol, ince) {
-    var n = "kb" + (++kimlik), ust = "M" + p[0][0] + "," + p[0][1];
-    for (var i = 1; i < p.length; i++) ust += " L" + p[i][0] + "," + p[i][1];
+  function karSvg(w, H, p, altYol, ince, pay) {    // pay: yığılan kar için svg'nin üstünde bırakılan boş alan (px)
+    pay = pay || 0;
+    var n = "kb" + (++kimlik), ust = ustYol(p);
     var parilti = "";
     for (var s = 0, m = Math.round(w / 18); s < m; s++) {
       var q = p[(s * 37 + 11) % p.length], r = 0.5 + ((s * 7) % 5) * 0.18;
       if (q[1] >= H - 1) continue;
-      parilti += '<circle cx="' + q[0] + '" cy="' + Math.min(H - 1, q[1] + 2 + (s * 13 % 5)) + '" r="' + r.toFixed(2) + '" fill="#fff" opacity="' + (0.55 + (s % 4) * 0.12).toFixed(2) + '"/>';
+      var ofs = Math.min(H - 1, q[1] + 2 + (s * 13 % 5)) - q[1];
+      parilti += '<circle data-i="' + ((s * 37 + 11) % p.length) + '" data-o="' + ofs.toFixed(1) + '" cx="' + q[0] + '" cy="' + (q[1] + ofs).toFixed(1) + '" r="' + r.toFixed(2) + '" fill="#fff" opacity="' + (0.55 + (s % 4) * 0.12).toFixed(2) + '"/>';
     }
     var govde = altYol(0), golge = altYol(3);
-    return '<svg width="' + w + '" height="' + (H + 2) + '" viewBox="0 0 ' + w + " " + (H + 2) + '"><defs>' +
+    return '<svg width="' + w + '" height="' + (H + 2 + pay) + '" viewBox="0 ' + (-pay) + " " + w + " " + (H + 2 + pay) + '"><defs>' +
       '<linearGradient id="' + n + 'g" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f5f8fd"/>' +
         (ince ? '<stop offset="1" stop-color="#e9eef8"/>' : '<stop offset=".75" stop-color="#e2e9f5"/><stop offset="1" stop-color="#cfd9ec"/>') + '</linearGradient>' +
@@ -81,97 +82,213 @@
       '<path class="kb-ust" d="' + ust + '" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>' +
       parilti + "</svg>";
   }
-  /* Var olan kar çiziminin yalnızca yollarını günceller (filtreler yeniden kurulmaz; oynarken akıcı kalır). */
-  function yollariGuncelle(svg, p, altYol) {
-    var ust = "M" + p[0][0].toFixed(1) + "," + p[0][1].toFixed(1);
-    for (var i = 1; i < p.length; i++) ust += " L" + p[i][0].toFixed(1) + "," + p[i][1].toFixed(1);
+  /* Kar yüzeyinin yumuşak üst çizgisi (kırık çizgi değil, eğri) */
+  function ustYol(p) {
+    var s = "M" + p[0][0].toFixed(1) + "," + p[0][1].toFixed(1);
+    for (var i = 1; i < p.length; i++) {
+      var a = p[i - 1], b = p[i];
+      s += " Q" + a[0].toFixed(1) + "," + a[1].toFixed(1) + " " + ((a[0] + b[0]) / 2).toFixed(1) + "," + ((a[1] + b[1]) / 2).toFixed(1);
+    }
+    return s + " L" + p[p.length - 1][0].toFixed(1) + "," + p[p.length - 1][1].toFixed(1);
+  }
+  /* Var olan kar çiziminin yalnızca yollarını günceller (filtreler yeniden kurulmaz; oynarken akıcı kalır).
+     Parıltılar karın yüzeyiyle birlikte iner/kalkar, kar çok incelince söner. */
+  function yollariGuncelle(svg, p, altYol, kalin) {
+    var ust = ustYol(p);
     var g = svg.querySelector(".kb-govde"), s = svg.querySelector(".kb-golge"), u = svg.querySelectorAll(".kb-ust");
     if (g) g.setAttribute("d", altYol(0));
     if (s) s.setAttribute("d", altYol(3));
     for (var k = 0; k < u.length; k++) u[k].setAttribute("d", ust);
+    var c = svg.querySelectorAll("circle[data-i]");
+    for (var j = 0; j < c.length; j++) {
+      var i = +c[j].getAttribute("data-i"), q = p[i]; if (!q) continue;
+      c[j].setAttribute("cy", (q[1] + +c[j].getAttribute("data-o")).toFixed(1));
+      c[j].style.opacity = kalin && kalin(i) < 4 ? "0" : "";
+    }
   }
 
   /* ---------------- KARLA OYNAMA ----------------
-     Kara dokununca: kar o noktadan oyulur, küçük kar parçaları sıçrar, hafif "kart kurt" sesi ve kısa titreşim.
-     Parmağı sürükleyince kar yol yol açılır. Oyuklar birkaç saniyede yavaşça yeniden kar dolar.
-     Ses, sitenin ses ayarına uyar (Ayarlar'da ses kapalıysa çalmaz). */
-  var ses = null, gurultu = null;
+     Kar, yan yana dar sütunlardan oluşan bir yükseklik haritasıdır. Parmak bir kürek gibi davranır:
+     parmağın hizasının üstünde kalan kar sürüklenen yöne itilir ve önünde yığılır; yığın kendi doğal eğimine kadar
+     yanlara akar. Kar kaybolmaz, yer değiştirir; kenardan taşan kar dökülür. Tek dokunuşta küçük bir çukur açılır,
+     kar iki yana savrulur. Bırakınca birkaç saniye sonra kar yavaşça eski hâline döner.
+     Ses: itilen karın yumuşak "hışş" sesi (ne kadar kar ve ne kadar hızlı itilirse o kadar belirgin), dokununca boğuk
+     bir "puf". Ses ve titreşim sitenin ses ayarına uyar; hareketi azalt açıksa kar tanesi sıçramaz. */
+  var ses = null, gurultu = null, hisirti = null;
   function sesAcik() { try { return localStorage.getItem("kc-ses") !== "0"; } catch (e) { return true; } }
-  function karSesi(guc) {
-    if (!sesAcik()) return;
+  function sesHazir() {
+    if (!sesAcik()) return null;
     try {
-      if (!ses) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ses = new AC(); }
+      if (!ses) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ses = new AC(); }
       if (ses.state === "suspended") ses.resume();
-      if (!gurultu) {
-        var n = Math.floor(ses.sampleRate * 0.5); gurultu = ses.createBuffer(1, n, ses.sampleRate);
-        var d = gurultu.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      if (!gurultu) {                                   // 2 sn'lik yumuşatılmış gürültü (döngüde çalınır, dikiş yeri duyulmaz)
+        var n = Math.floor(ses.sampleRate * 2), d, son = 0;
+        gurultu = ses.createBuffer(1, n, ses.sampleRate); d = gurultu.getChannelData(0);
+        for (var i = 0; i < n; i++) { son = son * 0.6 + (Math.random() * 2 - 1) * 0.4; d[i] = son * 1.6; }
+        for (var k = 0; k < 2000; k++) { var a = k / 2000; d[k] *= a; d[n - 1 - k] *= a; }
       }
-      var z = ses.currentTime, ana = ses.createGain(); ana.gain.value = 0.55 * guc; ana.connect(ses.destination);
-      var tane = guc > 0.7 ? 6 : 3;                                            // kar ezilmesi: art arda kısa hışırtı taneleri
-      for (var t = 0; t < tane; t++) {
-        var b = z + t * (0.018 + Math.random() * 0.02), uz = 0.025 + Math.random() * 0.03;
-        var src = ses.createBufferSource(); src.buffer = gurultu;
-        var f = ses.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 0.9; f.frequency.value = 900 + Math.random() * 1800;
-        var lp = ses.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3800;
-        var g = ses.createGain(); g.gain.setValueAtTime(0.0001, b); g.gain.linearRampToValueAtTime(0.35 + Math.random() * 0.3, b + 0.004);
-        g.gain.exponentialRampToValueAtTime(0.0001, b + uz);
-        src.connect(f); f.connect(lp); lp.connect(g); g.connect(ana); src.start(b, Math.random() * 0.4, uz + 0.02);
-      }
-      if (guc > 0.7) {                                                          // dokunuşta yumuşak, tok bir alt ses
-        var o = ses.createOscillator(), og = ses.createGain(); o.type = "sine";
-        o.frequency.setValueAtTime(170, z); o.frequency.exponentialRampToValueAtTime(90, z + 0.08);
-        og.gain.setValueAtTime(0.0001, z); og.gain.linearRampToValueAtTime(0.18, z + 0.005); og.gain.exponentialRampToValueAtTime(0.0001, z + 0.1);
-        o.connect(og); og.connect(ana); o.start(z); o.stop(z + 0.12);
-      }
+      return ses;
+    } catch (e) { return null; }
+  }
+  function puf() {                                      // dokunuş: boğuk, yumuşak kar sesi
+    var c = sesHazir(); if (!c) return;
+    try {
+      var z = c.currentTime, src = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = gurultu; lp.type = "lowpass"; lp.frequency.setValueAtTime(1400, z); lp.frequency.exponentialRampToValueAtTime(350, z + 0.16);
+      g.gain.setValueAtTime(0.0001, z); g.gain.linearRampToValueAtTime(0.5, z + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, z + 0.2);
+      src.connect(lp); lp.connect(g); g.connect(c.destination); src.start(z, Math.random(), 0.25);
     } catch (e) {}
+  }
+  function hisirtiBaslat() {
+    var c = sesHazir(); if (!c || hisirti) return;
+    try {
+      var src = c.createBufferSource(), bp = c.createBiquadFilter(), lp = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = gurultu; src.loop = true;
+      bp.type = "bandpass"; bp.Q.value = 0.6; bp.frequency.value = 700;
+      lp.type = "lowpass"; lp.frequency.value = 2600; g.gain.value = 0.0001;
+      src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(c.destination); src.start();
+      hisirti = { src: src, bp: bp, g: g };
+    } catch (e) {}
+  }
+  function hisirtiAyarla(hiz, itilen) {                 // hiz: px/ms, itilen: bu adımda yer değiştiren kar miktarı
+    if (!hisirti) return;
+    var z = ses.currentTime, ses2 = Math.min(0.32, itilen * 0.018 + (itilen > 0.2 ? hiz * 0.05 : 0));
+    hisirti.g.gain.setTargetAtTime(Math.max(0.0001, ses2), z, 0.04);
+    hisirti.bp.frequency.setTargetAtTime(Math.min(1700, 450 + hiz * 500), z, 0.06);
+  }
+  function hisirtiDurdur() {
+    if (!hisirti) return;
+    var h = hisirti; hisirti = null;
+    try { h.g.gain.setTargetAtTime(0.0001, ses.currentTime, 0.06); h.src.stop(ses.currentTime + 0.4); } catch (e) {}
   }
   function titret(ms) { if (sesAcik() && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
 
   var parcaKatman = null, parcalar = [], parcaDongu = false;
-  function karSicrat(cx, cy, adet) {
+  function karSicrat(cx, cy, adet, yon) {
     if (hareketsiz) return;
     if (!parcaKatman) { parcaKatman = document.createElement("div"); parcaKatman.className = "kar-parca"; parcaKatman.setAttribute("aria-hidden", "true"); document.body.appendChild(parcaKatman); }
-    for (var i = 0; i < adet && parcalar.length < 90; i++) {
-      var e = document.createElement("i"), b = 2.5 + Math.random() * 4;
+    for (var i = 0; i < adet && parcalar.length < 120; i++) {
+      var e = document.createElement("i"), b = 2 + Math.random() * 3.5;
       e.style.width = e.style.height = b.toFixed(1) + "px";
       parcaKatman.appendChild(e);
-      parcalar.push({ e: e, x: cx + (Math.random() - 0.5) * 10, y: cy, vx: (Math.random() - 0.5) * 3.2, vy: -(2.2 + Math.random() * 3.4), o: 1, t: 0 });
+      parcalar.push({ e: e, x: cx + (Math.random() - 0.5) * 8, y: cy, vx: (Math.random() - 0.5) * 2.6 + (yon || 0) * (1 + Math.random() * 1.8),
+        vy: -(yon ? 0.8 + Math.random() * 2 : 1.8 + Math.random() * 3), o: 1, t: 0 });
     }
     if (!parcaDongu) { parcaDongu = true; requestAnimationFrame(parcaAdim); }
   }
   function parcaAdim() {
     for (var i = parcalar.length - 1; i >= 0; i--) {
-      var q = parcalar[i]; q.t++; q.vy += 0.22; q.vx *= 0.985; q.x += q.vx; q.y += q.vy; q.o = Math.max(0, 1 - q.t / 46);
+      var q = parcalar[i]; q.t++; q.vy += 0.2; q.vx *= 0.97; q.x += q.vx; q.y += q.vy; q.o = Math.max(0, 1 - q.t / 42);
       q.e.style.transform = "translate(" + q.x.toFixed(1) + "px," + q.y.toFixed(1) + "px)"; q.e.style.opacity = q.o.toFixed(2);
       if (q.o <= 0) { q.e.remove(); parcalar.splice(i, 1); }
     }
     if (parcalar.length) requestAnimationFrame(parcaAdim); else parcaDongu = false;
   }
 
-  /* Ortak oyun bağlayıcı: svg'deki kar gövdesine dokunma/sürükleme → kaz(x, güç) çağrılır, sonra yeniden çizilir.
-     kaz true dönerse yeniden çizim gerekir; dol() oyukları biraz doldurur, hâlâ oyuk varsa true döner. */
-  function oyunBagla(kap, kaz, dol, ciz) {
-    var basili = false, sonSes = 0, bekliyor = false, dolum = null;
-    function cizIste() { if (bekliyor) return; bekliyor = true; requestAnimationFrame(function () { bekliyor = false; ciz(); }); }
-    function doldur() {
-      if (dolum) return;
-      dolum = setInterval(function () { var devam = dol(); cizIste(); if (!devam) { clearInterval(dolum); dolum = null; } }, 140);
+  /* Kar motoru. kap: svg'yi taşıyan öğe; adim: sütunlar arası px; taban(i): karın oturduğu çizginin svg içindeki y'si
+     (o sütunda zemin yoksa null); h0: başlangıç kalınlıkları; enCok: bir sütunda birikebilecek en fazla kar;
+     yaricap: küreğin (parmağın) yarı genişliği; ciz(kalin): kalin(i) ile o anki kalınlığı okuyup yeniden çizer. */
+  function karMotoru(kap, adim, taban, h0, enCok, yaricap, ciz) {
+    var n = h0.length, dev = h0.map(function () { return 0; });   // dev: başlangıca göre fark (+ yığın, − oyuk)
+    var egim = Math.max(0.9, adim * 0.6);                           // komşu sütunlar arasındaki en dik fark (karın doğal eğimi)
+    var tasinan = 0, basili = false, aktif = false, bosta = 0, son = null, sonT = 0, sinir = null;
+    function kal(i) { return Math.max(0, h0[i] + dev[i]); }
+    function ekran(i, y) { var s = kap.querySelector("svg"), r = s.getBoundingClientRect(); return [r.left + i * adim, r.top + y - s.viewBox.baseVal.y]; }
+    function dus(i, m) {                                             // zemini olmayan yere düşen kar: tane tane dökülür
+      if (m < 0.3) return;
+      var j = Math.max(0, Math.min(n - 1, i)), b = taban(j), e = ekran(i, (b == null ? 0 : b) - kal(j));
+      karSicrat(e[0], e[1], Math.min(8, Math.ceil(m / 1.5)), i < 0 ? -1 : 1);
     }
-    function vur(ev, guc) {
-      var svg = kap.querySelector("svg"); if (!svg) return;
-      var r = svg.getBoundingClientRect(), x = ev.clientX - r.left;
-      if (kaz(x, guc, ev.clientY - r.top)) { cizIste(); doldur(); }
-      karSicrat(ev.clientX, ev.clientY, guc > 0.7 ? 18 : 4);
-      var simdi = Date.now();
-      if (guc > 0.7 || simdi - sonSes > 90) { sonSes = simdi; karSesi(guc); }
+    function birak(merkez, m) {                                     // m kadar karı merkez sütunun çevresine bırak
+      if (m <= 0) return;
+      var w = [0.25, 0.5, 0.25], c0 = Math.round(merkez);
+      for (var k = -1; k <= 1; k++) {
+        var c = c0 + k, pay = m * w[k + 1];
+        if (c < 0 || c >= n || taban(c) == null) { dus(c, pay); continue; }
+        var bos = enCok - kal(c);
+        if (pay > bos) { dev[c] += Math.max(0, bos); dus(c, pay - Math.max(0, bos)); } else dev[c] += pay;
+      }
     }
+    function yay() {                                                // yığın, doğal eğimine kadar yanlara akar
+      for (var y = 1; y < n - 1; y++) {                              // sivri tepeler yuvarlanır (kar miktarı korunur)
+        if (taban(y - 1) == null || taban(y) == null || taban(y + 1) == null) continue;
+        var e = 0.08 * (dev[y - 1] - 2 * dev[y] + dev[y + 1]);
+        if (e < 0) e = -Math.min(-e, kal(y));
+        dev[y] += e; dev[y - 1] -= e / 2; dev[y + 1] -= e / 2;
+      }
+      for (var t = 0; t < 4; t++) {
+        var ileri = t % 2 === 0;
+        for (var a = 0; a < n - 1; a++) {
+          var i = ileri ? a : n - 2 - a;
+          if (taban(i) == null || taban(i + 1) == null || Math.abs(taban(i) - taban(i + 1)) > egim * 3) continue;
+          var f = dev[i] - dev[i + 1];
+          if (f > egim) { var m = Math.min((f - egim) / 2, kal(i)); dev[i] -= m; dev[i + 1] += m; }
+          else if (f < -egim) { var m2 = Math.min((-f - egim) / 2, kal(i + 1)); dev[i] += m2; dev[i + 1] -= m2; }
+        }
+      }
+    }
+    function kure(fx, fy, yon) {                                    // parmak hizasının üstündeki karı al, öne taşı
+      var i0 = fx / adim, ri = yaricap / adim, alinan = 0;
+      for (var i = Math.max(0, Math.floor(i0 - ri)); i <= Math.min(n - 1, Math.ceil(i0 + ri)); i++) {
+        var b = taban(i), u = (i - i0) / ri; if (b == null || Math.abs(u) > 1) continue;
+        var izin = Math.max(0, b - fy) + u * u * yaricap * 0.7;    // küreğin ağzı yuvarlak: ortası parmak hizasında
+        var k = kal(i); if (k > izin) { var al = (k - izin) * 0.6; dev[i] -= al; alinan += al; }
+      }
+      tasinan += alinan;
+      if (tasinan > 0.01) {
+        var bir = tasinan * (yon ? 0.3 : 0.5);
+        tasinan -= bir;
+        if (yon) birak(i0 + yon * (ri + 1.5), bir);
+        else { birak(i0 - ri - 1.5, bir / 2); birak(i0 + ri + 1.5, bir / 2); }
+      }
+      return alinan;
+    }
+    function oy(fx) {                                               // tek dokunuş: ortası çöken küçük çukur, kar iki yana
+      var i0 = fx / adim, ri = yaricap * 0.7 / adim, sol = 0, sag = 0;
+      for (var i = Math.max(0, Math.floor(i0 - ri)); i <= Math.min(n - 1, Math.ceil(i0 + ri)); i++) {
+        var u = (i - i0) / ri; if (taban(i) == null || Math.abs(u) > 1) continue;
+        var al = kal(i) * 0.5 * (1 - u * u); dev[i] -= al; if (i < i0) sol += al; else sag += al;
+      }
+      birak(i0 - ri - 1, sol); birak(i0 + ri + 1, sag);
+    }
+    function dongu() {
+      yay();
+      if (!basili && ++bosta > 70) {                               // bıraktıktan ~1 sn sonra kar yavaşça eski hâline döner
+        var kalan = false;
+        for (var i = 0; i < n; i++) { if (Math.abs(dev[i]) > 0.04) { dev[i] *= 0.976; kalan = true; } else dev[i] = 0; }
+        if (!kalan) { aktif = false; ciz(kal); return; }
+      }
+      ciz(kal); requestAnimationFrame(dongu);
+    }
+    function baslat() { bosta = 0; if (!aktif) { aktif = true; requestAnimationFrame(dongu); } }
+    function konum(ev) { var s = kap.querySelector("svg"), r = s.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top + s.viewBox.baseVal.y]; }   // svg içi koordinat
     kap.addEventListener("pointerdown", function (ev) {
       if (!ev.target.closest || !ev.target.closest(".kb-govde")) return;
       basili = true; try { ev.target.setPointerCapture(ev.pointerId); } catch (e) {}
-      ev.preventDefault(); titret(10); vur(ev, 1);
+      ev.preventDefault();
+      son = konum(ev); sonT = performance.now();
+      oy(son[0]); titret(8); puf(); hisirtiBaslat();
+      karSicrat(ev.clientX, ev.clientY, 9, 0); baslat();
     });
-    kap.addEventListener("pointermove", function (ev) { if (basili) vur(ev, 0.55); });
-    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (o) { kap.addEventListener(o, function () { basili = false; }); });
+    kap.addEventListener("pointermove", function (ev) {
+      if (!basili) return;
+      var p = konum(ev), dx = p[0] - son[0], dy = p[1] - son[1], uz = Math.sqrt(dx * dx + dy * dy);
+      if (uz < 0.5) return;
+      var yon = dx > 0.3 ? 1 : dx < -0.3 ? -1 : 0, adet = Math.max(1, Math.ceil(uz / (adim * 0.8))), itilen = 0;
+      for (var s = 1; s <= adet; s++) itilen += kure(son[0] + dx * s / adet, son[1] + dy * s / adet, yon);
+      var simdi = performance.now(), hiz = uz / Math.max(8, simdi - sonT);
+      sonT = simdi; son = p;
+      hisirtiAyarla(hiz, itilen);
+      if (itilen > 1.2 && Math.random() < 0.6) karSicrat(ev.clientX + yon * yaricap, ev.clientY, Math.min(4, Math.ceil(itilen / 3)), yon);
+      baslat();
+    });
+    function birakti() {
+      if (!basili) return;
+      basili = false; hisirtiDurdur();
+      if (tasinan > 0 && son) { birak(son[0] / adim, tasinan); tasinan = 0; }
+      baslat();
+    }
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (o) { kap.addEventListener(o, birakti); });
   }
 
   /* Bir kutunun kenarına kar şeridi: alt = kutunun içinde alt kenara oturur (afiş), ust = kutunun üstüne yağmış kar (Bugün/Yarın düğmesi) */
@@ -180,35 +297,27 @@
     if (!el || el.querySelector("." + sinif)) return;
     var k = document.createElement("div");
     k.className = "kar-serit " + sinif; k.setAttribute("aria-hidden", "true");
-    var w, H, p0, oyuk;
+    var w, H, p0;
     function kur() {
       w = Math.round(el.clientWidth); H = w < 600 ? kucuk : buyuk;
       p0 = profil(w, H, ust ? UST_TEPELER : KENAR_TEPELER, taban, ust ? 14 : 0);
-      oyuk = p0.map(function () { return 0; });
-      k.innerHTML = karSvg(w, H, p0, function (kay) { return yol(p0, H, kay); }, ust);
+      k.innerHTML = karSvg(w, H, p0, function (kay) { return yol(p0, H, kay); }, ust, Math.ceil(H * 0.75));
+      karMotoru(k, 4, function () { return H; }, p0.map(function (q) { return H - q[1]; }), H * 1.7, ust ? 13 : 18,
+        function (kalin) {
+          var p = p0.map(function (q, i) { return [q[0], H - kalin(i)]; }), svg = k.querySelector("svg");
+          if (svg) yollariGuncelle(svg, p, function (kay) { return yol(p, H, kay); }, kalin);
+        });
     }
-    function simdiki() { return p0.map(function (q, i) { return [q[0], H - (H - q[1]) * (1 - oyuk[i])]; }); }
     kur();
     el.appendChild(k);
-    oyunBagla(k, function (x, guc) {
-      var r = (ust ? 14 : 22) * (guc > 0.7 ? 1 : 0.75), i0 = x / 4, deg = false;
-      for (var i = Math.max(0, Math.floor(i0 - r / 2)); i <= Math.min(oyuk.length - 1, Math.ceil(i0 + r / 2)); i++) {
-        var d = (i - i0) / (r / 4), y = (guc > 0.7 ? 0.8 : 0.6) * Math.exp(-d * d);
-        if (y > oyuk[i]) { oyuk[i] = Math.min(0.92, oyuk[i] * 0.5 + y); deg = true; }
-      }
-      return deg;
-    }, function () {
-      var kalan = false;
-      for (var i = 0; i < oyuk.length; i++) { if (oyuk[i] > 0.004) { oyuk[i] *= 0.975; kalan = true; } else oyuk[i] = 0; }
-      return kalan;
-    }, function () {
-      var p = simdiki(), svg = k.querySelector("svg");
-      if (svg) yollariGuncelle(svg, p, function (kay) { return yol(p, H, kay); });
-    });
     var son = el.clientWidth, zam;
     addEventListener("resize", function () {
       clearTimeout(zam);
-      zam = setTimeout(function () { if (el.clientWidth !== son) { son = el.clientWidth; kur(); } }, 150);
+      zam = setTimeout(function () {
+        if (el.clientWidth === son) return;
+        son = el.clientWidth;
+        var yeni = k.cloneNode(false); k.replaceWith(yeni); k = yeni; kur();   // eski dinleyiciler eski öğeyle gider
+      }, 150);
     });
   }
   /* Bina çatısına kar: görselin saydam olmayan ilk pikselleri sütun sütun okunur (çatı, kule, ağaç tepeleri);
@@ -234,7 +343,7 @@
           var t = kal * Math.max(0, 1 - e / 6) * (0.75 + 0.25 * Math.sin(i2 / 3.1) * Math.sin(i2 / 7.3 + 1));
           dolu0.push(t); p.push([i2 * o, y0 * o]);
         }
-        var oyuk = dolu0.map(function () { return 0; }), dolu = dolu0.slice();
+        var dolu = dolu0.slice();
         /* üst yüzey = çatı çizgisi − kalınlık; alt kenar = çatı çizgisi (kar çatının üstüne oturur) */
         var yuzey = function () { return p.map(function (q, k2) { return [q[0], q[1] - dolu[k2]]; }); };
         var d = function (kay) {
@@ -257,19 +366,8 @@
         k.className = "kar-cati"; k.setAttribute("aria-hidden", "true");
         k.innerHTML = karSvg(Math.round(gw), Math.round(gh), yuzey(), d).replace(/<circle[^>]*>/g, "");
         kap.appendChild(k);
-        oyunBagla(k, function (x, guc) {
-          var i0 = x / o, r = (guc > 0.7 ? 9 : 6) / o, deg = false;
-          for (var i3 = Math.max(0, Math.floor(i0 - r)); i3 <= Math.min(cw - 1, Math.ceil(i0 + r)); i3++) {
-            var dd = (i3 - i0) / (r / 2), y3 = (guc > 0.7 ? 0.9 : 0.6) * Math.exp(-dd * dd);
-            if (y3 > oyuk[i3]) { oyuk[i3] = Math.min(0.95, y3); deg = true; }
-          }
-          return deg;
-        }, function () {
-          var kalan = false;
-          for (var i4 = 0; i4 < cw; i4++) { if (oyuk[i4] > 0.004) { oyuk[i4] *= 0.975; kalan = true; } else oyuk[i4] = 0; }
-          return kalan;
-        }, function () {
-          for (var i5 = 0; i5 < cw; i5++) dolu[i5] = dolu0[i5] * (1 - oyuk[i5]);
+        karMotoru(k, o, function (i) { return ust[i] < 0 ? null : p[i][1]; }, dolu0, kal * 2.4, 10, function (kalin) {
+          for (var i5 = 0; i5 < cw; i5++) dolu[i5] = ust[i5] < 0 ? 0 : kalin(i5);
           var svg = k.querySelector("svg"); if (svg) yollariGuncelle(svg, yuzey(), d);
         });
       } catch (e) {}
