@@ -207,10 +207,12 @@ def ana_kart(n, buyuk=False):
     return (f'        <a class="haber-kart{" buyuk" if buyuk else ""}" href="/haberler/{n["slug"]}.html">\n'
             f'          <img src="gorseller/haberler/{n["gorsel"]}" alt="{e(n["alt"])}" width="{n["w"]}" height="{n["h"]}" loading="lazy">\n'
             f'          <div><small>{n["tarih"]} · {n["kategori"]}</small><b>{n["baslik"]}</b>{p}</div>\n        </a>\n')
+# 10 Aralık 2026: site sahibi haberleri ana sayfadan kaldırttı. Bölüm index.html'de yoksa ana sayfaya dokunulmaz.
 ix = open(R + 'index.html', encoding='utf-8').read()
-a = ix.index('      <div class="haber-liste">'); b = ix.index('      </div>\n      </section>', a)
-ix = ix[:a] + '      <div class="haber-liste">\n' + ''.join(ana_kart(n, i == 0) for i, n in enumerate(H[:4])) + ix[b:]
-open(R + 'index.html', 'w', encoding='utf-8').write(ix)
+if '      <div class="haber-liste">' in ix:
+    a = ix.index('      <div class="haber-liste">'); b = ix.index('      </div>\n      </section>', a)
+    ix = ix[:a] + '      <div class="haber-liste">\n' + ''.join(ana_kart(n, i == 0) for i, n in enumerate(H[:4])) + ix[b:]
+    open(R + 'index.html', 'w', encoding='utf-8').write(ix)
 
 # ---------- Arama/filtre verisi ----------
 veri = [{k: n[k] for k in ('slug', 'baslik', 'ozet', 'kategori', 'tarih', 'iso', 'gorsel', 'w', 'h')} | {'saat': n.get('saat', ''), 'kod': kod(n['kategori']),
