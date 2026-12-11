@@ -55,6 +55,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Haber ekleme tarifi `GEMINI.md`'de |
 | `askeri-yemek-*/` | Askerî öğrencilere özel bağlantılı yemek listesi (sitemap'te yok) |
 | `hesap-silme/`, `iletisim.html`, `kullanim-kosullari.html` | Hesap ve veri silme (Google Play şartı), iletişim, kullanım koşulları |
+| `GERI-DONUS.md` | Geri dönüş noktaları (`yedek/` dalları) ve değişiklikleri geri alma yolları |
 | `CHATGPT.md`, `tasarim/` | ChatGPT'nin proje talimatı; ChatGPT'den gelen brief ve görsellerin teslim klasörü (AGENTS.md 11. bölüm) |
 | `GEMINI.md`, `GUVENLIK-RAPORU.md`, `ILERLEME.md` | Gemini kuralları (kısa içerik işleri), güvenlik denetimi raporu, iş sırası ve durum |
 | `sw.js` | Service worker (önbellek). `SURUM` sabiti var |
@@ -85,6 +86,8 @@ Arayüz işinde aşağıdakiler **değiştirilmez**. Gerekirse PR'da gerekçesiy
 - JavaScript'in kullandığı `id` ve `class` adları. HTML yapısını değiştirmeden önce adı tüm `.js` dosyalarında ara (`grep -rn`).
 - `.reklam` kutuları (AdSense alanları) ve `ads.txt` (reklam yerleşimi yalnızca Ek 10 kapsamında değişir).
 - `.github/workflows/`, `_uygulama/`, `CNAME`, `robots.txt`, `sitemap.xml` (`_uygulama/` yalnızca Ek 7 kapsamında değişir).
+- **`yedek/` ile başlayan dallar** (geri dönüş noktaları, bkz. `GERI-DONUS.md`) silinmez, üzerine yazılmaz, onlara commit
+  atılmaz. Hiçbir dala `push --force` yapılmaz; geçmiş yeniden yazılmaz.
 - Çalışan hiçbir özellik kaldırılmaz ya da gizlenmez. **Özel gün temaları ve önizleme sistemi** (`?tarih=…`) her değişiklikten sonra çalışır durumda kalmalı.
 - Yapay zekâ asistanı (Ek 5) **yalnızca yönetici panelinde** bulunur. Herkese açık sayfalarda, Android uygulamasında
   ya da sitemap'te ona giden hiçbir giriş noktası olmaz; site sahibi açıkça istemeden kamuya açılmaz.
@@ -176,6 +179,9 @@ Bulut ortamı yalnızca tarayıcı ve ağ gerektirmeyen işler için (kod temizl
 - `localhost` adresinde giriş ve yorum denenebilir; bu denemelerde gerçek kullanıcıların verisi değiştirilmez, silinmez.
 
 ## 10. "Sıradaki adımı yap" komutu
+
+(Büyük bir aşamaya — tasarım dili, Android mimarisi, yönetici paneli, asistan — başlamadan önce `yedek/<kısa-ad>` dalı aç ve
+`GERI-DONUS.md` tablosuna ekle.)
 
 Site sahibi ve Hocam her seferinde yalnızca şunu yazabilir: **"Sıradaki adımı yap."** Bu durumda:
 
