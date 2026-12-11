@@ -5,6 +5,8 @@ bu dosyaya göre yürür (kurallar: AGENTS.md 10. bölüm). Site sahibinin istek
 
 Etiketler: **[Codex]** yalnızca Codex · **[ChatGPT → Codex]** önce ChatGPT görsel yön/görsel/metin hazırlar (`tasarim/`), sonra Codex uygular · **[Codex → ChatGPT → Codex]** Codex ihtiyaç listesini çıkarır, ChatGPT üretir, Codex yerleştirir. İş bölümü: AGENTS.md 11. bölüm ve `CHATGPT.md`.
 
+Not: madde numaraları kimlik içindir; sıra, dosyadaki yukarıdan aşağıya diziliştir (49–51 sonradan eklendi).
+
 Durumlar: `[ ]` bekliyor · `[~]` devam ediyor (PR açık) · `[x]` tamamlandı (PR birleştirildi) · `[!]` karar bekliyor
 
 ## 1. Üniversite Evi menüsü (Ek 2)
@@ -31,6 +33,9 @@ Durumlar: `[ ]` bekliyor · `[~]` devam ediyor (PR açık) · `[x]` tamamlandı 
 - [ ] 10. **[ChatGPT → Codex]** Ek 9: Sponsorluk ve Reklam Merkezi (önce istekler/sponsorluk-reklam.md) — paket, fiyat ve başvuru yöntemi kararı gerekir
 - [ ] 11. **[Codex]** Ek 10 / 1. aşama: site içi reklam yerleşim planı (kod yok; önce istekler/reklam-alanlari-ve-temalar.md) — karar gerekir
 - [ ] 12. **[Codex]** Ek 10 / 2. aşama: reklam bileşenleri ve veri yapısı
+- [ ] 49. **[ChatGPT → Codex]** Ek 12 / 1. aşama: Oyun Merkezi + 2048, Yılan, Refleks Testi (önce istekler/oyun-merkezi.md; oyun kartı görselleri ChatGPT'den, yoksa sade CSS/SVG)
+- [ ] 50. **[Codex]** Ek 12 / 2. aşama: Hafıza Kartları, Kelime Avı, Bilgi Yarışması
+- [ ] 51. **[Codex]** Ek 12 / 3. aşama: skor senkronizasyonu, güvenlik kuralları, mobil/Android ve performans testi
 
 ## 7. Sayfa sayfa arayüz (her biri mobil öncelikli, Ek 7 3. aşama kurallarıyla; Ek 10 reklam bileşenleri kullanılır; özel gün önizlemeleri kontrol edilir)
 - [ ] 13. **[ChatGPT → Codex]** Adım 2: ana sayfa

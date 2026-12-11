@@ -10,7 +10,7 @@ Bir adım site sahibi tarafından onaylanıp `main`'e birleştirilmeden sonraki 
 **Uygulama sırası ve durum:** `ILERLEME.md` ("Sıradaki adımı yap" komutu bu dosyaya göre yürür; AGENTS.md 10. bölüm).
 
 Arayüz adımlarından bağımsız ek görevler: **Ek 1 (temiz adresler)**, **Ek 2 (Üniversite Evi menüsünün otomatik
-çekilmesi)** **Ek 3 (güvenli yönetici paneli)** **Ek 4 (altyapı sağlamlığı)** **Ek 5 (yalnızca yöneticiye açık RAG asistanı)** **Ek 6 (kod temizliği ve güvenlik denetimi)** **Ek 7 (gerçek Android uygulaması deneyimi)** **Ek 8 (özel günler, Ramazan ve mevsimsel temalar)** **Ek 9 (Sponsorluk ve Reklam Merkezi)**, **Ek 10 (site içi reklam alanları)** ve **Ek 11 (arka planlar ve tema atmosferleri)**. Bunlar dosyanın sonundadır ve arayüz adımlarından önce ya da arada yapılabilir.
+çekilmesi)** **Ek 3 (güvenli yönetici paneli)** **Ek 4 (altyapı sağlamlığı)** **Ek 5 (yalnızca yöneticiye açık RAG asistanı)** **Ek 6 (kod temizliği ve güvenlik denetimi)** **Ek 7 (gerçek Android uygulaması deneyimi)** **Ek 8 (özel günler, Ramazan ve mevsimsel temalar)** **Ek 9 (Sponsorluk ve Reklam Merkezi)**, **Ek 10 (site içi reklam alanları)**, **Ek 11 (arka planlar ve tema atmosferleri)** ve **Ek 12 (Oyun Merkezi)**. Bunlar dosyanın sonundadır ve arayüz adımlarından önce ya da arada yapılabilir.
 
 ---
 
@@ -716,3 +716,46 @@ koyu mod; `ana.css`'te tüm temalarda ortak `.isik` radial-gradient arka planı.
   ile (hafif, her ekran boyutuna uyar, kırpılma/tekrar sorunu yok); görsel gerekiyorsa tarifini site sahibine sun.
 - Mobilde arka plan görselleri kırpılmaz, kötü tekrarlanmaz, ekranı gereksiz kaplamaz; metin kontrastı her temada WCAG AA.
 - Takım amblemleri ve site sahibinin görselleri değiştirilmez.
+
+## Ek 12 — Oyun Merkezi
+
+**Site sahibinin isteği kelimesi kelimesine:** `istekler/oyun-merkezi.md`. Önce oku. Öğrencilerin boş zamanında birkaç
+dakika oynayabileceği, hızlı, çevrimdışı çalışan, eksiksiz oynanabilir bir mini oyun platformu. Maket ya da çalışmayan düğme yok.
+Adım 0 (tasarım dili) ve Adım 1 (gezinme) birleştirildikten sonra yapılır; istekteki "mevcut tasarım dilini koru" ifadesi
+**o zamanki** tasarım dilini (TASARIM.md, kc.css belirteçleri) kasteder. Ek 7'deki "web sitesi gibi davranmıyor" kabul testi
+oyunlar için de geçerlidir (özellikle geri tuşu: oyun sırasında basınca önce "çıkmak istiyor musun?" sorulur).
+
+**Mevcut durum:** Sitede kar yağarken açılan bir kar oyunu/kardan adam var (PR #72–#76). Oyun Merkezi bununla çakışmaz;
+uygunsa kar oyunu Oyun Merkezi'nde "mevsimlik" kart olarak da listelenir (site sahibine sor).
+
+### Yapı
+- Ayrı sayfa: `/oyunlar/` (Oyun Merkezi) ve her oyun için `/oyunlar/<oyun>/`; menüye "Oyunlar" girişi (mobil ve masaüstü).
+- Her oyun bağımsız, kendi JS/CSS modülünde; ortak yardımcılar (skor kaydı, sonuç ekranı, ses/titreşim, duraklatma) tek
+  ortak dosyada. Yeni kütüphane ve derleme adımı yok. Oyun dosyaları yalnızca o sayfada yüklenir (ana sayfayı yavaşlatmaz).
+- Çevrimdışı: oyun dosyaları service worker önbelleğine alınır; internet olmadan oynanır.
+- Ses ve titreşim Ek 7 5. aşamadaki ortak sistemi ve ayarları kullanır (ayarlardan kapatılabilir).
+- Kanvas kullanılan oyunlarda (Yılan) yüksek DPI ekranlarda net çizim, `requestAnimationFrame`, sekme arka plana geçince duraklatma.
+
+### Oyunlar
+İstekteki altı oyun eksiksiz: **2048, Yılan, Hafıza Kartları, Kelime Avı, Refleks Testi, Bilgi Yarışması.**
+- **Kelime Avı:** Türkçe kelime listesi depoda (`oyunlar/veri/kelimeler.json`), uygunsuz kelime yok; İ/ı, Ç, Ğ, Ö, Ş, Ü doğru;
+  her oyunda rastgele yerleşim; ızgara her zaman çözülebilir.
+- **Bilgi Yarışması:** her kategoride en az 50 soru (genel kültür, bilim, tarih, teknoloji, coğrafya, üniversite hayatı);
+  sorular `oyunlar/veri/sorular.json`'da; her sorunun doğruluğu kontrol edilir ve tartışmalı/zamana bağlı bilgi
+  (güncel görevdeki kişiler, değişebilen rakamlar) kullanılmaz. "Üniversite hayatı" sorularında belirli bir üniversitenin adı geçmez.
+- Her oyun: başlat, duraklat, yeniden başlat, ana menüye dön, bitiş/sonuç ekranı, rekor.
+
+### Skor ve güvenlik
+- Giriş yapmayan oynar; skorlar cihazda (`localStorage`, try/catch) tutulur. Giriş yapınca kişisel rekorlar Firestore'a
+  senkronize edilir (kişi yalnızca kendi kaydını okur/yazar).
+- Proje ücretsiz Spark planında, sunucu fonksiyonu yok; bu yüzden **puan sunucuda tam doğrulanamaz**. Bunu PR'da açıkça
+  yaz. Yapılacaklar: Firestore kurallarında oyun başına makul üst sınır, tür ve alan denetimi, hız sınırı (örn. 10 sn'de 1
+  kayıt), yalnızca kendi belgesine yazma. **Herkese açık sıralama tablosu (leaderboard) bu aşamada yok**; ileride istenirse
+  sunucu doğrulaması (Blaze/Cloudflare Worker) ile ayrı görev olarak önerilir.
+- Kural değişiklikleri `firebase/firestore.rules`'ta, emulator testleriyle; konsolda yayınlama site sahibiyle birlikte.
+- Oyunlarda reklam, ücretli avantaj, dış istek yok.
+
+### Aşamalar
+1. **Oyun Merkezi + 2048, Yılan, Refleks Testi** (yerel skor).
+2. **Hafıza Kartları, Kelime Avı, Bilgi Yarışması** (soru ve kelime verileriyle).
+3. **Skor senkronizasyonu ve güvenlik kuralları** (emulator testleri) + performans ve mobil/Android testi.
