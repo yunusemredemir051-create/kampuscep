@@ -59,7 +59,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `GEMINI.md`, `GUVENLIK-RAPORU.md`, `ILERLEME.md` | Gemini kuralları (kısa içerik işleri), güvenlik denetimi raporu, iş sırası ve durum |
 | `sw.js` | Service worker (önbellek). `SURUM` sabiti var |
 | `firebase/firestore.rules` | Firestore güvenlik kuralları (16 Kasım 2026'da Firebase konsolundaki yayındaki sürümden kopyalandı). Depodaki dosya Firebase'e **otomatik yüklenmez**; değişiklikler site sahibi tarafından konsoldan yayınlanır. Kuralı değiştiren PR, konsola yapıştırılacak tam metni ve neyin değiştiğini açıkça yazar |
-| `gorseller/`, `ikonlar/`, `favicon.svg` | Logo, ikon, avatar, yemek fotoğrafları |
+| `gorseller/`, `ikonlar/`, `favicon.svg` | Logo ve uygulama ikonu (dokunulmaz), yemek fotoğrafları (`gorseller/yemek/`, dokunulmaz), avatarlar, illüstrasyonlar, özel gün görselleri |
 | `.github/` | Otomatik menü/vakit güncelleme ve Android derleme iş akışları |
 
 ## 4. Dokunulmayacak yerler
@@ -70,11 +70,15 @@ Arayüz işinde aşağıdakiler **değiştirilmez**. Gerekirse PR'da gerekçesiy
 - `veri.js` içindeki verinin **biçimi** (alan adları, yapı). Görünüm değişir, veri yapısı değişmez.
 - URL'ler ve dosya yolları (yurt sayfaları, `ders.html?d=…`, `/sponsor`, `/reklam`, ünite sayfaları). WhatsApp gruplarında ve Google'da bu linkler var.
   (Ek 9'da `/reklam/` yalnızca `/sponsor/`'a yönlendirilir; adres yine çalışır.)
-- **Logo, uygulama ikonu (`ikonlar/`, `favicon.svg`), avatarlar ve `gorseller/` içindeki çizim/görseller.** Bunları site sahibi
-  kendisi çiziyor. Yenisini çizme, rengini/biçimini değiştirme.
-  - **İstisna:** Arayüzdeki küçük çizgi ikonlar (menü, ayarlar listesi, düğmeler, sekmeler içindeki satır içi `<svg>` ikonlar)
-    yeniden tasarlanabilir. Bunlar tek bir tutarlı set olarak elle yazılmış SVG olur (aynı çizgi kalınlığı, aynı ızgara, `currentColor`).
-    İkon kütüphanesi (Font Awesome vb.) ve emoji kullanılmaz.
+- **Görsellerde yalnızca iki şey kesin dokunulmazdır (site sahibinin kararı, 11 Aralık 2026):**
+  1. **Logo:** KampüsCepte logosu ve uygulama ikonu (`ikonlar/`, `favicon.svg`, `_uygulama/assets/` içindeki logo/ikon dosyaları,
+     sitedeki logo görselleri). Değiştirilmez, yeniden çizilmez, rengi/biçimi değiştirilmez.
+  2. **Yemek görselleri** (aşağıdaki madde).
+  Bunların dışındaki görseller — arayüz ikonları, avatarlar, illüstrasyonlar, afişler, özel gün görselleri, arka planlar —
+  tasarımın gerektirdiği ölçüde yenilenebilir ya da değiştirilebilir. Kurallar: yeni ikonlar tek tutarlı bir set olarak elle
+  yazılmış SVG olur (aynı çizgi kalınlığı, ızgara, `currentColor`; ikon kütüphanesi ve emoji yok); yeni illüstrasyonlar
+  ChatGPT'den gelir (AGENTS.md 11. bölüm) ya da CSS/SVG ile yapılır; değiştirilen görselin eskisi silinmez, PR birleşene kadar
+  geri dönülebilir kalır; her görsel değişikliği PR'da önce/sonra gösterilir.
 - **Yemek fotoğrafları:** `gorseller/yemek/` içindeki dosyalar ve `yemekfoto.js`'deki yemek adı → fotoğraf eşleşmeleri.
   Fotoğraf silinmez, yeniden adlandırılmaz, sıkıştırılmaz, kırpılmaz, üzerine filtre uygulanmaz. Görünüm değişebilir
   (boyut, oran, yerleşim) ama dosyaların kendisi ve eşleşmeler aynen kalır. Menü verisi değişince eşleşme bozulmamalı.
@@ -202,6 +206,6 @@ kimin işi olduğunu gösteren bir etiket taşır:
   istem metniyle) çıkar, maddeyi `[!]` yap ve bekle; görseller `tasarim/gorseller/` altına gelince yerleştir.
 - **İkinci göz:** Site sahibi bir PR'ı ChatGPT'ye inceletebilir. Gelen yorumları değerlendir; katılmadığın yerde gerekçeni yaz.
 
-Kurallar: `tasarim/` altındaki görseller site sahibinin onayıyla gelmiş sayılır ve onun görselleri gibi korunur
+Kurallar: `tasarim/` altındaki görseller site sahibinin onayıyla gelmiş sayılır
 (sıkıştırılmış kopyası siteye konur, asıl dosya `tasarim/`'de kalır). ChatGPT görseli yoksa yerine kendi illüstrasyonunu
 uydurma; CSS/SVG ile sade bir yer tutucu kullan ve eksik görseli listele.

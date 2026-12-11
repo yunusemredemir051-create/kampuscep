@@ -37,7 +37,7 @@ Arayüz adımlarından bağımsız ek görevler: **Ek 1 (temiz adresler)**, **Ek
 - [ ] Gradient leke, cam efekti, emoji, gereksiz rozet, toast yok mu?
 - [ ] Masaüstünde ekran dolu ve dengeli mi; mobilde tek elle kullanılabiliyor mu (dokunma hedefi ≥ 44 px)?
 - [ ] Koyu mod ve en az iki takım temasında (örn. Galatasaray, Beşiktaş) okunaklı mı?
-- [ ] Logo, avatarlar ve `gorseller/` çizimleri aynen duruyor mu?
+- [ ] Logo ve yemek fotoğrafları aynen duruyor mu? (Diğer görseller değiştiyse PR'da önce/sonra gösterildi mi?)
 - [ ] Bütün düğmeler, linkler, giriş, yorum, puanlama eskisi gibi çalışıyor mu? Konsolda hata yok mu?
 - [ ] Mobilde Ek 7'deki "web sitesi gibi davranmıyor" kabul testinden geçti mi (Android uygulamasında, gerçek telefonda)?
 - [ ] Özel gün temaları yeni tasarımda bozulmadı mı? En az şu önizlemelerle kontrol et: `?tarih=2026-11-24` (Öğretmenler Günü),
@@ -72,7 +72,7 @@ yeni tipografi ve bileşenleri gösteren bir ekran görüntüsü yeterli.
 
 Masaüstü yan menüsü ve mobil gezinme (alt sekme çubuğu / üst çubuk). Hangi sekmenin aktif olduğu çok net görünmeli.
 Masaüstünde içerik alanının genişliği ve sağdaki boş alanın nasıl kullanılacağı bu adımda kararlaştırılır
-(arka plan çizimleri ya da yan sütun — mevcut arka plan çizimlerine dokunmadan önce PR'da sor).
+(arka plan çizimleri ya da yan sütun; mevcut arka plan çizimleri gerekiyorsa yenilenebilir).
 Satır içi gezinme ikonlarını Adım 0'daki ikon setine göre yeniden çiz.
 
 ## Adım 2 — Ana sayfa
@@ -541,7 +541,7 @@ konduğunda geride kalmayan, KampüsCepte'ye özgü bir görünüm. Masaüstün�
 
 ### Kurallar
 
-- Logo, uygulama ikonu ve açılış görselleri (`_uygulama/assets/`) site sahibinindir; değiştirilmez.
+- Logo ve uygulama ikonu değiştirilmez. Açılış ekranı (splash) düzeni yenilenebilir ama logoyu olduğu gibi kullanır.
 - Paket adı `tr.com.kampuscepte.app` ve imzalama ayarları değiştirilmez; Play Console işlemleri site sahibiyle birlikte yapılır.
 - Masaüstü web görünümü bozulmaz (`html.web` kuralları); uygulamaya özel her şey `html.uyg` / `uygulama.css` ya da
   `_uygulama/` altında.
@@ -595,7 +595,7 @@ ve imsakiye `vakitler.json`'dan beslenir; bu dosyayı `.github/scripts/vakit_gun
 
 ### Görseller
 
-`gorseller/ozel/` içindeki görseller site sahibinindir; **sormadan değiştirilmez**. Yeni ya da daha kaliteli görsel
+`gorseller/ozel/` içindeki görseller yenilenebilir (logo ve yemek görselleri hariç her görsel değiştirilebilir). Yeni ya da daha kaliteli görsel
 gereken günler için ajan, her gün için ölçü (mobil ve masaüstü), konu ve üslup tarifini (ChatGPT ile üretilebilecek
 kopyalanabilir istem metni dahil) bir liste olarak site sahibine sunar; görseller gelince yerleştirilir. Görsel gelene kadar
 CSS/SVG ile yapılan sade atmosfer öğeleri (desen, renk, çerçeve) kullanılabilir.
@@ -652,7 +652,7 @@ notu var. `magaza.html` ve `sponsorlar.js` "İşletmeni burada gör" bağlantıl
 
 - Anlaşması olmayan işletme sponsor ya da referans olarak gösterilmez; mevcut sponsor (Cadde Katık) yalnızca izin verdiği
   ölçüde referans olarak anılır — PR'da sor.
-- Sitenin logosu ve görselleri değiştirilmez; yeni görsel gerekiyorsa tarifini site sahibine sun.
+- Sitenin logosu değiştirilmez; yeni görsel gerekiyorsa ChatGPT'den istenecek tarifini hazırla.
 
 ## Ek 10 — Site içi reklam alanları ve sponsor yerleşimleri
 
@@ -715,7 +715,7 @@ koyu mod; `ana.css`'te tüm temalarda ortak `.isik` radial-gradient arka planı.
 - Arka planlar **KampüsCepte'ye özel** tasarlanır: hazır stok görsel ya da rastgele desen yok. Mümkün olduğunca CSS/SVG
   ile (hafif, her ekran boyutuna uyar, kırpılma/tekrar sorunu yok); görsel gerekiyorsa tarifini site sahibine sun.
 - Mobilde arka plan görselleri kırpılmaz, kötü tekrarlanmaz, ekranı gereksiz kaplamaz; metin kontrastı her temada WCAG AA.
-- Takım amblemleri ve site sahibinin görselleri değiştirilmez.
+- Logo değiştirilmez. Takım amblemleri resmî biçimleriyle kullanılır, üzerlerinde oynanmaz.
 
 ## Ek 12 — Oyun Merkezi
 

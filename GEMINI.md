@@ -17,8 +17,8 @@ değilsen dur ve sor.
 - İşi bitirince şunları söyle: hangi dosyaları değiştirdin (tek satırla neden), sitede nereye bakması
   gerektiği ve yayına gönderirken commit mesajı olarak yazabileceği kısa bir Türkçe cümle.
 - İstenmeyen hiçbir şeyi "bu arada düzelteyim" diye değiştirme. Bir istek = yalnızca o değişiklik.
-- **Logo, uygulama ikonu (`ikonlar/`, `favicon.svg`), avatarlar ve site sahibinin çizdiği görseller
-  asla değiştirilmez.** Site sahibi istemeden yeni ikon/logo üretme.
+- **Logo (uygulama ikonu dahil: `ikonlar/`, `favicon.svg`) ve yemek fotoğraflarının dosyaları asla değiştirilmez.**
+  Diğer görsellerde de yalnızca istenen değişikliği yap.
 - Komut çalıştırmadan önce ne yapacağını bir cümleyle söyle ve onay bekle.
 
 ## 2. Tarif: "Şu yemek görselini ekle"

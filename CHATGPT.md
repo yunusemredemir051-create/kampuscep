@@ -27,8 +27,8 @@ yanında geride kalmamak ve KampüsCepte'ye özgü görünmek. Her ekran taslağ
 kabul ölçütleri, görsellerin dosya adları ve ölçüleri. Brief'in başlığı `brief-<madde-no>-<konu>.md` olsun.
 
 **Kesin kurallar:**
-- **Logo, uygulama ikonu, avatarlar ve Yunus Emre'nin çizdiği görseller değiştirilmez**; yenisi istenmeden üretilmez.
-- Yemek fotoğraflarına dokunulmaz.
+- **Yalnızca iki şey dokunulmazdır: KampüsCepte logosu (uygulama ikonu dahil) ve yemek fotoğrafları.** Bunların dışındaki
+  görseller (arayüz ikonları, avatarlar, illüstrasyonlar, afişler, özel gün görselleri, arka planlar) yeniden tasarlanabilir.
 - "Yapay zekâ şablonu" görünümü yok: rastgele gradient lekeleri, cam efekti, birbirinin kopyası kart ızgaraları, emoji ikonlar,
   "Keşfedin / Hoş geldiniz" gibi kalıp metinler. Hedef: profesyonel bir ürün ekibinin elinden çıkmış, karakteri olan tasarım.
 - Temalar yalnızca renk değil atmosfer: klasik, Türk, takım temaları (Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor, Amedspor,
