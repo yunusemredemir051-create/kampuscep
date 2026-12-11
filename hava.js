@@ -1048,16 +1048,30 @@
     if (onizleme === "0") return;
     var h = null;
     try { h = JSON.parse(localStorage.getItem(SAKLA)); } catch (e) {}
-    if (h && Date.now() - h.t < SURE) { if (karMi(h)) yagdir(notu(h)); return; }
+    if (h && h.s === 2 && Date.now() - h.t < SURE) { if (karMi(h)) yagdir(notu(h)); return; }   // s:2 = çoklu model sonucu (eski önbellek yok sayılır)
+    /* Hafif karı tek bir hava modeli çoğu zaman "bulutlu" diye gösteriyor (11 Aralık sabahı: Elazığ'da kar yağarken
+       varsayılan model kapalı/yağışsız dedi; ECMWF ve JMA kar gösterdi). Bu yüzden üç model birlikte sorulur ve
+       herhangi biri son 2 saatte kar gösteriyorsa "kar yağıyor" sayılır. */
+    var MODELLER = ["best_match", "ecmwf_ifs025", "jma_seamless"];
     var url = "https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
-      "&current=weather_code,snowfall,precipitation,temperature_2m&hourly=snowfall&past_hours=6&forecast_hours=1" +
-      "&timezone=Europe%2FIstanbul";
+      "&current=weather_code,snowfall,precipitation,temperature_2m&hourly=snowfall,weather_code,precipitation,temperature_2m" +
+      "&past_hours=6&forecast_hours=1&timezone=Europe%2FIstanbul&models=" + MODELLER.join(",");
     fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.current) return;
-      var c = j.current, saatlik = (j.hourly && j.hourly.snowfall) || [];
-      var son6 = saatlik.reduce(function (a, x) { return a + (x || 0); }, 0);
-      var yeni = { t: Date.now(), kod: c.weather_code, kar: c.snowfall || 0, son6: son6,
+      var c = j.current, s = j.hourly || {};
+      var yeni = { s: 2, t: Date.now(), kod: c.weather_code, kar: c.snowfall || 0, son6: 0,
         yagis: c.precipitation || 0, sicaklik: c.temperature_2m == null ? 99 : c.temperature_2m };
+      MODELLER.forEach(function (m) {
+        var kar = s["snowfall_" + m] || [], kod = s["weather_code_" + m] || [], yag = s["precipitation_" + m] || [], sic = s["temperature_2m_" + m] || [];
+        yeni.son6 = Math.max(yeni.son6, kar.reduce(function (a, x) { return a + (x || 0); }, 0));
+        for (var i = Math.max(0, kod.length - 2); i < kod.length; i++) {   // son 2 saat (içinde bulunulan saat dahil)
+          var karKodu = KAR_KODLARI.indexOf(kod[i]) !== -1, soguktaYagis = (yag[i] || 0) > 0 && sic[i] != null && sic[i] <= 1;
+          if (karKodu || (kar[i] || 0) > 0 || soguktaYagis) {
+            if (KAR_KODLARI.indexOf(yeni.kod) === -1) yeni.kod = karKodu ? kod[i] : 71;
+            yeni.kar = Math.max(yeni.kar, kar[i] || 0);
+          }
+        }
+      });
       try { localStorage.setItem(SAKLA, JSON.stringify(yeni)); } catch (e) {}
       try { dispatchEvent(new CustomEvent("kc-hava", { detail: yeni })); } catch (e) {}   // tema.js: karda koyu tema
       if (karMi(yeni)) yagdir(notu(yeni));
