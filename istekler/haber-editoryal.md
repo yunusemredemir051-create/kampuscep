@@ -3,7 +3,12 @@
 Bu dosya haber üreten her ajanın uyacağı kurallardır. Site sahibinin istek metinleri: `istekler/haberler.md` (23 Kasım 2026,
 tasarım), `istekler/haber-platformu.md` (27 Kasım 2026, Türkiye haber platformuna dönüşüm). Çelişkide en yeni karar geçerlidir.
 
-**11 Aralık 2026 kararı (site sahibi):** "Haberleri aktifleştir." Haberler uygulamaya geri döndü (ana sayfadaki haber bölümü,
+**12 Aralık 2026 kararı (site sahibi):** "Haber turunu durdur. Ana sayfadan kaldır ama haberler diye bir menü olsun yine."
+Otomatik haber turları (günde 3 tur × 2 haber) durduruldu. Ana sayfadaki haber bölümü kaldırıldı; masaüstü yan menüdeki ve mobil
+menüdeki "Haberler" bağlantısı **yerinde kalır**. Yayımlanmış haber sayfaları ve `/haberler/` açık kalır. Site sahibi yeniden
+istemedikçe yeni haber yayımlanmaz. (`haber_uret.py`, ana sayfada haber bölümü yoksa ana sayfaya dokunmaz.)
+
+**11 Aralık 2026 kararı (site sahibi, 12 Aralık kararıyla kısmen değişti):** "Haberleri aktifleştir." Haberler uygulamaya geri döndü (ana sayfadaki haber bölümü,
 masaüstü yan menüdeki ve mobil menüdeki "Haberler" bağlantısı) ve otomatik haber turları (günde 3 tur × 2 haber) yeniden açıldı.
 10 Aralık'taki durdurma kararı geçersizdir.
 
