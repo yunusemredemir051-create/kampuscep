@@ -560,6 +560,26 @@ ve imsakiye `vakitler.json`'dan beslenir; bu dosyayı `.github/scripts/vakit_gun
 (yalnızca Elazığ merkez, yaklaşık 30 gün ileri) günceller ve bu iş şu an sorunsuz çalışıyor. Hicri takvime bağlı tarihler
 `ozelgun.js` içinde elle güncelleniyor.
 
+### Site sahibinin bildirdiği hatalar (13 Aralık 2026, `?tarih=2027-02-08`, masaüstü koyu tema)
+
+Ekran görüntüsü: `istekler/ekran/onizleme-ramazan-2027-02-08.png`. Bunlar 1. aşamadaki rapora mutlaka girer ve düzeltilir;
+aynı türden hatalar diğer günlerde de aranır:
+
+1. **Afiş görseli kutuyu doldurmuyor:** illüstrasyon ortada dar bir şerit olarak kalıyor, solunda boş mor alan var; görsel kartın
+   tamamını kaplamalı ya da yerleşimi bilinçli tasarlanmalı (mobil ve masaüstü ayrı).
+2. **Süslemeler yazının üstüne biniyor:** asılı yıldız/fener "Ramazan'ın 1. günü" başlığının üzerine düşüyor; süslemeler metin
+   alanına girmemeli.
+3. **Tema karışması:** Ramazan afişinin altında kar/kış dalgası görünüyor; özel gün temasıyla mevsim efekti çakışıyor. Hangisinin
+   önde olacağı Ek 11'deki öncelik sırasına göre belirlenir; Ramazan'da kar dalgası olmaz (kar yağışı açıksa bile ayrı katmanda).
+4. **Önizleme bandı okunmuyor:** "Önizleme: 8 Şubat 2027…" yazısı açık gri zemin üzerinde açık gri; kontrast yetersiz ve bant
+   ders programının üstüne biniyor. Bant okunaklı olmalı ve içeriği kapatmamalı.
+5. **Ders programı önizleme tarihini izlemiyor:** önizleme 8 Şubat 2027 Pazartesi gösterirken haftalık program 14–18 (bugünün
+   haftası) görünüyor. Önizlemede tarihe bağlı bütün bloklar (ders/vize programı, menü, sayaçlar, takvim) önizleme tarihini kullanmalı.
+6. **İmsak/iftar vakitleri "yaklaşık":** `vakitler.json` yalnızca ~30 gün ileriyi kapsadığı için Şubat vakitleri tahmini. Ramazan
+   başlamadan önce tam ay verisi hazır olmalı (3. aşama); önizlemede yaklaşık olduğu açıkça yazmaya devam eder.
+7. **Üst menüde okunabilirlik:** koyu temada etkin "Ana sayfa" ve "Ayarlar" yazıları zeminle düşük kontrastlı; logo ile ilk menü
+   öğesi bitişik. (Adım 1'de de ele alınır.)
+
 ### Aşamalar (her biri ayrı PR)
 
 1. **İnceleme raporu (kod yok):** `istekler/ozel-gunler.md`'deki her önizleme bağlantısını **telefon (390 px), Android

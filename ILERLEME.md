@@ -57,7 +57,7 @@ Durumlar: `[ ]` bekliyor · `[~]` devam ediyor (PR açık) · `[x]` tamamlandı 
 - [ ] 27. **[Codex]** Ek 7 / 6. aşama: performans ve test
 
 ## 9. Özel günler ve Ramazan (Ek 8)
-- [ ] 28. **[Codex]** Ek 8 / 1. aşama: inceleme raporu (önce istekler/ozel-gunler.md)
+- [ ] 28. **[Codex]** Ek 8 / 1. aşama: inceleme raporu (önce istekler/ozel-gunler.md) — site sahibinin bildirdiği 7 hata dahil (ARAYUZ-PLANI.md Ek 8)
 - [ ] 29. **[Codex]** Ek 8 / 2. aşama: altyapı ve önizleme
 - [ ] 30. **[Codex]** Ek 8 / 3. aşama: Ramazan, sayaçlar, imsakiye, şehir seçimi
 - [ ] 31. **[Codex → ChatGPT → Codex]** Ek 8 / 4. aşama + Ek 11 / 3. aşama: gün gün tasarım ve özel gün arka planları
