@@ -12,12 +12,15 @@
 
   /* KAR BİRİKİMİ: ana sayfada karşılama kartının alt kenarında, yurt sayfalarında bina çatısında ve Bugün/Yarın
      düğmesinin üstünde duran kar. Hava durumundan bağımsız, sabit süsleme.
-     Site sahibi "sil" diyene kadar açık; kaldırmak için KAR_BIRIKIMI = false yapılır. Hareketsiz olduğu için
+     14 Aralık 2026: site sahibi "şimdilik sil" dedi, kapalı. Geri açmak için KAR_BIRIKIMI = true yapılır. Hareketsiz olduğu için
      "hareketi azalt" açık cihazlarda da görünür. */
   /* "Hareketi azalt" açıksa kar taneleri ve kar parçaları sıçramaz; hava yine okunur (karda koyu tema için) */
   var hareketsiz = false;
   try { hareketsiz = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  var KAR_BIRIKIMI = true;
+  var KAR_BIRIKIMI = false;
+  /* KAR YAĞIŞI: hava durumuna bağlı düşen kar ve afişteki "Elazığ'da kar yağıyor" notu.
+     14 Aralık 2026: site sahibi "şimdilik sil" dedi, kapalı. Geri açmak için KAR_YAGISI = true yapılır. */
+  var KAR_YAGISI = false;
   /* Kar yüzeyi gerçek piksel genişliğinde çizilir (esnetilmez): tümsekler telefonda da bilgisayarda da doğal boyutta.
      Profil = birkaç dalganın toplamı + savrulmuş kar tepecikleri ([konum 0–1, genişlik, yükseklik]; sabit, her açılışta aynı). */
   var KENAR_TEPELER = [[0.0, 0.05, 1.55], [0.09, 0.05, 0.35], [0.33, 0.09, 0.28], [0.57, 0.04, 0.3], [0.71, 0.05, 0.42], [0.9, 0.04, 0.35], [1.0, 0.05, 1.45]];
@@ -1044,6 +1047,7 @@
   function notu(h) { return simdiMi(h) ? "Elazığ'da kar yağıyor" : "Elazığ karlı"; }
 
   function basla() {
+    if (!KAR_YAGISI) return;
     if (onizleme === "1") return yagdir();
     if (onizleme === "0") return;
     var h = null;
