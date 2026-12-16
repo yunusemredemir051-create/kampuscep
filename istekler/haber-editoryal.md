@@ -7,6 +7,10 @@ tasarım), `istekler/haber-platformu.md` (27 Kasım 2026, Türkiye haber platfor
 masaüstü yan menüdeki ve mobil menüdeki "Haberler" bağlantısı) ve otomatik haber turları (günde 3 tur × 2 haber) yeniden açıldı.
 10 Aralık'taki durdurma kararı geçersizdir.
 
+**16 Aralık 2026 kararı (site sahibi):** "Sayfada haber olmasın, sadece menü olarak olsun." Ana sayfadaki "Kampüsten haberler"
+bölümü kaldırıldı; haberlere yalnızca yan menüdeki ve mobil menüdeki "Haberler" bağlantısından girilir. Haber turları sürer;
+haber_uret.py ana sayfada haber bölümü yoksa index.html'e dokunmaz. Bölümü geri eklemeyin.
+
 **27 Kasım 2026 kararı:** KampüsCepte Haberler yalnızca kampüs haberleri yayımlayan bir pano değildir. Memurlar.net gibi Türkiye ve dünya
 gündemini, kamu, eğitim, ekonomi, teknoloji, sağlık, spor ve yaşam haberlerini birlikte sunan bir haber platformudur. Öğrenciler,
 memurlar, kamu personeli adayları ve vatandaşların günlük hayatını doğrudan etkileyen haberler önceliklidir.
