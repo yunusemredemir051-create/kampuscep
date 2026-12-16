@@ -217,8 +217,8 @@
   /* Elazığ'da kar yağarken (ya da son 6 saatte yağdıysa) tema kendiliğinden koyu açılır.
      Yalnızca kullanıcı henüz bir tema seçmemişse geçerlidir; açık/koyu/sistem seçen herkesin seçimi korunur.
      Hava bilgisi hava.js'nin tarayıcıda sakladığı sonuçtan (kc-hava2) okunur; 3 saatten eskiyse dikkate alınmaz. */
-  /* 14 Aralık 2026: kar efektleri "şimdilik" kaldırıldı; karda koyu tema da kapalı. Geri açmak için KAR_TEMASI = true. */
-  var KAR_TEMASI = false;
+  /* Karda koyu tema: 14 Aralık 2026'da kapatıldı, 16 Aralık 2026'da geri açıldı. Kapatmak için KAR_TEMASI = false. */
+  var KAR_TEMASI = true;
   function karVar() {
     if (!KAR_TEMASI) return false;
     try {
