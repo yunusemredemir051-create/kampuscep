@@ -1,0 +1,209 @@
+Not: UNIEVI_VEKIL_URL tanımlı değil, yalnızca doğrudan bağlantı denenecek.
+Sayfa doğrudan yoldan indirildi (149325 bayt).
+Okunan günler: {
+ "2026-12-14": {
+  "yemekler": [
+   "Zeytinyağlı barbunya",
+   "Ankara tava",
+   "Mevsim salata",
+   "Ayran"
+  ],
+  "y": [
+   [
+    267,
+    7.8,
+    25.2,
+    15
+   ],
+   [
+    400,
+    20,
+    10,
+    10
+   ],
+   [
+    123,
+    1.3,
+    6.3,
+    10.3
+   ],
+   [
+    72,
+    4,
+    5.6,
+    3.6
+   ]
+  ],
+  "t": [
+   862,
+   33.1,
+   47.1,
+   38.9
+  ]
+ },
+ "2026-12-15": {
+  "yemekler": [
+   "Misket köfte",
+   "Bulgur pilavı",
+   "Yayla çorbası",
+   "Tahin helva"
+  ],
+  "y": [
+   [
+    303,
+    14.7,
+    25.7,
+    15.7
+   ],
+   [
+    291,
+    6.5,
+    37.2,
+    12.9
+   ],
+   [
+    115,
+    3.3,
+    12.4,
+    5.8
+   ],
+   [
+    212,
+    3.4,
+    17,
+    14.5
+   ]
+  ],
+  "t": [
+   921,
+   27.9,
+   92.3,
+   48.9
+  ]
+ },
+ "2026-12-16": {
+  "yemekler": [
+   "Tavuk kavurma",
+   "Makarna",
+   "Döğme çorbası",
+   "Yoğurt"
+  ],
+  "y": [
+   [
+    385,
+    35,
+    16.3,
+    20
+   ],
+   [
+    355,
+    10.7,
+    47.4,
+    13.5
+   ],
+   [
+    184,
+    7.9,
+    22.8,
+    6.7
+   ],
+   [
+    64,
+    3,
+    4.5,
+    3.8
+   ]
+  ],
+  "t": [
+   988,
+   56.6,
+   91,
+   44
+  ]
+ },
+ "2026-12-17": {
+  "yemekler": [
+   "Etli kuru fasulye",
+   "Pirinç pilavı",
+   "Turşu",
+   "Meyve"
+  ],
+  "y": [
+   [
+    336,
+    19.1,
+    27.8,
+    16.5
+   ],
+   [
+    326,
+    4.1,
+    49.1,
+    12.6
+   ],
+   [
+    22,
+    1.3,
+    2,
+    1
+   ],
+   [
+    60,
+    null,
+    15,
+    null
+   ]
+  ],
+  "t": [
+   744,
+   24.5,
+   93.9,
+   30.1
+  ]
+ },
+ "2026-12-18": {
+  "yemekler": [
+   "Patlıcan oturtma",
+   "Bulgur pilavı",
+   "Tarhana çorbası",
+   "Cacık"
+  ],
+  "y": [
+   [
+    201,
+    9.6,
+    13.9,
+    11.9
+   ],
+   [
+    291,
+    6.5,
+    37.2,
+    12.9
+   ],
+   [
+    183,
+    7.9,
+    22.8,
+    6.7
+   ],
+   [
+    131,
+    4.5,
+    9.4,
+    8.4
+   ]
+  ],
+  "t": [
+   806,
+   28.5,
+   83.3,
+   39.9
+  ]
+ }
+}
+## Üniversite Evi menüsü
+- Okunan gün: 5 (2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18)
+- Yeni eklenen: yok
+- Fotoğrafı olmayan yemekler (sitede çizim görünür, fotoğraf sonra eklenebilir): Ankara tava, Cacık, Etli kuru fasulye, Mevsim salata, Meyve, Misket köfte, Patlıcan oturtma, Tavuk kavurma, Turşu, Zeytinyağlı barbunya
+veri.js zaten güncel, değişiklik yok.
