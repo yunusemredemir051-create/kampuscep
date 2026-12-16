@@ -658,6 +658,12 @@
     "yer": "unievi",
     "yerAdi": "Üniversite Evi",
     "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Misket köfte",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
   }
 ];
 
@@ -685,6 +691,7 @@
       "zeytinyağlı barbunya": "unievi-zeytinyagli-barbunya",
       "barbunya": "unievi-zeytinyagli-barbunya",
       "ankara tava": "unievi-ankara-tava",
+      "misket köfte": "unievi-misket-kofte",
       "tas kebabı": "unievi-tas-kebabi",
       "tas kebap": "unievi-tas-kebabi",
       "yayla çorbası": "unievi-yayla-corbasi",
