@@ -1,8 +1,9 @@
 /* Sponsorlu alan.
    CADDE_KATIK_AKTIF = true yapılınca Cadde Katık menü reklamları döner;
-   false iken "Bu alana reklam verebilirsiniz" kartı görünür. */
+   false iken "Bu alana reklam verebilirsiniz" kartı görünür.
+   16 Aralık 2026: site sahibinin isteğiyle Cadde Katık reklamları kaldırıldı (false). */
 (function () {
-  const CADDE_KATIK_AKTIF = true;
+  const CADDE_KATIK_AKTIF = false;
 
   const TEL = "+904245022323";
   const R = "/gorseller/vitrin/";

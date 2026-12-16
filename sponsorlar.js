@@ -8,6 +8,7 @@
 window.SPONSORLAR = [
   {
     id: "cadde-katik",
+    gizli: true, // 16 Aralık 2026: site sahibinin isteğiyle sponsorluktan kaldırıldı; listelerde görünmez
     ad: "Cadde Katık",
     tur: "Dürüm · Fast food",
     slogan: "Ahmet Kabaklı Yurdu'nun tam karşısında, sıcak tavuk dürüm",
