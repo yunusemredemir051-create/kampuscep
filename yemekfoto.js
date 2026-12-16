@@ -640,6 +640,12 @@
     "yer": "unievi",
     "yerAdi": "Üniversite Evi",
     "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Tavuk kavurma",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
   }
 ];
 
@@ -663,6 +669,7 @@
       "fırın tavuk pirzola": "unievi-firin-tavuk-pirzola",
       "fırında tavuk pirzola": "unievi-firin-tavuk-pirzola",
       "et kavurma": "unievi-et-kavurma",
+      "tavuk kavurma": "unievi-tavuk-kavurma",
       "tas kebabı": "unievi-tas-kebabi",
       "tas kebap": "unievi-tas-kebabi",
       "yayla çorbası": "unievi-yayla-corbasi",
