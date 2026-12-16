@@ -640,6 +640,30 @@
     "yer": "unievi",
     "yerAdi": "Üniversite Evi",
     "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Tavuk kavurma",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Zeytinyağlı barbunya",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Ankara tava",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Misket köfte",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
   }
 ];
 
@@ -663,6 +687,11 @@
       "fırın tavuk pirzola": "unievi-firin-tavuk-pirzola",
       "fırında tavuk pirzola": "unievi-firin-tavuk-pirzola",
       "et kavurma": "unievi-et-kavurma",
+      "tavuk kavurma": "unievi-tavuk-kavurma",
+      "zeytinyağlı barbunya": "unievi-zeytinyagli-barbunya",
+      "barbunya": "unievi-zeytinyagli-barbunya",
+      "ankara tava": "unievi-ankara-tava",
+      "misket köfte": "unievi-misket-kofte",
       "tas kebabı": "unievi-tas-kebabi",
       "tas kebap": "unievi-tas-kebabi",
       "yayla çorbası": "unievi-yayla-corbasi",
