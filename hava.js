@@ -19,8 +19,10 @@
   try { hareketsiz = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var KAR_BIRIKIMI = true;
   /* KAR YAĞIŞI: hava durumuna bağlı düşen kar ve afişteki "Elazığ'da kar yağıyor" notu.
-     14 Aralık 2026'da kapatıldı, 16 Aralık 2026'da geri açıldı. Kapatmak için KAR_YAGISI = false yapılır. */
-  var KAR_YAGISI = true;
+     18 Aralık 2026: site sahibinin isteğiyle düşen kar durduruldu, biriken kar (KAR_BIRIKIMI) ve kardan adam kalıyor.
+     Hava sorgusu, "Elazığ'da kar yağıyor" notu ve karda koyu tema çalışmaya devam eder; yalnızca düşen kar taneleri çizilmez.
+     Geri açmak için KAR_YAGISI = true yapılır. */
+  var KAR_YAGISI = false;
   /* Kar yüzeyi gerçek piksel genişliğinde çizilir (esnetilmez): tümsekler telefonda da bilgisayarda da doğal boyutta.
      Profil = birkaç dalganın toplamı + savrulmuş kar tepecikleri ([konum 0–1, genişlik, yükseklik]; sabit, her açılışta aynı). */
   var KENAR_TEPELER = [[0.0, 0.05, 1.55], [0.09, 0.05, 0.35], [0.33, 0.09, 0.28], [0.57, 0.04, 0.3], [0.71, 0.05, 0.42], [0.9, 0.04, 0.35], [1.0, 0.05, 1.45]];
@@ -1017,6 +1019,7 @@
       "@keyframes hava-kar{to{transform:translate(var(--x),105vh)}}" +
       "@media (prefers-reduced-motion:reduce){.hava-kar{display:none}}";
     document.head.appendChild(css);
+    if (KAR_YAGISI) {
     var k = document.createElement("div");
     k.className = "hava-kar"; k.setAttribute("aria-hidden", "true");
     var r = function (a, b) { return a + Math.random() * (b - a); };
@@ -1029,6 +1032,7 @@
       k.appendChild(e);
     }
     document.body.appendChild(k);
+    }
     /* afişte tarihin altına kısa not: şu an yağıyorsa "Elazığ'da kar yağıyor", son saatlerde yağdıysa "Elazığ karlı" */
     var t = document.getElementById("tarih");
     if (t && !t.querySelector(".hava-not")) {
@@ -1047,7 +1051,6 @@
   function notu(h) { return simdiMi(h) ? "Elazığ'da kar yağıyor" : "Elazığ karlı"; }
 
   function basla() {
-    if (!KAR_YAGISI) return;
     if (onizleme === "1") return yagdir();
     if (onizleme === "0") return;
     var h = null;
