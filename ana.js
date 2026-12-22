@@ -167,7 +167,9 @@ function tatilAnaliz(o) {
 
   // Hafta sonlarıyla birleşince
   let bas = new Date(s), bit = new Date(e);
-  while (haftaSonu(ekle(bas, -1))) bas = ekle(bas, -1);
+  // Arife hafta içindeyse sabahı ders günü: tatil öğleden sonra başlar, önceki hafta sonuyla birleşmez
+  // (eskiden Ramazan Bayramı'nda önceki Cumartesi-Pazar da sayılıp 8,5 gün çıkıyordu; doğrusu 6,5)
+  if (!kesinti) while (haftaSonu(ekle(bas, -1))) bas = ekle(bas, -1);
   while (haftaSonu(ekle(bit, 1))) bit = ekle(bit, 1);
   const birlesik = fark(bas, bit) + 1 - kesinti;
 
@@ -179,7 +181,7 @@ function tatilAnaliz(o) {
       while (!haftaSonu(d) && n < 3) { n++; d = ekle(d, yon); }
       return n;
     };
-    const sonra = say(1), once = say(-1);
+    const sonra = say(1), once = kesinti ? 9 : say(-1);   // arife sabahı ders var: geriye köprü kurulmaz
     const n = Math.min(sonra, once);
     if (n > 0 && n <= 2) {
       const yon = sonra <= once ? 1 : -1;
