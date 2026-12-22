@@ -62,7 +62,7 @@
   .ckm img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
   .ckm b{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ckm i{font-style:normal;font-size:11px;font-weight:700;color:#c62828}
-  .ck-onizleme{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:999;background:var(--yazi);color:#fff;font:700 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:var(--r-hap);opacity:.85}
+  .ck-onizleme{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:999;background:#1b2543;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:var(--r-hap);opacity:.85}
   .ck-onizleme a{color:#9fb3ff;margin-left:8px}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 

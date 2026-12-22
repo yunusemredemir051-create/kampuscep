@@ -1061,7 +1061,7 @@
     bottom: 24px;
     right: 20px;
     z-index: 9990;
-    background: var(--yazi);
+    background: #1b2543;
     color: #fff;
     border: 0;
     border-radius: var(--r-hap);
