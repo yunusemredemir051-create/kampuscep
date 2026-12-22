@@ -311,7 +311,7 @@ html[data-tema="koyu"] .dg-ipucu.uyari{color:#fb7185}html[data-tema="koyu"] .dg-
 .dg-cezali-kutu{background:#fee2e2;border:1px solid #fecaca;border-radius:var(--r-2);padding:12px;color:#991b1b;font-size:13px;font-weight:700;text-align:center;margin-top:8px}
 
 #dg-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
-  background:var(--yazi);color:#fff;font:700 13px var(--font);padding:9px 18px;border-radius:var(--r-hap);
+  background:#1b2543;color:#fff;font:700 13px var(--font);padding:9px 18px;border-radius:var(--r-hap);
   box-shadow:var(--golge);transition:opacity .2s,transform .2s;z-index:9999}
 #dg-toast.goster{opacity:1;transform:translateX(-50%) translateY(0)}
 `;
