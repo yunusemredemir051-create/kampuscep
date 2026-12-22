@@ -6,7 +6,7 @@
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten. */
 const SURUM = "kc-v358";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
-               "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/nunito-latin.woff2", "yazitipi/nunito-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html"];
+               "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html"];
 const SAYFA_BEKLE = 3000;
 
 self.addEventListener("install", e => {

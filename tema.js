@@ -3,7 +3,7 @@
      aç:     herhangi bir sayfaya  ?koyu=onizleme
      kapat:  ?koyu=kapat
    Onaydan sonra HERKESE_ACIK = true yap (ve sayfalardaki tema.js?v= numarasını artır).
-   Tercih localStorage "kc-tema" içinde: "acik" | "koyu" | "sistem" (varsayılan: açık; "sistem" yalnızca kullanıcı seçerse).
+   Tercih localStorage "kc-tema" içinde: "acik" | "koyu" | "sistem" (varsayılan: koyu; "sistem" yalnızca kullanıcı seçerse).
    Bu dosya <head> içinde defer OLMADAN yüklenir; böylece sayfa açılırken beyaz parlama olmaz. */
 (function () {
   var HERKESE_ACIK = true;
@@ -82,11 +82,11 @@
     RENKLER.forEach(function (r) {
       if (!r.id) return;
       var S = 'html[data-renk="' + r.id + '"]';
-      css += S + "{--mavi:" + r.a + ";--mor:" + r.m + ";--mavi-acik:rgb(" + r.t + ");--afis-bg:" + r.h + ";--afis-bg-masaustu:" + r.h + ";--afis-golge:0 18px 40px -20px " + r.a + "}" +
+      css += S + "{--sahne-renk:" + (r.id === "bjk" || r.id === "aydin" ? r.m : r.a) + ";--mavi:" + r.a + ";--mor:" + r.m + ";--mavi-acik:rgb(" + r.t + ");--afis-bg:" + r.h + ";--afis-bg-masaustu:" + r.h + ";--afis-golge:0 18px 40px -20px " + r.a + "}" +
         S + " .isik{background:radial-gradient(520px 380px at 90% 0%,rgba(" + r.g2 + ",.16),transparent 70%),radial-gradient(600px 460px at -5% 25%,rgba(" + r.g1 + ",.17),transparent 70%),var(--zemin)}" +
         S + '[data-tema="koyu"]{--mavi:' + r.k + ";--mor:" + r.m + ";--mavi-acik:color-mix(in srgb," + r.k + " 22%,#141a2c)!important}" +
         S + '[data-tema="koyu"] .isik{background:radial-gradient(520px 380px at 90% 0%,rgba(' + r.g2 + ',.13),transparent 70%),radial-gradient(600px 460px at -5% 25%,rgba(' + r.g1 + ',.2),transparent 70%),var(--zemin)}' +
-        S + '[data-tema="koyu"] .btn.ana,' + S + '[data-tema="koyu"] .filtre button.aktif{color:' + (r.id === "fb" || r.id === "bjk" || r.id === "malatya" || r.id === "aydin" ? "#101322" : "#fff") + "}\n";
+        S + "{--dolgu:" + ({ bjk: "#3a3d46", aydin: "#8a6410", fb: "#1f4fd0", elazig: "#9c1f38", ts: "#a3174a" }[r.id] || r.a) + "}" + S + '[data-tema="koyu"] .btn.ana,' + S + '[data-tema="koyu"] .filtre button.aktif{color:#fff}\n';
     });
     /* seçici düğmeleri (iki renkli yuvarlak) */
     css += ".renk-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px 6px}" +
@@ -111,7 +111,7 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m && kok.getAttribute("data-tema") !== "koyu") {
       var cur = RENKLER.filter(function (x) { return x.id === r; })[0];
-      m.setAttribute("content", r && cur ? cur.a : "#edf0f5");
+      m.setAttribute("content", r && cur ? cur.a : "#eceff6");
     }
   }
   function renkSecicileriKur() {
@@ -135,13 +135,12 @@
   var K = 'html[data-tema="koyu"]';
   var kurallar = [
     /* renk değişkenleri */
-    ["", "color-scheme:dark;--zemin:#0d1120!important;--kart:#171d31;--kart-2:#212941;--cam-guclu:#1b2239;--cam-kenar:#2a334f;--cizgi:#262e47;" +
-      "--kenar-alt:#060913;--gece:#1c2440;--gece-2:#2f3b66;--gece-yazi:#9ba6c8;" +
-      "--golge:0 3px 0 var(--kenar-alt);--golge-kucuk:0 2px 0 var(--kenar-alt);--golge-ust:0 5px 0 var(--kenar-alt),0 24px 40px -18px rgba(0,0,0,.8);--mavi:#8ba3ff;--vurgu-yazi:#0b1024;" +
-      "--mavi-acik:color-mix(in srgb,var(--mavi) 18%,#171d31)!important;--ikincil:#ff9551;--ikincil-acik:#3a2a24;--turuncu:#ff9551;--yesil:#4acb9c;--pembe:#ff7d9f;--mor:#a9b7ee;" +
-      "--turuncu-acik:#3a2a24;--yesil-acik:#17342f;--pembe-acik:#3a2134;--mor-acik:#252d49;" +
-      "--yurt-z:#382619;--yurt-k:#1b110a;--yurt-y:#ffb586;--not-z:#1f2b57;--not-k:#0d1430;--not-y:#afbfff;--takvim-z:#14362f;--takvim-k:#071a16;--takvim-y:#7fdcc3;--arac-z:#38300f;--arac-k:#1a1604;--arac-y:#f2cf6c;" +
-      "--yazi:#edf0f8;--soluk:#a3adc6"],
+    ["", "color-scheme:dark;--zemin:#05080f!important;--kart:#0c1224;--kart-2:#141c35;--cam-guclu:#10172d;--cam-kenar:#1b2543;--cizgi:#182140;" +
+      "--gece:#070c1b;--gece-2:#16204080;--gece-yazi:#8e9abb;" +
+      "--golge:inset 0 1px 0 rgba(255,255,255,.045);--golge-kucuk:inset 0 1px 0 rgba(255,255,255,.06);--golge-ust:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -20px #000;--mavi:#7ea2ff;--vurgu-yazi:#ffffff;" +
+      "--mavi-acik:color-mix(in srgb,var(--mavi) 16%,#0c1224)!important;--ikincil:#ff7a2b;--ikincil-acik:#2b1a14;--turuncu:#ff8a45;--yesil:#3ecf98;--pembe:#ff6d92;--mor:#7ea2ff;" +
+      "--turuncu-acik:#2b1a14;--yesil-acik:#0d2a26;--pembe-acik:#2f1526;--mor-acik:#17203f;--yazi:#f5f7ff;--soluk:#98a4c4"],
+    [":not([data-renk])", "--dolgu:#2459ff"],
     [" body", "background-color:var(--zemin)!important;color:var(--yazi)"],
     [" .isik", "background:radial-gradient(520px 380px at 90% 0%,rgba(255,138,61,.13),transparent 70%)," +
       "radial-gradient(600px 460px at -5% 25%,rgba(90,110,255,.2),transparent 70%)," +
@@ -156,13 +155,13 @@
       "background:var(--kart)"],
     [" .kart:not(.cam)", "box-shadow:var(--golge)"],
     [" .secici button.aktif," + K + " .sekmeler button.aktif," + K + " .gun-sec button.aktif," + K + " .secim button.aktif",
-      "background:var(--mavi);color:var(--vurgu-yazi);box-shadow:none"],
+      "background:var(--dolgu);color:var(--vurgu-yazi);box-shadow:none"],
     [" .secici," + K + " .sekmeler," + K + " .gun-sec," + K + " .secim," + K + " .tatil-bilgi div," + K + " .kopru.notr," +
       K + " .sonuc .satirlar div," + K + " .ilan-bilgi span:not(.yesil):not(.dolu)," + K + " .sik .harf," + K + " .btn.soluk," +
       K + " .ozet span," + K + " .rozet.yakinda," + K + " .sekme:hover", "background:rgba(255,255,255,.06)"],
     [" .cubuk," + K + " .ilerleme", "background:rgba(255,255,255,.08)"],
     [" .alt-menu", "background:var(--kart)"],
-    [" .filtre button.aktif", "background:var(--mavi);border-color:var(--mavi);color:#fff"],
+    [" .filtre button.aktif", "background:var(--dolgu);border-color:var(--dolgu);color:#fff"],
     [" .toast", "background:#2a3150"],
     [" .vitrin", "border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.03)"],
 
@@ -214,13 +213,15 @@
 
   var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   var meta = document.querySelector('meta[name="theme-color"]');
-  var ilkRenk = meta ? meta.getAttribute("content") : "#edf0f5";
+  var ilkRenk = meta ? meta.getAttribute("content") : "#eceff6";
 
   /* Elazığ'da kar yağarken (ya da son 6 saatte yağdıysa) tema kendiliğinden koyu açılır.
      Yalnızca kullanıcı henüz bir tema seçmemişse geçerlidir; açık/koyu/sistem seçen herkesin seçimi korunur.
      Hava bilgisi hava.js'nin tarayıcıda sakladığı sonuçtan (kc-hava2) okunur; 3 saatten eskiyse dikkate alınmaz. */
   /* Karda koyu tema: 14 Aralık 2026'da kapatıldı, 16 Aralık 2026'da geri açıldı. Kapatmak için KAR_TEMASI = false. */
   var KAR_TEMASI = true;
+  /* Tema seçmemiş kişide açılış teması. 23 Aralık 2026: yeni "sahne" tasarımıyla koyu oldu (önceden açık). */
+  var VARSAYILAN = "koyu";
   function karVar() {
     if (!KAR_TEMASI) return false;
     try {
@@ -242,7 +243,7 @@
       if (kar) return gecerli(k) ? k : "koyu";
       if (k) yaz("kc-tema-kar", null);
     }
-    return gecerli(t) ? t : (kar ? "koyu" : "acik");
+    return gecerli(t) ? t : VARSAYILAN;
   }
   function dugmeler() {
     var t = tercih();
@@ -255,10 +256,10 @@
   function uygula() {
     var t = tercih(), koyu = t === "koyu" || (t === "sistem" && !!(mq && mq.matches));
     kok.setAttribute("data-tema", koyu ? "koyu" : "acik");
-    if (meta) meta.setAttribute("content", koyu ? "#0d1120" : (renkOku() ? (RENKLER.filter(function (x) { return x.id === renkOku(); })[0] || {}).a || ilkRenk : ilkRenk));
+    if (meta) meta.setAttribute("content", koyu ? "#05080f" : (renkOku() ? (RENKLER.filter(function (x) { return x.id === renkOku(); })[0] || {}).a || ilkRenk : ilkRenk));
     try {   // Android uygulamasında durum çubuğu
       var SB = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar;
-      if (SB) { SB.setStyle({ style: koyu ? "DARK" : "LIGHT" }); SB.setBackgroundColor({ color: koyu ? "#0d1120" : "#edf0f5" }); }
+      if (SB) { SB.setStyle({ style: koyu ? "DARK" : "LIGHT" }); SB.setBackgroundColor({ color: koyu ? "#05080f" : "#eceff6" }); }
     } catch (e) {}
     dugmeler();
   }
@@ -339,7 +340,7 @@
       '<p style="margin:0 0 18px;line-height:1.6;opacity:.75;font-weight:600;font-size:14.5px">Topluluk kurallarına aykırı paylaşımların nedeniyle KampüsCepte\'yi bu cihazda artık kullanamazsın.</p>' +
       '<p style="margin:0;font-size:13px;opacity:.6;font-weight:600">Bir hata olduğunu düşünüyorsan:<br><a href="mailto:iletisim@kampuscepte.com.tr?subject=Engel%20itiraz%C4%B1" style="color:inherit">iletisim@kampuscepte.com.tr</a></p></div>';
     d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:28px;" +
-      "background:var(--zemin,#edf0f5);color:var(--yazi,#111);font-family:var(--font,system-ui,sans-serif)";
+      "background:var(--zemin,#eceff6);color:var(--yazi,#111);font-family:var(--font,system-ui,sans-serif)";
     (document.body || document.documentElement).appendChild(d);
     try { document.documentElement.style.overflow = "hidden"; } catch (e) {}
   }

@@ -4,59 +4,53 @@
    yalnızca burada verilir; sayfalar bu belirteçleri kullanır.
    Koyu mod ve takım renkleri tema.js içinde aynı belirteçleri değiştirir.
 
-   Dil (23 Aralık 2026): "basılabilir yüzeyler". Derinlik bulanık gölgeyle değil KALINLIKLA verilir: kartların ve
-   düğmelerin altında 2-4 px'lik düz bir kenar vardır, basınca yüzey o kenarın üstüne oturur.
-   Başlıklar mürekkep renginde; kobalt yalnızca basılabilir şeylerde; her bölümün kendi rengi var
-   (yurt/yemek kayısı, notlar kobalt, takvim çam yeşili, araçlar hardal). Mor, cam efekti, renk geçişi yok.
+   Dil (23 Aralık 2026, 2. tur): "sahne". Finans Ekranı ve Halk Ekranı ile aynı aileden: siyaha yakın lacivert zemin,
+   sağ alttan gelen kobalt ışık, gerçek 3D nesneler (gorseller/3b/, hepsi logodaki dikişli cepten çıkar),
+   tok Montserrat başlık. Tek renk kobalt; turuncu yalnızca ince çubuk ve tek vurgu. Mor ve pastel kutu yok.
    ========================================================================== */
 
 /* ---- Yazı tipi (siteden sunulur) ---- */
-@font-face { font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap;
-  src: url("/yazitipi/nunito-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-@font-face { font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap;
-  src: url("/yazitipi/nunito-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/yazitipi/manrope-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+20A0-20AB,U+20AD-20C0; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/yazitipi/manrope-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/yazitipi/montserrat-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+20A0-20AB,U+20AD-20C0; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/yazitipi/montserrat-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 
 /* ---- Belirteçler ---- */
 :root {
   /* Yüzeyler */
-  --zemin: #edf0f5;
+  --zemin: #eceff6;
   --kart: #ffffff;
-  --kart-2: #f0f3f8;            /* gömük alan: seçici zemini, pasif kutu */
+  --kart-2: #f1f4fa;            /* gömük alan: seçici zemini, pasif kutu */
   --cam: var(--kart);
-  --cam-guclu: #f8f9fc;
-  --cam-kenar: #dbe1ec;         /* kartın ince çevre çizgisi */
-  --cizgi: #e5e9f1;
-  --kenar-alt: #cad2e0;         /* kartın kalınlığı (alt kenar) */
-  --gece: #151c3a;              /* koyu yüzey: alt menü, toplam satırı */
-  --gece-2: #232c55;
-  --gece-yazi: #a9b3d3;
+  --cam-guclu: #f8f9fd;
+  --cam-kenar: #dfe4f0;
+  --cizgi: #e7ebf4;
+
+  /* Sahne: karşılama alanı, bölüm başlıkları, kısayollar (açık temada da koyudur) */
+  --sahne-renk: #1a55ff;        /* sağ alttan gelen ışık; takım temaları değiştirir */
+  --sahne: radial-gradient(130% 120% at 104% 108%, color-mix(in srgb, var(--sahne-renk) 92%, #fff) 0, color-mix(in srgb, var(--sahne-renk) 62%, #040817) 24%, color-mix(in srgb, var(--sahne-renk) 20%, #040817) 52%, #050918 78%);
+  --gece: #070c1b;
+  --gece-2: #131c38;
+  --gece-yazi: #8e9abb;
 
   /* Yazı */
-  --yazi: #131a33;
-  --soluk: #56607a;
+  --yazi: #0a1024;
+  --soluk: #58627d;
 
-  /* Marka: logodaki kobalt (takım temaları --mavi'yi değiştirir) ve püskül turuncusu */
-  --mavi: #2746dc;
-  --mavi-acik: #e4eafd;
-  --mavi-alt: color-mix(in srgb, var(--mavi) 70%, #060a1c);   /* düğmenin kalınlığı */
+  /* Marka */
+  --mavi: #1a4fe6;
+  --mavi-acik: #e6edff;
+  --dolgu: var(--mavi);         /* dolu düğme ve etkin sekme zemini */
   --vurgu-yazi: #ffffff;
-  --ikincil: #ee6414;
-  --ikincil-acik: #ffeedd;
-  --mor: #3a4a9e;
-  --mor-acik: #e8ecf7;
-
-  /* Bölüm renkleri: yüzey (z), kalınlık (k), yazı/simge (y) */
-  --yurt-z: #ffe9d6;   --yurt-k: #efc6a0;   --yurt-y: #a8420a;
-  --not-z: #dfe7ff;    --not-k: #b5c5f3;    --not-y: #2340c4;
-  --takvim-z: #d6f0e8; --takvim-k: #a3d6c7; --takvim-y: #0a6b5a;
-  --arac-z: #ffefc4;   --arac-k: #e8cf87;   --arac-y: #835300;
+  --ikincil: #ff6a14;
+  --ikincil-acik: #ffeee3;
+  --mor: #1a4fe6;
+  --mor-acik: #e6edff;
 
   /* Anlam renkleri */
-  --turuncu: #ee6414;  --turuncu-acik: #ffeedd;
-  --yesil: #0b8363;    --yesil-acik: #dbf3ea;
-  --pembe: #cf1f5b;    --pembe-acik: #fde4ec;
+  --turuncu: #e85a08;  --turuncu-acik: #ffeee3;
+  --yesil: #0a8560;    --yesil-acik: #ddf4eb;
+  --pembe: #d61f52;    --pembe-acik: #fde5eb;
   --wp: #1fae54;
 
   /* Eski adlar (önceki kuşaktan kalan kurallar için) */
@@ -65,19 +59,19 @@
 
   /* Köşeler */
   --r-1: 8px;      /* etiket, küçük kutu */
-  --r-2: 12px;     /* giriş alanı, liste satırı */
-  --r-3: 18px;     /* kart */
-  --r-4: 22px;     /* karşılama alanı, büyük pencere */
-  --r-hap: 13px;   /* düğme, sekme, rozet (eskiden tam hap biçimiydi) */
+  --r-2: 13px;     /* giriş alanı, liste satırı */
+  --r-3: 20px;     /* kart */
+  --r-4: 26px;     /* sahne, büyük pencere */
+  --r-hap: 13px;   /* düğme, sekme, rozet */
 
-  /* Derinlik: düz alt kenar + yere düşen çok kısa gölge */
-  --golge: 0 3px 0 var(--kenar-alt), 0 12px 18px -14px rgba(19, 26, 51, .28);
-  --golge-kucuk: 0 2px 0 var(--kenar-alt);
-  --golge-ust: 0 5px 0 var(--kenar-alt), 0 22px 28px -18px rgba(19, 26, 51, .34);
-  --golge-vurgu: 0 3px 0 var(--mavi-alt);
+  /* Gölgeler */
+  --golge: 0 1px 2px rgba(10, 16, 36, .05), 0 18px 32px -24px rgba(10, 20, 60, .35);
+  --golge-kucuk: 0 1px 2px rgba(10, 16, 36, .07);
+  --golge-ust: 0 2px 4px rgba(10, 16, 36, .06), 0 30px 50px -28px rgba(10, 20, 60, .5);
+  --golge-vurgu: 0 12px 22px -14px var(--dolgu);
 
-  --font: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-b: var(--font);
+  --font: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-b: "Montserrat", "Manrope", "Segoe UI", sans-serif;
 }
 
 /* ---- Temel ---- */
@@ -89,7 +83,7 @@ body {
   font-family: var(--font); font-weight: 500; color: var(--yazi); background: var(--zemin);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-h1, h2, h3 { font-family: var(--font); font-weight: 900; letter-spacing: -.015em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-b); font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
 button, input, select, textarea { font-family: inherit; }
 img, video, iframe { max-width: 100%; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--mavi) 55%, transparent); outline-offset: 2px; }
@@ -114,7 +108,7 @@ img, video, iframe { max-width: 100%; }
 /* ==========================================================================
    Ortak bileşenler (alt sayfalar)
    ========================================================================== */
-.logo { font-family: var(--font); font-weight: 900; letter-spacing: -.02em; }
+.logo { font-family: var(--font-b); font-weight: 800; letter-spacing: -.035em; }
 .logo-ikon { box-shadow: none !important; }
 
 /* Üst çubuk: tam genişlik, altında düz çizgi */
@@ -160,8 +154,11 @@ body .unite h2 { font-weight: 800; }
 body .unite .meta span { border-radius: var(--r-hap); font-weight: 700; }
 body .unite .butonlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 body .unite .butonlar .btn { min-width: 0; padding: 10px 6px; font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: var(--r-hap); border: 1.5px solid var(--mavi-acik); background: var(--kart); color: var(--mavi); box-shadow: none; }
-body .unite .butonlar .btn.ana { grid-column: 1 / -1; background: var(--mavi); border-color: var(--mavi); color: var(--vurgu-yazi); font-size: 15px; padding: 13px; box-shadow: var(--golge-vurgu); }
-body .ders-hero { background: var(--mavi) !important; border-radius: var(--r-4); box-shadow: var(--golge-vurgu); }
+body .unite .butonlar .btn.ana { grid-column: 1 / -1; background: var(--dolgu); border-color: var(--dolgu); color: #fff; font-size: 15px; padding: 13px; box-shadow: var(--golge-vurgu); }
+body .ders-hero { background: var(--sahne) !important; border-radius: var(--r-4); box-shadow: var(--golge-vurgu); }
+
+/* Dolu düğme: her sayfada aynı, koyu temada da doygun */
+body .btn.ana, body .unite .butonlar .btn.ana { background: var(--dolgu) !important; border-color: var(--dolgu) !important; color: #fff !important; }
 
 /* Reklam alanları: düzeni bozamaz, yatay kaydırma oluşturamaz */
 ins.adsbygoogle, .google-auto-placed { display: block; max-width: 100% !important; overflow: hidden; }

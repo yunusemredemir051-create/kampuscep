@@ -34,7 +34,7 @@
   .ck-resim.rv{background:none;overflow:visible}
   .ck-rv{position:relative;overflow:hidden}
   .ck-rv::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);
-    background:linear-gradient(90deg,transparent,rgba(139,92,246,.18),transparent);animation:ck-parilti 3.6s ease-in-out infinite}
+    background:linear-gradient(90deg,transparent,rgba(36,89,255,.18),transparent);animation:ck-parilti 3.6s ease-in-out infinite}
   .ck-rv .ck-resim img{animation:ck-zipla 2.4s ease-in-out infinite;transform-origin:50% 90%}
   .ck-rv .ck-fiyat{animation:ck-nabiz 1.8s ease-in-out infinite}
   @keyframes ck-zipla{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-2px) rotate(3deg)}}
