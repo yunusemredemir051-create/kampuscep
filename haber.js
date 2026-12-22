@@ -123,8 +123,8 @@
     if (ara && kutu) { kutu.value = ara; form.hidden = false; acB.setAttribute("aria-expanded", "true"); }
     var zaman = function (n) { return '<time class="hb-zaman" datetime="' + n.iso + '">' + esc(n.tarih) + (n.saat ? ", " + esc(n.saat) : "") + "</time>"; };
     var satir = function (n) {
-      return '<article class="hb-satir"><a class="hb-gorsel" href="/yunusemredemir051-create/kampuscep/onizleme-97/haberler/index.html' + n.slug + '.html" tabindex="-1" aria-hidden="true"><img src="/yunusemredemir051-create/kampuscep/onizleme-97/gorseller/haberler/' + n.gorsel + '" alt="" width="' + n.w + '" height="' + n.h + '" loading="lazy"></a>' +
-        '<div><a class="hb-etiket" href="/yunusemredemir051-create/kampuscep/onizleme-97/haberler/index.html?kategori=' + n.kod + '">' + esc(n.kategori) + '</a><h3 class="hb-baslik"><a href="/yunusemredemir051-create/kampuscep/onizleme-97/haberler/index.html' + n.slug + '.html">' + esc(n.baslik) + '</a></h3><p class="hb-spot">' + esc(n.ozet) + "</p>" + zaman(n) + "</div></article>";
+      return '<article class="hb-satir"><a class="hb-gorsel" href="/yunusemredemir051-create/kampuscep/onizleme-97/haberler/' + n.slug + '.html" tabindex="-1" aria-hidden="true"><img src="/yunusemredemir051-create/kampuscep/onizleme-97/gorseller/haberler/' + n.gorsel + '" alt="" width="' + n.w + '" height="' + n.h + '" loading="lazy"></a>' +
+        '<div><a class="hb-etiket" href="/yunusemredemir051-create/kampuscep/onizleme-97/haberler/index.html?kategori=' + n.kod + '">' + esc(n.kategori) + '</a><h3 class="hb-baslik"><a href="/yunusemredemir051-create/kampuscep/onizleme-97/haberler/' + n.slug + '.html">' + esc(n.baslik) + '</a></h3><p class="hb-spot">' + esc(n.ozet) + "</p>" + zaman(n) + "</div></article>";
     };
     var baslik = ara ? "Arama: “" + esc(ara) + "”" : esc(katAd || "Haberler");
     var h = '<div class="hb-bolum-b" style="margin-top:28px"><h1 style="font:800 13px var(--hb-sans);letter-spacing:.12em;text-transform:uppercase;margin:0">' + baslik + "</h1></div>";
