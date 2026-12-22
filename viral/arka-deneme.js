@@ -1,5 +1,5 @@
 /* VİRAL — internetsiz deneme. Aynı arka uç arayüzü, veri yalnızca bu sayfanın belleğinde; sınıfı botlar doldurur. */
-import { AVATARLAR, SORULAR, KONULAR, sirala } from "./oyun.js";
+import { AVATARLAR, soruAl, KONULAR, sirala } from "./oyun.js";
 const kopya = x => x === undefined ? x : JSON.parse(JSON.stringify(x));
 
 export class Merkez {
@@ -40,11 +40,12 @@ export function botlar(M, adet = 23, r = Math.random) {
     if (!d || d.no === no) return; no = d.no; if (!d.kabul) return;
     B.forEach(b => {
       const g = (min, max) => (min + r() * (max - min)) * 1000;
-      if (d.asama === "soru") sonra(() => b.a.cevapla(d.tur, r() < .5 ? SORULAR[d.veri.i].secenek.reduce((e, s, i, a) => s.n > a[e].n ? i : e, 0) : Math.floor(r() * 3)), g(2, 11));
-      if (d.asama === "yaz") sonra(() => b.a.cevapla(d.tur, CUMLE[b.i % CUMLE.length]), g(6, 22));
-      if (d.asama === "kaydir") sonra(() => { const ids = Object.keys(d.veri.cumle).filter(x => x !== b.uid).sort(() => r() - .5).slice(0, 8); b.a.cevapla(d.tur, Object.fromEntries(ids.map(x => [x, r() < (CUMLE.indexOf(d.veri.cumle[x]) + 14) % 12 / 14 + .1 ? 1 : 0]))); }, g(8, 22));
-      if (d.asama === "cark") sonra(() => b.a.cevapla(d.tur, r() < .55 ? 1 : 0), g(1, 7));
-      if (d.asama === "sabotaj") sonra(() => { const s = sirala(d.puan).filter(x => x !== b.uid), t = r() < .2 ? "kalkan" : r() < .5 ? "ban" : "cal"; b.a.cevapla(d.tur, t === "kalkan" ? { t } : { t, h: s[Math.floor(r() * r() * s.length)] }); }, g(3, 16));
+      if (d.asama === "hazir") sonra(() => b.a.cevapla(d.tur, 1), g(1, 7));
+      if (d.asama === "soru") { const q = soruAl(d.veri.i).secenek; sonra(() => b.a.cevapla(d.tur, q[0].n && r() < .5 ? q.reduce((e, s, i, a) => s.n > a[e].n ? i : e, 0) : Math.floor(r() * 3)), g(3, 16)); }
+      if (d.asama === "yaz") sonra(() => b.a.cevapla(d.tur, CUMLE[b.i % CUMLE.length]), g(8, 32));
+      if (d.asama === "kaydir") sonra(() => { const ids = Object.keys(d.veri.cumle).filter(x => x !== b.uid).sort(() => r() - .5).slice(0, 8); b.a.cevapla(d.tur, Object.fromEntries(ids.map(x => [x, r() < (CUMLE.indexOf(d.veri.cumle[x]) + 14) % 12 / 14 + .1 ? 1 : 0]))); }, g(10, 32));
+      if (d.asama === "cark") sonra(() => b.a.cevapla(d.tur, r() < .55 ? 1 : 0), g(2, 13));
+      if (d.asama === "sabotaj") sonra(() => { const s = sirala(d.puan).filter(x => x !== b.uid), t = r() < .2 ? "kalkan" : r() < .5 ? "ban" : "cal"; b.a.cevapla(d.tur, t === "kalkan" ? { t } : { t, h: s[Math.floor(r() * r() * s.length)] }); }, g(4, 24));
       if (d.asama === "kalp") { const h = d.veri.finalist[Math.floor(r() * r() * 3)]; let n = 0; for (let k = 1; k < 12; k++) sonra(() => { n += Math.floor(4 + r() * 9); if (M.oyun.asama === "kalp") b.a.kalp(h, n); }, k * 1600 + r() * 600); }
     });
   });

@@ -1,5 +1,5 @@
 /* VİRAL — oyuncunun telefonu */
-import { SORULAR, KONULAR, CARK, BOLUM, AVATARLAR, sirala, binli } from "./oyun.js";
+import { soruAl, KONULAR, CARK, BOLUM, AVATARLAR, sirala, binli } from "./oyun.js";
 import { e, av, yol, LOGO, IK, sayDon, uyanik } from "./ortak.js";
 const titre = x => { try { navigator.vibrate && navigator.vibrate(x); } catch {} };
 const KUFUR = [/(bubiryorum|amc[ıi]k|orospu|porno|yarrak|siktir|sikik|sikiş|piç|götveren)/i, /(^|[^\p{L}])(s+i+k+|y+a+r+a*k+\p{L}*|a+m+c+[ıi]+k+\p{L}*)([^\p{L}]|$)/iu];
@@ -37,21 +37,34 @@ export function telefonKur(kok, arka, ben, { hiz = 1 } = {}) {
   const CIZ = {
     lobi() { kok.dataset.renk = "sari"; T.innerHTML = `<div class="t-orta"><div class="kimlik">${av(ben)}<b>${e(ben.ad)}</b></div><h1>Yayındasın</h1><p>Büyük ekrana bak, kanalın orada. Oyun birazdan başlıyor.</p></div>`; },
     tanitim() {
-      const b = BOLUM[d.bolum]; kok.dataset.renk = b.renk;
-      if (d.bolum === 5 && d.veri.finalist.includes(uid)) return buyuk("Tahtaya çık", "İlk üçtesin. Sınıfı kendine bastır.");
-      buyuk(e(b.ad), e(b.kural), `<p class="t-no">${d.bolum === 5 ? "Final" : d.bolum + ". tur"}</p>`);
+      const b = BOLUM[d.bolum], n = d.veri.adim, no = d.bolum === 5 ? "Final" : d.bolum + ". tur"; kok.dataset.renk = b.renk;
+      if (!n) return buyuk(e(b.ad), "Nasıl oynanacağı tahtada anlatılıyor.", `<p class="t-no">${no}</p>`);
+      T.innerHTML = `<div class="t-adim"><p>${no} · Adım ${n} / ${b.adim.length}</p><h1>${e(b.adim[n - 1])}</h1></div>`;
     },
+    async hazir() {
+      const no = d.no, b = BOLUM[d.bolum]; kok.dataset.renk = b.renk;
+      T.innerHTML = `<div class="t-ozet"><h2 class="t-soru">Kısaca</h2><ol>${b.adim.map(x => `<li>${e(x)}</li>`).join("")}</ol></div><p class="hata"></p><button class="ana koca">Anladım, hazırım</button>`;
+      const bas = () => { const k = T.querySelector(".ana"); k.disabled = true; k.innerHTML = `${IK.tamam} Hazırsın`; };
+      T.querySelector(".ana").onclick = async () => { const ok = await gonder(1, bas); if (!ok && no === d.no) { const k = T.querySelector(".ana"); k.disabled = false; k.textContent = "Anladım, hazırım"; hataGoster("Gitmedi, tekrar bas."); } };
+      if (await arka.cevabim(d.tur) !== undefined && no === d.no) bas();
+    },
+    sayim() { buyuk("Başlıyoruz", "Gözün tahtada olsun."); },
+    "soru-oku"() { const q = soruAl(d.veri.i); kok.dataset.renk = "mavi"; T.innerHTML = `<div class="t-orta"><p class="t-no">${q.deneme ? "Deneme sorusu, puan yok" : "Soru " + (d.veri.i + 1)}</p><h1>${e(q.soru)}</h1><p>Seçenekler tahtada. Cevap düğmeleri birazdan burada açılacak.</p></div>`; },
     async soru() {
-      const q = SORULAR[d.veri.i], no = d.no; kok.dataset.renk = "mavi";
-      T.innerHTML = `<h2 class="t-soru">${e(q.soru)}${q.yer ? ` <small>${e(q.yer)}</small>` : ""}</h2><div class="secim">${q.secenek.map((s, i) => `<button data-i="${i}">${s.p ? `<span class="plat">${IK[s.p]}</span>` : `<img src="${yol("gorsel/" + s.g + ".webp")}" alt="">`}<span>${e(s.ad)}</span></button>`).join("")}</div><p class="hata"></p>`;
+      const q = soruAl(d.veri.i), no = d.no; kok.dataset.renk = "mavi";
+      T.innerHTML = `<h2 class="t-soru">${e(q.soru)}${q.yer ? ` <small>${e(q.yer)}</small>` : ""}</h2><div class="secim">${q.secenek.map((s, i) => `<button data-i="${i}">${s.p ? `<span class="plat">${IK[s.p]}</span>` : s.g ? `<img src="${yol("gorsel/" + s.g + ".webp")}" alt="">` : `<span class="plat harf" style="background:${s.renk}">${"ABC"[i]}</span>`}<span>${e(s.ad)}</span></button>`).join("")}</div><p class="hata"></p>`;
       const isaret = i => { T.querySelectorAll("[data-i]").forEach(b => { b.classList.toggle("secili", +b.dataset.i === i); b.disabled = true; }); gitti("Cevabın gitti"); };
       T.querySelector(".secim").onclick = async ev => { const b = ev.target.closest("[data-i]"); if (!b || b.disabled) return; const i = +b.dataset.i; const ok = await gonder(i, () => isaret(i)); if (!ok && no === d.no) { hataGoster("Gitmedi, tekrar dokun."); T.querySelectorAll("[data-i]").forEach(x => { x.disabled = false; x.classList.remove("secili"); }); } };
       const o = await arka.cevabim(d.tur); if (o !== undefined && no === d.no) isaret(o);
     },
     async "soru-sonuc"() {
-      const no = d.no, c = await arka.cevabim("soru" + d.veri.i); if (no !== d.no) return; kok.dataset.renk = "mavi"; buyuk("Sayılar geliyor", "Büyük ekrana bak.");
-      sonra(() => c === d.veri.dogru ? sonucGoster("Bildin", true, d.veri.bilen[0] === uid ? "Sınıfın en hızlısı sendin" : "") : sonucGoster(c === undefined ? "Kaçırdın" : "Bilemedin", false), 2500);
+      const no = d.no, v = d.veri; kok.dataset.renk = "mavi";
+      if (v.i < 0) return buyuk("Oldu bile", "Oyun boyunca böyle cevap vereceksin.");
+      if (v.adim === 0) return buyuk("Sınıf ne dedi?", "Tahtaya bak. Doğru cevap birazdan.");
+      const c = await arka.cevabim("soru" + v.i); if (no !== d.no) return; const f = fark(), ac = () => c === v.dogru ? sonucGoster("Bildin", true, `Doğru cevap 9.000, hızın ${binli(f - 9000)}${v.bilen[0] === uid ? ". Sınıfın en hızlısı sendin" : ""}`) : sonucGoster(c === undefined ? "Cevap vermedin" : "Bu sefer olmadı", false, `Doğrusu: ${e(soruAl(v.i).secenek[v.dogru].ad)}`);
+      if (v.adim === 2) return ac(); buyuk("Sayılar açılıyor", "Tahtaya bak."); sonra(ac, 5200);
     },
+    ders() { kok.dataset.renk = BOLUM[d.bolum].renk; T.innerHTML = `<div class="t-adim"><p>Bu turdan aklında kalsın</p><h1>${e(BOLUM[d.bolum].ders)}</h1></div>`; },
     tablo() { kok.dataset.renk = "krem"; const s = siram(), o = sirala(Object.keys(d.onceki || {}).length ? d.onceki : d.puan).indexOf(uid) + 1; puan(); T.innerHTML = `<div class="t-orta"><p class="t-no">Sıran</p><h1 class="sira">${s || "-"}</h1><p>${o > s ? `${o - s} sıra yükseldin` : o && o < s ? `${s - o} sıra düştün` : "Yerini korudun"}</p></div>`; },
     async yaz() {
       const no = d.no; kok.dataset.renk = "kirmizi";
@@ -78,12 +91,12 @@ export function telefonKur(kok, arka, ben, { hiz = 1 } = {}) {
     },
     "kaydir-sonuc"() { const o = d.veri.oran[uid]; kok.dataset.renk = "kirmizi"; buyuk("Kimin cümlesi tuttu?", "Büyük ekrana bak."); sonra(() => o === undefined ? sonucGoster("Cümlen yarışmadı", false) : sonucGoster(`%${o} izledi`, o >= 50, d.veri.ilk[0].uid === uid ? "En iyi ilk cümle senindi" : ""), 6000); },
     async cark() {
-      const no = d.no; kok.dataset.renk = "yesil"; T.innerHTML = `<h2 class="t-soru">Çark dönüyor. Girecek misin?</h2><div class="risk"><button data-r="1"><b>Gir</b><span>Üçe katla ya da yarısını kaybet</span></button><button data-r="0"><b>Bekle</b><span>${binli(d.puan[uid])} izlenmen sende kalsın</span></button></div><p class="hata"></p>`;
+      const no = d.no; kok.dataset.renk = "yesil"; T.innerHTML = `<h2 class="t-soru">Girecek misin?</h2><div class="risk"><button data-r="1"><b>Gir</b><span>Çarktan ne çıkarsa sana uygulanır</span></button><button data-r="0"><b>Bekle</b><span>${binli(d.puan[uid])} izlenmen sende kalsın</span></button></div><p class="hata"></p>`;
       const isaret = r => { T.querySelectorAll("[data-r]").forEach(b => { b.disabled = true; b.classList.toggle("secili", +b.dataset.r === r); }); gitti(r ? "Çarktasın" : "Bekliyorsun"); };
       T.querySelector(".risk").onclick = async ev => { const b = ev.target.closest("[data-r]"); if (!b || b.disabled) return; const r = +b.dataset.r; const ok = await gonder(r, () => isaret(r)); if (!ok && no === d.no) { hataGoster("Gitmedi, tekrar dokun."); T.querySelectorAll("[data-r]").forEach(x => { x.disabled = false; }); } };
       const o = await arka.cevabim(d.tur); if (o !== undefined && no === d.no) isaret(o);
     },
-    "cark-don"() { const g = d.veri.gir.includes(uid), c = CARK[d.veri.dilim]; kok.dataset.renk = "yesil"; buyuk(g ? "Çarktasın" : "Bekledin", g ? "Kaderin dönüyor." : "Bakalım pişman olacak mısın."); sonra(() => g ? sonucGoster(e(c.alt), c.iyi) : buyuk(c.iyi ? "Kaçırdın" : "İyi ki girmedin", `Çark: ${c.ad}`), 5200); },
+    "cark-don"() { const g = d.veri.gir.includes(uid), c = CARK[d.veri.dilim]; kok.dataset.renk = "yesil"; buyuk(g ? "Çarktasın" : "Bekledin", g ? "Kaderin dönüyor." : "Bakalım pişman olacak mısın."); sonra(() => g ? sonucGoster(e(c.alt), c.iyi) : buyuk(c.iyi ? "Kaçırdın" : "İyi ki girmedin", `Çark: ${c.ad}`), 6900); },
     async sabotaj() {
       const no = d.no; kok.dataset.renk = "siyah";
       const kartlar = () => { T.innerHTML = `<h2 class="t-soru">Kartını seç</h2><div class="kartsec"><button data-t="ban">${IK.ban}<b>Gölge ban</b><span>Hedef dörtte birini kaybeder</span></button><button data-t="cal">${IK.cal}<b>İzlenme çal</b><span>Bir parçası sana geçer</span></button><button data-t="kalkan">${IK.kalkan}<b>Kalkan</b><span>Saldıran kendisi yanar</span></button></div><p class="hata"></p>`; };
@@ -113,7 +126,7 @@ export function telefonKur(kok, arka, ben, { hiz = 1 } = {}) {
     const ilk = !d; d = y; if (y.no === son) return; son = y.no; zs.forEach(clearTimeout); zs = []; clearInterval(kt); T.onclick = null; delete T.dataset.t; T.className = "tel"; void T.offsetWidth; T.classList.add("gir"); T.scrollTop = 0;
     if (ilk) { gosterilen = y.puan[uid] || 0; ps.textContent = binli(gosterilen); }
     else if (!/sonuc|don|podyum/.test(y.asama)) puan();
-    sr.hidden = !y.kabul; if (y.kabul) { const k = sr.firstElementChild; k.style.animation = "none"; void k.offsetWidth; k.style.animation = `bitis ${y.sure / hiz}s linear forwards`; }
+    sr.hidden = !(y.kabul && y.sure); if (!sr.hidden) { const k = sr.firstElementChild; k.style.animation = "none"; void k.offsetWidth; k.style.animation = `bitis ${y.sure / hiz}s linear forwards`; }
     (CIZ[y.asama] || (() => {}))();
   });
   uyanik();
