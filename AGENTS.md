@@ -43,6 +43,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `koc.html`, `koc/` | Sınav Koçum |
 | `magaza.html`, `sponsorlar.js`, `sponsor/`, `reklam/` | Sponsor mağazaları ve sponsorluk tanıtım sayfaları |
 | `yol-arkadasi/` | Taksi paylaşımı (Firebase girişli) |
+| `viral/` | VİRAL: sınıfta telefonla oynanan canlı oyun (sitede bağlantısı yok, sitemap'te yok). `index.html` oyuncunun telefonu, `ekran/` tahtadaki ekran, `sunucu/` yöneten kişinin telefonu; `oyun.js` kurallar ve puanlama. Kendi `viral.css`'ini kullanır |
 | `ahmet-kabakli/`, `firat/`, `harput/` … | Yurtlara özel kısa menü sayfaları (WhatsApp grupları için) |
 | `notlar/**/unite-N.html` | Ünite özet sayfaları (SEO / AdSense) |
 | `yorum.js` | Yorumlar, menü puanları ve beğeniler (Firestore) |
