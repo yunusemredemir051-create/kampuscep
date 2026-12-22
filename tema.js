@@ -111,7 +111,7 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m && kok.getAttribute("data-tema") !== "koyu") {
       var cur = RENKLER.filter(function (x) { return x.id === r; })[0];
-      m.setAttribute("content", r && cur ? cur.a : "#f4f5f7");
+      m.setAttribute("content", r && cur ? cur.a : "#edf0f5");
     }
   }
   function renkSecicileriKur() {
@@ -135,11 +135,13 @@
   var K = 'html[data-tema="koyu"]';
   var kurallar = [
     /* renk değişkenleri */
-    ["", "color-scheme:dark;--zemin:#11121c!important;--kart:#1b1d2c;--kart-2:#262a3d;--cam-guclu:#20233a;--cam-kenar:rgba(140,130,255,.16);--cizgi:#2a2e42;" +
-      "--golge:0 14px 30px -16px rgba(0,0,0,.7);--golge-kucuk:0 6px 16px -8px rgba(0,0,0,.6);--golge-ust:0 30px 60px -18px rgba(0,0,0,.85);--mavi:#8f84ff;--vurgu-yazi:#12121e;" +
-      "--mavi-acik:color-mix(in srgb,var(--mavi) 20%,#1b1d2c)!important;--ikincil:#ff9a4d;--ikincil-acik:rgba(255,154,77,.16);--turuncu:#ff9a4d;--yesil:#3fcf97;--pembe:#ff7aa2;--mor:#b79cff;" +
-      "--turuncu-acik:rgba(255,154,77,.16);--yesil-acik:rgba(63,207,151,.14);--pembe-acik:rgba(255,122,162,.15);--mor-acik:rgba(183,156,255,.18);" +
-      "--yazi:#eceef7;--soluk:#a2a8bd"],
+    ["", "color-scheme:dark;--zemin:#0d1120!important;--kart:#171d31;--kart-2:#212941;--cam-guclu:#1b2239;--cam-kenar:#2a334f;--cizgi:#262e47;" +
+      "--kenar-alt:#060913;--gece:#1c2440;--gece-2:#2f3b66;--gece-yazi:#9ba6c8;" +
+      "--golge:0 3px 0 var(--kenar-alt);--golge-kucuk:0 2px 0 var(--kenar-alt);--golge-ust:0 5px 0 var(--kenar-alt),0 24px 40px -18px rgba(0,0,0,.8);--mavi:#8ba3ff;--vurgu-yazi:#0b1024;" +
+      "--mavi-acik:color-mix(in srgb,var(--mavi) 18%,#171d31)!important;--ikincil:#ff9551;--ikincil-acik:#3a2a24;--turuncu:#ff9551;--yesil:#4acb9c;--pembe:#ff7d9f;--mor:#a9b7ee;" +
+      "--turuncu-acik:#3a2a24;--yesil-acik:#17342f;--pembe-acik:#3a2134;--mor-acik:#252d49;" +
+      "--yurt-z:#382619;--yurt-k:#1b110a;--yurt-y:#ffb586;--not-z:#1f2b57;--not-k:#0d1430;--not-y:#afbfff;--takvim-z:#14362f;--takvim-k:#071a16;--takvim-y:#7fdcc3;--arac-z:#38300f;--arac-k:#1a1604;--arac-y:#f2cf6c;" +
+      "--yazi:#edf0f8;--soluk:#a3adc6"],
     [" body", "background-color:var(--zemin)!important;color:var(--yazi)"],
     [" .isik", "background:radial-gradient(520px 380px at 90% 0%,rgba(255,138,61,.13),transparent 70%)," +
       "radial-gradient(600px 460px at -5% 25%,rgba(90,110,255,.2),transparent 70%)," +
@@ -169,7 +171,7 @@
     [" .kopru", "color:#4fd8a4"],
     [" .etiket.turuncu", "color:#ff9d5c"],
     [" .soluk-kart b", "color:var(--soluk)"],
-    [" .ok", "color:#5b6382"],
+    [" .ok", "color:var(--soluk)"],
     [" .not-kutu", "color:#ffb27a"],
     [" .uyari", "color:#ffae73"],
     [" .ban-uyari", "color:#ff8fae"],
@@ -212,7 +214,7 @@
 
   var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   var meta = document.querySelector('meta[name="theme-color"]');
-  var ilkRenk = meta ? meta.getAttribute("content") : "#f4f5f7";
+  var ilkRenk = meta ? meta.getAttribute("content") : "#edf0f5";
 
   /* Elazığ'da kar yağarken (ya da son 6 saatte yağdıysa) tema kendiliğinden koyu açılır.
      Yalnızca kullanıcı henüz bir tema seçmemişse geçerlidir; açık/koyu/sistem seçen herkesin seçimi korunur.
@@ -253,10 +255,10 @@
   function uygula() {
     var t = tercih(), koyu = t === "koyu" || (t === "sistem" && !!(mq && mq.matches));
     kok.setAttribute("data-tema", koyu ? "koyu" : "acik");
-    if (meta) meta.setAttribute("content", koyu ? "#0d111a" : (renkOku() ? (RENKLER.filter(function (x) { return x.id === renkOku(); })[0] || {}).a || ilkRenk : ilkRenk));
+    if (meta) meta.setAttribute("content", koyu ? "#0d1120" : (renkOku() ? (RENKLER.filter(function (x) { return x.id === renkOku(); })[0] || {}).a || ilkRenk : ilkRenk));
     try {   // Android uygulamasında durum çubuğu
       var SB = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar;
-      if (SB) { SB.setStyle({ style: koyu ? "DARK" : "LIGHT" }); SB.setBackgroundColor({ color: koyu ? "#0d111a" : "#f4f5f7" }); }
+      if (SB) { SB.setStyle({ style: koyu ? "DARK" : "LIGHT" }); SB.setBackgroundColor({ color: koyu ? "#0d1120" : "#edf0f5" }); }
     } catch (e) {}
     dugmeler();
   }
@@ -337,7 +339,7 @@
       '<p style="margin:0 0 18px;line-height:1.6;opacity:.75;font-weight:600;font-size:14.5px">Topluluk kurallarına aykırı paylaşımların nedeniyle KampüsCepte\'yi bu cihazda artık kullanamazsın.</p>' +
       '<p style="margin:0;font-size:13px;opacity:.6;font-weight:600">Bir hata olduğunu düşünüyorsan:<br><a href="mailto:iletisim@kampuscepte.com.tr?subject=Engel%20itiraz%C4%B1" style="color:inherit">iletisim@kampuscepte.com.tr</a></p></div>';
     d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:28px;" +
-      "background:var(--zemin,#f4f5f7);color:var(--yazi,#111);font-family:var(--font,system-ui,sans-serif)";
+      "background:var(--zemin,#edf0f5);color:var(--yazi,#111);font-family:var(--font,system-ui,sans-serif)";
     (document.body || document.documentElement).appendChild(d);
     try { document.documentElement.style.overflow = "hidden"; } catch (e) {}
   }

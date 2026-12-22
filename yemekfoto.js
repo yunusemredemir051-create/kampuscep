@@ -953,7 +953,7 @@
   .yf-algotur { margin-top: 10px; border-radius: 16px; border: 1px solid var(--cizgi, #e6e9f4); background: var(--cam-guclu, rgba(255,255,255,.9)); overflow: hidden; }
   .yf-ag-dugme { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 13px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .yf-ag-dugme:focus-visible { outline: 2px solid var(--mavi, #3b5bfd); outline-offset: -2px; border-radius: 16px; }
-  .yf-ag-ikon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, #ffb347, #ff7a3d); color: #fff; box-shadow: 0 6px 14px -8px rgba(255,122,61,.9); }
+  .yf-ag-ikon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #d9530a; color: #fff; box-shadow: 0 6px 14px -8px rgba(255,122,61,.9); }
   .yf-ag-yazi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .yf-ag-yazi b { font-size: 14px; font-weight: 700; color: var(--yazi, #141b34); }
   .yf-ag-yazi small { font-size: 11.5px; color: var(--soluk, #6b7390); }
