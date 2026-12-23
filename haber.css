@@ -456,3 +456,17 @@ figcaption { border-bottom: 0; padding: 10px 2px 0; }
   .hb-kay-nokta i { width: 8px; height: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .hb-kay-nokta i { transition: none; } }
+
+/* ---------- Öğrenci Rehberi (/rehber/) ---------- */
+.rh-bas { padding: 26px 0 20px; } .rh-bas h1 { margin: 0; font: 700 clamp(30px, 8vw, 46px)/1.1 var(--hb-serif, "Source Serif 4", Georgia, serif); letter-spacing: -.02em; } .rh-bas p { max-width: 38em; margin: 8px 0 0; font-size: 17px; line-height: 1.5; color: var(--hb-metin-2); }
+.rh-one { display: grid; gap: 14px; } .rh-one .hb-gorsel { display: block; overflow: hidden; border-radius: 16px; } .rh-one .hb-gorsel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; } .rh-one .hb-baslik { margin: 4px 0 8px; font-size: clamp(24px, 6.4vw, 36px); line-height: 1.16; }
+.rh-grup { margin-top: 38px; scroll-margin-top: 110px; } .rh-izgara { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+@media (min-width: 821px) { .rh-one { grid-template-columns: 1.35fr 1fr; gap: 34px; align-items: center; } }
+.hb-marka span { white-space: nowrap; }
+@media (max-width: 640px) { .rh-izgara { gap: 0; } .rh-izgara .hb-kart { display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 16px; padding: 18px 0; border-top: 1px solid var(--hb-cizgi); } .rh-izgara .hb-kart:first-child { border-top: 0; padding-top: 4px; } .rh-izgara .hb-kart > div { flex: 1; min-width: 0; margin: 0; } .rh-izgara .hb-kart .hb-gorsel { flex: none; width: 104px; margin: 0; } .rh-izgara .hb-kart .hb-gorsel img { width: 104px; height: 104px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; } .rh-izgara .hb-spot, .rh-izgara .hb-etiket { display: none; } .rh-izgara .hb-baslik { font-size: 18.5px; line-height: 1.28; } }
+
+/* Rehber başlığı görseli */
+.rh-bas { position: relative; } .rh-bas img { position: absolute; inset-inline-end: 0; bottom: 0; width: 220px; height: auto; } .rh-bas:has(img) { padding-inline-end: 250px; min-height: 150px; }
+@media (max-width: 700px) { .rh-bas:has(img) { padding-inline-end: 142px; min-height: 0; } .rh-bas img { width: 138px; } }
+
+.hb-gorsel picture { display: contents; }

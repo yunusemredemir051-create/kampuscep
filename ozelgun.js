@@ -17,23 +17,15 @@
     catch (e) { return false; }
   }
   const IMG = "/gorseller/ozel/";
-  const RENK = {
-    "cumhuriyet": ["#ab0327", "#8e011f"], "yilbasi": ["#15247a", "#5e40ea"], "ogretmenler": ["#365dfc", "#4c5efc"],
-    "sinav": ["#314cfc", "#4052fc"], "ramazan-bayrami": ["#694bf0", "#8555db"], "ramazan": ["#0e195a", "#4a2cc1"],
-    "ramazan-giris": ["#091354", "#31239a"], "23-nisan": ["#619afa", "#9575fc"], "regaip": ["#131971", "#3f29aa"],
-    "kurban": ["#6542f2", "#8e57d5"], "19-mayis": ["#c60b2c", "#ec3532"], "kadir": ["#0b0e5d", "#4d26c4"],
-    "berat": ["#131968", "#3a32c5"], "mirac": ["#070d53", "#5232c3"], "babalar": ["#4160fc", "#3081f4"],
-    "anneler": ["#f984b7", "#965dfb"], "mevlid": ["#13196a", "#6534a0"], "15-temmuz": ["#02194a", "#15153b"],
-    "deprem": ["#101e37", "#0d101b"], "30-agustos": ["#b0051e", "#ab031d"], "10-kasim": ["#071023", "#000513"]
-  };
+  /* sus: günün hareketli süsü (açılışta bir kez ya da afişte); anma: hareketsiz ve sade */
   const TUR = {
-    milli:   { mavi: "#d0142c", mor: "#e63946", acik: "#ffe5e8", sus: "konfeti", renkler: ["#e30a17", "#ff5a6a", "#f6c453"] },
-    anma:    { mavi: "#3b4256", mor: "#5d6680", acik: "#e8eaf0", anma: true },
-    dini:    { mavi: "#3a2fa8", mor: "#c8941c", acik: "#ece8ff", sus: "yildiz" },
-    bayram:  { mavi: "#6a3fd6", mor: "#e09a26", acik: "#f1e9ff", sus: "konfeti", renkler: ["#f6c453", "#8b5cf6", "#ff8a3d", "#e94e77"] },
-    yilbasi: { mavi: "#2a3fd0", mor: "#d42a3c", acik: "#e6ebff", sus: "kar" },
-    anne:    { mavi: "#d6457f", mor: "#8b5cf6", acik: "#ffe6f0", sus: "kalp" },
-    baba:    { mavi: "#2f6fe0", mor: "#2ba3c9", acik: "#e3f0ff", sus: "kalp" },
+    milli:   { sus: "konfeti", renkler: ["#e30a17", "#ffffff", "#ff5a6a"] },
+    anma:    { anma: true },
+    dini:    { sus: "yildiz" },
+    bayram:  { sus: "konfeti", renkler: ["#ffd166", "#ff8fd0", "#a78bfa", "#7be3c0"] },
+    yilbasi: { sus: "kar" },
+    anne:    { sus: "yaprak", renkler: ["#ff9dbd", "#f06292", "#ffd3e1"] },
+    baba:    {},
     okul:    {}
   };
   const pazar = (yil, ay, kacinci) => { const d = new Date(Date.UTC(yil, ay - 1, 1)); const ilk = (7 - d.getUTCDay()) % 7; return iso(new Date(Date.UTC(yil, ay - 1, 1 + ilk + 7 * (kacinci - 1)))); };
@@ -45,7 +37,7 @@
       baslik: "Cumhuriyet Bayramımız kutlu olsun!", alt: y => `Cumhuriyetimizin ${y - 1923}. yılı kutlu olsun.` },
     { id: "10-kasim", ad: "10 Kasım Atatürk'ü Anma", tur: "anma", gunler: ["11-10"], oncelik: 9,
       baslik: "Saygı ve özlemle anıyoruz", alt: y => `Ulu Önder Mustafa Kemal Atatürk'ü aramızdan ayrılışının ${y - 1938}. yılında rahmet, minnet ve özlemle anıyoruz.` },
-    { id: "ogretmenler", ad: "24 Kasım Öğretmenler Günü", tur: "okul", sus: "kalp", gunler: ["11-24"], oncelik: 4,
+    { id: "ogretmenler", ad: "24 Kasım Öğretmenler Günü", tur: "okul", gunler: ["11-24"], oncelik: 4,
       baslik: "Öğretmenler Günü kutlu olsun!", alt: "Bize emek veren tüm hocalarımıza teşekkürler." },
     { id: "regaip", ad: "Regaip Kandili", tur: "dini", gunler: ["2026-12-10"], oncelik: 7, baslik: "Regaip Kandiliniz mübarek olsun", alt: "Üç ayların ilk kandili; dualarınız kabul olsun." },
     { id: "yilbasi", ad: "Yılbaşı", tur: "yilbasi", gunler: ["01-01"], once: 3, oncelik: 5,
@@ -61,10 +53,10 @@
     { id: "kadir", ad: "Kadir Gecesi", tur: "dini", gunler: ["2027-03-05"], oncelik: 7, baslik: "Kadir Geceniz mübarek olsun", alt: "Bin aydan hayırlı bu gecede dualarınız kabul olsun." },
     { id: "ramazan-bayrami", ad: "Ramazan Bayramı", tur: "bayram", gunler: [["2027-03-09", "2027-03-11"]], arife: "2027-03-08", oncelik: 6,
       onceBaslik: "Yarın bayram!", baslik: "Ramazan Bayramınız mübarek olsun!", alt: "Bayramın huzuru ve sevinci sevdiklerinizle birlikte olsun." },
-    { id: "23-nisan", ad: "23 Nisan", tur: "milli", gunler: ["04-23"], once: 1, oncelik: 5,
+    { id: "23-nisan", ad: "23 Nisan", tur: "milli", sus: "balon", renkler: ["#ff5a5f", "#ffd23f", "#3bb273", "#8b5cf6", "#ff8a3d"], gunler: ["04-23"], once: 1, oncelik: 5,
       onceBaslik: "Yarın 23 Nisan!", baslik: "23 Nisan kutlu olsun!", alt: y => `Ulusal Egemenlik ve Çocuk Bayramımızın ${y - 1920}. yılı kutlu olsun.` },
     { id: "anneler", ad: "Anneler Günü", tur: "anne", gunler: [y => pazar(y, 5, 2)], oncelik: 4, baslik: "Anneler Günü kutlu olsun!", alt: "Bugün annene bir telefon aç, bir sarıl." },
-    { id: "kurban", ad: "Kurban Bayramı", tur: "bayram", gunler: [["2027-05-16", "2027-05-19"]], arife: "2027-05-15", oncelik: 6,
+    { id: "kurban", ad: "Kurban Bayramı", tur: "bayram", sus: "",  gunler: [["2027-05-16", "2027-05-19"]], arife: "2027-05-15", oncelik: 6,
       onceBaslik: "Yarın bayram!", baslik: "Kurban Bayramınız mübarek olsun!", alt: "Bayramınız sevdiklerinizle birlikte, bereketli ve huzurlu geçsin." },
     { id: "19-mayis", ad: "19 Mayıs", tur: "milli", gunler: ["05-19"], once: 1, oncelik: 7,
       onceBaslik: "Yarın 19 Mayıs!", baslik: "19 Mayıs kutlu olsun!", alt: y => `Atatürk'ü Anma, Gençlik ve Spor Bayramımızın ${y - 1919}. yılı kutlu olsun.` },
@@ -72,7 +64,7 @@
     { id: "15-temmuz", ad: "15 Temmuz", tur: "anma", gunler: ["07-15"], oncelik: 9,
       baslik: "15 Temmuz Demokrasi ve Milli Birlik Günü", alt: "15 Temmuz şehitlerimizi rahmetle, gazilerimizi minnetle anıyoruz." },
     { id: "mevlid", ad: "Mevlid Kandili (tarih yaklaşık)", tur: "dini", gunler: ["2027-08-13"], oncelik: 7, baslik: "Mevlid Kandiliniz mübarek olsun", alt: "Bu mübarek gece hayırlara vesile olsun." },
-    { id: "30-agustos", ad: "30 Ağustos Zafer Bayramı", tur: "milli", gunler: ["08-30"], once: 1, oncelik: 5,
+    { id: "30-agustos", ad: "30 Ağustos Zafer Bayramı", tur: "milli", renkler: ["#e8b23a", "#e30a17", "#ffffff"], gunler: ["08-30"], once: 1, oncelik: 5,
       onceBaslik: "Yarın 30 Ağustos!", baslik: "Zafer Bayramımız kutlu olsun!", alt: y => `Büyük Zafer'in ${y - 1922}. yıl dönümü kutlu olsun.` },
     /* sınav haftaları (en düşük öncelik) */
     ...[["Vize haftası", tipMi() ? "2026-11-16" : "2026-11-09", "2026-11-25"], ["Final haftası", "2027-01-04", "2027-01-17"], ["Bütünleme haftası", "2027-01-25", "2027-01-31"],
@@ -130,8 +122,8 @@
   const adaylar = bul(tarih);
   if (onizleme) {
     const n = document.createElement("div");
-    n.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:var(--yazi);color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:var(--r-hap);opacity:.9;white-space:nowrap";
-    n.innerHTML = `Önizleme: ${yaz(tarih)}${adaylar[0] ? " · " + adaylar[0].t.ad : " · özel gün yok"} <a href="?tarih=kapat" style="color:#9fb3ff;margin-left:6px">kapat</a>`;
+    n.style.cssText = "position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;box-sizing:border-box;max-width:calc(100vw - 24px);display:flex;gap:10px;background:#10131c;color:#fff;font:600 13px/1.3 var(--font);padding:9px 14px;border-radius:14px;white-space:nowrap";
+    n.className = "oz-onizleme"; n.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis">Önizleme · ${adaylar[0] ? adaylar[0].t.ad : yaz(tarih) + ", özel gün yok"}</span><a href="?tarih=kapat" style="color:#b9c6ff">Kapat</a>`;
     document.body.appendChild(n);
   }
   if (!adaylar.length) return;
@@ -153,52 +145,205 @@
   const kok = document.documentElement;
   kok.classList.add("ozel", "ozel-" + t.id);
   if (T.anma) kok.classList.add("ozel-anma");
-  if (T.mavi) { kok.classList.add("ozel-renkli"); if (window.kcRenk && kcRenk.yenile) kcRenk.yenile(); kok.style.setProperty("--mavi", T.mavi); kok.style.setProperty("--mor", T.mor); kok.style.setProperty("--mavi-acik", T.acik); }
-  const r = RENK[t.id] || ["#3765fe", "#5b61fc"];
+  if (T.anma || !/^(yilbasi|sinav)$/.test(t.id)) kok.classList.add("ozel-karsiz");   // hava.js: bu günlerde kar süsü çizilmez
 
-  /* tüm sitenin arka plan görseli (temaya özel; gorseller/arka/<id>.webp) */
-  const ARKA = { "sinav": "/gorseller/arka/sinav.webp?v=3" };
-  if (ARKA[t.id]) {
-    const st = document.createElement("style");
-    st.textContent = `html.ozel-arkali{background:var(--zemin)}html.ozel-arkali body{background:transparent!important}
-    .ozel-arka{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("${ARKA[t.id]}") center/cover no-repeat}
-    @media (max-width:700px){.ozel-arka{background-size:auto 100%}}
-    html[data-tema="koyu"] .ozel-arka{opacity:.14;filter:saturate(1.4)}`;
-    document.head.appendChild(st);
-    const a = document.createElement("div"); a.className = "ozel-arka"; a.setAttribute("aria-hidden", "true");
-    document.body.prepend(a); kok.classList.add("ozel-arkali");
-  }
+  /* ---------- Günün kendi paleti ----------
+     Her özel günün rengi, arka plan ışığı ve karşılama düzeni ayrıdır; açık ve koyu modda tema.js'in üreticisiyle uygulanır.
+     hue/doygunluk (s) → sayfa zemini; a: vurgu, d: düğme, i: ikinci renk, m: Menü düğmesi, n: alt menü,
+     h: karşılama kartı geçişi, t: görsele verilen renk tonu ve gücü, duzen: kartın telefondaki düzeni; sayfa arka planı ISIK tablosunda */
+  const C = (window.kcRenk && kcRenk.cizim) || null;
+  const GUN = !C ? {} : {
+    "cumhuriyet": { s: [356, 74], a: ["#b80f22", "#ff8d97"], d: ["#c8102e", "#fff", "#dd1f38", "#fff"], i: ["#c8102e", "#ffffff"], m: ["#ffffff", "#c8102e"], n: ["#8a0a1c", "#ffc9cf"],
+      h: "linear-gradient(180deg,#c8102e,#7d0717)", duzen: "tam" },
+    "10-kasim": { s: [220, 5], a: ["#2b2f38", "#d9dde6"], d: ["#23262e", "#fff", "#e6e8ee", "#14161b"], i: ["#5d636f", "#aeb4c0"], m: ["#e6e8ee", "#14161b"], n: ["#0c0e12", "#9aa0ac"],
+      h: "linear-gradient(180deg,#0b0d11,#14171d)", duzen: "anma" },
+    "deprem": { s: [30, 6], a: ["#3a332c", "#e2d8cc"], d: ["#332d27", "#fff", "#e8dfd4", "#1a1613"], i: ["#766a5d", "#c4b7a7"], m: ["#e8dfd4", "#1a1613"], n: ["#13100d", "#ab9f92"],
+      h: "linear-gradient(180deg,#100d0a,#1a1613)", duzen: "anma" },
+    "15-temmuz": { s: [222, 30], a: ["#1d2f5e", "#b9c8ee"], d: ["#1d2f5e", "#fff", "#c22a38", "#fff"], i: ["#b3121f", "#ff7f89"], m: ["#c22a38", "#fff"], n: ["#0a1430", "#a3b0d4"],
+      h: "linear-gradient(180deg,#0a1430,#14204a)", duzen: "ust", kenar: "duz" },
+    "ogretmenler": { s: [150, 26], a: ["#1f5b43", "#aee6cb"], d: ["#245c45", "#fff", "#b8e8d0", "#0f2e21"], i: ["#b9790c", "#ffd978"], m: ["#ffd978", "#1d4a37"], n: ["#173b2d", "#b4d3c4"],
+      h: "linear-gradient(180deg,#1d4a37,#245c45)", duzen: "tahta" },
+    "regaip": { s: [188, 42], a: ["#0a5f6c", "#86e0ea"], d: ["#0b6673", "#fff", "#f2cf7a", "#0a2d35"], i: ["#a8760c", "#f2cf7a"], m: ["#f2cf7a", "#0b3a44"], n: ["#062a33", "#93bfc7"],
+      h: "linear-gradient(180deg,#07323c,#0b4a57)", t: ["#0c7d8e", .5], duzen: "kandil", kemer: "160px 160px 18px 18px" },
+    "mirac": { s: [236, 52], a: ["#2c37b0", "#aeb8ff"], d: ["#2f3bbd", "#fff", "#aeb8ff", "#11164a"], i: ["#7c5cd6", "#d7c4ff"], m: ["#e9e4ff", "#232c8f"], n: ["#0d1145", "#a4abe0"],
+      h: "linear-gradient(180deg,#080b34,#1c2380)", t: ["#2836c9", .35], duzen: "tam", konum: "84% center" },
+    "berat": { s: [158, 38], a: ["#0b6248", "#8fe6c4"], d: ["#0c6b4f", "#fff", "#e9d08a", "#0a2f23"], i: ["#9a7412", "#e9d08a"], m: ["#e9d08a", "#0c3d2d"], n: ["#062b20", "#93c4b0"],
+      h: "linear-gradient(180deg,#06382a,#0c5a43)", t: ["#0b7c59", .5], duzen: "kandil", kemer: "26px", sekil: "polygon(50% 0,64% 9%,88% 12%,100% 30%,100% 100%,0 100%,0 30%,12% 12%,36% 9%)" },
+    "kadir": { s: [42, 48], a: ["#735100", "#ffdc8a"], d: ["#3a2b0c", "#ffdc8a", "#f3c65b", "#231803"], i: ["#a97a10", "#ffdc8a"], m: ["#f3c65b", "#231803"], n: ["#191106", "#c9b482"],
+      h: "linear-gradient(180deg,#120c04,#3a2a0a)", t: ["#a8781a", .55], duzen: "rz" },
+    "mevlid": { s: [344, 46], a: ["#98204a", "#ffb0c8"], d: ["#9c234d", "#fff", "#ffb0c8", "#430f22"], i: ["#a8760c", "#f2cf7a"], m: ["#f7c9d6", "#7a1839"], n: ["#3c0b1c", "#d9a8b8"],
+      h: "linear-gradient(180deg,#4c0f25,#7d1c3e)", t: ["#a8274f", .42], duzen: "kandil", kemer: "50%", madalyon: 1, konum: "84% center" },
+    "ramazan-giris": { s: [264, 48], a: ["#5a35b0", "#cdb9ff"], d: ["#5f39ba", "#fff", "#ffcf7a", "#2a1758"], i: ["#c07a12", "#ffcf7a"], m: ["#ffcf7a", "#2a1758"], n: ["#1c0f42", "#b5a4de"],
+      h: "linear-gradient(180deg,#160c38,#4a2a8f 70%,#a4508c)", t: ["#5b2fa8", .4], duzen: "rz" },
+    "ramazan": { s: [38, 58], a: ["#0f5c5c", "#ffd489"], d: ["#0f5c5c", "#fff", "#ffc561", "#0b2f30"], i: ["#c06f12", "#ffb95c"], m: ["#ffc561", "#0b3536"], n: ["#0b3536", "#a9c9c3"], zk: [178, 45],
+      h: "linear-gradient(180deg,#082c2d,#0f5152)", t: ["#0f6a68", .42], duzen: "rz" },
+    "ramazan-bayrami": { s: [318, 64], a: ["#a12384", "#ffb5ea"], d: ["#b02a90", "#fff", "#ffb5ea", "#4b1240"], i: ["#d9780a", "#ffd166"], m: ["#ffd166", "#7a1d63"], n: ["#4b1240", "#dfaed3"],
+      h: "linear-gradient(160deg,#7a3bd0,#c93a9e)", duzen: "ust", kenar: "fisto" },
+    "kurban": { s: [82, 34], a: ["#46611a", "#d3e6a2"], d: ["#4d6a1d", "#fff", "#f0b35a", "#2b2408"], i: ["#b04e24", "#ff9f73"], m: ["#f0b35a", "#2b3a14"], n: ["#2a3912", "#c0cda0"],
+      h: "linear-gradient(180deg,#3a4d17,#59752a)", t: ["#7a6a20", .2], duzen: "ust", kenar: "kilim" },
+    "23-nisan": { s: [203, 82], a: ["#0a64b5", "#8fd0ff"], d: ["#0b6cc4", "#fff", "#ffd23f", "#0b3766"], i: ["#e0491f", "#ff9a6b"], m: ["#ffd23f", "#0b4a8f"], n: ["#0b57a8", "#c4e2ff"],
+      h: "linear-gradient(180deg,#2b8fea,#7cc4fb)", duzen: "alt" },
+    "19-mayis": { s: [212, 18], a: ["#c01424", "#ff929b"], d: ["#cf1628", "#fff", "#e5273a", "#fff"], i: ["#1b3a63", "#cfe0f7"], m: ["#e5273a", "#fff"], n: ["#14253f", "#b2c1d8"],
+      h: "linear-gradient(115deg,#8d0c1a,#d81b2e)", duzen: "capraz" },
+    "30-agustos": { s: [30, 44], a: ["#8c2410", "#ffbd8f"], d: ["#97230f", "#fff", "#e8b23a", "#3a1206"], i: ["#a87410", "#e8b23a"], m: ["#e8b23a", "#4a1206"], n: ["#3a1008", "#d9b09c"],
+      h: "linear-gradient(180deg,#5e1408,#a5310f)", t: ["#a8541a", .25], duzen: "tam" },
+    "yilbasi": { s: [160, 26], a: ["#0f5a3c", "#a5ebc9"], d: ["#b81c2c", "#fff", "#d42a3c", "#fff"], i: ["#b81c2c", "#ff8b97"], m: ["#d42a3c", "#fff"], n: ["#0a2c20", "#a6cbbb"],
+      h: "linear-gradient(180deg,#1b1f6b 0,#0a2c20 52%,#0d3a2c)", duzen: "ust", kenar: "duz" },
+    "anneler": { s: [340, 78], a: ["#b8295f", "#ffb0cb"], d: ["#c2306b", "#fff", "#ffb0cb", "#551030"], i: ["#7846bd", "#d9c0ff"], m: ["#ffd3e1", "#a32057"], n: ["#5c1536", "#ebb4c8"],
+      h: "linear-gradient(160deg,#d6457f,#8f3fa8)", duzen: "ust", kenar: "dalga" },
+    "babalar": { s: [214, 30], a: ["#1f4a7a", "#aecdf2"], d: ["#1f4a7a", "#fff", "#e0a566", "#1c2638"], i: ["#96591d", "#e0a566"], m: ["#e0a566", "#14253b"], n: ["#14253b", "#a9b9cd"],
+      h: "linear-gradient(180deg,#14253b,#234a75)", duzen: "alt" }
+  };
+  /* Sayfa arka planı: gün başına ışıklar [x%, y%, en%, boy%, "r,g,b", açık güç, koyu güç]. Desen yok; anma günlerinde tek, soluk ışık. */
+  const ISIK = {
+    "cumhuriyet": [[50, -14, 135, 44, "214,20,40", .2, .5], [106, 106, 85, 36, "255,120,60", .16, .22], [20, 54, 80, 32, "255,255,255", .8, 0]],
+    "10-kasim": [[50, -16, 130, 42, "120,130,150", .12, .16]],
+    "deprem": [[50, -16, 130, 42, "190,170,140", .14, .13]],
+    "15-temmuz": [[-6, -8, 110, 46, "40,70,160", .18, .42], [106, 106, 80, 34, "194,42,56", .12, .28]],
+    "ogretmenler": [[-8, 0, 95, 46, "50,140,100", .22, .38], [106, 62, 80, 42, "255,217,120", .32, .15]],
+    "regaip": [[84, 6, 62, 30, "242,207,122", .34, .22], [-6, 62, 100, 50, "12,140,160", .22, .42]],
+    "mirac": [[86, -8, 85, 46, "124,110,255", .28, .46], [-4, 104, 110, 44, "47,59,189", .18, .42]],
+    "berat": [[50, 8, 82, 34, "233,208,138", .4, .2], [106, 92, 100, 46, "12,130,95", .22, .42]],
+    "kadir": [[50, -12, 125, 46, "243,198,91", .4, .34], [-4, 106, 95, 38, "160,110,20", .15, .28]],
+    "mevlid": [[12, 0, 80, 38, "242,207,122", .28, .16], [106, 48, 95, 52, "190,45,95", .2, .46]],
+    "ramazan-giris": [[50, 112, 140, 46, "210,110,170", .26, .42], [18, -10, 95, 42, "95,57,186", .2, .48]],
+    "ramazan": [[84, -2, 72, 34, "255,197,97", .38, .24], [-8, 62, 100, 54, "15,120,118", .22, .48]],
+    "ramazan-bayrami": [[-8, -4, 95, 46, "176,60,200", .2, .44], [106, 66, 90, 46, "255,170,70", .32, .2]],
+    "kurban": [[88, -6, 90, 38, "240,179,90", .38, .22], [-6, 84, 100, 50, "100,140,40", .22, .38]],
+    "23-nisan": [[50, -14, 140, 48, "43,143,234", .3, .5], [106, 106, 85, 34, "255,210,63", .36, .18], [-6, 66, 85, 36, "255,255,255", .85, 0]],
+    "19-mayis": [[-8, -6, 95, 46, "216,27,46", .16, .44], [106, 92, 95, 46, "40,80,140", .15, .38]],
+    "30-agustos": [[50, 112, 140, 46, "232,120,40", .28, .44], [-4, -8, 90, 40, "232,178,58", .28, .2]],
+    "yilbasi": [[18, -10, 105, 46, "20,120,80", .2, .5], [106, 100, 85, 38, "200,40,56", .14, .36], [92, -4, 52, 24, "255,214,130", .3, .15]],
+    "anneler": [[-4, -8, 100, 46, "255,150,190", .38, .3], [106, 72, 90, 48, "150,90,210", .18, .38]],
+    "babalar": [[92, -6, 90, 40, "224,165,102", .34, .22], [-8, 72, 100, 52, "40,90,150", .2, .46]]
+  };
+  const S = GUN[t.id];
+  if (S) {
+    const hs = (h, s, l) => `hsl(${h} ${Math.round(s)}% ${l}%)`, [H, D] = S.s, [KH, KD] = S.zk || S.s;
+    S.id = "oz-" + t.id; S.c = [S.a[0], S.i[1]];
+    S.z = [hs(H, D, 93), hs(H, D, 99), hs(H, D, 96), hs(H, D * .7, 83), hs(H, Math.min(60, D + 15), 9), hs(H, Math.min(20, D), 37)];
+    S.zk = [hs(KH, KD * .8, 4), hs(KH, KD * .7, 9), hs(KH, KD * .65, 13), hs(KH, KD * .6, 21), hs(KH, Math.min(40, KD), 96), hs(KH, Math.min(22, KD), 72)];
+    const isik = n => ISIK[t.id].filter(k => k[n]).map(k => [k[0], k[1], k[2], k[3], k[4], k[n]]);
+    S.bg = [{ z: [hs(H, D, 98), hs(H, D, 95.5), hs(H, D, 91)], i: isik(5) }, { z: [hs(KH, KD * .85, 8), hs(KH, KD * .8, 4.5), hs(KH, KD * .8, 3)], i: isik(6) }];
+    S.s = "";
+    if (window.kcRenk && kcRenk.ozel) kcRenk.ozel(S);
+    kok.classList.add("oz", "oz-" + S.duzen, "oz-" + t.id);
+  } else if (t.id === "sinav") kok.classList.add("oz", "oz-ust", "oz-sinav");   // sınav haftaları: öğrencinin kendi teması kalır
 
   const css = document.createElement("style");
   css.textContent = `
-  .ozel .afis{background:linear-gradient(180deg,${r[0]},${r[1]})!important}
-  .ozel .afis .ust-bilgi{z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.28)}
-  .ozel .afis .ozel-iller{display:block;margin-top:10px;font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.85);font-weight:600}
-  .ozel-anma .afis{box-shadow:var(--golge)}
+  .ozel-serit{position:relative;z-index:5;padding:10px 16px;text-align:center;color:#fff;font:700 13.5px/1.4 var(--font);background:${S ? S.h.replace("180deg", "90deg") : "var(--sahne)"}}
+  .ozel-serit span{font-weight:500;opacity:.9;margin-inline-start:6px}
   html.ozel-anma *,html.ozel-anma *::before,html.ozel-anma *::after{animation:none!important;transition:none!important}
-  .ozel-serit{position:relative;z-index:5;padding:9px 16px;text-align:center;color:#fff;font:700 13px/1.4 inherit;background:linear-gradient(90deg,${r[0]},${r[1]})}
-  .ozel-serit span{font-weight:500;opacity:.9;margin-left:6px}
   .ozel-sus{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
   .ozel-sus i{position:absolute;display:block}
-  .ozel-kar i{top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85;animation:oz-kar linear infinite}
-  .ozel-yildiz i{width:3px;height:3px;border-radius:50%;background:#ffe6a3;box-shadow:var(--golge);animation:oz-parla ease-in-out infinite}
-  .ozel-yagmur{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998}
-  .ozel-yagmur i{position:absolute;top:-20px;display:block;animation:oz-dus linear forwards}
-  .ozel-yagmur.kalp i{top:auto;bottom:-30px;font-style:normal;animation-name:oz-yuksel}
-  .ozel-sayfa-kar{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}
-  .ozel-sayfa-kar i{position:absolute;top:-12px;display:block;border-radius:50%;background:#fff;box-shadow:var(--golge);animation:oz-kar-sayfa linear infinite}
-  @keyframes oz-kar-sayfa{to{transform:translate(30px,105vh)}}
-  @keyframes oz-kar{to{transform:translate(20px,300px)}}
+  .ozel-yildiz i{width:3px;height:3px;border-radius:50%;background:#ffe6a3;animation:oz-parla ease-in-out infinite}
+  .ozel-kar i{top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:oz-kar linear infinite}
+  .ozel-yagmur{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}
+  .ozel-yagmur i{position:absolute;top:-30px;display:block;animation:oz-dus linear forwards}
+  .ozel-yagmur.cikar i{top:auto;bottom:-60px;animation-name:oz-yuksel}
+  @keyframes oz-kar{to{transform:translate(20px,340px)}}
   @keyframes oz-parla{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
-  @keyframes oz-dus{to{transform:translate(var(--x),110vh) rotate(720deg);opacity:.9}}
-  @keyframes oz-yuksel{0%{opacity:0}15%{opacity:.9}to{transform:translate(var(--x),-105vh) scale(1.2);opacity:0}}
-  @media (max-width:820px){
-    .ozel .afis::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,${r[0]} 0%,${r[0]}d9 40%,${r[0]}00 78%)}
-    .ozel .afis .ust-bilgi{max-width:60%}
-    .ozel .afis .ust-bilgi h1{font-size:21px}
+  @keyframes oz-dus{to{transform:translate(var(--x),112vh) rotate(var(--d,540deg));opacity:.9}}
+  @keyframes oz-yuksel{0%{opacity:0}12%{opacity:.95}to{transform:translate(var(--x),-115vh);opacity:.2}}
+
+  /* ortak iskelet: görsel, renk tonu (::after) ve yazı ayrı katman */
+  html.oz:not(.rz) body #ana>.afis{position:relative;display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:0;padding:0;border:0;overflow:hidden;background:${S ? S.h : "var(--gece)"}!important}
+  html.oz:not(.rz) body #ana>.afis img{position:relative;inset:auto;display:block;width:100%;max-width:none;height:200px;object-fit:cover;object-position:${S && S.konum || "right center"};z-index:0}
+  html.oz:not(.rz) body #ana>.afis::after{content:"";position:absolute;left:0;right:0;top:0;height:200px;z-index:1;pointer-events:none;background:${S && S.t ? S.t[0] : "transparent"};opacity:${S && S.t ? S.t[1] : 0};mix-blend-mode:color}
+  html.oz:not(.rz) body #ana>.afis::before{content:none}
+  html.oz:not(.rz) body #ana>.afis .ust-bilgi{position:relative;z-index:3;display:block;max-width:none;margin:0;padding:18px 20px 22px}
+  html.oz:not(.rz) body #ana>.afis .ust-bilgi small{padding:0;color:#ffffffd9;font:700 14px/1.35 var(--font)}
+  html.oz:not(.rz) body #ana>.afis .ust-bilgi h1{margin:5px 0 0;color:#fff;font:800 26px/1.14 var(--font-b);letter-spacing:-.03em;text-wrap:balance;white-space:normal}
+  html.oz:not(.rz) body #ana>.afis .ust-bilgi p{display:block;max-width:none;margin:9px 0 0;color:#ffffffde!important;font:500 14.5px/1.5 var(--font);text-wrap:pretty}
+   .oz-sayi{display:block;color:#fff;font:800 64px/.9 var(--font-b);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+
+  /* tam: görsel bütün kartı kaplar, yazı altta */
+  html.oz.oz-tam:not(.rz) body #ana>.afis{min-height:336px;justify-content:flex-end}
+  html.oz.oz-tam:not(.rz) body #ana>.afis img{position:absolute;inset:0;height:78%}
+  html.oz.oz-tam:not(.rz) body #ana>.afis::after{height:78%}
+  html.oz.oz-tam:not(.rz) body #ana>.afis .ust-bilgi{padding-top:120px;background:linear-gradient(180deg,transparent,var(--oz-alt) 48%)}
+  html.oz.oz-tam:not(.rz)  .oz-sayi{position:absolute;top:auto;bottom:100%;inset-inline-start:20px;margin-bottom:-104px;opacity:.96}
+
+  /* kandil: kemer ya da madalyon içinde görsel, ortalı yazı, altın çizgi */
+  html.oz.oz-kandil:not(.rz) body #ana>.afis{padding:16px 16px 0;text-align:center}
+  html.oz.oz-kandil:not(.rz) body #ana>.afis img,html.oz.oz-kandil:not(.rz) body #ana>.afis::after{width:${S && S.madalyon ? "206px" : "calc(100% - 32px)"};height:206px;margin-inline:auto;border-radius:${S && S.kemer || 0};${S && S.sekil ? "clip-path:" + S.sekil + ";" : ""}}
+  html.oz.oz-kandil:not(.rz) body #ana>.afis img{width:${S && S.madalyon ? "206px" : "100%"};${S && !S.sekil ? "box-shadow:0 0 0 1px #f2cf7a,0 0 0 6px transparent;outline:1px solid #f2cf7a55;outline-offset:5px;" : ""}}
+  html.oz.oz-kandil:not(.rz) body #ana>.afis::after{top:16px}
+  html.oz.oz-kandil:not(.rz) body #ana>.afis .ust-bilgi{padding:18px 8px 24px}
+  html.oz.oz-kandil:not(.rz) body #ana>.afis .ust-bilgi small{color:#f2cf7a}
+
+  /* ust: görsel üstte, alt kenarı günün biçiminde; yazı renkli panelde */
+  html.oz.oz-ust:not(.rz) body #ana>.afis img{height:216px}
+  html.oz.oz-ust:not(.rz) body #ana>.afis::after{height:216px}
+  html.oz.oz-ust:not(.rz) body #ana>.afis .ust-bilgi{padding-top:14px}
+  ${S && S.kenar === "fisto" ? `html.oz.oz.oz:not(.rz) body #ana>.afis img{-webkit-mask:radial-gradient(13px at 50% calc(100% - 13px),#000 98%,transparent) 0 0/26px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 13px) no-repeat;mask:radial-gradient(13px at 50% calc(100% - 13px),#000 98%,transparent) 0 0/26px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 13px) no-repeat}` : ""}
+  ${S && S.kenar === "dalga" ? `html.oz.oz.oz:not(.rz) body #ana>.afis img{border-radius:0 0 50% 50%/0 0 46px 46px}` : ""}
+  ${S && S.kenar === "duz" ? `html.oz.oz.oz:not(.rz) body #ana>.afis img{-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}` : ""}
+  ${S && S.kenar === "kilim" ? `html.oz.oz.oz:not(.rz) body #ana>.afis .ust-bilgi{padding-top:32px}html.oz.oz.oz:not(.rz) body #ana>.afis .ust-bilgi::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:conic-gradient(from 135deg at 50% 0,#b04e24 90deg,transparent 0) 0 0/20px 10px repeat-x,conic-gradient(from -45deg at 50% 100%,#f0b35a 90deg,transparent 0) 0 100%/20px 10px repeat-x,#fff3d8}` : ""}
+
+  /* alt: yazı üstte, sahne altta */
+  html.oz.oz-alt:not(.rz) body #ana>.afis img{order:2;height:220px;object-position:right bottom;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%);margin-top:-22px}
+  html.oz.oz-alt:not(.rz) body #ana>.afis::after{content:none}
+  html.oz.oz-alt:not(.rz) body #ana>.afis .ust-bilgi{padding-bottom:4px}
+
+  /* çapraz: görsel eğik kesimle yanda */
+  html.oz.oz-capraz:not(.rz) body #ana>.afis{min-height:286px;justify-content:center}
+  html.oz.oz-capraz:not(.rz) body #ana>.afis img{position:absolute;inset:0 0 0 auto;width:60%;height:100%;object-position:74% center;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
+  html.oz.oz-capraz:not(.rz) body #ana>.afis::after{inset:0 0 0 auto;width:60%;height:100%;opacity:1;mix-blend-mode:normal;background:#fff;clip-path:polygon(31% 0,34% 0,0 100%,-3% 100%)}
+  html.oz.oz-capraz:not(.rz) body #ana>.afis .ust-bilgi{max-width:53%;padding:20px 0 20px 20px}
+  html.oz.oz-capraz:not(.rz) body #ana>.afis .ust-bilgi p{max-width:70%;font-size:13.5px}
+  html.oz.oz-capraz:not(.rz) body #ana>.afis .ust-bilgi small{display:block;max-width:92%;font-size:13px}
+  html.oz.oz-capraz:not(.rz) body #ana>.afis .ust-bilgi h1{font-size:23px}
+  html.oz.oz-capraz:not(.rz)  .oz-sayi{font-size:46px;margin-bottom:12px}
+  html[dir="rtl"].oz.oz-capraz:not(.rz) body #ana>.afis img{transform:scaleX(-1);inset:0 auto 0 0}
+  html[dir="rtl"].oz.oz-capraz:not(.rz) body #ana>.afis::after{transform:scaleX(-1);inset:0 auto 0 0}
+  html[dir="rtl"].oz.oz-capraz:not(.rz) body #ana>.afis .ust-bilgi{padding:20px 20px 20px 0}
+
+  /* tahta: ders tahtası, tebeşir çerçeve */
+  html.oz.oz-tahta:not(.rz) body #ana>.afis{padding:12px;border:7px solid #a8713a;border-radius:20px}
+  html.oz.oz-tahta:not(.rz) body #ana>.afis img{height:190px;border-radius:9px}
+  html.oz.oz-tahta:not(.rz) body #ana>.afis::after{content:none}
+  html.oz.oz-tahta:not(.rz) body #ana>.afis .ust-bilgi{padding:16px 8px 8px}
+  html.oz.oz-tahta:not(.rz) body #ana>.afis .ust-bilgi small{color:#ffe08a}
+  html.oz.oz-tahta:not(.rz) body #ana>.afis .ust-bilgi h1{padding-bottom:10px;border-bottom:2px dashed #ffffff66}
+
+  /* anma: sade, ortalı, hareketsiz */
+  html.oz.oz-anma:not(.rz) body #ana>.afis{text-align:center}
+  html.oz.oz-anma:not(.rz) body #ana>.afis img{height:176px;object-position:78% center;opacity:.9;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+  html.oz.oz-anma:not(.rz) body #ana>.afis::after{content:none}
+  html.oz.oz-anma:not(.rz) body #ana>.afis .ust-bilgi{padding:0 24px 30px}
+  html.oz.oz-anma:not(.rz)  .oz-sayi{margin-bottom:16px;font-weight:500;font-size:46px;letter-spacing:.02em}
+  html.oz.oz-anma:not(.rz) body #ana>.afis .ust-bilgi h1{font-weight:700;font-size:23px;letter-spacing:-.015em}
+  .ozel-iller{display:block;margin-top:14px;padding-top:14px;border-top:1px solid #ffffff2e;font-size:13px;line-height:1.7;color:#ffffffb8}
+
+
+  html.oz.oz-yilbasi:not(.rz) body #ana>.afis .ust-bilgi{padding:0 20px 62px}
+  html.oz.oz-yilbasi:not(.rz) .oz-sayi{margin:0 0 12px;color:#ffe08a;font-size:44px}
+  html.oz.oz-mirac:not(.rz) body #ana>.afis{min-height:376px}
+  html.oz.oz-mirac:not(.rz) body #ana>.afis img,html.oz.oz-mirac:not(.rz) body #ana>.afis::after{height:262px}
+  html.oz.oz-mirac:not(.rz) body #ana>.afis .ust-bilgi{padding-top:64px;background:linear-gradient(180deg,transparent,var(--oz-alt) 42%)}
+  html.oz.oz-sinav:not(.rz) body #ana>.afis .ust-bilgi{padding-bottom:62px}
+
+  @media (min-width:821px){
+    html.oz.oz.oz.oz:not(.rz) body #ana>.afis{min-height:340px;padding:0;border-radius:var(--r-4);justify-content:center;text-align:start}
+    html.oz.oz.oz.oz:not(.rz) body #ana>.afis img,html.oz.oz.oz.oz:not(.rz) body #ana>.afis::after{position:absolute;inset:0 0 0 auto;width:66%;height:100%;margin:0;border-radius:0;clip-path:none;box-shadow:none;outline:0;object-position:right center;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+    html.oz.oz.oz.oz-capraz:not(.rz) body #ana>.afis::after{content:none}
+    html.oz.oz.oz.oz:not(.rz) body #ana>.afis .ust-bilgi{max-width:520px;padding:44px 52px;background:none}
+    html.oz.oz.oz.oz:not(.rz) body #ana>.afis .ust-bilgi::before{content:none}
+    html.oz.oz.oz.oz:not(.rz) body #ana>.afis .ust-bilgi h1{font-size:42px;border:0;padding:0}
+    html.oz.oz.oz.oz:not(.rz) body #ana>.afis .ust-bilgi small,html.oz.oz.oz.oz:not(.rz) body #ana>.afis .ust-bilgi p{max-width:none}
+    html.oz.oz.oz.oz:not(.rz) body #ana>.afis .ust-bilgi p{font-size:17px}
+    html.oz.oz.oz.oz:not(.rz) body .oz-sayi{position:static;margin:0 0 14px;font-size:88px}
+    html.oz.oz.oz.oz-anma:not(.rz) body .oz-sayi{font-size:64px}
+    html[dir="rtl"].oz.oz.oz.oz:not(.rz) body #ana>.afis img,html[dir="rtl"].oz.oz.oz.oz:not(.rz) body #ana>.afis::after{inset:0 auto 0 0;transform:scaleX(-1)}
   }
-  @media (prefers-reduced-motion:reduce){.ozel-sus,.ozel-yagmur,.ozel-sayfa-kar{display:none}}`;
+  @media (prefers-reduced-motion:reduce){.ozel-sus,.ozel-yagmur{display:none}}`;
   document.head.appendChild(css);
+  if (S) kok.style.setProperty("--oz-alt", (S.h.match(/#[0-9a-f]{6}/gi) || ["#111"]).slice(-1)[0]);
+
+  /* büyük sayı: yıl dönümü, saat ya da geri sayım (yalnızca anlamı olan günlerde) */
+  const SAYI = { "cumhuriyet": y => y - 1923, "30-agustos": y => y - 1922, "19-mayis": () => "1919", "10-kasim": () => "09.05", "deprem": () => "04.17" };
 
   const afis = document.querySelector(".afis");
   if (afis) {
@@ -207,6 +352,14 @@
     const k = afis.querySelector("#tarih"), h = afis.querySelector("#selam"), p = afis.querySelector(".ust-bilgi p");
     if (k) k.textContent = etiket;
     if (h) h.textContent = baslik;
+    const sayi = SAYI[t.id] && a.durum === "ana" ? SAYI[t.id](a.y) : (t.id === "yilbasi" && a.durum === "once" && a.kalan === 1 ? "--:--:--" : "");
+    if (sayi && k) {
+      const e = document.createElement("b"); e.className = "oz-sayi"; e.setAttribute("data-ceviri-yok", ""); e.textContent = sayi; k.parentNode.insertBefore(e, k);
+      if (sayi === "--:--:--") {   // yılın son günü: gece yarısına geri sayım (Türkiye saati)
+        const say = () => { const s = 86400 - Math.floor((Date.now() + 3 * 3600e3) / 1000) % 86400; e.textContent = [s / 3600, s % 3600 / 60, s % 60].map(x => String(Math.floor(x)).padStart(2, "0")).join(":"); };
+        say(); setInterval(say, 1000);
+      }
+    }
     if (p) { p.textContent = alt; if (T.iller) { const s = document.createElement("span"); s.className = "ozel-iller"; s.textContent = T.iller; p.appendChild(s); } }
   } else if (document.body) {
     const s = document.createElement("div"); s.className = "ozel-serit";
@@ -240,11 +393,10 @@
     const toplam = fark(BAS, SON) + 1;
 
     kok.classList.add("rz");
-    kok.style.setProperty("--zemin", "#f5f0e4");
     const st = document.createElement("style");
     st.textContent = `
-    html.rz body{background-color:#f5f0e4}
     .rz .afis .ust-bilgi h1{font-size:24px}
+    html.rz body #ana>.afis::after{content:"";display:block;order:2;position:absolute;inset:0;width:auto;height:auto;z-index:1;pointer-events:none;background:${S && S.t ? S.t[0] : "transparent"};opacity:${S && S.t ? S.t[1] : 0};mix-blend-mode:color}
     .rz-kutu{margin-top:10px;color:#fff}
     .rz-kutu .rz-et{font-size:13px;font-weight:700;color:#f6d77e;}
     .rz-kutu .rz-sayac{font:700 40px/1.05 var(--font);color:#ffe08a;text-shadow:0 2px 18px rgba(246,196,83,.45);font-variant-numeric:tabular-nums}
@@ -259,28 +411,28 @@
     .rz-not{font-size:11px;color:rgba(255,255,255,.6);margin-top:6px}.rz-not:empty{display:none}
     .rz-dlg{border:0;border-radius:var(--r-3);padding:0;max-width:440px;width:calc(100% - 32px);box-shadow:var(--golge)}
     .rz-dlg::backdrop{background:rgba(14,18,60,.55)}
-    .rz-dlg header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:linear-gradient(120deg,#1a1f5c,#3a2a8c);color:#fff}
+    .rz-dlg header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--gece);color:#fff}
     .rz-dlg header b{font-size:17px}.rz-dlg header small{display:block;color:#f6d77e;font-weight:600;font-size:12px}
     .rz-dlg header button{border:0;background:rgba(255,255,255,.15);color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
     .rz-dlg .rz-tablo{max-height:60vh;overflow:auto}
     .rz-dlg table{width:100%;border-collapse:collapse;font-size:14px}
-    .rz-dlg th,.rz-dlg td{padding:9px 14px;text-align:left;border-bottom:1px solid #eee7d6}
-    .rz-dlg th{position:sticky;top:0;background:#faf6ec;font-size:12px;color:#8a7a52}
-    .rz-dlg tr.bugun td{background:#fff3cf;font-weight:700}
+    .rz-dlg th,.rz-dlg td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--cizgi)}
+    .rz-dlg th{position:sticky;top:0;background:var(--kart-2);font-size:13px;color:var(--soluk)}
+    .rz-dlg tr.bugun td{background:var(--mavi-acik);color:var(--mavi);font-weight:700}
     .rz-sus{position:absolute;top:0;left:0;right:0;height:110px;pointer-events:none;z-index:1;overflow:hidden}
     .rz-sus .s{position:absolute;top:0;transform-origin:50% 0;animation:rz-salla 4s ease-in-out infinite}
     .rz-sus .s::before{content:"";position:absolute;left:50%;top:0;width:1px;height:var(--ip);background:linear-gradient(#c8941c,#e9c766)}
     .rz-sus svg{position:absolute;left:50%;top:var(--ip);transform:translateX(-50%);filter:drop-shadow(0 4px 6px rgba(120,80,0,.25))}
     @keyframes rz-salla{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
     @media (max-width:820px){
-      .rz .afis{display:flex;flex-direction:column;align-items:stretch;padding:0;min-height:0;background:linear-gradient(180deg,#1b1d63,#2a2280)!important}
+      .rz .afis{display:flex;flex-direction:column;align-items:stretch;padding:0;min-height:0;background:${S ? S.h : "linear-gradient(180deg,#1b1d63,#2a2280)"}!important}
       .rz .afis .ust-bilgi{display:contents}
-      .rz .afis::before{content:"";position:absolute;left:0;right:0;top:0;height:100px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(16,18,70,.8),rgba(16,18,70,0))}
+      .rz .afis::before{content:"";position:absolute;left:0;right:0;top:0;height:100px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0))}
       .rz .afis #tarih{position:absolute;top:16px;left:18px;right:18px;z-index:2}
       .rz .afis #selam{position:absolute;top:36px;left:18px;right:18px;margin:0;z-index:2}
       .rz .afis img{order:1}
       .rz .afis .rz-kutu{order:4;margin:-30px 0 0;padding:0 18px 18px;position:relative;z-index:2}
-      .rz .afis::after{display:none}
+      html.rz body #ana>.afis::after{opacity:${S && S.t ? .4 : 0}}
       .rz .afis img{position:relative;display:block;width:100%;height:170px;object-fit:cover;object-position:78% 40%;
         height:210px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
       .rz .afis .ust-bilgi h1{font-size:22px}
@@ -387,27 +539,18 @@
     }
     afis.insertBefore(k, afis.querySelector(".ust-bilgi"));
   }
-  if (T.sus === "kar") {
-    const k = document.createElement("div"); k.className = "ozel-sayfa-kar";
-    for (let i = 0; i < 22; i++) {
-      const e = document.createElement("i"), b = rnd(3, 7);
-      e.style.left = rnd(0, 100) + "vw"; e.style.width = e.style.height = b + "px"; e.style.opacity = rnd(.35, .8);
-      e.style.animationDuration = rnd(9, 18) + "s"; e.style.animationDelay = -rnd(0, 18) + "s";
-      k.appendChild(e);
-    }
-    document.body.appendChild(k);
-  }
-  if (T.sus === "konfeti" || T.sus === "kalp") {
+  if (/^(konfeti|yaprak|balon)$/.test(T.sus)) {
     const anahtar = "kc-sus-" + t.id + "-" + tarih, depo = onizleme ? sessionStorage : localStorage;
     try { if (depo.getItem(anahtar)) return; depo.setItem(anahtar, "1"); } catch (e) { return; }
-    const y = document.createElement("div"); y.className = "ozel-yagmur" + (T.sus === "kalp" ? " kalp" : "");
-    const renkler = T.renkler || ["#f06292", "#e91e63", "#ff8a80"];
-    for (let i = 0; i < (T.sus === "kalp" ? 14 : 26); i++) {
-      const e = document.createElement("i");
-      e.style.left = rnd(0, 100) + "vw"; e.style.setProperty("--x", rnd(-60, 60) + "px");
-      e.style.animationDuration = rnd(3.5, 6.5) + "s"; e.style.animationDelay = rnd(0, 1.8) + "s";
-      if (T.sus === "kalp") { e.textContent = "♥"; e.style.color = renkler[i % renkler.length]; e.style.fontSize = rnd(14, 26) + "px"; }
-      else { e.style.width = rnd(6, 10) + "px"; e.style.height = rnd(10, 16) + "px"; e.style.background = renkler[i % renkler.length]; e.style.borderRadius = "2px"; }
+    const balon = T.sus === "balon", yaprak = T.sus === "yaprak";
+    const y = document.createElement("div"); y.className = "ozel-yagmur" + (balon ? " cikar" : ""); y.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < (balon ? 9 : yaprak ? 16 : 24); i++) {
+      const e = document.createElement("i"), rk = T.renkler[i % T.renkler.length], b = balon ? rnd(24, 38) : yaprak ? rnd(10, 17) : rnd(5, 9);
+      e.style.left = rnd(2, 96) + "vw"; e.style.setProperty("--x", rnd(-60, 60) + "px");
+      e.style.animationDuration = (balon ? rnd(6, 9) : rnd(3.5, 6.5)) + "s"; e.style.animationDelay = rnd(0, 1.8) + "s";
+      e.style.width = b + "px"; e.style.height = b * (balon ? 1.22 : yaprak ? .8 : 1.6) + "px"; e.style.background = rk;
+      e.style.borderRadius = balon ? "50% 50% 48% 48%/56% 56% 44% 44%" : yaprak ? "80% 0 80% 20%" : "2px";
+      if (balon) e.innerHTML = '<u style="position:absolute;left:50%;top:100%;width:1px;height:26px;background:rgba(120,120,140,.6)"></u>';
       y.appendChild(e);
     }
     document.body.appendChild(y);

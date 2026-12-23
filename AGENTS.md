@@ -49,10 +49,16 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `yorum.js` | Yorumlar, menü puanları ve beğeniler (Firestore) |
 | `skor.js`, `workers/kc-skor.js` | Ana sayfadaki maç skorları. `skor.js` sayfada gösterir; `workers/kc-skor.js` Cloudflare Worker'ın kopyasıdır (API-Football'dan veri çeker, anahtar Cloudflare gizli değişkeninde). Worker depodan otomatik yüklenmez, Cloudflare panelinden elle yayınlanır |
 | `ayarlar.js`, `program.js`, `vize.js` | Ayarlar (bölüm/sınıf), ders ve vize programı |
-| `ses.js`, `bildirim.js`, `duyuru.js` | Ses efektleri, bildirimler, duyurular |
+| `ses.js`, `bildirim.js`, `duyuru.js` | Ses efektleri (hepsi kodla üretilir, kayıt yok), tek bildirim çubuğu (`kcBildirim(mesaj, tur, {dugme, tikla})`), duyurular |
+| `ders-adi.js`, `sayfa.css` | Ders programındaki kısaltmaların açık adları; bilgi sayfalarının (İletişim, Gizlilik, Hakkımızda…) ortak düzeni |
 | `ozelgun.js`, `gorseller/ozel/`, `vakitler.json` | Özel gün temaları (`?tarih=YYYY-AA-GG` önizleme, `?tarih=kapat` çıkış), özel gün görselleri, Ramazan sayaçları için namaz vakitleri. Bkz. ARAYUZ-PLANI.md Ek 8 |
 | `.github/scripts/unievi_guncelle.py`, `.github/workflows/unievi.yml` | Üniversite Evi menüsünü otomatik okuma. unievi.firat.edu.tr yurt dışını engellediği için site sahibinin bilgisayarındaki self-hosted runner'da (`runs-on: [self-hosted, Windows, turkiye]`) çalışır. **Başka hiçbir iş akışı self-hosted runner kullanmaz; `pull_request` ile tetiklenen iş akışlarında asla kullanılmaz** (depo herkese açık). Testleri `.github/scripts/test/` |
 | `istekler/` | Site sahibinin isteklerinin kendi yazdığı tam metinleri. İlgili göreve başlamadan önce okunur |
+| `arayuz.css` | Ortak arayüz parçaları (başlık, kart, liste, bölmeli seçim, düğme, alan). Yeni ekran bunlarla kurulur; yeni renk/gölge uydurulmaz |
+| `secim.js` | Yurt, bölüm, sınıf seçimi ve onay pencereleri (`KC_SECIM`); tarayıcının select/prompt/confirm kutuları yerine kullanılır |
+| `notlar.js`, `araclar.js`, `menu-gun.js`, `takvim-izgara.js` | Notlar listesi ve arama · Araçlar · gelecek günlerin menüsü · takvim |
+| `dil.js`, `dil-ek.js`, `testler/ceviri.test.mjs` | Tek çeviri sistemi. Yeni metin dört dilde birlikte `dil-ek.js`'e eklenir; yayından önce `node testler/ceviri.test.mjs` "temiz" vermelidir |
+| `rehber/` | Öğrenci Rehberi; `haber_uret.py` üretir, elle düzenlenmez |
 | `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Haber ekleme tarifi `GEMINI.md`'de |
 | `askeri-yemek-*/` | Askerî öğrencilere özel bağlantılı yemek listesi (sitemap'te yok) |
 | `hesap-silme/`, `iletisim.html`, `kullanim-kosullari.html` | Hesap ve veri silme (Google Play şartı), iletişim, kullanım koşulları |

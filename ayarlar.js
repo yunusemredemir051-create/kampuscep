@@ -15,7 +15,7 @@
   const gecerliAv = a => AVATARLAR.includes(a) ? a : "";
   const avatarHtml = a => String(a).startsWith("img:") ? `<img src="/gorseller/avatar/${String(a).slice(4)}.webp" alt="" loading="lazy">` : a;
   const DIL_ADLARI = { tr: "Türkçe", en: "English", ku: "Kurdî", ar: "العربية" };
-  const GORUNUMLER = { profil: "Profil", gorunum: "Görünüm", dil: "Dil", sss: "Sıkça Sorulan Sorular", iletisim: "İletişim" };
+  const GORUNUMLER = { profil: "Profil", gorunum: "Görünüm", dil: "Dil", sss: "Sıkça Sorulan Sorular", iletisim: "Bize ulaş" };
 
   function anaGoster() {
     const ana = document.getElementById("ayar-ana"), alt = document.getElementById("ayar-alt");
@@ -43,13 +43,9 @@
     const kAv = document.getElementById("ayar-kart-avatar"), kAd = document.getElementById("ayar-kart-ad"), kAlt = document.getElementById("ayar-kart-alt");
     if (kAv) kAv.innerHTML = av ? avatarHtml(av) : (ad ? `<span class="av-harf">${ad.trim().charAt(0).toLocaleUpperCase("tr")}</span>` : BOS_AV);
     if (kAd) kAd.textContent = ad || "Profilini oluştur";
-    if (kAlt) kAlt.textContent = ad ? (yurtAd || "Yurt seçilmedi") : "Adını, yurdunu ve avatarını seç";
-    const et = document.getElementById("ayar-kart-etiketler");
-    if (et) et.textContent = ad ? [bolum, bolum && localStorage.getItem("kc-sinif") ? localStorage.getItem("kc-sinif") + ". sınıf" : ""].filter(Boolean).join(" · ") : "";
-    if (false) {
-      const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-      et.innerHTML = [yurtAd && "🏠 " + yurtAd, bolum && "🎓 " + bolum, (bolum && localStorage.getItem("kc-sinif")) && "📚 " + localStorage.getItem("kc-sinif") + ". sınıf"].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
-    }
+    if (kAlt) kAlt.textContent = ad ? (yurtAd || "Adını ve avatarını değiştir") : "Adını ve avatarını seç";
+    satirYaz();
+    const et = null;
     const dilAlt = document.getElementById("ayar-alt-dil");
     const dil = (window.DIL && window.DIL.aktif()) || localStorage.getItem("kc-dil") || "tr";
     if (dilAlt) dilAlt.textContent = DIL_ADLARI[dil] || "Türkçe";
@@ -85,7 +81,7 @@
     else if (b === "Diş Hekimliği" || b === "Eczacılık" || b === "Veteriner") n = 5;
     else if (/MYO/.test(fak)) n = 2;
     const cur = secili !== undefined ? String(secili) : sel.value;
-    let h = '<option value="">Sınıf seç</option>';
+    let h = '<option value="">Seçilmedi</option>';
     for (let i = 1; i <= n; i++) h += `<option value="${i}">${i}. sınıf</option>`;
     sel.innerHTML = h;
     sel.value = +cur >= 1 && +cur <= n ? cur : "";
@@ -99,40 +95,38 @@
     if (b) b.classList.toggle("bos", !v);
     sinifSecenekleri();
   }
-  function bolumSheetKur() {
-    const perde = document.getElementById("bolum-sheet"), liste = document.getElementById("bolum-liste"), ara = document.getElementById("bolum-ara");
-    const btn = document.getElementById("ayar-bolum-btn"), kapat = document.getElementById("bolum-sheet-kapat"), hid = document.getElementById("ayar-bolum");
-    if (!perde || !btn || !hid) return;
-    const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const kucuk = t => t.toLocaleLowerCase("tr");
-    function ciz() {
-      const q = kucuk(ara.value.trim()), sec = hid.value;
-      let h = "";
-      for (const [fak, ler] of bolumListesi()) {
-        const f = ler.filter(x => !q || kucuk(x).includes(q) || kucuk(fak).includes(q));
-        if (!f.length) continue;
-        h += `<div class="sheet-fak">${esc(fak)}</div>` + f.map(x => `<button type="button" class="sheet-oge ${x === sec ? "aktif" : ""}" data-b="${esc(x)}"><span>${esc(x)}</span><b class="ayar-tik">✓</b></button>`).join("");
-      }
-      const ozel = ara.value.trim();
-      h += `<div class="sheet-fak">Listede yok mu?</div>` + (ozel
-        ? `<button type="button" class="sheet-oge" data-b="${esc(ozel)}"><span>“${esc(ozel)}” olarak ekle</span></button>`
-        : `<div class="sheet-bos">Bölümünü yukarıya yazıp ekleyebilirsin.</div>`);
-      if (sec) h += `<button type="button" class="sheet-oge" data-b=""><span>Seçimi temizle</span></button>`;
-      liste.innerHTML = h;
-    }
-    const ac = () => { perde.hidden = false; ara.value = ""; ciz(); document.body.style.overflow = "hidden"; };
-    const kapa = () => { perde.hidden = true; document.body.style.overflow = ""; };
-    btn.onclick = ac; kapat.onclick = kapa;
-    perde.addEventListener("click", e => { if (e.target === perde) kapa(); });
-    ara.oninput = ciz;
-    liste.onclick = e => {
-      const o = e.target.closest(".sheet-oge"); if (!o) return;
-      hid.value = o.dataset.b; bolumMetinGuncelle(); kapa();
-    };
+  /* Bölüm, sınıf ve yurt seçimi: üçü de ortak seçim ekranını (secim.js) kullanır */
+  function bolumSec(secili, sec) {
+    KC_SECIM.ac({ baslik: "Bölümünü seç", ara: "Bölüm ara", ekle: true, secili, sec,
+      gruplar: bolumListesi().map(f => ({ ad: f[0], ogeler: f[1].map(b => ({ d: b, ad: b })) })) });
+  }
+  const yurtGorsel = v => v === "ev" ? "" : "gorseller/yurtlar/k/" + v + ".webp";
+  function secimleriKur() {
+    const btn = document.getElementById("ayar-bolum-btn"), hid = document.getElementById("ayar-bolum");
+    if (!btn || !hid || !window.KC_SECIM) return;
+    btn.onclick = () => bolumSec(hid.value, d => { hid.value = d; bolumMetinGuncelle(); });
+    const $ = id => document.getElementById(id);
+    KC_SECIM.bagla($("ayar-yurt"), { baslik: "Yurdunu seç", gorsel: yurtGorsel });
+    KC_SECIM.bagla($("ayar-sinif"), { baslik: "Sınıfını seç" });
+    KC_SECIM.bagla($("ayar-ogretim"), { baslik: "Öğretim türü" });
+    KC_SECIM.bagla($("ayar-sube"), { baslik: "Şube" });
+    /* Ayarlar ana ekranından tek dokunuşla değiştirme: seçilen hemen kaydedilir */
+    const kaydetSessiz = () => { kaydetProfil(true); };
+    $("ay-bolum").onclick = () => bolumSec(hid.value, d => { hid.value = d; bolumMetinGuncelle(); kaydetSessiz(); });
+    [["ay-sinif", "ayar-sinif"], ["ay-yurt", "ayar-yurt"]].forEach(x => { $(x[0]).onclick = () => { bekle = true; $(x[1]).nextElementSibling.click(); }; $(x[1]).addEventListener("change", () => { if (bekle) { bekle = false; kaydetSessiz(); } }); });
+    document.querySelectorAll("[data-ayar-ac]").forEach(b => b.addEventListener("click", () => { bekle = false; }));
+  }
+  let bekle = false;
+  function satirYaz() {
+    const y = (id, v) => { const e = document.getElementById(id); if (e) { e.textContent = v || "Seçilmedi"; e.classList.toggle("bos", !v); } };
+    const o = localStorage.getItem("kc-yurt") || "", s = document.getElementById("ayar-yurt"), b = localStorage.getItem("kc-birim") || "";
+    y("ay-bolum-d", b); y("ay-sinif-d", b && localStorage.getItem("kc-sinif") ? localStorage.getItem("kc-sinif") + ". sınıf" : "");
+    y("ay-yurt-d", o === "ev" ? "Yurtta kalmıyorum" : o && s ? ([...s.options].find(x => x.value === o) || {}).textContent : "");
+    y("ay-gorunum-d", { acik: "Açık", koyu: "Koyu", sistem: "Otomatik" }[localStorage.getItem("kc-tema") || "koyu"]);
   }
 
   function baslat() {
-    bolumSheetKur();
+    secimleriKur();
     yukleProfil();
     baglaOlaylar();
   }
@@ -158,36 +152,39 @@
     if (sbS) sbS.value = ["1", "2"].includes(localStorage.getItem("kc-sube")) ? localStorage.getItem("kc-sube") : "0";
     bolumMetinGuncelle();
 
-    // Avatar listesi (cinsiyete göre gruplu)
+    /* Avatar: profilde yalnızca seçili olan ve "Değiştir" düğmesi durur; liste ayrı ekranda açılır */
     if (avatarGrid) {
       const GRUP = { e: "Erkek", k: "Kadın" };
       const grupOf = a => (AVATAR_BILGI[String(a).slice(4)] || ["", "e"])[1];
-      let secili = kayitliAvatar;
-      let grup = secili ? grupOf(secili) : "e";
-      avatarGrid.dataset.secili = secili;
-      avatarGrid.className = "av-kutu";
-      avatarGrid.innerHTML = `
-        <div class="av-onizleme"><button type="button" class="av-buyuk" id="av-buyuk" aria-label="Büyüt"></button>
-          <div class="av-yazi"><b id="av-ad"></b><small id="av-alt"></small></div></div>
-        <div class="av-segment" role="tablist"></div><div class="av-izgara"></div>`;
-      const seg = avatarGrid.querySelector(".av-segment"), izg = avatarGrid.querySelector(".av-izgara"), buy = avatarGrid.querySelector("#av-buyuk");
+      const $ = id => document.getElementById(id), ekran = $("av-ekran");
+      let secili = kayitliAvatar, gecici = secili, grup = secili ? grupOf(secili) : "e";
+      const profilCiz = () => {
+        avatarGrid.dataset.secili = secili;
+        $("pf-av").innerHTML = secili ? avatarHtml(secili) : BOS_AV;
+        $("pf-av-ad").textContent = secili ? avatarAd(secili) : "Henüz seçilmedi";
+        $("pf-av-sec").textContent = secili ? "Değiştir" : "Avatar seç";
+      };
       const ciz = () => {
-        buy.innerHTML = secili ? avatarHtml(secili) : BOS_AV; avatarGrid.querySelector("#av-ad").textContent = secili ? avatarAd(secili) : "Avatar seçilmedi";
-        avatarGrid.querySelector("#av-alt").textContent = secili ? "Seçtiğin avatar · büyütmek için dokun" : "Aşağıdan bir avatar seç (isteğe bağlı)";
-        seg.innerHTML = Object.keys(GRUP).filter(g => AVATARLAR.some(a => grupOf(a) === g)).map(g => `<button type="button" data-g="${g}" class="${g === grup ? "aktif" : ""}">${GRUP[g]} <i>${AVATARLAR.filter(a => grupOf(a) === g).length}</i></button>`).join("");
-        izg.innerHTML = AVATARLAR.filter(a => grupOf(a) === grup).map(a => `<button type="button" class="ayar-avatar-btn ${a === secili ? "secili" : ""}" data-avatar="${a}" aria-label="${avatarAd(a)}"><span class="av-daire">${avatarHtml(a)}</span><span class="av-ad">${avatarAd(a)}</span></button>`).join("");
+        avatarGrid.innerHTML = `<div class="av-segment" role="group" aria-label="Avatar grubu">${Object.keys(GRUP).map(g => `<button type="button" data-g="${g}" aria-pressed="${g === grup}" class="${g === grup ? "aktif" : ""}">${GRUP[g]}</button>`).join("")}</div>
+          <div class="av-izgara">${AVATARLAR.filter(a => grupOf(a) === grup).map(a => `<button type="button" class="ayar-avatar-btn ${a === gecici ? "secili" : ""}" data-avatar="${a}" aria-pressed="${a === gecici}" aria-label="${avatarAd(a)}"><span class="av-daire">${avatarHtml(a)}</span><span class="av-ad">${avatarAd(a)}</span></button>`).join("")}</div>`;
+        $("av-tamam").disabled = !gecici; $("av-kaldir").hidden = !secili;
       };
-      seg.onclick = ev => { const b = ev.target.closest("button[data-g]"); if (b) { grup = b.dataset.g; ciz(); } };
-      izg.onclick = ev => { const b = ev.target.closest(".ayar-avatar-btn"); if (!b) return; secili = secili === b.dataset.avatar ? "" : b.dataset.avatar; avatarGrid.dataset.secili = secili; ciz(); try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} };
-      buy.onclick = () => {
-        if (!secili) return;
-        const o = document.createElement("div");
-        o.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(10,14,30,.82);display:grid;place-items:center;";
-        o.innerHTML = `<div style="width:min(78vw,320px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#eef1fb;box-shadow:0 0 0 6px #fff, var(--golge)">${avatarHtml(secili).replace("<img ", '<img style="width:100%;height:100%;object-fit:cover" ')}</div>`;
-        o.onclick = () => o.remove();
-        document.body.appendChild(o);
+      const kapat = () => { ekran.hidden = true; document.body.style.overflow = ""; $("pf-av-sec").focus({ preventScroll: true }); };
+      const ac = () => { gecici = secili; ciz(); ekran.hidden = false; document.body.style.overflow = "hidden"; const s = avatarGrid.querySelector(".secili"); if (s) s.scrollIntoView({ block: "center" }); $("av-kapat").focus({ preventScroll: true }); };
+      avatarGrid.onclick = ev => {
+        const g = ev.target.closest("[data-g]"), b = ev.target.closest(".ayar-avatar-btn");
+        if (g) { grup = g.dataset.g; ciz(); avatarGrid.scrollTop = 0; }
+        else if (b) {
+          gecici = b.dataset.avatar;
+          avatarGrid.querySelectorAll(".ayar-avatar-btn").forEach(x => { const on = x === b; x.classList.toggle("secili", on); x.setAttribute("aria-pressed", on); });
+          $("av-tamam").disabled = false; if (window.KC_SES) KC_SES.titret(8);
+        }
       };
-      ciz();
+      $("pf-av-sec").onclick = ac; $("pf-av").onclick = ac; $("av-kapat").onclick = kapat;
+      ekran.onclick = ev => { if (ev.target === ekran) kapat(); };
+      $("av-tamam").onclick = () => { secili = gecici; profilCiz(); kapat(); };
+      $("av-kaldir").onclick = () => { secili = ""; profilCiz(); kapat(); };
+      profilCiz();
     }
 
     // Aktif dil butonunu vurgula
@@ -209,7 +206,7 @@
     if (r) r.style.display = yonetici ? "inline-flex" : "none";
   }
 
-  function kaydetProfil() {
+  function kaydetProfil(sessiz) {
     const adInput = document.getElementById("ayar-ad");
     const yurtSelect = document.getElementById("ayar-yurt");
     const bolumInput = document.getElementById("ayar-bolum");
@@ -226,8 +223,8 @@
     if (yeniYurt) {
       localStorage.setItem("kc-yurt", yeniYurt);
       // Ana sayfadaki yurt seçicisini de güncelle
-      const anaYurtSecici = document.getElementById("yurt-sec");
-      if (anaYurtSecici && anaYurtSecici.value !== yeniYurt) {
+      const anaYurtSecici = document.getElementById("ana-yurt");
+      if (anaYurtSecici && yeniYurt !== "ev" && anaYurtSecici.value !== yeniYurt) {
         anaYurtSecici.value = yeniYurt;
         anaYurtSecici.dispatchEvent(new Event("change"));
       }
@@ -248,8 +245,9 @@
 
     // Bildirim göster
     if (window.kcProgramYenile) window.kcProgramYenile();
-    bildirimGoster("Profil bilgileriniz kaydedildi! ✅");
+    bildirimGoster("Kaydedildi");
     kartGuncelle();
+    if (sessiz === true) return;
     anaGoster();
     window.scrollTo({ top: 0 });
   }
@@ -278,11 +276,11 @@
     });
     document.querySelectorAll("[data-ayar-ac]").forEach(b => { b.onclick = () => altGoster(b.dataset.ayarAc); });
     const geri = document.getElementById("ayar-geri");
-    if (geri) geri.onclick = () => { anaGoster(); window.scrollTo({ top: 0 }); };
+    if (geri) geri.onclick = () => { satirYaz(); anaGoster(); window.scrollTo({ top: 0 }); };
     const kop = document.getElementById("iletisim-kopyala");
     if (kop) kop.onclick = async () => {
       const adres = "iletisim@kampuscepte.com.tr";
-      try { await navigator.clipboard.writeText(adres); bildirimGoster("E-posta adresi kopyalandı ✅"); }
+      try { await navigator.clipboard.writeText(adres); bildirimGoster("E-posta adresi kopyalandı"); }
       catch (e) {
         const r = document.createRange(); r.selectNodeContents(document.getElementById("iletisim-adres"));
         const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);

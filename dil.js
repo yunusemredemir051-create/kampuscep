@@ -500,9 +500,40 @@
   /* ------------------------------------------------------------------ çeviri çekirdeği */
   const ONBELLEK = { en: new Map(), ku: new Map(), ar: new Map() };
 
+  /* dil-ek.js kalıpları: {n} sayı, {r} Romen/rakam, {a} sözlükte olan metin, {b}{c}{d} aynen kalan metin */
+  const EK_KALIP = [];
+  function kalipKur(r) {
+    const adlar = [];
+    const re = r[0].replace(/[.*+?^$()|[\]\\\/]/g, "\\$&").replace(/\{([a-z])\}/g, function (_, k) {
+      adlar.push(k);
+      return k === "n" || k === "m" ? "(\\d+(?:[.,]\\d+)*)" : k === "r" ? "([IVX]+|\\d+)" : "(.+?)";
+    });
+    EK_KALIP.push({ re: new RegExp("^" + re + "$"), adlar: adlar, r: r });
+  }
+  function ekKalip(tr, d) {
+    dis: for (let i = 0; i < EK_KALIP.length; i++) {
+      const k = EK_KALIP[i], m = k.re.exec(tr);
+      if (!m) continue;
+      const deg = {};
+      for (let j = 0; j < k.adlar.length; j++) {
+        const ad = k.adlar[j]; let v = m[j + 1];
+        if (ad === "a") { const c = cevirMetin(v, d); if (c === v && !SOZLUK.has(v)) continue dis; v = c; }
+        else if (ad === "b" || ad === "c" || ad === "d") v = cevirMetin(v, d);
+        deg[ad] = v;
+      }
+      let c = k.r[IDX[d]].replace(/\{([a-z])\}/g, function (_, x) { return deg[x]; });
+      /* İngilizcede tekil: "1 units" → "1 unit" */
+      if (d === "en") c = c.replace(/^1 (\w+?)s\b/, "1 $1");
+      return c;
+    }
+    return null;
+  }
+
   function cevirCekirdek(tr, d) {
     const s = SOZLUK.get(tr);
     if (s) return s[IDX[d]];
+    const ek = ekKalip(tr, d);
+    if (ek !== null) return ek;
     for (let i = 0; i < KALIPLAR.length; i++) {
       const m = KALIPLAR[i][0].exec(tr);
       if (m) return KALIPLAR[i][1](m, d, function (x) { return cevirMetin(x, d); });
@@ -515,8 +546,17 @@
       const p = tr.split(" · "), q = p.map(function (x) { return cevirMetin(x, d); });
       if (q.some(function (x, i) { return x !== p[i]; })) return q.join(" · ");
     }
+    /* yemek seçenekleri: "A / B / C", "A + B", "A, B, C" */
+    const ayrac = [" / ", " + ", ", "];
+    for (let i = 0; i < ayrac.length; i++) if (tr.indexOf(ayrac[i]) > 0 && tr.length < 140) {
+      const p = tr.split(ayrac[i]), q = p.map(function (x) { return cevirMetin(x, d); });
+      if (q.every(function (x, j) { return x !== p[j] || SOZLUK.has(p[j]); })) return q.join(d === "ar" && ayrac[i] === ", " ? "، " : ayrac[i]);
+    }
     /* yalnızca tarih sözcükleri (ay / gün adları) */
     if (/\d/.test(tr) && TARIH_VAR.test(tr)) return tarihKelime(tr, d);
+    /* küçük harfle yazılmış sözcük: "ıspanaklı börek" */
+    const ilk = tr.charAt(0), buyuk = ilk.toLocaleUpperCase("tr") + tr.slice(1);
+    if (ilk !== buyuk.charAt(0) && SOZLUK.has(buyuk)) { const c = SOZLUK.get(buyuk)[IDX[d]]; return c.charAt(0).toLocaleLowerCase() + c.slice(1); }
     return tr;
   }
   function cevirMetin(tr, d) {
@@ -529,10 +569,14 @@
     return c;
   }
   /* baştaki/sondaki boşlukları koruyarak çevir */
-  function cevirBosluklu(tr, d) {
+  function cevirBosluklu(tr, d, el) {
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(tr);
     if (!m[2]) return tr;
-    const c = cevirMetin(m[2].replace(/\s+/g, " "), d);
+    const duz = m[2].replace(/\s+/g, " ");
+    /* aynı sözcük yere göre farklı çevriliyorsa (ses "Açık" → On, tema "Açık" → Light) */
+    const b = el && el.closest && el.closest("[data-baglam]");
+    const bs = b && SOZLUK.get(duz + "@" + b.getAttribute("data-baglam"));
+    const c = bs ? bs[IDX[d]] : cevirMetin(duz, d);
     return c === m[2].replace(/\s+/g, " ") ? tr : m[1] + c + m[3];
   }
 
@@ -568,13 +612,13 @@
       metinKayit.delete(n);
       return;
     }
-    const c = cevirBosluklu(tr, aktif);
+    const c = cevirBosluklu(tr, aktif, n.parentNode);
     if (c !== tr) { metinKayit.set(n, { tr: tr, ceviri: c }); if (n.nodeValue !== c) n.nodeValue = c; }
     else metinKayit.delete(n);
   }
 
   function ozellikler(el) {
-    if (atlanir(el)) return;
+    if (atlanir(el.tagName === "TEXTAREA" ? el.parentNode : el)) return;
     let kayit = ozellikKayit.get(el);
     for (let i = 0; i < OZELLIKLER.length; i++) {
       const a = OZELLIKLER[i], cur = el.getAttribute(a);
@@ -586,7 +630,7 @@
         if (kr) delete kayit[a];
         continue;
       }
-      const c = cevirBosluklu(tr, aktif);
+      const c = cevirBosluklu(tr, aktif, el);
       if (c !== tr) {
         if (!kayit) { kayit = {}; ozellikKayit.set(el, kayit); }
         kayit[a] = { tr: tr, ceviri: c };
@@ -598,9 +642,48 @@
   function gez(kok) {
     if (kok.nodeType === 3) { metinDugumu(kok); return; }
     if (kok.nodeType !== 1) return;
+    if (kok.tagName === "TEXTAREA") { ozellikler(kok); return; }   // yazılan metne dokunma, ipucu yazısını çevir
     if (atlanir(kok)) return;
     ozellikler(kok);
     for (let c = kok.firstChild; c; c = c.nextSibling) gez(c);
+  }
+
+  /* ek sözlük: yalnızca Türkçe dışında bir dil gerekince indirilir */
+  const EK_ADRES = (function () {
+    const b = document.currentScript && document.currentScript.src;
+    return (b ? b.replace(/dil\.js.*$/, "") : "/") + "dil-ek.js?v=5";
+  })();
+  let ekDurum = 0;                              // 0 yok, 1 iniyor, 2 hazır
+  function ekYukle() {
+    if (ekDurum) return;
+    ekDurum = 1;
+    const s = document.createElement("script");
+    s.src = EK_ADRES;
+    s.onload = function () {
+      ekDurum = 2;
+      const ek = window.KC_DIL_EK;
+      ek.satirlar.split("\n").forEach(function (l) { const r = l.split("|"); if (r.length === 4) SOZLUK.set(r[0], r); });
+      ek.kaliplar.forEach(kalipKur);
+      Object.keys(ONBELLEK).forEach(function (k) { ONBELLEK[k].clear(); });
+      if (aktif !== "tr") hepsiniGuncelle();
+    };
+    s.onerror = function () { ekDurum = 0; if (window.bildir) window.bildir("Dil çevirisi yüklenemedi, internetini kontrol et."); };
+    document.head.appendChild(s);
+  }
+
+  /* yalnızca Türkçe hazırlanan yazılar (haber, rehber, hukuki metin): başka dilde küçük bir not düşülür */
+  function turkceNotu() {
+    document.querySelectorAll("[data-yalniz-tr]").forEach(function (e) {
+      let n = e.previousElementSibling;
+      if (!n || !n.classList.contains("dil-notu")) {
+        if (aktif === "tr") return;
+        n = document.createElement("p"); n.className = "dil-notu"; n.textContent = "Bu yazı yalnızca Türkçe hazırlanmıştır.";
+        n.style.cssText = "margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--kat2,rgba(90,110,255,.1));color:inherit;font-size:14px";
+        e.parentNode.insertBefore(n, e);
+      }
+      n.hidden = aktif === "tr";
+      e.setAttribute("lang", "tr"); e.setAttribute("dir", "ltr");
+    });
   }
 
   function yonVeDil() {
@@ -613,14 +696,15 @@
   function hepsiniGuncelle() {
     yonVeDil();
     if (!document.body) return;
+    if (aktif !== "tr") ekYukle();
     gozlemciDurdur();
+    turkceNotu();
     /* kaynağa dön (eski çeviriler) → yeni dile çevir */
     gez(document.body);
     /* artık bağlı olmayan düğümleri temizle */
     metinKayit.forEach(function (_, n) { if (!n.isConnected) metinKayit.delete(n); });
     gozlemciBaslat();
     document.querySelectorAll("[data-dil]").forEach(function (b) { b.classList.toggle("aktif", b.getAttribute("data-dil") === aktif); });
-    turkceDugmesi();
     window.dispatchEvent(new CustomEvent("kc-dil-degisti", { detail: { dil: aktif } }));
   }
 
@@ -664,19 +748,6 @@
     };
   });
 
-  /* Türkçe dışında bir dil açıkken üst başlıkta her zaman görünen "Türkçe" düğmesi (geri dönüş yolu) */
-  function turkceDugmesi() {
-    let b = document.getElementById("dil-tr-don");
-    if (aktif === "tr") { if (b) b.remove(); return; }
-    if (b || !document.body) return;
-    b = document.createElement("button");
-    b.id = "dil-tr-don"; b.type = "button"; b.setAttribute("data-ceviri-yok", ""); b.setAttribute("translate", "no");
-    b.textContent = "Türkçe";
-    b.style.cssText = "position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9998;border:0;border-radius:999px;padding:6px 14px;font:700 12px system-ui,sans-serif;background:#141b34;color:#fff;box-shadow:0 6px 18px -6px rgba(0,0,0,.4);cursor:pointer;opacity:.92";
-    b.onclick = function () { degistir("tr"); };
-    document.body.appendChild(b);
-  }
-
   function degistir(yeni) {
     if (DILLER.indexOf(yeni) < 0 || yeni === aktif) { if (DILLER.indexOf(yeni) >= 0) hepsiniGuncelle(); return; }
     aktif = yeni;
@@ -689,6 +760,8 @@
     degistir: degistir,
     guncelle: hepsiniGuncelle,
     cevir: function (tr) { return cevirMetin(tr, aktif); },
+    /* çeviri kontrolü için: bu metin sözlükte ya da kalıplarda var mı? */
+    bilir: function (tr) { return SOZLUK.has(tr) || ekKalip(tr, aktif === "tr" ? "en" : aktif) !== null; },
     /* eski kod uyumu */
     get: function (anahtar) { return cevirMetin(anahtar, aktif); }
   };

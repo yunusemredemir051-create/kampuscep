@@ -13,7 +13,6 @@
   "aciklama": "Eğitim Süreçlerinin Güvenliği Genelgesi, okul giriş-çıkış denetiminden sosyal medyadaki 15 yaş sınırına kadar 23 maddelik tedbir paketi getiriyor.",
   "gorsel_kaynak": "Temsilî görsel",
   "son_dakika": true,
-  "one_cikan": true,
   "ozet": "Eğitim Süreçlerinin Güvenliği konulu 2026/15 sayılı Cumhurbaşkanlığı Genelgesi 12 Aralık'ta Resmî Gazete'de yayımlandı. Okul güvenliği için 23 madde var.",
   "kaynak": "12 Aralık 2026 tarihli ve 33458 sayılı Resmî Gazete'de yayımlanan 2026/15 sayılı Eğitim Süreçlerinin Güvenliği konulu Cumhurbaşkanlığı Genelgesi (Memurlar.net/AA, Eğitim.net.tr, GDH Dijital ve 12punto aktarımıyla)",
   "kaynaklar": [
@@ -53,7 +52,8 @@
    "<p><b>Genelge hangi kurumları bağlıyor?</b> Metin, okul güvenliğiyle ilgili bütün kamu kurumlarına görev veriyor; protokolün taraf bakanlıkları başta olmak üzere valilikler ve emniyet birimleri uygulamada yer alıyor.</p>",
    "<p><b>15 yaş sınırı yeni mi getirildi?</b> Hayır. Kural, 10 Ekim 2026'da yayımlanan yönetmelikle belirlenmişti. Genelge, bu kuralın uygulanmasının takip edilmesini istiyor.</p>",
    "<p><b>Disiplin yönetmeliği değişti mi?</b> Henüz değil. Genelge, mevzuatın gözden geçirilmesini ve hazırlıkların hızla tamamlanmasını istiyor. Eğitim gündemindeki diğer gelişmeler için <a href=\"/haberler/?kategori=egitim\">KampüsCepte Eğitim haberlerine</a> göz atabilirsiniz.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "erdogan-trump-gorusmesi-ne-zaman-g20-miami",
@@ -117,7 +117,8 @@
    "<p><b>Erdoğan-Trump görüşmesi ne zaman?</b> Trump'ın açıklamasına göre 14 Aralık Pazartesi günü, Miami'de.</p>",
    "<p><b>G20 zirvesi nerede ve ne zaman?</b> G20 Liderler Zirvesi, 14-15 Aralık 2026'da ABD'nin Florida eyaletindeki Miami kentinde yapılacak.</p>",
    "<p><b>F-35 ve CAATSA konusunda karar çıkacak mı?</b> Bu konuda resmî bir açıklama yok. Başlıklar basında yer alan beklentiler arasında; görüşmenin sonucu ancak tarafların açıklamasıyla netleşecek.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "11-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
@@ -188,7 +189,8 @@
    "<h2>Sık sorulan sorular</h2>",
    "<p><b>Tatil günü telafi edilecek mi?</b> Basına yansıyan valilik açıklamalarında telafiye ilişkin bir bilgi yer almıyor; telafi programları gerekirse il millî eğitim müdürlükleri tarafından ayrıca duyuruluyor.</p>",
    "<p><b>Özel okullar da tatil mi?</b> Ankara'da karar resmî kurumlarla birlikte özel eğitim kurumlarını da kapsıyor. Eskişehir'de karar il merkezi ve tüm ilçelerdeki okullar için açıklandı; özel kurumlar için okul yönetimlerinin duyurusuna bakılmalı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "putin-yil-sonu-basin-toplantisi-2026",
@@ -245,7 +247,8 @@
    "<p><b>Putin'in yıl sonu basın toplantısı ne zaman yapıldı?</b> 10 Aralık 2026 Perşembe günü Moskova'da, Türkiye saatiyle öğle saatlerinde başladı.</p>",
    "<p><b>Akkuyu için yeni bir tarih açıklandı mı?</b> Hayır. Putin projenin plana uygun ilerlediğini ve planlandığı gibi devreye alınmasını umduğunu söyledi; yeni bir tarih vermedi.</p>",
    "<p><b>Savaşın sona ermesi için bir takvim verildi mi?</b> Hayır. Putin, Donetsk'in tamamının kontrol altına alınmasını öncelik olarak gösterdi, ancak bir tarih belirtmedi.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "merkez-bankasi-faiz-karari-aralik-2026-sabit",
@@ -310,7 +313,8 @@
     "ad": "QNB Invest: TCMB 2026-2027 faiz kararı takvimi",
     "url": "https://www.qnbinvest.com.tr/investodak/qnbarastirma/tcmb-2026-2027-faiz-karari-takvimi-aciklandi-yatirimcilar-icin-kritik-tarihler"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "leverkusen-besiktas-trabzonspor-jablonec-maci-saat-kacta",
@@ -375,7 +379,8 @@
     "ad": "Hürriyet: Trabzonspor-Jablonec maçı ne zaman, hangi kanalda, saat kaçta?",
     "url": "https://www.hurriyet.com.tr/sporarena/trabzonspor-jablonec-maci-ne-zaman-hangi-kanalda-saat-kacta-43408712"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "gss-prim-borcu-silindi-resmi-gazete-7599",
@@ -434,7 +439,8 @@
     "ad": "Milli Gazete: GSS borç affı başvurusu nereden yapılır?",
     "url": "https://www.milligazete.com.tr/gss-borc-affi-basvurusu-nereden-yapilir-sgkya-dilekce-vermek-gerekiyor-mu"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "regaip-kandili-2026-uc-aylar-basladi",
@@ -483,7 +489,8 @@
     "ad": "Sabah: 2026-2027 Diyanet takvimi, kandil tarihleri",
     "url": "https://www.sabah.com.tr/yasam/regaip-kandili-ne-zaman-hangi-gune-denk-geliyor-2026-2027-diyanet-kandil-tarihleri-belli-oldu-7708178"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "10-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
@@ -547,7 +554,8 @@
    "<p><b>İstanbul ve Ankara'da okullar tatil mi?</b> İki il için de 10 Aralık'a yönelik bir tatil kararı açıklanmadı.</p>",
    "<p><b>Taşımalı eğitime ara verilmesi ne demek?</b> Okula servisle gelen öğrenciler o gün okula gitmez; okulun bulunduğu yerde oturan öğrenciler için eğitim normal devam eder.</p>",
    "<p><b>Tatil kararları nereden kontrol edilir?</b> En doğru bilgi il valiliğinin, ilçe kaymakamlığının ve il millî eğitim müdürlüğünün internet sitesi ile resmî sosyal medya hesaplarındadır.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ziraat-turkiye-kupasi-5-eleme-turu-mac-programi",
@@ -610,7 +618,8 @@
    "<p><b>Fenerbahçe'nin kupa maçı ne zaman?</b> Fenerbahçe, 22 Aralık Salı saat 20.30'da Erzincan Futbol Yatırımları ile karşılaşacak.</p>",
    "<p><b>Galatasaray kupada kiminle oynayacak?</b> Galatasaray, 23 Aralık Çarşamba saat 20.30'da Muşspor ile karşılaşacak.</p>",
    "<p><b>Beşiktaş ve Trabzonspor'un rakibi kim?</b> 24 Aralık Perşembe günü Trabzonspor saat 19.00'da Sebatspor ile, Beşiktaş saat 20.30'da Eskişehirspor ile karşılaşacak.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "asgari-ucret-2027-ilk-toplanti-turk-is-katilmadi",
@@ -668,7 +677,8 @@
    "<p><b>Şu anki asgari ücret ne kadar?</b> 2026 için brüt 33.030 lira, net 28.075,50 lira. Bu tutar 2025'teki net 22.104 liraya göre yüzde 27 artışla belirlenmişti.</p>",
    "<p><b>TÜRK-İŞ katılmazsa karar çıkar mı?</b> Evet. Komisyon en az 10 üyeyle toplanabildiği için hükümet ve işveren temsilcileri oy çokluğuyla karar alabiliyor.</p>",
    "<p>Komisyonun bu yılki takvimini ilk kez duyurduğumuz habere <a href=\"/haberler/asgari-ucret-komisyonu-9-aralik-toplaniyor.html\">buradan</a>, yarın açıklanacak Merkez Bankası faiz kararına ilişkin ayrıntılara <a href=\"/haberler/tcmb-faiz-karari-aralik-2026-ne-zaman.html\">buradan</a> ulaşabilirsiniz.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "anayasa-mahkemesi-yeni-baskani-muhterem-ince",
@@ -723,7 +733,8 @@
    "<p><b>Kadir Özkaya neden aday olmadı?</b> Özkaya'nın 12 yıllık üyelik süresi 22 Aralık 2026'da doluyor. Süresi dolan üye yeniden başkan adayı olamıyor.</p>",
    "<p><b>İnce kaç oy aldı?</b> 15 üyenin katıldığı oylamada 9 oy aldı. Diğer aday Yusuf Şevki Hakyemez 3 oy aldı, 3 oy geçersiz sayıldı.</p>",
    "<p>Türkiye gündemindeki diğer gelişmeleri <a href=\"/haberler/?kategori=turkiye-gundemi\">Türkiye Gündemi</a> sayfamızdan takip edebilirsiniz.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "9-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
@@ -800,7 +811,8 @@
    "<p><b>Elazığ'da bugün okul var mı?</b> Valilik 9 Aralık için tatil kararı almadı; okullar açık. Yeni bir karar olursa valiliğin resmî hesaplarından duyurulacak.</p>",
    "<p><b>Kar tatili telafi edilecek mi?</b> Telafi programını il millî eğitim müdürlükleri belirler; ilinizdeki duyuruyu takip edin.</p>",
    "<p><b>Bu liste kesin mi?</b> Liste, yayın saatine kadar açıklanmış valilik ve kaymakamlık kararlarına dayanıyor. Sabah saatlerinde yeni ilçe kararları gelebilir; bulunduğunuz yerin valilik ve kaymakamlık hesaplarını kontrol edin.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "aek-galatasaray-mac-sonucu-3-3",
@@ -865,7 +877,8 @@
    "<p><b>AEK-Galatasaray maçı kaç kaç bitti?</b> Maç 3-3 berabere bitti; ilk yarı 1-1 sona erdi.</p>",
    "<p><b>Galatasaray'ın gollerini kim attı?</b> Lucas Torreira (41') ve iki kez Barış Alper Yılmaz (49', 69').</p>",
    "<p><b>Galatasaray'ın bir sonraki Şampiyonlar Ligi maçı ne zaman?</b> 19 Ocak 2027'de RAMS Park'ta Feyenoord ile.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "tcmb-faiz-karari-aralik-2026-ne-zaman",
@@ -933,7 +946,8 @@
    "<p><b>Şu anki politika faizi kaç?</b> 22 Ekim 2026 kararından bu yana yüzde 36.</p>",
    "<p><b>Toplantı özeti ne zaman yayımlanacak?</b> 17 Aralık 2026'da.</p>",
    "<p><b>2026'da başka PPK toplantısı var mı?</b> Hayır; 10 Aralık toplantısı yılın son faiz toplantısı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "israil-eisenkot-hukumeti-guvenoyu-ne-zaman",
@@ -985,7 +999,8 @@
    "<p>The Times of Israel'in aktardığı yasal sürece göre hükümet güvenoyu alamazsa Cumhurbaşkanı Herzog'un üç gün içinde başka bir milletvekiline hükümet kurma görevi vermesi ya da hükümet kurulamayacağını Knesset'e bildirmesi gerekiyor. Görev verilen milletvekilinin 28 günü olacak; bu da sonuçsuz kalırsa Knesset'in salt çoğunlukla üçüncü bir isim önermesi için üç haftalık süre başlıyor. Tüm aşamalar başarısız olursa İsrail 90 gün içinde yeniden sandığa gidecek. Yeni hükümet güvenoyu alana kadar Netanyahu başbakan olarak görevini sürdürüyor.</p>",
    "<h2>Gadi Eisenkot kimdir?</h2>",
    "<p>Eisenkot, 2015-2019 yıllarında İsrail Genelkurmay Başkanlığı yaptı. 7 Ekim 2023 saldırılarının ardından savaş kabinesine katıldı, Haziran 2024'te kabineden ayrıldı. Dünya gündemindeki diğer gelişmeler için <a href=\"/haberler/?kategori=dunya\">Dünya</a> kategorisine bakabilirsiniz.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "bekir-bozdag-hayatini-kaybetti",
@@ -1048,7 +1063,8 @@
    "<p>Bozdağ'ın vefatının ardından siyaset dünyasından çok sayıda başsağlığı mesajı geldi. Cumhurbaşkanı Recep Tayyip Erdoğan, mesajında Bozdağ'ın bakanlık ve milletvekilliği görevlerini ve 15 Temmuz gecesi Meclis'teki tutumunu anarak ailesine, AK Parti camiasına ve Yozgat ile Şanlıurfa halkına başsağlığı diledi. TBMM Başkanı Numan Kurtulmuş, Bozdağ'ı \"devlet ve siyaset hayatımızın saygın isimlerinden\" biri olarak andı.</p>",
    "<blockquote class=\"hb-alinti\"><p>Sayın Bozdağ'a Allah'tan rahmet; ailesine, yakınlarına, sevenlerine başsağlığı ve sabır diliyorum.</p><cite>Devlet Bahçeli, MHP Genel Başkanı</cite></blockquote>",
    "<p>AK Parti Sözcüsü Ömer Çelik, Bozdağ'ın hukuk ve siyaset dünyasındaki duruşunun saygıyla anılacağını belirtti. Adalet Bakanı Akın Gürlek, İçişleri Bakanı Mustafa Çiftçi ve Sağlık Bakanı Kemal Memişoğlu da taziye mesajı yayımladı. Gün içinde gelen diğer mesajlar ve cenaze töreniyle ilgili gelişmeler <a href=\"/haberler/?kategori=turkiye-gundemi\">Türkiye Gündemi</a> sayfamızda takip edilebilir.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "2026-yds-2-sonuclari-aciklandi",
@@ -1099,7 +1115,8 @@
    "<p><b>Sonuçlara nereden bakılır?</b> sonuc.osym.gov.tr adresinden ya da ÖSYM mobil uygulamasından, T.C. kimlik numarası ve aday şifresiyle.</p>",
    "<p><b>Yanlışlar doğruları götürüyor mu?</b> Hayır, yalnızca doğru cevaplar değerlendiriliyor.</p>",
    "<p><b>Sonuç belgesi eve gelir mi?</b> Hayır, ÖSYM basılı belge göndermiyor; belge sonuç sisteminden alınıyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "8-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
@@ -1187,7 +1204,8 @@
     "ad": "Hürriyet: İstanbul'da kar, okulların tatil edildiği iller (canlı)",
     "url": "https://hurriyet.com.tr/gundem/live-istanbulda-kar-bastirdi-3-ilcede-egitime-ara-verildi-donduran-soguklar-geldi-iste-okullarin-tatil-edildigi-iller-kar-yagisi-icin-43404193"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "aek-galatasaray-maci-saat-kacta-hangi-kanalda",
@@ -1260,7 +1278,8 @@
     "ad": "beIN SPORTS: Okan Buruk'tan Osimhen açıklaması",
     "url": "https://beinsports.com.tr/haber/okan-buruktan-osimhen-aciklamasi-aek-macinda-oynayacak-mi"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "kktc-secim-sonuclari-2026-ctp-birinci-parti",
@@ -1320,7 +1339,8 @@
     "ad": "Şarku'l Avsat Türkçe: Kuzey Kıbrıs'taki seçimleri CTP kazandı",
     "url": "https://turkish.aawsat.com/d%C3%BCnya/5349887-kuzey-k%C4%B1br%C4%B1staki-se%C3%A7imleri-birle%C5%9Fme-yanl%C4%B1s%C4%B1-ctp-kazand%C4%B1"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "turkiye-ispanya-kadin-hentbol-maci-saat-kacta",
@@ -1383,7 +1403,8 @@
     "ad": "Memurlar.net (AA): 7 Aralık 2026'dan önemli gündem başlıkları",
     "url": "https://www.memurlar.net/haber/1186378/7-aralik-2026-dan-onemli-gundem-basliklari.html"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "7-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
@@ -1460,7 +1481,8 @@
     "ad": "Habertürk: 7 Aralık 2026 kar tatili olan il ve ilçeler",
     "url": "https://www.haberturk.com/bilgi/foto/7-aralik-2026-kar-tatili-olan-il-ve-ilceler-yarin-okullar-tatil-mi-3932707"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "euro-2028-elemeleri-turkiye-grubu-rakipleri",
@@ -1534,7 +1556,8 @@
     "ad": "Gazete GZT: Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu",
     "url": "https://www.gzt.com/spor/son-dakika-turkiyenin-euro-2028-avrupa-sampiyonasi-elemelerindeki-rakipleri-belli-oldu-turkiyenin-gruptaki-rakipleri-kimler-eleme-maclari-ne-zaman-oynanacak-4286685"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "asgari-ucret-komisyonu-9-aralik-toplaniyor",
@@ -1586,7 +1609,8 @@
     "ad": "Takvim: Bakan Işıkhan'dan 2027 asgari ücret mesajı",
     "url": "https://www.takvim.com.tr/ekonomi/2026/12/02/bakan-isikhan-2027-asgari-ucret-refah-mesaji"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ucuncu-ceyrek-buyume-2026-tuik",
@@ -1650,7 +1674,8 @@
     "ad": "Yeni Asır: Türkiye ekonomisi 2. çeyrekte yüzde 2,3 büyüdü",
     "url": "https://www.yeniasir.com.tr/ekonomi/2026/08/31/turkiye-ekonomisi-2nci-ceyrekte-yuzde-23-buyudu"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "tuik-ekim-2026-issizlik-orani",
@@ -1715,7 +1740,8 @@
     "ad": "Memurlar.net (AA): 30 Kasım 2026'dan önemli gündem başlıkları",
     "url": "https://memurlar.net/haber/1185630/30-kasim-2026-dan-onemli-gundem-basliklari.html"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "besiktas-galatasaray-derbisi-saat-kacta-hangi-kanalda",
@@ -1779,7 +1805,8 @@
     "ad": "Memurlar.net (AA): 30 Kasım 2026'dan önemli gündem başlıkları",
     "url": "https://memurlar.net/haber/1185630/30-kasim-2026-dan-onemli-gundem-basliklari.html"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ispanya-secim-sonuclari-2026-sag-blok-kazandi",
@@ -1835,7 +1862,8 @@
     "ad": "A Haber: İspanya'da seçim sonuçları belli oldu",
     "url": "https://www.ahaber.com.tr/dunya/2026/11/29/ispanyada-secim-heyecani"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "2026-ales-3-soru-kitapcigi-cevap-anahtari",
@@ -1882,7 +1910,8 @@
     "ad": "İlkses (AA): 2026-ALES/3 tamamlandı, soru kitapçığı ve cevap anahtarı yayımlandı",
     "url": "https://ilkses.com.tr/egitim/2026-ales-3-tamamlandi-soru-kitapcigi-ve-cevap-anahtari-yayimlandi-469360"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "asgari-ucret-2027-ne-kadar-olacak",
@@ -1945,7 +1974,8 @@
     "ad": "TCMB: Tüketici fiyatları (TÜİK TÜFE değişim oranları)",
     "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/enflasyon+verileri/tuketici+fiyatlari"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "kyk-burs-zammi-2027",
@@ -2060,7 +2090,8 @@
    "<p><b>Ortak bir açıklama yapıldı mı?</b> Hayır. İki taraf da görüşmeyi ayrı yazılı açıklamalarla duyurdu; liderler basına konuşmadı.</p>"
   ],
   "gorsel": "erdogan-tasulas-gorusmesi-dolmabahce-foto.webp",
-  "one_cikan": true
+  "one_cikan": true,
+  "bolum": "arsiv"
  },
  {
   "tarih": "30 Kasım 2026",
@@ -2116,7 +2147,8 @@
    "<p><b>Tasulas okulu ne zaman ziyaret etti?</b> İstanbul programının ikinci günü olan 29 Kasım 2026 Pazar günü.</p>",
    "<p><b>Okulun yeniden açılacağı kesinleşti mi?</b> Hayır. Tasulas yalnızca bu yöndeki umudunu dile getirdi; Türkiye'den yeni bir karar açıklanmadı.</p>"
   ],
-  "gorsel": "heybeliada-ruhban-okulu-tasulas-ziyareti-foto.webp"
+  "gorsel": "heybeliada-ruhban-okulu-tasulas-ziyareti-foto.webp",
+  "bolum": "arsiv"
  },
  {
   "tarih": "30 Kasım 2026",
@@ -2169,7 +2201,8 @@
    "<p><b>Fidan'ın konuşmasının ana mesajı neydi?</b> Müslüman ülkelerin yeni uluslararası düzenin kurulmasında söz sahibi olması ve bölge sorunlarına birlikte sahip çıkması.</p>",
    "<p><b>Bölgesel Dörtlü hangi ülkelerden oluşuyor?</b> Türkiye, Mısır, Pakistan ve Suudi Arabistan.</p>"
   ],
-  "gorsel": "hakan-fidan-al-sharq-forum-2026-foto.webp"
+  "gorsel": "hakan-fidan-al-sharq-forum-2026-foto.webp",
+  "bolum": "arsiv"
  },
  {
   "tarih": "30 Kasım 2026",
@@ -2232,7 +2265,8 @@
    "<p><b>Dışişleri Bakanlığının mesajındaki ana vurgu neydi?</b> Türkiye'nin, bağımsız ve egemen bir Filistin devleti kuruluncaya kadar Filistin halkının yanında olacağı.</p>",
    "<p><b>Mesajlar nerede paylaşıldı?</b> Dışişleri Bakanlığı, Burhanettin Duran ve Emine Erdoğan mesajlarını NSosyal hesaplarından paylaştı.</p>"
   ],
-  "gorsel": "29-kasim-filistin-dayanisma-gunu-2026-foto.webp"
+  "gorsel": "29-kasim-filistin-dayanisma-gunu-2026-foto.webp",
+  "bolum": "arsiv"
  },
  {
   "slug": "izleme-komisyonu-uye-dagilimi",
@@ -2327,7 +2361,8 @@
    "<p><b>Boş kalan üyelikler ne olacak?</b> MHP'li Feti Yıldız'a göre 4 üyelik, komisyona üye veren partilere dağıtılacak. Paylaşımın nasıl yapılacağı açıklanmadı.</p>",
    "<p><b>Partiler isimleri ne zamana kadar bildirecek?</b> 30 Kasım 2026 Pazartesi saat 17.00'ye kadar.</p>"
   ],
-  "kesinlesmemis": true
+  "kesinlesmemis": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "vergi-borcu-72-taksit-tecil-faizi-yuzde-18",
@@ -2382,7 +2417,8 @@
     "ad": "Haberler.com (AA): Hazine ve Maliye Bakanlığı vergi borçlarına 72 aya kadar taksit",
     "url": "https://www.haberler.com/guncel/hazine-ve-maliye-bakanligi-vergi-borclarini-yuzde-20473162-haberi/"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "orman-siniri-disina-cikarilan-alanlar-11-il",
@@ -2434,7 +2470,8 @@
     "ad": "Resmî Gazete Özeti: 28 Kasım 2026, sayı 33444",
     "url": "https://www.resmigazeteozeti.com/tarih/2026-11-28"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "19-hazine-tasinmazi-ozellestirme-2026",
@@ -2487,7 +2524,8 @@
     "ad": "Resmî Gazete Özeti: 28 Kasım 2026, sayı 33444",
     "url": "https://www.resmigazeteozeti.com/tarih/2026-11-28"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "sari-kodlu-uyari-29-kasim-firtina",
@@ -2544,7 +2582,8 @@
    "<p><b>Elazığ uyarı kapsamında mı?</b> Evet. Elazığ, yerel kuvvetli yağmur ve sağanak beklenen iller arasında sayıldı.</p>",
    "<p><b>Hangi illerde kar bekleniyor?</b> Edirne ve Kırklareli'nin yüksek kesimleri ile Ağrı, Erzurum'un güneyi, Bingöl, Bitlis, Van, Muş, Hakkari ve Şırnak'ın kuzey ve doğusunda karla karışık yağmur ve kar öngörülüyor.</p>",
    "<p><b>Güncel uyarıyı nereden takip edebilirim?</b> MGM'nin resmî sitesindeki meteorolojik uyarı haritası ve valiliklerin açıklamaları en güncel kaynak.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "sicakliklar-dusuyor-30-kasim-32-il-sari-kod",
@@ -2597,7 +2636,8 @@
    "<p><b>Elazığ'da kar var mı?</b> Pazartesi için Elazığ'a verilen uyarı sağanak yağmur uyarısı. Kar uyarısı Ağrı, Bingöl, Bitlis, Erzurum, Hakkari, Muş, Siirt, Şırnak ve Van için verildi.</p>",
    "<p><b>Ankara'ya kar ne zaman yağacak?</b> Tahminlere göre Ankara'da kar yağışının salı günü başlaması bekleniyor.</p>",
    "<p><b>Sarı kod okulların tatil olduğu anlamına gelir mi?</b> Hayır. Okulların tatil edilip edilmeyeceğine valilikler ve kaymakamlıklar karar verir. Kendi ilinizin valilik duyurusunu takip edin.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "gokceada-bozcaada-feribot-seferleri-iptal",
@@ -2659,7 +2699,8 @@
    "<p><b>Bozcaada seferleri ne zaman başlayacak?</b> GESTAŞ henüz bir tarih açıklamadı. Yeni duyuru için şirketin resmî kanallarını takip etmek gerekiyor.</p>",
    "<p><b>Seferler neden iptal edildi?</b> Şirket, Kuzey Ege'deki olumsuz hava koşullarını gerekçe gösterdi; bölgede fırtına uyarısı bulunuyor.</p>",
    "<p><b>BUDO seferleri 30 Kasım'da yapılacak mı?</b> Fırtına uyarısı 1 Aralık Salı öğlesine kadar sürdüğü için yeni iptaller olabilir; sefer öncesinde BUDO'nun güncel duyurularına bakın.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "formula-1-katar-gp-2026-sonucu",
@@ -2721,7 +2762,8 @@
    "<p><b>Russell'ın aracında ne oldu?</b> Mercedes'e göre aracın tabanına ikinci turda bir parça sıkıştı ve aerodinamik hasar oluştu; pit duruşu da bu yüzden uzadı.</p>",
    "<p><b>Antonelli bu sezon kaç yarış kazandı?</b> Katar'la birlikte 10 yarış kazandı.</p>",
    "<p><b>Sezonun son yarışı ne zaman?</b> Abu Dabi Grand Prix'si 6 Aralık Pazar günü Türkiye saatiyle 16.00'da başlayacak.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "yemen-husi-operasyonu-ras-isa-tahliye",
@@ -2776,7 +2818,8 @@
    "<p><b>Husiler neyi tehdit etti?</b> Cidde başta olmak üzere Suudi Arabistan'ın Kızıldeniz kıyısındaki limanlarını hedef alacaklarını açıkladılar.</p>",
    "<p><b>Can kaybı var mı?</b> Haberin yazıldığı saatte açık kaynaklarda doğrulanmış bir can kaybı rakamı yer almıyordu.</p>"
   ],
-  "kesinlesmemis": true
+  "kesinlesmemis": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "gib-138-sozlesmeli-personel-alimi-2026",
@@ -2843,7 +2886,8 @@
    "<p><b>Hangi KPSS puanı geçerli?</b> 2026 KPSS. Avukatlar için P3, tekniker, şoför ve güvenlik görevlisi için P93, hizmetli için P94; hepsinde en az 70 puan.</p>",
    "<p><b>Yazılı sınav var mı?</b> Hayır. Adaylar KPSS sıralamasına göre sözlü sınava çağrılıyor.</p>",
    "<p><b>Yaş sınırı kaç?</b> 1 Ocak 2026 itibarıyla 35 yaşını doldurmamış olmak gerekiyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "tcmb-rezervleri-neden-dustu-karahan",
@@ -2896,7 +2940,8 @@
     "url": "https://www.ekoturk.com/ekonomi-verileri/tcmb-baskani-karahan-kuresel-oynakliga-karsi-tl-talebini-destekleyen-adimlar-attik"
    }
   ],
-  "one_cikan": true
+  "one_cikan": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "fintlix-faaliyet-izni-iptal-edildi",
@@ -2966,7 +3011,8 @@
    "<p><b>İptalin nedeni belli mi?</b> Resmî Gazete metninde gerekçe açıklanmadı; yalnızca Kanun'un 16. ve 19. maddelerine dayanıldığı belirtildi.</p>",
    "<p>Kartlı ödemelerde 1 Aralık'tan itibaren geçerli olacak faiz değişikliklerini <a href=\"/haberler/kredi-karti-faiz-oranlari-aralik-2026.html\">kredi kartı faiz oranları haberimizde</a> okuyabilirsiniz.</p>"
   ],
-  "one_cikan": true
+  "one_cikan": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "bolu-yedigoller-kaybolan-cocuklar-bulundu",
@@ -3016,7 +3062,8 @@
    "<p><b>Araç nerede bulundu?</b> Bakan Göktaş'ın açıklamasına göre araç Yığılca'da bataklık bir alana saplanmıştı.</p>",
    "<p><b>Olayda yaralanan var mı?</b> Resmî açıklamalarda can kaybı ya da yaralanma bildirilmedi; çocuklar sağlık kontrolünden geçirilecek.</p>"
   ],
-  "one_cikan": true
+  "one_cikan": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "konaklama-vergisi-2027-yuzde-1",
@@ -3072,7 +3119,8 @@
    "<p><b>Vergi neyin üzerinden hesaplanıyor?</b> KDV hariç konaklama bedeli ve konaklamayla birlikte verilen diğer hizmetler üzerinden.</p>",
    "<p><b>Vergiyi kim ödüyor?</b> Beyan ve ödeme yükümlüsü tesis işletmesi; tutar faturada ayrıca gösterilip misafirin ödediği bedele ekleniyor.</p>"
   ],
-  "son_dakika": true
+  "son_dakika": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "akaryakit-otv-zammi-1-aralik-2026",
@@ -3139,7 +3187,8 @@
    "<p><b>Motorine kaç TL zam gelecek?</b> Motorinde ÖTV 3 TL artıyor; KDV ile yaklaşık 3,60 TL. Ocakta ÖTV 1,9006 TL daha artacak, bu da KDV ile yaklaşık 2,28 TL ediyor.</p>",
    "<p><b>Benzinde ocakta yeni bir artış var mı?</b> 11822 sayılı kararda benzin için 1 Aralık 2026'dan sonra yeni bir basamak bulunmuyor.</p>"
   ],
-  "one_cikan": true
+  "one_cikan": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "elazig-sivrice-deprem-28-kasim-2026",
@@ -3189,7 +3238,8 @@
    "<p><b>Elazığ'da bugün deprem mi oldu?</b> Evet. AFAD'a göre 28 Kasım gecesi Sivrice'de 00.43'te 3,0 ve 03.30'da 3,4 büyüklüğünde iki deprem oldu.</p>",
    "<p><b>Hasar var mı?</b> Yayımlanan ilk bilgilerde hasar ya da yaralanma bildirimi yer almıyor.</p>",
    "<p><b>Depremin derinliği ne kadar?</b> Her iki deprem de yaklaşık 14 kilometre derinlikte oldu.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "boyabat-cevre-yolu-turkeli-sehir-gecisi",
@@ -3242,7 +3292,8 @@
    "<p><b>Çevre yolu ne kadar zaman kazandıracak?</b> Bakanlığa göre Boyabat geçişi 20 dakikadan 5 dakikaya inecek.</p>",
    "<p><b>Türkeli Şehir Geçişi kaç kilometre?</b> 2,1 kilometre uzunluğunda, dört şeritli bölünmüş yol olarak yapıldı.</p>",
    "<p><b>Yollar hangi illeri bağlıyor?</b> Boyabat Çevre Yolu Sinop-Samsun-Kastamonu-Çorum güzergâhında; Türkeli Şehir Geçişi ise Kastamonu-Sinop sahil yolunda.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "elazig-yeni-valisi-mustafa-eldivan",
@@ -3295,7 +3346,8 @@
    "<p><b>Elazığ'ın yeni valisi kim?</b> Bayburt Valisi Mustafa Eldivan, 25 Kasım 2026 tarihli Resmî Gazete'de yayımlanan kararla Elazığ Valiliğine atandı.</p>",
    "<p><b>Eski Elazığ Valisi Numan Hatipoğlu nereye atandı?</b> Hatipoğlu, merkeze alınan 14 vali arasında yer aldı ve İçişleri Bakanlığı emrine verildi.</p>",
    "<p><b>Kaç ilin valisi değişti?</b> 2026/398 sayılı kararla 41 ilin valisi değişti.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "turk-kizilay-kanunu-resmi-gazete",
@@ -3349,7 +3401,8 @@
    "<p><b>Türk Kızılay Kanunu ne zaman yayımlandı?</b> 28 Kasım 2026 tarihli Resmî Gazete'de, 7598 sayıyla yayımlandı. Meclis'te 18 Kasım'da kabul edilmişti.</p>",
    "<p><b>Kızılay ambleminin izinsiz kullanımı yasak mı?</b> Evet. Kızılay ve kurduğu kuruluşlar dışında ad, bayrak ve amblem izinsiz kullanılamaz.</p>",
    "<p><b>Kızılay ihale yapmadan alım yapabilir mi?</b> Kanun, afet ve acil durumlarda bazı stratejik ürünlerin Kızılay'dan ya da çoğunluk hissesine sahip olduğu şirketlerden ihalesiz alınabilmesine imkân veriyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "karadag-vize-muafiyeti-askiya-alindi",
@@ -3405,7 +3458,8 @@
    "<p><b>Türkiye Karadağ'a vize muafiyetini kaldırdı mı?</b> Anlaşma feshedilmedi; bordo pasaportlu Karadağ vatandaşları için uygulaması askıya alındı. Karar 27 Kasım 2026'da Resmî Gazete'de yayımlandı.</p>",
    "<p><b>Karadağ Türklerden vize istiyor mu?</b> Evet, 1 Kasım 2026'dan bu yana bordo pasaportlu Türk vatandaşlarından vize isteniyor.</p>",
    "<p><b>Schengen vizesiyle Karadağ'a girilebilir mi?</b> Geçerli Schengen, ABD, Birleşik Krallık ya da İrlanda vizesi veya oturma izni olanlar 30 güne kadar vizesiz kalabiliyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "gss-prim-borcu-affi-meclis-genel-kurul",
@@ -3474,7 +3528,8 @@
    "<p><b>Hangi yılların borcu silinecek?</b> 1 Ocak 2017'den önceki, yani 2016 Aralık ve öncesine ait GSS primleri.</p>",
    "<p><b>Ödediğim eski borç geri verilecek mi?</b> Hayır. Teklife göre daha önce ödenen primler iade ya da mahsup edilmeyecek.</p>",
    "<p><b>Genel Kurul ne zaman toplanacak?</b> 1 Aralık 2026 Salı saat 15.00'te. Teklifin hangi gün oylanacağı henüz kesin değil.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ekonomik-guven-endeksi-kasim-2026",
@@ -3540,7 +3595,8 @@
    "<p><b>Endeksin 100'ün altında olması ne demek?</b> 100'ün altı, genel ekonomik duruma ilişkin kötümserliğin iyimserlikten ağır bastığını gösteriyor.</p>",
    "<p><b>Hangi sektörde güven düştü?</b> Kasımda yalnızca inşaat sektörü güven endeksi geriledi: 83,3'ten 80,2'ye, yüzde 3,8 düşüş.</p>",
    "<p><b>Veriyi kim açıklıyor?</b> Türkiye İstatistik Kurumu (TÜİK), her ayın son haftasında açıklıyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "jandarma-9-bin-uzman-erbas-alimi-2027",
@@ -3590,7 +3646,8 @@
    "<p><b>Kadınlar başvurabilir mi?</b> Hayır. Bu alım yalnızca erkek adaylara açık.</p>",
    "<p><b>KPSS şartı var mı?</b> Jandarma, muhabere, havacılık ve bandoda en az 60, lojistikte en az 50 puan gerekiyor; bazı lojistik kontenjanlarında mesleki belge KPSS yerine geçiyor.</p>",
    "<p><b>Askerliğimi yapmadım, başvurabilir miyim?</b> Evet. Askerlik yapmış olma şartı aranmıyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "adli-tip-kurumu-181-sozlesmeli-personel-alimi",
@@ -3644,7 +3701,8 @@
    "<p><b>Başvuru nereden yapılıyor?</b> e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım ekranından (kariyerkapisi.gov.tr/isealim).</p>",
    "<p><b>Hangi KPSS puanı geçerli?</b> 2026 KPSS; pozisyona göre P3, P93 veya P94 puan türünde en az 70 puan.</p>",
    "<p><b>Sözlü sınav nerede yapılacak?</b> İstanbul Bahçelievler'deki Adli Tıp Kurumu merkez binasında. Tarih henüz açıklanmadı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "mgk-bildirisi-26-kasim-2026",
@@ -3699,7 +3757,8 @@
    "<p><b>Bildiri kaç maddeden oluşuyor?</b> Toplantının ardından 9 maddelik bir bildiri yayımlandı.</p>",
    "<p><b>Bir sonraki MGK toplantısı ne zaman?</b> Kurul iki ayda bir toplanıyor. Bir sonraki toplantının tarihi Cumhurbaşkanlığı tarafından ayrıca duyurulacak.</p>",
    "<p><b>Türk Devletleri Teşkilatı başkanlığı neden bildiride yer aldı?</b> Türkiye, teşkilatın dönem başkanlığını Azerbaycan'dan devraldı; bildiride bu görev süresince Türk devletleri arasındaki iş birliğini güçlendirme hedefi vurgulandı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ozgur-ozel-4-aralik-aciklamasi",
@@ -3762,7 +3821,8 @@
    "<p><b>Toplantıda ne açıklanacak?</b> Özel yalnızca cumhurbaşkanı adayına ilişkin soruyu orada yanıtlayacağını söyledi; içerik hakkında bilgi vermedi.</p>",
    "<p><b>Özel bu açıklamayı nerede yaptı?</b> 27 Kasım Cuma akşamı Koza TV'deki canlı yayında.</p>",
    "<p><b>Yeni Parti'nin genel başkanı kim?</b> Özgür Özel. 14 Kasım'daki kurultayda kullanılan 1.154 geçerli oyun tamamını alarak yeniden seçildi.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "mekke-anlasmasi-islamabad-komite-toplantisi",
@@ -3833,7 +3893,8 @@
    "<p><b>Komitenin bir sonraki toplantısı nerede?</b> Fidan'ın açıklamasına göre Türkiye'de. Tarih henüz açıklanmadı.</p>",
    "<p><b>Anlaşma ne zaman yürürlüğe girdi?</b> TBMM onayının ardından 14 Kasım 2026'da Resmî Gazete'de yayımlandı.</p>",
    "<p><b>Yeni üye alınacak mı?</b> Komite, katılım taleplerinin nasıl değerlendirileceğine dair prensip kararları aldı; yeni üye adı açıklanmadı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "turkiye-rusya-kek-protokolu-2026",
@@ -3885,7 +3946,8 @@
    "<p><b>Toplantı nerede yapıldı?</b> 27 Kasım 2026'da İstanbul'da.</p>",
    "<p><b>100 milyar dolar hedefi için tarih verildi mi?</b> Açıklamalarda hedefe ulaşmak için belirli bir yıl verilmedi.</p>",
    "<p><b>Protokolün uygulanması ne zaman takip edilecek?</b> Bolat'a göre iki taraf protokolün uygulanmasını 2027 yılında birlikte izleyecek.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ispanya-secimi-29-kasim-2026",
@@ -3940,7 +4002,8 @@
    "<p><b>Sandıklar saat kaçta kapanıyor?</b> Yerel saatle 20.00'de, Türkiye saatiyle 22.00'de.</p>",
    "<p><b>Hükümet kurmak için kaç sandalye gerekiyor?</b> 350 sandalyeli Meclis'te salt çoğunluk 176.</p>",
    "<p><b>Anketlerde kim önde?</b> Yasak öncesi anketlerin çoğunda PP birinci, PSOE ikinci, Vox üçüncü sırada görünüyordu.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "duterte-ucm-davasi-30-kasim",
@@ -4001,7 +4064,8 @@
    "<p><b>Duterte davası ne zaman başlıyor?</b> 30 Kasım 2026 Pazartesi, Lahey saatiyle 10.00'da (Türkiye saatiyle 12.00).</p>",
    "<p><b>Duruşma canlı izlenebilecek mi?</b> Evet, açık oturumlar UCM'nin internet sitesinden 30 dakika gecikmeyle yayımlanacak.</p>",
    "<p><b>Duterte'ye hangi ceza verilebilir?</b> UCM'de mahkûmiyet hâlinde verilebilecek en ağır ceza ömür boyu hapis.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "super-lig-13-hafta-programi-derbi",
@@ -4068,7 +4132,8 @@
    "<p><b>Derbinin hakemi kim?</b> Oğuzhan Çakır.</p>",
    "<p><b>Fenerbahçe bu hafta kiminle oynuyor?</b> 29 Kasım Pazar 19.00'da Erzurumspor FK'yı konuk ediyor.</p>",
    "<p><b>Süper Lig'de lider kim?</b> 12. hafta sonunda 31 puanla Galatasaray lider.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "formula-1-katar-gp-2026-saat-kacta",
@@ -4140,7 +4205,8 @@
    "<p><b>Sıralama turları ne zaman?</b> 28 Kasım Cumartesi, Türkiye saatiyle 21.00'de.</p>",
    "<p><b>Katar'da sprint yarışı var mı?</b> Hayır, resmî programda sprint oturumu bulunmuyor.</p>",
    "<p><b>2026 Formula 1 şampiyonu kim?</b> Pilotlarda Kimi Antonelli, takımlarda Mercedes.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "yds-2-sonuclari-ne-zaman-2026",
@@ -4194,7 +4260,8 @@
    "<p><b>Sonuçlara nereden bakılır?</b> sonuc.osym.gov.tr adresinden ya da ÖSYM'nin mobil uygulamasından, T.C. kimlik numarası ve aday şifresiyle.</p>",
    "<p><b>YDS'de yanlışlar doğruyu götürüyor mu?</b> Hayır. ÖSYM kılavuzuna göre yalnızca doğru cevaplar değerlendiriliyor.</p>",
    "<p><b>YDS puanı kaç yıl geçerli?</b> Sınav tarihinden itibaren beş yıl; ancak kurumlar kendi ilanlarında farklı süre isteyebiliyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ogrenci-affi-dgs-lisans-tamamlama",
@@ -4256,7 +4323,8 @@
    "<p><b>Son başvuru tarihi ne zaman?</b> 9 Aralık 2026. Mücbir sebep ve askerlik için ayrı süreler var.</p>",
    "<p><b>Başvuru nereye yapılıyor?</b> Kayıt hakkı kazandığınız ya da ilişiğinizin kesildiği üniversiteye.</p>",
    "<p><b>Geçmiş yılların harcı istenecek mi?</b> Hayır. YÖK'e göre kayıt tarihinden önceki yıllar için ücret alınmıyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "firat-oxford-test-of-english-23-aralik",
@@ -4317,7 +4385,8 @@
    "<p><b>Fırat Üniversitesi'ndeki sınav ne zaman?</b> 23 Aralık 2026 Çarşamba, saat 13.00'te YDYO binasındaki bilgisayar laboratuvarında.</p>",
    "<p><b>Dört modüle de girmek zorunlu mu?</b> Hayır. OUP'a göre modüller tek tek ya da birlikte alınabiliyor.</p>",
    "<p><b>Sonuçlar ne zaman açıklanıyor?</b> Dinleme ve okuma aynı gün; konuşma ve yazma çoğunlukla beş iş günü içinde, en geç 14 gün içinde.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "gecikme-zammi-yuzde-3-2",
@@ -4369,7 +4438,8 @@
    "<p><b>Yeni gecikme zammı oranı kaç?</b> Her ay için ayrı ayrı yüzde 3,2.</p>",
    "<p><b>Eski borçlarım da yeni orandan mı hesaplanacak?</b> Hayır. Kararın yürürlüğünden önceki aylar için eski oran (yüzde 3,7), sonraki aylar için yeni oran uygulanıyor.</p>",
    "<p><b>Tecil faizi ne kadar oldu?</b> Yıllık yüzde 29. 27 Kasım 2026'dan itibaren yapılan başvurularda bu oran geçerli.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "kasim-indirimleri-10-gun-kurali",
@@ -4418,7 +4488,8 @@
    "<p><b>Efsane Cuma 2026 hangi gün?</b> Kasım ayının son cuması olan 27 Kasım 2026. Birçok satıcı kampanyayı günlerce sürdürüyor; başlangıç ve bitiş tarihini reklamda yazmak zorunlu.</p>",
    "<p><b>İndirim öncesi fiyat nasıl belirlenmeli?</b> İndirimin başladığı tarihten önceki 10 gün içinde uygulanan en düşük fiyat esas alınmalı.</p>",
    "<p><b>Sahte indirimin cezası ne kadar?</b> İhlalin niteliğine ve mecraya göre 99 bin 339 liradan 39 milyon 916 bin 524 liraya kadar idari para cezası.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "hafta-sonu-hava-durumu-28-29-kasim",
@@ -4470,7 +4541,8 @@
    "<p><b>Hafta sonu kar yağacak mı?</b> Pazar günü Doğu Karadeniz'in iç kesimleri ile Doğu Anadolu'nun kuzey ve doğusunda karla karışık yağmur ve kar bekleniyor.</p>",
    "<p><b>Cumartesi yağmur var mı?</b> Yurdun büyük bölümünde yok. Trakya'da, özellikle Edirne, Kırklareli ve Tekirdağ çevrelerinde kuvvetli sağanak bekleniyor.</p>",
    "<p><b>Elazığ'da hafta sonu hava nasıl?</b> Cumartesi yağış beklenmiyor; pazar günü Doğu Anadolu'nun Erzincan ve Malatya dışındaki kesimleri için sağanak öngörülüyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ab-butce-zirvesi-2028-2034-anlasma-yok",
@@ -4524,7 +4596,8 @@
    "<p><b>Hangi ülkeler daha fazla kesinti istiyor?</b> Almanya, Avusturya, Belçika, Danimarka, Finlandiya, Hollanda ve İsveç, önerilen 204 milyar avroluk kesintiyi yetersiz buldu.</p>",
    "<p><b>Liderler yeniden ne zaman toplanacak?</b> Görüşmeler 17 Aralık'ta başlayacak zirvede sürecek.</p>",
    "<p><b>Ukrayna kredisi onaylandı mı?</b> Hayır. 45 milyar avroluk kredi önerisini 24 ülke destekledi, ancak nihai karar aralık ayına kaldı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "fao-wfp-aclik-riski-raporu-2027",
@@ -4576,7 +4649,8 @@
    "<p><b>Rapor hangi dönemi kapsıyor?</b> Aralık 2026 ile Mayıs 2027 arasındaki altı aylık dönemi.</p>",
    "<p><b>Listede kaç sıcak nokta var?</b> 16. Bunların beşi en yüksek, dördü çok yüksek endişe grubunda.</p>",
    "<p><b>Türkiye listede mi?</b> Hayır. Raporda Türkiye bir açlık sıcak noktası olarak yer almıyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "avrupa-kupalari-turk-takimlari-4te-4",
@@ -4657,7 +4731,8 @@
    "<p><b>Fenerbahçe'nin maçı neden Londra'da oynandı?</b> Shakhtar Donetsk, Ukrayna'daki savaş nedeniyle iç saha maçlarını ülke dışında oynuyor; bu maçın ev sahibi stadı Londra'daki Stamford Bridge'di.</p>",
    "<p><b>Beşiktaş'ın Avrupa Ligi'ndeki sıradaki maçı hangisi?</b> Beşiktaş, lig aşamasının 6. haftasında Bayer Leverkusen'e konuk olacak.</p>",
    "<p><b>Trabzonspor'un kaç puanı var?</b> Trabzonspor, Konferans Ligi'nde 4 maçta 3 galibiyetle 9 puan topladı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "12-dev-adam-italya-86-72-izlanda-maci",
@@ -4724,7 +4799,8 @@
    "<p><b>12 Dev Adam Dünya Kupası'na katıldı mı?</b> Evet. Türkiye, Avrupa elemelerinden Dünya Kupası biletini alan ilk takım oldu.</p>",
    "<p><b>Türkiye-İzlanda maçı saat kaçta?</b> 29 Kasım Pazar günü saat 19.00'da, Turkcell Basketbol Gelişim Merkezi'nde.</p>",
    "<p><b>Maçın biletleri nereden alınır?</b> Biletix ve Bubilet'ten; fiyatlar 250 TL ile 1.000 TL arasında.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "spacex-1-milyon-uydu-fcc-onayi",
@@ -4774,7 +4850,8 @@
    "<p><b>Starmind, Starlink ile aynı şey mi?</b> Hayır. Starlink internet bağlantısı sağlayan uydu ağı; Starmind ise yapay zekâ hesaplaması yapacak ayrı bir sistem. İkisi lazer bağlantılarla birbirine bağlanabilecek.</p>",
    "<p><b>Uydular ne zaman fırlatılacak?</b> SpaceX ilk fırlatmaları 2027'de yapmayı planlıyor. FCC'nin şartına göre en geç 25 Kasım 2033'te en az bir uydu yörüngede olmalı.</p>",
    "<p><b>Türkiye'den bakınca bu uydular görülecek mi?</b> Alçak yörüngedeki uydular gün batımından sonra gökyüzünde hareket eden ışık noktaları olarak görülebiliyor. Kaç tanesinin, ne zaman görüleceği fırlatma takvimine bağlı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "yapay-zekali-oyuncak-yasagi-new-york",
@@ -4820,7 +4897,8 @@
    "<p><b>Yasak ne zaman başlıyor?</b> İmzadan 90 gün sonra. PPC Land'in hesabına göre bu tarih 22 Şubat 2027'ye denk geliyor; bu nedenle bu yılbaşı döneminde satışlar henüz yasak değil.</p>",
    "<p><b>Evdeki yapay zekâlı oyuncak toplatılacak mı?</b> Hayır. Yasak satış ve dağıtımı kapsıyor; sahip olmak ya da kullanmak yasak değil.</p>",
    "<p><b>Ceza ne kadar?</b> Her ihlal için günlük 15 bin dolara kadar. Cezayı istemek için dava açma yetkisi New York Başsavcılığında.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "e-nabiz-saglik-verisi-123-petabayt",
@@ -4861,7 +4939,8 @@
    "<p><b>Petabayt ne kadar büyük?</b> Bir petabayt yaklaşık 1 milyon gigabayt ediyor. 123 petabayt, bu ölçeğin 123 katı.</p>",
    "<p><b>METRA tanı koyuyor mu?</b> Hayır. Bakanlığa göre sistem mamografilerde şüpheli alanları hekime gösteriyor, nihai değerlendirmeyi hekim yapıyor.</p>",
    "<p><b>Organ bağışı beyanı nereden yapılıyor?</b> Bakanlığın açıklamasına göre e-Nabız ve e-Devlet üzerinden yapılabiliyor; bu yolla 188 binden fazla beyan alındı.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ebola-salgini-dso-acil-durum-2026",
@@ -4914,7 +4993,8 @@
    "<p><b>Bu salgın Türkiye için risk mi?</b> DSÖ'nün 17 Kasım değerlendirmesine göre KDC ile bağlantısı yüksek olup müdahale kapasitesi güçlü ülkelerde ve diğer ülkelerin çoğunda risk düşük.</p>",
    "<p><b>Uluslararası acil durum ne demek?</b> DSÖ'nün Uluslararası Sağlık Tüzüğü kapsamında, birden fazla ülkeyi ilgilendiren ve ortak müdahale gerektiren olaylar için verdiği en üst düzey uyarılardan biri. Bu salgın için mayıs ayında ilan edildi.</p>",
    "<p><b>Kenya ve Nijerya'da salgın bitti mi?</b> Henüz resmî olarak bitmedi. DSÖ'nün 20 Kasım bültenine göre iki ülkede de son hastalar taburcu edildi ve salgının sona erdiğini ilan etmek için gereken 42 günlük geri sayım sürüyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "meb-15-bin-ogretmen-kontenjan-dagilimi",
@@ -4967,7 +5047,7 @@
    "<p><b>Hazırlık eğitimi ne zaman başlıyor?</b> Kayıtlar tamamlandıktan sonra 22 Şubat 2027'de başlayacak.</p>"
   ],
   "son_dakika": true,
-  "one_cikan": true
+  "bolum": "arsiv"
  },
  {
   "slug": "bina-yangin-yonetmeligi-2026",
@@ -5023,7 +5103,8 @@
    "<p><b>Mevcut binalara ne kadar süre verildi?</b> Ek tedbir yükümlülüğü olan binaların bu işleri 1 Ocak 2029'a kadar tamamlaması gerekiyor.</p>",
    "<p><b>Kapalı otoparka istediğim kadar şarj istasyonu kurulabilir mi?</b> Hayır. Dışarıya açılan katlarda kapasitenin yüzde 20'si, diğer katlarda yüzde 10'u esas; fazlası için itfaiyenin uygun görüşü gerekiyor.</p>"
   ],
-  "one_cikan": true
+  "one_cikan": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "icisleri-bakanligi-1170-sozlesmeli-personel-alimi",
@@ -5076,7 +5157,8 @@
    "<p><b>Başvuru nereden yapılır?</b> Yalnızca e-Devlet üzerinden; posta ya da elden başvuru kabul edilmiyor.</p>",
    "<p><b>Kaç KPSS puanı gerekiyor?</b> Öğrenim düzeyine uygun 2026 KPSS puan türünden (P3, P93 ya da P94) en az 60.</p>",
    "<p><b>Mülakat var mı?</b> Evet. Kadro sayısının dört katına kadar aday sözlü sınava çağrılacak; geçme notu 70.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ocak-2027-memur-zammi",
@@ -5137,7 +5219,8 @@
    "<p><b>Temmuz 2027'de memurlar ne kadar zam alacak?</b> Toplu sözleşmeye göre yüzde 4 ve 2027'nin ilk yarısında oluşacak enflasyon farkı.</p>",
    "<p><b>Kesin oran ne zaman belli olacak?</b> TÜİK'in aralık enflasyonunu açıklamasıyla, Ocak 2027'nin ilk günlerinde.</p>"
   ],
-  "kesinlesmemis": true
+  "kesinlesmemis": true,
+  "bolum": "arsiv"
  },
  {
   "slug": "2027-butcesi-plan-butce-komisyonu",
@@ -5199,7 +5282,8 @@
    "<p><b>Bütçe Meclis'te ne zaman görüşülecek?</b> Genel Kurul görüşmeleri 7 Aralık'ta başlayıp 20 Aralık'ta tamamlanacak.</p>",
    "<p><b>2027 bütçe açığı ne kadar?</b> 3 trilyon 868 milyar lira; millî gelirin yaklaşık yüzde 3,5'i.</p>",
    "<p><b>Bütçe ne zaman yürürlüğe girecek?</b> Genel Kurul'da kabul edilip Resmî Gazete'de yayımlanmasının ardından 1 Ocak 2027'de.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "kredi-karti-faiz-oranlari-aralik-2026",
@@ -5257,7 +5341,8 @@
    "<p><b>KMH faizi ne kadar oldu?</b> 1 Aralık'tan itibaren azami aylık akdi faiz yüzde 4,08, gecikme faizi yüzde 4,38.</p>",
    "<p><b>Bankam hemen indirim yapmak zorunda mı?</b> Oranlar tavandır; bankanın uyguladığı faiz 1 Aralık'tan itibaren bu tavanı aşamaz.</p>",
    "<p><b>Borcumu tam ödüyorsam etkilenir miyim?</b> Hayır. Ekstre borcunu son ödeme tarihinde tamamen ödeyenlere faiz işlemiyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "2026-ales-3-sinavi",
@@ -5307,7 +5392,8 @@
     "ad": "ÖSYM duyurusu: 2026-ALES/3 sınava giriş belgeleri",
     "url": "https://osym.gov.tr/2026-ales3-sinava-giris-belgeleri-erisime-acildi"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "2027-ags-sinav-tarihi",
@@ -5352,7 +5438,8 @@
     "ad": "ÖSYM 2026 MEB-AGS Kılavuzu",
     "url": "https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-p9djhk-30105733.pdf"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "kpss-2026-2-tercih-tarihleri",
@@ -5387,7 +5474,8 @@
    "<p><b>Tercihler nereden yapılıyor?</b> ÖSYM Aday İşlemleri Sistemi'nden (ais.osym.gov.tr), T.C. kimlik numarası ve ÖSYM aday şifresiyle.</p>",
    "<p><b>Son gün tercih yapılabilir mi?</b> Evet, tercihler 24 Aralık'a kadar alınacak. Ancak son gün sistem yoğunluğu yaşanabildiği için işlemi birkaç gün önceden tamamlamak daha güvenli.</p>",
    "<p><b>Kaç kadro tercih edilebilir?</b> Tercih sayısı sınırı her dönemin kılavuzunda belirtiliyor; KPSS-2026/2 için kılavuz yayımlanınca netleşecek.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "zorunlu-staj-sigortasi",
@@ -5426,7 +5514,9 @@
    "<p><b>Staj sigortası için işyerine para ödemem gerekir mi?</b> Hayır. Zorunlu stajda prim ödeme yükümlüsü üniversitedir; öğrenciden ya da işyerinden prim alınmaz.</p>",
    "<p><b>Staj sırasında kaza geçirirsem ne olur?</b> İşyeri kazayı SGK'ya bildirmekle yükümlüdür. Siz de durumu hemen üniversitenizin staj birimine iletin; iş kazası sigortası tedavi ve geçici iş göremezlik gibi hakları kapsar.</p>",
    "<p><b>Stajım uzaktan ya da okulda yapılıyorsa sigorta yapılır mı?</b> Bu konuda uygulama üniversiteden üniversiteye değişiyor; staj birimine sorun.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Öğrenci işleri"
  },
  {
   "slug": "yatay-gecis-ek-madde-1-2027",
@@ -5462,7 +5552,9 @@
    "<p><b>Ek Madde-1 ile geçen tekrar geçiş yapabilir mi?</b> Bu yolla ikinci kez geçemez; yalnızca ilk kayıtlı olduğu programa dönebilir. Not ortalamasıyla kurumlar arası geçiş ise ayrı bir yol.</p>",
    "<p><b>Bu yıl yerleştim, bahar döneminde başvurabilir miyim?</b> Evet. Kayıt yılı kısıtı yalnızca güz dönemi için geçerli.</p>",
    "<p><b>Hangi yılın taban puanı esas alınıyor?</b> Hedef programın güncel taban puanı değil, sizin YKS ile yerleştiğiniz yıldaki taban puanı.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Öğrenci işleri"
  },
  {
   "slug": "erasmus-2027-basvuru",
@@ -5500,7 +5592,9 @@
    "<p><b>Dil sınavından kaç puan almak gerekiyor?</b> Ulusal bir baraj yok. Asgari puanı üniversite belirliyor ve başvuru ilanında açıklıyor.</p>",
    "<p><b>Başvuru nereden yapılıyor?</b> Ulusal Ajans'ın erasmusbasvuru.ua.gov.tr sistemi üzerinden; tarihler ve kontenjanlar ise kendi üniversitenizin ilanında yer alıyor.</p>",
    "<p><b>Daha önce Erasmus'a giden tekrar gidebilir mi?</b> Aynı kademede toplam 12 ayı aşmamak şartıyla gidebilir, ama seçim puanından 10 puan düşülüyor.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Öğrenci işleri"
  },
  {
   "slug": "not-donusum-tablosu-4luk-100luk",
@@ -5537,7 +5631,9 @@
    "<p><b>3,00 ortalama 100'lükte kaç?</b> 76,66. Bir üst basamak olan 3,25 ise 82,50 ediyor.</p>",
    "<p><b>Kendi hesapladığım değeri başvuruya yazabilir miyim?</b> İlan aksini söylemiyorsa YÖK tablosundaki değeri yazın; tabloya ilanı veren kurum ya da üniversitenizin öğrenci işleri sayfasından ulaşabilirsiniz.</p>",
    "<p><b>Tablo 1,00'ın altını gösteriyor mu?</b> Hayır. Tablo 1,00 ortalamadan (30 puan) başlıyor.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Öğrenci işleri"
  },
  {
   "slug": "ogrenci-askerlik-tecili-yas-siniri",
@@ -5578,7 +5674,9 @@
    "<p><b>28 yaşımı doldurduğum yıl mezun olamazsam ne olur?</b> Erteleme o yılın 31 Aralık'ında sona eriyor ve okul devam etse bile askerlik yükümlülüğü başlıyor.</p>",
    "<p><b>Yüksek lisansa başlayınca 32 yaş sınırı kendiliğinden mi uygulanıyor?</b> Kanun yüksek lisans ve doktora ertelemesini ilgili kurumun teklifine bağlıyor. Bildirimi enstitü yapıyor; durumunuzu yine e-Devlet'ten kontrol etmelisiniz.</p>",
    "<p><b>Çift anadal yapan biri ilk bölümünü bitirirse erteleme biter mi?</b> Hayır. Kanuna göre programlardan birini bitiren öğrencinin ertelemesi diğer programdaki öğrenimi nedeniyle sürüyor. Çift anadal şartlarını <a href=\"/haberler/cift-anadal-yandal-sartlari.html\">çift anadal ve yandal haberimizde</a> anlattık.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Öğrenci işleri"
  },
  {
   "slug": "cift-anadal-yandal-sartlari",
@@ -5616,7 +5714,9 @@
    "<p><b>İlk yüzde 20'de değilim, şansım var mı?</b> Ortalamanız en az 70 ise ve yerleştiğiniz yılki puanınız gitmek istediğiniz programın o yılki taban puanından düşük değilse başvurabilirsiniz.</p>",
    "<p><b>Yandal sertifikası diploma yerine geçer mi?</b> Hayır. Sertifika, o alanın diplomasının verdiği hakları sağlamıyor.</p>",
    "<p><b>Çift anadal ve yandalı aynı anda yapabilir miyim?</b> Evet, yönetmelik buna izin veriyor; ancak aynı anda ikinci bir çift anadal yapılamıyor. Yatay geçişi düşünüyorsanız <a href=\"/haberler/yatay-gecis-ek-madde-1-2027.html\">ek madde-1 ile yatay geçiş haberimize</a> de bakabilirsiniz.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Öğrenci işleri"
  },
  {
   "slug": "e-devlet-ogrenci-belgesi-alma",
@@ -5653,7 +5753,9 @@
    "<p><b>Islak imza gerekir mi?</b> Barkodlu belge doğrulanabildiği için çoğu kurum imza istemiyor. Kurum ısrar ediyorsa öğrenci işlerinden imzalı belge alabilirsiniz.</p>",
    "<p><b>Belgenin geçerlilik süresi var mı?</b> Belge, oluşturulduğu tarihteki kaydınızı gösteriyor. Pek çok kurum yakın tarihli belge istediği için belgeyi işlemden hemen önce yeniden oluşturmak en güvenlisi; kurumun şartına bakın.</p>",
    "<p><b>Mezun olunca aynı ekrandan belge alınır mı?</b> Hayır. Mezunlar YÖK'ün Yükseköğretim Mezun Belgesi Sorgulama hizmetini kullanıyor.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Öğrenci işleri"
  },
  {
   "slug": "pomodoro-teknigi-ders-calisma",
@@ -5691,7 +5793,9 @@
    "<p><b>25 dakika neden?</b> Cirillo bu süreyi kendi denemeleriyle belirledi; bilimsel olarak tek doğru süre değil. Biwer ve arkadaşlarının çalışmasında 12 ve 24 dakikalık turların ikisi de kendi molasını seçmeye göre daha iyi sonuç verdi.</p>",
    "<p><b>Molada ne yapmalıyım?</b> Zihni yormayan bir şey: Esneme, kısa yürüyüş, su içmek, gözleri uzağa dinlendirmek. Yeni bir bilgi yüklemek ya da sosyal medyada gezinmek molayı dinlendirici olmaktan çıkarabilir.</p>",
    "<p><b>Kaç tur çalışmak yeterli?</b> Kişiden ve dersten derse değişiyor. Gerçekçi bir başlangıç günde iki set, yani sekiz tur; ilerleyen günlerde ihtiyaca göre artırılabilir.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Ders ve sınav"
  },
  {
   "slug": "ekran-goz-yorgunlugu-20-20-20",
@@ -5726,7 +5830,9 @@
    "<p><b>20 feet kaç metre?</b> Yaklaşık 6 metre. Tam ölçmek gerekmiyor; amaç gözün yakına odaklanmayı bırakıp uzağa bakmasını sağlamak.</p>",
    "<p><b>Telefonda da geçerli mi?</b> Evet. AOA'nın tanımı bilgisayarla birlikte tablet ve telefonu da kapsıyor; telefondan uzun süre okurken de aynı molalar geçerli.</p>",
    "<p><b>Göz damlası kullanmalı mıyım?</b> AAO, kuruluk için reçetesiz suni gözyaşı damlalarının rahatlatabileceğini belirtiyor. Hangi damlanın uygun olduğunu göz hekimine ya da eczacıya sormak gerekir; şikâyet sürüyorsa göz hekimine başvurun.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Sağlıklı yaşam"
  },
  {
   "slug": "kyk-aralik-odemesi-2026",
@@ -5762,7 +5868,8 @@
    "<p><b>Hem burs hem kredi alınabilir mi?</b> Hayır. KYK'da aynı dönemde yalnızca biri, burs ya da öğrenim kredisi alınabiliyor.</p>",
    "<p><b>Yeni kayıtlı öğrenciler aralıkta ne alacak?</b> Kasımda ekim ve kasımı birlikte alan öğrenciler, aralıkta diğer öğrenciler gibi bir aylık tutar alacak.</p>",
    "<p><b>Ödeme günü hafta sonuna denk gelirse ertelenir mi?</b> Kasımda ödemeler pazar günü de yapıldı. KYGM aksi yönde bir duyuru yapmadıkça aralıkta da 6 Aralık Pazar günü ödeme bekleniyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "2027-resmi-tatiller",
@@ -5799,7 +5906,8 @@
    "<p><b>2027 Kurban Bayramı kaç gün?</b> Dört gün: 16-19 Mayıs. Arife 15 Mayıs Cumartesi günü.</p>",
    "<p><b>Bayram tatili 9 gün olacak mı?</b> Henüz bir karar yok. İdari izin, Cumhurbaşkanlığı genelgesiyle açıklanır; karar çıkmadan bilet ve tatil planını buna göre yapmamak daha güvenli.</p>",
    "<p><b>31 Aralık resmî tatil mi?</b> Hayır. Yılbaşı tatili yalnızca 1 Ocak günü; 31 Aralık normal iş ve ders günü.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "firat-universitesi-final-tarihleri-2027",
@@ -5837,7 +5945,8 @@
    "<p><b>Finaller hafta sonu da yapılabilir mi?</b> Evet. Takvimdeki final dönemi 4 Ocak Pazartesi ile 17 Ocak Pazar arasını kapsıyor; bölümler sınavları bu aralıktaki hafta sonlarına da yerleştirebilir.</p>",
    "<p><b>Bahar dönemi ne zaman başlıyor?</b> Dersler 8 Şubat 2027 Pazartesi günü başlıyor. Ders kaydı ve harç ödemesi ondan önceki hafta, 1-4 Şubat arasında.</p>",
    "<p><b>Bütünleme notu finalin yerine mi geçer?</b> Bütünleme sınavı, o dersin final sınavının yerine geçer; başarı notu vize ile bütünleme notu üzerinden hesaplanır. Ağırlıklar dersin ve birimin uygulamasına göre değişebileceği için bölümünüzün duyurusunu kontrol edin.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "gunde-kac-kahve-icilmeli-kafein-siniri",
@@ -5873,7 +5982,9 @@
    "<p><b>Günde kaç bardak çay içilebilir?</b> Tek bir sayı yok; çayın demi ve bardağın büyüklüğü kafein miktarını değiştiriyor. Önemli olan çay, kahve, kola ve enerji içeceğinden gelen kafeinin toplamının 400 mg'ı aşmaması.</p>",
    "<p><b>Kahveyi bırakınca baş ağrısı neden oluyor?</b> BfR'ye göre düzenli kafein tüketenlerde ani bırakma baş ağrısı, yorgunluk ve dikkat dağınıklığına yol açabiliyor. Miktarı birkaç güne yayarak azaltmak bu etkileri hafifletebilir.</p>",
    "<p><b>Sınavdan önce kahve içmek işe yarar mı?</b> Alışık olduğunuz miktarı aşmamak en güvenli yol; BfR, yüksek dozların çarpıntı, huzursuzluk ve sinirliliğe yol açabildiğini belirtiyor. Sınav sabahı ilk kez enerji içeceği denemek iyi bir fikir değil. Sınav kaygısıyla baş etmek için <a href=\"/haberler/sinav-kaygisi-10-dakika-yazma.html\">10 dakikalık yazma yöntemi</a> de denemeye değer.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Sağlıklı yaşam"
  },
  {
   "slug": "osym-2027-ales-yds-yokdil-kpss-tarihleri",
@@ -5906,7 +6017,8 @@
    "<h2>Dönem planına nasıl yerleştirilmeli?</h2>",
    "<p>Fırat Üniversitesi'nin akademik takviminde bahar dönemi ara sınavları genellikle nisan ayına, finaller ise haziran ayına denk geliyor. Bu tablo, nisan ortasındaki ALES/1 için hazırlığın büyük bölümünün şubat ve mart aylarında tamamlanmasını gerektiriyor. Temmuz ayında art arda gelen ALES/2 ve YÖKDİL/2 ise finallerden sonra yoğun bir yaz çalışmasına imkân tanıyor. Sınav tarihlerini KampüsCepte'deki akademik takvimle yan yana koymak, hangi haftaların yükünün ağır olacağını önceden görmeyi kolaylaştırır.</p>",
    "<p>ÖSYM, sınav takviminin gerekli görülmesi hâlinde güncellenebileceğini belirtiyor; sonuç tarihleri de planlanan tarihler olarak yer alıyor. Başvuru ücretleri, oturum saatleri ve sınav kuralları her sınavın kılavuzuyla birlikte duyurulacak. Bu nedenle başvuru öncesinde ÖSYM'nin resmî sitesindeki duyuruları kontrol etmek en sağlıklı yol.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "dso-saglikli-beslenme-olculeri-ogrenciler",
@@ -5938,7 +6050,9 @@
    "<div class=\"kutu-bilgi\"><p><b>Menüyü önceden görün</b> KampüsCepte ana sayfasında yurt ve Üniversite Evi menüleri günlük olarak yayımlanıyor. Günün menüsüne önceden bakmak, öğünün eksik kalan kısmını (örneğin sebze ya da meyve) gün içinde tamamlamayı kolaylaştırır.</p></div>",
    "<div class=\"kutu-bilgi\"><p><b>Not</b> Bu haber DSÖ'nün genel nüfusa yönelik önerilerini aktarmaktadır, kişisel beslenme tavsiyesi değildir. Kronik bir rahatsızlığı olanların ya da özel bir beslenme programına ihtiyaç duyanların hekime veya diyetisyene danışması önerilir.</p></div>",
    "<p>DSÖ'nün ölçüleri bir diyet listesi değil, sınırları ve hedefleri gösteren bir çerçeve. Kısıtlı bütçe ve yoğun ders programıyla yaşayan bir öğrenci için bile bu çerçeve, tabağa bir kepçe daha sebze eklemek, şekerli içeceği suyla değiştirmek ve tuzluğu masada bırakmak gibi küçük kararlarla karşılanabiliyor.</p>"
-  ]
+  ],
+  "bolum": "rehber",
+  "rehber": "Sağlıklı yaşam"
  },
  {
   "slug": "finansal-veri-masasi-yunus-emre-gur",
@@ -5976,7 +6090,8 @@
   "gorsel_kaynak": "Temsilî görsel",
   "saat": "18.45",
   "kaynak": "Dr. Öğr. Üyesi Yunus Emre Gür'ün öğrencilere duyurusu ve Finansal Veri Masası 1.0.1 kullanım kılavuzu",
-  "onceki_okunma": 49
+  "onceki_okunma": 49,
+  "ana": 1
  },
  {
   "slug": "yks-2027-takvimi-aciklandi",
@@ -6005,7 +6120,8 @@
    "<div class=\"kutu-bilgi\"><p><b>Üniversite öğrencilerini de ilgilendiriyor</b> Yerleştiği programı değiştirmek isteyen öğrenciler de YKS'ye yeniden girebiliyor. Sınava girmeyi düşünenlerin başvuru tarihlerini şimdiden takvimlerine işlemesi, vize ve final dönemleriyle çakışan hazırlık planını erkenden yapmalarını kolaylaştırır.</p></div>",
    "<p>Takvimin erken açıklanması, adaylara yaklaşık yedi aylık bir hazırlık süresini net biçimde planlama imkânı veriyor. Başvuru ve sınav tarihlerinde yapılabilecek olası değişiklikler ÖSYM tarafından duyurulacak.</p>"
   ],
-  "kaynak": "ÖSYM 2027 Yılı Sınav Takvimi (28 Ekim 2026)"
+  "kaynak": "ÖSYM 2027 Yılı Sınav Takvimi (28 Ekim 2026)",
+  "bolum": "arsiv"
  },
  {
   "slug": "kyk-burs-kredi-2026-2027-odemeler",
@@ -6090,7 +6206,9 @@
    "<div class=\"kutu-bilgi\"><p><b>Not</b> Bu haber genel sağlık önerilerini aktarmaktadır. Kronik bir rahatsızlığı olan ya da yeni bir egzersiz programına başlamadan önce emin olmak isteyenlerin bir sağlık profesyoneline danışması önerilir.</p></div>",
    "<p>Haftada 150 dakika, günde yaklaşık 20 dakikaya denk geliyor. Bu süre, ders programı yoğun bir öğrenci için bile ulaşılabilir bir hedef.</p>"
   ],
-  "kaynak": "Dünya Sağlık Örgütü, Fiziksel Aktivite ve Hareketsiz Davranış Rehberi (2020)"
+  "kaynak": "Dünya Sağlık Örgütü, Fiziksel Aktivite ve Hareketsiz Davranış Rehberi (2020)",
+  "bolum": "rehber",
+  "rehber": "Sağlıklı yaşam"
  },
  {
   "slug": "uyku-duzeni-ve-notlar-mit-arastirmasi",
@@ -6119,7 +6237,9 @@
    "<ul><li>Sınav haftasında uykudan kısmak yerine çalışmayı döneme yaymak hem öğrenmeyi hem uykuyu korur.</li><li>Her gün benzer saatlerde yatıp kalkmak, uyku süresindeki dalgalanmayı azaltır.</li><li>Sabaha kadar çalışıp sınav öncesi erken yatmak, dönem boyunca kaybedilen uykuyu telafi etmeyebilir.</li></ul>",
    "<p>Araştırma, akademik başarının yalnızca ders başında geçen saatlerle değil, o saatlerin dışında nasıl dinlenildiğiyle de ilgili olduğunu hatırlatıyor.</p>"
   ],
-  "kaynak": "Okano, K. ve ark. (2019), npj Science of Learning 4:16; MIT News"
+  "kaynak": "Okano, K. ve ark. (2019), npj Science of Learning 4:16; MIT News",
+  "bolum": "rehber",
+  "rehber": "Ders ve sınav"
  },
  {
   "slug": "sinav-kaygisi-10-dakika-yazma",
@@ -6148,11 +6268,13 @@
    "<div class=\"kutu-bilgi\"><p><b>Ne zaman destek almalı?</b> Kısa süreli sınav heyecanı doğaldır. Ancak kaygı uykuyu, iştahı ya da günlük yaşamı uzun süre etkiliyorsa, sınavlara girmekten kaçınmaya neden oluyorsa bir uzmandan destek almak önemlidir. Üniversitelerin psikolojik danışmanlık birimleri öğrencilere bu konuda ücretsiz destek sunabilmektedir.</p></div>",
    "<p>Yazma yöntemi her öğrencide aynı etkiyi göstermeyebilir ve düzenli çalışmanın yerini tutmaz. Yine de maliyetsiz, kolay ve bilimsel olarak denenmiş bir yöntem olarak vize haftasında denemeye değer.</p>"
   ],
-  "kaynak": "Ramirez, G. ve Beilock, S. L. (2011), Science 331(6014): 211-213; Chicago Üniversitesi"
+  "kaynak": "Ramirez, G. ve Beilock, S. L. (2011), Science 331(6014): 211-213; Chicago Üniversitesi",
+  "bolum": "rehber",
+  "rehber": "Ders ve sınav"
  },
  {
   "slug": "verimli-ders-calismanin-sirri",
-  "baslik": "Daha Verimli Ders Çalışmanın Sırrı: Saatlerce Masada Oturmak Değil, Doğru Yöntemi Kullanmak",
+  "baslik": "Hangi ders çalışma yöntemi gerçekten işe yarıyor? 10 yöntemin karnesi",
   "tarih": "23 Kasım 2026",
   "iso": "2026-11-23",
   "saat": "11.50",
@@ -6162,21 +6284,25 @@
   "h": 900,
   "alt": "Kütüphanede masa lambası, açık kitap, yapışkan notlar ve kum saati",
   "gorsel_kaynak": "Temsilî görsel",
-  "ozet": "Sınav dönemlerinde uzun saatler ders çalışmak her zaman başarıyı beraberinde getirmiyor. Uzmanların önerdiği etkili öğrenme yöntemleri, öğrencilerin bilgileri daha kalıcı hâle getirmesine yardımcı oluyor.",
+  "ozet": "Altını çizmek ve tekrar okumak en çok kullanılan ama en az işe yarayan yöntemlerden. On yöntemi inceleyen araştırmada en yüksek notu alan ikisi ve haftalık uygulama planı.",
   "govde": [
-   "<p>Üniversite hayatında öğrencilerin en çok karşılaştığı sorunlardan biri, ders çalışmaya ayrılan zamanın verimli kullanılamaması. Saatlerce kitap başında oturmasına rağmen öğrendiklerini kısa sürede unutan öğrenciler için doğru çalışma yöntemlerini uygulamak büyük önem taşıyor.</p>",
-   "<p>Eğitim alanındaki araştırmalar, yalnızca metinleri tekrar tekrar okumanın öğrenme açısından her zaman yeterli olmadığını ortaya koyuyor. Bunun yerine aktif hatırlama, aralıklı tekrar ve konuları kendi cümleleriyle açıklama gibi yöntemler öğrenme sürecini destekliyor.</p>",
-   "<h2>Aktif Hatırlama Yöntemini Deneyin</h2>",
-   "<p>Bir konuyu öğrendikten sonra kitabı kapatıp akılda kalanları anlatmaya çalışmak, öğrenilen bilgilerin hatırlanmasını güçlendirebilir. Öğrenciler kendilerine sorular hazırlayarak veya küçük deneme sınavları yaparak bu yöntemi uygulayabilir.</p>",
-   "<h2>Çalışma Süresini Küçük Bölümlere Ayırın</h2>",
-   "<p>Uzun ve kesintisiz çalışma seansları yerine belirli aralıklarla mola vermek dikkatin korunmasına yardımcı olabilir. Örneğin 25 dakika çalışma ve 5 dakika mola şeklinde ilerleyen Pomodoro yöntemi tercih edilebilir.</p>",
-   "<div class=\"kutu-bilgi\"><p><b>Pomodoro nasıl uygulanır?</b> Tek bir işe odaklanıp 25 dakika çalış, ardından 5 dakika mola ver. Dört turun sonunda 15–30 dakikalık daha uzun bir mola ver. Mola sırasında telefona değil, kalkıp biraz hareket etmeye zaman ayırmak dikkatin toparlanmasına yardımcı olur.</p></div>",
-   "<h2>Tekrarı Son Güne Bırakmayın</h2>",
-   "<p>Bir konuyu öğrendikten sonra farklı günlerde yeniden gözden geçirmek, bilgilerin uzun süreli hafızada yer edinmesini destekler. Özellikle sınav haftasını beklemeden düzenli tekrar yapmak önemlidir.</p>",
-   "<p>Başarılı bir çalışma düzeninin temelinde yalnızca harcanan zaman değil, bu zamanın nasıl değerlendirildiği bulunuyor.</p>"
+   "<p>Kitabı iki kez okudun, önemli yerlerin altını çizdin, sınavda aklına gelmedi. Sorun sende değil, yöntemde olabilir. Kent State Üniversitesi'nden John Dunlosky ve arkadaşları, öğrencilerin sık kullandığı <b>10 çalışma yöntemini</b> araştırmalara bakarak tek tek değerlendirdi.</p>",
+   "<h2>En yüksek notu alan iki yöntem</h2>",
+   "<ul><li><b>Kendini sınamak:</b> Kitabı kapatıp hatırlamaya çalışmak, soru çözmek, bilgi kartı kullanmak.</li><li><b>Aralıklı çalışmak:</b> Aynı konuyu tek gecede bitirmek yerine günlere yaymak.</li></ul>",
+   "<p>Araştırmacılar bu ikisini “yüksek yararlı” saydı; çünkü farklı yaşlarda, farklı derslerde ve gerçek sınıflarda sonuç verdiler.</p>",
+   "<h2>Sandığın kadar işe yaramayanlar</h2>",
+   "<p>Altını çizmek, tekrar tekrar okumak ve özet çıkarmak düşük not aldı. Bu, kalemi bırak demek değil. Altını çizdiğin cümle bir başlangıçtır; asıl iş, sonra kitabı kapatıp o cümleyi hatırlamaya çalışmaktır.</p>",
+   "<h2>Bir üniteyi bir haftada böyle çalış</h2>",
+   "<ol><li><b>Pazartesi:</b> Üniteyi bir kez oku. Kitabı kapat, aklında kalan beş şeyi yaz.</li><li><b>Salı:</b> Yalnızca yazamadığın yerlere dön, sonra 10 soru çöz.</li><li><b>Perşembe:</b> Notlara bakmadan konuyu bir arkadaşına ya da kendine anlat.</li><li><b>Pazar:</b> Karışık soru çöz, yanlışlarını bir sonraki haftanın listesine ekle.</li></ol>",
+   "<p>Toplam süre tek gecelik çalışmayla aynı olabilir; fark, süreyi dört güne bölmende.</p>",
+   "<h2>KampüsCepte'de nasıl yaparsın?</h2>",
+   "<p><a href=\"/#notlar\">Notlar</a> bölümünde üniteyi okuduktan sonra “Teste başla”ya dokun. Yanlışların kaydedilir; birkaç gün sonra “Yanlışları tekrar çöz” ile aynı sorulara dönebilirsin. Çalışma süresini <a href=\"/#araclar\">Araçlar</a> içindeki Pomodoro ile tut.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Kısa özet:</b> Daha az oku, daha çok hatırlamaya çalış. Bir günde bitirme, haftaya yay.</p></div>"
   ],
-  "kaynak": "KampüsCepte Haber Merkezi",
-  "aciklama": "Verimli çalışmada belirleyici olan, masada geçen süreden çok bu sürenin nasıl kullanıldığı."
+  "kaynak": "Dunlosky ve arkadaşları, Psychological Science in the Public Interest (2013); Association for Psychological Science; Kent State Üniversitesi",
+  "aciklama": "Verimli çalışmada belirleyici olan, masada geçen süreden çok bu sürenin nasıl kullanıldığı.",
+  "bolum": "rehber",
+  "rehber": "Ders ve sınav"
  },
  {
   "slug": "saglikli-kalmanin-7-yolu",
@@ -6190,32 +6316,56 @@
   "h": 900,
   "alt": "Gün ışığı alan bir öğrenci odasında su şişesi, meyve kasesi, spor ayakkabı ve saksı bitkisi",
   "gorsel_kaynak": "Temsilî görsel",
-  "ozet": "Dersler, sınavlar, sosyal yaşam ve günlük sorumluluklar arasında sağlıklı alışkanlıkları korumak zorlaşabiliyor. Küçük ama sürdürülebilir değişiklikler öğrencilerin yaşam kalitesini destekleyebilir.",
+  "ozet": "Uyku, hareket, su, yemek, mola, arkadaşlık ve destek. Yurtta ve sınav döneminde uygulanabilecek, rakamları sağlık kuruluşlarına dayanan 7 adım.",
   "govde": [
-   "<p>Üniversite yılları, öğrencilerin günlük yaşam alışkanlıklarının şekillendiği önemli dönemlerden biri. Değişen ders saatleri, yoğun sınav takvimi ve düzensiz günlük programlar zaman zaman uyku, beslenme ve hareket düzenini etkileyebiliyor.</p>",
-   "<p>Ancak sağlıklı bir yaşam için karmaşık programlara ihtiyaç yok. Günlük hayata kolayca dahil edilebilecek bazı alışkanlıklar önemli bir başlangıç oluşturuyor.</p>",
-   "<h2>1. Uyku Düzeninizi Koruyun</h2>",
-   "<p>Düzenli uyku, dikkat, öğrenme ve günlük enerji açısından önemli bir yere sahip. Her gün benzer saatlerde uyumaya ve uyanmaya çalışmak uyku düzenini destekleyebilir.</p>",
-   "<h2>2. Su İçmeyi İhmal Etmeyin</h2>",
-   "<p>Gün boyunca yeterli sıvı tüketmek vücudun normal işleyişi için önemlidir. Özellikle derslere yoğunlaşıldığında su içmek unutulabiliyor.</p>",
-   "<h2>3. Öğünlerinizi Atlamamaya Çalışın</h2>",
-   "<p>Sebze, meyve, tahıl, protein kaynakları ve farklı besin gruplarını içeren dengeli öğünler günlük yaşamı destekler. Üniversite ortamında da erişilebilir ve çeşitli besinleri tercih etmek mümkün.</p>",
-   "<h2>4. Gün İçinde Hareket Edin</h2>",
-   "<p>Kısa yürüyüşler, merdiven kullanmak veya ders aralarında hareket etmek günlük fiziksel aktiviteye katkı sağlayabilir.</p>",
-   "<h2>5. Ekran Molaları Verin</h2>",
-   "<p>Uzun süre bilgisayar veya telefon ekranına bakmak göz yorgunluğuna neden olabilir. Belirli aralıklarla ekrandan uzaklaşmak ve gözleri dinlendirmek faydalıdır.</p>",
-   "<h2>6. Sosyal Hayatınıza Zaman Ayırın</h2>",
-   "<p>Arkadaşlarla vakit geçirmek, üniversite etkinliklerine katılmak ve ilgi alanlarına zaman ayırmak sosyal iyilik hâlini destekleyebilir.</p>",
-   "<h2>7. Dinlenmeyi Ertelemeyin</h2>",
-   "<p>Her an üretken olmak zorunda değilsiniz. Dinlenmek, günlük yaşamın doğal ve gerekli bir parçasıdır.</p>",
-   "<p>Sağlıklı yaşam, bir anda değişen büyük alışkanlıklardan ziyade zaman içerisinde kazanılan küçük ve sürdürülebilir davranışlarla şekilleniyor.</p>"
+   "<p>Vize, ödev, yurt, yol derken kendine bakmak listenin sonuna düşüyor. Oysa sağlıklı kalmak için pahalı bir programa ihtiyacın yok. Aşağıdaki 7 adımın rakamları sağlık kuruluşlarının önerilerinden, uygulaması ise öğrenci hayatından geliyor.</p>",
+   "<h2>1. Gecede en az 7 saat uyu</h2>",
+   "<p>Amerikan Uyku Tıbbı Akademisi ve Uyku Araştırmaları Derneği, 18–60 yaş arası yetişkinlere düzenli olarak <b>gecede 7 saat ya da daha fazla</b> uyku öneriyor. Önce kalkış saatini sabitle; yatış saati arkasından gelir. Sınavdan önceki gece kazanacağın iki saat, ertesi gün dikkatinden eksilir.</p>",
+   "<h2>2. Haftada 150 dakika hareket et</h2>",
+   "<p>Dünya Sağlık Örgütü yetişkinlere haftada <b>en az 150–300 dakika</b> orta tempolu hareket ve en az 2 gün kas güçlendirici egzersiz öneriyor. Bu, haftada beş gün yarım saatlik tempolu yürüyüş demek. Yurttan kampüse bir durak önce inmek de sayılır; hiç hareket etmemekten her zaman iyidir.</p>",
+   "<h2>3. Suyu çantanda taşı</h2>",
+   "<p>Avrupa Gıda Güvenliği Otoritesi, içecekler ve yiyecekler dahil günlük toplam su için kadınlarda <b>2 litre</b>, erkeklerde <b>2,5 litre</b> değerini yeterli kabul ediyor. Bunun bir bölümünü zaten çorba, meyve ve yemeklerden alıyorsun. Yanında bir matara varsa gerisini düşünmene gerek kalmaz.</p>",
+   "<h2>4. Öğün atlama, tuzu azalt</h2>",
+   "<p>Farklı besin gruplarından oluşan dengeli bir tabak seç. Dünya Sağlık Örgütü günlük tuzun <b>5 gramı</b> geçmemesini öneriyor; hazır çorba, cips ve paketli atıştırmalıklar bu sınırı hızla doldurur. Yurt tepsisine meyveyi ya da salatayı eklemek iyi bir başlangıç.</p>",
+   "<h2>5. Uzun oturma, kısa mola ver</h2>",
+   "<p>Her 25–50 dakikada bir ayağa kalk, pencereden uzağa bak, birkaç adım at. Molada telefonu eline almak yerine hareket etmek hem gözünü hem sırtını dinlendirir. Süreyi KampüsCepte'nin Araçlar bölümündeki Pomodoro sayacıyla tutabilirsin.</p>",
+   "<h2>6. Arkadaşlarını takvime yaz</h2>",
+   "<p>2025 tarihli bir derlemeye göre üniversiteye aidiyet duygusu, öğrencinin iyi oluşuyla güçlü biçimde ilişkili. Birlikte yenen bir akşam yemeği ya da haftalık bir halı saha maçı, lüks değil; ihtiyaç.</p>",
+   "<h2>7. Uyarı işaretlerini ciddiye al</h2>",
+   "<p>İki haftadan uzun süren uykusuzluk, sürekli yorgunluk, iştah değişikliği ya da isteksizlik yaşıyorsan bir sağlık kuruluşuna başvur. Bu yazı genel bilgidir; kişisel tanı ve tedavinin yerini tutmaz.</p>",
+   "<h2>Bir hafta dene</h2>",
+   "<p>Yedisini birden değiştirmeye çalışma. Bu hafta yalnızca <b>bir</b> adım seç, önümüzdeki hafta ikincisini ekle.</p>"
   ],
-  "kaynak": "KampüsCepte Haber Merkezi",
-  "aciklama": "Uyku, beslenme, su ve hareket: Yoğun dönemlerde en kolay ihmal edilen alışkanlıklar."
+  "kaynak": "Amerikan Uyku Tıbbı Akademisi ve Uyku Araştırmaları Derneği; Dünya Sağlık Örgütü; Avrupa Gıda Güvenliği Otoritesi; Australian Educational Researcher (2025)",
+  "aciklama": "Uyku, beslenme, su ve hareket: Yoğun dönemlerde en kolay ihmal edilen alışkanlıklar.",
+  "kaynaklar": [
+   {
+    "ad": "Amerikan Uyku Tıbbı Akademisi (AASM): Yetişkinler için önerilen uyku süresi",
+    "url": "https://aasm.org/aasm-and-srs-publish-new-sleep-duration-consensus-statement/"
+   },
+   {
+    "ad": "Dünya Sağlık Örgütü: Fiziksel aktivite",
+    "url": "https://www.who.int/europe/news-room/fact-sheets/detail/physical-activity"
+   },
+   {
+    "ad": "Dünya Sağlık Örgütü: Daha iyi sağlık için günlük adımlar",
+    "url": "https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations"
+   },
+   {
+    "ad": "Avrupa Gıda Güvenliği Otoritesi (EFSA): Beslenme referans değerleri",
+    "url": "https://www.efsa.europa.eu/en/press/news/nda100326"
+   },
+   {
+    "ad": "The Australian Educational Researcher (2025): Üniversiteye aidiyet ve iyi oluş",
+    "url": "https://link.springer.com/article/10.1007/s13384-025-00822-8"
+   }
+  ],
+  "bolum": "rehber",
+  "rehber": "Sağlıklı yaşam"
  },
  {
   "slug": "erteleme-aliskanligiyla-bas-etmek",
-  "baslik": "Erteleme Alışkanlığıyla Nasıl Baş Edilir? İşte Uygulanabilecek 6 Yöntem",
+  "baslik": "Ödevi neden hep son güne bırakıyorsun? Ertelemeyi azaltan 6 adım",
   "tarih": "23 Kasım 2026",
   "iso": "2026-11-23",
   "saat": "11.30",
@@ -6225,31 +6375,28 @@
   "h": 900,
   "alt": "Gece lambası yanan bir çalışma masasında açık kitap, boş not kâğıdı ve bildirimleri görünen bir telefon",
   "gorsel_kaynak": "Temsilî görsel",
-  "ozet": "Yapılacak işler biriktikçe başlamak daha zor hâle gelebiliyor. Özellikle üniversite öğrencilerinin sık karşılaştığı erteleme davranışıyla baş etmek için küçük adımlar etkili olabilir.",
+  "ozet": "Erteleme tembellikten çok, o anki göreve nasıl baktığınla ilgili. 75 öğrencinin sekiz gün izlendiği araştırma ve bugün uygulayabileceğin 6 adım.",
   "govde": [
-   "<p>Bir ödevin son teslim tarihini bilmesine rağmen çalışmaya başlayamamak, sınava hazırlanmayı sürekli sonraya bırakmak veya yapılacak işleri son güne yetiştirmeye çalışmak... Erteleme davranışı, öğrencilik hayatının en yaygın zorluklarından biri olarak öne çıkıyor.</p>",
-   "<p>Ertelemenin arkasında başarısızlık korkusu, belirsizlik, motivasyon eksikliği veya görevin gözümüzde büyümesi gibi farklı nedenler bulunabiliyor.</p>",
-   "<p>Peki bu alışkanlıkla nasıl baş edilebilir?</p>",
-   "<h2>İşe Küçük Bir Adımla Başlayın</h2>",
-   "<p>Büyük bir projeyi tamamlamayı düşünmek yerine yalnızca ilk adımı belirleyin. Örneğin bir ödev için önce kaynakları toplamak, başlamayı kolaylaştırabilir.</p>",
-   "<h2>Görevleri Parçalara Ayırın</h2>",
-   "<p>Büyük işleri daha küçük ve yönetilebilir bölümlere ayırmak, yapılacakları daha anlaşılır hâle getirir.</p>",
-   "<h2>Dikkat Dağıtıcıları Azaltın</h2>",
-   "<p>Çalışma sırasında telefon bildirimlerini kapatmak ve mümkünse sessiz bir ortam tercih etmek odaklanmayı kolaylaştırabilir.</p>",
-   "<h2>Gerçekçi Hedefler Belirleyin</h2>",
-   "<p>Bir günde tamamlanması mümkün olmayan görevler yerine uygulanabilir günlük hedefler oluşturun.</p>",
-   "<h2>Kendinize Mola Verin</h2>",
-   "<p>Çalışma aralarında dinlenmeye zaman ayırmak, motivasyonun korunmasına yardımcı olabilir.</p>",
-   "<h2>Mükemmel Olmasını Beklemeyin</h2>",
-   "<p>Bir işe başlamak için her şeyin kusursuz olmasını beklemek yerine mevcut imkânlarla ilk adımı atmak daha verimli olabilir.</p>",
-   "<p>Unutulmaması gereken nokta şu: Erteleme alışkanlığını değiştirmek bir süreçtir. Küçük ilerlemeler de ilerlemedir.</p>"
+   "<p>Teslim tarihi belli, konu belli, sen hâlâ odanı topluyorsun. Yalnız değilsin: Yayımlanmış bir araştırmanın aktardığına göre üniversite öğrencilerinin <b>yüzde 80 ila 95'i</b> erteliyor. İyi haber, erteleme değişmez bir kişilik özelliği gibi görünmüyor.</p>",
+   "<h2>Araştırma ne buldu?</h2>",
+   "<p>Bir çalışmada 75 üniversite öğrencisi sekiz gün boyunca elektronik günlük tuttu ve 582 ders görevi planladı. Göreve olumlu bakmayı sürdürdüklerinde erteleme riski azaldı. Dikkat çeken nokta şu: “Ben genelde ertelerim” demek, o günkü görevi erteleyip ertelemeyeceklerini göstermedi.</p>",
+   "<p>Yani soru “ben nasıl biriyim?” değil, “bu görevi nasıl daha az itici hâle getiririm?”</p>",
+   "<h2>Bugün uygulayabileceğin 6 adım</h2>",
+   "<ol><li><b>İlk adımı küçült.</b> “Ödevi yaz” yerine “dosyayı aç, başlığı yaz”.</li><li><b>Saatini ve yerini belirle.</b> “Yarın çalışırım” değil, “19.00'da kütüphanede ilk iki sayfa”.</li><li><b>Belirsizliği gider.</b> Ne istendiğini anlamadıysan hocana ya da sınıf grubuna bugün sor.</li><li><b>10 dakika kuralı koy.</b> Yalnızca on dakika çalış; sonunda bırakmak serbest.</li><li><b>Telefonu başka odaya koy.</b> Sessize almak çoğu zaman yetmez.</li><li><b>Kötü bir ilk taslağa izin ver.</b> Düzeltmek, boş sayfaya bakmaktan kolaydır.</li></ol>",
+   "<h2>Teslim yarınsa</h2>",
+   "<p>Kusursuzu bırak. Önce istenen başlıkları yaz, her birine iki cümle ekle, sonra en çok puan getiren bölümden başlayarak genişlet.</p>",
+   "<h2>Ne zaman destek almalı?</h2>",
+   "<p>Erteleme derslerini, uykunu ya da ilişkilerini sürekli bozuyorsa üniversitenin psikolojik danışma birimine başvur. Bu yazı genel bilgidir.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Şimdi dene:</b> En çok ertelediğin işi seç ve yalnızca ilk iki dakikalık adımını yap.</p></div>"
   ],
-  "kaynak": "KampüsCepte Haber Merkezi",
-  "aciklama": "Biriken görevler, başlamayı her geçen gün biraz daha zorlaştırabiliyor."
+  "kaynak": "“Predicting Delay in Goal-Directed Action” araştırması (PubMed Central PMC8356899); internet tabanlı erteleme programı araştırma protokolü (PMC9900198)",
+  "aciklama": "Biriken görevler, başlamayı her geçen gün biraz daha zorlaştırabiliyor.",
+  "bolum": "rehber",
+  "rehber": "Ders ve sınav"
  },
  {
   "slug": "yapay-zeka-ogrenci-egitim-aliskanliklari",
-  "baslik": "Yapay Zekâ Üniversite Öğrencilerinin Eğitim Alışkanlıklarını Değiştiriyor",
+  "baslik": "Ödevde yapay zekâ kullanmak serbest mi? Sınırı aşmadan yararlanma rehberi",
   "tarih": "23 Kasım 2026",
   "iso": "2026-11-23",
   "saat": "11.20",
@@ -6259,26 +6406,28 @@
   "h": 900,
   "alt": "Kütüphanede dizüstü bilgisayarda çalışan bir öğrencinin elleri",
   "gorsel_kaynak": "Temsilî görsel",
-  "ozet": "Yapay zekâ destekli araçlar; konu anlatımından yabancı dil pratiğine, araştırmadan çalışma planlamasına kadar pek çok alanda öğrencilerin karşısına çıkıyor.",
+  "ozet": "Birleşik Krallık'taki ankette öğrencilerin yüzde 95'i yapay zekâ kullanıyor. YÖK'ün etik rehberi ise şeffaflık istiyor. Neyi yapabilir, neyi yapmamalısın?",
   "govde": [
-   "<p>Dijital teknolojilerde yaşanan hızlı gelişmeler, üniversite öğrencilerinin bilgiye ulaşma ve öğrenme yöntemlerini de değiştiriyor. Özellikle yapay zekâ destekli uygulamalar, eğitim süreçlerinde giderek daha fazla kullanılmaya başlanıyor.</p>",
-   "<p>Öğrenciler bu araçlardan yararlanarak karmaşık konuları daha anlaşılır hâle getirebiliyor, çalışma notları oluşturabiliyor ve öğrenmek istedikleri konular hakkında farklı açıklamalar alabiliyor.</p>",
-   "<h2>Kişiselleştirilmiş Öğrenme İmkânı</h2>",
-   "<p>Yapay zekâ araçları, öğrencilerin anlamakta zorlandığı konuları farklı örneklerle açıklayabilir. Böylece aynı konuyu farklı anlatım biçimleriyle öğrenmek mümkün olabilir.</p>",
-   "<h2>Sınavlara Hazırlıkta Yeni Yöntemler</h2>",
-   "<p>Öğrenciler belirli bir konu üzerinden örnek sorular oluşturabilir, kavramları karşılaştırabilir ve kendi bilgilerini test edebilir.</p>",
-   "<h2>Yabancı Dil Öğreniminde Destek</h2>",
-   "<p>Yapay zekâ destekli sohbet araçları yabancı dil pratiği, kelime öğrenimi ve yazılı anlatım konusunda yardımcı olabilir.</p>",
-   "<h2>Bilinçli Kullanım Büyük Önem Taşıyor</h2>",
-   "<p>Yapay zekânın sunduğu bilgilerin her zaman doğru olduğu düşünülmemeli. Özellikle akademik çalışmalarda verilen bilgiler güvenilir kaynaklarla kontrol edilmeli. Ayrıca öğrencilerin kendi araştırma, yorumlama ve eleştirel düşünme becerilerini geliştirmeye devam etmesi gerekiyor.</p>",
-   "<blockquote class=\"hb-alinti\"><p>Yapay zekâ, öğrencinin yerine öğrenen bir sistem değil; doğru kullanıldığında öğrenme sürecine katkı sağlayabilecek bir yardımcıdır.</p></blockquote>"
+   "<p>Birleşik Krallık'ta 1.054 lisans öğrencisiyle yapılan 2026 anketinde öğrencilerin <b>yüzde 95'i</b> yapay zekâyı en az bir işte kullandığını, <b>yüzde 94'ü</b> notlanan çalışmalarında yararlandığını söyledi. Buna karşılık okulunun bunu desteklediğini düşünenlerin oranı yalnızca yüzde 36–37. Kısacası herkes kullanıyor, kural çoğu kişiye net değil.</p>",
+   "<h2>Türkiye'de kural ne?</h2>",
+   "<p>YÖK, 2024'te bilimsel araştırma ve yayınlarda üretken yapay zekâ kullanımı için bir etik rehber yayımladı. Rehber, aracın hangi aşamada ve ne ölçüde kullanıldığının <b>açıkça belirtilmesini</b> istiyor; sorumluluğun da yapay zekâya bırakılamayacağını vurguluyor. Ders ödevlerinde ise son sözü dersin hocası söyler. Emin değilsen teslimden önce sor.</p>",
+   "<h2>Rahatça yapabileceklerin</h2>",
+   "<ul><li>Anlamadığın konuyu daha basit bir örnekle anlattırmak.</li><li>Kendi notlarından deneme sorusu ürettirmek.</li><li>Yazdığın metindeki yazım hatalarını buldurmak.</li><li>Yabancı dilde karşılıklı konuşma pratiği yapmak.</li></ul>",
+   "<h2>Yapmaman gerekenler</h2>",
+   "<ul><li>Ürettiği metni kendi yazınmış gibi teslim etmek.</li><li>Verdiği kaynağı açıp bakmadan kaynakçaya eklemek. Var olmayan makale uydurabilir.</li><li>Arkadaşlarının ya da anket katılımcılarının kişisel bilgilerini yapıştırmak.</li></ul>",
+   "<h2>Ödevine ekleyebileceğin beyan</h2>",
+   "<div class=\"kutu-bilgi\"><p>“Bu çalışmada [araç adı], [konu başlıklarını düzenlemek / yazım denetimi] için kullanıldı. İçeriğin doğruluğunu kaynaklardan kontrol ettim.”</p></div>",
+   "<h2>Basit bir ölçü</h2>",
+   "<p>Hocan “bunu bana anlat” dese ekrana bakmadan anlatabiliyorsan yapay zekâ sana yardım etmiş demektir. Anlatamıyorsan işi senin yerine yapmıştır.</p>"
   ],
-  "kaynak": "KampüsCepte Haber Merkezi",
-  "aciklama": "Yapay zekâ araçları konu anlatımından dil pratiğine kadar birçok alanda öğrencilerin gündeminde."
+  "kaynak": "HEPI Student Generative AI Survey 2026; YÖK Üretken Yapay Zekâ Kullanımına Dair Etik Rehber (2024)",
+  "aciklama": "Yapay zekâ araçları konu anlatımından dil pratiğine kadar birçok alanda öğrencilerin gündeminde.",
+  "bolum": "rehber",
+  "rehber": "Ders ve sınav"
  },
  {
   "slug": "universitede-kariyere-yatirim",
-  "baslik": "Üniversite Yıllarında Kariyerinize Yatırım Yapmanın 8 Yolu",
+  "baslik": "1. sınıftan mezuniyete kariyer planı: Her yıl yapılacak tek önemli iş",
   "tarih": "23 Kasım 2026",
   "iso": "2026-11-23",
   "saat": "11.10",
@@ -6288,18 +6437,28 @@
   "h": 900,
   "alt": "Kampüs kafesinde dizüstü bilgisayarda özgeçmiş hazırlayan bir öğrencinin elleri",
   "gorsel_kaynak": "Temsilî görsel",
-  "ozet": "Mezuniyet sonrasını beklemeden kariyer planlamasına başlamak, öğrencilerin iş hayatına daha bilinçli hazırlanmasına yardımcı olabilir.",
+  "ozet": "Staj, proje, CV ve başvuru takvimi. Dört yıla bölünmüş, uygulanabilir bir plan ve Ulusal Staj Programı'nda kaçırmaman gereken tarihler.",
   "govde": [
-   "<p>Üniversite eğitimi, yalnızca akademik bilgi edinilen bir dönem değil, aynı zamanda mesleki geleceğin temellerinin atıldığı önemli bir süreç. Öğrencilerin eğitim hayatı boyunca edineceği deneyimler, mezuniyet sonrasında karşılarına çıkabilecek fırsatları değerlendirmelerine katkı sağlayabilir.</p>",
-   "<p>Peki üniversite yıllarında kariyer için neler yapılabilir?</p>",
-   "<ol><li>Alanınızla ilgili çevrim içi ve yüz yüze eğitimlere katılın.</li><li>Bölümünüzle bağlantılı öğrenci topluluklarında aktif rol alın.</li><li>Staj ve gönüllülük fırsatlarını takip edin.</li><li>Yabancı dil becerilerinizi geliştirin.</li><li>Öz geçmişinizi güncel tutun.</li><li>Alanınızdaki profesyonellerin deneyimlerini takip edin.</li><li>Projelerde görev alarak uygulamalı deneyim kazanın.</li><li>İletişim ve ekip çalışması becerilerinizi geliştirin.</li></ol>",
-   "<h2>Diplomanın Yanında Deneyim de Önemli</h2>",
-   "<p>İş dünyasında akademik başarının yanı sıra problem çözme, iletişim, ekip çalışması ve dijital beceriler de önem taşıyor.</p>",
-   "<p>Üniversite yıllarını yalnızca derslerle sınırlamayan öğrenciler, farklı alanlarda deneyim kazanarak kendilerini daha yakından tanıma fırsatı bulabilir.</p>",
-   "<p>Kariyer planlaması mezuniyet günü başlayan bir süreç değil, üniversite yıllarında atılan küçük adımlarla şekillenen uzun bir yolculuktur.</p>"
+   "<p>“Mezun olunca bakarım” dediğin an, seninle aynı sınıftaki birinin üçüncü projesi bitmiş oluyor. Her şeyi birden yapman gerekmiyor. Her yıla bir ana iş koyman yeter.</p>",
+   "<h2>1. sınıf: Dene</h2>",
+   "<p>Bir topluluğa katıl, bir etkinlikte görev al. Amaç CV doldurmak değil, neyi sevdiğini öğrenmek. Dönem sonunda sevdiğin ve sevmediğin üç işi yaz.</p>",
+   "<h2>2. sınıf: Bir şey üret</h2>",
+   "<p>Gösterebileceğin küçük bir iş çıkar: bir uygulama, bir araştırma sunumu, bir tasarım, bir blog yazısı. İş görüşmesinde “ilgileniyorum” demekten çok “bunu yaptım” demek konuşur.</p>",
+   "<h2>3. sınıf: Staj yap</h2>",
+   "<p>Zorunlu stajın olmasa bile bir yaz dönemini buna ayır. Üniversite öğrencilerini kamu ve özel sektör işverenleriyle buluşturan <b>Ulusal Staj Programı</b> iyi bir başlangıç. Başvuru e-Devlet girişiyle yapılıyor.</p>",
+   "<div class=\"kutu-bilgi\"><p><b>Tarihe dikkat:</b> 2027 programının başvuruları 26 Ekim–14 Aralık 2026 arasında alındı. Bir sonraki dönem için ekim ayına şimdiden hatırlatma koy; başvuru tarihleri her yıl değişebilir.</p></div>",
+   "<p>Yaz stajında sigorta merak ediyorsan <a href=\"/haberler/zorunlu-staj-sigortasi.html\">zorunlu staj sigortası</a> yazısına bak.</p>",
+   "<h2>4. sınıf: Başvur</h2>",
+   "<p>Mezuniyeti bekleme. CV'ni tek sayfaya indir, her başvuruda ilanın istediği iki beceriyi öne al. Haftada üç nitelikli başvuru, bir günde elli kopyala-yapıştırdan iyidir.</p>",
+   "<h2>Her yıl geçerli üç alışkanlık</h2>",
+   "<ul><li>Dönem sonunda CV'ne bir satır ekle.</li><li>Dil çalışmasını haftanın iki gününe sabitle.</li><li>Birlikte çalıştığın hocaların ve ekip arkadaşlarının iletişim bilgisini sakla; referans gerektiğinde ilk onlara dönersin.</li></ul>",
+   "<h2>Bu hafta</h2>",
+   "<p>Boş bir belge aç, adını ve yaptığın son üç işi yaz. İlk CV'n hazır.</p>"
   ],
-  "kaynak": "KampüsCepte Haber Merkezi",
-  "aciklama": "Kariyer planlaması, üniversite yıllarında atılan küçük adımlarla şekilleniyor."
+  "kaynak": "Ulusal Staj Programı 2027 başvuru duyuruları (İŞKUR koordinasyonunda); Kariyer Kapısı sıkça sorulan sorular belgeleri",
+  "aciklama": "Kariyer planlaması, üniversite yıllarında atılan küçük adımlarla şekilleniyor.",
+  "bolum": "rehber",
+  "rehber": "Üniversite hayatı"
  },
  {
   "slug": "universite-hayatini-keyifli-gecirmek",
@@ -6313,30 +6472,51 @@
   "h": 900,
   "alt": "Sonbaharda kampüs yolunda yürüyen bir grup öğrenci",
   "gorsel_kaynak": "Temsilî görsel",
-  "ozet": "Üniversite hayatı yalnızca derslerden ve sınavlardan ibaret değil. Sosyal ilişkiler, yeni deneyimler ve kişisel gelişim de bu dönemin önemli parçalarını oluşturuyor.",
+  "ozet": "Üniversiteyi keyifli geçirmek ders saatinden çok kurduğun düzenle ilgili. Bir topluluk, haftalık plan ve düzenli tekrar en çok fark yaratan üç adım.",
   "govde": [
-   "<p>Üniversite hayatı, gençlerin hem akademik hem de sosyal anlamda kendilerini geliştirebildikleri özel bir dönem. Yeni arkadaşlıklar kurmak, farklı düşüncelerle tanışmak ve çeşitli etkinliklere katılmak bu süreci daha anlamlı hâle getirebiliyor.</p>",
-   "<p>Ancak dersler ve günlük sorumluluklar arasında sosyal yaşama zaman ayırmak her zaman kolay olmayabiliyor.</p>",
-   "<h2>Öğrenci Topluluklarını Keşfedin</h2>",
-   "<p>İlgi alanınıza uygun öğrenci topluluklarına katılmak yeni insanlarla tanışmanın ve farklı etkinliklerde yer almanın güzel yollarından biri.</p>",
-   "<h2>Kampüsün İmkânlarından Yararlanın</h2>",
-   "<p>Kütüphaneler, çalışma alanları, spor tesisleri ve kültürel etkinlikler üniversite yaşamının sunduğu fırsatlar arasında bulunuyor.</p>",
-   "<h2>Yeni Şeyler Denemekten Çekinmeyin</h2>",
-   "<p>Daha önce ilgi duymadığınız bir etkinliğe katılmak, yeni bir beceri öğrenmek veya farklı bir alanda deneyim kazanmak kendinizi keşfetmenize yardımcı olabilir.</p>",
-   "<h2>Akademik ve Sosyal Hayatı Dengeleyin</h2>",
-   "<p>Üniversite hayatında yalnızca akademik başarıya odaklanmak yerine sosyal ilişkilere ve kişisel gelişime de zaman ayırmak önem taşıyor.</p>",
-   "<p>Unutmayın, üniversite yılları sadece mezun olmak için geçirilen bir dönem değil, aynı zamanda hayat boyu hatırlanacak deneyimlerin biriktiği bir yolculuk.</p>"
+   "<p>Üniversitenin ilk haftalarında herkes aynı şeyi sorar: Hem dersleri yetiştirip hem de bu yılların tadını nasıl çıkaracağım? İkisi birbirinin rakibi değil. Araştırmalar, kendini üniversitesine ait hisseden öğrencilerin hem daha iyi hissettiğini hem de derslerinde daha başarılı olduğunu gösteriyor.</p>",
+   "<h2>Önce bir yere ait ol</h2>",
+   "<p>2025'te yayımlanan bir derleme, üniversiteye aidiyet duygusunu inceleyen çalışmaları bir araya getirdi. Aidiyetin iyi oluşla bağı güçlü (r = 0,40), ders başarısıyla bağı daha küçük ama anlamlı (r = 0,20) çıktı. Hollanda'da 4.473 öğrenciyle yapılan araştırmada da ders dışı etkinliklere katılanların aidiyet duygusu daha yüksekti.</p>",
+   "<p>Bunun için on topluluğa birden yazılman gerekmiyor. İlgini çeken <b>tek bir topluluk</b> seç ve ilk ay toplantılarına düzenli git. Tanıdık yüzler, kalabalık bir takvimden daha çok işe yarar.</p>",
+   "<h2>Haftanı pazar akşamı 15 dakikada kur</h2>",
+   "<ul><li>Önce sabitleri yaz: ders saatleri, yemek, yol.</li><li>Her ders için haftada iki kısa tekrar koy; uzun tek oturum yerine 30–40 dakikalık parçalar seç.</li><li>En az bir akşamı tamamen boş bırak. Boşluk plansızlık değil, planın parçası.</li><li>Haftanın en zor işini en dinç olduğun saate yerleştir.</li></ul>",
+   "<h2>Daha az saat, daha iyi yöntem</h2>",
+   "<p>Kent State Üniversitesi'nden araştırmacıların da yer aldığı ekip, öğrencilerin sık kullandığı 10 çalışma yöntemini karşılaştırdı. En yüksek puanı iki yöntem aldı: <b>kendini test etmek</b> ve <b>çalışmayı günlere yaymak</b>. Altını çizmek ve tekrar tekrar okumak ise beklenen katkıyı vermedi.</p>",
+   "<p>Uygulaması basit: Konuyu okuduktan sonra defteri kapat, aklında kalanları yaz, sonra kontrol et. Çıkmış soruları sınavdan önceki geceye bırakma; konu biter bitmez birkaçını çöz.</p>",
+   "<h2>Kampüsü ve şehri kullan</h2>",
+   "<ul><li>Kütüphaneyi yalnızca final haftasında değil, ders aralarında da kullan. Yurda dönmeden biten bir ödev, akşamını sana bırakır.</li><li>Hocaların görüşme saatlerini öğren. İlk soruyu sormak en zoru; sonrası kolaylaşıyor.</li><li>Elazığ'da en az bir yeri yerlisi gibi tanı: Harput, Hazar Gölü ya da çarşı içinde sevdiğin bir çay ocağı.</li></ul>",
+   "<h2>Zorlandığında tek başına taşıma</h2>",
+   "<p>Yeni şehir, yeni insanlar ve sınavlar bazen ağır gelir. Uykun, iştahın ya da derse gitme isteğin haftalardır bozuksa bunu bir arkadaşınla, ailenle ya da danışman hocanla konuş; üniversitenin öğrencilere sunduğu psikolojik danışmanlık desteğini sor. Destek istemek, bu yılları daha iyi geçirmenin yollarından biri.</p>",
+   "<h2>Bu haftadan başlamak için</h2>",
+   "<ul><li>Bir topluluk etkinliğine git.</li><li>Pazar akşamı 15 dakikalık planını yap.</li><li>Bir dersin için kendine 10 soruluk mini test hazırla.</li></ul>"
   ],
-  "kaynak": "KampüsCepte Haber Merkezi",
-  "aciklama": "Topluluklar, etkinlikler ve kampüs olanakları üniversite hayatının önemli parçaları."
+  "kaynak": "Australian Educational Researcher (2025) derlemesi; Utrecht Üniversitesi araştırması; Dunlosky ve ark. (2013), Psychological Science in the Public Interest",
+  "aciklama": "Topluluklar, etkinlikler ve kampüs olanakları üniversite hayatının önemli parçaları.",
+  "kaynaklar": [
+   {
+    "ad": "The Australian Educational Researcher (2025): Üniversiteye aidiyet, iyi oluş ve başarı üzerine sistematik derleme",
+    "url": "https://link.springer.com/article/10.1007/s13384-025-00822-8"
+   },
+   {
+    "ad": "Utrecht Üniversitesi: 4.473 öğrenciyle aidiyet araştırması",
+    "url": "https://research-portal.uu.nl/en/publications/students-sense-of-belonging-and-authenticity-in-higher-education/"
+   },
+   {
+    "ad": "Kent State Üniversitesi: Hangi çalışma yöntemleri işe yarıyor?",
+    "url": "https://www.kent.edu/kent/news/success/all-study-strategies-not-created-equal-according-kent-state-researchers"
+   }
+  ],
+  "bolum": "rehber",
+  "rehber": "Üniversite hayatı"
  },
  {
   "slug": "finrehber-ai-kastamonu-teknokent-odulu",
   "baslik": "Yapay zekâ destekli finans platformu FinRehber AI'ya Kastamonu Teknokent Ödülü",
   "tarih": "21 Ekim 2026",
   "iso": "2026-10-21",
-  "kategori": "Teknoloji",
+  "kategori": "Üniversite ve Kampüs",
   "gorsel": "finrehber.webp",
+  "kucuk": "finrehber-kucuk.webp",
   "w": 794,
   "h": 397,
   "alt": "Kastamonu AR-GE ve İnovasyon Proje Pazarı, Kastamonu Teknokent Ödülü afişi",
@@ -6354,7 +6534,8 @@
    "<p>Finans, yapay zekâ ve veri analitiğini bir araya getiren proje, yönetim bilişim sistemleri alanının disiplinler arası yapısını iyi yansıtan bir örnek olarak öne çıktı. Teknokent ödülü, öğrenci projelerinin laboratuvar ortamından çıkıp ticarileşme yolunda değerlendirilebileceğini gösteren önemli bir işaret olarak görülüyor.</p>",
    "<p>KampüsCepte olarak Ahmet Gün'ü ve danışmanı Prof. Dr. Bilal Solak'ı tebrik ediyoruz.</p>"
   ],
-  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu"
+  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu",
+  "ana": 4
  },
  {
   "slug": "mesut-togacar-akademik-basari-belgesi",
@@ -6363,6 +6544,7 @@
   "iso": "2026-06-24",
   "kategori": "Üniversite ve Kampüs",
   "gorsel": "mesut-togacar.webp",
+  "kucuk": "mesut-togacar-kucuk.webp",
   "w": 784,
   "h": 441,
   "alt": "Doç. Dr. Mesut Toğaçar, akademik başarı görseli",
@@ -6375,7 +6557,8 @@
    "<div class=\"kutu-bilgi\"><p><b>Öğrenciler için not:</b> Akademik başarı listeleri yalnızca hocaların değil, bölümlerin de görünürlüğünü artırır. Lisansüstü eğitim, proje ve araştırma fırsatları ararken bölümündeki hocaların çalışma alanlarına göz atmak iyi bir başlangıç noktasıdır.</p></div>",
    "<p>KampüsCepte olarak Doç. Dr. Mesut Toğaçar'ı tebrik ediyoruz.</p>"
   ],
-  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu"
+  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu",
+  "ana": 2
  },
  {
   "slug": "tubitak-2209a-14-proje",
@@ -6384,6 +6567,7 @@
   "iso": "2026-05-20",
   "kategori": "Üniversite ve Kampüs",
   "gorsel": "tubitak.webp",
+  "kucuk": "tubitak-kucuk.webp",
   "w": 784,
   "h": 555,
   "alt": "TÜBİTAK 2209-A proje başarısı afişi, danışman öğretim elemanları ve proje sayıları",
@@ -6399,7 +6583,8 @@
    "<p>2209-A'ya başvurmayı düşünüyorsan ilk adım, ilgi alanına yakın çalışan bir öğretim elemanıyla konuşmak. Ardından çözmek istediğin problemi net bir şekilde tanımlamak, benzer çalışmaları taramak ve uygulanabilir bir yöntem ile iş-zaman planı hazırlamak gerekiyor. Program takvimi ve güncel başvuru koşulları için TÜBİTAK'ın resmî duyurularını takip etmek en doğrusu.</p>",
    "<p>KampüsCepte olarak projeleri kabul edilen öğrencileri ve danışmanlarını tebrik ediyoruz.</p>"
   ],
-  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu"
+  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu",
+  "ana": 3
  },
  {
   "slug": "tipta-yapay-zeka-kongre-sunumu",
