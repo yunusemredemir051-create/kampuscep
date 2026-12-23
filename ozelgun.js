@@ -148,69 +148,74 @@
   if (T.anma || !/^(yilbasi|sinav)$/.test(t.id)) kok.classList.add("ozel-karsiz");   // hava.js: bu günlerde kar süsü çizilmez
 
   /* ---------- Günün kendi paleti ----------
-     Her özel günün rengi, deseni ve karşılama düzeni ayrıdır; açık ve koyu modda tema.js'in üreticisiyle uygulanır.
+     Her özel günün rengi, arka plan ışığı ve karşılama düzeni ayrıdır; açık ve koyu modda tema.js'in üreticisiyle uygulanır.
      hue/doygunluk (s) → sayfa zemini; a: vurgu, d: düğme, i: ikinci renk, m: Menü düğmesi, n: alt menü,
-     h: karşılama kartı geçişi, t: görsele verilen renk tonu ve gücü, duzen: kartın telefondaki düzeni, p: sayfa deseni */
+     h: karşılama kartı geçişi, t: görsele verilen renk tonu ve gücü, duzen: kartın telefondaki düzeni; sayfa arka planı ISIK tablosunda */
   const C = (window.kcRenk && kcRenk.cizim) || null;
-  const BOS = [40, 40, ""];
   const GUN = !C ? {} : {
     "cumhuriyet": { s: [356, 74], a: ["#b80f22", "#ff8d97"], d: ["#c8102e", "#fff", "#dd1f38", "#fff"], i: ["#c8102e", "#ffffff"], m: ["#ffffff", "#c8102e"], n: ["#8a0a1c", "#ffc9cf"],
-      h: "linear-gradient(180deg,#c8102e,#7d0717)", duzen: "tam",
-      p: [120, 70, C.cizgi("M0 8q60 26 120 0", "R", 1.5) + C.yol("M12 13l16 5-10 15zM44 20h17l-8 17zM78 19l16-4-5 17z", "R", ".7")] },
+      h: "linear-gradient(180deg,#c8102e,#7d0717)", duzen: "tam" },
     "10-kasim": { s: [220, 5], a: ["#2b2f38", "#d9dde6"], d: ["#23262e", "#fff", "#e6e8ee", "#14161b"], i: ["#5d636f", "#aeb4c0"], m: ["#e6e8ee", "#14161b"], n: ["#0c0e12", "#9aa0ac"],
-      h: "linear-gradient(180deg,#0b0d11,#14171d)", duzen: "anma", p: BOS },
+      h: "linear-gradient(180deg,#0b0d11,#14171d)", duzen: "anma" },
     "deprem": { s: [30, 6], a: ["#3a332c", "#e2d8cc"], d: ["#332d27", "#fff", "#e8dfd4", "#1a1613"], i: ["#766a5d", "#c4b7a7"], m: ["#e8dfd4", "#1a1613"], n: ["#13100d", "#ab9f92"],
-      h: "linear-gradient(180deg,#100d0a,#1a1613)", duzen: "anma", p: BOS },
+      h: "linear-gradient(180deg,#100d0a,#1a1613)", duzen: "anma" },
     "15-temmuz": { s: [222, 30], a: ["#1d2f5e", "#b9c8ee"], d: ["#1d2f5e", "#fff", "#c22a38", "#fff"], i: ["#b3121f", "#ff7f89"], m: ["#c22a38", "#fff"], n: ["#0a1430", "#a3b0d4"],
-      h: "linear-gradient(180deg,#0a1430,#14204a)", duzen: "ust", kenar: "duz", p: BOS },
+      h: "linear-gradient(180deg,#0a1430,#14204a)", duzen: "ust", kenar: "duz" },
     "ogretmenler": { s: [150, 26], a: ["#1f5b43", "#aee6cb"], d: ["#245c45", "#fff", "#b8e8d0", "#0f2e21"], i: ["#b9790c", "#ffd978"], m: ["#ffd978", "#1d4a37"], n: ["#173b2d", "#b4d3c4"],
-      h: "linear-gradient(180deg,#1d4a37,#245c45)", duzen: "tahta",
-      p: [150, 120, C.cizgi("M14 26h20M24 16v20M62 20l6 14 10-24h18M118 18h20M118 28h20M16 84l18-24 18 24zM86 74a12 12 0 1 0 .1 0M116 96q8-26 14-14t16-16", "R", 2)] },
+      h: "linear-gradient(180deg,#1d4a37,#245c45)", duzen: "tahta" },
     "regaip": { s: [188, 42], a: ["#0a5f6c", "#86e0ea"], d: ["#0b6673", "#fff", "#f2cf7a", "#0a2d35"], i: ["#a8760c", "#f2cf7a"], m: ["#f2cf7a", "#0b3a44"], n: ["#062a33", "#93bfc7"],
-      h: "linear-gradient(180deg,#07323c,#0b4a57)", t: ["#0c7d8e", .5], duzen: "kandil", kemer: "160px 160px 18px 18px",
-      p: [96, 96, C.cizgi("M48 8l11 29 29 11-29 11-11 29-11-29L8 48l29-11zM20 20l56 0 0 56-56 0z", "R", 1.5)] },
+      h: "linear-gradient(180deg,#07323c,#0b4a57)", t: ["#0c7d8e", .5], duzen: "kandil", kemer: "160px 160px 18px 18px" },
     "mirac": { s: [236, 52], a: ["#2c37b0", "#aeb8ff"], d: ["#2f3bbd", "#fff", "#aeb8ff", "#11164a"], i: ["#7c5cd6", "#d7c4ff"], m: ["#e9e4ff", "#232c8f"], n: ["#0d1145", "#a4abe0"],
-      h: "linear-gradient(180deg,#080b34,#1c2380)", t: ["#2836c9", .35], duzen: "tam", konum: "84% center",
-      p: [160, 160, C.cizgi("M20 150Q60 70 150 10M50 158Q90 90 158 50", "R", 1.2) + [[22, 30], [60, 60], [96, 22], [130, 84], [40, 110], [108, 130]].map(x => C.yol(`M${x[0]} ${x[1] - 6}l1.600 4.400 4.400 1.600-4.400 1.600-1.600 4.400-1.600-4.400-4.400-1.600 4.400-1.600z`, "R")).join("")] },
+      h: "linear-gradient(180deg,#080b34,#1c2380)", t: ["#2836c9", .35], duzen: "tam", konum: "84% center" },
     "berat": { s: [158, 38], a: ["#0b6248", "#8fe6c4"], d: ["#0c6b4f", "#fff", "#e9d08a", "#0a2f23"], i: ["#9a7412", "#e9d08a"], m: ["#e9d08a", "#0c3d2d"], n: ["#062b20", "#93c4b0"],
-      h: "linear-gradient(180deg,#06382a,#0c5a43)", t: ["#0b7c59", .5], duzen: "kandil", kemer: "26px", sekil: "polygon(50% 0,64% 9%,88% 12%,100% 30%,100% 100%,0 100%,0 30%,12% 12%,36% 9%)",
-      p: [84, 146, C.cizgi("M42 2l40 23v46L42 94 2 71V25zM42 94v50M42 24l20 12v24L42 72 22 60V36z", "R", 1.4)] },
+      h: "linear-gradient(180deg,#06382a,#0c5a43)", t: ["#0b7c59", .5], duzen: "kandil", kemer: "26px", sekil: "polygon(50% 0,64% 9%,88% 12%,100% 30%,100% 100%,0 100%,0 30%,12% 12%,36% 9%)" },
     "kadir": { s: [42, 48], a: ["#735100", "#ffdc8a"], d: ["#3a2b0c", "#ffdc8a", "#f3c65b", "#231803"], i: ["#a97a10", "#ffdc8a"], m: ["#f3c65b", "#231803"], n: ["#191106", "#c9b482"],
-      h: "linear-gradient(180deg,#120c04,#3a2a0a)", t: ["#a8781a", .55], duzen: "rz", 
-      p: [180, 180, C.cok(12, i => `<path d="M90 20l1.500 40-3 0z" fill="R" transform="rotate(${i * 30} 90 90)"/>`) + C.daire(90, 90, 9, "R", ".6")] },
+      h: "linear-gradient(180deg,#120c04,#3a2a0a)", t: ["#a8781a", .55], duzen: "rz" },
     "mevlid": { s: [344, 46], a: ["#98204a", "#ffb0c8"], d: ["#9c234d", "#fff", "#ffb0c8", "#430f22"], i: ["#a8760c", "#f2cf7a"], m: ["#f7c9d6", "#7a1839"], n: ["#3c0b1c", "#d9a8b8"],
-      h: "linear-gradient(180deg,#4c0f25,#7d1c3e)", t: ["#a8274f", .42], duzen: "kandil", kemer: "50%", madalyon: 1, konum: "84% center",
-      p: [110, 110, C.cizgi("M34 34m-14 0a14 14 0 1 0 28 0a14 14 0 1 0-28 0M34 34m-7 0a7 7 0 1 0 14 0M24 24q10-12 20 0M46 28q8 12-4 18M88 86m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M88 86m-4 0a4 4 0 1 0 8 0", "R", 1.6) + C.yol("M52 52q14 2 16 16q-14-2-16-16z", "R", ".6")] },
+      h: "linear-gradient(180deg,#4c0f25,#7d1c3e)", t: ["#a8274f", .42], duzen: "kandil", kemer: "50%", madalyon: 1, konum: "84% center" },
     "ramazan-giris": { s: [264, 48], a: ["#5a35b0", "#cdb9ff"], d: ["#5f39ba", "#fff", "#ffcf7a", "#2a1758"], i: ["#c07a12", "#ffcf7a"], m: ["#ffcf7a", "#2a1758"], n: ["#1c0f42", "#b5a4de"],
-      h: "linear-gradient(180deg,#160c38,#4a2a8f 70%,#a4508c)", t: ["#5b2fa8", .4], duzen: "rz",
-      p: [120, 110, C.yol("M34 18a15 15 0 1 0 10 27A12 12 0 1 1 34 18z", "R") + C.daire(86, 30, 2, "R") + C.daire(98, 74, 2, "R") + C.daire(62, 86, 2, "R")] },
+      h: "linear-gradient(180deg,#160c38,#4a2a8f 70%,#a4508c)", t: ["#5b2fa8", .4], duzen: "rz" },
     "ramazan": { s: [38, 58], a: ["#0f5c5c", "#ffd489"], d: ["#0f5c5c", "#fff", "#ffc561", "#0b2f30"], i: ["#c06f12", "#ffb95c"], m: ["#ffc561", "#0b3536"], n: ["#0b3536", "#a9c9c3"], zk: [178, 45],
-      h: "linear-gradient(180deg,#082c2d,#0f5152)", t: ["#0f6a68", .42], duzen: "rz",
-      p: [110, 120, C.cizgi("M30 0v18M22 18h16M20 26h20v30H20zM30 26v30M24 62h12M82 0v44M76 44h12M74 50h16v24H74zM82 50v24M78 80h8", "R", 1.8)] },
+      h: "linear-gradient(180deg,#082c2d,#0f5152)", t: ["#0f6a68", .42], duzen: "rz" },
     "ramazan-bayrami": { s: [318, 64], a: ["#a12384", "#ffb5ea"], d: ["#b02a90", "#fff", "#ffb5ea", "#4b1240"], i: ["#d9780a", "#ffd166"], m: ["#ffd166", "#7a1d63"], n: ["#4b1240", "#dfaed3"],
-      h: "linear-gradient(160deg,#7a3bd0,#c93a9e)", duzen: "ust", kenar: "fisto",
-      p: [130, 100, C.yol("M20 26l-10-7v14zM40 26l10-7v14z", "R", ".8") + C.daire(30, 26, 10, "R") + C.cizgi("M92 66m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M92 75v18", "R", 3)] },
+      h: "linear-gradient(160deg,#7a3bd0,#c93a9e)", duzen: "ust", kenar: "fisto" },
     "kurban": { s: [82, 34], a: ["#46611a", "#d3e6a2"], d: ["#4d6a1d", "#fff", "#f0b35a", "#2b2408"], i: ["#b04e24", "#ff9f73"], m: ["#f0b35a", "#2b3a14"], n: ["#2a3912", "#c0cda0"],
-      h: "linear-gradient(180deg,#3a4d17,#59752a)", t: ["#7a6a20", .2], duzen: "ust", kenar: "kilim",
-      p: [72, 60, C.cizgi("M0 12l12-10 12 10 12-10 12 10 12-10 12 10M36 24l14 14-14 14-14-14zM36 32l6 6-6 6-6-6z", "R", 1.8)] },
+      h: "linear-gradient(180deg,#3a4d17,#59752a)", t: ["#7a6a20", .2], duzen: "ust", kenar: "kilim" },
     "23-nisan": { s: [203, 82], a: ["#0a64b5", "#8fd0ff"], d: ["#0b6cc4", "#fff", "#ffd23f", "#0b3766"], i: ["#e0491f", "#ff9a6b"], m: ["#ffd23f", "#0b4a8f"], n: ["#0b57a8", "#c4e2ff"],
-      h: "linear-gradient(180deg,#2b8fea,#7cc4fb)", duzen: "alt",
-      p: [150, 130, C.yol("M22 34a12 12 0 0 1 22-7 10 10 0 0 1 16 8 7 7 0 0 1-2 13H26a8 8 0 0 1-4-14zM112 70l14 18-14 24-14-24z", "R", ".8") + C.cizgi("M112 112q-8 8 0 14", "R", 1.6)] },
+      h: "linear-gradient(180deg,#2b8fea,#7cc4fb)", duzen: "alt" },
     "19-mayis": { s: [212, 18], a: ["#c01424", "#ff929b"], d: ["#cf1628", "#fff", "#e5273a", "#fff"], i: ["#1b3a63", "#cfe0f7"], m: ["#e5273a", "#fff"], n: ["#14253f", "#b2c1d8"],
-      h: "linear-gradient(115deg,#8d0c1a,#d81b2e)", duzen: "capraz",
-      p: [160, 60, C.yol("M0 10h70l-8 5H0zM40 34h110l-8 5H40z", "R", ".8")] },
+      h: "linear-gradient(115deg,#8d0c1a,#d81b2e)", duzen: "capraz" },
     "30-agustos": { s: [30, 44], a: ["#8c2410", "#ffbd8f"], d: ["#97230f", "#fff", "#e8b23a", "#3a1206"], i: ["#a87410", "#e8b23a"], m: ["#e8b23a", "#4a1206"], n: ["#3a1008", "#d9b09c"],
-      h: "linear-gradient(180deg,#5e1408,#a5310f)", t: ["#a8541a", .25], duzen: "tam",
-      p: [200, 120, C.cizgi("M0 100q40-60 90-50t110-20M0 118q50-56 96-44t104-20M0 78q36-54 84-46t116-20M20 60q30-34 62-32t60-8", "R", 1.4)] },
+      h: "linear-gradient(180deg,#5e1408,#a5310f)", t: ["#a8541a", .25], duzen: "tam" },
     "yilbasi": { s: [160, 26], a: ["#0f5a3c", "#a5ebc9"], d: ["#b81c2c", "#fff", "#d42a3c", "#fff"], i: ["#b81c2c", "#ff8b97"], m: ["#d42a3c", "#fff"], n: ["#0a2c20", "#a6cbbb"],
-      h: "linear-gradient(180deg,#1b1f6b 0,#0a2c20 52%,#0d3a2c)", duzen: "ust", kenar: "duz",
-      p: [110, 110, C.cizgi("M34 12v44M15 23l38 22M53 23L15 45M34 18l-5-5M34 18l5-5M34 50l-5 5M34 50l5 5M84 66v28M72 73l24 14M96 73L72 87", "R", 1.7)] },
+      h: "linear-gradient(180deg,#1b1f6b 0,#0a2c20 52%,#0d3a2c)", duzen: "ust", kenar: "duz" },
     "anneler": { s: [340, 78], a: ["#b8295f", "#ffb0cb"], d: ["#c2306b", "#fff", "#ffb0cb", "#551030"], i: ["#7846bd", "#d9c0ff"], m: ["#ffd3e1", "#a32057"], n: ["#5c1536", "#ebb4c8"],
-      h: "linear-gradient(160deg,#d6457f,#8f3fa8)", duzen: "ust", kenar: "dalga",
-      p: [120, 110, C.cok(5, i => `<ellipse cx="34" cy="22" rx="7" ry="12" fill="R" opacity=".75" transform="rotate(${i * 72} 34 36)"/>`) + C.yol("M88 78c-6-9-19-2-12 8l12 12 12-12c7-10-6-17-12-8z", "R")] },
+      h: "linear-gradient(160deg,#d6457f,#8f3fa8)", duzen: "ust", kenar: "dalga" },
     "babalar": { s: [214, 30], a: ["#1f4a7a", "#aecdf2"], d: ["#1f4a7a", "#fff", "#e0a566", "#1c2638"], i: ["#96591d", "#e0a566"], m: ["#e0a566", "#14253b"], n: ["#14253b", "#a9b9cd"],
-      h: "linear-gradient(180deg,#14253b,#234a75)", duzen: "alt",
-      p: [28, 28, C.cizgi("M0 14L14 0l14 14M0 28l14-14 14 14", "R", 2)] }
+      h: "linear-gradient(180deg,#14253b,#234a75)", duzen: "alt" }
+  };
+  /* Sayfa arka planı: gün başına ışıklar [x%, y%, en%, boy%, "r,g,b", açık güç, koyu güç]. Desen yok; anma günlerinde tek, soluk ışık. */
+  const ISIK = {
+    "cumhuriyet": [[50, -14, 135, 44, "214,20,40", .2, .5], [106, 106, 85, 36, "255,120,60", .16, .22], [20, 54, 80, 32, "255,255,255", .8, 0]],
+    "10-kasim": [[50, -16, 130, 42, "120,130,150", .12, .16]],
+    "deprem": [[50, -16, 130, 42, "190,170,140", .14, .13]],
+    "15-temmuz": [[-6, -8, 110, 46, "40,70,160", .18, .42], [106, 106, 80, 34, "194,42,56", .12, .28]],
+    "ogretmenler": [[-8, 0, 95, 46, "50,140,100", .22, .38], [106, 62, 80, 42, "255,217,120", .32, .15]],
+    "regaip": [[84, 6, 62, 30, "242,207,122", .34, .22], [-6, 62, 100, 50, "12,140,160", .22, .42]],
+    "mirac": [[86, -8, 85, 46, "124,110,255", .28, .46], [-4, 104, 110, 44, "47,59,189", .18, .42]],
+    "berat": [[50, 8, 82, 34, "233,208,138", .4, .2], [106, 92, 100, 46, "12,130,95", .22, .42]],
+    "kadir": [[50, -12, 125, 46, "243,198,91", .4, .34], [-4, 106, 95, 38, "160,110,20", .15, .28]],
+    "mevlid": [[12, 0, 80, 38, "242,207,122", .28, .16], [106, 48, 95, 52, "190,45,95", .2, .46]],
+    "ramazan-giris": [[50, 112, 140, 46, "210,110,170", .26, .42], [18, -10, 95, 42, "95,57,186", .2, .48]],
+    "ramazan": [[84, -2, 72, 34, "255,197,97", .38, .24], [-8, 62, 100, 54, "15,120,118", .22, .48]],
+    "ramazan-bayrami": [[-8, -4, 95, 46, "176,60,200", .2, .44], [106, 66, 90, 46, "255,170,70", .32, .2]],
+    "kurban": [[88, -6, 90, 38, "240,179,90", .38, .22], [-6, 84, 100, 50, "100,140,40", .22, .38]],
+    "23-nisan": [[50, -14, 140, 48, "43,143,234", .3, .5], [106, 106, 85, 34, "255,210,63", .36, .18], [-6, 66, 85, 36, "255,255,255", .85, 0]],
+    "19-mayis": [[-8, -6, 95, 46, "216,27,46", .16, .44], [106, 92, 95, 46, "40,80,140", .15, .38]],
+    "30-agustos": [[50, 112, 140, 46, "232,120,40", .28, .44], [-4, -8, 90, 40, "232,178,58", .28, .2]],
+    "yilbasi": [[18, -10, 105, 46, "20,120,80", .2, .5], [106, 100, 85, 38, "200,40,56", .14, .36], [92, -4, 52, 24, "255,214,130", .3, .15]],
+    "anneler": [[-4, -8, 100, 46, "255,150,190", .38, .3], [106, 72, 90, 48, "150,90,210", .18, .38]],
+    "babalar": [[92, -6, 90, 40, "224,165,102", .34, .22], [-8, 72, 100, 52, "40,90,150", .2, .46]]
   };
   const S = GUN[t.id];
   if (S) {
@@ -218,30 +223,18 @@
     S.id = "oz-" + t.id; S.c = [S.a[0], S.i[1]];
     S.z = [hs(H, D, 93), hs(H, D, 99), hs(H, D, 96), hs(H, D * .7, 83), hs(H, Math.min(60, D + 15), 9), hs(H, Math.min(20, D), 37)];
     S.zk = [hs(KH, KD * .8, 4), hs(KH, KD * .7, 9), hs(KH, KD * .65, 13), hs(KH, KD * .6, 21), hs(KH, Math.min(40, KD), 96), hs(KH, Math.min(22, KD), 72)];
+    const isik = n => ISIK[t.id].filter(k => k[n]).map(k => [k[0], k[1], k[2], k[3], k[4], k[n]]);
+    S.bg = [{ z: [hs(H, D, 98), hs(H, D, 95.5), hs(H, D, 91)], i: isik(5) }, { z: [hs(KH, KD * .85, 8), hs(KH, KD * .8, 4.5), hs(KH, KD * .8, 3)], i: isik(6) }];
     S.s = "";
     if (window.kcRenk && kcRenk.ozel) kcRenk.ozel(S);
     kok.classList.add("oz", "oz-" + S.duzen, "oz-" + t.id);
   } else if (t.id === "sinav") kok.classList.add("oz", "oz-ust", "oz-sinav");   // sınav haftaları: öğrencinin kendi teması kalır
-
-  /* tüm sitenin arka plan görseli (temaya özel; gorseller/arka/<id>.webp) */
-  const ARKA = { "sinav": "/gorseller/arka/sinav.webp?v=3" };
-  if (ARKA[t.id]) {
-    const st = document.createElement("style");
-    st.textContent = `html.ozel-arkali{background:var(--zemin)}html.ozel-arkali body{background:transparent!important}
-    .ozel-arka{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("${ARKA[t.id]}") center/cover no-repeat}
-    @media (max-width:700px){.ozel-arka{background-size:auto 100%}}
-    html[data-tema="koyu"] .ozel-arka{opacity:.14;filter:saturate(1.4)}`;
-    document.head.appendChild(st);
-    const a = document.createElement("div"); a.className = "ozel-arka"; a.setAttribute("aria-hidden", "true");
-    document.body.prepend(a); kok.classList.add("ozel-arkali");
-  }
 
   const css = document.createElement("style");
   css.textContent = `
   .ozel-serit{position:relative;z-index:5;padding:10px 16px;text-align:center;color:#fff;font:700 13.5px/1.4 var(--font);background:${S ? S.h.replace("180deg", "90deg") : "var(--sahne)"}}
   .ozel-serit span{font-weight:500;opacity:.9;margin-inline-start:6px}
   html.ozel-anma *,html.ozel-anma *::before,html.ozel-anma *::after{animation:none!important;transition:none!important}
-  html.ozel-anma[data-renk] body::before{display:none}
   .ozel-sus{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
   .ozel-sus i{position:absolute;display:block}
   .ozel-yildiz i{width:3px;height:3px;border-radius:50%;background:#ffe6a3;animation:oz-parla ease-in-out infinite}
