@@ -146,10 +146,36 @@
     return { puan: puan, enAzMs: ms };
   }
 
+  /* ---- Sudoku ---- Bulmaca bankasından (veri/sudoku.json) biri seçilir, rakam ve satır/sütun yer değişimiyle yenilenir; tek çözüm bozulmaz.
+     kayıt: { h: [hücre, rakam, …] (rakam 1-9 yazıldı, 11-19 ipucuyla açıldı), sn } ; silme ve notlar puanı etkilemediği için yazılmaz */
+  var SSEV = { kolay: [1000, 15], orta: [2000, 25], zor: [3500, 40], uzman: [5000, 60] };
+  function sudokuCoz(g) {
+    var s = g.slice(), r = [], c = [], b = [], i; for (i = 0; i < 9; i++) r[i] = c[i] = b[i] = 0;
+    var B = function (i) { return Math.floor(i / 27) * 3 + Math.floor(i % 9 / 3); }, ek = function (i, v) { var m = 1 << v; r[Math.floor(i / 9)] ^= m; c[i % 9] ^= m; b[B(i)] ^= m; };
+    s.forEach(function (v, i) { if (v) ek(i, v); });
+    return (function f() {
+      var en = 99, y = -1, em = 0; for (var i = 0; i < 81; i++) if (!s[i]) { var m = 1022 & ~(r[Math.floor(i / 9)] | c[i % 9] | b[B(i)]), k = 0; for (var z = m; z; z &= z - 1) k++; if (k < en) { en = k; y = i; em = m; if (k < 2) break; } }
+      if (y < 0) return true; for (var v = 1; v < 10; v++) if (em >> v & 1) { s[y] = v; ek(y, v); if (f()) return true; s[y] = 0; ek(y, v); } return false;
+    })() ? s : null;
+  }
+  function sudokuKur(r, veri, sev) {
+    var l = veri[sev], k = l[Math.floor(r() * l.length)], n = [1, 2, 3, 4, 5, 6, 7, 8, 9], d = karistir(n, r), e = function () { var o = []; karistir([0, 1, 2], r).forEach(function (x) { karistir([0, 1, 2], r).forEach(function (y) { o.push(x * 3 + y); }); }); return o; }, R = e(), C = e(), T = r() < 0.5, g = [];
+    for (var i = 0; i < 81; i++) { var a = R[Math.floor(i / 9)], b = C[i % 9], v = +k[T ? b * 9 + a : a * 9 + b]; g.push(v ? d[v - 1] : 0); }
+    return { soru: g, cozum: sudokuCoz(g) };
+  }
+  function sudokuPuan(sev, sn, hata, ipucu) { var s = SSEV[sev]; return Math.max(Math.round(s[0] / 10), Math.round((s[0] * (0.4 + 0.6 * Math.max(0, 1 - sn / (s[1] * 60))) - s[0] * (hata * 0.05 + ipucu * 0.08)) / 5) * 5); }
+  function dogrulaSudoku(t, sev, k, veri) {
+    if (!SSEV[sev] || !Array.isArray(k.h) || k.h.length > 6000 || k.h.length % 2 || !tam(k.sn, 0, 864000)) hata("kayit");
+    var d = sudokuKur(rastgele(t), veri.sudoku, sev), g = d.soru.slice(), yan = 0, ip = 0, el = 0;
+    for (var i = 0; i < k.h.length; i += 2) { var c = k.h[i], v = k.h[i + 1]; if (!tam(c, 0, 80) || !tam(v, 1, 19) || v === 10 || d.soru[c]) hata("hucre"); if (v > 10) { v -= 10; if (v !== d.cozum[c]) hata("ipucu"); ip++; } else { el++; if (v !== d.cozum[c]) yan++; } g[c] = v; }
+    if (g.some(function (v, i) { return v !== d.cozum[i]; })) hata("bitmemis"); if (k.sn < el * 0.45) hata("sure");
+    return { puan: sudokuPuan(sev, k.sn, yan, ip), enAzMs: k.sn * 1000 };
+  }
+
   K.KC_KURAL = {
     rastgele: rastgele, karistir: karistir,
-    oyunlar: { "2048": { dogrula: dogrula48 }, yilan: { dogrula: dogrulaYilan }, hafiza: { dogrula: dogrulaHafiza }, "kelime-avi": { dogrula: dogrulaKelime }, refleks: { dogrula: dogrulaRefleks, ters: true }, bilgi: { dogrula: dogrulaBilgi } },
+    oyunlar: { "2048": { dogrula: dogrula48 }, yilan: { dogrula: dogrulaYilan }, hafiza: { dogrula: dogrulaHafiza }, "kelime-avi": { dogrula: dogrulaKelime }, refleks: { dogrula: dogrulaRefleks, ters: true }, bilgi: { dogrula: dogrulaBilgi }, sudoku: { dogrula: dogrulaSudoku } },
     yilan: { SU: YSU, YON: YYON, kur: yilanKur, adim: yilanAdim }, hafiza: { SEV: HSEV, kur: hafizaKur, puan: hafizaPuan },
-    kelime: { SEV: KSEV, kur: kelimeKur, bul: kelimeBul, puan: kelimePuan }, refleks: { bekle: refleksBekle }, bilgi: { puan: bilgiPuan }
+    kelime: { SEV: KSEV, kur: kelimeKur, bul: kelimeBul, puan: kelimePuan }, refleks: { bekle: refleksBekle }, bilgi: { puan: bilgiPuan }, sudoku: { kur: sudokuKur, puan: sudokuPuan }
   };
 })(typeof globalThis !== "undefined" ? globalThis : window);

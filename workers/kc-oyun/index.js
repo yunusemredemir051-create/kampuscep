@@ -12,6 +12,7 @@ import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
 import kelimeler from "../../oyunlar/veri/kelimeler.json";
 import sorular from "../../oyunlar/veri/sorular.json";
+import sudoku from "../../oyunlar/veri/sudoku.json";
 
 const PROJE = "kampuscepte-2b0a1";
 const IZIN = ["https://kampuscepte.com.tr", "https://www.kampuscepte.com.tr"];
@@ -98,7 +99,7 @@ export class Tablo extends DurableObject {
     const z = Date.now(), b = typeof bilet === "string" && this.tek("SELECT tohum, verildi, basladi FROM bilet WHERE id=? AND oyun=?", bilet, oyun);
     if (!b || !b.basladi || z - b.verildi > BILET_GUN * 864e5) throw red("bilet", 409);
     this.sql.exec("DELETE FROM bilet WHERE id=?", bilet);        // her bilet bir kez kullanılır; hatalı kayıt da bileti yakar
-    let s; try { s = OYUNLAR[oyun].dogrula(b.tohum, String(sev), kayit && typeof kayit === "object" ? kayit : {}, { kelimeler, sorular }); } catch (e) { throw red("gecersiz", 422); }
+    let s; try { s = OYUNLAR[oyun].dogrula(b.tohum, String(sev), kayit && typeof kayit === "object" ? kayit : {}, { kelimeler, sorular, sudoku }); } catch (e) { throw red("gecersiz", 422); }
     if (!Number.isSafeInteger(s.puan) || s.puan < 0 || s.enAzMs > z - b.basladi + 2500) throw red("gecersiz", 422);
     const ters = OYUNLAR[oyun].ters, eski = this.sira(oyun, kim.uid), yeni = (ters || s.puan > 0) && (!eski || (ters ? s.puan < eski.puan : s.puan > eski.puan));
     if (yeni) this.sql.exec("INSERT INTO skor (oyun, uid, puan, sev, zaman) VALUES (?,?,?,?,?) ON CONFLICT(oyun, uid) DO UPDATE SET puan=excluded.puan, sev=excluded.sev, zaman=excluded.zaman", oyun, kim.uid, s.puan, String(sev), z);
