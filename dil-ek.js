@@ -1378,6 +1378,79 @@ Sıfırdan öğren: anlatım → alıştırma → sınav|Learn from scratch: les
 Plana başla|Start the plan|Dest bi planê bike|ابدأ الخطة
 Çoktan seçmeli soru|Multiple choice|Pirsa bijarte|اختيار من متعدد
 Emin misin?|Are you sure?|Tu bawer î?|هل أنت متأكد؟
+Senin ilanın|Your ride|Îlana te|إعلانك
+Katıldın|You joined|Tu tev lê bûyî|انضممت
+Giden|Going|Yên diçin|المسافرون معًا
+Tahmini taksi|Estimated taxi|Taksiya texmînî|أجرة تقريبية
+Kişi başı|Per person|Ji bo her kesî|للشخص الواحد
+Henüz bir yolculuğun yok|You have no rides yet|Hê rêwîtiyeke te tune|لا رحلات لديك بعد
+Şimdilik ilan yok|No rides for now|Niha îlan tune|لا إعلانات حاليًا
+Gideceğin saati ekle, aynı saatte gidenler seni bulsun.|Add your departure time so others leaving then can find you.|Saeta xwe zêde bike, yên di heman saetê de diçin te bibînin.|أضف وقت مغادرتك ليجدك من يغادرون في الوقت نفسه.
+Giriş yapıp ilk ilanı sen ver, aynı saatte gidenler seni bulsun.|Sign in and post the first ride so others leaving then can find you.|Têkeve û îlana pêşîn tu bide, yên di heman saetê de diçin te bibînin.|سجّل الدخول وانشر أول إعلان ليجدك من يغادرون في الوقت نفسه.
+Katılanlar yükleniyor…|Loading riders…|Beşdar tên barkirin…|جارٍ تحميل المنضمين…
+Henüz katılan yok. Biri katılınca numarası burada görünür.|Nobody has joined yet. Their number appears here when someone does.|Hê kes tev lê nebûye. Dema yek tev lê bibe hejmara wî li vir xuya dibe.|لم ينضم أحد بعد. سيظهر رقمه هنا عند انضمامه.
+Ben de geliyorum|I'm coming too|Ez jî têm|أنا قادم أيضًا
+Yer kalmadı|No seats left|Cih nema|لا مقاعد متبقية
+İlan sahibinin numarası yükleniyor…|Loading the owner's number…|Hejmara xwediyê îlanê tê barkirin…|جارٍ تحميل رقم صاحب الإعلان…
+Yalnızca ilan sahibi görür; buluşma yerini konuşmanız için gerekli.|Only the ride owner sees it, so you can agree where to meet.|Tenê xwediyê îlanê dibîne; ji bo ku hûn li ser cihê hevdîtinê biaxivin.|يراه صاحب الإعلان فقط للاتفاق على مكان اللقاء.
+Katılamadın; yer dolmuş olabilir.|Couldn't join. It may be full.|Tu nekarî tev lê bibî; dibe ku cih tije bûbe.|تعذّر الانضمام، ربما امتلأت المقاعد.
+Tatildesin|You're on holiday|Tu di betlaneyê de yî|أنت في عطلة
+Menü var|Menu available|Menû heye|القائمة متاحة
+Menü yakında|Menu coming soon|Menû di nêz de|القائمة قريبًا
+Öğle menüsü|Lunch menu|Menûya nîvro|قائمة الغداء
+Mola|Break|Navber|استراحة
+Dersler|Courses|Ders|المواد
+Konular|Topics|Mijar|المواضيع
+Profil|Profile|Profîl|الملف الشخصي
+Adı değiştir|Change name|Nav biguhere|تغيير الاسم
+Yorum yazmak için Google ile giriş yap|Sign in with Google to comment|Ji bo şîroveyê bi Google têkeve|سجّل الدخول عبر Google للتعليق
+Herkesten gizlendi|Hidden from everyone|Ji her kesî hat veşartin|مخفي عن الجميع
+Yeni adını yaz|Enter your new name|Navê xwe yê nû binivîse|اكتب اسمك الجديد
+Yorumlarda görünecek adını seç|Choose the name shown on comments|Navê ku di şîroveyan de xuya dike hilbijêre|اختر الاسم الذي سيظهر في التعليقات
+Önceki denemen|Your last attempt|Ceribandina te ya berê|محاولتك السابقة
+Denemelerin|Your attempts|Ceribandinên te|محاولاتك
+Cevap:|Answer:|Bersiv:|الإجابة:
+puan / soru|points / question|xal / pirs|نقطة / سؤال
+puan|points|xal|نقاط
+Yeniden dene|Try again|Dîsa biceribîne|حاول مجددًا
+Sınav provası|Mock exam|Provaya azmûnê|اختبار تجريبي
+Karışık deneme|Mixed practice exam|Ceribandina tevlihev|محاولة مختلطة
+Provayı başlat|Start mock exam|Provayê dest pê bike|ابدأ الاختبار
+Bitir ›|Finish ›|Biqedîne ›|إنهاء ›
+Sınavı bitirelim mi?|Finish the exam?|Em azmûnê biqedînin?|هل ننهي الامتحان؟
+Çalışmayı bitirelim mi?|Finish studying?|Em xebatê biqedînin?|هل ننهي الدراسة؟
+Tüm soruları cevapladın.|You answered every question.|Te bersiva hemû pirsan da.|أجبت عن كل الأسئلة.
+hazırlık|readiness|amadekarî|جاهزية
+Evet|Yes|Erê|نعم
+Dur|Stop|Raweste|توقف
+seviye|level|ast|المستوى
+yeterlilik|mastery|jêhatîbûn|إتقان
+Kilitli|Locked|Girtî|مقفل
+Eksik|Weak|Kêm|ناقص
+Konu|Topic|Mijar|الموضوع
+konu|topics|mijar|مواضيع
+Eksiklerin|Your gaps|Kêmasiyên te|نواقصك
+Tespitte iyiydin · hızlı geçiş|You did well in the check · fast track|Di testê de baş bûyî · derbasbûna bilez|كنت جيدًا في التحديد · مسار سريع
+Seviye tespitinde bu konuyu iyi bildiğin görüldü. İstersen anlatımı atlayıp doğrudan konu sınavına girebilirsin.|The level check showed you know this topic well. You can skip the lesson and go straight to the topic test.|Di testa astê de xuya bû ku tu vê mijarê baş dizanî. Heke bixwazî vegotinê derbas bike û rasterast bikeve azmûna mijarê.|أظهر تحديد المستوى أنك تعرف هذا الموضوع جيدًا. يمكنك تخطي الشرح ودخول اختبار الموضوع مباشرة.
+Son konu sınavında hedefe ulaşamadın. Sorun değil: önce konuyu|You didn't reach the target in the last topic test. That's fine: first read the topic|Di azmûna mijarê ya dawî de te negihîşt armancê. Ne pirsgirêk e: pêşî mijarê|لم تبلغ الهدف في اختبار الموضوع الأخير. لا بأس: اقرأ الموضوع أولًا
+farklı bir anlatımla|explained differently|bi vegotineke cuda|بشرح مختلف
+oku, sonra|, then do|bixwîne, paşê|ثم قم
+kolay sorulardan başlayan|a practice round that starts|rahênaneke ku bi pirsên hêsan|بتمرين يبدأ
+bir alıştırma yap. Ardından sınav yeniden açılır.|with easy questions. After that the test opens again.|dest pê dike bike. Piştre azmûn dîsa vedibe.|بأسئلة سهلة. بعد ذلك يُفتح الاختبار من جديد.
+Doğru bildiğin sorular daha uzun aralıklarla, yanlışlar yakında tekrar gelecek.|Questions you got right return after longer gaps, wrong ones come back soon.|Pirsên rast bi navberên dirêjtir, yên şaş di nêz de vedigerin.|تعود الأسئلة الصحيحة بعد فترات أطول والخاطئة قريبًا.
+Sorular arasında geçip işaretleyebilirsin.|You can move between questions and mark them.|Tu dikarî di navbera pirsan de biçî û wan nîşan bikî.|يمكنك التنقل بين الأسئلة وتعليمها.
+Geçmek için en az 6/8 doğru ve orta-zor sorulardan en az 3 doğru gerekir.|To pass you need at least 6/8 correct, including at least 3 medium or hard questions.|Ji bo derbasbûnê herî kêm 6/8 rast û ji pirsên navîn-zehmet herî kêm 3 rast pêwîst in.|للنجاح تحتاج إلى 6/8 على الأقل، منها 3 أسئلة متوسطة أو صعبة.
+Yanlış ve boş soruların çözümleri|Solutions to wrong and blank questions|Çareseriyên pirsên şaş û vala|حلول الأسئلة الخاطئة والفارغة
+Konu sınavında zorlandın; bu konuyu başka bir yoldan öğrenelim|The topic test was hard for you; let's learn it another way|Di azmûna mijarê de zehmetî kişand; em vê mijarê bi rêyeke din hîn bibin|واجهت صعوبة في الاختبار؛ لنتعلم هذا الموضوع بطريقة أخرى
+tamamlanan|completed|qediyayî|مكتمل
+Harika!|Great!|Pir baş!|رائع!
+Kusursuz!|Perfect!|Bêkêmasî!|بلا أخطاء!
+Seç|Select|Hilbijêre|اختر
+Yaz|Write|Binivîse|اكتب
+Çözümü açtın; bu adım puan getirmedi.|You opened the solution, so this step earned no points.|Te çareserî vekir; vê gavê xal neda.|فتحت الحل، لذا لم تحصل هذه الخطوة على نقاط.
+Sponsor ol|Become a sponsor|Bibe sponsor|كن راعيًا
+Hemen ara|Call now|Niha telefon bike|اتصل الآن
+Hesabın bu cihazda|Your account on this device|Hesabê te li ser vê cîhazê|حسابك على هذا الجهاز
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */

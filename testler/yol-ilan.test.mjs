@@ -31,6 +31,6 @@ for (const [ad, ilan, beklenen] of durumlar) {
 }
 // Kaçışlama: denetimi geçse bile ücret satırı düz yazı olmalı
 if (esc("<b>") !== "&lt;b&gt;") hata++;
-if (!/Taksi ~\$\{esc\(i\.ucret\)\}/.test(kaynak)) { hata++; console.log("HATA: ücret kaçışlanmıyor"); }
+if (!/esc\(i\.ucret\)/.test(kaynak) || /\$\{i\.ucret\}/.test(kaynak)) { hata++; console.log("HATA: ücret kaçışlanmıyor"); }
 console.log(hata ? `${hata} hata` : `${durumlar.length} durum + kaçışlama: hepsi geçti`);
 process.exit(hata ? 1 : 0);
