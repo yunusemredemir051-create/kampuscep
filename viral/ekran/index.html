@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFC21A">
+<title>VİRAL — büyük ekran</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../viral.css?v=1">
+<style>html, body { margin: 0; height: 100%; background: #FFC21A; overscroll-behavior: none; } #oyun { height: 100vh; height: 100dvh; }</style>
+</head>
+<body>
+<div id="oyun" class="vr" data-renk="sari"></div>
+<noscript>Oyunu açmak için tarayıcında JavaScript açık olmalı.</noscript>
+<script src="../../firebase-ayar.js"></script>
+<script type="module">
+/* Tahtadaki ekran: önce sunucunun telefonuyla eşleşir, sonra oyunu yönetir */
+import { giris, arkaUc, ekranAc } from "../arka-firebase.js";
+import { ekranKur, kare } from "../ekran.js";
+import { e, LOGO } from "../ortak.js";
+const kok = document.getElementById("oyun"), emu = location.search.includes("emu") ? "&emu=1" : "", adres = location.host + location.pathname.replace(/ekran\/.*$/, "").replace(/\/$/, "");
+const ac = async kod => { const uid = await giris(); history.replaceState(null, "", "?k=" + kod + emu); kok.className = "vr"; kok.innerHTML = ""; ekranKur(kok, arkaUc(kod, uid), { adres }); };
+const k = new URLSearchParams(location.search).get("k");
+if (/^\d{5}$/.test(k || "")) ac(k);
+else {
+  kok.classList.add("vr-ekran"); kok.innerHTML = `<div class="sahne"><div class="orta"><h1>${LOGO}</h1><p>Hazırlanıyor</p></div></div>`;
+  ekranAc(ac).then(es => { kok.innerHTML = `<div class="sahne"><div class="orta es"><h1>${LOGO}</h1><p>Oyunu yönetecek kişi bu karekodu telefonuyla okutsun.</p>${kare(location.protocol + "//" + adres + "/sunucu/?e=" + es + emu)}<p>Ekran kodu: <b>${e(es)}</b></p></div></div>`; })
+    .catch(x => { console.warn(x); kok.innerHTML = `<div class="sahne"><div class="orta"><h1>Bağlanamadık</h1><p>İnterneti kontrol edip sayfayı yenile.</p></div></div>`; });
+}
+</script>
+</body>
+</html>

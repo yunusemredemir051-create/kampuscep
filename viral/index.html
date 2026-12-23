@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFC21A">
+<title>VİRAL — KampüsCepte</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="viral.css?v=1">
+<style>html, body { margin: 0; height: 100%; background: #FFC21A; overscroll-behavior: none; } #oyun { height: 100vh; height: 100dvh; }</style>
+</head>
+<body>
+<div id="oyun" class="vr" data-renk="sari"></div>
+<noscript>Oyunu açmak için tarayıcında JavaScript açık olmalı.</noscript>
+<script src="../firebase-ayar.js"></script>
+<script type="module">
+/* Oyuncunun telefonu: karekod /viral/?k=12345 adresini açar */
+import { giris, arkaUc, oyunVar } from "./arka-firebase.js";
+import { girisKur, telefonKur } from "./telefon.js";
+const kok = document.getElementById("oyun"), kod = (new URLSearchParams(location.search).get("k") || "").replace(/\D/g, "").slice(0, 5);
+const basla = async (k, uid, arka, ben) => { history.replaceState(null, "", "?k=" + k + (location.search.includes("emu") ? "&emu=1" : "")); kok.innerHTML = ""; telefonKur(kok, arka, ben); };
+const bagli = kod.length === 5 ? (async () => { const uid = await giris(), a = arkaUc(kod, uid), ben = await a.ben(); if (ben && await oyunVar(kod)) { basla(kod, uid, a, ben); return true; } })().catch(() => {}) : null;
+/* Sayfa yenilenirse kanal kaldığı yerden devam eder; ilk gelişte form hemen görünür */
+girisKur(kok, { kod: kod.length === 5 ? kod : "", gir: async ({ kod: k, ad, av }) => {
+  if (await bagli) return;
+  const uid = await giris(); if (!(await oyunVar(k))) throw new Error("yok");
+  const a = arkaUc(k, uid), eski = await a.ben(); if (!eski) await a.katil({ ad, av }); basla(k, uid, a, eski || { ad, av });
+} });
+</script>
+</body>
+</html>
