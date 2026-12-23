@@ -1,7 +1,7 @@
 /* Yalancılar Kahvesi sahnesi. Motorun olaylarını (kural.js) sırayla canlandırır. Koltuklar bana göre: 0 ben, 1 solum, 2 karşım, 3 sağım.
    Mekânın ışığı önceden hesaplanıp kaplamaya işlenmiştir; telefonda yalnızca karakterler, kartlar ve fincanlar ışıklandırılır. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/uc/three.js?v=12000";
-import { karakterYukle, EL } from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/karakter.js?v=12000";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/uc/three.js?v=12005";
+import { karakterYukle, EL } from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/karakter.js?v=12005";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), YAK = x => 1 - Math.pow(1 - x, 3), IKI = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, bekle = ms => new Promise(r => setTimeout(r, ms)), ra = (a, b) => a + Math.random() * (b - a);
 /* AgX'e hafif kontrast ve doygunluk: gölgeler derinleşir, renkler solmaz */
 T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace("color = agxDefaultContrastApprox( color );", "color = agxDefaultContrastApprox( color );\ncolor = pow( color, vec3( 1.22 ) ); color = mix( vec3( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ) ), color, 1.10 );");

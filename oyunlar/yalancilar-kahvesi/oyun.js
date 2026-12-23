@@ -1,7 +1,7 @@
 /* Yalancılar Kahvesi arayüzü: menü, bekleme odası, masa ekranı. Bota karşı oyunda motor sayfada çalışır; arkadaşlarla oyunda olaylar sunucudan gelir. */
-import { Sahne, KART_RENK } from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/sahne.js?v=12000";
-import * as ses from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/ses3.js?v=12000";
-import { SOZLER } from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/sozler.js?v=12000";
+import { Sahne, KART_RENK } from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/sahne.js?v=12005";
+import * as ses from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/ses3.js?v=12005";
+import { SOZLER } from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/sozler.js?v=12005";
 const Y = window.KC_YALANCI, K = window.KC_OYUN, S = K.S, IK = K.IK, $ = x => document.getElementById(x), SUNUCU = window.KC_MASA_SUNUCU || "https://kc-oyun.yunusemredemir051.workers.dev", ID = "yalancilar-kahvesi";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])), oku = (a, v) => { try { return localStorage.getItem(a) || v; } catch (e) { return v; } }, yaz = (a, v) => { try { localStorage.setItem(a, v); } catch (e) { } }, bekle = ms => new Promise(r => setTimeout(r, ms));
 const ADK = { hamdi: "Hamdi Usta", selin: "Selin", tarik: "Tarık", nermin: "Nermin Hoca" }, FIN = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3h12v3.500a5.5 5.5 0 0 1-11 0zM14 4.500h1.500a2 2 0 0 1 0 4.200H13.300M1.5 14h13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'.replace(/\.(\d)00/g, ".$1");
@@ -86,7 +86,7 @@ async function oynat(m, n) {
 }
 
 /* ---- ekran üstü ---- */
-function masaYaz() { $("yk-masa").innerHTML = '<div class="yk-mk"><canvas width="88" height="130"></canvas><span><small>Masanın kartı</small><b data-baglam="kart">' + Y.KART[masa] + "</b></span></div>"; import("/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/sahne.js?v=12000").then(s => { const c = $("yk-masa").querySelector("canvas"); if (c) s.kartCiz(c.getContext("2d"), masa, 88, 130); }); }
+function masaYaz() { $("yk-masa").innerHTML = '<div class="yk-mk"><canvas width="88" height="130"></canvas><span><small>Masanın kartı</small><b data-baglam="kart">' + Y.KART[masa] + "</b></span></div>"; import("/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/yalancilar-kahvesi/sahne.js?v=12005").then(s => { const c = $("yk-masa").querySelector("canvas"); if (c) s.kartCiz(c.getContext("2d"), masa, 88, 130); }); }
 const BENCE = { "{ad} itiraz etti": "İtiraz ettin", "{ad} içiyor": "İçiyorsun", "{ad} kurtuldu": "Kurtuldun", "Tuzlu çıktı! {ad} elendi": "Tuzlu çıktı, elendin" };
 function bilgi(m, i, on) { if (i === ben && BENCE[m]) { m = BENCE[m]; i = null; } if (on === ben) { on = null; m += "n"; } const e = $("yk-bilgi"), p = m.split("{ad}"), ad = x => '<b data-ceviri-yok>' + (x === ben ? "Sen" : esc(kisi[x].ad)) + "</b> "; e.innerHTML = on != null ? ad(on) + "<span>" + esc(m) + "</span>" : p.length > 1 ? (p[0].trim() ? "<span>" + esc(p[0].trim()) + "</span> " : "") + ad(i) + "<span>" + esc(p[1].trim()) + "</span>" : "<span>" + esc(m) + "</span>"; e.classList.remove("yeni"); void e.offsetWidth; e.classList.add("yeni"); }
 function buyuk(a, u, r) { const e = $("yk-buyuk"); e.innerHTML = (u ? "<small>" + u + "</small>" : "") + "<b data-baglam=\"kart\">" + a + "</b>"; e.style.setProperty("--r", r); e.classList.remove("ac"); void e.offsetWidth; e.classList.add("ac"); }

@@ -1,7 +1,7 @@
 /* Kampüs Koşusu sahnesi: yol, kampüs, engeller ve kamera. Oyun durumu kurallar.js'den gelir; burası yalnızca çizer.
    Her model türü tek çizimle (InstancedMesh) basılır; ufuk hafifçe aşağı ve yana kıvrılır, böylece uzaktaki parçalar belirirken görünmez. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/uc/three.js?v=12000";
-import { Kosucu } from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/kampus-kosusu/kosucu.js?v=12000";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/uc/three.js?v=12005";
+import { Kosucu } from "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/kampus-kosusu/kosucu.js?v=12005";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), M = "/yunusemredemir051-create/kampuscep/onizleme-107/oyunlar/kampus-kosusu/m/", UZAK = 165, S = 2.1;
 const ADET = { bariyer: 14, saksi: 14, pankart: 12, kitaplar: 18, kulube: 18, otobus: 14, rampa: 4, agac: 26, agac2: 22, cam: 22, cali: 30, cit: 50, lamba: 16, bank: 12, cicek: 14, fakulte: 5, kutuphane: 4, yurt: 5, salon: 4, kemer: 3, yildiz: 90, miknatis: 3, kalkan: 3, iki: 3 };
 const ENGEL = ["bariyer", "saksi", "pankart", "kitaplar", "kulube", "otobus", "rampa"], GOLGE = [...ENGEL, "agac", "agac2", "cam", "lamba", "kemer"];
@@ -76,7 +76,7 @@ export class Sahne {
     for (const n in this.in) { this.in[n].instanceMatrix.needsUpdate = true; }
     k.kok.position.set(x, y, 0); const yv = Math.max(-1, Math.min(1, (d.l * S - x) / .9)); k.adim({ mod, v: d.v, vy: d.vy, yan: mod === "bek" ? 0 : yv * 10, dt, bakY: 0 }); k.kok.rotation.y = Math.PI * (1 - (this.don || 0)) - (mod === "bek" ? 0 : yv * .30);
     this.kab.visible = !!d.kal || d.koru > 0 && Math.sin(t * 30) > 0 && !d.olu; this.kab.position.set(x, y + .86, 0); this.kab.scale.setScalar(1 + Math.sin(t * 4) * .02); this.hal.visible = d.mik > 0; this.hal.position.set(x, y + .9 + Math.sin(t * 7) * .45, 0);
-    this.parcacik(dt, d.v * (mod === "bek" || d.olu ? 0 : 1)); const gz = this.giris ?? 1; this.g.position.set(x * .5 + 7 * (gz * 2 - 1), 15 - 4 * (1 - gz), 7 * (gz * 2 - 1)); this.g.target.position.set(x * .5, 0, -6); this.kamera(dt, x, y, d, mod); this.R.render(this.s, this.c); this.olc(dt);
+    this.parcacik(dt, d.v * (mod === "bek" || d.olu ? 0 : 1)); const gz = this.giris ?? 1; this.g.position.set(x * .5 + 7 * (gz * 2 - 1), 15 - 10.5 * (1 - gz), 9 * (gz * 2 - 1) + 2 * gz * -1); this.g.target.position.set(x * .5, 0, -6); this.kamera(dt, x, y, d, mod); this.R.render(this.s, this.c); this.olc(dt);
   }
   parcacik(dt, v) { const im = this.pm; let n = 0; const m = this._pm || (this._pm = new T.Matrix4()); this.par = this.par.filter(p => { p.t += dt; if (p.t > p.o) return false; p.vy -= p.d * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += (p.vz + v * .55) * dt; const u = p.t / p.o, b = p.b * (1 - u * u); m.makeScale(b, b, b); m.setPosition(p.x, Math.max(.05, p.y), p.z); im.setMatrixAt(n, m); im.setColorAt(n++, p.c); return true; }); im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; }
   kamera(dt, x, y, d, mod) {
