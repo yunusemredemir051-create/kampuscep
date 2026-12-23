@@ -1,5 +1,5 @@
 /* KampüsCepte — Ders notları sayfası (index.html #notlar).
-   Üstte arama ve "kaldığın yerden devam et"; altında bölüm → sınıf → dönem süzgeci ve ders listesi, hepsi tek ekranda.
+   Tek süzgeç: arama, sınıf ve dönem. Bölüm süzgeci yoktur; seçilen sınıfın derslerinin altında ortak ve seçmeli dersler her zaman görünür.
    YBS dersleri veri.js içindeki ybsDersleri'nden gelir. Ortak ve seçmeli dersler aşağıdaki iki listededir.
    Ünite adları aramada dersler.html'den okunur; ayrı bir dizin tutulmaz. */
 (function () {
@@ -18,7 +18,6 @@
   var sade = function (s) { return String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
 
   var bugunAy = new Date().getMonth(), prof = typeof akademikProfil === "function" ? akademikProfil() : { bolum: "genel" };
-  var kume = hafizaOku("kc-not-kume") || (prof.bolum === "ybs" || !localStorage.getItem("kc-birim") ? "ybs" : "ortak");
   var sinif = hafizaOku("secilenSinif") || (prof.bolum === "ybs" ? prof.sinif : "1"), donem = hafizaOku("secilenDonem") || (bugunAy >= 1 && bugunAy <= 6 ? "2" : "1");
   var unite = null, yukleniyor = false;
 
@@ -32,17 +31,16 @@
     if (!s || !/^[a-z0-9\-\/]+$/.test(s.d || "")) return "";
     return '<a class="nt-devam" href="ders.html?d=' + s.d + (s.u ? "#test-" + (+s.u) : "") + '"><span><small>Kaldığın yerden devam et</small><b>' + e(s.ad) + "</b>" + (s.u ? "<em>Ünite " + (+s.u) + "</em>" : "") + "</span>" + OK + "</a>";
   }
-  function sec(ad, liste, aktif, oz) { return '<div class="ks" role="group" aria-label="' + ad + '">' + liste.map(function (x) { return '<button type="button" data-' + oz + '="' + x[0] + '" aria-pressed="' + (x[0] === aktif) + '"' + (x[0] === aktif ? ' class="aktif"' : "") + ">" + x[1] + "</button>"; }).join("") + "</div>"; }
+  var ortakMi = function (d) { return /\?d=(ortak|secmeli)\//.test(d.link || ""); };
+  function grup(ad, alt, l) { return '<h2 class="kg">' + ad + "</h2>" + (alt ? '<p class="nt-alt">' + alt + "</p>" : "") + '<div class="kl">' + l.map(function (d) { return satir(d); }).join("") + "</div>"; }
   function liste() {
-    var h = sec("Ders grubu", [["ybs", "YBS"], ["ortak", "Ortak"], ["secmeli", "Seçmeli"]], kume, "kume"), l;
-    if (kume === "ybs") {
-      h += sec("Sınıf", [1, 2, 3, 4].map(function (x) { return [String(x), x + ". sınıf"]; }), sinif, "sinif") + sec("Dönem", [["1", "Güz"], ["2", "Bahar"]], donem, "donem");
-      l = (ybsDersleri[sinif] || []).filter(function (d) { return String(d.donem || 1) === donem; });
-      l = l.filter(function (d) { return d.link; }).concat(l.filter(function (d) { return !d.link; }));
-    } else l = kume === "ortak" ? ORTAK : SECMELI;
-    return h + (l.length ? '<div class="kl">' + l.map(function (d) { return satir(d); }).join("") + "</div>" : '<div class="kb"><p>Bu dönemin dersleri yakında eklenecek.</p></div>') +
-      (kume === "ybs" ? '<p class="kn">Diğer bölümlerin notları hazırlanıyor. Bölümün ne olursa olsun ortak dersleri kullanabilirsin.</p>' : "") +
-      '<a class="kd ikincil" href="dersler.html">Bütün konu özetleri</a>';
+    var l = (ybsDersleri[sinif] || []).filter(function (d) { return String(d.donem || 1) === donem && !ortakMi(d); });
+    l = l.filter(function (d) { return d.link; }).concat(l.filter(function (d) { return !d.link; }));
+    var sinifH = l.length ? grup(sinif + ". sınıf dersleri", "Yönetim Bilişim Sistemleri", l) : '<div class="kb"><h3>' + sinif + '. sınıf dersleri</h3><p>Bu dönemin dersleri yakında eklenecek.</p></div>';
+    var ortakH = '<div id="nt-ortak">' + grup("Ortak dersler", "Bütün bölümler", ORTAK) + '</div><div id="nt-secmeli">' + grup("Seçmeli dersler", "Bütün bölümler", SECMELI) + "</div>";
+    /* Bölümü YBS olmayan öğrenciye önce kendi işine yarayan ortak dersler gösterilir */
+    var once = prof.bolum !== "ybs" && localStorage.getItem("kc-birim");
+    return (once ? ortakH + sinifH : sinifH + ortakH) + '<a class="kd ikincil" href="dersler.html">Bütün konu özetleri</a>';
   }
   function sonuc(q) {
     var k = sade(q).split(/\s+/).filter(Boolean), uyar = function (m) { m = sade(m); return k.every(function (x) { return m.indexOf(x) >= 0; }); }, d = [], gor = {};
@@ -68,16 +66,19 @@
   var ara;
   function govde() { var q = ara.value.trim(); document.getElementById("nt-g").innerHTML = q.length > 1 ? sonuc(q) : devam() + liste(); }
   kok.innerHTML = '<header class="kh"><div class="kh-yazi"><small>Not, çıkmış soru, prova</small><h1>Ders notları</h1></div><img src="gorseller/ders-notlari.webp" alt="" width="720" height="606" loading="lazy"></header>' +
-    '<label class="nt-ara">' + ARA + '<input type="search" placeholder="Ders, konu ya da hoca ara" autocomplete="off" enterkeyhint="search"></label><div id="nt-g"></div>';
+    '<label class="nt-ara">' + ARA + '<input type="search" placeholder="Ders, konu ya da hoca ara" autocomplete="off" enterkeyhint="search"></label>' +
+    '<div class="nt-sec"><label><span>Sınıf</span><select id="nt-sinif">' + [1, 2, 3, 4].map(function (x) { return '<option value="' + x + '">' + x + ". sınıf</option>"; }).join("") + '</select></label><label><span>Dönem</span><select id="nt-donem"><option value="1">Güz</option><option value="2">Bahar</option></select></label></div><div id="nt-g"></div>';
   ara = kok.querySelector("input");
   ara.addEventListener("focus", uniteYukle); ara.addEventListener("input", function () { uniteYukle(); govde(); });
-  kok.addEventListener("click", function (ev) {
-    var b = ev.target.closest("button"); if (!b) return;
-    if (b.dataset.kume) { kume = b.dataset.kume; hafizaYaz("kc-not-kume", kume); } else if (b.dataset.sinif) { sinif = b.dataset.sinif; hafizaYaz("secilenSinif", sinif); } else if (b.dataset.donem) { donem = b.dataset.donem; hafizaYaz("secilenDonem", donem); } else return;
-    govde();
-  });
+  var sSinif = document.getElementById("nt-sinif"), sDonem = document.getElementById("nt-donem");
+  sSinif.value = sinif; sDonem.value = donem;
+  sSinif.onchange = function () { sinif = this.value; hafizaYaz("secilenSinif", sinif); ara.value = ""; govde(); };
+  sDonem.onchange = function () { donem = this.value; hafizaYaz("secilenDonem", donem); ara.value = ""; govde(); };
   /* Adres çubuğundaki #ortak, #secmeli ve #ybs-2 bağlantıları (ana.js adresiAc) */
-  window.kcNotlar = function (k, s) { if (k) kume = k; if (s) { sinif = s; hafizaYaz("secilenSinif", s); } ara.value = ""; govde(); };
+  window.kcNotlar = function (k, s) {
+    if (s) { sinif = String(s); sSinif.value = sinif; hafizaYaz("secilenSinif", sinif); } ara.value = ""; govde();
+    var h = document.getElementById("nt-" + k); if (h) setTimeout(function () { h.scrollIntoView({ block: "start" }); }, 60);
+  };
   govde();
   if (typeof notIstek !== "undefined" && notIstek) kcNotlar(notIstek[0], notIstek[1]);
 })();

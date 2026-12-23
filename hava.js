@@ -992,7 +992,8 @@
     var bina = document.querySelector(".baslik-g img.yurt-b");                   // yurt sayfaları: bina çatısı
     if (bina) cati(bina);
   }
-  if (KAR_BIRIKIMI) {
+  /* Özel günlerin çoğunda (anma günleri, bayramlar, kandiller) kar süsü çizilmez; o günün kendi görünümü vardır. */
+  if (KAR_BIRIKIMI && !document.documentElement.classList.contains("ozel-karsiz")) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", birikim); else birikim();
   }
 

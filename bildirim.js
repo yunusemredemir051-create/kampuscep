@@ -1,42 +1,75 @@
-/* Uygulama içi bildirimler (toast): üstten kayan, ikonlu, tek tip. window.kcBildirim(mesaj, tur?) — tur: ok | hata | bilgi (verilmezse mesajdan çıkarılır) */
+/* KampüsCepte — uygulama içi bildirim (tek tip: başarı, hata, uyarı, bilgi).
+   window.kcBildirim(mesaj, tur?, secenek?)
+     tur     : "ok" | "hata" | "uyari" | "bilgi" (verilmezse mesajdan çıkarılır)
+     secenek : { dugme: "Tekrar dene", tikla: fn, sure: ms }  — düğmeli bildirim daha uzun kalır
+   Yer: alt menünün (ya da ekrandaki sabit düğme çubuğunun) hemen üstü; içerik ve düğmeler kapanmaz. Dokununca ya da aşağı kaydırınca kapanır. */
 (function () {
   var st = document.createElement("style");
   st.textContent =
-    "#kc-bildirim{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 98px);z-index:10001;display:flex;justify-content:center;padding:0 14px;pointer-events:none}" +
-    ".kcb{display:flex;align-items:center;gap:11px;max-width:420px;width:auto;padding:11px 16px 11px 12px;border-radius:var(--r-3);background:var(--kart);color:var(--yazi);border:1px solid var(--cam-kenar);box-shadow:var(--golge-ust);font:700 14px/1.3 var(--font);opacity:0;transform:translateY(18px);transition:opacity .22s ease,transform .32s cubic-bezier(.16,1,.3,1)}" +
-    ".kcb.goster{opacity:1;transform:none}" +
-    ".kcb i{flex:none;width:30px;height:30px;border-radius:var(--r-1);display:grid;place-items:center;color:#fff;background:var(--kcb,var(--mavi))}" +
-    ".kcb i svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}" +
-    ".kcb.ok{--kcb:var(--yesil)}.kcb.hata{--kcb:var(--pembe)}.kcb.bilgi{--kcb:var(--mavi)}" +
-    ".kcb span{min-width:0;overflow-wrap:anywhere}" +
-    "" +
+    "#kc-bildirim{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:10001;display:flex;justify-content:center;padding:0 14px;pointer-events:none}" +
+    ".kcb{--kcb:var(--mavi);box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:440px;min-height:60px;padding:10px 12px;border-radius:20px;background:var(--kart);color:var(--yazi);border:1px solid var(--cam-kenar);box-shadow:0 18px 40px -14px rgba(5,10,30,.42),0 3px 10px -4px rgba(5,10,30,.2);font:600 15px/1.35 var(--font);opacity:0;transform:translateY(14px) scale(.985);transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:auto;touch-action:pan-x}" +
+    ".kcb.goster{opacity:1;transform:none}.kcb.gidiyor{opacity:0;transform:translateY(10px)}" +
+    ".kcb i{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:var(--kcb);background:color-mix(in srgb,var(--kcb) 15%,var(--kart))}" +
+    ".kcb i svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}" +
+    ".kcb.ok{--kcb:var(--yesil)}.kcb.hata{--kcb:var(--pembe)}.kcb.uyari{--kcb:var(--turuncu)}" +
+    ".kcb span{flex:1;min-width:0;overflow-wrap:anywhere;text-wrap:pretty}" +
+    ".kcb button{all:unset;box-sizing:border-box;flex:none;min-height:40px;display:grid;place-items:center;padding:0 14px;border-radius:13px;background:var(--dolgu);color:var(--vurgu-yazi);font:700 14px/1 var(--font);white-space:nowrap;cursor:pointer}.kcb button:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}" +
+    "@media (min-width:821px) and (hover:hover){#kc-bildirim{bottom:28px}}@media (prefers-reduced-motion:reduce){.kcb{transition:opacity .2s;transform:none!important}}" +
     "#dg-toast,.kc-toast{display:none!important}";
   document.head.appendChild(st);
   var IK = {
-    ok: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    hata: '<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg>',
-    bilgi: '<svg viewBox="0 0 24 24"><path d="M12 11v6M12 7.5h.01"/></svg>'
+    ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',
+    hata: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+    uyari: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg>',
+    bilgi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7h.01"/></svg>'
   };
+  var SES = { ok: "basari", hata: "hata", uyari: "bilgi", bilgi: "bilgi" };
   var zaman;
   function temizle(m) {
-    return String(m).replace(/^[\s✅⛔❌⭐\uD83C-􏰀-\uDFFF️‍]+/, "").replace(/[\s✅⛔❌⭐\uD83C-􏰀-\uDFFF️‍!]+$/, "").trim();
+    return String(m).replace(/^[\s✅⛔❌⭐\uD83C-\uDBFF\uDC00-\uDFFF\uFE0F\u200D]+/, "").replace(/[\s✅⛔❌⭐\uD83C-\uDBFF\uDC00-\uDFFF\uFE0F\u200D]+$/, "").trim();
   }
   function turBul(m) {
-    if (/(✅|⭐)/.test(m) && !/(⛔|❌)/.test(m)) return "ok";
-    if (/(yapılamadı|gönderilemedi|silinemedi|yüklenemedi|kurulamadı|başarısız|olmadı|hata)/i.test(m)) return "hata";
-    if (/(kaydedildi|kopyalandı|başarılı|yapıldı|kaldırıldı|silindi|teşekkür|verdin|eklendi|gönderildi)/i.test(m)) return "ok";
+    if (/(⛔|❌)/.test(m)) return "hata";
+    if (/(✅|⭐)/.test(m)) return "ok";
+    if (/(yapılamadı|gönderilemedi|silinemedi|yüklenemedi|kurulamadı|kaydedilemedi|ulaşılamadı|alınamadı|banlanamadı|başarısız|olmadı|hata)/i.test(m)) return "hata";
+    if (/(izin vermiyor|zaten|bağlantın yok|gerekiyor|en az|en fazla|önce )/i.test(m)) return "uyari";
+    if (/(kaydedildi|kopyalandı|başarılı|yapıldı|kaldırıldı|silindi|teşekkür|verdin|eklendi|gönderildi|yayında|güncellendi)/i.test(m)) return "ok";
     return "bilgi";
   }
-  window.kcBildirim = function (mesaj, tur) {
+  /* Ekranın altında sabit duran menü ya da düğme çubuğu varsa bildirim onun üstünde durur */
+  function altBosluk() {
+    var en = 0;
+    document.querySelectorAll(".yan,.alt-menu,.tu-alt").forEach(function (e) {
+      var r = e.getBoundingClientRect(), c = getComputedStyle(e);
+      if (c.display === "none" || !r.height || r.width < innerWidth * .6 || r.bottom < innerHeight - 4 || r.top < innerHeight * .5) return;
+      en = Math.max(en, innerHeight - r.top + (e.classList.contains("tu-alt") ? 12 : 34));
+    });
+    return en;
+  }
+  function kapat(k) { clearTimeout(zaman); k.classList.add("gidiyor"); setTimeout(function () { if (k.parentNode) k.remove(); }, 320); }
+  window.kcBildirim = function (mesaj, tur, sec) {
     var m = String(mesaj || ""); if (!m) return;
-    tur = tur || turBul(m);
+    if (!IK[tur]) tur = turBul(m);
+    sec = sec || {};
     var kap = document.getElementById("kc-bildirim");
-    if (!kap) { kap = document.createElement("div"); kap.id = "kc-bildirim"; kap.setAttribute("role", "status"); kap.setAttribute("aria-live", "polite"); document.body.appendChild(kap); }
-    kap.innerHTML = '<div class="kcb ' + tur + '"><i>' + IK[tur] + '</i><span></span></div>';
-    kap.querySelector("span").textContent = temizle(m) || m;
-    var k = kap.firstChild; void k.offsetWidth; k.classList.add("goster");
-    if (window.KC_SES) try { window.KC_SES.cal(tur === "hata" ? "hata" : tur === "ok" ? "basari" : "bilgi"); } catch (e) {}
+    if (!kap) { kap = document.createElement("div"); kap.id = "kc-bildirim"; document.body.appendChild(kap); }
+    kap.setAttribute("role", tur === "hata" ? "alert" : "status"); kap.setAttribute("aria-live", tur === "hata" ? "assertive" : "polite");
+    var ab = altBosluk(); kap.style.bottom = ab ? ab + "px" : "";
+    kap.innerHTML = '<div class="kcb ' + tur + '"><i>' + IK[tur] + "</i><span></span></div>";
+    var k = kap.firstChild; k.querySelector("span").textContent = temizle(m) || m;
+    if (sec.dugme) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = sec.dugme;
+      b.onclick = function (e) { e.stopPropagation(); kapat(k); if (sec.tikla) sec.tikla(); };
+      k.appendChild(b);
+    }
+    var y0 = null;
+    k.addEventListener("pointerdown", function (e) { y0 = e.clientY; });
+    k.addEventListener("pointermove", function (e) { if (y0 !== null && e.clientY - y0 > 16) { y0 = null; kapat(k); } });
+    k.addEventListener("click", function () { kapat(k); });
+    void k.offsetWidth; k.classList.add("goster");
+    if (window.KC_SES) try { window.KC_SES.cal(SES[tur]); } catch (e) {}
     clearTimeout(zaman);
-    zaman = setTimeout(function () { k.classList.remove("goster"); }, 2800);
+    zaman = setTimeout(function () { kapat(k); }, sec.sure || (sec.dugme ? 7000 : tur === "hata" || tur === "uyari" ? 4600 : 2800));
   };
+  window.bildir = window.kcBildirim;   // dil.js bu adla çağırır
 })();

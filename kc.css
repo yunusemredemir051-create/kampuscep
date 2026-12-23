@@ -156,11 +156,11 @@ body .unite h2 { font-weight: 800; }
 body .unite .meta span { border-radius: var(--r-hap); font-weight: 700; }
 body .unite .butonlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 body .unite .butonlar .btn { min-width: 0; padding: 10px 6px; font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: var(--r-hap); border: 1.5px solid var(--mavi-acik); background: var(--kart); color: var(--mavi); box-shadow: none; }
-body .unite .butonlar .btn.ana { grid-column: 1 / -1; background: var(--dolgu); border-color: var(--dolgu); color: #fff; font-size: 15px; padding: 13px; box-shadow: var(--golge-vurgu); }
+body .unite .butonlar .btn.ana { grid-column: 1 / -1; background: var(--dolgu); border-color: var(--dolgu); color:var(--vurgu-yazi); font-size: 15px; padding: 13px; box-shadow: var(--golge-vurgu); }
 body .ders-hero { background: var(--sahne) !important; border-radius: var(--r-4); box-shadow: var(--golge-vurgu); }
 
 /* Dolu düğme: her sayfada aynı, koyu temada da doygun */
-body .btn.ana, body .unite .butonlar .btn.ana { background: var(--dolgu) !important; border-color: var(--dolgu) !important; color: #fff !important; }
+body .btn.ana, body .unite .butonlar .btn.ana { background: var(--dolgu) !important; border-color: var(--dolgu) !important; color:var(--vurgu-yazi) !important; }
 
 /* Reklam alanları: düzeni bozamaz, yatay kaydırma oluşturamaz */
 ins.adsbygoogle, .google-auto-placed { display: block; max-width: 100% !important; overflow: hidden; }
