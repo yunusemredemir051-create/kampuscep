@@ -13,7 +13,7 @@ const KABLO = [[-1, [-.034, .075, .054], [-.062, .090, .052], [-.056, .128, .012
 /* ---- kartlar: resimler m/kart-<ad>.webp dosyalarından gelir; dosya yoksa düz renk ve ad basılır ---- */
 export const KART_RENK = { G: "#c9771b", A: "#1f5fa8", Y: "#1f7a4a", J: "#6a3d96" }, KART_DOSYA = { G: "gunes", A: "ay", Y: "yildiz", J: "joker", arka: "arka" }, KART_AD = { G: "Güneş", A: "Ay", Y: "Yıldız", J: "Joker" };
 const resim = {};
-export async function kartResimleri() { await Promise.all(Object.keys(KART_DOSYA).map(t => new Promise(r => { const i = new Image(); i.onload = () => { resim[t] = i; r(); }; i.onerror = () => r(); i.src = M + "kart-" + KART_DOSYA[t] + ".webp?v=1"; }))); }
+export async function kartResimleri() { await Promise.all(Object.keys(KART_DOSYA).map(t => new Promise(r => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => { resim[t] = i; r(); }; i.onerror = () => r(); i.src = M + "kart-" + KART_DOSYA[t] + ".webp?v=1"; }))); }
 export function kartCiz(c, tip, w, h, yalan) {
   const s = w / 200; c.save(); c.clearRect(0, 0, w, h); c.beginPath(); c.roundRect(0, 0, w, h, 12 * s); c.clip(); c.fillStyle = tip === "arka" ? "#141014" : "#f3e7cc"; c.fillRect(0, 0, w, h);
   if (resim[tip]) { const i = resim[tip], p = tip === "arka" ? 0 : 5 * s, o = Math.max((w - 2 * p) / i.width, (h - 2 * p) / i.height); c.beginPath(); c.roundRect(p, p, w - 2 * p, h - 2 * p, 9 * s); c.clip(); c.drawImage(i, (w - i.width * o) / 2, (h - i.height * o) / 2, i.width * o, i.height * o); }
