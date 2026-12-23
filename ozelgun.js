@@ -224,7 +224,7 @@
   } else if (t.id === "sinav") kok.classList.add("oz", "oz-ust", "oz-sinav");   // sınav haftaları: öğrencinin kendi teması kalır
 
   /* tüm sitenin arka plan görseli (temaya özel; gorseller/arka/<id>.webp) */
-  const ARKA = { "sinav": "/yunusemredemir051-create/kampuscep/onizleme-99/gorseller/arka/sinav.webp?v=30948" };
+  const ARKA = { "sinav": "/yunusemredemir051-create/kampuscep/onizleme-99/gorseller/arka/sinav.webp?v=30949" };
   if (ARKA[t.id]) {
     const st = document.createElement("style");
     st.textContent = `html.ozel-arkali{background:var(--zemin)}html.ozel-arkali body{background:transparent!important}

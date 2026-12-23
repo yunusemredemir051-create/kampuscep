@@ -8,7 +8,7 @@
 <title>Sınav Koçum · Algoritma – KampüsCepte</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Sınav Koçum: seviye tespiti, adım adım konu anlatımı, anında geri bildirimli alıştırmalar, eksik tespiti, aralıklı tekrar ve gerçek sınav simülasyonu.">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-99/kc.css?v=80948">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-99/kc.css?v=80949">
 <style> 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
@@ -324,10 +324,10 @@ html[data-tema="koyu"] .k-alt-l { background: none; }
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}</style>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-99/tema.js?v=310948"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-99/tema.js?v=310949"></script>
 
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-99/masaustu.css?v=30948">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-99/uygulama.css?v=10948">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-99/masaustu.css?v=30949">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-99/uygulama.css?v=10949">
 </head>
 <body>
 <div class="isik"></div>
@@ -348,8 +348,8 @@ html[data-tema="koyu"] .k-alt-l { background: none; }
 /* Sınav Koçum hangi dersin? koc.html?d=<ders yolu>. Parametre yoksa Algoritma (eski bağlantılar çalışmaya devam eder). */
 (function () {
   var DERSLER = {
-    "ybs/1/algoritma": { ad: "Algoritma", js: ["koc/algoritma-1.js?v=10948", "koc/algoritma-2.js?v=10948", "koc/algoritma-3.js?v=10948"] },
-    "ybs/2/finansal-yonetim": { ad: "Finansal Yönetim", js: ["koc/finansal-1.js?v=10948", "koc/finansal-2.js?v=10948"] }
+    "ybs/1/algoritma": { ad: "Algoritma", js: ["koc/algoritma-1.js?v=10949", "koc/algoritma-2.js?v=10949", "koc/algoritma-3.js?v=10949"] },
+    "ybs/2/finansal-yonetim": { ad: "Finansal Yönetim", js: ["koc/finansal-1.js?v=10949", "koc/finansal-2.js?v=10949"] }
   };
   var m = location.search.match(/[?&]d=([^&#]+)/), yol = m ? decodeURIComponent(m[1]) : "";
   if (!DERSLER[yol]) yol = "ybs/1/algoritma";
@@ -357,12 +357,12 @@ html[data-tema="koyu"] .k-alt-l { background: none; }
   document.title = "Sınav Koçum · " + x.ad + " – KampüsCepte";
   document.getElementById("koc-geri").href = link;
   var n = document.getElementById("koc-notlar"); n.href = link; n.textContent = x.ad + " notları";
-  x.js.concat(["koc/koc.js?v=60948"]).forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
+  x.js.concat(["koc/koc.js?v=60949"]).forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
 })();
 </script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-99/geri.js?v=20948"></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-99/geri.js?v=20949"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-99/altbilgi.js?v=80948" defer></script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-99/dil.js?v=100948"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-99/altbilgi.js?v=80949" defer></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-99/dil.js?v=100949"></script>
 </body>
 </html>
