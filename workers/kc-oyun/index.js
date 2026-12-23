@@ -7,7 +7,7 @@
 //   POST /ad     { ad, av }              → { ad, av }
 //   POST /bitir  { oyun, sev, bilet, kayit } → { puan, yeni, sira, ilk10, girdi, kalan, ilk }
 //   POST /sil                            → oyuncunun bütün kayıtlarını siler
-//   POST /altin                          → { bakiye }  oyuncunun altını (yalnızca oyun içinde harcanır; satın alınmaz, paraya çevrilmez)
+//   POST /altin                          → { bakiye, ad }  oyuncunun altını (yalnızca oyun içinde harcanır; satın alınmaz, paraya çevrilmez)
 //   POST /sikayetler { sil? }            → yalnızca yönetici: masalardan gelen şikâyetler
 //   POST /cikar  { ad }                  → yalnızca yönetici (Cloudflare gizli değişkeni YONETICI): oyuncuyu tablodan çıkarır, yeniden yazmasını engeller
 import { DurableObject } from "cloudflare:workers";
@@ -134,7 +134,7 @@ export class Tablo extends DurableObject {
     const y = this.sql.exec("INSERT OR IGNORE INTO altinMac (mac, uid, gun) VALUES (?,?,?) RETURNING uid", mac, uid, gun).toArray().length; if (!y || say >= 25 || ayni) return { bakiye: this.altinBak(uid), kazanc: 0 };
     this.sql.exec("INSERT INTO altin (uid, n) VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET n = n + excluded.n", uid, n); return { bakiye: this.altinBak(uid), kazanc: n };
   }
-  altin(g, kim) { if (!kim) throw red("giris", 401); return { bakiye: this.altinBak(kim.uid) }; }
+  altin(g, kim) { if (!kim) throw red("giris", 401); const k = this.tek("SELECT ad FROM kisi WHERE uid=?", kim.uid); return { bakiye: this.altinBak(kim.uid), ad: k ? k.ad : "" }; }
   /* şikâyet kayıtları 90 gün sonra kendiliğinden silinir */
   async alarm() { this.sql.exec("DELETE FROM sikayet WHERE zaman < ?", Date.now() - 90 * 864e5); const e = this.tek("SELECT MIN(zaman) z FROM sikayet"); if (e && e.z) await this.ctx.storage.setAlarm(e.z + 90 * 864e5 + 6e4); }
   async sikayetYaz(s) { if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 90 * 864e5 + 6e4); this.sql.exec("INSERT INTO sikayet (zaman, eden, kim, neden, veri) VALUES (?,?,?,?,?)", Date.now(), s.eden, s.kim, s.neden, JSON.stringify({ edenAd: s.edenAd, kimAd: s.kimAd, mac: s.mac, masa: s.masa, mesajlar: s.mesajlar })); }
