@@ -1,0 +1,135 @@
+// kc-oyun — Oyunlar rekor tablosu sunucusu (Cloudflare Worker + SQLite'lı Durable Object, ücretsiz plan yeter).
+// Tarayıcı puan göndermez: hamleleri gönderir. Sunucu, verdiği tohumla oyunu baştan oynatıp puanı kendisi hesaplar
+// (kurallar sayfayla ortak: oyunlar/kurallar.js). Veritabanına dışarıdan yazma yolu yoktur.
+// Yanıtlarda e-posta ya da hesap kimliği bulunmaz; yalnızca oyuncunun seçtiği ad ve avatar.
+//   POST /basla  { oyun, bilet? }        → { bilet }   verilen bileti başlatır, sıradaki oyun için yenisini döndürür (giriş gerekmez)
+//   GET  /tablo?oyun=                    → { ilk, ben } ben yalnızca girişliyse
+//   POST /ad     { ad, av }              → { ad, av }
+//   POST /bitir  { oyun, sev, bilet, kayit } → { puan, yeni, sira, ilk10, girdi, kalan, ilk }
+//   POST /sil                            → oyuncunun bütün kayıtlarını siler
+//   POST /cikar  { ad }                  → yalnızca yönetici (Cloudflare gizli değişkeni YONETICI): oyuncuyu tablodan çıkarır, yeniden yazmasını engeller
+import { DurableObject } from "cloudflare:workers";
+import "../../oyunlar/kurallar.js";
+import kelimeler from "../../oyunlar/veri/kelimeler.json";
+import sorular from "../../oyunlar/veri/sorular.json";
+
+const PROJE = "kampuscepte-2b0a1";
+const IZIN = ["https://kampuscepte.com.tr", "https://www.kampuscepte.com.tr"];
+const JWK = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
+const OYUNLAR = globalThis.KC_KURAL.oyunlar;
+const BILET_GUN = 30, ILK = 10;
+const red = (kod, durum = 400) => Object.assign(new Error(kod), { durum });
+
+/* ---- Firebase kimlik jetonu ---- */
+let anahtarlar = null, anahtarBit = 0;
+const b64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+async function kimlik(req, env) {
+  const j = (req.headers.get("Authorization") || "").replace(/^Bearer /, ""); if (!j) return null;
+  try {
+    const p = j.split("."), h = JSON.parse(new TextDecoder().decode(b64(p[0]))), y = JSON.parse(new TextDecoder().decode(b64(p[1]))), sn = Date.now() / 1000;
+    if (p.length !== 3 || h.alg !== "RS256" || y.aud !== PROJE || y.iss !== "https://securetoken.google.com/" + PROJE || !(y.exp > sn) || !(y.iat <= sn + 60) || !y.sub || typeof y.sub !== "string") return null;
+    if (!anahtarlar || Date.now() > anahtarBit || !anahtarlar.some(k => k.kid === h.kid) && Date.now() > anahtarBit - 3000e3) {
+      const r = await fetch(env.JWK_ADRES || JWK); if (!r.ok) throw red("anahtar", 503); anahtarlar = (await r.json()).keys; anahtarBit = Date.now() + 3600e3;
+    }
+    const jwk = anahtarlar.find(k => k.kid === h.kid); if (!jwk) return null;
+    const k = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    if (!await crypto.subtle.verify("RSASSA-PKCS1-v1_5", k, b64(p[2]), new TextEncoder().encode(p[0] + "." + p[1]))) return null;
+    if (!y.firebase || y.firebase.sign_in_provider === "anonymous") return null;        // misafir tabloya yazamaz
+    return { uid: y.sub, yonetici: !!(env.YONETICI && y.email_verified === true && y.email === env.YONETICI) };
+  } catch (e) { if (e.durum) throw e; return null; }
+}
+
+/* ---- ad ---- (yorumlardaki takma ad kuralının aynısı) */
+const AD_RE = /^[\p{L}0-9][\p{L}0-9 ._-]{0,22}[\p{L}0-9.]$/u;
+const AD_YASAK = ["anonim", "admin", "yönetici", "yonetici", "kampuscepte", "kampüscepte", "moderatör", "moderator"];
+const KUFUR = /bubiryorum|amc[ıi]k|orospu|porno|yarrak|siktir|sikik|sikiş|götveren|(?:^|[^\p{L}])(?:s+i+k+|piç|göt|ibne|amk|aq|kahpe|puşt|y+a+r+a*k+\p{L}*)(?:[^\p{L}]|$)/iu;
+const kucuk = a => a.toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/[ ._-]/g, "");
+function adBak(a) { a = String(a || "").normalize("NFC").trim().replace(/\s+/g, " "); if (!AD_RE.test(a) || AD_YASAK.some(y => kucuk(y) === kucuk(a)) || KUFUR.test(a.toLocaleLowerCase("tr-TR"))) throw red("ad"); return a; }
+
+export class Tablo extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env); this.sql = ctx.storage.sql; this.hiz = new Map();
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS kisi (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, anahtar TEXT NOT NULL UNIQUE, av TEXT NOT NULL DEFAULT '', adZaman INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS yasak (uid TEXT PRIMARY KEY, zaman INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS skor (oyun TEXT NOT NULL, uid TEXT NOT NULL, puan INTEGER NOT NULL, sev TEXT NOT NULL, zaman INTEGER NOT NULL, PRIMARY KEY (oyun, uid));
+      CREATE INDEX IF NOT EXISTS skorSira ON skor (oyun, puan, zaman);
+      CREATE TABLE IF NOT EXISTS bilet (id TEXT PRIMARY KEY, oyun TEXT NOT NULL, tohum INTEGER NOT NULL, verildi INTEGER NOT NULL, basladi INTEGER);
+      CREATE INDEX IF NOT EXISTS biletYas ON bilet (verildi);`);
+  }
+  tek(s, ...a) { return this.sql.exec(s, ...a).toArray()[0] || null; }
+  sinir(ip) {                                                   // aynı bağlantıdan dakikada en çok 240 istek (yurtlarda ortak internet var)
+    const d = Math.floor(Date.now() / 60e3); if (this.dk !== d) { this.dk = d; this.hiz.clear(); }
+    const n = (this.hiz.get(ip) || 0) + 1; this.hiz.set(ip, n); if (n > 240) throw red("yavas", 429);
+  }
+  sira(oyun, uid) {
+    const s = this.tek("SELECT puan, zaman FROM skor WHERE oyun=? AND uid=?", oyun, uid); if (!s) return null;
+    const y = OYUNLAR[oyun].ters ? "<" : ">";
+    return { puan: s.puan, sira: this.tek(`SELECT COUNT(*) n FROM skor WHERE oyun=? AND (puan ${y} ? OR puan = ? AND zaman < ?)`, oyun, s.puan, s.puan, s.zaman).n + 1 };
+  }
+  ilk(oyun, uid) {
+    return this.sql.exec(`SELECT s.uid, s.puan, s.sev, k.ad, k.av FROM skor s JOIN kisi k ON k.uid = s.uid WHERE s.oyun=? ORDER BY s.puan ${OYUNLAR[oyun].ters ? "ASC" : "DESC"}, s.zaman ASC LIMIT ${ILK}`, oyun)
+      .toArray().map((x, i) => ({ sira: i + 1, ad: x.ad, av: x.av, puan: x.puan, sev: x.sev, ...(uid && x.uid === uid ? { ben: true } : {}) }));
+  }
+  kalan(oyun, puan, sira, ilk) { if (sira && sira <= ILK || ilk.length < ILK) return 0; const s = ilk[ILK - 1].puan; return puan == null ? null : OYUNLAR[oyun].ters ? puan - s + 1 : s - puan + 1; }
+  istek(yol, g, kim, ip) {
+    try { this.sinir(ip); return { v: this[yol](g, kim) }; } catch (e) { if (!e.durum) console.error(e); return { h: e.durum ? e.message : "sunucu", d: e.durum || 500 }; }
+  }
+  tablo({ oyun }, kim) {
+    const ilk = this.ilk(oyun, kim && kim.uid), c = { ilk, sayi: this.tek("SELECT COUNT(*) n FROM skor WHERE oyun=?", oyun).n };
+    if (kim) { const k = this.tek("SELECT ad, av FROM kisi WHERE uid=?", kim.uid), s = this.sira(oyun, kim.uid); c.ben = { ad: k && k.ad, av: k && k.av, ...(s || {}), kalan: this.kalan(oyun, s && s.puan, s && s.sira, ilk) }; if (kim.yonetici) c.yonetici = true; }
+    return c;
+  }
+  basla({ oyun, bilet }) {
+    const z = Date.now(); if (typeof bilet === "string") this.sql.exec("UPDATE bilet SET basladi=? WHERE id=? AND oyun=? AND basladi IS NULL", z, bilet, oyun);
+    if (Math.random() < 0.02) this.sql.exec("DELETE FROM bilet WHERE verildi < ? OR basladi IS NULL AND verildi < ?", z - BILET_GUN * 864e5, z - 2 * 864e5);
+    const id = crypto.randomUUID(), tohum = crypto.getRandomValues(new Int32Array(1))[0];
+    this.sql.exec("INSERT INTO bilet (id, oyun, tohum, verildi) VALUES (?,?,?,?)", id, oyun, tohum, z); return { bilet: { id, tohum } };
+  }
+  ad({ ad, av }, kim) {
+    if (!kim) throw red("giris", 401); ad = adBak(ad); av = /^img:[a-z0-9]{1,12}$/.test(av || "") ? av : ""; const an = kucuk(ad), z = Date.now(), e = this.tek("SELECT ad, adZaman FROM kisi WHERE uid=?", kim.uid);
+    if (this.tek("SELECT 1 FROM kisi WHERE anahtar=? AND uid<>?", an, kim.uid)) throw red("alinmis", 409);
+    if (e && e.ad !== ad && z - e.adZaman < 7 * 864e5) throw red("bekle", 409);
+    this.sql.exec("INSERT INTO kisi (uid, ad, anahtar, av, adZaman) VALUES (?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET adZaman = CASE WHEN ad = excluded.ad THEN adZaman ELSE excluded.adZaman END, ad = excluded.ad, anahtar = excluded.anahtar, av = excluded.av", kim.uid, ad, an, av, z);
+    return { ad, av };
+  }
+  bitir({ oyun, sev, bilet, kayit }, kim) {
+    if (!kim) throw red("giris", 401); if (this.tek("SELECT 1 FROM yasak WHERE uid=?", kim.uid)) throw red("yasak", 403);
+    if (!this.tek("SELECT 1 FROM kisi WHERE uid=?", kim.uid)) throw red("adYok", 409);
+    const z = Date.now(), b = typeof bilet === "string" && this.tek("SELECT tohum, verildi, basladi FROM bilet WHERE id=? AND oyun=?", bilet, oyun);
+    if (!b || !b.basladi || z - b.verildi > BILET_GUN * 864e5) throw red("bilet", 409);
+    this.sql.exec("DELETE FROM bilet WHERE id=?", bilet);        // her bilet bir kez kullanılır; hatalı kayıt da bileti yakar
+    let s; try { s = OYUNLAR[oyun].dogrula(b.tohum, String(sev), kayit && typeof kayit === "object" ? kayit : {}, { kelimeler, sorular }); } catch (e) { throw red("gecersiz", 422); }
+    if (!Number.isSafeInteger(s.puan) || s.puan < 0 || s.enAzMs > z - b.basladi + 2500) throw red("gecersiz", 422);
+    const ters = OYUNLAR[oyun].ters, eski = this.sira(oyun, kim.uid), yeni = (ters || s.puan > 0) && (!eski || (ters ? s.puan < eski.puan : s.puan > eski.puan));
+    if (yeni) this.sql.exec("INSERT INTO skor (oyun, uid, puan, sev, zaman) VALUES (?,?,?,?,?) ON CONFLICT(oyun, uid) DO UPDATE SET puan=excluded.puan, sev=excluded.sev, zaman=excluded.zaman", oyun, kim.uid, s.puan, String(sev), z);
+    const y = this.sira(oyun, kim.uid), ilk = this.ilk(oyun, kim.uid);
+    return { puan: s.puan, yeni, enIyi: y && y.puan, sira: y && y.sira, onceki: eski && eski.sira, ilk10: !!y && y.sira <= ILK, girdi: yeni && y.sira <= ILK && (!eski || eski.sira > ILK || y.sira < eski.sira), kalan: this.kalan(oyun, y && y.puan, y && y.sira, ilk), ilk };
+  }
+  sil(g, kim) { if (!kim) throw red("giris", 401); this.sql.exec("DELETE FROM skor WHERE uid=?", kim.uid); this.sql.exec("DELETE FROM kisi WHERE uid=?", kim.uid); return { tamam: true }; }
+  cikar({ ad }, kim) {
+    if (!kim || !kim.yonetici) throw red("yetki", 403); const k = this.tek("SELECT uid FROM kisi WHERE anahtar=?", kucuk(String(ad || ""))); if (!k) throw red("yok", 404);
+    this.sql.exec("INSERT OR IGNORE INTO yasak (uid, zaman) VALUES (?,?)", k.uid, Date.now()); this.sql.exec("DELETE FROM skor WHERE uid=?", k.uid); this.sql.exec("DELETE FROM kisi WHERE uid=?", k.uid); return { tamam: true };
+  }
+}
+
+const YOLLAR = { "GET /tablo": "tablo", "POST /basla": "basla", "POST /ad": "ad", "POST /bitir": "bitir", "POST /sil": "sil", "POST /cikar": "cikar" };
+export default {
+  async fetch(req, env) {
+    const o = req.headers.get("Origin") || "", izin = IZIN.concat((env.EK_IZIN || "").split(",").filter(Boolean)), u = new URL(req.url);
+    const bas = { "Access-Control-Allow-Origin": izin.includes(o) ? o : IZIN[0], "Vary": "Origin", "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+    if (req.method === "OPTIONS") return new Response(null, { headers: { ...bas, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400" } });
+    const ver = (v, d = 200) => new Response(JSON.stringify(v), { status: d, headers: bas });
+    try {
+      const yol = YOLLAR[req.method + " " + u.pathname]; if (!yol) return ver({ hata: "yol" }, 404);
+      let g = { oyun: u.searchParams.get("oyun") };
+      if (req.method === "POST") {
+        if (!izin.includes(o)) return ver({ hata: "kaynak" }, 403);
+        const m = await req.text(); if (m.length > 400e3) return ver({ hata: "buyuk" }, 413);
+        try { g = JSON.parse(m || "{}"); } catch (e) { g = null; } if (!g || typeof g !== "object") return ver({ hata: "kayit" }, 400);
+      }
+      if (["tablo", "basla", "bitir"].includes(yol) && !Object.prototype.hasOwnProperty.call(OYUNLAR, g.oyun)) return ver({ hata: "oyun" }, 400);
+      const s = await env.TABLO.get(env.TABLO.idFromName("tablo")).istek(yol, g, await kimlik(req, env), req.headers.get("CF-Connecting-IP") || "");
+      return s.h ? ver({ hata: s.h }, s.d) : ver(s.v);
+    } catch (e) { if (!e.durum) console.error(e); return ver({ hata: e.durum ? e.message : "sunucu" }, e.durum || 500); }
+  }
+};

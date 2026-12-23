@@ -1619,11 +1619,56 @@ Kusursuz tur|Perfect round|Tura bêkêmasî|جولة مثالية
 Bir tur daha dene|Try another round|Tureke din biceribîne|جرّب جولة أخرى
 Sorular yüklenemedi. İnternete bir kez bağlanıp yeniden dene.|Could not load the questions. Connect to the internet once and try again.|Pirs nehatin barkirin. Carekê bi înternetê ve girê bide û dîsa biceribîne.|تعذّر تحميل الأسئلة. اتصل بالإنترنت مرة وأعد المحاولة.
 Kopyalanamadı|Could not copy|Nehat kopîkirin|تعذّر النسخ
+En iyi 10|Top 10|10 yên herî baş|أفضل 10
+Rekor tablosu|Leaderboard|Tabloya rekoran|لوحة الأرقام القياسية
+Oyun seç|Choose a game|Lîstikekê hilbijêre|اختر لعبة
+Yer boş|Open spot|Cih vala ye|مكان شاغر
+İlk sırayı sen al|Take first place|Cihê yekem tu bigire|كن الأول
+Bu oyunda henüz kimse tabloda değil.|Nobody is on the board for this game yet.|Di vê lîstikê de hîn kes ne di tabloyê de ye.|لا أحد في لوحة هذه اللعبة بعد.
+Tabloya girmek için giriş yap|Sign in to join the leaderboard|Ji bo ketina tabloyê têkeve|سجّل الدخول لتظهر في اللوحة
+Bu oyunda henüz tabloda değilsin|You're not on the board for this game yet|Di vê lîstikê de tu hîn ne di tabloyê de yî|لست في لوحة هذه اللعبة بعد
+Sıran|Your rank|Rêza te|ترتيبك
+Puanın|Your score|Puana te|نقاطك
+Zirvedesin|You're at the top|Tu li lûtkeyê yî|أنت في القمة
+İlk 10’dasın|You're in the top 10|Tu di nav 10ên pêşîn de yî|أنت ضمن أول 10
+Tablo internet gelince görünür.|The leaderboard appears when you're online.|Tablo dema înternet hebe xuya dibe.|تظهر اللوحة عند الاتصال بالإنترنت.
+Tabloya şu an ulaşılamıyor.|The leaderboard can't be reached right now.|Niha gihîştina tabloyê çênabe.|لا يمكن الوصول إلى اللوحة الآن.
+Adımı ve puanlarımı tablodan sil|Remove my name and scores from the board|Nav û puanên min ji tabloyê jê bibe|احذف اسمي ونقاطي من اللوحة
+Emin misin? Silmek için yeniden dokun|Are you sure? Tap again to delete|Tu bawer î? Ji bo jêbirinê dîsa lê bide|هل أنت متأكد؟ المس مجددًا للحذف
+Tablodan silindin|You were removed from the board|Tu ji tabloyê hatî jêbirin|تم حذفك من اللوحة
+Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de aç.|This browser doesn't allow Google sign-in. Open the page in Chrome or Safari.|Ev gerok destûrê nade têketina Google. Rûpelê di Chrome an Safariyê de veke.|هذا المتصفح لا يسمح بتسجيل الدخول عبر Google. افتح الصفحة في Chrome أو Safari.
+Giriş yapılamadı, yeniden dene.|Couldn't sign in, try again.|Têketin çênebû, dîsa biceribîne.|تعذّر تسجيل الدخول، أعد المحاولة.
+Bu oyun bağlantı kurulmadan başladı, tabloya yazılmadı.|This game started before a connection was made, so it wasn't added to the board.|Ev lîstik berî girêdanê dest pê kir, li tabloyê nehat nivîsandin.|بدأت هذه اللعبة قبل الاتصال، فلم تُسجَّل في اللوحة.
+İnternet yok. Puanın yalnızca bu cihazda duruyor.|No internet. Your score is kept only on this device.|Înternet tune. Puana te tenê di vê cîhazê de ye.|لا يوجد إنترنت. نقاطك محفوظة على هذا الجهاز فقط.
+İnternet gelince puanın tabloya gönderilecek.|Your score will be sent when you're back online.|Dema înternet hat puana te dê were şandin.|ستُرسل نقاطك عند عودة الإنترنت.
+Sıran hesaplanıyor|Working out your rank|Rêza te tê hesabkirin|جارٍ حساب ترتيبك
+Skorunu kaydetmek için giriş yap|Sign in to save your score|Ji bo tomarkirina puana xwe têkeve|سجّل الدخول لحفظ نتيجتك
+Puanın gönderilemedi, sonra yeniden denenecek.|Your score couldn't be sent; it will be retried later.|Puana te nehat şandin, paşê dê dîsa were ceribandin.|تعذّر إرسال نقاطك، وستُعاد المحاولة لاحقًا.
+Bu hesap tabloya yazamıyor.|This account can't post to the board.|Ev hesab nikare li tabloyê binivîse.|لا يمكن لهذا الحساب الظهور في اللوحة.
+Bu oyun doğrulanamadı, tabloya yazılmadı.|This game couldn't be verified, so it wasn't added.|Ev lîstik nehat piştrastkirin, li tabloyê nehat nivîsandin.|تعذّر التحقق من هذه اللعبة، فلم تُسجَّل.
+Tabloda görünecek adını yaz|Enter the name to show on the board|Navê ku dê di tabloyê de xuya bibe binivîse|اكتب الاسم الذي سيظهر في اللوحة
+2–24 karakter, uygun bir ad yaz.|Enter a suitable name of 2–24 characters.|Navekî guncaw ê 2–24 tîpan binivîse.|اكتب اسمًا مناسبًا من 2 إلى 24 حرفًا.
+Bu ad alınmış, başka bir ad dene.|That name is taken, try another.|Ev nav hatiye girtin, navekî din biceribîne.|هذا الاسم مستخدم، جرّب اسمًا آخر.
+Adını 7 günde bir değiştirebilirsin.|You can change your name once every 7 days.|Tu dikarî navê xwe her 7 rojan carekê biguherînî.|يمكنك تغيير اسمك مرة كل 7 أيام.
+Zirve senin!|You're number one!|Lûtke ya te ye!|القمة لك!
+İlk 10’dasın!|You're in the top 10!|Tu di nav 10ên pêşîn de yî!|أنت ضمن أول 10!
+Sıran yükseldi|You moved up|Rêza te bilind bû|تقدّم ترتيبك
+Puanın yükseldi|Your score went up|Puana te zêde bû|ارتفعت نقاطك
+Tablodaki yerin|Your place on the board|Cihê te di tabloyê de|موقعك في اللوحة
+Tabloya girdin|You're on the board|Tu ketî tabloyê|دخلت اللوحة
+Bu liste yalnızca bu cihazdaki oyunlarını gösterir.|This list shows only your games on this device.|Ev lîste tenê lîstikên te yên di vê cîhazê de nîşan dide.|تعرض هذه القائمة ألعابك على هذا الجهاز فقط.
+Oyunların rekor tablosundaki adın ve puanların|Your name and scores on the games leaderboard|Nav û puanên te yên di tabloya rekorên lîstikan de|اسمك ونقاطك في لوحة الألعاب
+Oyunların rekor tablosuna girmek için Google ile giriş yapman gerekir. Tabloda yalnızca seçtiğin ad, avatarın ve en iyi puanın herkese açık görünür; e-posta adresin gösterilmez. Oyunlar sayfasındaki “Adımı ve puanlarımı tablodan sil” ile kaydını istediğin zaman silebilirsin.|To join the games leaderboard you need to sign in with Google. Only the name you choose, your avatar and your best score are public; your e-mail address is not shown. You can delete your entry at any time with “Remove my name and scores from the board” on the Games page.|Ji bo ketina tabloya rekorên lîstikan divê tu bi Google têkevî. Di tabloyê de tenê navê ku te hilbijartî, avatara te û puana te ya herî baş ji her kesî re xuya dibe; e-nameya te nayê nîşandan. Tu dikarî her gav bi “Nav û puanên min ji tabloyê jê bibe” ya di rûpela Lîstikan de tomara xwe jê bibî.|لدخول لوحة الألعاب عليك تسجيل الدخول عبر Google. يظهر للجميع الاسم الذي تختاره وصورتك الرمزية وأفضل نتيجة لك فقط، ولا يُعرض بريدك الإلكتروني. يمكنك حذف سجلك في أي وقت عبر “احذف اسمي ونقاطي من اللوحة” في صفحة الألعاب.
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
   kaliplar: [
     ["{b}–{c} tarihleri arasında yurdumuzda ({d}) menüsü verilecektir.", "Between {b} and {c} our dorm serves this menu: {d}.", "Di navbera {b} û {c} de li wargeha me ev menu tê dayîn: {d}.", "بين {b} و{c} تُقدَّم في سكننا هذه القائمة: {d}."],
+    ["İlk 10’a {n} puan kaldı", "{n} points to the top 10", "{n} puan ji bo 10ên pêşîn ma", "بقي {n} نقطة لدخول أول 10"],
+    ["İlk 10’a {n} ms kaldı", "{n} ms to the top 10", "{n} ms ji bo 10ên pêşîn ma", "بقي {n} مللي ثانية لدخول أول 10"],
+    ["Öndekine {n} puan kaldı", "{n} points to the next player", "{n} puan ji bo yê pêş te ma", "بقي {n} نقطة للاعب الذي أمامك"],
+    ["Öndekine {n} ms kaldı", "{n} ms to the next player", "{n} ms ji bo yê pêş te ma", "بقي {n} مللي ثانية للاعب الذي أمامك"],
+    ["{n} basamak çıktın", "Up {n} places", "Tu {n} rêzan bilind bûyî", "تقدمت {n} مراتب"],
     ["{n} kez oynadın", "Played {n} times", "Te {n} caran lîst", "لعبت {n} مرات"],
     ["{n} sa {m} dk", "{n} h {m} min", "{n} st {m} deq", "{n} س {m} د"],
     ["{n} sa", "{n} h", "{n} st", "{n} س"],

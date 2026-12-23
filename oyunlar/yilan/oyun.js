@@ -1,10 +1,9 @@
 /* Yılan: kampüs yemeklerini topla. Hareket kare kare değil, akıcıdır (konum iki hücre arasında ara değerle çizilir). */
 (function () {
   "use strict";
-  var K = KC_OYUN, SU = 13, cv, cx, dpr, h, SA, yil, kuyruk, yon, sira, yem, ozel, skor, sayac, adim, birik, once, id = 0, olu, sevi, renk = {};
-  var YEM = ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba"].map(function (a) { var i = new Image(); i.src = "/yunusemredemir051-create/kampuscep/onizleme-105/gorseller/yemek/k/" + a + ".webp"; return i; });
-  var BAK = new Image(); BAK.src = "/yunusemredemir051-create/kampuscep/onizleme-105/gorseller/yemek/k/unievi-baklava.webp";
-  var SEV = { yavas: [190, 5], normal: [145, 10], hizli: [108, 15] };
+  var K = KC_OYUN, Y = KC_KURAL.yilan, SU = Y.SU, D, kayit, cv, cx, dpr, h, SA, yil, kuyruk, yon, sira, yem, ozel, skor, sayac, adim, birik, once, id = 0, olu, sevi, renk = {};
+  var YEM = ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba"].map(function (a) { var i = new Image(); i.src = "/yunusemredemir051-create/kampuscep/onizleme-106/gorseller/yemek/k/" + a + ".webp"; return i; });
+  var BAK = new Image(); BAK.src = "/yunusemredemir051-create/kampuscep/onizleme-106/gorseller/yemek/k/unievi-baklava.webp";
   var oyun = K.kur({
     id: "yilan", ad: "Yılan",
     anlat: ["Kaydırarak ya da tuşlarla yön ver.", "Yemekleri topla; her lokmada hızlanırsın.", "Baklava kısa süre kalır, beş kat puan verir."],
@@ -12,7 +11,7 @@
     basla: basla, dur: function () { cancelAnimationFrame(id); id = 0; }, surdur: function () { once = performance.now() + 350; dongu(once); }
   });
   function basla(sev) {
-    sevi = SEV[sev]; oyun.alan.innerHTML = '<canvas class="yl" aria-label="Yılan"></canvas>'; oyun.alan.classList.add("yl-alan");
+    oyun.alan.innerHTML = '<canvas class="yl" aria-label="Yılan"></canvas>'; oyun.alan.classList.add("yl-alan");
     var ok = function (y, d) { return '<button type="button" data-y="' + y + '" aria-label="' + { u: "Yukarı", d: "Aşağı", l: "Sol", r: "Sağ" }[y] + '">' + K.S('<path d="' + d + '"/>') + "</button>"; };
     oyun.alt.innerHTML = '<div class="yl-tus" dir="ltr">' + ok("l", "M15 5l-7 7 7 7") + "<div>" + ok("u", "M5 15l7-7 7 7") + ok("d", "M5 9l7 7 7-7") + "</div>" + ok("r", "M9 5l7 7-7 7") + "</div>";
     cv = oyun.alan.firstChild; cx = cv.getContext("2d");
@@ -21,36 +20,31 @@
     skor = 0; yil = [1, 1, 1, 1]; cubuk();                      // üst çubuk dolsun ki kalan yükseklik doğru ölçülsün
     var R = oyun.alan.getBoundingClientRect(); h = Math.floor(Math.min(R.width, 520) / SU); SA = Math.max(12, Math.min(24, Math.floor(R.height / h))); if (SA * h > R.height) h = Math.floor(R.height / SA);
     dpr = Math.min(3, devicePixelRatio || 1); cv.width = SU * h * dpr; cv.height = SA * h * dpr; cv.style.width = SU * h + "px"; cv.style.height = SA * h + "px";
-    var oy = Math.floor(SA / 2); yil = [[5, oy], [4, oy], [3, oy], [2, oy]]; kuyruk = [1, oy]; yon = [1, 0]; sira = []; skor = 0; sayac = 0; adim = sevi[0]; birik = 0; ozel = null; olu = 0;
-    yem = yeniYem(); cubuk(); cancelAnimationFrame(id); once = performance.now() + 500; dongu(once);
+    D = Y.kur(oyun.rnd, sev, SA); kayit = []; sira = []; birik = 0; olu = 0; al2();
+    cubuk(); cancelAnimationFrame(id); once = performance.now() + 500; dongu(once);
   }
+  /* kurallar.js'deki oyun durumunu çizimin kullandığı adlara aktarır */
+  function al2() { var z = performance.now(); yil = D.yil; kuyruk = D.kuyruk; yon = Y.YON[D.yon]; skor = D.skor; sayac = D.sayac; adim = D.adim; if (yem !== D.yem) { yem = D.yem; yem.t = z; } if (ozel !== D.ozel) { ozel = D.ozel; if (ozel) ozel.t = z; } }
   function cubuk() { oyun.cubuk([["Puan", K.sayi(skor)], ["Boy", yil.length], ["Rekor", K.sayi(Math.max(skor, oyun.rekor() || 0))]]); }
-  function dolu(x, y) { return yil.some(function (p) { return p[0] === x && p[1] === y; }) || yem && yem.x === x && yem.y === y || ozel && ozel.x === x && ozel.y === y; }
-  function yeniYem(k) { var x, y, n = 0; do { x = Math.floor(Math.random() * SU); y = Math.floor(Math.random() * SA); } while (dolu(x, y) && n++ < 900); return { x: x, y: y, g: k || YEM[Math.floor(Math.random() * YEM.length)], t: performance.now(), s: 7 }; }
   function don(x, y) { var s = sira.length ? sira[sira.length - 1] : yon; if (olu || !oyun.oynuyor() || s[0] === -x && s[1] === -y || s[0] === x && s[1] === y || sira.length > 1) return; sira.push([x, y]); }
   function ilerle() {
-    if (sira.length) yon = sira.shift();
-    var b = [yil[0][0] + yon[0], yil[0][1] + yon[1]], ye = b[0] === yem.x && b[1] === yem.y, oz = ozel && b[0] === ozel.x && b[1] === ozel.y;
-    if (b[0] < 0 || b[1] < 0 || b[0] >= SU || b[1] >= SA || yil.some(function (p, i) { return (ye || i < yil.length - 1) && p[0] === b[0] && p[1] === b[1]; })) { bit(); return; }
-    yil.unshift(b);
-    if (ye) {
-      kuyruk = yil[yil.length - 1]; skor += sevi[1]; sayac++; adim = Math.max(72, adim * 0.975); yem = null; yem = yeniYem(); K.ses("sekme"); K.titret(10);
-      if (sayac % 5 === 0) ozel = yeniYem(BAK); cubuk();
-    } else kuyruk = yil.pop();
-    if (oz) { skor += sevi[1] * 5; ozel = null; K.ses("yildiz"); K.titret(20); cubuk(); }
+    var y = null; if (sira.length) { var s = sira.shift(); y = Y.YON.findIndex(function (v) { return v[0] === s[0] && v[1] === s[1]; }); kayit.push(D.n, y); }
+    var o = Y.adim(D, oyun.rnd, y); if (o === "olum") { yon = Y.YON[D.yon]; bit(); return; }
+    al2(); if (!o) return;
+    if (o !== "ozel") { K.ses("sekme"); K.titret(10); } if (o !== "yem") { K.ses("yildiz"); K.titret(20); } cubuk();
   }
-  function bit() { olu = performance.now(); K.ses("hata"); K.titret(60); var s = skor; oyun.bitir({ puan: s, baslik: "Çarptın", satirlar: [["Boy", yil.length], ["Yemek", sayac]], bekle: 800 }); }
+  function bit() { olu = performance.now(); K.ses("hata"); K.titret(60); oyun.bitir({ puan: skor, kayit: { sa: SA, h: kayit }, baslik: "Çarptın", satirlar: [["Boy", yil.length], ["Yemek", sayac]], bekle: 800 }); }
   function dongu(z) {
     id = requestAnimationFrame(dongu); var dt = Math.min(80, Math.max(0, z - once)); if (z > once) once = z;
-    if (!olu) { birik += dt; if (ozel) { ozel.s -= dt / 1000; if (ozel.s <= 0) ozel = null; } while (birik >= adim && !olu) { birik -= adim; ilerle(); } }
+    if (!olu) { birik += dt; while (birik >= adim && !olu) { birik -= adim; ilerle(); } }
     ciz(olu ? 0 : birik / adim, z); if (olu && z - olu > 700) { cancelAnimationFrame(id); id = 0; }
   }
   function tane(y, z, buyuk) {
-    var t = Math.min(1, (z - y.t) / 220), o = 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2), r = h * (buyuk ? 0.7 : 0.6) * Math.max(0, o) * (1 + 0.04 * Math.sin(z / 260)), X = (y.x + 0.5) * h, Y = (y.y + 0.5) * h;
+    var g = buyuk ? BAK : YEM[y.g], t = Math.min(1, (z - y.t) / 220), o = 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2), r = h * (buyuk ? 0.7 : 0.6) * Math.max(0, o) * (1 + 0.04 * Math.sin(z / 260)), X = (y.x + 0.5) * h, Y = (y.y + 0.5) * h;
     if (r <= 0.5) return;
     cx.save(); cx.shadowColor = "rgba(5,10,30,.35)"; cx.shadowBlur = 6 * dpr; cx.shadowOffsetY = 2 * dpr; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(X, Y, r, 0, 7); cx.fill(); cx.restore();
-    if (y.g.complete && y.g.naturalWidth) { cx.save(); cx.beginPath(); cx.arc(X, Y, r, 0, 7); cx.clip(); cx.drawImage(y.g, X - r * 1.06, Y - r * 1.06, r * 2.12, r * 2.12); cx.restore(); }
-    if (buyuk) { cx.strokeStyle = "#ffb21e"; cx.lineWidth = h * 0.13; cx.lineCap = "round"; cx.beginPath(); cx.arc(X, Y, r + h * 0.08, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, y.s / 7)); cx.stroke(); }
+    if (g.complete && g.naturalWidth) { cx.save(); cx.beginPath(); cx.arc(X, Y, r, 0, 7); cx.clip(); cx.drawImage(g, X - r * 1.06, Y - r * 1.06, r * 2.12, r * 2.12); cx.restore(); }
+    if (buyuk) { cx.strokeStyle = "#ffb21e"; cx.lineWidth = h * 0.13; cx.lineCap = "round"; cx.beginPath(); cx.arc(X, Y, r + h * 0.08, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, (y.kal - birik) / 7000)); cx.stroke(); }
   }
   function ciz(t, z) {
     var sar = olu ? Math.sin((z - olu) / 22) * Math.max(0, 1 - (z - olu) / 380) * 5 : 0;
