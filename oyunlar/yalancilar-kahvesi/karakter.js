@@ -1,7 +1,7 @@
 /* Oturan karakterin hareketi. Hazır animasyon yoktur: el hedefleri, baş, bakış ve yüz ifadeleri yumuşak yaylarla hedefe gider;
    kollar iki kemikli ters kinematikle çözülür. Çene, kulak, kaş ve göz kapakları ayrı kemiktir; konuşurken ağız sesin şiddetini izler. Bu yüzden hareketler birbirine karışır ve hiçbir geçiş zıplamaz.
    Karakter uzayı: +z öne (masaya) bakar, y yukarı, +x karakterin soluna düşer. */
-import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, MeshStandardMaterial, Group, MathUtils } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/uc/three.js?v=22142";
+import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, MeshStandardMaterial, Group, MathUtils } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/uc/three.js?v=22151";
 const V = (x, y, z) => new Vector3(x, y, z), Q = () => new Quaternion(), k = MathUtils.clamp, YUK = V(0, 1, 0);
 const yukle = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), PARMAK = ["Thumb", "Index", "Middle", "Ring", "Pinky"];
 /* Pürüzlülük köşe renginin saydamlık kanalındadır (kürk .80, tüy .72, kumaş .88): tek malzeme, tek çizim. Kürkte kenar parlaması, patlayınca kurum. */
