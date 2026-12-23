@@ -2,8 +2,8 @@
 (function () {
   "use strict";
   var K = KC_OYUN, SU = 13, cv, cx, dpr, h, SA, yil, kuyruk, yon, sira, yem, ozel, skor, sayac, adim, birik, once, id = 0, olu, sevi, renk = {};
-  var YEM = ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba"].map(function (a) { var i = new Image(); i.src = "/yunusemredemir051-create/kampuscep/onizleme-104/gorseller/yemek/k/" + a + ".webp"; return i; });
-  var BAK = new Image(); BAK.src = "/yunusemredemir051-create/kampuscep/onizleme-104/gorseller/yemek/k/unievi-baklava.webp";
+  var YEM = ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba"].map(function (a) { var i = new Image(); i.src = "/yunusemredemir051-create/kampuscep/onizleme-105/gorseller/yemek/k/" + a + ".webp"; return i; });
+  var BAK = new Image(); BAK.src = "/yunusemredemir051-create/kampuscep/onizleme-105/gorseller/yemek/k/unievi-baklava.webp";
   var SEV = { yavas: [190, 5], normal: [145, 10], hizli: [108, 15] };
   var oyun = K.kur({
     id: "yilan", ad: "Yılan",

@@ -24,7 +24,7 @@
   var sayi = function (n) { return Math.round(n).toLocaleString("tr-TR"); };
 
   /* ---- kapaklar: oyunun kendi parçalarından kurulan küçük sahneler ---- */
-  var Y = "/yunusemredemir051-create/kampuscep/onizleme-104/gorseller/yemek/k/";
+  var Y = "/yunusemredemir051-create/kampuscep/onizleme-105/gorseller/yemek/k/";
   function kapak(id) {
     var ic = {
       "2048": '<div class="kp-t">' + [["2", 2], ["16", 16], ["128", 128], ["4", 4], ["64", 64], ["2048", 2048], ["8", 8], ["32", 32], ["512", 512]].map(function (x) { return '<i class="t' + x[1] + '">' + x[0] + "</i>"; }).join("") + "</div>",
