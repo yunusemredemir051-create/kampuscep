@@ -23,6 +23,7 @@
 
 <link rel="stylesheet" href="/kc.css?v=7">
 <link rel="stylesheet" href="/ana.css?v=17">
+<link rel="stylesheet" href="/arayuz.css?v=1">
 <link rel="stylesheet" href="/masaustu.css?v=3">
 <link rel="stylesheet" href="/uygulama.css?v=1">
 <!-- PWA -->
@@ -109,15 +110,11 @@
     <!-- ================= ANA SAYFA ================= -->
     <section class="sayfa aktif" id="ana">
       <div class="afis">
-        <img src="gorseller/3b/karsilama.webp" alt="" width="1200" height="1200" fetchpriority="high">
+        <img src="gorseller/karsilama-ogrenciler.webp" alt="" width="752" height="633" fetchpriority="high">
         <div class="ust-bilgi">
           <small id="tarih"></small>
           <h1 id="selam"></h1>
           <p data-i18n="afis_alt">Menü, not, takvim ve yol arkadaşı cebinde.</p>
-          <div class="afis-cta">
-            <button type="button" class="btn ana yurt-ogesi" onclick="sayfaAc('yurtlar')">Yemek menüleri</button>
-            <button type="button" class="btn" onclick="sayfaAc('notlar')">Ders notları</button>
-          </div>
         </div>
       </div>
 
@@ -160,34 +157,42 @@
         </div>
       </div>
 
+      <section class="kc-haber" aria-labelledby="kh-b">
+        <div class="kh-ust"><h2 id="kh-b">Kampüsten haberler</h2><a href="/haberler/">Tümü</a></div>
+      <!-- haberler:bas -->
+        <a class="kh-m" href="/haberler/ogrenci-affi-dgs-lisans-tamamlama.html"><img src="gorseller/haberler/ogrenci-affi-dgs-lisans-tamamlama-foto.webp" alt="Bir üniversitenin öğrenci işleri koridoru: ahşap bankonun üzerinde kapalı lacivert bir dosya, boş başvuru formları ve sarı bir kalem; yanda bekleme sandalyeleri" width="1600" height="900" loading="lazy"><span><small>Üniversite ve Kampüs</small><b>Öğrenci affı 2026: DGS ile yerleşip kayıt yaptırmayanlar da kapsamda</b><time datetime="2026-11-28">28 Kasım 2026</time></span></a>
+        <a class="kh-s" href="/haberler/firat-oxford-test-of-english-23-aralik.html"><span><small>Üniversite ve Kampüs</small><b>Fırat Üniversitesi Oxford Test of English sınavı 23 Aralık'ta</b><time datetime="2026-11-28">28 Kasım 2026</time></span><img src="gorseller/haberler/firat-oxford-test-of-english-23-aralik-foto.webp" alt="" width="1600" height="900" loading="lazy"></a>
+        <a class="kh-s" href="/haberler/firat-universitesi-final-tarihleri-2027.html"><span><small>Üniversite ve Kampüs</small><b>Fırat Üniversitesi final tarihleri 2027: Sınavlar 4 Ocak'ta başlıyor</b><time datetime="2026-11-25">25 Kasım 2026</time></span><img src="gorseller/haberler/firat-final-tarihleri-2027-foto.webp" alt="" width="1600" height="900" loading="lazy"></a>
+        <a class="kh-s" href="/haberler/okul-guvenligi-genelgesi-2026-15.html"><span><small>Eğitim</small><b>Okul güvenliği genelgesi Resmî Gazete'de: 23 maddede yeni tedbirler</b><time datetime="2026-12-12">12 Aralık 2026</time></span><img src="gorseller/haberler/okul-guvenligi-genelgesi-2026-15-foto.webp" alt="" width="1600" height="900" loading="lazy"></a>
+      <!-- haberler:son -->
+      </section>
+
+      <section class="kc-rehber" aria-labelledby="kr-b">
+        <div class="kh-ust"><h2 id="kr-b">Öğrenci Rehberi</h2><a href="/rehber/">Tümü</a></div>
+        <div class="kr-iz">
+      <!-- rehber:bas -->
+        <a class="kh-r" href="/haberler/universite-hayatini-keyifli-gecirmek.html"><img src="gorseller/haberler/ogrenci-yasami.webp" alt="" width="1600" height="900" loading="lazy"><b>Üniversite Hayatını Daha Verimli ve Keyifli Geçirmenin Yolları</b></a>
+        <a class="kh-r" href="/haberler/saglikli-kalmanin-7-yolu.html"><img src="gorseller/haberler/saglikli-yasam.webp" alt="" width="1600" height="900" loading="lazy"><b>Yoğun Üniversite Hayatında Sağlıklı Kalmanın 7 Önemli Yolu</b></a>
+        <a class="kh-r" href="/haberler/sinav-kaygisi-10-dakika-yazma.html"><img src="gorseller/haberler/sinav-kaygisi-yazma.webp" alt="" width="1600" height="900" loading="lazy"><b>Sınav kaygısına karşı 10 dakikalık yöntem: Endişeleri kâğıda dökmek</b></a>
+        <a class="kh-r" href="/haberler/pomodoro-teknigi-ders-calisma.html"><img src="gorseller/haberler/pomodoro-teknigi-ders-calisma-foto.webp" alt="" width="1600" height="900" loading="lazy"><b>Pomodoro tekniği nedir, nasıl uygulanır? Final dönemi için 25+5 planı</b></a>
+      <!-- rehber:son -->
+        </div>
+      </section>
+
       <div class="vitrin" data-boyut="banner">Sponsorlu alan</div>
 
-      <div class="baslik">Hızlı erişim</div>
       <div class="kutular">
-        <button class="kutu cam" data-git="yurtlar">
-          <img class="resim" src="gorseller/3b/yemek.webp" alt="" loading="lazy">
-          <b>Yurtlar</b><small>Kahvaltı ve akşam menüsü</small>
-        </button>
-        <button class="kutu cam" data-git="notlar">
-          <img class="resim" src="gorseller/3b/notlar.webp" alt="" loading="lazy">
-          <b>Ders notları</b><small>Bölüm ve sınıf seç</small>
-        </button>
-        <button class="kutu cam" data-git="takvim">
-          <img class="resim" src="gorseller/3b/takvim.webp" alt="" loading="lazy">
-          <b>Takvim</b><small>Sınavlar ve tatiller</small>
-        </button>
-        <button class="kutu cam" data-git="araclar">
-          <img class="resim" src="gorseller/3b/ortalama.webp" alt="" loading="lazy">
-          <b>Ortalama</b><small>4'lük sistem</small>
-        </button>
+        <button type="button" class="kutu cam yurt-ogesi" data-git="yurtlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M2.5 21h19M9 21v-4h6v4M8.500 11h.01M12 11h.01M15.500 11h.01"/></svg><b>Yurtlar</b></button>
+        <button type="button" class="kutu cam" data-git="notlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.500A2.500 2.500 0 0 1 7.500 2H19v16H7.500A2.500 2.500 0 0 0 5 20.500zM5 20.500A1.500 1.500 0 0 0 6.500 22H19M9 7h6M9 11h4"/></svg><b>Notlar</b></button>
+        <button type="button" class="kutu cam" data-git="takvim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17"/></svg><b>Takvim</b></button>
+        <button type="button" class="kutu cam" data-git="araclar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="3" width="15" height="18" rx="3"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><b>Araçlar</b></button>
       </div>
-
     </section>
 
     <!-- ================= YURTLAR ================= -->
     <section class="sayfa" id="yurtlar">
       <div id="yurt-liste-gorunum">
-        <div class="ust-bilgi gorselli"><div><small>Elazığ KYK yurtları</small><h1>Yurtlar</h1></div><img src="gorseller/3b/yemek.webp" alt="" loading="lazy"></div>
+        <header class="kh"><div class="kh-yazi"><small>Elazığ KYK yurtları</small><h1>Yurtlar</h1></div><img src="gorseller/kampus.webp" alt="" width="900" height="808" loading="lazy"></header>
         <div class="filtre" id="yurt-filtre">
           <button data-tur="hepsi" class="aktif">Hepsi</button>
           <button data-tur="kiz">Kız</button>
@@ -240,7 +245,7 @@
     <!-- ================= DERS NOTLARI ================= -->
     <section class="sayfa" id="notlar">
       <div id="bolum-gorunum">
-        <div class="ust-bilgi gorselli"><div><small>Bölümünü seç</small><h1>Ders notları</h1></div><img src="gorseller/3b/notlar.webp" alt="" loading="lazy"></div>
+        <header class="kh"><div class="kh-yazi"><small>Bölümünü seç</small><h1>Ders notları</h1></div><img src="gorseller/ders-notlari.webp" alt="" width="720" height="606" loading="lazy"></header>
         <div class="liste">
           <button class="satir-kart cam" onclick="ortakAc()">
             <span class="ik r">ORT</span>
@@ -359,31 +364,9 @@
 
     <!-- ================= AKADEMİK TAKVİM ================= -->
     <section class="sayfa" id="takvim">
-      <div class="ust-bilgi gorselli"><div><small>Fırat Üniversitesi 2026–2027</small><h1>Akademik takvim</h1></div><img src="gorseller/3b/takvim.webp" alt="" loading="lazy"></div>
+      <div id="tk"></div>
 
-      <div class="durum cam" id="takvim-durum"></div>
-
-      <div class="sayaclar" id="sayaclar"></div>
-
-      <div class="baslik">Ay görünümü</div>
-      <div class="kct" id="kct"></div>
-
-      <div class="baslik">Tatiller</div>
-      <div class="tatil-grid" id="tatiller"></div>
-
-      <div class="vitrin" data-boyut="dikey">Sponsorlu alan</div>
-
-      <div class="baslik">Tüm takvim</div>
-      <div class="filtre" id="takvim-filtre">
-        <button data-tur="hepsi" class="aktif">Hepsi</button>
-        <button data-tur="sinav">Sınavlar</button>
-        <button data-tur="tatil">Tatiller</button>
-        <button data-tur="kayit">Kayıt ve başvuru</button>
-        <button data-tur="gelecek">Sadece gelecek</button>
-      </div>
-      <div class="zaman cam" id="zaman"></div>
-
-      <button class="btn ana tam" onclick="takvimIndir()">
+      <button type="button" class="kd" onclick="takvimIndir()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
         Tüm tarihleri telefon takvimine ekle
       </button>
@@ -391,55 +374,12 @@
         Güz dönemi vizeleri 9–25 Kasım arasında yapıldı ve tamamlandı. "Tahmini" yazan tarihler (mazeret sınavları ve bahar vizeleri) akademik takvimdeki "8.–9. hafta" ve "13.–14. hafta" kuralına göre hesaplanmıştır; kesin günleri bölümün açıklar.
         Kaynak: Fırat Üniversitesi 2026–2027 Genel Akademik Takvimi (Tıp ve Diş Hekimliği hariç).
       </p>
+      <div class="vitrin" data-boyut="serit">Sponsorlu alan</div>
     </section>
 
     <!-- ================= ARAÇLAR ================= -->
     <section class="sayfa" id="araclar">
-      <div class="ust-bilgi gorselli"><div><small>Dönem boyunca lazım olacak</small><h1>Araçlar</h1></div><img src="gorseller/3b/ortalama.webp" alt="" loading="lazy"></div>
-      <div class="araclar">
-        <div class="panel cam">
-          <h2>Ortalama hesapla</h2>
-          <p>Her dersin AKTS kredisini ve harf notunu gir.</p>
-          <div id="dersler"></div>
-          <div class="btnlar">
-            <button class="btn" onclick="dersEkle()">Ders ekle</button>
-            <button class="btn ana" onclick="hesapla()">Hesapla</button>
-          </div>
-          <div class="buyuk-sayi" id="ort">–</div>
-          <div class="alt-yazi" id="ort-yazi">Henüz hesaplanmadı</div>
-        </div>
-        <div class="panel cam">
-          <h2>Kendi sınavına kaç gün var?</h2>
-          <p>Sınav tarihini seç.</p>
-          <input type="date" id="sinav" onchange="geriSay()">
-          <div class="buyuk-sayi turuncu" id="kalan">–</div>
-          <div class="alt-yazi" id="kalan-yazi">Tarih seçilmedi</div>
-        </div>
-      </div>
-
-      <div class="tema-ui">
-        <div class="baslik">Görünüm</div>
-        <div class="panel cam">
-          <div class="secici uc" role="group" aria-label="Tema">
-            <button type="button" data-tema-sec="acik"><svg class="ti" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Açık</button>
-            <button type="button" data-tema-sec="koyu"><svg class="ti" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg> Koyu</button>
-            <button type="button" data-tema-sec="sistem"><svg class="ti" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> Otomatik</button>
-          </div>
-          <p class="aciklama" style="margin:10px 2px 0">Otomatik, telefonunun ayarına göre açık ya da koyu olur.</p>
-          <div class="renk-sec" role="group" aria-label="Renk teması" style="margin-top:12px"></div>
-        </div>
-      </div>
-
-      <div class="baslik">Bağlantılar</div>
-      <div class="liste">
-        <a class="satir-kart cam" href="https://www.firat.edu.tr/" target="_blank" rel="noopener">
-          <span class="ik m">FÜ</span><div class="orta"><b>Fırat Üniversitesi</b><small>firat.edu.tr</small></div><span class="ok">›</span>
-        </a>
-        <a class="satir-kart cam" href="https://ybs.firat.edu.tr/" target="_blank" rel="noopener">
-          <span class="ik r">YBS</span><div class="orta"><b>YBS Bölümü</b><small>ybs.firat.edu.tr</small></div><span class="ok">›</span>
-        </a>
-        <!-- OBS, UZEM, KYK linkleri doğrulanıp eklenecek -->
-      </div>
+      <div id="ar"></div>
     </section>
 
     <!-- ================= AYARLAR & PROFİL ================= -->
@@ -447,40 +387,37 @@
       <div class="panel cam">
         <!-- ANA MENÜ -->
         <div id="ayar-ana">
-          <h2 class="ayar-buyuk-baslik">Ayarlar</h2>
-          <button type="button" class="ayar-profil-satir" data-ayar-ac="profil">
+          <h1 class="ay-bas">Ayarlar</h1>
+          <button type="button" class="ay-profil" data-ayar-ac="profil">
             <span class="ayar-avatar-buyuk" id="ayar-kart-avatar">K</span>
-            <span class="aps-metin">
-              <b id="ayar-kart-ad">Profilini oluştur</b>
-              <small id="ayar-kart-alt">Adını, yurdunu ve avatarını seç</small>
-              <small class="aps-ikinci" id="ayar-kart-etiketler"></small>
-              <span id="ayar-admin-rozet" class="ayar-admin-rozet" style="display:none">★ Yönetici</span>
-            </span>
-            <span class="ayar-ok">›</span>
+            <span class="ay-pm"><b id="ayar-kart-ad">Profilini oluştur</b><small id="ayar-kart-alt">Adını ve avatarını seç</small><small id="ayar-kart-etiketler" hidden></small><span id="ayar-admin-rozet" class="ayar-admin-rozet" style="display:none">★ Yönetici</span></span>
+            <span class="ay-duz">Düzenle</span>
           </button>
-
-          <h3 class="ayar-liste-baslik">Tercihler</h3>
-          <div class="ayar-liste">
-            <button type="button" class="ayar-satir" data-ayar-ac="gorunum"><span class="ayar-ik" style="--r:#6366f1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></span><span class="ayar-metin"><b>Görünüm</b><small id="ayar-alt-gorunum">Tema ve renkler</small></span><span class="ayar-ok">›</span></button>
-            <button type="button" class="ayar-satir" data-ayar-ac="dil"><span class="ayar-ik" style="--r:#0ea5e9"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="ayar-metin"><b>Dil</b><small id="ayar-alt-dil">Türkçe</small></span><span class="ayar-ok">›</span></button>
-            <button type="button" class="ayar-satir" id="ayar-ses-satir" role="switch" aria-checked="true"><span class="ayar-ik" style="--r:#ec4899"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="ayar-metin"><b>Ses efektleri</b><small id="ayar-ses-alt">Açık</small></span><span class="anahtar" aria-hidden="true"><i></i></span></button>
+          <h3 class="kg">Öğrencilik</h3>
+          <div class="kl">
+            <button type="button" id="ay-bolum" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.500 9 12 14l9.500-5z"/><path d="M6 11v5c1.800 1.600 3.800 2.300 6 2.300s4.200-.7 6-2.300v-5M21.500 9v5.500"/></svg></span><span class="kl-or"><b>Bölüm</b></span><em id="ay-bolum-d">Seçilmedi</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" id="ay-sinif" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V5h-4z"/></svg></span><span class="kl-or"><b>Sınıf</b></span><em id="ay-sinif-d">Seçilmedi</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" id="ay-yurt" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M2.500 21h19M9 21v-4h6v4M8.500 11h.01M12 11h.01M15.500 11h.01"/></svg></span><span class="kl-or"><b>Yurt</b></span><em id="ay-yurt-d">Seçilmedi</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
-
-          <h3 class="ayar-liste-baslik">Destek</h3>
-          <div class="ayar-liste">
-            <button type="button" class="ayar-satir" data-ayar-ac="sss"><span class="ayar-ik" style="--r:#f59e0b"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span class="ayar-metin"><b>Sıkça Sorulan Sorular</b><small id="ayar-alt-sss">Merak edilenler</small></span><span class="ayar-ok">›</span></button>
-            <button type="button" class="ayar-satir" data-ayar-ac="iletisim"><span class="ayar-ik" style="--r:#10b981"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="ayar-metin"><b>İletişim</b><small id="ayar-alt-iletisim">Bize ulaş</small></span><span class="ayar-ok">›</span></button>
+          <h3 class="kg">Uygulama</h3>
+          <div class="kl">
+            <button type="button" data-ayar-ac="gorunum" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 0 0 17z" fill="currentColor"/></svg></span><span class="kl-or"><b>Görünüm</b></span><em id="ay-gorunum-d">Koyu</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" data-ayar-ac="dil" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/></svg></span><span class="kl-or"><b>Dil</b></span><em id="ayar-alt-dil" data-ceviri-yok>Türkçe</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" id="ayar-ses-satir" role="switch" aria-checked="true" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6.500 9H3.500v6h3L11 19z"/><path d="M15 9a4.500 4.500 0 0 1 0 6M17.800 6.200a8.500 8.500 0 0 1 0 11.600"/></svg></span><span class="kl-or"><b>Ses efektleri</b></span><em id="ayar-ses-alt" data-baglam="ses">Açık</em><span class="anahtar" aria-hidden="true"><i></i></span></button>
           </div>
-
-          <h3 class="ayar-liste-baslik">Hakkında</h3>
-          <div class="ayar-liste">
-            <a class="ayar-satir" href="hakkimizda.html"><span class="ayar-ik" style="--r:#64748b"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><span class="ayar-metin"><b>Hakkımızda ve iletişim</b><small>KampüsCepte kimin için?</small></span><span class="ayar-ok">›</span></a>
-            <a class="ayar-satir" href="gizlilik.html"><span class="ayar-ik" style="--r:#ef4444"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="ayar-metin"><b>Gizlilik ve çerezler</b><small>Verilerin nasıl korunuyor</small></span><span class="ayar-ok">›</span></a>
+          <h3 class="kg">Yardım</h3>
+          <div class="kl">
+            <button type="button" data-ayar-ac="sss" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.600a2.400 2.400 0 1 1 3.400 2.200c-.7.4-1.100.8-1.100 1.700M12 16.700h.01"/></svg></span><span class="kl-or"><b>Sıkça Sorulan Sorular</b></span><em></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" data-ayar-ac="iletisim" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M4 7.500l8 5.500 8-5.500"/></svg></span><span class="kl-or"><b>Bize ulaş</b></span><em></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
-
-          <div class="ayar-surum-bilgi">
-            <p>KampüsCepte v2.7 • Fırat Üniversitesi Öğrenci Platformu</p>
+          <h3 class="kg">Hakkında</h3>
+          <div class="kl">
+            <a href="hakkimizda.html" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800h.01"/></svg></span><span class="kl-or"><b>Hakkımızda</b></span><em></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+            <a href="gizlilik.html" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.800-3.200 7.700-7.500 9-4.300-1.300-7.500-4.200-7.500-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="kl-or"><b>Gizlilik ve çerezler</b></span><em></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+            <a href="kullanim-kosullari.html" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="kl-or"><b>Kullanım koşulları</b></span><em></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+            <a href="hesap-silme/" class="kl-s"><span class="kl-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 14h9l1-14"/></svg></span><span class="kl-or"><b>Hesabımı ve verilerimi sil</b></span><em></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
           </div>
+          <p class="ay-surum" data-ceviri-yok>KampüsCepte 2.8</p>
         </div>
 
         <!-- ALT GÖRÜNÜMLER -->
@@ -593,8 +530,10 @@
 
 <script src="veri.js?v=36"></script>
 <script src="/yurtbilgi.js?v=1"></script>
-<script src="/ana.js?v=7"></script>
-<script src="/takvim-izgara.js?v=1"></script>
+<script src="/secim.js?v=1"></script>
+<script src="/ana.js?v=8"></script>
+<script src="/takvim-izgara.js?v=2"></script>
+<script src="/araclar.js?v=1"></script>
 <script src="cerez.js?v=3" defer></script>
 <script src="/yemekfoto.js?v=62"></script>
 <script src="/firebase-ayar.js?v=2"></script>
@@ -619,21 +558,13 @@ if(document.readyState==="complete")f();else{addEventListener("load",f);addEvent
         <h3 id="aylik-modal-baslik">Gelecek Günlerin Menüsü</h3>
         <p id="aylik-modal-alt">Sayfaları kaydırarak günleri gez</p>
       </div>
-      <button class="modal-kapat" type="button" onclick="aylikMenuKapat()" aria-label="Kapat">×</button>
+      <button class="modal-kapat" type="button" onclick="aylikMenuKapat()" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="modal-icerik" id="aylik-modal-icerik"></div>
   </div>
 </div>
 
-<!-- Bölüm seçimi -->
-<div class="sheet-perde" id="bolum-sheet" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="Bölüm seç">
-    <span class="sheet-tutamac" aria-hidden="true"></span>
-    <div class="sheet-ust"><h3>Bölümünü seç</h3><button type="button" class="sheet-kapat" id="bolum-sheet-kapat" aria-label="Kapat">×</button></div>
-    <input type="search" class="sheet-ara" id="bolum-ara" placeholder="Bölüm ara… (örn. yönetim, hemşirelik)" autocomplete="off">
-    <div class="sheet-liste" id="bolum-liste"></div>
-  </div>
-</div>
+<script src="/menu-gun.js?v=1"></script>
 <script>
 /* Geri sistemi (ana sayfa uygulaması)
    - Önce açık katmanları ve alt ekranları kapatır, sonra bir önceki sekmeye döner (gerçek geçmiş yığını), en son ana sayfa.
@@ -660,9 +591,10 @@ if(document.readyState==="complete")f();else{addEventListener("load",f);addEvent
       [function () { return document.querySelector(".yf-buyuk"); }, function () { document.querySelector(".yf-buyuk").remove(); }, "Kapat"],
       [function () { return document.querySelector(".yf-modal-perde"); }, function () { document.querySelector(".yf-modal-perde").remove(); }, "Kapat"],
       [function () { var p = document.querySelector(".kc-sheet-perde.acik"); return p && !p.hidden; }, function () { document.querySelector(".kc-sheet-perde.acik").click(); }, "Kapat"],
-      [function () { var sh = document.getElementById("bolum-sheet"); return sh && !sh.hidden; }, function () { document.getElementById("bolum-sheet-kapat").click(); }, "Kapat"],
+      [function () { return window.KC_SECIM && KC_SECIM.acik(); }, function () { KC_SECIM.kapat(); }, "Kapat"],
       [function () { var am = document.getElementById("aylik-modal"); return am && am.classList.contains("aktif"); }, function () { aylikMenuKapat(); }, "Kapat"],
       [function () { var aa = document.getElementById("ayar-alt"); return aa && !aa.hidden && aktifId() === "ayarlar"; }, function () { document.getElementById("ayar-geri").click(); }, "Ayarlar"],
+      [function () { return window.KC_ARACLAR && KC_ARACLAR.acik() && aktifId() === "araclar"; }, function () { KC_ARACLAR.kapat(); }, "Araçlar"],
       [function () { var yd = document.getElementById("yurt-detay"); return yd && yd.style.display === "block" && gorunur(yd); }, function () { yurtListeyeDon(); window.scrollTo({ top: 0 }); }, "Yurtlar"],
       [function () { var sg = document.getElementById("sinif-gorunum"); return sg && sg.style.display === "block" && gorunur(sg); }, function () { bolumKapat(); }, "Notlar"],
       [function () { var og = document.getElementById("ortak-gorunum"); return og && og.style.display === "block" && gorunur(og); }, function () { bolumKapat(); }, "Notlar"],

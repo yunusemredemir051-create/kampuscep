@@ -7,14 +7,19 @@
 #          son_dakika (isteğe bağlı, true: yayından sonraki 24 saat boyunca "Son dakika" etiketi ve şeridi),
 #          one_cikan (isteğe bağlı, true: manşet ve öne çıkanlarda önceliklidir),
 #          kesinlesmemis (isteğe bağlı, true: kulis/iddia içeren haberde metnin başında uyarı kutusu)
-import json, html, re
+import json, html, os, re
 from urllib.parse import quote
 
 R = ''
 TUM = json.load(open(R + '.github/scripts/haber/haberler.json', encoding='utf-8'))
 # "gizli": true olan haber hiçbir listede, aramada ve sitemap'te görünmez; sayfası yalnızca doğrudan linkle açılır (noindex)
-H = [n for n in TUM if not n.get('gizli')]
-CSS_V, JS_V, KC_V = '6', '4', '6'
+# "bolum" alanı (site sahibi, 23 Aralık 2026): yok = haber · "rehber" = Öğrenci Rehberi (/rehber/) · "arsiv" = kapsam dışı eski haber
+#   Arşiv hiçbir listede ve aramada görünmez; paylaşılmış bağlantısı bozulmasın diye sayfası açılmaya devam eder.
+H = [n for n in TUM if not n.get('gizli') and not n.get('bolum')]
+REHBER = [n for n in TUM if not n.get('gizli') and n.get('bolum') == 'rehber']
+REHBER_SIRA = ['Ders ve sınav', 'Üniversite hayatı', 'Sağlıklı yaşam', 'Öğrenci işleri']
+assert all(n.get('rehber') in REHBER_SIRA for n in REHBER), 'rehber yazısında "rehber" grubu eksik'
+CSS_V, JS_V, KC_V = '7', '5', '7'
 # Haber platformu kategorileri (site sahibi, 27 Kasım 2026). Yalnızca bunlar kullanılır.
 SIRA = ['Türkiye Gündemi', 'Memur ve Kamu', 'Eğitim', 'Ekonomi', 'Teknoloji', 'Sağlık', 'Dünya', 'Spor', 'Yaşam', 'Üniversite ve Kampüs']
 # Eski kategori adresleri (?kategori=...) paylaşılmış olabilir; haber.js bunları yeni kategoriye yönlendirir
@@ -29,6 +34,7 @@ def kod(k): return re.sub(r'[^a-z0-9]+', '-', k.translate(TR).lower()).strip('-'
 _bilinmeyen = sorted({h['kategori'] for h in TUM} - set(SIRA))
 assert not _bilinmeyen, f'tanımsız kategori: {_bilinmeyen} (SIRA listesindekilerden birini kullan)'
 KATS = SIRA  # boş kategori de menüde görünür; sayfası "henüz haber yok" der
+KATS = ['Üniversite ve Kampüs', 'Eğitim']  # haber bölümünde yalnızca bu iki kategori yayımlanır (23 Aralık 2026)
 e = html.escape
 
 src = open(R + 'hakkimizda.html', encoding='utf-8').read()
@@ -45,6 +51,10 @@ IK = {
  'pay': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>',
  'link': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
 }
+
+def mast_rehber(aktif=''):
+    kat = ''.join(f'<a href="/rehber/#{kod(k)}"{" class=\"aktif\"" if aktif == k else ""}>{k}</a>' for k in REHBER_SIRA)
+    return mast().replace('href="/haberler/"><img', 'href="/rehber/"><img').replace('<span>Haberler</span>', '<span>Rehber</span>').replace('aria-label="Haber kategorileri"', 'aria-label="Rehber bölümleri"').split('<nav class="hb-kat"')[0] + f'<nav class="hb-kat" aria-label="Rehber bölümleri"><div class="hb-ic"><a href="/rehber/"{" class=\"aktif\"" if not aktif else ""}>Tümü</a>{kat}</div></nav>'
 
 def mast(aktif=''):
     kat = ''.join(f'<a href="/haberler/?kategori={kod(k)}"{" class=\"aktif\"" if aktif == k else ""}>{k}</a>' for k in KATS)
@@ -72,7 +82,7 @@ def gorsel(n, ilk=False):
     return f'<a class="hb-gorsel" href="/haberler/{n["slug"]}.html" tabindex="-1" aria-hidden="true"><img src="/gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}"{lz}{fp}></a>'
 def iso_dt(n): return n['iso'] + (('T' + n['saat'].replace('.', ':') + ':00+03:00') if n.get('saat') else 'T00:00:00+03:00')
 def sd(n): return (f'<span class="hb-sd" data-sd="{iso_dt(n)}" hidden>Son dakika</span>') if n.get('son_dakika') else ''
-def etiket(n): return f'{sd(n)}<a class="hb-etiket" href="/haberler/?kategori={kod(n["kategori"])}">{n["kategori"]}</a>'
+def etiket(n): return (f'<a class="hb-etiket" href="/rehber/#{kod(n["rehber"])}">{n["rehber"]}</a>') if n.get('bolum') == 'rehber' else f'{sd(n)}<a class="hb-etiket" href="/haberler/?kategori={kod(n["kategori"])}">{n["kategori"]}</a>'
 def bag(n): return f'<a href="/haberler/{n["slug"]}.html">{n["baslik"]}</a>'
 def kart(n): return f'<article class="hb-kart">{gorsel(n)}<div>{etiket(n)}<h3 class="hb-baslik">{bag(n)}</h3><p class="hb-spot">{n["ozet"]}</p>{meta(n)}</div></article>'
 def satir(n): return f'<article class="hb-satir">{gorsel(n)}<div>{etiket(n)}<h3 class="hb-baslik">{bag(n)}</h3><p class="hb-spot">{n["ozet"]}</p>{meta(n)}</div></article>'
@@ -151,15 +161,17 @@ body = f'''{mast("Tümü")}
 </div></main>
 <script src="/firebase-ayar.js?v=2"></script>
 <script type="module" src="/haber-populer.js?v=1"></script>'''
-open(R + 'haberler/index.html', 'w', encoding='utf-8').write(sayfa('KampüsCepte Haberler – Türkiye gündemi, memur, eğitim ve ekonomi haberleri',
-    "Türkiye ve dünya gündemi, memur ve kamu personeli, eğitim ve sınavlar, ekonomi, teknoloji, sağlık, spor ve kampüs haberleri; resmî kaynaklarla doğrulanmış güncel haberler.", '/haberler/', body,
+open(R + 'haberler/index.html', 'w', encoding='utf-8').write(sayfa('KampüsCepte Haberler – eğitim, kampüs ve öğrenci haberleri',
+    "Fırat Üniversitesi ve Elazığ'dan kampüs haberleri, sınav takvimleri, burslar ve öğrencileri ilgilendiren gelişmeler.", '/haberler/', body,
     '\n<meta property="og:type" content="website">\n<meta property="og:title" content="KampüsCepte Haberler">\n<meta property="og:url" content="https://kampuscepte.com.tr/haberler/">'))
 
 
 # ---------- Haber detay ----------
 for n in TUM:
     url = f'https://kampuscepte.com.tr/haberler/{n["slug"]}.html'
-    ilgili = [x for x in H if x is not n and x['kategori'] == n['kategori']] + [x for x in H if x is not n and x['kategori'] != n['kategori']]
+    rb = n.get('bolum') == 'rehber'
+    if rb: ilgili = [x for x in REHBER if x is not n and x['rehber'] == n['rehber']] + [x for x in REHBER if x is not n and x['rehber'] != n['rehber']]
+    else: ilgili = [x for x in H if x is not n and x['kategori'] == n['kategori']] + [x for x in H if x is not n and x['kategori'] != n['kategori']]
     iso_dt_ = n['iso'] + (('T' + n['saat'].replace('.', ':') + ':00+03:00') if n.get('saat') else '')
     ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["baslik"], "description": n["ozet"],
         "datePublished": iso_dt_, "dateModified": iso_dt_, "articleSection": n["kategori"],
@@ -172,10 +184,11 @@ for n in TUM:
           f'\n<meta property="og:url" content="{url}">\n<meta property="article:published_time" content="{iso_dt_}">\n<meta property="article:section" content="{e(n["kategori"])}">'
           f'\n<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">{ld}</script>')
     pay = f'<div class="hb-paylas"><button type="button" data-paylas>{IK["pay"]}Paylaş</button><button type="button" data-kopyala aria-label="Bağlantıyı kopyala">{IK["link"]}<span>Kopyala</span></button></div>'
-    body = f'''{mast(n["kategori"])}
+    yol = (f'<a href="/rehber/">Öğrenci Rehberi</a> › <a href="/rehber/#{kod(n["rehber"])}">{n["rehber"]}</a>' if rb else f'<a href="/haberler/">Haberler</a> › <a href="/haberler/?kategori={kod(n["kategori"])}">{n["kategori"]}</a>')
+    body = f'''{mast_rehber(n["rehber"]) if rb else mast(n["kategori"])}
 <main class="hb-detay"><div class="hb-ic">
 <div class="hb-ilerleme" aria-hidden="true"><i></i></div>
-<nav class="hb-yol" aria-label="Konum"><a href="/haberler/">Haberler</a> › <a href="/haberler/?kategori={kod(n["kategori"])}">{n["kategori"]}</a></nav>
+<nav class="hb-yol" aria-label="Konum">{yol}</nav>
 <article class="hb-makale">
   <header>
     {etiket(n)}
@@ -193,26 +206,46 @@ for n in TUM:
 {chr(10).join(n["govde"])}
   </div>
   <div class="hb-kaynak">{kaynak_satiri(n)} Haber ihbarı ve düzeltme için <a href="/iletisim.html">bize yazın</a>.</div>
-  <div class="hb-alt-paylas"><span class="hb-zaman">{n["kategori"]} · {n["tarih"]}<span class="hb-okunma" id="hb-okunma" data-haber="{n["slug"]}" data-onceki="{int(n.get("onceki_okunma", 0))}" hidden> · <b></b> görüntülenme</span></span>{pay}</div>
+  <div class="hb-alt-paylas"><span class="hb-zaman">{n["rehber"] if rb else n["kategori"]} · {n["tarih"]}<span class="hb-okunma" id="hb-okunma" data-haber="{n["slug"]}" data-onceki="{int(n.get("onceki_okunma", 0))}" hidden> · <b></b> görüntülenme</span></span>{pay}</div>
 </article>
 <script src="/firebase-ayar.js?v=2"></script>
 <script type="module" src="/haber-sayac.js?v=2"></script>
-<section class="hb-ilgili" aria-labelledby="ilgili-b"><div class="hb-bolum-b"><h2 id="ilgili-b">İlgili haberler</h2></div><div class="hb-ikinci">{"".join(kart(x) for x in ilgili[:3])}</div></section>
+<section class="hb-ilgili" aria-labelledby="ilgili-b"><div class="hb-bolum-b"><h2 id="ilgili-b">{"Diğer rehber yazıları" if rb else "İlgili haberler"}</h2></div><div class="hb-ikinci">{"".join(kart(x) for x in ilgili[:3])}</div></section>
 </div></main>'''
     open(R + f'haberler/{n["slug"]}.html', 'w', encoding='utf-8').write(sayfa(n["baslik"] + ' – KampüsCepte Haberler', n["ozet"], f'/haberler/{n["slug"]}.html', body, og))
 
-# ---------- Uygulama ana sayfasındaki haber kartları (index.html) ----------
-def ana_kart(n, buyuk=False):
-    p = f'\n          <p>{n["ozet"]}</p>' if buyuk else ''
-    return (f'        <a class="haber-kart{" buyuk" if buyuk else ""}" href="/haberler/{n["slug"]}.html">\n'
-            f'          <img src="gorseller/haberler/{n["gorsel"]}" alt="{e(n["alt"])}" width="{n["w"]}" height="{n["h"]}" loading="lazy">\n'
-            f'          <div><small>{n["tarih"]} · {n["kategori"]}</small><b>{n["baslik"]}</b>{p}</div>\n        </a>\n')
-# 10 Aralık 2026: site sahibi haberleri ana sayfadan kaldırttı. Bölüm index.html'de yoksa ana sayfaya dokunulmaz.
-ix = open(R + 'index.html', encoding='utf-8').read()
-if '      <div class="haber-liste">' in ix:
-    a = ix.index('      <div class="haber-liste">'); b = ix.index('      </div>\n      </section>', a)
-    ix = ix[:a] + '      <div class="haber-liste">\n' + ''.join(ana_kart(n, i == 0) for i, n in enumerate(H[:4])) + ix[b:]
-    open(R + 'index.html', 'w', encoding='utf-8').write(ix)
+# ---------- Öğrenci Rehberi (/rehber/) ----------
+if REHBER:
+    on = next((n for n in REHBER if n['slug'] == 'universite-hayatini-keyifli-gecirmek'), REHBER[0])
+    grup = ''.join(f'<section class="rh-grup" id="{kod(g)}" aria-labelledby="g-{kod(g)}"><div class="hb-bolum-b"><h2 id="g-{kod(g)}">{g}</h2></div><div class="rh-izgara">'
+                   + ''.join(kart(n) for n in REHBER if n['rehber'] == g and n is not on) + '</div></section>' for g in REHBER_SIRA)
+    govde = f'''{mast_rehber()}
+<main class="hb-sayfa rh"><div class="hb-ic">
+  <header class="rh-bas"><h1>Öğrenci Rehberi</h1><p>Ders, sağlık, yurt ve öğrenci işleri için kaynaklı, uygulanabilir yazılar.</p></header>
+  <article class="rh-one">{gorsel(on, True)}<div>{etiket(on)}<h2 class="hb-baslik">{bag(on)}</h2><p class="hb-spot">{on["ozet"]}</p>{meta(on)}</div></article>
+  {grup}
+</div></main>'''
+    os.makedirs(R + 'rehber', exist_ok=True)
+    open(R + 'rehber/index.html', 'w', encoding='utf-8').write(sayfa('Öğrenci Rehberi – KampüsCepte',
+        'Ders çalışma, sınav kaygısı, sağlıklı yaşam, üniversite hayatı ve öğrenci işleri için kaynaklı, uygulanabilir rehber yazıları.', '/rehber/', govde,
+        '\n<meta property="og:type" content="website">\n<meta property="og:title" content="Öğrenci Rehberi – KampüsCepte">\n<meta property="og:url" content="https://kampuscepte.com.tr/rehber/">'))
+
+# ---------- Uygulama ana sayfası (index.html): kampüs haberleri ve rehber ----------
+# İşaret satırları arasını yeniden yazar; işaret yoksa ana sayfaya dokunmaz. Önce kampüs haberleri, sonra eğitim; 1 büyük + 3 satır.
+def ana_yaz(ix, ad, ic):
+    a, b = f'<!-- {ad}:bas -->', f'<!-- {ad}:son -->'
+    if a not in ix: return ix
+    return ix[:ix.index(a) + len(a)] + '\n' + ic + '      ' + ix[ix.index(b):]
+def ana_satir(n): return (f'        <a class="kh-s" href="/haberler/{n["slug"]}.html"><span><small>{n.get("rehber") or n["kategori"]}</small><b>{n["baslik"]}</b><time datetime="{n["iso"]}">{n["tarih"]}</time></span><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"></a>\n')
+ix = open(R + 'index.html', encoding='utf-8').read(); ilk = ix
+sec = ([n for n in H if n['kategori'] == 'Üniversite ve Kampüs'][:3] + [n for n in H if n['kategori'] == 'Eğitim'][:1])[:4]
+if sec:
+    m0 = sec[0]
+    ix = ana_yaz(ix, 'haberler', f'        <a class="kh-m" href="/haberler/{m0["slug"]}.html"><img src="gorseller/haberler/{m0["gorsel"]}" alt="{e(m0["alt"])}" width="{m0["w"]}" height="{m0["h"]}" loading="lazy"><span><small>{m0["kategori"]}</small><b>{m0["baslik"]}</b><time datetime="{m0["iso"]}">{m0["tarih"]}</time></span></a>\n' + ''.join(ana_satir(n) for n in sec[1:]))
+ORNEK = ['universite-hayatini-keyifli-gecirmek', 'saglikli-kalmanin-7-yolu', 'sinav-kaygisi-10-dakika-yazma', 'pomodoro-teknigi-ders-calisma']
+rs = [n for x in ORNEK for n in REHBER if n['slug'] == x]
+ix = ana_yaz(ix, 'rehber', ''.join(f'        <a class="kh-r" href="/haberler/{n["slug"]}.html"><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"><b>{n["baslik"]}</b></a>\n' for n in rs))
+if ix != ilk: open(R + 'index.html', 'w', encoding='utf-8').write(ix)
 
 # ---------- Arama/filtre verisi ----------
 veri = [{k: n[k] for k in ('slug', 'baslik', 'ozet', 'kategori', 'tarih', 'iso', 'gorsel', 'w', 'h')} | {'saat': n.get('saat', ''), 'kod': kod(n['kategori']),

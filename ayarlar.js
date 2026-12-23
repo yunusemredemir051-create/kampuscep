@@ -43,13 +43,9 @@
     const kAv = document.getElementById("ayar-kart-avatar"), kAd = document.getElementById("ayar-kart-ad"), kAlt = document.getElementById("ayar-kart-alt");
     if (kAv) kAv.innerHTML = av ? avatarHtml(av) : (ad ? `<span class="av-harf">${ad.trim().charAt(0).toLocaleUpperCase("tr")}</span>` : BOS_AV);
     if (kAd) kAd.textContent = ad || "Profilini oluştur";
-    if (kAlt) kAlt.textContent = ad ? (yurtAd || "Yurt seçilmedi") : "Adını, yurdunu ve avatarını seç";
-    const et = document.getElementById("ayar-kart-etiketler");
-    if (et) et.textContent = ad ? [bolum, bolum && localStorage.getItem("kc-sinif") ? localStorage.getItem("kc-sinif") + ". sınıf" : ""].filter(Boolean).join(" · ") : "";
-    if (false) {
-      const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-      et.innerHTML = [yurtAd && "🏠 " + yurtAd, bolum && "🎓 " + bolum, (bolum && localStorage.getItem("kc-sinif")) && "📚 " + localStorage.getItem("kc-sinif") + ". sınıf"].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
-    }
+    if (kAlt) kAlt.textContent = ad ? (yurtAd || "Adını ve avatarını değiştir") : "Adını ve avatarını seç";
+    satirYaz();
+    const et = null;
     const dilAlt = document.getElementById("ayar-alt-dil");
     const dil = (window.DIL && window.DIL.aktif()) || localStorage.getItem("kc-dil") || "tr";
     if (dilAlt) dilAlt.textContent = DIL_ADLARI[dil] || "Türkçe";
@@ -85,7 +81,7 @@
     else if (b === "Diş Hekimliği" || b === "Eczacılık" || b === "Veteriner") n = 5;
     else if (/MYO/.test(fak)) n = 2;
     const cur = secili !== undefined ? String(secili) : sel.value;
-    let h = '<option value="">Sınıf seç</option>';
+    let h = '<option value="">Seçilmedi</option>';
     for (let i = 1; i <= n; i++) h += `<option value="${i}">${i}. sınıf</option>`;
     sel.innerHTML = h;
     sel.value = +cur >= 1 && +cur <= n ? cur : "";
@@ -99,40 +95,38 @@
     if (b) b.classList.toggle("bos", !v);
     sinifSecenekleri();
   }
-  function bolumSheetKur() {
-    const perde = document.getElementById("bolum-sheet"), liste = document.getElementById("bolum-liste"), ara = document.getElementById("bolum-ara");
-    const btn = document.getElementById("ayar-bolum-btn"), kapat = document.getElementById("bolum-sheet-kapat"), hid = document.getElementById("ayar-bolum");
-    if (!perde || !btn || !hid) return;
-    const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const kucuk = t => t.toLocaleLowerCase("tr");
-    function ciz() {
-      const q = kucuk(ara.value.trim()), sec = hid.value;
-      let h = "";
-      for (const [fak, ler] of bolumListesi()) {
-        const f = ler.filter(x => !q || kucuk(x).includes(q) || kucuk(fak).includes(q));
-        if (!f.length) continue;
-        h += `<div class="sheet-fak">${esc(fak)}</div>` + f.map(x => `<button type="button" class="sheet-oge ${x === sec ? "aktif" : ""}" data-b="${esc(x)}"><span>${esc(x)}</span><b class="ayar-tik">✓</b></button>`).join("");
-      }
-      const ozel = ara.value.trim();
-      h += `<div class="sheet-fak">Listede yok mu?</div>` + (ozel
-        ? `<button type="button" class="sheet-oge" data-b="${esc(ozel)}"><span>“${esc(ozel)}” olarak ekle</span></button>`
-        : `<div class="sheet-bos">Bölümünü yukarıya yazıp ekleyebilirsin.</div>`);
-      if (sec) h += `<button type="button" class="sheet-oge" data-b=""><span>Seçimi temizle</span></button>`;
-      liste.innerHTML = h;
-    }
-    const ac = () => { perde.hidden = false; ara.value = ""; ciz(); document.body.style.overflow = "hidden"; };
-    const kapa = () => { perde.hidden = true; document.body.style.overflow = ""; };
-    btn.onclick = ac; kapat.onclick = kapa;
-    perde.addEventListener("click", e => { if (e.target === perde) kapa(); });
-    ara.oninput = ciz;
-    liste.onclick = e => {
-      const o = e.target.closest(".sheet-oge"); if (!o) return;
-      hid.value = o.dataset.b; bolumMetinGuncelle(); kapa();
-    };
+  /* Bölüm, sınıf ve yurt seçimi: üçü de ortak seçim ekranını (secim.js) kullanır */
+  function bolumSec(secili, sec) {
+    KC_SECIM.ac({ baslik: "Bölümünü seç", ara: "Bölüm ara", ekle: true, secili, sec,
+      gruplar: bolumListesi().map(f => ({ ad: f[0], ogeler: f[1].map(b => ({ d: b, ad: b })) })) });
+  }
+  const yurtGorsel = v => v === "ev" ? "" : "gorseller/yurtlar/k/" + v + ".webp";
+  function secimleriKur() {
+    const btn = document.getElementById("ayar-bolum-btn"), hid = document.getElementById("ayar-bolum");
+    if (!btn || !hid || !window.KC_SECIM) return;
+    btn.onclick = () => bolumSec(hid.value, d => { hid.value = d; bolumMetinGuncelle(); });
+    const $ = id => document.getElementById(id);
+    KC_SECIM.bagla($("ayar-yurt"), { baslik: "Yurdunu seç", gorsel: yurtGorsel });
+    KC_SECIM.bagla($("ayar-sinif"), { baslik: "Sınıfını seç" });
+    KC_SECIM.bagla($("ayar-ogretim"), { baslik: "Öğretim türü" });
+    KC_SECIM.bagla($("ayar-sube"), { baslik: "Şube" });
+    /* Ayarlar ana ekranından tek dokunuşla değiştirme: seçilen hemen kaydedilir */
+    const kaydetSessiz = () => { kaydetProfil(true); };
+    $("ay-bolum").onclick = () => bolumSec(hid.value, d => { hid.value = d; bolumMetinGuncelle(); kaydetSessiz(); });
+    [["ay-sinif", "ayar-sinif"], ["ay-yurt", "ayar-yurt"]].forEach(x => { $(x[0]).onclick = () => { bekle = true; $(x[1]).nextElementSibling.click(); }; $(x[1]).addEventListener("change", () => { if (bekle) { bekle = false; kaydetSessiz(); } }); });
+    document.querySelectorAll("[data-ayar-ac]").forEach(b => b.addEventListener("click", () => { bekle = false; }));
+  }
+  let bekle = false;
+  function satirYaz() {
+    const y = (id, v) => { const e = document.getElementById(id); if (e) { e.textContent = v || "Seçilmedi"; e.classList.toggle("bos", !v); } };
+    const o = localStorage.getItem("kc-yurt") || "", s = document.getElementById("ayar-yurt"), b = localStorage.getItem("kc-birim") || "";
+    y("ay-bolum-d", b); y("ay-sinif-d", b && localStorage.getItem("kc-sinif") ? localStorage.getItem("kc-sinif") + ". sınıf" : "");
+    y("ay-yurt-d", o === "ev" ? "Yurtta kalmıyorum" : o && s ? ([...s.options].find(x => x.value === o) || {}).textContent : "");
+    y("ay-gorunum-d", { acik: "Açık", koyu: "Koyu", sistem: "Otomatik" }[localStorage.getItem("kc-tema") || "koyu"]);
   }
 
   function baslat() {
-    bolumSheetKur();
+    secimleriKur();
     yukleProfil();
     baglaOlaylar();
   }
@@ -209,7 +203,7 @@
     if (r) r.style.display = yonetici ? "inline-flex" : "none";
   }
 
-  function kaydetProfil() {
+  function kaydetProfil(sessiz) {
     const adInput = document.getElementById("ayar-ad");
     const yurtSelect = document.getElementById("ayar-yurt");
     const bolumInput = document.getElementById("ayar-bolum");
@@ -226,8 +220,8 @@
     if (yeniYurt) {
       localStorage.setItem("kc-yurt", yeniYurt);
       // Ana sayfadaki yurt seçicisini de güncelle
-      const anaYurtSecici = document.getElementById("yurt-sec");
-      if (anaYurtSecici && anaYurtSecici.value !== yeniYurt) {
+      const anaYurtSecici = document.getElementById("ana-yurt");
+      if (anaYurtSecici && yeniYurt !== "ev" && anaYurtSecici.value !== yeniYurt) {
         anaYurtSecici.value = yeniYurt;
         anaYurtSecici.dispatchEvent(new Event("change"));
       }
@@ -248,8 +242,9 @@
 
     // Bildirim göster
     if (window.kcProgramYenile) window.kcProgramYenile();
-    bildirimGoster("Profil bilgileriniz kaydedildi! ✅");
+    bildirimGoster("Kaydedildi ✅");
     kartGuncelle();
+    if (sessiz === true) return;
     anaGoster();
     window.scrollTo({ top: 0 });
   }
@@ -278,7 +273,7 @@
     });
     document.querySelectorAll("[data-ayar-ac]").forEach(b => { b.onclick = () => altGoster(b.dataset.ayarAc); });
     const geri = document.getElementById("ayar-geri");
-    if (geri) geri.onclick = () => { anaGoster(); window.scrollTo({ top: 0 }); };
+    if (geri) geri.onclick = () => { satirYaz(); anaGoster(); window.scrollTo({ top: 0 }); };
     const kop = document.getElementById("iletisim-kopyala");
     if (kop) kop.onclick = async () => {
       const adres = "iletisim@kampuscepte.com.tr";

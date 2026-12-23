@@ -31,16 +31,10 @@
   .ck-alt{display:flex;align-items:center;gap:8px;margin-top:4px;min-width:0}
   .ck-yer{font-size:11px;font-weight:700;color:#8a90a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ck-fiyat{flex:none;display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:#e53935;border-radius:var(--r-1);padding:2px 8px}
-  .ck-resim.rv{background:none;overflow:visible}
-  .ck-rv{position:relative;overflow:hidden}
-  .ck-rv::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);
-    background:linear-gradient(90deg,transparent,rgba(36,89,255,.18),transparent);animation:ck-parilti 3.6s ease-in-out infinite}
-  .ck-rv .ck-resim img{animation:ck-zipla 2.4s ease-in-out infinite;transform-origin:50% 90%}
-  .ck-rv .ck-fiyat{animation:ck-nabiz 1.8s ease-in-out infinite}
-  @keyframes ck-zipla{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-2px) rotate(3deg)}}
-  @keyframes ck-parilti{0%{left:-60%}55%,100%{left:130%}}
-  @keyframes ck-nabiz{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 6px rgba(37,211,102,0)}}
-  @media (prefers-reduced-motion:reduce){.ck-rv::before,.ck-rv .ck-resim img,.ck-rv .ck-fiyat{animation:none}}
+  .ck-resim.rv{background:none;width:64px;height:64px;border-radius:14px}
+  .ck-rv .ck-baslik{white-space:normal;font:800 16px/1.25 var(--font-b);letter-spacing:-.02em}.ck-rv .ck-icerik{white-space:normal;font-size:13.5px;line-height:1.4;margin-top:2px}
+  .ck-rv .ck-ust{font-size:12.5px;color:var(--soluk)}
+  .ck-wp{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#1da851;color:#fff}.ck-wp svg{width:22px;height:22px}
   .ck-ara{flex:none;width:44px;height:44px;border-radius:var(--r-2);display:grid;place-items:center;background:#e53935;color:#fff;box-shadow:var(--golge)}
   .ck-ara svg{width:20px;height:20px}
 
@@ -71,14 +65,14 @@
     const mesaj = encodeURIComponent("Merhaba, KampüsCepte'de sponsorluk / reklam vermek istiyorum.");
     document.querySelectorAll(".vitrin").forEach(kutu => {
       kutu.classList.add("ck-var");
-      kutu.innerHTML = `<a class="ck ck-rv" href="https://wa.me/905437813895?text=${mesaj}">
+      kutu.innerHTML = `<a class="ck ck-rv" href="https://wa.me/905437813895?text=${mesaj}" aria-label="Bu alana reklam vermek için WhatsApp'tan yaz">
         <div class="ck-resim rv"><img src="${R}reklam-ver.webp" alt="" onerror="this.remove()"></div>
         <div class="ck-orta">
-          <div class="ck-ust"><b style="color:var(--mavi)">Sponsorlu alan</b></div>
+          <div class="ck-ust">Reklam alanı</div>
           <div class="ck-baslik">Bu alana reklam verebilirsiniz</div>
           <div class="ck-icerik">İşletmenizi Elazığ'daki öğrencilere tanıtın</div>
-          <div class="ck-alt"><span class="ck-fiyat" style="background:#25d366">WhatsApp'tan yaz</span><span class="ck-yer">0543 781 38 95</span></div>
         </div>
+        <span class="ck-wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.500l1.300-4.200A8.300 8.300 0 1 1 8 19.300z"/><path d="M9 8.500c0 3.600 2.900 6.500 6.500 6.500l.5-1.800-2.100-1-1 .9c-1-.5-1.700-1.200-2.200-2.200l.9-1-1-2.100z" fill="currentColor" stroke="none"/></svg></span>
       </a>`;
     });
     return;
