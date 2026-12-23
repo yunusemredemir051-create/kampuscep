@@ -12,19 +12,23 @@ import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
 import kelimeler from "../../oyunlar/veri/kelimeler.json";
 import sorular from "../../oyunlar/veri/sorular.json";
+import { Masa as MasaTemel, Salon } from "./masa.js";
+import sudoku from "../../oyunlar/veri/sudoku.json";
 
 const PROJE = "kampuscepte-2b0a1";
 const IZIN = ["https://kampuscepte.com.tr", "https://www.kampuscepte.com.tr"];
 const JWK = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
-const OYUNLAR = globalThis.KC_KURAL.oyunlar;
+// Yalancılar Kahvesi'nin puanı oyun kaydından değil, maçı yöneten masadan gelir; bu yüzden dogrula her gönderimi reddeder
+const OYUNLAR = { ...globalThis.KC_KURAL.oyunlar, "yalancilar-kahvesi": { dogrula() { throw new Error("masadan"); } } };
 const BILET_GUN = 30, ILK = 10;
 const red = (kod, durum = 400) => Object.assign(new Error(kod), { durum });
 
 /* ---- Firebase kimlik jetonu ---- */
 let anahtarlar = null, anahtarBit = 0;
 const b64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-async function kimlik(req, env) {
-  const j = (req.headers.get("Authorization") || "").replace(/^Bearer /, ""); if (!j) return null;
+const kimlik = (req, env) => jetonCoz((req.headers.get("Authorization") || "").replace(/^Bearer /, ""), env);
+async function jetonCoz(j, env) {
+  if (!j || typeof j !== "string") return null;
   try {
     const p = j.split("."), h = JSON.parse(new TextDecoder().decode(b64(p[0]))), y = JSON.parse(new TextDecoder().decode(b64(p[1]))), sn = Date.now() / 1000;
     if (p.length !== 3 || h.alg !== "RS256" || y.aud !== PROJE || y.iss !== "https://securetoken.google.com/" + PROJE || !(y.exp > sn) || !(y.iat <= sn + 60) || !y.sub || typeof y.sub !== "string") return null;
@@ -54,6 +58,7 @@ export class Tablo extends DurableObject {
       CREATE TABLE IF NOT EXISTS skor (oyun TEXT NOT NULL, uid TEXT NOT NULL, puan INTEGER NOT NULL, sev TEXT NOT NULL, zaman INTEGER NOT NULL, PRIMARY KEY (oyun, uid));
       CREATE INDEX IF NOT EXISTS skorSira ON skor (oyun, puan, zaman);
       CREATE TABLE IF NOT EXISTS bilet (id TEXT PRIMARY KEY, oyun TEXT NOT NULL, tohum INTEGER NOT NULL, verildi INTEGER NOT NULL, basladi INTEGER);
+      CREATE TABLE IF NOT EXISTS mac (uid TEXT NOT NULL, rakip TEXT NOT NULL, gun INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (uid, rakip, gun));
       CREATE INDEX IF NOT EXISTS biletYas ON bilet (verildi);`);
   }
   tek(s, ...a) { return this.sql.exec(s, ...a).toArray()[0] || null; }
@@ -98,17 +103,35 @@ export class Tablo extends DurableObject {
     const z = Date.now(), b = typeof bilet === "string" && this.tek("SELECT tohum, verildi, basladi FROM bilet WHERE id=? AND oyun=?", bilet, oyun);
     if (!b || !b.basladi || z - b.verildi > BILET_GUN * 864e5) throw red("bilet", 409);
     this.sql.exec("DELETE FROM bilet WHERE id=?", bilet);        // her bilet bir kez kullanılır; hatalı kayıt da bileti yakar
-    let s; try { s = OYUNLAR[oyun].dogrula(b.tohum, String(sev), kayit && typeof kayit === "object" ? kayit : {}, { kelimeler, sorular }); } catch (e) { throw red("gecersiz", 422); }
+    let s; try { s = OYUNLAR[oyun].dogrula(b.tohum, String(sev), kayit && typeof kayit === "object" ? kayit : {}, { kelimeler, sorular, sudoku }); } catch (e) { throw red("gecersiz", 422); }
     if (!Number.isSafeInteger(s.puan) || s.puan < 0 || s.enAzMs > z - b.basladi + 2500) throw red("gecersiz", 422);
     const ters = OYUNLAR[oyun].ters, eski = this.sira(oyun, kim.uid), yeni = (ters || s.puan > 0) && (!eski || (ters ? s.puan < eski.puan : s.puan > eski.puan));
     if (yeni) this.sql.exec("INSERT INTO skor (oyun, uid, puan, sev, zaman) VALUES (?,?,?,?,?) ON CONFLICT(oyun, uid) DO UPDATE SET puan=excluded.puan, sev=excluded.sev, zaman=excluded.zaman", oyun, kim.uid, s.puan, String(sev), z);
     const y = this.sira(oyun, kim.uid), ilk = this.ilk(oyun, kim.uid);
     return { puan: s.puan, yeni, enIyi: y && y.puan, sira: y && y.sira, onceki: eski && eski.sira, ilk10: !!y && y.sira <= ILK, girdi: yeni && y.sira <= ILK && (!eski || eski.sira > ILK || y.sira < eski.sira), kalan: this.kalan(oyun, y && y.puan, y && y.sira, ilk), ilk };
   }
+  kisi(uid) { return this.tek("SELECT 1 FROM yasak WHERE uid=?", uid) ? null : this.tek("SELECT ad, av FROM kisi WHERE uid=?", uid); }
+  /* Yalancılar Kahvesi: puanlar toplanır. Anlaşmalı puan toplamayı sınırlamak için aynı rakiple günde 5, toplamda günde 25 maç sayılır */
+  macPuan(uid, puan, rakip) {
+    const o = "yalancilar-kahvesi", gun = Math.floor(Date.now() / 864e5); this.sql.exec("DELETE FROM mac WHERE gun < ?", gun);
+    if (!this.kisi(uid)) return { yazildi: false }; const say = r => (this.tek("SELECT n FROM mac WHERE uid=? AND rakip=? AND gun=?", uid, r, gun) || { n: 0 }).n, tekrar = rakip.every(r => say(r) >= 5);
+    for (const r of [...rakip, "*"]) this.sql.exec("INSERT INTO mac (uid, rakip, gun, n) VALUES (?,?,?,1) ON CONFLICT(uid, rakip, gun) DO UPDATE SET n = n + 1", uid, r, gun);
+    if (tekrar || say("*") > 25) return { yazildi: false, sinir: true }; const eski = this.sira(o, uid);
+    if (puan > 0) this.sql.exec("INSERT INTO skor (oyun, uid, puan, sev, zaman) VALUES (?,?,?,'',?) ON CONFLICT(oyun, uid) DO UPDATE SET puan = puan + excluded.puan, zaman = excluded.zaman", o, uid, puan, Date.now());
+    const y = this.sira(o, uid), ilk = this.ilk(o, uid); return { yazildi: puan > 0, toplam: y && y.puan, sira: y && y.sira, onceki: eski && eski.sira, kalan: this.kalan(o, y && y.puan, y && y.sira, ilk) };
+  }
   sil(g, kim) { if (!kim) throw red("giris", 401); this.sql.exec("DELETE FROM skor WHERE uid=?", kim.uid); this.sql.exec("DELETE FROM kisi WHERE uid=?", kim.uid); return { tamam: true }; }
   cikar({ ad }, kim) {
     if (!kim || !kim.yonetici) throw red("yetki", 403); const k = this.tek("SELECT uid FROM kisi WHERE anahtar=?", kucuk(String(ad || ""))); if (!k) throw red("yok", 404);
     this.sql.exec("INSERT OR IGNORE INTO yasak (uid, zaman) VALUES (?,?)", k.uid, Date.now()); this.sql.exec("DELETE FROM skor WHERE uid=?", k.uid); this.sql.exec("DELETE FROM kisi WHERE uid=?", k.uid); return { tamam: true };
+  }
+}
+
+const tabloN = env => env.TABLO.get(env.TABLO.idFromName("tablo"));
+export { Salon };
+export class Masa extends MasaTemel {
+  constructor(ctx, env) {
+    super(ctx, { ...env, kimdir: async j => { const k = await jetonCoz(j, env); if (!k) return null; const x = await tabloN(env).kisi(k.uid); return x ? { uid: k.uid, ...x } : null; }, puanYaz: (uid, puan, rakip) => tabloN(env).macPuan(uid, puan, rakip) });
   }
 }
 
@@ -120,6 +143,13 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { ...bas, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400" } });
     const ver = (v, d = 200) => new Response(JSON.stringify(v), { status: d, headers: bas });
     try {
+      const mk = u.pathname.match(/^\/masa\/([A-Z0-9]{5})$/);
+      if (mk && req.headers.get("Upgrade") === "websocket") return izin.includes(o) ? env.MASA.get(env.MASA.idFromName(mk[1])).fetch(req) : ver({ hata: "kaynak" }, 403);
+      if (req.method === "POST" && u.pathname === "/masa") {
+        if (!izin.includes(o)) return ver({ hata: "kaynak" }, 403); const g = await req.json().catch(() => ({})), tur = g && g.tur === "acik" ? "acik" : "ozel";
+        const s = await env.SALON.get(env.SALON.idFromName("salon")).bul(tur, req.headers.get("CF-Connecting-IP") || ""); if (!s) return ver({ hata: "yavas" }, 429);
+        if (s.yeni) await env.MASA.get(env.MASA.idFromName(s.kod)).ac(s.kod, tur); return ver({ kod: s.kod });
+      }
       const yol = YOLLAR[req.method + " " + u.pathname]; if (!yol) return ver({ hata: "yol" }, 404);
       let g = { oyun: u.searchParams.get("oyun") };
       if (req.method === "POST") {
