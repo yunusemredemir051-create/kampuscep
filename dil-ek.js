@@ -1451,10 +1451,85 @@ Yaz|Write|Binivîse|اكتب
 Sponsor ol|Become a sponsor|Bibe sponsor|كن راعيًا
 Hemen ara|Call now|Niha telefon bike|اتصل الآن
 Hesabın bu cihazda|Your account on this device|Hesabê te li ser vê cîhazê|حسابك على هذا الجهاز
+Ders programı|Timetable|Bernameya dersan|الجدول الدراسي
+Bugün ders yok|No classes today|Îro ders tune|لا دروس اليوم
+Bu gün ders yok|No classes on this day|Di vê rojê de ders tune|لا دروس في هذا اليوم
+Sıradaki ders|Next class|Dersa bê|الدرس التالي
+Şu an derste|In class now|Niha di dersê de|الدرس الحالي
+Bu, bugünün son dersi.|This is the last class today.|Ev dersa îro ya dawî ye.|هذا آخر درس اليوم.
+sonra başlıyor|until it starts|maye ku dest pê bike|حتى يبدأ
+sonra bitiyor|until it ends|maye ku biqede|حتى ينتهي
+Dersler bitti|Classes are over|Ders qediyan|انتهت الدروس
+yarın|tomorrow|sibê|غدًا
+Laboratuvar|Lab|Laboratuvar|مختبر
+Yarıyıl arası|Semester break|Navbera nîvsalê|عطلة منتصف العام
+Program henüz eklenmedi|Timetable not added yet|Bername hîn nehatiye zêdekirin|لم يُضف الجدول بعد
+Bu dönemin programı henüz eklenmedi|This semester's timetable has not been added yet|Bernameya vê demsalê hîn nehatiye zêdekirin|لم يُضف جدول هذا الفصل بعد
+Klinik staj dönemi|Clinical rotations|Dema stajê ya klînîkê|فترة التدريب السريري
+4–6. sınıfta staj rotasyonları olduğu için haftalık ders programı gösterilmiyor. Takvim ve sınav tarihleri aşağıda.|Years 4–6 follow clinical rotations, so there is no weekly timetable. The calendar and exam dates are below.|Di polên 4–6an de rotasyonên stajê hene, ji ber vê bernameya heftane nayê nîşandan. Salname û dîrokên azmûnan li jêr in.|السنوات 4–6 تدريب سريري، لذلك لا يُعرض جدول أسبوعي. التقويم ومواعيد الامتحانات في الأسفل.
+Ders programı yüklenemedi|Could not load the timetable|Bernameya dersan nehat barkirin|تعذّر تحميل الجدول
+Tekrar dene|Try again|Dîsa biceribîne|أعد المحاولة
+Serbest çalışma günü|Self-study day|Roja xebata serbest|يوم دراسة حرة
+Serbest çalışma|Self-study|Xebata serbest|دراسة حرة
+Bütün bölümler|All departments|Hemû beş|كل الأقسام
+Öğün değeri|Meal totals|Nirxa xwarinê|قيمة الوجبة
+GSB Elazığ 2026–2027 listesine göre|Based on the GSB Elazığ 2026–2027 list|Li gorî lîsteya GSB Elazığ 2026–2027|وفق قائمة GSB إيلازيغ 2026–2027
+Yanında|Served with|Pê re|مع الوجبة
+Ketçap|Ketchup|Ketçap|كاتشب
+Mayonez|Mayonnaise|Mayonez|مايونيز
+Her gün 10.30’a kadar|Every day until 10:30|Her roj heta 10.30|كل يوم حتى 10:30
+Menü yerine bu paketi alıp götürebilirsin.|You can take this pack instead of the menu.|Tu dikarî li şûna menuyê vê pakêtê bibî.|يمكنك أخذ هذه العبوة بدلًا من القائمة.
+İnternet bağlantın yok. Bağlanınca tekrar dene.|You are offline. Try again once you are connected.|Înterneta te tune. Dema girêdan hebe dîsa biceribîne.|لا يوجد اتصال بالإنترنت. أعد المحاولة عند الاتصال.
+Sunucuya ulaşılamadı, işlemin kaydedilmedi.|Could not reach the server, nothing was saved.|Nehat gihîştin pêşkêşkarê, tişt nehat tomarkirin.|تعذّر الوصول إلى الخادم ولم يُحفظ إجراؤك.
+5 yıldız üzerinden puanla|Rate out of 5 stars|Li ser 5 stêrkan binirxîne|قيّم من 5 نجوم
+Senin puanın|Your rating|Puana te|تقييمك
+Bugün özel gün görünümü açık. Seçtiğin tema yarın uygulanacak.|Today's special-day look is on. Your theme will apply tomorrow.|Îro xuyanga roja taybet vekirî ye. Temaya te dê sibê were sepandin.|مظهر اليوم الخاص مفعّل اليوم. ستُطبّق سمتك غدًا.
+Avatarın|Your avatar|Avatara te|صورتك الرمزية
+Henüz seçilmedi|Not chosen yet|Hîn nehatiye hilbijartin|لم تُختر بعد
+Değiştir|Change|Biguherîne|تغيير
+Avatar seç|Choose avatar|Avatarê hilbijêre|اختر صورة رمزية
+Avatarsız devam et|Continue without avatar|Bê avatar bidomîne|المتابعة بلا صورة
+Bu avatarı kullan|Use this avatar|Vî avatarî bi kar bîne|استخدم هذه الصورة
+Avatar grubu|Avatar group|Koma avataran|مجموعة الصور
+E-posta adresi kopyalandı|Email address copied|Navnîşana e-nameyê hat kopîkirin|نُسخ عنوان البريد
+Menüler|Menus|Menû|القوائم
+Profil ve bilgiler|Profile and data|Profîl û agahî|الملف والبيانات
+Bir hata mı gördün, bir önerin mi var? Yaz, gelen her mesajı okuyoruz.|Spotted a mistake or have a suggestion? Write to us, we read every message.|Te şaşiyek dît an pêşniyareke te heye? Binivîse, em her peyamê dixwînin.|لاحظت خطأ أو لديك اقتراح؟ اكتب لنا، نقرأ كل رسالة.
+E-posta adresimiz|Our email|E-nameya me|بريدنا الإلكتروني
+Hangi sayfada olduğunu yazman ve ekran görüntüsü eklemen yeterli.|Just tell us which page it is on and add a screenshot.|Bes e ku tu rûpelê binivîsî û wêneyê ekranê lê zêde bikî.|يكفي أن تذكر الصفحة وترفق لقطة شاشة.
+Görmek istediğin özellik ya da iyileştirme fikrini paylaş.|Share a feature you would like or an idea for improvement.|Taybetmendiyek an ramaneke baştirkirinê parve bike.|شاركنا ميزة ترغب بها أو فكرة للتحسين.
+Ders notu paylaş|Share lecture notes|Nîşeyên dersê parve bike|شارك ملاحظات درس
+Sitede olmayan bir dersin notunu gönder.|Send notes for a course we don't have yet.|Nîşeyên derseke ku li malperê tune bişîne.|أرسل ملاحظات مادة غير موجودة في الموقع.
+İşletmeni öğrencilere tanıt.|Introduce your business to students.|Karsaziya xwe bi xwendekaran bide nasîn.|عرّف الطلاب بعملك.
+Yorum ya da ilanınla ilgili silme ve düzeltme isteği.|Requests to delete or correct your comment or ride post.|Daxwaza jêbirin an rastkirina şîrove yan îlana te.|طلب حذف أو تصحيح تعليقك أو إعلانك.
+Uygunsuz bir yorumu altındaki “Bildir” düğmesiyle iletebilirsin. KampüsCepte, Fırat Üniversitesi'nin veya KYK'nın resmî sitesi değildir.|You can flag an inappropriate comment with the “Report” button under it. KampüsCepte is not an official site of Fırat University or KYK.|Tu dikarî şîroveyeke neguncav bi bişkoka “Ragihîne” ya li binê wê ragihînî. KampüsCepte ne malpera fermî ya Zanîngeha Firatê an KYK ye.|يمكنك الإبلاغ عن تعليق غير لائق بزر «إبلاغ» أسفله. KampüsCepte ليس موقعًا رسميًا لجامعة الفرات أو KYK.
+Bilgi sayfaları|Information pages|Rûpelên agahiyê|صفحات المعلومات
+Kampüs hayatını tek yerde topluyoruz|Campus life, all in one place|Em jiyana kampusê li yek cihî dicivînin|نجمع الحياة الجامعية في مكان واحد
+Kopyalanamadı, adrese basılı tutup kopyalayabilirsin|Could not copy, press and hold the address to copy it|Nehat kopîkirin, navnîşanê dirêj bitikîne û kopî bike|تعذّر النسخ، اضغط مطولًا على العنوان لنسخه
+Aramana uyan sonuç yok|Nothing matches your search|Tiştek li gorî lêgerîna te tune|لا نتائج مطابقة لبحثك
+Tekrar edilecek konular|Topics to review|Mijarên ku divê bên dubarekirin|مواضيع للمراجعة
+Yanlış yaptığın soruların konuları. Birine dokununca sorusu ve çözümü açılır.|Topics of the questions you got wrong. Tap one to open its question and solution.|Mijarên pirsên ku te şaş kirine. Li yekê bitikîne, pirs û çareserî vedibe.|مواضيع الأسئلة التي أخطأت فيها. المس أحدها لفتح السؤال وحلّه.
+Bu, başka bir sorunun cevabı|This is the answer to another question|Ev bersiva pirseke din e|هذه إجابة سؤال آخر
+Doğru cevap verdin|Correct|Te rast bersiv da|إجابة صحيحة
+Cevabın yanlış|Wrong answer|Bersiva te şaş e|إجابتك خاطئة
+Boş bıraktın|Left blank|Te vala hişt|تركتها فارغة
+Nedeni|Why|Sedem|السبب
+Cevap gösterildi|Answer shown|Bersiv hat nîşandan|عُرضت الإجابة
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
   kaliplar: [
+    ["{n} sa {m} dk", "{n} h {m} min", "{n} st {m} deq", "{n} س {m} د"],
+    ["{n} sa", "{n} h", "{n} st", "{n} س"],
+    ["{n} sa {m} dk boş", "{n} h {m} min free", "{n} st {m} deq vala", "فراغ {n} س {m} د"],
+    ["{n} sa boş", "{n} h free", "{n} st vala", "فراغ {n} س"],
+    ["{n} dk boş", "{n} min free", "{n} deq vala", "فراغ {n} دقيقة"],
+    ["Şube {n}", "Section {n}", "Şax {n}", "الشعبة {n}"],
+    ["{b} grubu", "Group {b}", "Koma {b}", "مجموعة {b}"],
+    ["{n}. öğretim", "Session {n}", "Perwerdeya {n}.", "الدوام {n}"],
+    ["{n}. sınıf dersleri", "Year {n} courses", "Dersên pola {n}", "مواد السنة {n}"],
+    ["{n} yıldız verdin", "You gave {n} stars", "Te {n} stêrk dan", "منحت {n} نجوم"],
+    ["{n} kişi bu menüye baktı", "{n} people viewed this menu", "{n} kes li vê menuyê nihêrîn", "شاهد {n} شخصًا هذه القائمة"],
     ["{b} tarihine kadar sürüyor, başarılar", "Until {b}, good luck", "Heta {b} didome, serkeftin", "حتى {b}، بالتوفيق"],
     ["{b} tarihinde başlıyor ({n} gün)", "Starts {b} ({n} days)", "{b} dest pê dike ({n} roj)", "يبدأ {b} (بعد {n} يومًا)"],
     ["Bugün · {a}", "Today · {a}", "Îro · {a}", "اليوم · {a}"],
