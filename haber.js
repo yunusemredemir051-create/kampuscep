@@ -129,7 +129,7 @@
     var baslik = ara ? "Arama: “" + esc(ara) + "”" : esc(katAd || "Haberler");
     var h = '<div class="hb-bolum-b" style="margin-top:28px"><h1 style="font:800 13px var(--hb-sans);letter-spacing:.12em;text-transform:uppercase;margin:0">' + baslik + "</h1></div>";
     if (!liste.length) {
-      h += '<div class="hb-bos"><b>' + (ara ? "Sonuç bulunamadı" : "Bu kategoride henüz haber yok") + "</b><p>" + (ara ? "Farklı bir kelimeyle aramayı dene." : "Yeni haberler eklendikçe burada görünecek.") + '</p><button type="button" onclick="location.href=\'/yunusemredemir051-create/kampuscep/onizleme-97/haberler/\'">Tüm haberlere dön</button></div>';
+      h += '<div class="hb-bos"><img src="/yunusemredemir051-create/kampuscep/onizleme-97/gorseller/bos-ekran.webp" alt="" style="display:block;width:180px;height:auto;margin:0 auto 14px"><b>' + (ara ? "Sonuç bulunamadı" : "Bu kategoride henüz haber yok") + "</b><p>" + (ara ? "Farklı bir kelimeyle aramayı dene." : "Yeni haberler eklendikçe burada görünecek.") + '</p><button type="button" onclick="location.href=\'/yunusemredemir051-create/kampuscep/onizleme-97/haberler/\'">Tüm haberlere dön</button></div>';
     } else {
       h += '<p class="hb-sonuc-bilgi">' + liste.length + " haber</p>" + '<section class="hb-akis" style="padding-top:0">' + liste.map(satir).join("") + "</section>";
     }

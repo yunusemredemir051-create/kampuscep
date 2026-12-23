@@ -1,0 +1,77 @@
+/* Yayından önce çeviri kontrolü.  Çalıştır:  node testler/ceviri.test.mjs   (dil seç: … en,ar)
+   1) Sözlük: her satırda 4 dil dolu mu, aynı satır iki kez yazılmış mı?
+   2) Sayfalar: her dilde 390 px açılır; Türkçe kalan metin, yatay taşma ve sayfa hatası aranır.
+   Sorun varsa listeler ve 1 koduyla çıkar. Gerekli: npm i playwright (depoya eklenmez). */
+import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { createRequire } from "node:module";
+const kok = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+let hata = 0; const yaz = (...a) => { hata++; console.log("✗", ...a); };
+
+/* 1) sözlük */
+const w = {}; new Function("window", fs.readFileSync(kok + "/dil-ek.js", "utf8"))(w);
+const gor = new Set();
+w.KC_DIL_EK.satirlar.split("\n").filter(Boolean).forEach((l) => {
+  const r = l.split("|");
+  if (r.length !== 4 || r.some((x) => !x.trim())) yaz("Eksik dil:", l.slice(0, 90));
+  if (gor.has(r[0])) yaz("İki kez yazılmış:", r[0]); gor.add(r[0]);
+});
+w.KC_DIL_EK.kaliplar.forEach((r) => { if (r.length !== 4) yaz("Eksik kalıp:", r[0]); });
+
+/* 2) sayfalar */
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
+const tur = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", webp: "image/webp", png: "image/png", jpg: "image/jpeg" };
+const sunucu = http.createServer((q, c) => {
+  let y = decodeURIComponent(q.url.split("?")[0]); if (y.endsWith("/")) y += "index.html";
+  const d = path.join(kok, y); if (!d.startsWith(kok) || !fs.existsSync(d) || fs.statSync(d).isDirectory()) { c.writeHead(404); return c.end(); }
+  c.writeHead(200, { "content-type": tur[d.split(".").pop()] || "application/octet-stream" }); fs.createReadStream(d).pipe(c);
+}).listen(0);
+const U = "http://localhost:" + sunucu.address().port + "/";
+
+/* ders içeriği, kişi ve yer adları çevrilmez */
+const ICERIK = "[data-ceviri-yok],[translate=no],[data-yalniz-tr],.kc-ders b,.kc-ders small,.u2 h3,.ck-ad,.ck-alt,.ck-kart h3,.kod,pre,code,.nt-konu,.soru-metin,.sik,.tu-aciklama,.hb-gundem a";
+const AYNI = /^(KampüsCepte|KYK|kcal|Protein|Pomodoro|Avatar|Zeybek|Pilot|Final|English.*|Kurdî|YBS|Mini Terminal|Brownie|Baklava|Tulumba|Ayran|Lahmacun|Labne|Mücver|Menemen|Şekerpare|Kadayıf|PDF|Google|WhatsApp|Torku.*|Lavi.*|[ABCDF]{2}|.*spor|.*FK|Galatasaray|Fenerbahçe|Beşiktaş|Ahmet Kabaklı|Fethi Sekin|Sare Ana|İzzetpaşa|Harput|Ömer Bilginoğlu|Elazığ Fırat|Elazığ|~?[\d.,]+ ?(km|kg|g|ml)|\S+@\S+|(Prof|Doç|Dr|Öğr|Arş)\..*|\d+\. haber: .*|Rahmi Doğanay|.*(Sokak|Sk\.|Cad).*)$/;
+const adim = [
+  ["Ana sayfa", "index.html"],
+  ["Yurtlar", "index.html#yurtlar", () => { yurtAc("ahmet-kabakli"); }, () => aylikMenuAc("ahmet-kabakli", "kahvalti")],
+  ["Gelecek menü (akşam)", "index.html#yurtlar", () => { yurtAc("harput"); }, () => aylikMenuAc("harput", "aksam")],
+  ["Üniversite Evi haftası", "index.html", () => uniEviHaftaAc()],
+  ["Notlar", "index.html#notlar"], ["Takvim", "index.html#takvim", () => document.querySelector("[data-gecmis]")?.click()],
+  ...["ortalama", "final", "devam", "sayac", "pomodoro"].map((a) => ["Araç: " + a, "index.html#araclar", new Function(`KC_ARACLAR.ac("${a}")`)]),
+  ["Ayarlar", "index.html#ayarlar"], ...["bolum", "sinif", "yurt"].map((a) => ["Seçim: " + a, "index.html#ayarlar", new Function(`document.getElementById("ay-${a}").click()`)]),
+  ["Yol Arkadaşı", "yol-arkadasi/"], ["Ders: ortak", "ders.html?d=ortak/inkilap-tarihi-1"], ["Ders: YBS", "ders.html?d=ybs/2/istatistik"], ["Ders: çıkmış", "ders.html?d=ortak/turk-dili-1"],
+  ["Test", "ders.html?d=ybs/2/istatistik", () => [...document.querySelectorAll(".u2-butonlar .btn")][0]?.click()],
+  ["Sınav Koçum", "koc.html"], ["Mağaza", "magaza.html"], ["Yurt sayfası", "ahmet-kabakli/"], ["Haberler", "haberler/"], ["Rehber", "rehber/"],
+  ["İletişim", "iletisim.html"], ["Hakkımızda", "hakkimizda.html"], ["Gizlilik", "gizlilik.html"], ["Koşullar", "kullanim-kosullari.html"], ["404", "404.html"]
+];
+const diller = (process.argv[2] || "en,ku,ar").split(",");
+const oku = (ICERIK) => {
+  const o = new Set(), ek = (x, e) => { x = (x || "").trim().replace(/\s+/g, " "); if (/[a-zçğıöşü]{2}/i.test(x) && !e.closest(ICERIK) && !/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(e.tagName)) o.add(x); };
+  const g = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = g.nextNode())) ek(n.nodeValue, n.parentElement);
+  document.querySelectorAll("[placeholder],[aria-label],[title]").forEach((e) => ["placeholder", "aria-label", "title"].forEach((a) => ek(e.getAttribute(a), e)));
+  return { m: [...o].filter((x) => document.documentElement.lang === "tr" || !window.DIL?.bilir(x)), t: document.documentElement.scrollWidth - innerWidth };
+};
+const b = await chromium.launch();
+const ac = async (dil, [ad, yol, ...is]) => {
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }), p = await c.newPage(); const h = [];
+  p.on("pageerror", (e) => h.push(e.message));
+  await p.route((u) => !u.href.startsWith(U), (r) => r.abort());
+  await p.addInitScript((d) => { try { localStorage.setItem("kc-dil", d); localStorage.setItem("kc-birim", "Yönetim Bilişim Sistemleri"); localStorage.setItem("kc-sinif", "2"); localStorage.setItem("kc-cerez", "1"); } catch (e) {} }, dil);
+  await p.goto(U + yol, { waitUntil: "domcontentloaded" }); await p.waitForTimeout(900);
+  await p.waitForTimeout(150); for (const f of is) { await p.evaluate(f); await p.waitForTimeout(350); }
+  const r = await p.evaluate(oku, ICERIK); r.h = h;
+  if (process.env.RESIM) await p.screenshot({ path: `${process.env.RESIM}/${dil}-${ad.replace(/[^\wçğıöşü]+/gi, "_")}.png` });
+  await c.close(); return r;
+};
+const TR = {}; for (const a of adim) TR[a[0]] = new Set((await ac("tr", a)).m);
+for (const dil of diller) {
+  const kalan = new Map(); let once = hata;
+  for (const a of adim) {
+    const r = await ac(dil, a);
+    r.m.filter((x) => TR[a[0]].has(x) && !AYNI.test(x)).forEach((x) => { if (!kalan.has(x)) kalan.set(x, a[0]); });
+    if (r.t > 1) yaz(dil, a[0], "yatay taşma", r.t + "px");
+    r.h.filter((x) => !/firebase|Failed to fetch/i.test(x)).forEach((x) => yaz(dil, a[0], "hata:", x));
+  }
+  kalan.forEach((s, x) => yaz(dil, "çevrilmemiş (" + s + "):", x.slice(0, 160)));
+  console.log(dil + ":", hata === once ? "temiz, " + adim.length + " ekran" : hata - once + " sorun");
+}
+await b.close(); sunucu.close(); process.exit(hata ? 1 : 0);

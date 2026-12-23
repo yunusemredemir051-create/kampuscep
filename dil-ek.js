@@ -1,0 +1,1474 @@
+/* KampüsCepte – ek sözlük (dil.js'in devamı).
+   Yalnızca Türkçe dışında bir dil seçiliyken yüklenir; Türkçe kullanan kimse bu dosyayı indirmez.
+   Yeni metin eklerken DÖRT dili birlikte yaz:  Türkçe|English|Kurdî|العربية
+   Aynı Türkçe sözcüğün yere göre anlamı değişiyorsa: "Açık@ses" gibi yaz ve HTML'de üst öğeye data-baglam="ses" koy.
+   Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
+window.KC_DIL_EK = {
+  satirlar: `
+Peynirli omlet|Cheese omelette|Omleta bi penîr|أومليت بالجبن
+Sade omlet|Plain omelette|Omleta sade|أومليت سادة
+Kaşarlı omlet|Omelette with kashar cheese|Omleta bi qaşer|أومليت بجبن القشقوان
+Sucuklu omlet|Omelette with sucuk|Omleta bi sucûk|أومليت بالسجق
+Sucuklu yumurta|Eggs with sucuk|Hêk bi sucûk|بيض بالسجق
+Haşlanmış yumurta|Boiled egg|Hêka kelandî|بيض مسلوق
+Menemen|Menemen (eggs with tomato and pepper)|Menemen|مينيمين (بيض بالطماطم والفلفل)
+Patates kızartma|French fries|Patatesên sorkirî|بطاطس مقلية
+patates kızartması|French fries|patatesên sorkirî|بطاطس مقلية
+Patates salatası|Potato salad|Seleteya patatesan|سلطة بطاطس
+Patates kavurma|Sautéed potatoes|Patatesên qelandî|بطاطس مقلّبة
+Patates kavurması|Sautéed potatoes|Patatesên qelandî|بطاطس مقلّبة
+Haşlanmış patates|Boiled potatoes|Patatesên kelandî|بطاطس مسلوقة
+Karışık kızartma|Mixed fried vegetables|Sebzeyên sorkirî yên tevlihev|خضار مقلية مشكّلة
+Karışık pizza|Mixed pizza|Pîzaya tevlihev|بيتزا مشكّلة
+Sosis kızartma|Fried sausage|Sosîsa sorkirî|نقانق مقلية
+Salçalı sosis|Sausage in tomato sauce|Sosîs bi sosa firingî|نقانق بصلصة الطماطم
+Pişi|Pişi (fried dough)|Pişî (nanê sorkirî)|بيشي (عجين مقلي)
+Simit|Simit (sesame bread ring)|Simît|سميت (كعك بالسمسم)
+Sade poğaça|Plain poğaça pastry|Poxaçeya sade|بوغاتشا سادة
+Dere otlu poğaça|Dill poğaça pastry|Poxaçeya bi şiwît|بوغاتشا بالشبت
+Zeytinli / peynirli açma|Açma bun with olives or cheese|Açmaya bi zeytûn an penîr|أتشما بالزيتون أو بالجبن
+Peynirli börek|Cheese börek|Borega bi penîr|بوريك بالجبن
+Ispanaklı börek|Spinach börek|Borega bi spînaxê|بوريك بالسبانخ
+Peynirli / ıspanaklı börek|Cheese or spinach börek|Borega bi penîr an spînaxê|بوريك بالجبن أو السبانخ
+Patatesli börek|Potato börek|Borega bi patates|بوريك بالبطاطس
+Milföy börek|Puff pastry börek|Borega milfoy|بوريك بعجينة الميلفاي
+Beyaz peynir|White cheese|Penîrê spî|جبن أبيض
+Kaşar peynir|Kashar cheese|Penîrê qaşer|جبن قشقوان
+Krem peynir|Cream cheese|Penîrê krem|جبن كريمي
+Labne|Labneh|Lebne|لبنة
+Labne peynir|Labneh cheese|Penîrê lebne|جبن لبنة
+Siyah / yeşil zeytin|Black or green olives|Zeytûna reş an kesk|زيتون أسود أو أخضر
+Bal|Honey|Hingiv|عسل
+Tereyağı|Butter|Rûnê nivîşk|زبدة
+Reçel|Jam|Rîçal|مربى
+Helva|Halva|Helaw|حلاوة
+Tahin helva|Tahini halva|Helawa tehînê|حلاوة طحينية
+Sürülebilir çikolata|Chocolate spread|Çîkolata nermik|شوكولاتة قابلة للدهن
+Domates-salatalık|Tomato and cucumber|Firingî û xiyar|طماطم وخيار
+Mevsim sebzeleri söğüş|Sliced seasonal vegetables|Sebzeyên demsalê yên hûrkirî|خضار موسمية مقطعة
+Çay|Tea|Çay|شاي
+Ayran|Ayran (yoghurt drink)|Dew|عيران
+Ayran veya meyve suyu|Ayran or fruit juice|Dew an ava fêkiyan|عيران أو عصير فواكه
+Meyve suyu|Fruit juice|Ava fêkiyan|عصير فواكه
+Kek|Cake|Kek|كيك
+Sade kek|Plain cake|Keka sade|كيك سادة
+Çikolatalı kek|Chocolate cake|Keka bi çîkolata|كيك بالشوكولاتة
+Mozaik kek|Mosaic cake|Keka mozaîk|كيك الموزاييك
+Islak kek|Moist chocolate cake|Keka şil|كيك مبلل بالشوكولاتة
+Meyveli kek|Fruit cake|Keka bi fêkî|كيك بالفواكه
+Sandviç|Sandwich|Sandwîç|ساندويتش
+Al götür kahvaltı|Take-away breakfast|Taştêya birin û biçe|إفطار جاهز للأخذ
+Peynirli, sebzeli|With cheese and vegetables|Bi penîr û sebze|بالجبن والخضار
+Peynirli|With cheese|Bi penîr|بالجبن
+Mercimek çorbası|Lentil soup|Şorbeya nîskan|شوربة عدس
+Mercimek çorba|Lentil soup|Şorbeya nîskan|شوربة عدس
+Ezogelin çorbası|Ezogelin soup (lentil and bulgur)|Şorbeya Ezogelîn|شوربة إزوغلين (عدس وبرغل)
+Sebze çorbası|Vegetable soup|Şorbeya sebzeyan|شوربة خضار
+Terbiyeli sebze çorbası|Creamy vegetable soup|Şorbeya sebzeyan a bi terbiye|شوربة خضار متبّلة
+Yayla çorbası|Yoghurt soup with rice|Şorbeya mêst|شوربة اللبن بالأرز
+Şehriye çorbası|Noodle soup|Şorbeya şehriyeyê|شوربة شعيرية
+Domates çorbası|Tomato soup|Şorbeya firingiyan|شوربة طماطم
+Tarhana çorbası|Tarhana soup|Şorbeya tarxaneyê|شوربة ترهانة
+Ayran aşı çorbası|Cold yoghurt and wheat soup|Şorbeya mehîrê|شوربة اللبن بالقمح
+Dövme çorbası|Pounded wheat soup|Şorbeya dan|شوربة القمح المدقوق
+Döğme çorbası|Pounded wheat soup|Şorbeya dan|شوربة القمح المدقوق
+Düğün çorbası|Wedding soup (with meat)|Şorbeya dawetê|شوربة العرس باللحم
+Tutmaç çorbası|Tutmaç soup (noodles and yoghurt)|Şorbeya tutmacê|شوربة توتماتش بالعجين واللبن
+Mısır çorbası|Corn soup|Şorbeya garisê şamî|شوربة ذرة
+Süzme çorbası|Strained lentil soup|Şorbeya nîskan a parzûnkirî|شوربة عدس مصفّاة
+Harput çorbası|Harput soup|Şorbeya Xarpêtê|شوربة خربوط
+Toyga çorbası|Toyga soup (yoghurt and wheat)|Şorbeya toygayê|شوربة تويغا باللبن والقمح
+Tavuk suyu çorbası|Chicken broth soup|Şorbeya ava mirîşkê|شوربة دجاج
+Hamburger köfte|Hamburger patties|Kifteya hamburgerê|كفتة همبرغر
+patates|potatoes|patates|بطاطس
+Tavuk burger|Chicken burger|Burgera mirîşkê|برغر دجاج
+Taze fasulye|Green beans|Fasûlyeya teze|فاصولياء خضراء
+Etli taze fasulye|Green beans with meat|Fasûlyeya teze ya bi goşt|فاصولياء خضراء باللحم
+Fırında sebzeli tavuk ızgara|Oven-grilled chicken with vegetables|Mirîşka firinê ya bi sebze|دجاج مشوي بالفرن مع الخضار
+Mevsim türlü|Seasonal vegetable stew|Tirşika sebzeyên demsalê|يخنة خضار موسمية
+Etli dolma|Stuffed vegetables with meat|Dolmeya bi goşt|دولمة باللحم
+Dolma|Dolma (stuffed vegetables)|Dolme|دولمة
+Biber dolması|Stuffed peppers|Dolmeya îsotan|فلفل محشي
+Etsiz kuru fasulye|White beans without meat|Fasûlyeya hişk a bê goşt|فاصولياء بيضاء بدون لحم
+Etli kuru fasulye|White beans with meat|Fasûlyeya hişk a bi goşt|فاصولياء بيضاء باللحم
+Mevsim soslu karışık kızartma|Mixed fried vegetables with sauce|Sebzeyên sorkirî yên bi sos|خضار مقلية بالصلصة
+Soslu karışık kızartma|Mixed fried vegetables with sauce|Sebzeyên sorkirî yên bi sos|خضار مقلية بالصلصة
+Tavuk çöp şiş|Chicken skewers|Şîşa mirîşkê|أسياخ دجاج
+Patlıcan musakka|Aubergine moussaka|Musaqeya bacanreşan|مسقعة باذنجان
+Karışık musakka|Mixed vegetable moussaka|Musaqeya tevlihev|مسقعة مشكّلة
+Patlıcan oturtma|Aubergine with minced meat|Bacanreş bi goştê hûrkirî|باذنجان باللحم المفروم
+Nugget|Chicken nuggets|Nugeta mirîşkê|ناغتس دجاج
+Yoğurtlu kabak|Courgette with yoghurt|Kundir bi mast|كوسا باللبن
+Yoğurtlu karnabahar|Cauliflower with yoghurt|Gulkelem bi mast|قرنبيط باللبن
+Şinitzel|Schnitzel|Şnîtzel|شنيتسل
+Rosto köfte|Roast meatballs|Kifteya rosto|كفتة روستو
+Sulu patates|Potato stew|Tirşika patatesan|يخنة بطاطس
+Etli patates|Potato stew with meat|Patates bi goşt|بطاطس باللحم
+Patlıcan parmak kebabı|Aubergine finger kebab|Kebaba bacanreşan|كباب الباذنجان
+Kuşbaşılı patlıcan kebap|Aubergine kebab with diced meat|Kebaba bacanreşan a bi goşt|كباب الباذنجان بقطع اللحم
+Kuşbaşılı patlıcan kebabı|Aubergine kebab with diced meat|Kebaba bacanreşan a bi goşt|كباب الباذنجان بقطع اللحم
+Salçalı mantı|Mantı in tomato sauce|Mantiya bi sosa firingî|مانتي بصلصة الطماطم
+Yoğurtlu mantı|Mantı with yoghurt|Mantiya bi mast|مانتي باللبن
+Etli nohutlu mantı|Mantı with meat and chickpeas|Mantiya bi goşt û nok|مانتي باللحم والحمص
+Etli yoğurtlu mantı|Mantı with meat and yoghurt|Mantiya bi goşt û mast|مانتي باللحم واللبن
+Tavuk baget kızartma|Fried chicken drumsticks|Çîpên mirîşkê yên sorkirî|أفخاذ دجاج مقلية
+Fırın tavuk baget|Baked chicken drumsticks|Çîpên mirîşkê yên firinê|أفخاذ دجاج بالفرن
+Tavuk döner|Chicken döner|Donera mirîşkê|شاورما دجاج
+Karışık sebze graten|Mixed vegetable gratin|Gratena sebzeyan|غراتان خضار مشكّل
+Sebze graten|Vegetable gratin|Gratena sebzeyan|غراتان خضار
+Tavuk kavurma|Sautéed chicken|Mirîşka qelandî|دجاج مقلّب
+Et kavurma|Sautéed beef|Goştê qelandî|لحم مقلّب
+Kavurma|Sautéed meat|Qelî|لحم مقلّب
+Et haşlama|Boiled beef stew|Goştê kelandî|لحم مسلوق
+Tavuk haşlama|Boiled chicken stew|Mirîşka kelandî|دجاج مسلوق
+Bezelye yemeği|Pea stew|Xwarina polikeyan|يخنة بازلاء
+Etli bezelye|Peas with meat|Polike bi goşt|بازلاء باللحم
+Tavuk tantuni|Chicken tantuni|Tantûniya mirîşkê|تانتوني دجاج
+Mücver|Courgette fritters|Mucwer|مجوّر (فطائر الكوسا)
+Kıymalı ıspanak|Spinach with minced meat|Spînax bi goştê hûrkirî|سبانخ باللحم المفروم
+Kıymalı karnabahar|Cauliflower with minced meat|Gulkelem bi goştê hûrkirî|قرنبيط باللحم المفروم
+Kıymalı pırasa|Leeks with minced meat|Pirase bi goştê hûrkirî|كراث باللحم المفروم
+Pırasa|Leeks|Pirase|كراث
+Ispanak yemeği|Spinach stew|Xwarina spînaxê|يخنة سبانخ
+Ispanak kavurma|Sautéed spinach|Spînaxa qelandî|سبانخ مقلّبة
+Ekmek arası köfte|Meatball sandwich|Kifte di nav nên de|ساندويتش كفتة
+Tavuk sote|Chicken sauté|Soteya mirîşkê|دجاج سوتيه
+Orman kebabı|Forest kebab (meat and vegetable stew)|Kebaba daristanê|كباب الغابة (لحم مع خضار)
+Orman kebap|Forest kebab (meat and vegetable stew)|Kebaba daristanê|كباب الغابة (لحم مع خضار)
+Çiftlik kebabı|Farm kebab (meat and vegetables)|Kebaba çîftlikê|كباب المزرعة (لحم مع خضار)
+Tas kebabı|Tas kebab (beef stew)|Tas kebab|طاس كباب
+İmam bayıldı|Stuffed aubergine in olive oil|Îmam bayildi|إمام بايلدي (باذنجان محشي)
+Karnıyarık|Aubergine stuffed with minced meat|Karniyarik|كارني يارك (باذنجان باللحم)
+Tavuk fajita|Chicken fajitas|Fajîtaya mirîşkê|فاهيتا دجاج
+Kilis tava|Kilis-style minced meat|Tava Kilîsê|طاوة كلس
+Antep tava|Antep-style meat with aubergine|Tava Entabê|طاوة عنتاب
+Ankara tava|Ankara-style meat with orzo|Tava Enqereyê|طاوة أنقرة
+Arap tava|Arap tava (meat and vegetables)|Tava ereban|طاوة عربية
+Çiftlik köfte|Farm-style meatballs|Kifteya çîftlikê|كفتة المزرعة
+Kuru köfte|Fried meatballs|Kifteya hişk|كفتة مقلية
+Misket köfte|Small round meatballs|Kifteya gulokî|كرات كفتة
+İzmir köfte|İzmir meatballs in tomato sauce|Kifteya Îzmîrê|كفتة إزمير
+Terbiyeli köfte|Meatballs in lemon sauce|Kifteya bi terbiye|كفتة بصلصة الليمون
+Tebiyeli köfte|Meatballs in lemon sauce|Kifteya bi terbiye|كفتة بصلصة الليمون
+Fırında Diana köfte|Baked Diana meatballs|Kifteya Diana ya firinê|كفتة ديانا بالفرن
+Mercimek köfte|Lentil patties|Kifteya nîskan|كفتة عدس
+Fırında tavuk biftek|Baked chicken steak|Bîfteka mirîşkê ya firinê|ستيك دجاج بالفرن
+Fırında tavuk|Baked chicken|Mirîşka firinê|دجاج بالفرن
+Soslu fırında tavuk|Baked chicken with sauce|Mirîşka firinê ya bi sos|دجاج بالفرن مع صلصة
+Fırında tavuk pirzola|Baked chicken chops|Pîrzoleya mirîşkê ya firinê|ريش دجاج بالفرن
+Fırın tavuk pirzola|Baked chicken chops|Pîrzoleya mirîşkê ya firinê|ريش دجاج بالفرن
+Çıtır tavuk|Crispy chicken|Mirîşka qirpok|دجاج مقرمش
+Güveç|Clay pot stew|Guveç|طاجن
+Külbastı|Grilled cutlets|Kulbasti|لحم مشوي على الشواية
+İstavrit (balık)|Horse mackerel (fish)|Îstavrît (masî)|سمك الإسقمري
+Somon (balık)|Salmon (fish)|Somon (masî)|سمك السلمون
+Balık|Fish|Masî|سمك
+Fırında somon|Baked salmon|Somona firinê|سلمون بالفرن
+Somon kızartma|Fried salmon|Somona sorkirî|سلمون مقلي
+Etli nohut|Chickpeas with meat|Nok bi goşt|حمص باللحم
+Fasulye pilaki|White beans in olive oil|Fasûlye pîlakî|فاصولياء بزيت الزيتون
+Zeytinyağlı barbunya|Borlotti beans in olive oil|Barbûnyeya bi zeyta zeytûnê|فاصولياء حمراء بزيت الزيتون
+Pirinç pilavı|Rice pilaf|Pîlava birincê|أرز
+Sade pirinç pilavı|Plain rice pilaf|Pîlava birincê ya sade|أرز أبيض
+Nohutlu pirinç pilavı|Rice pilaf with chickpeas|Pîlava birincê ya bi nok|أرز بالحمص
+Şehriyeli pirinç pilavı|Rice pilaf with vermicelli|Pîlava birincê ya bi şehriye|أرز بالشعيرية
+Garnitürlü pirinç pilavı|Rice pilaf with vegetables|Pîlava birincê ya bi garnîtur|أرز بالخضار
+Gökkuşağı pirinç pilavı|Rainbow rice pilaf|Pîlava keskesorê|أرز ملوّن بالخضار
+Bulgur pilavı|Bulgur pilaf|Pîlava savarê|برغل
+Sade bulgur pilavı|Plain bulgur pilaf|Pîlava savarê ya sade|برغل سادة
+Sebzeli bulgur pilavı|Bulgur pilaf with vegetables|Pîlava savarê ya bi sebze|برغل بالخضار
+Şehriyeli bulgur pilavı|Bulgur pilaf with vermicelli|Pîlava savarê ya bi şehriye|برغل بالشعيرية
+Erişte pilavı|Noodle pilaf|Pîlava riştikê|رشتة (معكرونة منزلية)
+Sebzeli şehriye pilavı|Orzo pilaf with vegetables|Pîlava şehriyeyê ya bi sebze|شعيرية بالخضار
+Makarna|Pasta|Meqerne|معكرونة
+Soslu makarna|Pasta with sauce|Meqerneya bi sos|معكرونة بالصلصة
+Peynirli makarna|Cheese pasta|Meqerneya bi penîr|معكرونة بالجبن
+Fırın makarna|Baked pasta|Meqerneya firinê|معكرونة بالفرن
+Makarna salatası|Pasta salad|Seleteya meqerneyê|سلطة معكرونة
+Karışık salata|Mixed salad|Seleteya tevlihev|سلطة مشكّلة
+Mevsim salata|Seasonal salad|Seleteya demsalê|سلطة موسمية
+Çoban salata|Shepherd's salad|Seleteya şivanan|سلطة الراعي
+Havuç tarator|Carrot and yoghurt salad|Tarratora gêzeran|جزر باللبن والثوم
+Haydari|Haydari (thick yoghurt dip)|Heyderî|حيدري (لبن بالثوم والنعناع)
+Cacık|Cacık (yoghurt with cucumber)|Cacix|جاجيك (لبن بالخيار)
+Ezme|Spicy tomato dip|Ezme|سلطة إزمه الحارّة
+Yoğurt|Yoghurt|Mast|لبن زبادي
+Turşu|Pickles|Tirşî|مخلل
+Kısır|Kısır (bulgur salad)|Kisir|كيسير (سلطة برغل)
+Pembe sultan|Beetroot with yoghurt|Pembe sultan (silka sor bi mast)|شمندر باللبن
+Lahmacun|Lahmacun|Lehmecûn|لحم بعجين
+Tulumba|Tulumba (syrup pastry)|Tulumbe|بلح الشام
+Tulumba tatlısı|Tulumba (syrup pastry)|Tulumbe|بلح الشام
+Şekerpare|Şekerpare (syrup biscuits)|Şekerpare|شكربارة
+Sütlaç|Rice pudding|Şîrbirinc|أرز بالحليب
+Cevizli baklava|Walnut baklava|Baqlaweya bi gûzan|بقلاوة بالجوز
+Baklava|Baklava|Baqlawe|بقلاوة
+Revani|Semolina cake in syrup|Rewanî|بسبوسة
+Brownie|Brownie|Brownie|براوني
+Puding|Pudding|Pudîng|بودينغ
+Kadayıf|Kadayıf|Qedayîf|قطايف (كنافة)
+İrmik tatlısı|Semolina dessert|Şîraniya îrmîkê|حلوى السميد
+İrmik tatlı|Semolina dessert|Şîraniya îrmîkê|حلوى السميد
+Tatlı|Dessert|Şîranî|حلوى
+Meyve|Fruit|Fêkî|فاكهة
+Elma|Apple|Sêv|تفاح
+Muz|Banana|Moz|موز
+Mandalina|Mandarin|Mandalîn|يوسفي
+Ana yemek|Main dish|Xwarina sereke|الطبق الرئيسي
+Yardımcı yemek|Side dish|Xwarina duyem|طبق جانبي
+Eşlikçi|Accompaniment|Tevlêker|مرافق الوجبة
+Tamamlayıcı|To finish|Temamker|تكملة الوجبة
+Protein|Protein|Proteîn|بروتين
+Yağ|Fat|Rûn|دهون
+Karb.|Carbs|Karb.|كربوهيدرات
+Karbonhidrat|Carbohydrates|Karbohîdrat|كربوهيدرات
+kcal|kcal|kcal|سعرة
+Toplam enerji|Total energy|Enerjiya giştî|إجمالي الطاقة
+(bir öğün)|(one meal)|(danek)|(وجبة واحدة)
+1 adet|1 piece|1 lib|قطعة واحدة
+KYK|KYK|KYK|KYK
+Tıp Fakültesi|Faculty of Medicine|Fakulteya Bijîşkiyê|كلية الطب
+Diş Hekimliği Fakültesi|Faculty of Dentistry|Fakulteya Diransaziyê|كلية طب الأسنان
+Diş Hekimliği|Dentistry|Diransazî|طب الأسنان
+Eczacılık Fakültesi|Faculty of Pharmacy|Fakulteya Dermansaziyê|كلية الصيدلة
+Eczacılık|Pharmacy|Dermansazî|الصيدلة
+Veteriner Fakültesi|Faculty of Veterinary Medicine|Fakulteya Veterîneriyê|كلية الطب البيطري
+Veteriner|Veterinary Medicine|Veterînerî|الطب البيطري
+İktisadi ve İdari Bilimler Fakültesi|Faculty of Economics and Administrative Sciences|Fakulteya Zanistên Aborî û Îdarî|كلية العلوم الاقتصادية والإدارية
+Çalışma Ekonomisi ve Endüstri İlişkileri|Labour Economics and Industrial Relations|Aboriya Xebatê û Têkiliyên Pîşesaziyê|اقتصاد العمل والعلاقات الصناعية
+Çalışma Ekonomisi|Labour Economics|Aboriya Xebatê|اقتصاد العمل
+Maliye|Public Finance|Darayî|المالية العامة
+Siyaset Bilimi ve Kamu Yönetimi|Political Science and Public Administration|Zanista Siyasî û Rêveberiya Giştî|العلوم السياسية والإدارة العامة
+Sosyal Hizmet|Social Work|Xizmeta Civakî|الخدمة الاجتماعية
+Yönetim Bilişim Sistemleri|Management Information Systems|Sîstemên Zanyariyê yên Rêveberiyê|نظم المعلومات الإدارية
+Mühendislik Fakültesi|Faculty of Engineering|Fakulteya Endezyariyê|كلية الهندسة
+Bilgisayar Mühendisliği|Computer Engineering|Endezyariya Komputerê|هندسة الحاسوب
+Elektrik-Elektronik Mühendisliği|Electrical and Electronics Engineering|Endezyariya Elektrîk û Elektronîkê|الهندسة الكهربائية والإلكترونية
+İnşaat Mühendisliği|Civil Engineering|Endezyariya Avahîsaziyê|الهندسة المدنية
+Kimya Mühendisliği|Chemical Engineering|Endezyariya Kîmyayê|الهندسة الكيميائية
+Makine Mühendisliği|Mechanical Engineering|Endezyariya Makîneyê|الهندسة الميكانيكية
+Mekatronik Mühendisliği|Mechatronics Engineering|Endezyariya Mekatronîkê|هندسة الميكاترونكس
+Yapay Zeka ve Veri Mühendisliği|Artificial Intelligence and Data Engineering|Endezyariya Zekaya Çêkirî û Daneyan|هندسة الذكاء الاصطناعي والبيانات
+Çevre Mühendisliği|Environmental Engineering|Endezyariya Jîngehê|هندسة البيئة
+Jeoloji Mühendisliği|Geological Engineering|Endezyariya Jeolojiyê|الهندسة الجيولوجية
+Teknoloji Fakültesi|Faculty of Technology|Fakulteya Teknolojiyê|كلية التكنولوجيا
+Adli Bilişim Mühendisliği|Digital Forensics Engineering|Endezyariya Edlî ya Dîjîtal|هندسة الأدلة الجنائية الرقمية
+Adli Bilişim|Digital Forensics|Edliya Dîjîtal|الأدلة الجنائية الرقمية
+Makine Mühendisliği (Teknoloji)|Mechanical Engineering (Technology)|Endezyariya Makîneyê (Teknolojî)|الهندسة الميكانيكية (التكنولوجيا)
+Otomotiv Mühendisliği|Automotive Engineering|Endezyariya Otomotîvê|هندسة السيارات
+Yazılım Mühendisliği|Software Engineering|Endezyariya Nermalavê|هندسة البرمجيات
+Fen Fakültesi|Faculty of Science|Fakulteya Zanistê|كلية العلوم
+Biyoloji|Biology|Biyolojî|الأحياء
+Fizik|Physics|Fizîk|الفيزياء
+Kimya|Chemistry|Kîmya|الكيمياء
+Matematik|Mathematics|Matematîk|الرياضيات
+İstatistik Bölümü|Statistics|Îstatîstîk|الإحصاء
+Moleküler Biyoloji ve Genetik|Molecular Biology and Genetics|Biyolojiya Molekuler û Genetîk|الأحياء الجزيئية والوراثة
+Sağlık Bilimleri Fakültesi|Faculty of Health Sciences|Fakulteya Zanistên Tenduristiyê|كلية العلوم الصحية
+Beslenme ve Diyetetik|Nutrition and Dietetics|Xurek û Diyetetîk|التغذية والحميات
+Ebelik|Midwifery|Pîrikî|القبالة
+Fizyoterapi ve Rehabilitasyon|Physiotherapy and Rehabilitation|Fîzyoterapî û Rehabîlîtasyon|العلاج الطبيعي والتأهيل
+Hemşirelik|Nursing|Hemşîretî|التمريض
+Eğitim Fakültesi|Faculty of Education|Fakulteya Perwerdeyê|كلية التربية
+İlköğretim Matematik Öğretmenliği|Primary Mathematics Teaching|Mamostetiya Matematîka Seretayî|تعليم الرياضيات للمرحلة الأساسية
+İngilizce Öğretmenliği|English Language Teaching|Mamostetiya Îngilîzî|تعليم اللغة الإنجليزية
+Okul Öncesi Öğretmenliği|Preschool Teaching|Mamostetiya Pêşdibistanê|تعليم ما قبل المدرسة
+Rehberlik ve Psikolojik Danışmanlık|Guidance and Psychological Counselling|Rêberî û Şêwirmendiya Psîkolojîk|الإرشاد والتوجيه النفسي
+Sınıf Öğretmenliği|Primary School Teaching|Mamostetiya Polê|معلم الصف
+Sosyal Bilgiler Öğretmenliği|Social Studies Teaching|Mamostetiya Zanyariyên Civakî|تعليم الدراسات الاجتماعية
+Türkçe Öğretmenliği|Turkish Language Teaching|Mamostetiya Tirkî|تعليم اللغة التركية
+Fen Bilgisi Öğretmenliği|Science Teaching|Mamostetiya Zanistê|تعليم العلوم
+İnsan ve Toplum Bilimleri Fakültesi|Faculty of Humanities and Social Sciences|Fakulteya Zanistên Mirovî û Civakî|كلية العلوم الإنسانية والاجتماعية
+Alman Dili ve Edebiyatı|German Language and Literature|Ziman û Edebiyata Almanî|اللغة الألمانية وآدابها
+Çağdaş Türk Lehçeleri ve Edebiyatları|Contemporary Turkic Languages and Literatures|Zarava û Edebiyatên Tirkî yên Hemdem|اللهجات التركية المعاصرة وآدابها
+Coğrafya|Geography|Erdnîgarî|الجغرافيا
+İngiliz Dili ve Edebiyatı|English Language and Literature|Ziman û Edebiyata Îngilîzî|اللغة الإنجليزية وآدابها
+Sanat Tarihi|History of Art|Dîroka Hunerê|تاريخ الفن
+Sosyoloji|Sociology|Civaknasî|علم الاجتماع
+Tarih@bolum|History|Dîrok|التاريخ
+Türk Dili ve Edebiyatı|Turkish Language and Literature|Ziman û Edebiyata Tirkî|اللغة التركية وآدابها
+İletişim Fakültesi|Faculty of Communication|Fakulteya Ragihandinê|كلية الإعلام
+Gazetecilik|Journalism|Rojnamegerî|الصحافة
+Görsel İletişim Tasarımı|Visual Communication Design|Sêwirana Ragihandina Dîtbarî|تصميم الاتصال المرئي
+Halkla İlişkiler ve Tanıtım|Public Relations and Publicity|Têkiliyên Giştî û Danasîn|العلاقات العامة والإعلان
+Radyo, Televizyon ve Sinema|Radio, Television and Cinema|Radyo, Televîzyon û Sînema|الإذاعة والتلفزيون والسينما
+İlahiyat Fakültesi|Faculty of Theology|Fakulteya Îlahiyatê|كلية الإلهيات
+İlahiyat|Theology|Îlahiyat|الإلهيات
+Spor Bilimleri Fakültesi|Faculty of Sport Sciences|Fakulteya Zanistên Werzişê|كلية علوم الرياضة
+Spor Yöneticiliği|Sports Management|Rêveberiya Werzişê|الإدارة الرياضية
+Antrenörlük Eğitimi|Coaching Education|Perwerdeya Rahêneriyê|التدريب الرياضي
+Beden Eğitimi ve Spor Öğretmenliği|Physical Education and Sports Teaching|Mamostetiya Werzişê|تعليم التربية البدنية والرياضة
+Su Ürünleri Fakültesi|Faculty of Fisheries|Fakulteya Berhemên Avê|كلية الثروة السمكية
+Su Ürünleri Mühendisliği|Fisheries Engineering|Endezyariya Berhemên Avê|هندسة الثروة السمكية
+Sivil Havacılık Yüksekokulu|School of Civil Aviation|Dibistana Bilind a Firokevaniya Sivîl|المدرسة العليا للطيران المدني
+Havacılık Elektrik ve Elektroniği|Avionics|Elektrîk û Elektronîka Firokevaniyê|كهرباء وإلكترونيات الطيران
+Uçak Bakım ve Onarım|Aircraft Maintenance and Repair|Lênêrîn û Tamîrkirina Firokeyan|صيانة وإصلاح الطائرات
+Sağlık Hizmetleri MYO|Vocational School of Health Services|MYO ya Xizmetên Tenduristiyê|المعهد المهني للخدمات الصحية
+Anestezi|Anaesthesia|Anestezî|التخدير
+Fizyoterapi (Ön Lisans)|Physiotherapy (Associate Degree)|Fîzyoterapî (Lîsansa Pêşîn)|العلاج الطبيعي (دبلوم)
+Odyometri|Audiometry|Odyometrî|قياس السمع
+Otopsi Yardımcılığı|Autopsy Assistance|Alîkariya Otopsiyê|مساعد تشريح
+Tıbbi Dokümantasyon ve Sekreterlik|Medical Documentation and Secretarial Studies|Dokumantasyon û Sekreteriya Bijîşkî|التوثيق والسكرتارية الطبية
+Tıbbi Görüntüleme Teknikleri|Medical Imaging Techniques|Teknîkên Wênegirtina Bijîşkî|تقنيات التصوير الطبي
+Tıbbi Laboratuvar Teknikleri|Medical Laboratory Techniques|Teknîkên Laboratuwara Bijîşkî|تقنيات المختبرات الطبية
+Teknik Bilimler MYO|Vocational School of Technical Sciences|MYO ya Zanistên Teknîkî|المعهد المهني للعلوم التقنية
+Bilgisayar Programcılığı|Computer Programming|Bernamesaziya Komputerê|برمجة الحاسوب
+Biyomedikal Cihaz Teknolojisi|Biomedical Device Technology|Teknolojiya Amûrên Biyomedîkal|تقنية الأجهزة الطبية الحيوية
+Elektrik|Electrical Technology|Elektrîk|الكهرباء
+Elektronik Teknolojisi|Electronics Technology|Teknolojiya Elektronîkê|تقنية الإلكترونيات
+Grafik Tasarımı|Graphic Design|Sêwirana Grafîkê|التصميم الجرافيكي
+Hibrid ve Elektrikli Taşıtlar Teknolojisi|Hybrid and Electric Vehicle Technology|Teknolojiya Wesayîtên Hîbrîd û Elektrîkî|تقنية المركبات الهجينة والكهربائية
+İç Mekan Tasarımı|Interior Design|Sêwirana Hundir|التصميم الداخلي
+İnşaat Teknolojisi|Construction Technology|Teknolojiya Avahîsaziyê|تقنية البناء
+İş Sağlığı ve Güvenliği|Occupational Health and Safety|Tenduristî û Ewlehiya Kar|الصحة والسلامة المهنية
+Makine|Machinery|Makîne|الميكانيك
+Mekatronik|Mechatronics|Mekatronîk|الميكاترونكس
+Mimari Restorasyon|Architectural Restoration|Restorasyona Mîmarî|الترميم المعماري
+Otomotiv Teknolojisi|Automotive Technology|Teknolojiya Otomotîvê|تقنية السيارات
+Sosyal Bilimler MYO|Vocational School of Social Sciences|MYO ya Zanistên Civakî|المعهد المهني للعلوم الاجتماعية
+Aşçılık|Culinary Arts|Aşpêjî|فنون الطهي
+Bankacılık ve Sigortacılık|Banking and Insurance|Bankavanî û Sîgorte|المصارف والتأمين
+Büro Yönetimi ve Yönetici Asistanlığı|Office Management and Executive Assistance|Rêveberiya Buroyê û Asîstaniya Rêveber|إدارة المكاتب ومساعدة المديرين
+Dış Ticaret|Foreign Trade|Bazirganiya Derve|التجارة الخارجية
+Muhasebe ve Vergi Uygulamaları|Accounting and Tax Practices|Hesabdarî û Sepanên Bacê|المحاسبة وتطبيقات الضرائب
+Pazarlama|Marketing|Bazarkirin|التسويق
+Turizm ve Otel İşletmeciliği|Tourism and Hotel Management|Turîzm û Rêveberiya Otêlan|السياحة وإدارة الفنادق
+Yerel Yönetimler|Local Government|Rêveberiyên Herêmî|الإدارة المحلية
+Diğer MYO'lar|Other vocational schools|MYO'yên din|معاهد مهنية أخرى
+Alternatif Enerji Kaynakları Teknolojisi|Alternative Energy Technology|Teknolojiya Çavkaniyên Enerjiyê yên Alternatîf|تقنية مصادر الطاقة البديلة
+Bahçe Tarımı|Horticulture|Çandiniya Baxçeyan|البستنة
+Organik Tarım|Organic Farming|Çandiniya Organîk|الزراعة العضوية
+Raylı Sistemler Makinistliği|Train Driving|Makînîstiya Sîstemên Rêhesin|قيادة القطارات
+Atçılık ve Antrenörlüğü|Equestrian Studies and Coaching|Hespvanî û Rahêneriya wê|الفروسية والتدريب
+Harita ve Kadastro|Surveying and Cadastre|Nexşe û Kadastro|المساحة والسجل العقاري
+Laborant ve Veteriner Sağlık|Laboratory and Veterinary Health|Laborant û Tenduristiya Veterînerî|المختبرات والصحة البيطرية
+Çevre Koruma ve Kontrol|Environmental Protection and Control|Parastin û Kontrola Jîngehê|حماية البيئة ومراقبتها
+Elektrik Enerjisi Üretim, İletim ve Dağıtımı|Electricity Generation, Transmission and Distribution|Hilberîn, Veguhestin û Belavkirina Elektrîkê|إنتاج الكهرباء ونقلها وتوزيعها
+Geoteknik|Geotechnics|Geoteknîk|الجيوتقنية
+Gıda Teknolojisi|Food Technology|Teknolojiya Xurekan|تكنولوجيا الأغذية
+Peyzaj ve Süs Bitkileri Yetiştiriciliği|Landscaping and Ornamental Plants|Peyzaj û Çandina Riwekên Xemlê|تنسيق الحدائق ونباتات الزينة
+Çocuk Gelişimi|Child Development|Pêşketina Zarokan|تنمية الطفل
+Tapu ve Kadastro|Land Registry and Cadastre|Tapo û Kadastro|الطابو والسجل العقاري
+Doğalgaz ve Tesisatı Teknolojisi|Natural Gas and Plumbing Technology|Teknolojiya Gaza Xwezayî û Tesîsatê|تقنية الغاز الطبيعي والتمديدات
+Endüstri Ürünleri Tasarımı|Industrial Product Design|Sêwirana Berhemên Pîşesaziyê|تصميم المنتجات الصناعية
+Giyim Üretim Teknolojisi|Clothing Production Technology|Teknolojiya Hilberîna Cilan|تقنية إنتاج الملابس
+Kaynak Teknolojisi|Welding Technology|Teknolojiya Lehîmê|تقنية اللحام
+Kimya Teknolojisi|Chemical Technology|Teknolojiya Kîmyayê|التقنية الكيميائية
+Yapı Denetimi|Building Inspection|Kontrola Avahiyan|مراقبة البناء
+Eczane Hizmetleri|Pharmacy Services|Xizmetên Dermanxaneyê|خدمات الصيدليات
+Evde Hasta Bakımı|Home Patient Care|Lênêrîna Nexweşan a li Malê|رعاية المرضى في المنزل
+İlk ve Acil Yardım|First Aid and Emergency Care|Alîkariya Pêşîn û Acîl|الإسعافات الأولية والطوارئ
+Optisyenlik|Opticianry|Optîsyenî|البصريات
+Sağlık Kurumları İşletmeciliği|Healthcare Management|Rêveberiya Saziyên Tenduristiyê|إدارة المؤسسات الصحية
+Tıp|Medicine|Bijîşkî|الطب
+KampüsCepte|KampüsCepte|KampüsCepte|KampüsCepte
+Haberler|News|Nûçe|الأخبار
+Tüm haberler|All news|Hemû nûçe|كل الأخبار
+Kampüsten haberler|Campus news|Nûçeyên kampusê|أخبار الحرم الجامعي
+Tümü|All|Hemû|الكل
+Üniversite ve Kampüs|University and Campus|Zanîngeh û Kampus|الجامعة والحرم
+Eğitim|Education|Perwerde|التعليم
+Öğrenci Rehberi|Student Guide|Rêberê Xwendekaran|دليل الطالب
+Rehber|Guide|Rêber|الدليل
+Sponsorlarımız|Our sponsors|Sponsorên me|رعاتنا
+Sponsorlar|Sponsors|Sponsor|الرعاة
+Koyu mod|Dark mode|Moda tarî|الوضع الداكن
+Açık mod|Light mode|Moda ronahî|الوضع الفاتح
+Menü|Menu|Menû|القائمة
+Gezinme|Navigation|Gerîn|التنقل
+Keşfet|Explore|Keşif bike|استكشف
+Kapat|Close|Bigire|إغلاق
+Geri|Back|Paş|رجوع
+Kara dokun, sürükle|Touch the snow and drag|Dest bide berfê û bikişîne|المس الثلج واسحبه
+Beni sürükle!|Drag me!|Min bikişîne!|اسحبني!
+Bu öğünün değeri|Nutrition for this meal|Nirxa vê danê|القيمة الغذائية لهذه الوجبة
+GSB Elazığ İl Müdürlüğü 2026-2027 yemek gramaj ve fiyat listesine göre|Based on the 2026–2027 portion and price list of the Elazığ Directorate of Youth and Sports|Li gorî lîsteya giranî û bihayê ya 2026–2027 a Rêveberiya Ciwan û Werzişê ya Xarpêtê|وفق قائمة أوزان الوجبات وأسعارها 2026–2027 لمديرية الشباب والرياضة في إيلازيغ
+Menü yerine sandviç, 2 kek + meyve suyu|Sandwich, 2 cakes and fruit juice instead of the menu|Li şûna menûyê sandwîç, 2 kek û ava fêkiyan|ساندويتش وقطعتا كيك وعصير بدلًا من القائمة
+Tabldot yerine bu paketi alıp götürebilirsin · her gün 10.30’a kadar.|You can take this pack with you instead of the set meal, every day until 10:30.|Li şûna tabldotê tu dikarî vê pakêtê bi xwe re bibî, her roj heta 10.30.|يمكنك أخذ هذه العبوة بدلًا من الوجبة، يوميًا حتى 10:30.
+Not:|Note:|Têbînî:|ملاحظة:
+Haftalık menüyü gör|See the weekly menu|Menûya heftane bibîne|اعرض القائمة الأسبوعية
+Reklam alanı|Ad space|Cihê reklamê|مساحة إعلانية
+Bu alana reklam verebilirsiniz|You can advertise here|Hûn dikarin li vir reklam bidin|يمكنكم الإعلان هنا
+İşletmenizi Elazığ'daki öğrencilere tanıtın|Promote your business to students in Elazığ|Karsaziya xwe bi xwendekarên Xarpêtê bidin nasîn|عرّفوا طلاب إيلازيغ بنشاطكم التجاري
+Elazığ'daki KYK yurtları|KYK dorms in Elazığ|Wargehên KYK yên Xarpêtê|سكنات KYK في إيلازيغ
+Elazığ'da Gençlik ve Spor Bakanlığı'na bağlı 4 kız ve 3 erkek olmak üzere 7 KYK yurdu bulunur; il müdürlüğünün açıkladığı toplam kapasite 9.770 öğrencidir. Yurt başvuruları her yıl e-Devlet üzerinden GSB yurt başvurusu ile yapılır. Aşağıda her yurdun adresini ve otogara uzaklığını bulabilirsin. Yukarıdaki listeden bir yurda dokununca bugünkü menüsünü ve iletişim bilgilerini görürsün.|Elazığ has 7 KYK dorms run by the Ministry of Youth and Sports: 4 for women and 3 for men. The provincial directorate puts their total capacity at 9,770 students. Applications are made each year through e-Devlet. Below you can find each dorm's address and its distance to the bus station. Tap a dorm in the list above to see today's menu and contact details.|Li Xarpêtê 7 wargehên KYK yên Wezareta Ciwan û Werzişê hene: 4 ji bo keçan û 3 ji bo kuran. Li gorî rêveberiya bajêr kapasîteya giştî 9.770 xwendekar e. Serlêdan her sal bi rêya e-Devletê têne kirin. Li jêr tu dikarî navnîşana her wargehê û dûrahiya wê ya ji otogarê bibînî. Li lîsteya jorîn dest bide wargehekê da ku menûya îro û agahiyên têkiliyê bibînî.|يوجد في إيلازيغ 7 سكنات KYK تابعة لوزارة الشباب والرياضة: 4 للطالبات و3 للطلاب، وتبلغ سعتها الإجمالية وفق المديرية 9,770 طالبًا. تُقدَّم طلبات السكن كل عام عبر بوابة e-Devlet. تجد أدناه عنوان كل سكن وبُعده عن محطة الحافلات. المس أي سكن في القائمة أعلاه لترى قائمة اليوم ومعلومات التواصل.
+Kız yurtları|Women's dorms|Wargehên keçan|سكنات الطالبات
+Erkek yurtları|Men's dorms|Wargehên kuran|سكنات الطلاب
+Kız yurdu|Women's dorm|Wargeha keçan|سكن الطالبات
+Erkek yurdu|Men's dorm|Wargeha kuran|سكن الطلاب
+Adresler Fırat Üniversitesi'nin kayıt duyurusundaki KYK yurt listesinden alınmıştır. Mesafeler karayoluyla yaklaşıktır.|Addresses come from the KYK dorm list in Fırat University's registration announcement. Distances are approximate, by road.|Navnîşan ji lîsteya wargehên KYK ya di daxuyaniya qeydê ya Zanîngeha Firatê de hatine girtin. Dûrahî bi rêya bejayî û texmînî ne.|العناوين مأخوذة من قائمة سكنات KYK في إعلان التسجيل بجامعة الفرات. المسافات تقريبية بالطريق البري.
+Not, çıkmış soru, prova|Notes, past exams, mock exams|Nîşe, pirsên derketî, prova|ملاحظات وأسئلة سابقة واختبارات تجريبية
+Ders notları|Course notes|Nîşeyên dersan|ملاحظات الدروس
+Ders, konu ya da hoca ara|Search course, topic or lecturer|Li ders, mijar an mamoste bigere|ابحث عن مادة أو موضوع أو أستاذ
+Kaldığın yerden devam et|Continue where you left off|Ji cihê ku te hiştiye bidomîne|تابع من حيث توقفت
+Sonuç bulunamadı|No results|Encam nehat dîtin|لا توجد نتائج
+Ders adını, hocayı ya da konuyu farklı yazmayı dene.|Try spelling the course, lecturer or topic differently.|Nav ê dersê, mamoste an mijarê bi awayekî din binivîse.|جرّب كتابة اسم المادة أو الأستاذ أو الموضوع بشكل مختلف.
+Ortak|Common|Hevpar|مشتركة
+Seçmeli|Elective|Bijarte|اختيارية
+Ortak ders|Common course|Dersa hevpar|مادة مشتركة
+Seçmeli ders|Elective course|Dersa bijarte|مادة اختيارية
+vize ve final provaları|midterm and final mock exams|provayên vîze û fînalê|اختبارات تجريبية للنصفي والنهائي
+Bütün konu özetleri|All topic summaries|Hemû kurteyên mijaran|كل ملخصات المواضيع
+Diğer bölümlerin notları hazırlanıyor. Bölümün ne olursa olsun ortak dersleri kullanabilirsin.|Notes for other departments are on the way. Whatever you study, you can use the common courses.|Nîşeyên beşên din tên amadekirin. Beşa te çi dibe bila bibe, tu dikarî dersên hevpar bi kar bînî.|ملاحظات الأقسام الأخرى قيد الإعداد. مهما كان قسمك يمكنك استخدام المواد المشتركة.
+Liste|List|Lîste|قائمة
+Ay|Month|Meh|شهر
+Resmî tatil|Public holiday|Betlaneya fermî|عطلة رسمية
+Yarıyıl tatili|Semester break|Betlaneya nîvsalê|عطلة منتصف العام
+Ara tatil|Mid-term break|Betlaneya navberê|عطلة قصيرة
+Yılsonu derslerin bitişi|End of classes|Dawiya dersên salê|نهاية دروس العام
+İnkılap Tarihi ve İngilizce final|History of the Revolution and English finals|Fînala Dîroka Înqilabê û Îngilîzî|نهائي تاريخ الثورة واللغة الإنجليزية
+İnkılap Tarihi ve İngilizce bütünleme|History of the Revolution and English resits|Bûtunlemeya Dîroka Înqilabê û Îngilîzî|إعادة تاريخ الثورة واللغة الإنجليزية
+Türkçe ve İngilizce final sınavı|Turkish and English finals|Fînala Tirkî û Îngilîzî|نهائي اللغتين التركية والإنجليزية
+Türkçe ve İngilizce bütünleme|Turkish and English resits|Bûtunlemeya Tirkî û Îngilîzî|إعادة اللغتين التركية والإنجليزية
+Pratik genel sınavlar|General practical exams|Azmûnên giştî yên pratîk|الامتحانات العملية العامة
+Teorik genel sınavlar|General theory exams|Azmûnên giştî yên teorîk|الامتحانات النظرية العامة
+Pratik bütünleme sınavları|Practical resits|Bûtunlemeyên pratîk|امتحانات الإعادة العملية
+Teorik bütünleme sınavları|Theory resits|Bûtunlemeyên teorîk|امتحانات الإعادة النظرية
+Hazır bulunuşluk sınavı|Readiness exam|Azmûna amadebûnê|امتحان الجاهزية
+4. sınıf eğitim yılı|Year 4 teaching period|Sala perwerdeyê ya pola 4an|العام الدراسي للسنة الرابعة
+5. sınıf eğitim yılı|Year 5 teaching period|Sala perwerdeyê ya pola 5an|العام الدراسي للسنة الخامسة
+İnternlik dönemi|Internship year|Dema înterniyê|فترة الامتياز
+Mezuniyet|Graduation|Mezûnî|التخرج
+Doku Biyolojisi|Tissue Biology|Biyolojiya Tevnan|بيولوجيا الأنسجة
+Solunum ve Dolaşım|Respiration and Circulation|Bêhngirtin û Gera Xwînê|التنفس والدوران
+Sindirim, Metabolizma ve Mikrobiyoloji|Digestion, Metabolism and Microbiology|Herskirin, Metabolîzma û Mîkrobiyolojî|الهضم والأيض والأحياء الدقيقة
+Sinir ve Beş Duyu|Nervous System and Senses|Pergala Demaran û Pênc Hest|الجهاز العصبي والحواس الخمس
+Endokrin ve Ürogenital|Endocrine and Urogenital Systems|Pergala Endokrîn û Urogenîtal|الغدد الصماء والجهاز البولي التناسلي
+Geçen tarihleri göster|Show past dates|Dîrokên borî nîşan bide|إظهار التواريخ الماضية
+Geçen tarihleri gizle|Hide past dates|Dîrokên borî veşêre|إخفاء التواريخ الماضية
+Tarihler F.Ü. Tıp Fakültesi 2026–2027 akademik takvimi ve eğitim rehberlerine göredir. Değişiklik olursa fakülte duyurusu esastır.|Dates follow the 2026–2027 academic calendar and teaching guides of Fırat University Faculty of Medicine. If anything changes, the faculty's announcement applies.|Dîrok li gorî salnameya akademîk û rêberên perwerdeyê yên Fakulteya Bijîşkiyê ya Zanîngeha Firatê 2026–2027 ne. Heke guhertin çêbibe, daxuyaniya fakulteyê esas e.|التواريخ وفق التقويم الأكاديمي 2026–2027 وأدلة التعليم في كلية الطب بجامعة الفرات. عند أي تغيير يُعتمد إعلان الكلية.
+Tarihler Fırat Üniversitesi 2026–2027 genel akademik takvimine göredir. “Tahmini” yazan sınavların kesin gününü bölümün açıklar.|Dates follow Fırat University's 2026–2027 general academic calendar. Your department announces the exact day of exams marked "estimated".|Dîrok li gorî salnameya akademîk a giştî ya Zanîngeha Firatê 2026–2027 ne. Roja rast a azmûnên bi nîşana "texmînî" beşa te eşkere dike.|التواريخ وفق التقويم الأكاديمي العام لجامعة الفرات 2026–2027. يعلن قسمك اليوم الدقيق للامتحانات المكتوب عليها "تقريبي".
+Sınav|Exam|Azmûn|امتحان
+Tatil|Holiday|Betlane|عطلة
+Kayıt|Registration|Qeyd|تسجيل
+Ders|Course|Ders|مادة
+Dönem|Term|Dem|فصل
+Bugün|Today|Îro|اليوم
+Yarın|Tomorrow|Sibe|غدًا
+Sıradaki|Next|Ya paşê|التالي
+Devam ediyor|In progress|Berdewam e|مستمر الآن
+bugün|today|îro|اليوم
+tahmini|estimated|texmînî|تقريبي
+Tahmini|Estimated|Texmînî|تقريبي
+Hesap makineleri ve sayaçlar|Calculators and timers|Hesabker û jimêrok|حاسبات وعدّادات
+Ortalama hesapla|Calculate GPA|Navînî hesab bike|احسب المعدل
+Dönem ve genel ortalaman|Your term and overall GPA|Navîniya te ya demê û giştî|معدلك الفصلي والتراكمي
+Finalden kaç almalıyım?|What do I need on the final?|Divê ez di fînalê de çend bigirim?|كم أحتاج في النهائي؟
+Vizeni yaz, gereken notu gör|Enter your midterm, see the mark you need|Vîzeya xwe binivîse, nota pêwîst bibîne|أدخل درجة النصفي لترى الدرجة المطلوبة
+Devamsızlık takibi|Attendance tracker|Şopandina neamadebûnê|متابعة الغياب
+Kaç saat hakkın kaldığını bil|See how many hours you can still miss|Bizane çend saet mafê te maye|اعرف كم ساعة غياب بقيت لك
+Sınav sayacı|Exam countdown|Jimêroka azmûnê|عدّاد الامتحان
+Sınavlarına kaç gün var?|How many days until your exams?|Çend roj ji azmûnên te re maye?|كم يومًا بقي على امتحاناتك؟
+Pomodoro|Pomodoro|Pomodoro|بومودورو
+Odaklan, mola ver, tekrarla|Focus, take a break, repeat|Bala xwe bide, navber bide, dubare bike|ركّز ثم استرح ثم كرّر
+Çalışma|Focus|Xebat|تركيز
+Kısa mola|Short break|Navbera kurt|استراحة قصيرة
+Uzun mola|Long break|Navbera dirêj|استراحة طويلة
+Başlat|Start|Dest pê bike|ابدأ
+Duraklat|Pause|Rawestîne|إيقاف مؤقت
+Devam et|Continue|Bidomîne|متابعة
+Sıfırla|Reset|Sifir bike|إعادة ضبط
+Bugün tamamlanan tur:|Rounds completed today:|Gerên îro qediyayî:|الجولات المكتملة اليوم:
+Dört turda bir uzun mola verilir. Süre bitince sesle haber veririz; bunun için sayfa açık kalmalı.|You get a long break every four rounds. We play a sound when time is up, so keep the page open.|Piştî her çar geran navbereke dirêj heye. Dema wext qediya em bi deng agahdar dikin; ji bo vê divê rûpel vekirî bimîne.|بعد كل أربع جولات استراحة طويلة. ننبّهك بصوت عند انتهاء الوقت، لذا أبقِ الصفحة مفتوحة.
+Dönem ortalaması|Term GPA|Navîniya demê|معدل الفصل
+Genel ortalama|Overall GPA|Navîniya giştî|المعدل التراكمي
+AKTS|ECTS|AKTS|ساعات ECTS
+Not|Grade|Not|الدرجة
+Ders ekle|Add course|Ders zêde bike|أضف مادة
+Genel ortalamaya ekle|Add to overall GPA|Li navîniya giştî zêde bike|أضف إلى المعدل التراكمي
+Önceki dönemlerden gelen ortalamanı ve toplam AKTS kredini yaz.|Enter your GPA and total ECTS from earlier terms.|Navînî û AKTS'ya giştî ya demên berê binivîse.|أدخل معدلك ومجموع ساعات ECTS من الفصول السابقة.
+Önceki ortalama|Previous GPA|Navîniya berê|المعدل السابق
+Önceki AKTS|Previous ECTS|AKTS'ya berê|ساعات ECTS السابقة
+Vize notun|Your midterm mark|Nota vîzeya te|درجة النصفي
+Vizenin payı|Midterm weight|Para vîzeyê|نسبة النصفي
+Vize notunu 0 ile 100 arasında yaz, sonucu hemen gör.|Enter a midterm mark from 0 to 100 to see the result.|Nota vîzeyê di navbera 0 û 100 de binivîse, encamê tavilê bibîne.|أدخل درجة النصفي بين 0 و100 لترى النتيجة فورًا.
+Pay ders bilgi formunda yazar; ara sınav %40 ile %60 arasında sayılır ve finalde en az 50 gerekir. Çan sistemi uygulanan derslerde harf notu değişebilir. Tıp ve Diş Hekimliği kendi yönetmeliğini kullanır.|The weight is on the course information form. The midterm counts for 40% to 60% and you need at least 50 on the final. Letter grades can differ in courses graded on a curve. Medicine and Dentistry have their own regulations.|Par di forma agahiya dersê de heye; vîze di navbera %40 û %60 de tê hesabkirin û di fînalê de herî kêm 50 pêwîst e. Di dersên bi pergala çanê de nota tîpî dikare biguhere. Bijîşkî û Diransazî rêziknameya xwe bi kar tînin.|النسبة مذكورة في نموذج معلومات المادة؛ يُحتسب النصفي بين 40% و60% وتحتاج إلى 50 على الأقل في النهائي. قد تختلف الدرجة الحرفية في المواد التي تعتمد المنحنى. للطب وطب الأسنان لائحة خاصة.
+Henüz ders eklemedin. İlk dersini ekle, devamsızlık hakkını hesaplayalım.|You haven't added a course yet. Add your first one and we'll work out how many hours you can miss.|Te hê ders zêde nekiriye. Dersa xwe ya pêşîn zêde bike, em mafê neamadebûnê hesab bikin.|لم تضف أي مادة بعد. أضف مادتك الأولى لنحسب عدد ساعات الغياب المسموح بها.
+Haftalık ders saati|Hours per week|Saetên heftane|ساعات أسبوعيًا
+Kaç hafta|Number of weeks|Çend hefte|عدد الأسابيع
+Teorik ders|Lecture|Dersa teorîk|درس نظري
+Uygulama ya da laboratuvar|Practical or lab|Pratîk an laboratuwar|تطبيق أو مختبر
+Yönetmeliğe göre teorik derslerin en az %70'ine, uygulamaların en az %80'ine katılman gerekir. Tıp ve Diş Hekimliği farklı oran kullanabilir.|Under the regulations you must attend at least 70% of lectures and 80% of practicals. Medicine and Dentistry may use different rates.|Li gorî rêziknameyê divê tu herî kêm beşdarî %70 ê dersên teorîk û %80 yê pratîkan bibî. Bijîşkî û Diransazî dikarin rêjeyên cuda bi kar bînin.|وفق اللائحة يجب حضور 70% على الأقل من الدروس النظرية و80% من التطبيقات. قد يعتمد الطب وطب الأسنان نسبًا مختلفة.
+Sınavlarını ekle, kalan günleri burada gör.|Add your exams and see the days left here.|Azmûnên xwe zêde bike, rojên mayî li vir bibîne.|أضف امتحاناتك وشاهد الأيام المتبقية هنا.
+Sınav ekle|Add exam|Azmûn zêde bike|أضف امتحانًا
+Sınavın adı|Exam name|Navê azmûnê|اسم الامتحان
+Tarih seç|Pick a date|Dîrokê hilbijêre|اختر التاريخ
+Ders adı|Course name|Navê dersê|اسم المادة
+Sil|Delete|Jê bibe|حذف
+Vazgeç|Cancel|Dev jê berde|إلغاء
+Tamam|OK|Baş e|حسنًا
+Ekle|Add|Zêde bike|أضف
+Ara|Search|Bigere|بحث
+Profilini oluştur|Create your profile|Profîla xwe çêke|أنشئ ملفك الشخصي
+Adını ve avatarını seç|Choose your name and avatar|Nav û avatara xwe hilbijêre|اختر اسمك وصورتك الرمزية
+★ Yönetici|★ Admin|★ Rêveber|★ مدير
+Düzenle|Edit|Sererast bike|تعديل
+Öğrencilik|Studies|Xwendekarî|الدراسة
+Bölüm|Department|Beş|القسم
+Sınıf|Year|Pol|السنة
+Yurt|Dorm|Wargeh|السكن
+Seçilmedi|Not selected|Nehatiye hilbijartin|لم يُحدَّد
+Uygulama|App|Sepan|التطبيق
+Görünüm|Appearance|Xuyang|المظهر
+Dil|Language|Ziman|اللغة
+Bildirimler|Notifications|Agahdarî|الإشعارات
+Ses efektleri|Sound effects|Bandorên dengî|المؤثرات الصوتية
+Yardım|Help|Alîkarî|المساعدة
+Sıkça Sorulan Sorular|Frequently asked questions|Pirsên pir tên pirsîn|الأسئلة الشائعة
+Bize ulaş|Contact us|Bi me re têkilî dayne|تواصل معنا
+Hakkında|About|Derbar|حول
+Hakkımızda|About us|Derbarê me de|من نحن
+Kullanım koşulları|Terms of use|Mercên bikaranînê|شروط الاستخدام
+Gizlilik ve çerezler|Privacy and cookies|Nepenî û çerez|الخصوصية وملفات الارتباط
+Hesabımı ve verilerimi sil|Delete my account and data|Hesab û daneyên min jê bibe|احذف حسابي وبياناتي
+‹ Ayarlar|‹ Settings|‹ Mîheng|‹ الإعدادات
+Avatar|Avatar|Avatar|الصورة الرمزية
+Avatar seçilmedi|No avatar selected|Avatar nehatiye hilbijartin|لم تُختر صورة رمزية
+Aşağıdan bir avatar seç (isteğe bağlı)|Choose an avatar below (optional)|Ji jêr avatarekê hilbijêre (bijarte)|اختر صورة رمزية من الأسفل (اختياري)
+Kadın|Female|Jin|إناث
+Erkek|Male|Mêr|ذكور
+Bilgilerin|Your details|Agahiyên te|معلوماتك
+Adın / Rumuzun|Name or nickname|Nav an nasnavê te|اسمك أو لقبك
+Kaldığın yurt|Your dorm|Wargeha te|سكنك
+Yurtta kalmıyorum / Evde kalıyorum|I don't live in a dorm|Ez li wargehê namînim|لا أسكن في سكن جامعي
+Yurtta kalmıyorum|I don't live in a dorm|Ez li wargehê namînim|لا أسكن في سكن جامعي
+Bölümün|Your department|Beşa te|قسمك
+Sınıfın|Your year|Pola te|سنتك الدراسية
+Bölümünü seç|Choose your department|Beşa xwe hilbijêre|اختر قسمك
+Sınıfını seç|Choose your year|Pola xwe hilbijêre|اختر سنتك الدراسية
+Yurdunu seç|Choose your dorm|Wargeha xwe hilbijêre|اختر سكنك
+Bölüm ara|Search departments|Li beşan bigere|ابحث عن قسم
+Yurt ara|Search dorms|Li wargehan bigere|ابحث عن سكن
+Öğretim türü|Programme type|Cureyê perwerdeyê|نوع الدراسة
+Şube|Section|Şax|الشعبة
+Kaydet|Save|Tomar bike|حفظ
+Kaydedildi|Saved|Hate tomarkirin|تم الحفظ
+Mod|Mode|Mod|الوضع
+Renk|Colour|Reng|اللون
+Takımlar|Teams|Tîm|الفرق
+Açık|Light|Ronahî|فاتح
+Koyu|Dark|Tarî|داكن
+Sistem|System|Pergal|النظام
+Açık@ses|On|Vekirî|مفعّل
+Kapalı@ses|Off|Girtî|متوقف
+Açık@bildirim|On|Vekirî|مفعّلة
+Kapalı@bildirim|Off|Girtî|متوقفة
+Her zaman açık tema|Always light|Her tim ronahî|فاتح دائمًا
+Her zaman koyu tema|Always dark|Her tim tarî|داكن دائمًا
+Cihazının ayarını izler|Follows your device|Mîhenga cîhazê dişopîne|يتبع إعداد جهازك
+Varsayılan|Default|Standard|الافتراضي
+Zümrüt|Emerald|Zimrûd|زمردي
+Gün Batımı|Sunset|Rojava|غروب
+Okyanus|Ocean|Okyanûs|محيط
+Lavanta|Lavender|Lewante|خزامى
+Varsayılan dil|Default language|Zimanê standard|اللغة الافتراضية
+English interface|English interface|Navrûya îngilîzî|واجهة إنجليزية
+Navbeynkarê kurdî|Kurdish interface|Navrûya kurdî|واجهة كردية
+KampüsCepte nedir?|What is KampüsCepte?|KampüsCepte çi ye?|ما هو KampüsCepte؟
+Elazığ'daki üniversite öğrencileri için yurt ve Üniversite Evi yemek menüleri, ders notları, takvim ve yol arkadaşı gibi araçları tek yerde toplayan ücretsiz bir uygulama.|A free app for university students in Elazığ that brings together dorm and University House menus, course notes, a calendar, ride sharing and more.|Sepaneke belaş ji bo xwendekarên zanîngehê yên Xarpêtê ku menûyên wargehan û Mala Zanîngehê, nîşeyên dersan, salname û hevalê rê li cihekî dicivîne.|تطبيق مجاني لطلاب الجامعة في إيلازيغ يجمع قوائم طعام السكن وبيت الجامعة وملاحظات الدروس والتقويم ورفيق الطريق في مكان واحد.
+Yemek menüleri ne kadar güncel?|How up to date are the menus?|Menûyên xwarinê çiqas rojane ne?|ما مدى حداثة قوائم الطعام؟
+Menüler KYK ve Üniversite Evi'nin yayımladığı listelerden hazırlanıyor. Yurt müdürlüğü gün içinde değişiklik yaparsa menü farklı olabilir; bir yanlışlık görürsen İletişim bölümünden haber verebilirsin.|Menus are prepared from the lists published by KYK and University House. If the dorm changes something during the day, the meal may differ. If you spot a mistake, let us know from the Contact section.|Menû ji lîsteyên ku KYK û Mala Zanîngehê diweşînin têne amadekirin. Heke rêveberiya wargehê di nav rojê de guhertin bike, dibe ku menû cuda be; heke şaşiyekê bibînî ji beşa Têkilî agahdar bike.|تُعدّ القوائم من القوائم التي تنشرها KYK وبيت الجامعة. قد تختلف الوجبة إذا غيّرت إدارة السكن شيئًا خلال اليوم؛ إن لاحظت خطأ فأخبرنا من قسم التواصل.
+Yemeklerin fotoğrafları neden bazen çizim?|Why are some dishes shown as drawings?|Çima hin xwarin wek xêzkirin xuya dikin?|لماذا تظهر بعض الأطباق كرسوم؟
+Yemeklerin gerçek fotoğraflarını tek tek ekliyoruz. Fotoğrafı henüz olmayan yemeklerde geçici bir çizim görürsün; fotoğraf eklendiğinde çizimin yerine otomatik geçer.|We add real photos one by one. Dishes without a photo show a temporary drawing, which is replaced as soon as the photo is added.|Em wêneyên rastîn yek bi yek zêde dikin. Ji bo xwarinên bê wêne xêzkirineke demkî xuya dike; dema wêne tê zêdekirin ew bixweber dikeve şûna wê.|نضيف الصور الحقيقية واحدة تلو الأخرى. الأطباق التي لا صورة لها تظهر برسم مؤقت يُستبدل تلقائيًا عند إضافة الصورة.
+“Kişi bu menüye baktı” sayısı neyi gösteriyor?|What does the "people viewed this menu" number mean?|Hejmara “kes li vê menûyê nihêrîn” çi nîşan dide?|ماذا يعني عدد "شاهدوا هذه القائمة"؟
+O gün aynı menüyü gören farklı kişi sayısı. Tüm KYK yurtlarında menü aynı olduğu için sayı ortak tutulur; aynı kişi menüyü birkaç kez açsa bir kez sayılır.|It is the number of different people who saw the same menu that day. All KYK dorms share one menu, so the count is shared too. Opening it several times counts once.|Hejmara kesên cuda ye ku wê rojê heman menû dîtine. Ji ber ku menûya hemû wargehên KYK yek e, hejmar hevpar e; kesek çend caran veke jî carekê tê jimartin.|هو عدد الأشخاص المختلفين الذين شاهدوا القائمة نفسها في ذلك اليوم. القائمة واحدة في كل سكنات KYK فالعدد مشترك، ويُحسب الشخص مرة واحدة مهما كرر فتحها.
+Yemeğe nasıl puan verir, yorum yazarım?|How do I rate a meal or leave a comment?|Ez çawa puan didim xwarinê û şîrove dinivîsim?|كيف أقيّم الطعام أو أكتب تعليقًا؟
+Her menünün altındaki değerlendirme alanından yıldız verip yorum yazabilirsin. Uygunsuz bir yorum görürsen yorumun yanındaki bildir düğmesini kullanabilirsin.|Use the rating area under each menu to give stars and write a comment. If you see an inappropriate comment, use the report button next to it.|Ji qada nirxandinê ya li binê her menûyê tu dikarî stêrk bidî û şîrove binivîsî. Heke şîroveyeke neguncaw bibînî, bişkoka gilî ya li kêlekê bi kar bîne.|استخدم مساحة التقييم أسفل كل قائمة لمنح النجوم وكتابة تعليق. إن رأيت تعليقًا غير لائق فاستخدم زر الإبلاغ بجانبه.
+Yurdumu nasıl değiştiririm?|How do I change my dorm?|Ez çawa wargeha xwe biguherim?|كيف أغيّر سكني؟
+Ayarlar > Profil bölümünde “Kaldığınız Yurt” alanından seçersin. Seçtiğin yurt bir sonraki açılışta hatırlanır.|Go to Settings and tap Dorm. Your choice is remembered next time.|Here Mîheng û dest bide Wargeh. Hilbijartina te cara din tê bîranîn.|اذهب إلى الإعدادات والمس "السكن". سيُحفظ اختيارك للمرة القادمة.
+Ayarlar'da “Yurt” satırına dokunup seçersin. Seçtiğin yurt bir sonraki açılışta hatırlanır.|Go to Settings and tap Dorm. Your choice is remembered next time.|Here Mîheng û dest bide Wargeh. Hilbijartina te cara din tê bîranîn.|اذهب إلى الإعدادات والمس "السكن". سيُحفظ اختيارك للمرة القادمة.
+Bilgilerim nerede saklanıyor?|Where is my information stored?|Agahiyên min li ku têne parastin?|أين تُحفظ معلوماتي؟
+Adın, yurdun, bölümün ve avatarın yalnızca bu cihazda tutulur. Ayrıntılar için Gizlilik ve çerezler sayfasına bakabilirsin.|Your name, dorm, department and avatar are kept only on this device. See the Privacy and cookies page for details.|Nav, wargeh, beş û avatara te tenê li ser vê cîhazê tên parastin. Ji bo hûrguliyan li rûpela Nepenî û çerez binêre.|يُحفظ اسمك وسكنك وقسمك وصورتك الرمزية على هذا الجهاز فقط. للتفاصيل راجع صفحة الخصوصية وملفات الارتباط.
+Karanlık modu nasıl açarım?|How do I turn on dark mode?|Ez çawa moda tarî vekim?|كيف أفعّل الوضع الداكن؟
+Ayarlar > Görünüm bölümünden Açık, Koyu ya da Sistem temasını seçebilirsin. Ana ekranın üstündeki ay simgesi de aynı işi yapar.|Choose Light, Dark or System under Settings > Appearance. The moon icon at the top of the home screen does the same.|Ji Mîheng > Xuyang tu dikarî Ronahî, Tarî an Pergal hilbijêrî. Nîşana heyvê ya li jora rûpelê jî heman karî dike.|اختر فاتح أو داكن أو النظام من الإعدادات > المظهر. أيقونة القمر أعلى الشاشة الرئيسية تؤدي الغرض نفسه.
+Telefonuma uygulama gibi nasıl eklerim?|How do I add it to my phone like an app?|Ez çawa wê wek sepan li telefona xwe zêde bikim?|كيف أضيفه إلى هاتفي كتطبيق؟
+Tarayıcının menüsünden “Ana ekrana ekle” seçeneğini kullan. Böylece KampüsCepte uygulama gibi tam ekran açılır.|Use "Add to Home Screen" in your browser menu. KampüsCepte will then open full screen like an app.|Ji menûya gerokê “Li ekrana sereke zêde bike” hilbijêre. Bi vî awayî KampüsCepte wek sepan bi ekrana tije vedibe.|استخدم خيار "إضافة إلى الشاشة الرئيسية" من قائمة المتصفح، فيفتح KampüsCepte بملء الشاشة كتطبيق.
+Bir hata buldum ya da öneri vermek istiyorum.|I found a bug or have a suggestion.|Min şaşiyek dît an pêşniyarek min heye.|وجدت خطأ أو لديّ اقتراح.
+İletişim bölümünden bize yazabilirsin. Menü hatası, öneri ve sorunları okuyup mümkün olan en kısa sürede değerlendiriyoruz.|Write to us from the Contact section. We read every menu error, suggestion and problem and look into it as soon as we can.|Ji beşa Têkilî tu dikarî ji me re binivîsî. Em hemû şaşî, pêşniyar û pirsgirêkan dixwînin û di demek kurt de dinirxînin.|راسلنا من قسم التواصل. نقرأ كل الأخطاء والاقتراحات والمشكلات وننظر فيها في أقرب وقت.
+İletişim & Destek|Contact and support|Têkilî û piştgirî|التواصل والدعم
+Bize ulaşın,|Get in touch,|Bi me re têkilî daynin,|تواصلوا معنا
+birlikte daha iyi olalım|let's make it better together|em bi hev re baştir bibin|لنصبح أفضل معًا
+Bir sorun mu var, bir hata mı fark ettin ya da KampüsCepte'yi daha iyi yapacak bir önerin mi var? Seni dinlemek isteriz.|Is something wrong, did you notice a mistake, or do you have an idea to improve KampüsCepte? We'd like to hear it.|Pirsgirêkek heye, te şaşiyek dît an pêşniyarek te heye ku KampüsCepte baştir bike? Em dixwazin guhê xwe bidin te.|هل من مشكلة أو لاحظت خطأ أو لديك اقتراح يحسّن KampüsCepte؟ يسعدنا أن نسمعك.
+E-posta desteği|Email support|Piştgiriya e-nameyê|الدعم عبر البريد
+Sorular, geri bildirimler ve diğer tüm konular için bize e-posta gönderebilirsin.|Email us with questions, feedback or anything else.|Ji bo pirs, nerîn û hemû mijarên din tu dikarî ji me re e-name bişînî.|راسلنا بالبريد لأي سؤال أو ملاحظة أو موضوع آخر.
+Adresi kopyala|Copy address|Navnîşanê kopî bike|انسخ العنوان
+E-posta gönder|Send email|E-name bişîne|أرسل بريدًا
+Ne hakkında yazacaksın?|What is it about?|Tu ê li ser çi binivîsî?|عمّ ستكتب؟
+Bir kategori seç, e-posta konusu hazır gelsin.|Pick a category and we'll fill in the subject line.|Kategoriyekê hilbijêre, mijara e-nameyê amade be.|اختر فئة ليُملأ موضوع الرسالة تلقائيًا.
+Menü hatası bildir|Report a menu error|Şaşiya menûyê ragihîne|أبلغ عن خطأ في القائمة
+Yanlış ya da eksik yemek bilgisi, güncel olmayan menüler.|Wrong or missing dishes, outdated menus.|Agahiyên xwarinê yên şaş an kêm, menûyên kevn.|أطباق خاطئة أو ناقصة أو قوائم قديمة.
+Hata bildir|Report a bug|Şaşiyê ragihîne|أبلغ عن خلل
+Uygulamada beklenmeyen bir sorun mu yaşıyorsun? Bize bildir.|Something not working as expected? Let us know.|Di sepanê de pirsgirêkeke nexwestî heye? Ji me re bêje.|هل تواجه مشكلة غير متوقعة في التطبيق؟ أخبرنا.
+Öneri gönder|Send a suggestion|Pêşniyarê bişîne|أرسل اقتراحًا
+Görmek istediğin bir özellik ya da iyileştirme fikrini paylaş.|Share a feature or improvement you'd like to see.|Taybetmendî an ramana baştirkirinê ya ku tu dixwazî parve bike.|شاركنا ميزة أو فكرة تحسين تودّ رؤيتها.
+Geri bildirimlerin bizim için değerli|Your feedback matters to us|Nerînên te ji bo me hêja ne|ملاحظاتك مهمة لنا
+Tüm mesajlar dikkatle incelenir. E-posta uygulaması açılmazsa adresi kopyalayıp kendi uygulamandan yazabilirsin.|We read every message carefully. If your email app doesn't open, copy the address and write from your own app.|Hemû peyam bi baldarî tên xwendin. Heke sepana e-nameyê venebe, navnîşanê kopî bike û ji sepana xwe binivîse.|نقرأ كل الرسائل بعناية. إن لم يُفتح تطبيق البريد فانسخ العنوان واكتب من تطبيقك.
+Kampüs hayatın cebinde.|Campus life in your pocket.|Jiyana kampusê di bêrîka te de.|حياتك الجامعية في جيبك.
+Elazığ'daki üniversite öğrencileri için yurt yemek menüleri, ders notları, testler, vize provaları, akademik takvim ve yol arkadaşı tek yerde.|Dorm menus, course notes, quizzes, mock exams, the academic calendar and ride sharing in one place for university students in Elazığ.|Ji bo xwendekarên zanîngehê yên Xarpêtê menûyên wargehan, nîşeyên dersan, test, provayên vîzeyê, salnameya akademîk û hevalê rê li cihekî ne.|قوائم طعام السكن وملاحظات الدروس والاختبارات والتقويم الأكاديمي ورفيق الطريق في مكان واحد لطلاب الجامعة في إيلازيغ.
+✓ Öğrenciler için ücretsiz|✓ Free for students|✓ Ji bo xwendekaran belaş|✓ مجاني للطلاب
+Tüm dersler|All courses|Hemû ders|كل المواد
+Reklam ver|Advertise|Reklam bide|أعلن معنا
+İletişim|Contact|Têkilî|التواصل
+E-posta|Email|E-name|البريد الإلكتروني
+Öneri ve istek|Suggestions|Pêşniyar û daxwaz|اقتراحات وطلبات
+Fikrini yaz|Share your idea|Ramana xwe binivîse|اكتب فكرتك
+Hata mı gördün?|Spotted a mistake?|Te şaşiyek dît?|هل لاحظت خطأ؟
+© 2026 KampüsCepte · Elazığ · Notlar ücretsizdir, para ile satılamaz.|© 2026 KampüsCepte · Elazığ · Notes are free and may not be sold.|© 2026 KampüsCepte · Xarpêt · Nîşe belaş in, bi pere nayên firotin.|© 2026 KampüsCepte · إيلازيغ · الملاحظات مجانية ولا يجوز بيعها.
+Sayfaları kaydırarak günleri gez|Swipe to move between days|Bikişîne û di nav rojan de bigere|اسحب للتنقل بين الأيام
+Gelecek günlerin menüsü|Upcoming menus|Menûya rojên bê|قوائم الأيام القادمة
+Kulaklıklı Genç|Student with headphones|Ciwanê bi guhikê|شاب بسماعات
+Takkeli Genç|Young man with a cap|Ciwanê bi kumik|شاب بطاقية
+Gözlüklü Öğrenci|Student with glasses|Xwendekarê bi berçavk|طالب بنظارة
+Sırt Çantalı Genç|Student with a backpack|Ciwanê bi çenteyê piştê|شاب بحقيبة ظهر
+Sarıklı Genç|Young man with a turban|Ciwanê bi şaşik|شاب بعمامة
+Keşiş|Monk|Keşîş|راهب
+Baretli Usta|Builder|Hosteyê bi baret|عامل بخوذة
+Laboratuvarcı|Lab worker|Laborant|فني مختبر
+Profesör|Professor|Profesor|أستاذ جامعي
+Mimar Adayı|Future architect|Namzedê mîmar|معماري المستقبل
+Yayıncı|Streamer|Weşanger|صانع بث
+Gözlüklü Abi|Man with glasses|Kekê bi berçavk|شاب كبير بنظارة
+Mavi Sarıklı|Blue turban|Şaşika şîn|عمامة زرقاء
+Zeybek|Zeybek|Zeybek|زيبك
+Kot Ceketli Genç|Denim jacket|Ciwanê bi çaketê kot|شاب بسترة جينز
+Kemençeci|Kemençe player|Kemançejen|عازف كمنجة
+Mezun|Graduate|Mezûn|خريج
+Laborant|Lab technician|Laborant|فني مختبر
+Hemşire (Erkek)|Nurse (male)|Hemşîre (mêr)|ممرض
+Hemşire|Nurse|Hemşîre|ممرضة
+Öğretmen|Teacher|Mamoste|معلم
+Pilot|Pilot|Pîlot|طيار
+Avukat|Lawyer|Parêzer|محامٍ
+Aşçı|Cook|Aşpêj|طاهٍ
+Yazılımcı|Developer|Nermalavsaz|مبرمج
+Bağlamacı|Bağlama player|Tembûrvan|عازف بغلمة
+Yöresel Genç|Traditional dress|Ciwanê herêmî|شاب بزي تقليدي
+İtfaiyeci|Firefighter|Agirkuj|رجل إطفاء
+Kasketli Genç|Flat cap|Ciwanê bi kasket|شاب بقبعة
+Çiftçi|Farmer|Cotkar|مزارع
+Yurt hakkında|About this dorm|Derbarê wargehê de|عن السكن
+Adres|Address|Navnîşan|العنوان
+Telefon|Phone|Telefon|الهاتف
+Otogara|To the bus station|Heta otogarê|إلى محطة الحافلات
+Havalimanına|To the airport|Heta balafirgehê|إلى المطار
+Haritada aç|Open in Maps|Di nexşeyê de veke|افتح في الخريطة
+Çamaşırhane|Laundry room|Cilşokxane|غرفة الغسيل
+Tüm KYK yurtlarında geçerli kurallar|Rules for all KYK dorms|Rêgezên hemû wargehên KYK|قواعد سارية في كل سكنات KYK
+Hafta içi|Weekdays|Rojên hefteyê|أيام الأسبوع
+Hafta sonu|Weekend|Dawiya hefteyê|نهاية الأسبوع
+Son yıkama|Last wash|Şuştina dawî|آخر غسلة
+22:00'den sonra makineler yıkama için kullanılmaz. Yurt time çalışanının olmadığı günlerde çamaşırhane 21:00'de kapanır.|Machines can't be used for washing after 22:00. On days without a dorm assistant on duty, the laundry room closes at 21:00.|Piştî 22:00 makîne ji bo şuştinê nayên bikaranîn. Rojên ku xebatkarê wargehê tune be cilşokxane di 21:00 de tê girtin.|لا تُستخدم الغسالات بعد 22:00. في الأيام التي لا يوجد فيها موظف مناوب تُغلق غرفة الغسيل في 21:00.
+çamaşır makinesi|washing machines|makîneyên cilşuştinê|غسالات
+biri renkli, biri beyaz|one for colours, one for whites|yek ji bo rengîn, yek ji bo spî|واحدة للملوّن وواحدة للأبيض
+kurutma makinesi|dryer|makîneya zuhakirinê|مجفف
+aynı anda en fazla|at most at one time|herî zêde di heman demê de|كحد أقصى في الوقت نفسه
+dakika|minutes|deqe|دقيقة
+en uzun program|longest programme|bernameya herî dirêj|أطول برنامج
+Yasak olanlar|Not allowed|Yên qedexe|الممنوعات
+Kilit programı|Lock programme|Bernameya kilîtê|برنامج القفل
+1 sa 25 dk'yı aşan programlar|Programmes longer than 1 h 25 min|Bernameyên ji 1 s 25 d dirêjtir|البرامج التي تتجاوز ساعة و25 دقيقة
+Ayakkabı ve kemer|Shoes and belts|Pêlav û qayîş|الأحذية والأحزمة
+Yastık, yorgan, nevresim|Pillows, duvets, bed linen|Balîf, lihêf, çarşev|الوسائد والألحفة والشراشف
+File ile yıkama|Washing in net bags|Şuştin bi torikê|الغسيل داخل كيس شبكي
+Elbise boyası|Fabric dye|Boyaxa cilan|صبغة الملابس
+Makine üstüne/içine deterjan kutusu|Detergent boxes on or in the machine|Qutiya deterjanê li ser an nav makîneyê|وضع علبة المنظف فوق الغسالة أو داخلها
+Poşet, çanta, deterjan bırakmak|Leaving bags or detergent behind|Hiştina poşet, çente an deterjanê|ترك الأكياس أو الحقائب أو المنظفات
+Kullanım kuralları|How to use it|Rêgezên bikaranînê|قواعد الاستخدام
+Çamaşırın türüne uygun programı seç; israfı önlemek için makineyi ideal düzeyde doldur.|Choose the programme that suits your laundry and fill the machine properly to avoid waste.|Bernameya li gorî cilan hilbijêre; ji bo ku israf çênebe makîneyê bi qasî pêwîst dagire.|اختر البرنامج المناسب لنوع الغسيل واملأ الغسالة بالقدر المناسب لتجنب الهدر.
+Yeterli deterjan koy ve makinenin kapağının tam kapandığından emin ol.|Use enough detergent and make sure the door is fully closed.|Têra xwe deterjan têxe û piştrast bibe ku derî baş girtî ye.|ضع كمية كافية من المنظف وتأكد من إغلاق الباب جيدًا.
+Program bitmeden makinenin başında ol; başkalarının da sıra beklediğini unutma.|Be at the machine before the programme ends. Others are waiting too.|Berî ku bername biqede li ber makîneyê be; ji bîr neke ku kesên din jî li benda dorê ne.|كن عند الغسالة قبل انتهاء البرنامج، فهناك من ينتظر دوره.
+Zamanında boşaltılmayan makineler görevlilerce boşaltılır.|Machines not emptied on time are emptied by staff.|Makîneyên ku di wextê xwe de neyên valakirin ji aliyê karmendan ve tên valakirin.|يفرغ الموظفون الغسالات التي لا تُفرَّغ في وقتها.
+Yıkanan çamaşırları kurutma makinesinde kurut; odada dağınık şekilde bırakma.|Dry your washing in the dryer. Don't leave it lying around the room.|Cilên şuştî di makîneya zuhakirinê de zuha bike; li odeyê belav nehêle.|جفّف الغسيل في المجفف ولا تتركه مبعثرًا في الغرفة.
+Program bitince kapak bir süre kilitli kalır. Uyarı ışığı yanmadan kapağı zorlama; açılmazsa görevliden yardım iste.|The door stays locked for a while after the programme ends. Don't force it before the light comes on. If it won't open, ask staff for help.|Piştî bernameyê derî demekê girtî dimîne. Berî ku ronahiya hişyariyê vêkeve derî bi zorê veneke; heke venebe alîkariyê ji karmend bixwaze.|يبقى الباب مقفلًا لفترة بعد انتهاء البرنامج. لا تفتحه بالقوة قبل إضاءة الضوء، وإن لم يُفتح فاطلب مساعدة الموظف.
+İşin bitince makinenin elektriğini kapat.|Switch the machine off when you're done.|Dema karê te qediya makîneyê vemirîne.|أطفئ الغسالة عند الانتهاء.
+Arıza olursa hemen görevliye bildir.|Report any fault to staff right away.|Heke xera bibe tavilê ji karmend re bêje.|أبلغ الموظف فورًا عن أي عطل.
+Temizlik sırasında yerler kuruyana kadar çamaşırhaneye girme. Görevli sandalyelerine oturma.|During cleaning, stay out until the floor is dry. Don't sit on staff chairs.|Di dema paqijiyê de heta ku erd zuha nebe nekeve cilşokxaneyê. Li ser kursiyên karmendan rûnene.|أثناء التنظيف لا تدخل حتى تجف الأرضية، ولا تجلس على كراسي الموظفين.
+Çamaşırhane sorumlusu yokken yurt time çalışanları sorumludur. Çamaşırhanede ve yangın merdiveninde sigara içilmez.|When the laundry supervisor is away, dorm assistants are in charge. No smoking in the laundry room or on the fire escape.|Dema berpirsê cilşokxaneyê tune be xebatkarên wargehê berpirs in. Li cilşokxaneyê û derenceyên agir cixare nayê kişandin.|عند غياب مسؤول الغسيل يكون موظفو السكن المناوبون مسؤولين. يُمنع التدخين في غرفة الغسيل وسلم الحريق.
+Kurallara uymayan öğrenciler hakkında Yurt İdare ve İşletme Yönetmeliği'ne göre disiplin işlemi başlatılır.|Students who break the rules face disciplinary action under the dorm regulations.|Li dijî xwendekarên ku rêgezan bin pê dikin li gorî rêziknameya wargehan pêvajoya dîsîplînê tê destpêkirin.|يخضع الطلاب المخالفون لإجراءات تأديبية وفق لائحة إدارة السكنات.
+Yurt İdaresi|Dorm administration|Rêveberiya wargehê|إدارة السكن
+Elazığ'daki üç KYK erkek yurdundan biri. Çaydaçıra Mahallesi'nde, İzzetpaşa Kız Yurdu ile aynı bölgede bulunur. Elazığ'daki KYK yurtları arasında otogara en uzak olanıdır; şehir merkezine ve kampüse genellikle toplu taşımayla gidilir.|One of the three KYK men's dorms in Elazığ. It is in the Çaydaçıra neighbourhood, close to İzzetpaşa Women's Dorm. It is the KYK dorm farthest from the bus station; most students take public transport to the city centre and campus.|Yek ji sê wargehên kuran ên KYK yên Xarpêtê ye. Li taxa Çaydaçira, li heman herêma Wargeha Keçan a Îzzetpaşa ye. Di nav wargehên KYK de ji otogarê herî dûr e; bi gelemperî bi veguhastina giştî diçin navenda bajêr û kampusê.|أحد ثلاثة سكنات للطلاب تابعة لـ KYK في إيلازيغ. يقع في حي تشايداتشيرا قرب سكن عزت باشا للطالبات، وهو الأبعد عن محطة الحافلات؛ ويُقصد وسط المدينة والحرم غالبًا بالمواصلات العامة.
+Kültür Mahallesi'ndeki KYK erkek yurdu. Elazığ'daki üç KYK erkek yurdundan biridir.|A KYK men's dorm in the Kültür neighbourhood, one of three in Elazığ.|Wargeha kuran a KYK ya li taxa Kulturê, yek ji sê wargehên kuran ên Xarpêtê.|سكن طلاب تابع لـ KYK في حي كولتور، وهو أحد ثلاثة سكنات للطلاب في إيلازيغ.
+Ataşehir Mahallesi'ndeki KYK erkek yurdu. Fethi Sekin Kız Yurdu ile aynı mahallededir.|A KYK men's dorm in the Ataşehir neighbourhood, near Fethi Sekin Women's Dorm.|Wargeha kuran a KYK ya li taxa Ataşehirê, li heman taxa Wargeha Keçan a Fethi Sekin.|سكن طلاب تابع لـ KYK في حي أتاشهير، في الحي نفسه لسكن فتحي سكين للطالبات.
+Ataşehir Mahallesi'ndeki KYK kız yurdu. Elazığ'daki KYK yurtları arasında otogara en yakın olanıdır.|A KYK women's dorm in the Ataşehir neighbourhood. It is the KYK dorm closest to the bus station.|Wargeha keçan a KYK ya li taxa Ataşehirê. Di nav wargehên KYK yên Xarpêtê de ji otogarê herî nêzîk e.|سكن طالبات تابع لـ KYK في حي أتاشهير، وهو الأقرب إلى محطة الحافلات بين سكنات KYK في إيلازيغ.
+Üniversite Mahallesi'nde, Zübeyde Hanım Caddesi üzerindeki KYK kız yurdu. Fırat Üniversitesi yerleşkesine yakındır.|A KYK women's dorm on Zübeyde Hanım Street in the Üniversite neighbourhood, close to the Fırat University campus.|Wargeha keçan a KYK ya li ser cadeya Zübeyde Hanım, li taxa Zanîngehê. Nêzîkî kampusa Zanîngeha Firatê ye.|سكن طالبات تابع لـ KYK في شارع زبيدة هانم بحي الجامعة، قريب من حرم جامعة الفرات.
+Fırat Üniversitesi'nin girişinde, Zübeyde Hanım Caddesi üzerinde bulunan KYK kız yurdu. Kampüse en yakın yurtlardan biridir.|A KYK women's dorm on Zübeyde Hanım Street at the entrance of Fırat University, one of the closest dorms to campus.|Wargeha keçan a KYK ya li ber deriyê Zanîngeha Firatê, li ser cadeya Zübeyde Hanım. Yek ji wargehên herî nêzîkî kampusê ye.|سكن طالبات تابع لـ KYK عند مدخل جامعة الفرات في شارع زبيدة هانم، وهو من أقرب السكنات إلى الحرم.
+Bu gün için menü yayımlanmadı.|No menu published for this day.|Ji bo vê rojê menû nehatiye weşandin.|لم تُنشر قائمة لهذا اليوم.
+Bu öğünün menüsü henüz eklenmedi.|This meal's menu hasn't been added yet.|Menûya vê danê hê nehatiye zêdekirin.|لم تُضَف قائمة هذه الوجبة بعد.
+Öğle yemeği menüsü|Lunch menu|Menûya nîvro|قائمة الغداء
+Bu hafta için menü henüz yayımlanmadı.|This week's menu hasn't been published yet.|Menûya vê hefteyê hê nehatiye weşandin.|لم تُنشر قائمة هذا الأسبوع بعد.
+Yemekhane kapalı|Dining hall closed|Xwaringeh girtî ye|المطعم مغلق
+Yemekhane bugün kapalı|The dining hall is closed today|Xwaringeh îro girtî ye|المطعم مغلق اليوم
+Yaz tatili|Summer break|Betlaneya havînê|عطلة الصيف
+Sınav dönemi|Exam period|Dema azmûnan|فترة الامتحانات
+2026–2027 akademik yılı tamamlandı|The 2026–2027 academic year is over|Sala akademîk a 2026–2027 qediya|انتهى العام الأكاديمي 2026–2027
+Bugün sınav günü, başarılar|Exam day, good luck|Îro roja azmûnê ye, serkeftin|اليوم يوم امتحان، بالتوفيق
+Sınav yarın, başarılar|Exam tomorrow, good luck|Azmûn sibe ye, serkeftin|الامتحان غدًا، بالتوفيق
+Süre doldu, mola zamanı|Time's up, take a break|Dem qediya, wextê navberê ye|انتهى الوقت، حان وقت الاستراحة
+Mola bitti, çalışmaya dön|Break's over, back to work|Navber qediya, vegere xebatê|انتهت الاستراحة، عد إلى الدراسة
+Sınır aşıldı|Over the limit|Sînor hat derbaskirin|تجاوزت الحد
+Çalışıyor|Running|Dixebite|قيد التشغيل
+saat hakkın kaldı|hours left to miss|saet mafê te maye|ساعة غياب متبقية
+Molayı atla|Skip break|Navberê derbas bike|تخطَّ الاستراحة
+Geçmek için finalden|You need on the final to pass|Ji bo derbasbûnê di fînalê de|تحتاج في النهائي للنجاح
+Bu vizeyle mümkün değil|Not possible with this midterm|Bi vê vîzeyê ne mimkun e|غير ممكن بهذه الدرجة
+Harf notuna göre|By letter grade|Li gorî nota tîpî|حسب الدرجة الحرفية
+Mümkün değil|Not possible|Ne mimkun e|غير ممكن
+Aramana uyan sonuç yok.|Nothing matches your search.|Tiştek li gorî lêgerîna te nehat dîtin.|لا توجد نتائج مطابقة لبحثك.
+Listede yok mu?|Not on the list?|Di lîsteyê de tune?|غير موجود في القائمة؟
+Bu adla ekle|Add with this name|Bi vî navî zêde bike|أضف بهذا الاسم
+Ders grubu|Course group|Koma dersan|مجموعة المواد
+Bu dönemin dersleri yakında eklenecek.|Courses for this term are coming soon.|Dersên vê demê di nêz de dê bên zêdekirin.|ستُضاف مواد هذا الفصل قريبًا.
+Sıradaki tarih|Next date|Dîroka paşê|التاريخ التالي
+Bu türde yaklaşan tarih yok.|No upcoming dates of this type.|Di vî cureyî de dîroka nêzîk tune.|لا توجد تواريخ قادمة من هذا النوع.
+Bu gün için takvimde kayıt yok.|Nothing on the calendar for this day.|Ji bo vê rojê di salnameyê de tiştek tune.|لا يوجد شيء في التقويم لهذا اليوم.
+Başörtülü Öğrenci|Student with headscarf|Xwendekara bi şarpe|طالبة محجبة
+Başörtülü Doktor|Doctor with headscarf|Bijîşka bi şarpe|طبيبة محجبة
+Mezun Kız|Graduate|Keça mezûn|خريجة
+Hintli Öğrenci|Indian student|Xwendekara hindî|طالبة هندية
+Kıvırcık Saçlı Kız|Curly hair|Keça porkurîşk|فتاة بشعر مجعد
+Uzun Saçlı Kız|Long hair|Keça pordirêj|فتاة بشعر طويل
+Ressam Kız|Painter|Keça wênesaz|رسامة
+Kitap Kurdu|Bookworm|Hezkira pirtûkan|عاشقة الكتب
+Renkli Saçlı Kız|Colourful hair|Keça porrengîn|فتاة بشعر ملون
+Siyah Başörtülü|Black headscarf|Bi şarpeya reş|بحجاب أسود
+Doktor Kız|Doctor|Keça bijîşk|طبيبة
+Bilge Hanım|Wise lady|Xanima zana|سيدة حكيمة
+Yöresel Kız|Traditional dress|Keça herêmî|فتاة بزي تقليدي
+Kemençeci Kız|Kemençe player|Keça kemançejen|عازفة كمنجة
+Örgülü Kız|Braided hair|Keça bi kezî|فتاة بضفائر
+Öğretmen Kız|Teacher|Keça mamoste|معلمة
+Pilot Kız|Pilot|Keça pîlot|طيارة
+Mühendis Kız|Engineer|Keça endezyar|مهندسة
+Baklavacı Kız|Baklava maker|Keça baqlawesaz|صانعة بقلاوة
+Avukat Kız|Lawyer|Keça parêzer|محامية
+Mimar Kız|Architect|Keça mîmar|معمارية
+Veteriner Kız|Vet|Keça veterîner|طبيبة بيطرية
+Altınlı Yöresel Kız|Traditional dress with gold|Keça herêmî ya bi zêr|فتاة بزي تقليدي وحلي ذهبية
+Bağlamacı Kız|Bağlama player|Keça tembûrvan|عازفة بغلمة
+Antrenör Kız|Coach|Keça rahêner|مدربة
+Gülümseyen Kız|Smiling girl|Keça bi ken|فتاة مبتسمة
+Adını ve avatarını değiştir|Change your name and avatar|Nav û avatara xwe biguhere|غيّر اسمك وصورتك
+Bölüm seç|Choose department|Beşê hilbijêre|اختر القسم
+Seçtiğin avatar · büyütmek için dokun|Your avatar · tap to enlarge|Avatara te · ji bo mezinkirinê dest bidê|صورتك الرمزية · المس للتكبير
+Kaydedildi ✅|Saved ✅|Hate tomarkirin ✅|تم الحفظ ✅
+E-posta adresi kopyalandı ✅|Email address copied ✅|Navnîşana e-nameyê hat kopîkirin ✅|تم نسخ البريد الإلكتروني ✅
+Adresi seçtim, kopyalayabilirsin|Address selected, you can copy it|Navnîşan hat hilbijartin, dikarî kopî bikî|تم تحديد العنوان، يمكنك نسخه
+Çıkmak için tekrar geri bas|Press back again to exit|Ji bo derketinê dîsa paş bitikîne|اضغط رجوع مرة أخرى للخروج
+Anladım|Got it|Min fêm kir|فهمت
+KampüsCepte'yi tercih ettiğiniz için teşekkür ederiz. 💙|Thank you for choosing KampüsCepte. 💙|Spas ji bo tercîhkirina KampüsCepte. 💙|شكرًا لاختياركم KampüsCepte. 💙
+2–3 Kasım tarihlerinde uygulamamıza yönelik spam saldırıları gerçekleşti. Gerekli güvenlik önlemleri alınarak anında müdahale edildi. Ders notları, yemek menüleri ve Yol Arkadaşı hizmet vermeye devam ediyor.|Our app was hit by spam attacks on 2–3 November. We responded at once and took the necessary security measures. Course notes, menus and Ride Buddy keep running.|Di 2–3 Mijdarê de êrîşên spamê li ser sepana me çêbûn. Tedbîrên ewlehiyê hatin girtin û tavilê mudaxele hat kirin. Nîşeyên dersan, menû û Hevalê Rê berdewam in.|تعرّض تطبيقنا لهجمات بريد مزعج في 2–3 نوفمبر. تدخلنا فورًا واتخذنا الإجراءات الأمنية اللازمة. ملاحظات الدروس والقوائم ورفيق الطريق تعمل كالمعتاد.
+Kardan adam. Dokun zıplasın, sürükle kaysın.|Snowman. Tap to make it jump, drag to slide it.|Mirovê berfê. Dest bidê da ku bilîze, bikişîne da ku bişemite.|رجل ثلج. المسه ليقفز واسحبه لينزلق.
+Elazığ'da kar yağıyor|It's snowing in Elazığ|Li Xarpêtê berf dibare|الثلج يتساقط في إيلازيغ
+Elazığ karlı|Snow on the ground in Elazığ|Li Xarpêtê berf heye|إيلازيغ مغطاة بالثلج
+4–6. sınıfta klinik uygulama ve staj rotasyonları olduğu için haftalık ders programı gösterilmiyor. Takvim ve sınav tarihleri aşağıda.|Years 4–6 have clinical rotations, so there is no weekly timetable. The calendar and exam dates are below.|Di polên 4–6an de ji ber rotasyonên klînîkî bernameya heftane nayê nîşandan. Salname û dîrokên azmûnan li jêr in.|في السنوات 4–6 توجد دورات سريرية، لذا لا يُعرض جدول أسبوعي. التقويم ومواعيد الامتحانات في الأسفل.
+Program yükleniyor…|Loading timetable…|Bername tê barkirin…|جارٍ تحميل الجدول…
+Program şu an yüklenemedi.|The timetable couldn't be loaded.|Bername niha nehat barkirin.|تعذّر تحميل الجدول الآن.
+Bu hafta için ders programı yok (tatil ya da sınav haftası olabilir).|No timetable for this week (it may be a holiday or exam week).|Ji bo vê hefteyê bername tune (dibe ku hefteya betlane an azmûnê be).|لا يوجد جدول لهذا الأسبوع (قد يكون أسبوع عطلة أو امتحانات).
+Bölümünü seç…|Choose your department…|Beşa xwe hilbijêre…|اختر قسمك…
+Listede yok / diğer|Not listed / other|Di lîsteyê de tune / din|غير موجود / أخرى
+Bölüm ve Sınıf|Department and year|Beş û pol|القسم والسنة
+Şube (lab ve bazı dersler şubeye göre değişir)|Section (labs and some courses vary by section)|Şax (lab û hin ders li gorî şaxê diguherin)|الشعبة (تختلف المختبرات وبعض المواد حسبها)
+Adli Bilişim Mühendisliği 2026–2027 güz haftalık ders programı (Teknoloji Fakültesi). 2. öğretimde yalnızca 3. ve 4. sınıf programı yayımlanmış. Genel akademik takvim gösterilir.|Digital Forensics Engineering weekly timetable, fall 2026–2027 (Faculty of Technology). For the evening programme only years 3 and 4 are published. The general academic calendar is shown.|Bernameya heftane ya Endezyariya Edlî ya Dîjîtal, payîza 2026–2027 (Fakulteya Teknolojiyê). Di ferma 2an de tenê bernameya polên 3 û 4 hatiye weşandin. Salnameya akademîk a giştî tê nîşandan.|الجدول الأسبوعي لهندسة الأدلة الرقمية، خريف 2026–2027 (كلية التكنولوجيا). للدراسة المسائية نُشر جدول السنتين 3 و4 فقط. يُعرض التقويم الأكاديمي العام.
+Bu bölüm için genel akademik takvim gösterilir. Ders programı henüz eklenmedi.|The general academic calendar is shown for this department. The timetable hasn't been added yet.|Ji bo vê beşê salnameya akademîk a giştî tê nîşandan. Bernameya dersan hê nehatiye zêdekirin.|يُعرض التقويم الأكاديمي العام لهذا القسم. لم يُضَف جدول الدروس بعد.
+Henüz oy yok|No votes yet|Hê deng tune|لا توجد أصوات بعد
+teşekkürler|thank you|spas|شكرًا
+Oy kaydedilemedi|Couldn't save your vote|Deng nehat tomarkirin|تعذّر حفظ صوتك
+indirme|downloads|daxistin|تنزيل
+Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de açıp tekrar dene.|This browser doesn't allow Google sign-in. Open the page in Chrome or Safari and try again.|Ev gerok destûrê nade têketina Google. Rûpelê di Chrome an Safari de veke û dîsa biceribîne.|هذا المتصفح لا يسمح بتسجيل الدخول عبر Google. افتح الصفحة في Chrome أو Safari وحاول مجددًا.
+Google ile giriş yapılamadı, tekrar dener misin?|Google sign-in failed. Please try again.|Têketina bi Google pêk nehat, dîsa biceribîne.|تعذّر الدخول عبر Google، حاول مرة أخرى.
+Ad en az 2 karakter olmalı.|The name must have at least 2 characters.|Divê nav herî kêm 2 tîp be.|يجب ألا يقل الاسم عن حرفين.
+Ad en fazla 24 karakter olabilir.|The name can have at most 24 characters.|Nav dikare herî zêde 24 tîp be.|يجب ألا يزيد الاسم على 24 حرفًا.
+Adda yalnızca harf, rakam, boşluk, nokta, - ve _ olabilir.|Names can only use letters, numbers, spaces, dots, - and _.|Di nav de tenê tîp, hejmar, valahî, xal, - û _ dikarin hebin.|يُسمح في الاسم بالحروف والأرقام والمسافات والنقاط و- و_ فقط.
+Bu adı kullanamazsın, başka bir ad seç.|You can't use this name. Choose another one.|Tu nikarî vî navî bi kar bînî, navekî din hilbijêre.|لا يمكنك استخدام هذا الاسم، اختر اسمًا آخر.
+kişi bu menüye baktı|people viewed this menu|kesan li vê menûyê nihêrî|شخصًا شاهدوا هذه القائمة
+Her cihaz bir menüyü bir kez sayılır|Each device counts once per menu|Her cîhaz ji bo menûyekê carekê tê jimartin|يُحسب كل جهاز مرة واحدة لكل قائمة
+Bu ad başka biri tarafından alınmış, başka bir ad dene.|This name is taken. Try another.|Ev nav hatiye girtin, navekî din biceribîne.|هذا الاسم مستخدم، جرّب اسمًا آخر.
+Ad kaydedilemedi, biraz sonra tekrar dener misin?|Couldn't save the name. Please try again shortly.|Nav nehat tomarkirin, piştî demekê dîsa biceribîne.|تعذّر حفظ الاسم، حاول بعد قليل.
+Yorum yazma geçici olarak kapalı.|Comments are temporarily closed.|Şîrovekirin demkî girtî ye.|التعليقات مغلقة مؤقتًا.
+Giriş yapıldı, artık yorum yazabilirsin|Signed in. You can comment now|Têketin çêbû, êdî dikarî şîrove binivîsî|تم تسجيل الدخول، يمكنك التعليق الآن
+Biraz daha yaz, en az 3 karakter.|Write a bit more, at least 3 characters.|Hinekî din binivîse, herî kêm 3 tîp.|اكتب المزيد، 3 أحرف على الأقل.
+Yorumunda uygunsuz bir ifade var, düzeltip tekrar dene.|Your comment contains inappropriate language. Edit it and try again.|Di şîroveya te de gotineke neguncaw heye, rast bike û dîsa biceribîne.|في تعليقك عبارة غير لائقة، عدّله وحاول مجددًا.
+Önce yorumlarda görünecek adını seç.|First choose the name shown on your comments.|Pêşî navê ku di şîroveyan de dê xuya bike hilbijêre.|اختر أولًا الاسم الذي سيظهر في التعليقات.
+Yorumun paylaşıldı|Comment posted|Şîroveya te hat parvekirin|تم نشر تعليقك
+Gönderilemedi. Biraz bekleyip tekrar dener misin?|Couldn't send. Please wait a moment and try again.|Nehat şandin. Hinekî bisekine û dîsa biceribîne.|تعذّر الإرسال، انتظر قليلًا وحاول مجددًا.
+Bağlantı sorunu oldu, tekrar dener misin?|Connection problem. Please try again.|Pirsgirêka girêdanê çêbû, dîsa biceribîne.|حدثت مشكلة في الاتصال، حاول مرة أخرى.
+Henüz yorum yok.|No comments yet.|Hê şîrove tune.|لا توجد تعليقات بعد.
+İlk yorumu sen yaz.|Be the first to comment.|Şîroveya pêşîn tu binivîse.|كن أول من يعلّق.
+Yorum silinemedi, tekrar dener misin?|Couldn't delete the comment. Please try again.|Şîrove nehat jêbirin, dîsa biceribîne.|تعذّر حذف التعليق، حاول مرة أخرى.
+Bu yorumu neden bildiriyorsun? (kısaca)|Why are you reporting this comment? (briefly)|Çima tu vê şîroveyê radigihînî? (bi kurtî)|لماذا تبلّغ عن هذا التعليق؟ (باختصار)
+Bu yorumu zaten bildirmiştin, teşekkürler.|You already reported this comment, thank you.|Te berê ev şîrove ragihandibû, spas.|لقد أبلغت عن هذا التعليق سابقًا، شكرًا.
+Uygunsuz yorum|Inappropriate comment|Şîroveya neguncaw|تعليق غير لائق
+Türkçe|Turkish|Tirkî|التركية
+‹ Ders notları|‹ Course notes|‹ Nîşeyên dersan|‹ ملاحظات الدروس
+Vize|Midterm|Vîze|النصفي
+Final|Final|Fînal|النهائي
+Bütünleme|Resit|Bûtunleme|الإعادة
+Diğer sınavlar|Other exams|Azmûnên din|امتحانات أخرى
+Cevaplı|With answers|Bi bersiv|مع الأجوبة
+Görüntüle|View|Bibîne|عرض
+İndir|Download|Daxe|تنزيل
+PDF indir|Download PDF|PDF daxe|تنزيل PDF
+PDF'i aç|Open PDF|PDF veke|فتح PDF
+Üniteler|Units|Unîte|الوحدات
+Provalar|Mock exams|Prova|اختبارات تجريبية
+Denemeler|Practice exams|Ceribandin|محاولات
+Atölye|Workshop|Atolye|ورشة
+Çıkmış|Past exams|Derketî|أسئلة سابقة
+Çıkmış sorular|Past exam questions|Pirsên derketî|أسئلة السنوات السابقة
+Vize konuları|Midterm topics|Mijarên vîzeyê|مواضيع النصفي
+Final konuları|Final topics|Mijarên fînalê|مواضيع النهائي
+Ek · hızlı tekrar|Extra · quick review|Pêvek · dubareya bilez|إضافي · مراجعة سريعة
+Başlanmadı|Not started|Nehatiye destpêkirin|لم يبدأ
+Tamamlandı|Completed|Qediya|مكتمل
+Tekrar öneriliyor|Review suggested|Dubare tê pêşniyarkirin|يُنصح بالمراجعة
+Teste başla|Start quiz|Dest bi testê bike|ابدأ الاختبار
+Sonucu gör|See result|Encamê bibîne|عرض النتيجة
+Konu özeti|Summary|Kurteya mijarê|ملخص
+Notu aç|Open notes|Nîşeyê veke|فتح الملاحظات
+Sınav Koçum|My Exam Coach|Rahênerê min ê azmûnê|مدرب الامتحان
+Seviye tespitiyle başla · sana özel plan, anlatım, alıştırma ve gerçek sınav simülasyonu|Start with a level check, then get your own plan, lessons, practice and a realistic exam simulation|Bi destnîşankirina astê dest pê bike · plana taybet, vegotin, rahênan û sîmulasyona azmûnê|ابدأ بتحديد المستوى ثم احصل على خطة خاصة وشرح وتمارين ومحاكاة لامتحان حقيقي
+Çoktan seçmeli|Multiple choice|Bijarte|اختيار من متعدد
+Doğru – Yanlış|True or false|Rast – Şaş|صح أو خطأ
+Boşluk doldurma|Fill in the blank|Dagirtina valahiyê|املأ الفراغ
+Boşluk|Blank|Valahî|فراغ
+Ders bulunamadı.|Course not found.|Ders nehat dîtin.|لم يُعثر على المادة.
+Ders yüklenemedi. Sayfayı yenilemeyi dene.|The course couldn't be loaded. Try refreshing the page.|Ders nehat barkirin. Rûpelê nû bike.|تعذّر تحميل المادة. حاول تحديث الصفحة.
+‹ Önceki|‹ Previous|‹ Berê|‹ السابق
+Sonraki ›|Next ›|Paşê ›|التالي ›
+Doğru|Correct|Rast|صحيح
+Yanlış|Wrong|Şaş|خطأ
+Boş|Blank|Vala|فارغ
+doğru|correct|rast|صحيح
+yanlış|wrong|şaş|خطأ
+boş|blank|vala|فارغ
+soru|questions|pirs|سؤال
+Testi bitir|Finish quiz|Testê biqedîne|إنهاء الاختبار
+Bitir|Finish|Biqedîne|إنهاء
+Baştan başla|Start over|Ji serî dest pê bike|ابدأ من جديد
+Bu ünitedeki bütün cevapların silinir. Önceki sonuçların geçmişte kalır.|All your answers in this unit will be deleted. Earlier results stay in your history.|Hemû bersivên te yên vê unîteyê tên jêbirin. Encamên berê di dîrokê de dimînin.|ستُحذف كل إجاباتك في هذه الوحدة. تبقى نتائجك السابقة في السجل.
+Mükemmel!|Excellent!|Pir baş!|ممتاز!
+Bu üniteyi büyük ölçüde öğrenmişsin.|You know most of this unit.|Te piraniya vê unîteyê hîn bûye.|لقد أتقنت معظم هذه الوحدة.
+Çok iyi!|Very good!|Gelek baş!|جيد جدًا!
+Birkaç noktayı tekrar ederek başarını artırabilirsin.|Review a few points to do even better.|Bi dubarekirina çend xalan dikarî serkeftina xwe zêde bikî.|راجع بعض النقاط لتحسين نتيجتك.
+İyi bir başlangıç|A good start|Destpêkeke baş|بداية جيدة
+Eksik olduğun konulara biraz daha çalışmalısın.|Spend a little more time on your weak topics.|Divê tu hinekî din li ser mijarên kêm bixebitî.|عليك أن تدرس أكثر المواضيع التي تنقصك.
+Tekrar etmekte fayda var|Worth another look|Dubarekirin baş e|من المفيد أن تراجع
+Bu üniteyi notlardan yeniden gözden geçirmeni öneriyoruz.|We suggest going over this unit again in the notes.|Em pêşniyar dikin ku tu vê unîteyê ji nîşeyan dîsa binêrî.|نقترح مراجعة هذه الوحدة من الملاحظات مجددًا.
+Sonuç|Result|Encam|النتيجة
+aynı|same|wek hev|نفسها
+Yanlışlarımı incele|Review my mistakes|Şaşiyên min binêre|راجع أخطائي
+Boş soruları incele|Review blanks|Pirsên vala binêre|راجع الأسئلة الفارغة
+Yanlış ve boşları çöz|Redo wrong and blank ones|Yên şaş û vala çareser bike|حل الخاطئة والفارغة
+Boşları çöz|Answer the blanks|Yên vala çareser bike|حل الفارغة
+Yanlışları tekrar çöz|Redo wrong answers|Yên şaş dîsa çareser bike|أعد حل الخاطئة
+Testi baştan çöz|Retake the quiz|Testê ji serî ve çareser bike|أعد الاختبار من البداية
+Ünitenin notunu aç|Open unit notes|Nîşeya unîteyê veke|افتح ملاحظات الوحدة
+Bu grupta soru yok.|No questions in this group.|Di vê komê de pirs tune.|لا توجد أسئلة في هذه المجموعة.
+senin cevabın|your answer|bersiva te|إجابتك
+Senin cevabın:|Your answer:|Bersiva te:|إجابتك:
+Bu soruyu yeniden çöz ›|Redo this question ›|Vê pirsê dîsa çareser bike ›|أعد حل هذا السؤال ›
+Açıklama|Explanation|Ravekirin|الشرح
+Kelime havuzu · boşluğa yerleştirmek için dokun|Word bank · tap to place in the blank|Peyv · ji bo danîna valahiyê dest bidê|بنك الكلمات · المس لوضع الكلمة في الفراغ
+Cevap gösterildi.|Answer shown.|Bersiv hat nîşandan.|عُرضت الإجابة.
+Harika! Doğru cevap verdin.|Great! That's correct.|Bijî! Te bersiva rast da.|رائع! إجابة صحيحة.
+Bu cevap doğru değil.|That's not correct.|Ev bersiv ne rast e.|هذه الإجابة غير صحيحة.
+Sonraki soru ›|Next question ›|Pirsa paşê ›|السؤال التالي ›
+Boş bırak ve bitir|Leave blank and finish|Vala bihêle û biqedîne|اتركه فارغًا وأنهِ
+Boş bırak ›|Leave blank ›|Vala bihêle ›|اتركه فارغًا ›
+Cevabı göster|Show answer|Bersivê nîşan bide|أظهر الإجابة
+Vize provaları|Midterm mock exams|Provayên vîzeyê|اختبارات تجريبية للنصفي
+Final provası|Final mock exam|Provaya fînalê|اختبار تجريبي للنهائي
+Final provaları|Final mock exams|Provayên fînalê|اختبارات تجريبية للنهائي
+Prova yok.|No mock exams.|Prova tune.|لا توجد اختبارات تجريبية.
+Karışık denemeler|Mixed practice exams|Ceribandinên tevlihev|محاولات مختلطة
+her açılışta farklı sorular|different questions each time|her carê pirsên cuda|أسئلة مختلفة في كل مرة
+Sınav modu|Exam mode|Moda azmûnê|وضع الامتحان
+Çalışma modu|Study mode|Moda xebatê|وضع الدراسة
+Süre yok. Her soruyu işaretleyince doğru cevap ve açıklama hemen görünür.|No time limit. The correct answer and explanation appear as soon as you answer.|Dem tune. Dema tu her pirsê nîşan bikî bersiva rast û ravekirin tavilê xuya dibe.|بلا وقت محدد. تظهر الإجابة الصحيحة والشرح فور اختيارك.
+Önceki denemelerin|Your earlier attempts|Ceribandinên te yên berê|محاولاتك السابقة
+‹ Çıkış (ilerlemen kayıtlı)|‹ Exit (progress saved)|‹ Derketin (pêşketina te tomarkirî ye)|‹ خروج (تقدمك محفوظ)
+⚑ İşaretli|⚑ Marked|⚑ Nîşankirî|⚑ مُعلَّم
+⚐ İşaretle|⚐ Mark|⚐ Nîşan bike|⚐ علّم
+Süre doldu.|Time's up.|Dem qediya.|انتهى الوقت.
+Harika, sınava hazırsın!|Great, you're ready for the exam!|Pir baş, tu ji azmûnê re amade yî!|رائع، أنت جاهز للامتحان!
+Güzel sonuç. Yanlışlarına bir göz at.|Nice result. Have a look at your mistakes.|Encameke baş. Li şaşiyên xwe binêre.|نتيجة جيدة. ألقِ نظرة على أخطائك.
+Fena değil, eksik konuları tekrar edelim.|Not bad. Let's review the weak topics.|Ne xirab e, em mijarên kêm dubare bikin.|لا بأس، لنراجع المواضيع الناقصة.
+Konuları tekrar okuyup yeniden dene, olur.|Read the topics again and retry. You'll get there.|Mijaran dîsa bixwîne û dîsa biceribîne, dê çêbibe.|اقرأ المواضيع مجددًا وحاول مرة أخرى، ستنجح.
+Süre|Time|Dem|الوقت
+Soruları incele|Review questions|Pirsan binêre|راجع الأسئلة
+Yanlışlarım|My mistakes|Şaşiyên min|أخطائي
+Şu an sürüyor|Happening now|Niha berdewam e|جارٍ الآن
+Notlar ›|Notes ›|Nîşe ›|الملاحظات ›
+Şimdi|Now|Niha|الآن
+Sınav sürüyor|Exam in progress|Azmûn berdewam e|الامتحان جارٍ
+Sıradaki vize|Next midterm|Vîzeya paşê|النصفي التالي
+Tüm sınavlar|All exams|Hemû azmûn|كل الامتحانات
+Bu sınıfın tüm vizeleri tamamlandı, kolay gelsin|All midterms for this year are done|Hemû vîzeyên vê polê qediyan|انتهت كل امتحانات النصفي لهذه السنة
+Kod Atölyesi|Code Workshop|Atolyeya Kodê|ورشة البرمجة
+Seni tanıyalım|Let's get to know you|Em te nas bikin|لنتعرّف عليك
+Seviye tespiti|Level check|Destnîşankirina astê|تحديد المستوى
+Hemen konu anlatmaya başlamıyoruz. Önce kısa bir tespitle neyi bildiğini, neyi bilmediğini görelim; planını buna göre hazırlayalım.|We don't start teaching right away. A short check first shows what you know and what you don't, and we build your plan from that.|Em tavilê dest bi vegotina mijarê nakin. Pêşî bi testeke kurt em bibînin tu çi dizanî û çi nizanî; plana te li gorî wê amade bikin.|لا نبدأ الشرح فورًا. نجري أولًا اختبارًا قصيرًا لنعرف ما تعرفه وما لا تعرفه، ثم نعدّ خطتك.
+Her konudan önce kolay bir soru gelir; doğru bilirsen zorluk artar.|Each topic starts with an easy question. Get it right and it gets harder.|Ji her mijarê pêşî pirseke hêsan tê; heke rast bizanî zehmetî zêde dibe.|يبدأ كل موضوع بسؤال سهل، وإن أجبت صحيحًا تزداد الصعوبة.
+Bilmediğin soruyu boş geçebilirsin; tahmin etmek yerine "Bilmiyorum" demek planını daha doğru yapar.|You can skip what you don't know. Saying "I don't know" instead of guessing makes your plan more accurate.|Pirsa ku nizanî dikarî vala bihêlî; li şûna texmînê gotina "Nizanim" plana te rasttir dike.|يمكنك تخطي ما لا تعرفه. قول "لا أعرف" بدل التخمين يجعل خطتك أدق.
+Cevaplar burada gösterilmez; sonunda kişisel raporunu görürsün.|Answers aren't shown here. You get a personal report at the end.|Bersiv li vir nayên nîşandan; di dawiyê de rapora xwe ya kesane dibînî.|لا تُعرض الإجابات هنا، وسترى تقريرك الشخصي في النهاية.
+Yaklaşık 10–15 soru, 10 dakika.|About 10–15 questions, 10 minutes.|Nêzîkî 10–15 pirs, 10 deqe.|حوالي 10–15 سؤالًا، 10 دقائق.
+Tespite başla|Start the check|Dest pê bike|ابدأ التحديد
+Sıfırdan başlamak istiyorum|I want to start from scratch|Ez dixwazim ji sifirê dest pê bikim|أريد البدء من الصفر
+Bilmiyorum|I don't know|Nizanim|لا أعرف
+Bu sayfa bulunamadı|Page not found|Ev rûpel nehat dîtin|الصفحة غير موجودة
+Aradığın sayfa taşınmış ya da kaldırılmış olabilir. Ana sayfadan ya da ders notlarından devam edebilirsin.|The page may have been moved or removed. You can continue from the home page or the course notes.|Dibe ku rûpel hatibe veguhestin an rakirin. Tu dikarî ji destpêkê an ji nîşeyên dersan bidomînî.|ربما نُقلت الصفحة أو أُزيلت. يمكنك المتابعة من الصفحة الرئيسية أو من ملاحظات الدروس.
+Öğrencilere yakın işletmeler|Businesses close to students|Karsaziyên nêzîkî xwendekaran|متاجر قريبة من الطلاب
+KampüsCepte'yi ücretsiz tutmamıza destek olan işletmeler. Menülerini, fiyatlarını gez; tek dokunuşla ara.|These businesses help keep KampüsCepte free. Browse their menus and prices and call with one tap.|Karsaziyên ku piştgiriyê didin da ku KampüsCepte belaş bimîne. Li menû û bihayên wan binêre; bi yek destdanê telefon bike.|متاجر تساعدنا على إبقاء KampüsCepte مجانيًا. تصفّح قوائمها وأسعارها واتصل بلمسة واحدة.
+İşletmeni burada gör|Put your business here|Karsaziya xwe li vir bibîne|ضع متجرك هنا
+Öğrencilerin her gün baktığı uygulamada yerini al.|Take your place in the app students open every day.|Di sepana ku xwendekar her roj lê dinêrin de cihê xwe bigire.|خذ مكانك في التطبيق الذي يفتحه الطلاب كل يوم.
+Bilgi al ›|Learn more ›|Agahî bistîne ›|اعرف المزيد ›
+Mağazayı gez|Visit the store|Dikanê bigere|تصفّح المتجر
+Ara, sipariş ver|Call to order|Telefon bike, sifariş bide|اتصل واطلب
+Yol tarifi|Directions|Rêwergirtin|الاتجاهات
+Yol Arkadaşı|Ride Buddy|Hevalê Rê|رفيق الطريق
+Taksiyi paylaş|Share a taxi|Taksiyê parve bike|شارك سيارة الأجرة
+Aynı saatte gideni bul, ücreti bölüşün.|Find someone leaving at the same time and split the fare.|Yê ku di heman saetê de diçe bibîne, pereyê parve bikin.|اعثر على من يغادر في الوقت نفسه واقتسما الأجرة.
+Yükleniyor…|Loading…|Tê barkirin…|جارٍ التحميل…
+Hangi yurtta kalıyorsun?|Which dorm do you live in?|Tu li kîjan wargehê dimînî?|في أي سكن تقيم؟
+İlanlar yurduna göre gösterilir. Daha sonra değiştirebilirsin.|Rides are shown for your dorm. You can change this later.|Îlan li gorî wargeha te tên nîşandan. Paşê dikarî biguherî.|تُعرض الإعلانات حسب سكنك، ويمكنك تغييره لاحقًا.
+Nasıl çalışır?|How it works|Çawa dixebite?|كيف يعمل؟
+Yurdunu, gideceğin yeri ve saati yaz.|Enter your dorm, where you're going and when.|Wargeh, cihê ku tê biçî û saetê binivîse.|اكتب سكنك ووجهتك والوقت.
+Aynı saatte gidenler ilanına katılır.|People leaving at the same time join your ride.|Yên ku di heman saetê de diçin tev li îlana te dibin.|ينضم إلى إعلانك من يغادرون في الوقت نفسه.
+Numaralar yalnızca eşleşenlere açılır; WhatsApp'tan konuşursunuz.|Numbers are only shown to matched riders, and you talk on WhatsApp.|Hejmar tenê ji yên lihevhatî re vedibin; hûn li WhatsAppê diaxivin.|تظهر الأرقام للمتطابقين فقط وتتحدثون عبر واتساب.
+Google ile giriş yap|Sign in with Google|Bi Google têkeve|تسجيل الدخول عبر Google
+İlanlar girişsiz isimsiz görünür. Kız yurdu ilanlarına yalnızca kız yurdunda, erkek yurdu ilanlarına yalnızca erkek yurdunda kalanlar katılabilir.|Without signing in, rides appear without names. Only women's dorm residents can join women's dorm rides, and only men's dorm residents can join men's dorm rides.|Bêyî têketinê îlan bê nav xuya dikin. Tev li îlanên wargeha keçan tenê yên li wargeha keçan, tev li îlanên wargeha kuran tenê yên li wargeha kuran dikarin bibin.|تظهر الإعلانات بلا أسماء دون تسجيل الدخول. لا ينضم إلى إعلانات سكن الطالبات إلا المقيمات فيه، ولا إلى إعلانات سكن الطلاب إلا المقيمون فيه.
+Yurdu değiştir|Change dorm|Wargehê biguhere|تغيير السكن
+Çıkış|Sign out|Derketin|خروج
+Hesabın engellendi|Your account is blocked|Hesabê te hat astengkirin|تم حظر حسابك
+Sahte ilan verdiğin için yol arkadaşı bölümünde süresiz olarak ilan veremez ve ilanlara katılamazsın. Bir hata olduğunu düşünüyorsan|You posted a fake ride, so you can no longer post or join rides. If you think this is a mistake, write to|Ji ber ku te îlaneke sexte daye, tu bê dem nikarî îlan bidî û tev li îlanan bibî. Heke tu difikirî ku ev şaşî ye, binivîse|بسبب نشرك إعلانًا مزيفًا لا يمكنك نشر الإعلانات أو الانضمام إليها نهائيًا. إن كنت ترى أن هذا خطأ فراسلنا على
+adresine yaz.|.|.|.
+Yolculuk ilanı ver|Post a ride|Îlana rêwîtiyê bide|انشر رحلة
+Otogar|Bus station|Otogar|محطة الحافلات
+Havaalanı|Airport|Balafirgeh|المطار
+Mini Terminal|Mini Terminal|Mînî Termînal|المحطة الصغيرة
+Benimkiler|Mine|Yên min|رحلاتي
+Tanımadığın biriyle yolculuk yapmadan önce WhatsApp'tan konuş, buluşmayı yurt kapısında yap. Rahatsız edici bir ilan görürsen ilanı açıp “Şikâyet et”e bas.|Before riding with someone you don't know, talk on WhatsApp and meet at the dorm entrance. If a post makes you uncomfortable, open it and tap Report.|Berî ku bi kesekî nenas re biçî li WhatsAppê biaxive û li ber deriyê wargehê hev bibînin. Heke îlaneke nerehet bibînî, veke û “Gilî bike” bitikîne.|قبل السفر مع شخص لا تعرفه تحدّث معه عبر واتساب والتقيا عند باب السكن. إن رأيت إعلانًا مزعجًا فافتحه واضغط "إبلاغ".
+Sahte ilan verenler sistemden süresiz olarak banlanacaktır.|Anyone posting fake rides will be banned permanently.|Yên ku îlanên sexte didin dê bê dem bên astengkirin.|سيُحظر نهائيًا كل من ينشر إعلانات مزيفة.
+Yurttan çıkış|From the dorm|Ji wargehê derketin|من السكن
+Yurda dönüş|Back to the dorm|Vegera wargehê|العودة إلى السكن
+Yer|Place|Cih|المكان
+Saat|Time|Saet|الوقت
+Tarih|Date|Dîrok|التاريخ
+Kaç kişi daha arıyorsun?|How many more people?|Tu li çend kesên din digerî?|كم شخصًا آخر تحتاج؟
+WhatsApp numaran|Your WhatsApp number|Hejmara te ya WhatsAppê|رقم واتساب
+Tahmini taksi ücreti (isteğe bağlı)|Estimated taxi fare (optional)|Bihayê texmînî yê taksiyê (bijarte)|أجرة تقريبية (اختياري)
+Not (isteğe bağlı)|Note (optional)|Têbînî (bijarte)|ملاحظة (اختياري)
+Numaran listede görünmez; yalnızca seninle eşleşen kişilere açılır.|Your number isn't shown in the list. Only people matched with you can see it.|Hejmara te di lîsteyê de xuya nake; tenê ji kesên bi te re lihevhatî re vedibe.|لا يظهر رقمك في القائمة، بل لمن يتطابق معك فقط.
+Google hesabın ve WhatsApp numaran birlikte engellenir; yeni hesap açsan da aynı numarayla ilan veremezsin.|Your Google account and WhatsApp number are blocked together, so a new account with the same number won't work.|Hesabê te yê Google û hejmara te ya WhatsAppê bi hev re tên astengkirin; bi hesabekî nû jî tu nikarî bi heman hejmarê îlan bidî.|يُحظر حساب Google ورقم واتساب معًا، فلا يمكنك النشر بالرقم نفسه حتى بحساب جديد.
+Bu ilanın gerçek olduğunu ve bu saatte gerçekten yolculuk yapacağımı onaylıyorum.|I confirm this ride is real and that I will travel at this time.|Ez piştrast dikim ku ev îlan rast e û ez ê bi rastî di vê saetê de rêwîtiyê bikim.|أؤكد أن هذا الإعلان حقيقي وأنني سأسافر فعلًا في هذا الوقت.
+İlanı yayınla|Post ride|Îlanê biweşîne|انشر الإعلان
+Hesabımı ve bilgilerimi sil|Delete my account and data|Hesab û agahiyên min jê bibe|احذف حسابي وبياناتي
+Yolculuk saatinden 2 saat sonra ilanlar listeden kalkar. ·|Rides leave the list 2 hours after departure. ·|Îlan 2 saet piştî rêwîtiyê ji lîsteyê radibin. ·|تُزال الإعلانات من القائمة بعد ساعتين من موعد الرحلة. ·
+Bu bölüm çok yakında açılıyor.|This section is opening soon.|Ev beş di nêz de vedibe.|سيُفتح هذا القسم قريبًا.
+Bu uygulamanın içindeki tarayıcı Google girişine izin vermiyor. Sağ üstteki menüden “Tarayıcıda aç” deyip tekrar dene.|This in-app browser doesn't allow Google sign-in. Choose "Open in browser" from the menu at the top right and try again.|Geroka nav vê sepanê destûrê nade têketina Google. Ji menûya jor-rast “Di gerokê de veke” hilbijêre û dîsa biceribîne.|المتصفح داخل هذا التطبيق لا يسمح بالدخول عبر Google. اختر "فتح في المتصفح" من القائمة أعلى اليمين وحاول مجددًا.
+Hesabın silinsin mi?|Delete your account?|Hesabê te bê jêbirin?|هل تريد حذف حسابك؟
+Verdiğin ilanlar, katıldığın yolculuklardaki numaran ve yurt seçimin kalıcı olarak silinir.|Your rides, your number in rides you joined and your dorm choice will be permanently deleted.|Îlanên te, hejmara te ya di rêwîtiyên ku tu tev lê bûyî û hilbijartina wargehê bi temamî tên jêbirin.|ستُحذف نهائيًا إعلاناتك ورقمك في الرحلات التي انضممت إليها واختيار سكنك.
+Hesabımı sil|Delete my account|Hesabê min jê bibe|احذف حسابي
+Hesabın ve tüm bilgilerin silindi.|Your account and all your data were deleted.|Hesab û hemû agahiyên te hatin jêbirin.|تم حذف حسابك وكل بياناتك.
+Hesap silinemedi, tekrar dener misin?|Couldn't delete the account. Please try again.|Hesab nehat jêbirin, dîsa biceribîne.|تعذّر حذف الحساب، حاول مرة أخرى.
+Yurt seç…|Choose dorm…|Wargehê hilbijêre…|اختر السكن…
+Lütfen yurdunu seç.|Please choose your dorm.|Ji kerema xwe wargeha xwe hilbijêre.|يرجى اختيار سكنك.
+Kaydedilemedi, tekrar dene.|Couldn't save. Try again.|Nehat tomarkirin, dîsa biceribîne.|تعذّر الحفظ، حاول مجددًا.
+İlanlar yüklenemedi|Couldn't load rides|Îlan nehatin barkirin|تعذّر تحميل الإعلانات
+Sayfayı yenileyip tekrar dene.|Refresh the page and try again.|Rûpelê nû bike û dîsa biceribîne.|حدّث الصفحة وحاول مجددًا.
+Öğrenci|Student|Xwendekar|طالب
+İlanı kaldır|Remove ride|Îlanê rake|إزالة الإعلان
+Yolculuktan çık|Leave ride|Ji rêwîtiyê derkeve|مغادرة الرحلة
+Boş yer|Free seat|Cihê vala|مقعد شاغر
+Dolu|Full|Tije|ممتلئ
+Kaldır|Remove|Rake|إزالة
+Katıl|Join|Tev lê bibe|انضم
+Şikâyet et|Report|Gilî bike|إبلاغ
+Numara 05xx xxx xx xx biçiminde olmalı.|The number must look like 05xx xxx xx xx.|Divê hejmar wek 05xx xxx xx xx be.|يجب أن يكون الرقم بصيغة ‎05xx xxx xx xx.
+Tarih ve saati seç.|Choose a date and time.|Dîrok û saetê hilbijêre.|اختر التاريخ والوقت.
+Geçmiş bir saat seçtin.|That time has already passed.|Te demeke borî hilbijart.|اخترت وقتًا مضى.
+En fazla 30 gün sonrası için ilan verebilirsin.|You can post rides up to 30 days ahead.|Tu dikarî herî zêde ji bo 30 rojên pêş îlan bidî.|يمكنك النشر لمدة 30 يومًا قادمة كحد أقصى.
+Önce numaranı doğrulaman gerekiyor.|You need to verify your number first.|Pêşî divê hejmara xwe piştrast bikî.|عليك تأكيد رقمك أولًا.
+WhatsApp numaranı 05xx xxx xx xx biçiminde yaz.|Enter your WhatsApp number as 05xx xxx xx xx.|Hejmara xwe ya WhatsAppê wek 05xx xxx xx xx binivîse.|اكتب رقم واتساب بصيغة ‎05xx xxx xx xx.
+İlanın gerçek olduğunu onaylaman gerekiyor.|You need to confirm that the ride is real.|Divê tu piştrast bikî ku îlan rast e.|عليك تأكيد أن الإعلان حقيقي.
+İlanın yayında. Biri katılınca burada göreceksin.|Your ride is live. You'll see it here when someone joins.|Îlana te hat weşandin. Dema yek tev lê bibe tu ê li vir bibînî.|تم نشر إعلانك. ستراه هنا عندما ينضم أحد.
+Bu WhatsApp numarası sahte ilan nedeniyle süresiz engellendi.|This WhatsApp number is permanently blocked for a fake ride.|Ev hejmara WhatsAppê ji ber îlana sexte bê dem hat astengkirin.|حُظر رقم واتساب هذا نهائيًا بسبب إعلان مزيف.
+Bu WhatsApp numarası sahte ilan nedeniyle engellendi.|This WhatsApp number is blocked for a fake ride.|Ev hejmara WhatsAppê ji ber îlana sexte hat astengkirin.|حُظر رقم واتساب هذا بسبب إعلان مزيف.
+Hesabın sahte ilan nedeniyle süresiz engellendi.|Your account is permanently blocked for a fake ride.|Hesabê te ji ber îlana sexte bê dem hat astengkirin.|حُظر حسابك نهائيًا بسبب إعلان مزيف.
+İlan kaydedilemedi, tekrar dener misin?|Couldn't save the ride. Please try again.|Îlan nehat tomarkirin, dîsa biceribîne.|تعذّر حفظ الإعلان، حاول مرة أخرى.
+Katılmak için önce Google ile giriş yap.|Sign in with Google to join.|Ji bo tevlêbûnê pêşî bi Google têkeve.|سجّل الدخول عبر Google للانضمام.
+Şikâyet etmek için önce giriş yap.|Sign in to report.|Ji bo giliyê pêşî têkeve.|سجّل الدخول أولًا للإبلاغ.
+Biraz bekleyip tekrar dene.|Wait a moment and try again.|Hinekî bisekine û dîsa biceribîne.|انتظر قليلًا وحاول مجددًا.
+Katıldın! Buradan ilan sahibine WhatsApp'tan yaz.|You're in! Message the ride owner on WhatsApp from here.|Tu tev lê bûyî! Ji vir li WhatsAppê ji xwediyê îlanê re binivîse.|انضممت! راسل صاحب الإعلان عبر واتساب من هنا.
+Yolculuktan çıkılsın mı?|Leave this ride?|Ji rêwîtiyê derkevî?|هل تريد مغادرة الرحلة؟
+Yerin başkasına açılır.|Your seat opens up for someone else.|Cihê te ji yekî din re vedibe.|سيُتاح مقعدك لشخص آخر.
+Yolculuktan çıktın.|You left the ride.|Tu ji rêwîtiyê derketî.|غادرت الرحلة.
+Bir sorun oldu, tekrar dene.|Something went wrong. Try again.|Pirsgirêkek çêbû, dîsa biceribîne.|حدثت مشكلة، حاول مجددًا.
+İlan kaldırılsın mı?|Remove this ride?|Îlan bê rakirin?|هل تريد إزالة الإعلان؟
+Katılanlar da listeden çıkar.|People who joined are removed too.|Yên tevlêbûyî jî ji lîsteyê derdikevin.|سيُزال المنضمون أيضًا.
+İlan kaldırıldı.|Ride removed.|Îlan hat rakirin.|تمت إزالة الإعلان.
+Kaldırılamadı, tekrar dene.|Couldn't remove it. Try again.|Nehat rakirin, dîsa biceribîne.|تعذّرت الإزالة، حاول مجددًا.
+İlanı şikâyet et|Report this ride|Îlanê gilî bike|أبلغ عن الإعلان
+Bu ilanı neden şikâyet ediyorsun? Kısaca yaz.|Why are you reporting this ride? Write briefly.|Çima tu vê îlanê gilî dikî? Bi kurtî binivîse.|لماذا تبلّغ عن هذا الإعلان؟ اكتب باختصار.
+Şikâyetin bize ulaştı, teşekkürler.|We received your report, thank you.|Giliya te gihîşt me, spas.|وصلنا بلاغك، شكرًا.
+Bu ilanı zaten şikâyet etmiştin, teşekkürler.|You already reported this ride, thank you.|Te berê ev îlan gilî kiribû, spas.|لقد أبلغت عن هذا الإعلان سابقًا، شكرًا.
+Gönderilemedi, tekrar dene.|Couldn't send. Try again.|Nehat şandin, dîsa biceribîne.|تعذّر الإرسال، حاول مجددًا.
+Gönder|Send|Bişîne|إرسال
+Sahte ilan|Fake ride|Îlana sexte|إعلان مزيف
+Yolcular|Riders|Rêwî|المسافرون
+Yol arkadaşı arıyor|Looking for a ride buddy|Li hevalê rê digere|يبحث عن رفيق طريق
+Bu yazı yalnızca Türkçe hazırlanmıştır.|This text is available in Turkish only.|Ev nivîs tenê bi tirkî heye.|هذا النص متاح باللغة التركية فقط.
+‹ Ana sayfaya dön|‹ Back to home|‹ Vegere destpêkê|‹ العودة إلى الرئيسية
+Uygulamaya dön|Back to the app|Vegere sepanê|العودة إلى التطبيق
+Haberlerde ara|Search news|Li nûçeyan bigere|ابحث في الأخبار
+Son dakika|Breaking|Nûçeya lezgîn|عاجل
+Son haberler|Latest news|Nûçeyên dawî|آخر الأخبار
+Haber|News|Nûçe|خبر
+Ders ve sınav|Study and exams|Ders û azmûn|الدراسة والامتحانات
+Üniversite hayatı|University life|Jiyana zanîngehê|الحياة الجامعية
+Sağlıklı yaşam|Healthy living|Jiyana saxlem|حياة صحية
+Öğrenci işleri|Student affairs|Karên xwendekaran|شؤون الطلاب
+Ders, sağlık, yurt ve öğrenci işleri için kaynaklı, uygulanabilir yazılar.|Practical, sourced articles on study, health, dorm life and student affairs.|Nivîsên bi çavkanî û pratîk li ser ders, tenduristî, wargeh û karên xwendekaran.|مقالات عملية وموثّقة عن الدراسة والصحة والسكن وشؤون الطلاب.
+Ders notları ve konu özetleri|Course notes and topic summaries|Nîşeyên dersan û kurteyên mijaran|ملاحظات الدروس وملخصات المواضيع
+Her ünitenin konu özetini okuyabilir, PDF notunu açabilir ve sorusu olan ünitelerde kendini test edebilirsin. Yeni dersler dönem boyunca eklenecek.|Read each unit's summary, open its PDF notes and test yourself where questions are available. New courses are added during the term.|Tu dikarî kurteya her unîteyê bixwînî, nîşeya PDF vekî û li unîteyên bi pirs xwe biceribînî. Di dirêjahiya demê de dersên nû tên zêdekirin.|يمكنك قراءة ملخص كل وحدة وفتح ملاحظات PDF واختبار نفسك في الوحدات التي تحتوي أسئلة. تُضاف مواد جديدة خلال الفصل.
+Fırat Üniversitesi’nde tüm bölümlerin aldığı dersler.|Courses every department at Fırat University takes.|Dersên ku hemû beşên Zanîngeha Firatê digirin.|مواد تدرسها كل الأقسام في جامعة الفرات.
+Notlar ve testler|Notes and quizzes|Nîşe û test|ملاحظات واختبارات
+Seçmeli dersler|Elective courses|Dersên bijarte|مواد اختيارية
+Ortak dersler|Common courses|Dersên hevpar|مواد مشتركة
+Tüm bölümlerin alabildiği seçmeli dersler.|Electives open to every department.|Dersên bijarte yên ku hemû beş dikarin bigirin.|مواد اختيارية متاحة لكل الأقسام.
+Derse git|Go to course|Here dersê|اذهب إلى المادة
+Konu özetini oku|Read the summary|Kurteyê bixwîne|اقرأ الملخص
+Ulaşım|Getting there|Gihîştin|الوصول
+Diğer yurtlar|Other dorms|Wargehên din|سكنات أخرى
+KampüsCepte, Elazığ'da okuyan üniversite öğrencilerinin günlük hayatını kolaylaştırmak için bir öğrenci tarafından kuruldu. Sabah "bugün yurtta ne var?", sınav haftasında "bu ünitenin özeti nerede?", hafta sonu "otogara kim gidiyor?" diye ayrı ayrı yerlere bakmak yerine hepsini tek yerde bulasın diye çalışıyoruz.|KampüsCepte was started by a student to make daily life easier for university students in Elazığ. "What's for breakfast at the dorm?", "Where is the summary for this unit?", "Who is going to the bus station?": we want you to find all the answers in one place.|KampüsCepte ji aliyê xwendekarekî ve hat damezrandin da ku jiyana rojane ya xwendekarên zanîngehê yên Xarpêtê hêsan bike. "Îro li wargehê çi heye?", "Kurteya vê unîteyê li ku ye?", "Kî diçe otogarê?": em dixwazin tu hemûyan li cihekî bibînî.|أسّس KampüsCepte طالبٌ لتسهيل الحياة اليومية لطلاب الجامعة في إيلازيغ. "ماذا يوجد اليوم في السكن؟"، "أين ملخص هذه الوحدة؟"، "من سيذهب إلى محطة الحافلات؟": نعمل لتجد كل ذلك في مكان واحد.
+Sitede neler var?|What's on the site?|Li malperê çi heye?|ماذا يوجد في الموقع؟
+Yemek menüleri|Menus|Menûyên xwarinê|قوائم الطعام
+KYK yurtlarının ve Üniversite Evi'nin günlük kahvaltı ve akşam menüleri, yemek fotoğrafları, menü puanları ve yorumlar.|Daily breakfast and dinner menus for KYK dorms and University House, with food photos, ratings and comments.|Menûyên rojane yên taştê û êvarê yên wargehên KYK û Mala Zanîngehê, wêneyên xwarinan, puan û şîrove.|قوائم الإفطار والعشاء اليومية لسكنات KYK وبيت الجامعة مع صور الأطباق والتقييمات والتعليقات.
+Yönetim Bilişim Sistemleri ve ortak dersler için ünite ünite konu özetleri, indirilebilir PDF notlar, testler, çıkmış sorular ve vize provaları.|Unit summaries, downloadable PDF notes, quizzes, past exam questions and mock exams for Management Information Systems and common courses.|Ji bo Sîstemên Zanyariyê yên Rêveberiyê û dersên hevpar kurteyên unîteyan, nîşeyên PDF, test, pirsên derketî û provayên vîzeyê.|ملخصات الوحدات وملاحظات PDF واختبارات وأسئلة سابقة واختبارات تجريبية لنظم المعلومات الإدارية والمواد المشتركة.
+Seviye tespiti, adım adım konu anlatımı, anında geri bildirimli alıştırmalar ve gerçek sınav simülasyonuyla kişisel sınav koçu.|A personal exam coach with a level check, step-by-step lessons, practice with instant feedback and a realistic exam simulation.|Rahênerê kesane yê azmûnê bi destnîşankirina astê, vegotina gav bi gav, rahênanên bi bersiva tavilê û sîmulasyona azmûnê.|مدرب امتحانات شخصي مع تحديد المستوى وشرح خطوة بخطوة وتمارين بتقييم فوري ومحاكاة لامتحان حقيقي.
+Takvim ve program|Calendar and timetable|Salname û bername|التقويم والجدول
+Akademik takvim, sınav ve tatil sayaçları; bölümüne ve sınıfına göre ders ve vize programı.|Academic calendar, exam and holiday countdowns, and class and midterm timetables for your department and year.|Salnameya akademîk, jimêrokên azmûn û betlaneyan; bernameya ders û vîzeyan li gorî beş û pola te.|التقويم الأكاديمي وعدّادات الامتحانات والعطل، وجداول الدروس والنصفي حسب قسمك وسنتك.
+Yurt, otogar ve havalimanı arasında aynı saatte yola çıkacak öğrencilerin buluşup taksi paylaşabildiği ilan alanı.|A place where students leaving at the same time can meet and share a taxi between the dorm, bus station and airport.|Qada îlanan ku xwendekarên di heman saetê de diçin dikarin di navbera wargeh, otogar û balafirgehê de taksiyê parve bikin.|مساحة إعلانات تجمع الطلاب المغادرين في الوقت نفسه لمشاركة سيارة أجرة بين السكن ومحطة الحافلات والمطار.
+Not ortalaması hesaplama gibi öğrencinin işine yarayan küçük araçlar.|Small, useful tools such as a GPA calculator.|Amûrên biçûk ên kêrhatî, wek hesabkirina navîniyê.|أدوات صغيرة مفيدة مثل حساب المعدل.
+Notlar nasıl hazırlanıyor?|How are the notes prepared?|Nîşe çawa tên amadekirin?|كيف تُعدّ الملاحظات؟
+Ünite özetleri ve PDF notlar, derslerin konu başlıklarına göre sıfırdan yazılıyor: her ünitede konunun kısa anlatımı, formüller ve adım adım çözülmüş örnekler bulunuyor. Notlar ücretsizdir ve para ile satılamaz. Bir notta hata görürsen bize yazman yeterli; düzeltip güncelliyoruz.|Summaries and PDF notes are written from scratch around each course's topics. Every unit has a short explanation, formulas and worked examples. The notes are free and may not be sold. If you spot a mistake, write to us and we'll fix it.|Kurte û nîşeyên PDF li gorî mijarên dersan ji sifirê tên nivîsandin: di her unîteyê de vegotina kurt, formul û mînakên gav bi gav çareserkirî hene. Nîşe belaş in û bi pere nayên firotin. Heke şaşiyekê bibînî ji me re binivîse; em rast dikin.|تُكتب الملخصات وملاحظات PDF من الصفر وفق مواضيع المواد: في كل وحدة شرح مختصر وصيغ وأمثلة محلولة خطوة بخطوة. الملاحظات مجانية ولا يجوز بيعها. إن وجدت خطأ فراسلنا لنصححه.
+Bilgilerin kaynağı|Where the information comes from|Çavkaniya agahiyan|مصدر المعلومات
+Akademik takvim, Fırat Üniversitesi'nin yayımladığı resmi takvimden alınmıştır. Ara sınav ve mazeret sınavı tarihleri takvimdeki hafta kuralına göre hesaplanan tahminlerdir; kesin tarihler için bölümünün duyurularını takip et. Yemek menüleri yayımlandıkça siteye işlenir; son dakika değişiklikleri olabileceği için yemekhanedeki listeyi esas al.|The academic calendar comes from the official calendar published by Fırat University. Midterm and make-up exam dates are estimates based on its week rule, so check your department's announcements for exact dates. Menus are added as they are published. Last-minute changes happen, so the list in the dining hall is the final word.|Salnameya akademîk ji salnameya fermî ya Zanîngeha Firatê hatiye girtin. Dîrokên vîze û azmûnên mazeretê li gorî qaîdeya hefteyan texmînî ne; ji bo dîrokên rast daxuyaniyên beşa xwe bişopîne. Menû dema tên weşandin li malperê tên zêdekirin; ji ber guhertinên dawî lîsteya xwaringehê esas bigire.|التقويم الأكاديمي مأخوذ من التقويم الرسمي لجامعة الفرات. مواعيد النصفي وامتحانات الأعذار تقديرية وفق قاعدة الأسابيع؛ تابع إعلانات قسمك للمواعيد الدقيقة. تُضاف القوائم عند نشرها، وقد تحدث تغييرات في اللحظة الأخيرة فاعتمد القائمة المعلّقة في المطعم.
+KampüsCepte, Fırat Üniversitesi'nin veya KYK'nın resmi sitesi değildir; bağımsız bir öğrenci projesidir.|KampüsCepte is not an official site of Fırat University or KYK. It is an independent student project.|KampüsCepte ne malpera fermî ya Zanîngeha Firatê an KYK ye; projeyeke serbixwe ya xwendekaran e.|KampüsCepte ليس موقعًا رسميًا لجامعة الفرات أو KYK، بل مشروع طلابي مستقل.
+Site nasıl ücretsiz kalıyor?|How does the site stay free?|Malper çawa belaş dimîne?|كيف يبقى الموقع مجانيًا؟
+KampüsCepte'yi kullanmak için ücret ödemezsin. Sitenin alan adı ve sunucu giderleri, Google reklamları ve Elazığ'daki yerel işletmelerin sponsorluklarıyla karşılanıyor. Sponsorlu alanlar her zaman "Sponsorlu" olarak işaretlenir ve ders çalışmanı bölmeyecek yerlere konur. Reklam vermek istiyorsan|You never pay to use KampüsCepte. Domain and server costs are covered by Google ads and sponsorship from local businesses in Elazığ. Sponsored spaces are always marked and placed where they won't interrupt your studying. To advertise, see|Ji bo bikaranîna KampüsCepte tu pere nadî. Lêçûnên navê domainê û serverê bi reklamên Google û sponsorên herêmî yên Xarpêtê tên dayîn. Qadên sponsor her tim tên nîşankirin û li cihên ku xebata te neşikînin tên danîn. Ji bo reklamê binêre|لا تدفع شيئًا مقابل استخدام KampüsCepte. تُغطى تكاليف النطاق والخادم من إعلانات Google ورعاية متاجر محلية في إيلازيغ. تُميَّز المساحات المموّلة دائمًا وتوضع حيث لا تقطع دراستك. للإعلان راجع صفحة
+Reklam ve sponsorluk|Advertising and sponsorship|Reklam û sponsorî|الإعلان والرعاية
+sayfasına bak.|.|.|.
+Katkıda bulun|Contribute|Beşdar bibe|ساهم معنا
+Elinde paylaşmak istediğin ders notu var, yurdunun menüsünde bir hata gördün ya da yeni bir özellik mi istiyorsun? Bize yaz. Sitedeki pek çok özellik öğrencilerden gelen önerilerle eklendi.|Do you have notes to share, did you spot a mistake in your dorm's menu, or do you want a new feature? Write to us. Many features here started as student suggestions.|Nîşeyeke te ya ku tu dixwazî parve bikî heye, te di menûya wargehê de şaşî dît an taybetmendiyeke nû dixwazî? Ji me re binivîse. Gelek taybetmendî bi pêşniyarên xwendekaran hatin zêdekirin.|هل لديك ملاحظات تودّ مشاركتها أو لاحظت خطأ في قائمة سكنك أو تريد ميزة جديدة؟ راسلنا. كثير من ميزات الموقع أُضيفت باقتراحات الطلاب.
+Bize|You can reach us at|Tu dikarî bi rêya|يمكنك التواصل معنا عبر
+adresinden ya da|or through the|an jî|أو من خلال
+iletişim sayfasından|contact page|rûpela têkiliyê|صفحة التواصل
+ulaşabilirsin.|.|xwe bigihînî me.|.
+Soru, öneri, hata bildirimi ya da iş birliği için bize e-postayla ulaşabilirsin. Gelen her mesajı okuyoruz.|Email us with questions, suggestions, bug reports or partnership ideas. We read every message.|Ji bo pirs, pêşniyar, ragihandina şaşiyan an hevkariyê ji me re e-name bişîne. Em her peyamê dixwînin.|راسلنا بالبريد للأسئلة أو الاقتراحات أو الإبلاغ عن الأخطاء أو التعاون. نقرأ كل رسالة.
+Ne için yazabilirsin?|What can you write about?|Ji bo çi dikarî binivîsî?|بمَ يمكنك مراسلتنا؟
+Menü düzeltmesi|Menu correction|Rastkirina menûyê|تصحيح القائمة
+: Yurdunun ya da Üniversite Evi'nin menüsünde yanlış veya eksik bir yemek gördüysen.|: a wrong or missing dish on the dorm or University House menu.|: heke di menûya wargehê an Mala Zanîngehê de xwarineke şaş an kêm bibînî.|: إن وجدت طبقًا خاطئًا أو ناقصًا في قائمة السكن أو بيت الجامعة.
+Hata bildirimi|Bug report|Ragihandina şaşiyê|الإبلاغ عن خطأ
+: Bir sayfa açılmıyorsa, bir notta ya da testte yanlış varsa. Hangi sayfada olduğunu ve mümkünse ekran görüntüsünü eklersen daha hızlı düzeltiriz.|: a page that won't open, or a mistake in notes or a quiz. Tell us which page and add a screenshot if you can, so we can fix it faster.|: heke rûpelek venebe an di nîşe an testekê de şaşî hebe. Heke rûpelê û wêneyekî ekranê lê zêde bikî em zûtir rast dikin.|: إن لم تُفتح صفحة أو وُجد خطأ في ملاحظات أو اختبار. اذكر الصفحة وأرفق صورة للشاشة إن أمكن لنصلحه أسرع.
+Ders notu paylaşmak|Sharing notes|Parvekirina nîşeyan|مشاركة الملاحظات
+: Sitede olmayan bir dersin notunu paylaşmak istiyorsan.|: notes for a course that isn't on the site yet.|: heke tu bixwazî nîşeya dersekê ku li malperê tune parve bikî.|: إن أردت مشاركة ملاحظات مادة غير موجودة في الموقع.
+Öneri|Suggestion|Pêşniyar|اقتراح
+: Sitede görmek istediğin yeni bir özellik ya da bölüm varsa.|: a new feature or section you'd like to see.|: heke taybetmendî an beşeke nû bixwazî.|: إن كنت تودّ رؤية ميزة أو قسم جديد.
+: İşletmeni öğrencilere tanıtmak istiyorsan. Ayrıntılar|: if you want to promote your business to students. Details on|: heke bixwazî karsaziya xwe bi xwendekaran bidî nasîn. Hûrgulî:|: إن أردت التعريف بنشاطك التجاري لدى الطلاب. التفاصيل في
+sayfasında.|.|.|.
+Kişisel verilerin|Your personal data|Daneyên te yên kesane|بياناتك الشخصية
+: Yorumlarınla ya da Yol Arkadaşı ilanlarınla ilgili silme veya düzeltme isteğin varsa. Ayrıntılar|: requests to delete or correct your comments or Ride Buddy posts. Details on|: daxwaza jêbirin an rastkirina şîrove an îlanên Hevalê Rê. Hûrgulî:|: لطلب حذف أو تصحيح تعليقاتك أو إعلانات رفيق الطريق. التفاصيل في
+Uygunsuz içerik bildirimi|Reporting inappropriate content|Ragihandina naveroka neguncaw|الإبلاغ عن محتوى غير لائق
+Uygunsuz bir yorumu altındaki “Bildir” düğmesiyle bize iletebilirsin. Yol Arkadaşı'nda sahte ya da rahatsız edici bir ilan gördüysen ilanın bağlantısıyla birlikte bize yaz. Bildirilen içerikleri inceleyip kaldırıyor, kuralları çiğneyen hesapları engelliyoruz.|Use the Report button under a comment to tell us about it. If you see a fake or disturbing Ride Buddy post, write to us with its link. We review reports, remove content and block accounts that break the rules.|Şîroveyeke neguncaw bi bişkoka “Ragihîne” ya li binê wê ji me re bişîne. Heke li Hevalê Rê îlaneke sexte an nerehet bibînî, bi girêdana wê re ji me re binivîse. Em naverokê dinirxînin, radikin û hesabên ku rêgezan bin pê dikin asteng dikin.|استخدم زر "إبلاغ" أسفل التعليق غير اللائق. وإن رأيت إعلانًا مزيفًا أو مزعجًا في رفيق الطريق فراسلنا مع رابطه. نراجع البلاغات ونزيل المحتوى ونحظر الحسابات المخالفة.
+KampüsCepte, Fırat Üniversitesi'nin veya KYK'nın resmi sitesi değildir. Okulunla ya da yurdunla ilgili resmi işlemler için ilgili kurumun kendisine başvur.|KampüsCepte is not an official site of Fırat University or KYK. For official matters, contact the institution itself.|KampüsCepte ne malpera fermî ya Zanîngeha Firatê an KYK ye. Ji bo karên fermî serî li saziya têkildar bide.|KampüsCepte ليس موقعًا رسميًا لجامعة الفرات أو KYK. للمعاملات الرسمية راجع المؤسسة المعنية.
+Bildir|Report|Ragihîne|إبلاغ
+Dil çevirisi yüklenemedi, internetini kontrol et.|The translation couldn't be loaded. Check your connection.|Werger nehat barkirin, înterneta xwe kontrol bike.|تعذّر تحميل الترجمة، تحقق من اتصالك.
+Cmt|Sat|Şem|سبت
+Paz|Sun|Yek|أحد
+Pzt|Mon|Duş|اثن
+Sal|Tue|Sêş|ثلا
+Çar|Wed|Çar|أرب
+Per|Thu|Pên|خمي
+Cum|Fri|În|جمع
+Türk Dili I|Turkish Language I|Zimanê Tirkî I|اللغة التركية I
+Türk Dili II|Turkish Language II|Zimanê Tirkî II|اللغة التركية II
+İngilizce II|English II|Îngilîzî II|الإنجليزية II
+İngilizce III|English III|Îngilîzî III|الإنجليزية III
+Atatürk İlkeleri ve İnkılap Tarihi II|Atatürk's Principles and History of the Revolution II|Prensîbên Atatürk û Dîroka Înqilabê II|مبادئ أتاتورك وتاريخ الثورة II
+Bilgisayar Donanımı ve Sistem Yazılımı|Computer Hardware and System Software|Reqalava Komputerê û Nermalava Pergalê|عتاد الحاسوب وبرمجيات النظام
+Finansal Yönetim I|Financial Management I|Rêveberiya Darayî I|الإدارة المالية I
+Fotoğrafçılık|Photography|Wênegirî|التصوير الفوتوغرافي
+Nesne Tabanlı Programlama I|Object-Oriented Programming I|Bernamesaziya Objeyî I|البرمجة كائنية التوجه I
+Web Tabanlı Uygulama Geliştirme|Web Application Development|Pêşxistina Sepanên Webê|تطوير تطبيقات الويب
+1 Mayıs|1 May (Labour Day)|1ê Gulanê|1 مايو (عيد العمال)
+15 Temmuz|15 July (Democracy Day)|15ê Tîrmehê|15 يوليو
+23 Nisan|23 April (Children's Day)|23yê Nîsanê|23 أبريل (عيد الطفل)
+YBS|MIS|YBS|YBS
+Otogar ~8 km · Elazığ Havalimanı'na ~19,3 km (karayoluyla, yaklaşık)|Bus station ~8 km · Elazığ Airport ~19.3 km (approx., by road)|Otogar ~8 km · Balafirgeha Xarpêtê ~19,3 km (texmînî, bi rêya bejayî)|محطة الحافلات ~8 كم · مطار إيلازيغ ~19.3 كم (تقريبًا بالطريق البري)
+· Adres kaynağı: Fırat Üniversitesi kayıt duyurusu (KYK yurt listesi)|· Address source: Fırat University registration announcement (KYK dorm list)|· Çavkaniya navnîşanê: daxuyaniya qeydê ya Zanîngeha Firatê (lîsteya wargehên KYK)|· مصدر العنوان: إعلان التسجيل بجامعة الفرات (قائمة سكنات KYK)
+Güz|Fall|Payîz|الخريف
+Bahar|Spring|Bihar|الربيع
+Bu alana reklam vermek için WhatsApp'tan yaz|Message us on WhatsApp to advertise here|Ji bo reklamê li WhatsAppê binivîse|راسلنا عبر واتساب للإعلان هنا
+Tarih türü|Date type|Cureyê dîrokê|نوع التاريخ
+Ayarlara dön|Back to settings|Vegere mîhengan|العودة إلى الإعدادات
+Araçlara dön|Back to tools|Vegere amûran|العودة إلى الأدوات
+Büyüt|Enlarge|Mezin bike|تكبير
+Ara ›|Call ›|Telefon bike ›|اتصل ›
+Yurdu ara|Call the dorm|Telefonî wargehê bike|اتصل بالسكن
+05xx xxx xx xx|05xx xxx xx xx|05xx xxx xx xx|05xx xxx xx xx
+200 TL|200 TL|200 TL|200 TL
+Örn. büyük valizim var|E.g. I have a large suitcase|Mînak: valîza min a mezin heye|مثال: لديّ حقيبة كبيرة
+İlan detayı|Ride details|Hûrguliyên îlanê|تفاصيل الإعلان
+Sorular|Questions|Pirs|الأسئلة
+Ünitelere dön|Back to units|Vegere unîteyan|العودة إلى الوحدات
+Çözülen sorular|Answered questions|Pirsên çareserkirî|الأسئلة المحلولة
+Önceki soru|Previous question|Pirsa berê|السؤال السابق
+Ders notlarına dön|Back to course notes|Vegere nîşeyên dersan|العودة إلى ملاحظات الدروس
+Otogara ~8 km · Elazığ Havalimanı'na ~19,3 km (karayoluyla, yaklaşık)|~8 km to the bus station · ~19.3 km to Elazığ Airport (approx., by road)|~8 km heta otogarê · ~19,3 km heta Balafirgeha Xarpêtê (texmînî)|~8 كم إلى محطة الحافلات · ~19.3 كم إلى مطار إيلازيغ (تقريبًا)
+KampüsCepte Haberler|KampüsCepte News|Nûçeyên KampüsCepte|أخبار KampüsCepte
+KampüsCepte Haber Merkezi|KampüsCepte newsroom|Navenda nûçeyan a KampüsCepte|غرفة أخبار KampüsCepte
+En çok okunanlar|Most read|Yên herî zêde xwendî|الأكثر قراءة
+Son 30 gün|Last 30 days|30 rojên dawî|آخر 30 يومًا
+Haber ihbarı ve iletişim|News tips and contact|Agahdariya nûçeyan û têkilî|إرسال خبر والتواصل
+Haber kategorileri|News categories|Kategoriyên nûçeyan|تصنيفات الأخبار
+Gündem|Headlines|Rojev|أبرز الأخبار
+Önceki haber|Previous story|Nûçeya berê|الخبر السابق
+Sonraki haber|Next story|Nûçeya paşê|الخبر التالي
+Öne çıkan haberler|Featured news|Nûçeyên berbiçav|أخبار مميزة
+Rehber bölümleri|Guide sections|Beşên rêber|أقسام الدليل
+Diğer rehber yazıları|More guides|Nivîsên din ên rêber|مقالات أخرى من الدليل
+İlgili haberler|Related news|Nûçeyên têkildar|أخبار ذات صلة
+Paylaş|Share|Parve bike|مشاركة
+Bağlantıyı kopyala|Copy link|Girêdanê kopî bike|انسخ الرابط
+Geri:|Back:|Paş:|رجوع:
+Kapalı|Closed|Girtî|مغلق
+Çevre Sorunları|Environmental Issues|Pirsgirêkên Jîngehê|مشكلات البيئة
+Tarih Felsefesi|Philosophy of History|Felsefeya Dîrokê|فلسفة التاريخ
+Kendini test et|Test yourself|Xwe biceribîne|اختبر نفسك
+Toplam|Total|Giştî|المجموع
+Sonraki ünite ›|Next unit ›|Unîteya paşê ›|الوحدة التالية ›
+Tekrar etmen gereken bölümler|Chapters to review|Beşên ku divê dubare bikî|فصول تحتاج مراجعة
+Klasik|Written|Klasîk|مقالي
+Şu an|Now|Niha|الآن
+Arama:|Search:|Lêgerîn:|بحث:
+Bu kategoride henüz haber yok|No news in this category yet|Di vê kategoriyê de hê nûçe tune|لا أخبار في هذا التصنيف بعد
+Farklı bir kelimeyle aramayı dene.|Try a different word.|Bi peyveke din bigere.|جرّب كلمة أخرى.
+Yeni haberler eklendikçe burada görünecek.|New stories will appear here.|Nûçeyên nû dê li vir xuya bikin.|ستظهر الأخبار الجديدة هنا.
+Tüm haberlere dön|Back to all news|Vegere hemû nûçeyan|العودة إلى كل الأخبار
+Kopyalandı|Copied|Hat kopîkirin|تم النسخ
+Firebase ayarı yok|Not configured|Mîheng tune|الإعداد غير موجود
+Regaip Kandili|Regaib Night|Şeva Regaîbê|ليلة الرغائب
+Miraç Kandili|Isra and Mi'raj Night|Şeva Mîracê|ليلة الإسراء والمعراج
+Berat Kandili|Bara'ah Night|Şeva Beratê|ليلة النصف من شعبان
+Kadir Gecesi|Night of Power|Şeva Qedrê|ليلة القدر
+Mevlid Kandili (tarih yaklaşık)|Mawlid Night (approx. date)|Şeva Mewlîdê (dîrok texmînî)|المولد النبوي (تاريخ تقريبي)
+Ramazan'a hoş geldin (ilk sahur)|Welcome Ramadan (first suhoor)|Bi xêr hatî Remezan (paşîva pêşîn)|أهلًا رمضان (أول سحور)
+Ramazan ayı|Ramadan|Meha Remezanê|شهر رمضان
+Anneler Günü|Mother's Day|Roja Dayikan|عيد الأم
+Babalar Günü|Father's Day|Roja Bavan|عيد الأب
+Kurban Bayramı|Eid al-Adha|Cejna Qurbanê|عيد الأضحى
+Ramazan Bayramı|Eid al-Fitr|Cejna Remezanê|عيد الفطر
+Önizleme|Preview|Pêşdîtin|معاينة
+Arife|Eve of Eid|Erefe|يوم الوقفة
+İmsak|Imsak|Îmsak|الإمساك
+İftar|Iftar|Fitar|الإفطار
+İmsakiye ›|Timetable ›|Îmsakiye ›|الإمساكية ›
+İlk sahurun bitişine (imsak)|Until the first suhoor ends|Heta dawiya paşîva pêşîn|حتى نهاية أول سحور
+İmsaka kalan|Time to imsak|Heta îmsakê|المتبقي للإمساك
+İftara kalan|Time to iftar|Heta fitarê|المتبقي للإفطار
+yarın ilk oruç|first fast tomorrow|sibe rojiya pêşîn|أول صيام غدًا
+Vakitler yaklaşık|Times are approximate|Wext texmînî ne|الأوقات تقريبية
+Elazığ İmsakiyesi|Elazığ Ramadan timetable|Îmsakiyeya Xarpêtê|إمساكية إيلازيغ
+Cumhuriyet Bayramımız kutlu olsun!|Happy Republic Day!|Cejna Komarê pîroz be!|عيد جمهورية سعيد!
+Saygı ve özlemle anıyoruz|We remember with respect and longing|Em bi rêz û bêrîkirin bi bîr tînin|نستذكره بكل احترام وشوق
+Öğretmenler Günü kutlu olsun!|Happy Teachers' Day!|Roja Mamosteyan pîroz be!|عيد معلم سعيد!
+Bize emek veren tüm hocalarımıza teşekkürler.|Thank you to all our teachers.|Spas ji hemû mamosteyên ku ked dane me.|شكرًا لكل أساتذتنا.
+Regaip Kandiliniz mübarek olsun|Blessed Regaib Night|Şeva Regaîbê li we pîroz be|ليلة رغائب مباركة
+Üç ayların ilk kandili; dualarınız kabul olsun.|May your prayers be accepted.|Duayên we qebûl bin.|تقبّل الله دعاءكم.
+Yeni yıla az kaldı!|The new year is almost here!|Hindik ma ji sala nû re!|اقتربت السنة الجديدة!
+Mutlu yıllar!|Happy New Year!|Sersal pîroz be!|سنة جديدة سعيدة!
+Miraç Kandiliniz mübarek olsun|Blessed Mi'raj Night|Şeva Mîracê li we pîroz be|ليلة معراج مباركة
+Bu mübarek gece dualarınıza vesile olsun.|May this night bring answers to your prayers.|Bila ev şeva pîroz bibe wesîleya duayên we.|جعل الله هذه الليلة سببًا لاستجابة دعائكم.
+Berat Kandiliniz mübarek olsun|Blessed Bara'ah Night|Şeva Beratê li we pîroz be|ليلة براءة مباركة
+Bu mübarek gece hayırlara vesile olsun.|May this blessed night bring goodness.|Bila ev şeva pîroz bibe wesîleya xêrê.|جعل الله هذه الليلة المباركة سببًا للخير.
+6 Şubat'ı unutmadık|We have not forgotten 6 February|Me 6ê Sibatê ji bîr nekiriye|لم ننسَ 6 فبراير
+6 Şubat 2023 depremlerinde hayatını kaybedenleri rahmetle anıyoruz.|We remember those who lost their lives in the earthquakes of 6 February 2023.|Em kesên ku di erdhejên 6ê Sibata 2023an de jiyana xwe ji dest dane bi rehmetê bi bîr tînin.|نترحم على من فقدوا حياتهم في زلزالي 6 فبراير 2023.
+Hoş geldin Ramazan|Welcome, Ramadan|Bi xêr hatî Remezan|أهلًا رمضان
+Bu gece ilk sahur. Hayırlı Ramazanlar!|First suhoor tonight. Ramadan Mubarak!|Îşev paşîva pêşîn e. Remezana we pîroz be!|الليلة أول سحور. رمضان مبارك!
+Hayırlı Ramazanlar|Ramadan Mubarak|Remezana we pîroz be|رمضان مبارك
+On bir ayın sultanı bereket, huzur ve sağlık getirsin.|May Ramadan bring blessings, peace and health.|Bila Remezan bereket, aramî û tenduristiyê bîne.|جعله الله شهر بركة وسكينة وصحة.
+Kadir Geceniz mübarek olsun|Blessed Night of Power|Şeva Qedrê li we pîroz be|ليلة قدر مباركة
+Bin aydan hayırlı bu gecede dualarınız kabul olsun.|May your prayers be accepted on this night, better than a thousand months.|Di vê şeva ji hezar mehî bixêrtir de duayên we qebûl bin.|تقبّل الله دعاءكم في هذه الليلة التي هي خير من ألف شهر.
+Yarın bayram!|Eid is tomorrow!|Sibe cejn e!|غدًا العيد!
+Ramazan Bayramınız mübarek olsun!|Eid Mubarak!|Cejna Remezanê li we pîroz be!|عيد فطر مبارك!
+Bayramın huzuru ve sevinci sevdiklerinizle birlikte olsun.|May the peace and joy of Eid be with you and your loved ones.|Bila aramî û şahiya cejnê bi we û hezkiriyên we re be.|لتكن سكينة العيد وفرحته معكم ومع أحبتكم.
+Yarın 23 Nisan!|Tomorrow is 23 April!|Sibe 23yê Nîsanê ye!|غدًا 23 أبريل!
+23 Nisan kutlu olsun!|Happy 23 April!|23yê Nîsanê pîroz be!|23 أبريل سعيد!
+Anneler Günü kutlu olsun!|Happy Mother's Day!|Roja Dayikan pîroz be!|عيد أم سعيد!
+Bugün annene bir telefon aç, bir sarıl.|Call your mum today, or give her a hug.|Îro telefonî diya xwe bike, wê hembêz bike.|اتصل بأمك اليوم أو عانقها.
+Kurban Bayramınız mübarek olsun!|Eid al-Adha Mubarak!|Cejna Qurbanê li we pîroz be!|عيد أضحى مبارك!
+Bayramınız sevdiklerinizle birlikte, bereketli ve huzurlu geçsin.|May your Eid be peaceful and full of blessings with your loved ones.|Bila cejna we bi hezkiriyên we re bi bereket û aramî derbas bibe.|نتمنى لكم عيدًا هادئًا ومباركًا مع أحبتكم.
+Yarın 19 Mayıs!|Tomorrow is 19 May!|Sibe 19ê Gulanê ye!|غدًا 19 مايو!
+19 Mayıs kutlu olsun!|Happy 19 May!|19ê Gulanê pîroz be!|19 مايو سعيد!
+Babalar Günü kutlu olsun!|Happy Father's Day!|Roja Bavan pîroz be!|عيد أب سعيد!
+Bugün babana bir telefon aç, bir sarıl.|Call your dad today, or give him a hug.|Îro telefonî bavê xwe bike, wî hembêz bike.|اتصل بأبيك اليوم أو عانقه.
+15 Temmuz Demokrasi ve Milli Birlik Günü|15 July Democracy and National Unity Day|15ê Tîrmehê Roja Demokrasî û Yekîtiya Neteweyî|15 يوليو يوم الديمقراطية والوحدة الوطنية
+15 Temmuz şehitlerimizi rahmetle, gazilerimizi minnetle anıyoruz.|We remember those who died on 15 July and honour the veterans.|Em şehîdên 15ê Tîrmehê bi rehmetê û gaziyan bi minetdarî bi bîr tînin.|نترحم على شهداء 15 يوليو ونشكر الجرحى.
+Mevlid Kandiliniz mübarek olsun|Blessed Mawlid Night|Şeva Mewlîdê li we pîroz be|مولد نبوي مبارك
+Kitabın tüm “Kendini Test Et” soruları burada çözülür: hata avla, kodu izle, çıktıyı tahmin et, kodu kendin yaz.|Solve all the book's "Test yourself" questions here: find the bug, trace the code, predict the output, write your own code.|Hemû pirsên “Xwe biceribîne” yên pirtûkê li vir tên çareserkirin: şaşiyê bibîne, kodê bişopîne, encamê texmîn bike, kodê binivîse.|حل هنا كل أسئلة "اختبر نفسك" في الكتاب: اكتشف الخطأ وتتبّع الكود وتوقّع الناتج واكتب الكود بنفسك.
+‹ Kod atölyesi|‹ Code workshop|‹ Atolyeya kodê|‹ ورشة البرمجة
+Hata satırını bul|Find the faulty line|Rêza şaş bibîne|اعثر على السطر الخاطئ
+Hatalı satırı bul|Find the faulty line|Rêza şaş bibîne|اعثر على السطر الخاطئ
+Eşleştir|Match|Hev bigire|طابق
+Tabloyu doldur|Fill in the table|Tabloyê dagire|املأ الجدول
+Kodu yaz|Write the code|Kodê binivîse|اكتب الكود
+Adım adım izle|Trace step by step|Gav bi gav bişopîne|تتبّع خطوة بخطوة
+Çok iyi|Very good|Pir baş|جيد جدًا
+Fena değil|Not bad|Ne xirab e|لا بأس
+Tekrar edelim|Let's review|Em dubare bikin|لنراجع
+Özet|Summary|Kurte|الملخص
+↺ Baştan çöz|↺ Start over|↺ Ji serî ve|↺ من البداية
+Soru listesi|Question list|Lîsteya pirsan|قائمة الأسئلة
+Devam ›|Continue ›|Bidomîne ›|متابعة ›
+Satırlara dokunarak işaretle.|Tap the lines to mark them.|Bi destdana rêzan nîşan bike.|المس الأسطر لتعليمها.
+Doğru!|Correct!|Rast!|صحيح!
+Yanlış.|Wrong.|Şaş.|خطأ.
+Olmadı.|Not quite.|Nebû.|ليس صحيحًا.
+Doğru cevap|Correct answer|Bersiva rast|الإجابة الصحيحة
+Doğru cevap:|Correct answer:|Bersiva rast:|الإجابة الصحيحة:
+Tüm hatalı satırları buldun.|You found all the faulty lines.|Te hemû rêzên şaş dîtin.|وجدت كل الأسطر الخاطئة.
+Kontrol et|Check|Kontrol bike|تحقق
+Sonraki adım ›|Next step ›|Gava paşê ›|الخطوة التالية ›
+Yanlış hücrelerin altında doğru değer yazıyor.|The correct value is shown under the wrong cells.|Di bin şaneyên şaş de nirxa rast heye.|القيمة الصحيحة مكتوبة أسفل الخانات الخاطئة.
+Kodunu buraya yaz|Write your code here|Koda xwe li vir binivîse|اكتب الكود هنا
+Örnek çözüm|Sample solution|Çareseriya mînak|حل نموذجي
+Çözümü göster|Show solution|Çareseriyê nîşan bide|أظهر الحل
+Tüm ölçütler sağlandı.|All criteria met.|Hemû pîvan pêk hatin.|تحققت كل المعايير.
+İleri ›|Next ›|Pêş ›|التالي ›
+Anladım, devam et ›|Got it, continue ›|Min fêm kir, bidomîne ›|فهمت، تابع ›
+Kod tamamlama|Complete the code|Temamkirina kodê|إكمال الكود
+Kod çıktısı|Code output|Encama kodê|ناتج الكود
+Sıralama|Ordering|Rêzkirin|ترتيب
+Akış şeması|Flowchart|Şemaya herikînê|مخطط انسيابي
+Klasik / yazma|Written|Klasîk / nivîsîn|كتابي
+Vize denemesi|Midterm practice exam|Ceribandina vîzeyê|محاكاة النصفي
+Final denemesi|Final practice exam|Ceribandina fînalê|محاكاة النهائي
+Öğrenildi|Learned|Hat hînbûn|تم تعلّمه
+Öğreniliyor|Learning|Tê hînbûn|قيد التعلّم
+Gelişiyor|Improving|Pêş dikeve|يتحسن
+Başlangıç|Beginner|Destpêk|مبتدئ
+Koç paneli|Coach panel|Panela rahêner|لوحة المدرب
+Başla|Start|Dest pê bike|ابدأ
+Hayır|No|Na|لا
+Anladın mı? Kontrol et|Did you get it? Check|Te fêm kir? Kontrol bike|هل فهمت؟ تحقق
+Ekran çıktısı|Screen output|Encama ekranê|ناتج الشاشة
+Aşağıdan doğru sırayla dokun|Tap below in the right order|Li jêr bi rêza rast dest bidê|المس في الأسفل بالترتيب الصحيح
+Cevabın|Your answer|Bersiva te|إجابتك
+Algoritmanı ya da kodunu buraya yaz|Write your algorithm or code here|Algorîtma an koda xwe li vir binivîse|اكتب الخوارزمية أو الكود هنا
+Harika, doğru.|Great, correct.|Pir baş, rast e.|رائع، صحيح.
+Aynen öyle.|Exactly.|Tam wisa.|بالضبط.
+Tam isabet.|Spot on.|Tam di cih de.|إصابة تامة.
+Bu sefer olmadı|Not this time|Vê carê nebû|ليس هذه المرة
+Yaptığın mantık hatası|Where your reasoning slipped|Şaşiya mentiqê ya te|الخطأ المنطقي الذي وقعت فيه
+Neden doğru?|Why is it correct?|Çima rast e?|لماذا هو صحيح؟
+Nasıl çözülür?|How to solve it|Çawa tê çareserkirin?|كيف يُحل؟
+Senin cevabın|Your answer|Bersiva te|إجابتك
+(boş)|(blank)|(vala)|(فارغ)
+Cevabında hangileri var? Dürüstçe işaretle|Which of these does your answer include? Mark honestly|Di bersiva te de kîjan hene? Bi rastî nîşan bike|أيها موجود في إجابتك؟ علّم بصدق
+Seviye tespitine başla|Start the level check|Dest bi destnîşankirina astê bike|ابدأ تحديد المستوى
+Yaklaşık 10 dakika · seni tanıyıp kişisel planını çıkaralım|About 10 minutes · we get to know you and build your plan|Nêzîkî 10 deqe · em te nas bikin û plana te derxin|حوالي 10 دقائق · نتعرف عليك ونعدّ خطتك
+Daha önce yanlış yaptığın soruların zamanı geldi|Time to revisit questions you got wrong|Wextê pirsên ku te berê şaş kirine hat|حان وقت الأسئلة التي أخطأت فيها سابقًا
+Kolay sorulardan başlayıp yeniden güç kazan|Start with easy questions and build up again|Bi pirsên hêsan dest pê bike û dîsa bi hêz bibe|ابدأ بأسئلة سهلة واستعد قوتك
+Öğrendiğini sorularla pekiştir|Reinforce what you learned with questions|Tiştê ku hîn bûyî bi pirsan xurt bike|ثبّت ما تعلمته بالأسئلة
+Geçersen sonraki konu açılır|Pass to unlock the next topic|Heke derbas bibî mijara paşê vedibe|إن نجحت يُفتح الموضوع التالي
+Geçersen sonraki konu açılır.|Pass to unlock the next topic.|Heke derbas bibî mijara paşê vedibe.|إن نجحت يُفتح الموضوع التالي.
+Unutmamak için kısa bir tekrar|A quick review so you don't forget|Dubareyeke kurt ji bo ku ji bîr nekî|مراجعة قصيرة كي لا تنسى
+Akıllı öğrenme ve sınav hazırlık sistemi|Smart learning and exam preparation|Pergala hînbûn û amadekariya azmûnê|نظام ذكي للتعلم والتحضير للامتحان
+Sıradaki adımın|Your next step|Gava te ya paşê|خطوتك التالية
+Genel seviye|Overall level|Asta giştî|المستوى العام
+Öğrenilen konu|Topics learned|Mijarên hînbûyî|مواضيع متعلَّمة
+Çözülen soru|Questions answered|Pirsên çareserkirî|أسئلة محلولة
+Doğru oranı|Accuracy|Rêjeya rast|نسبة الصواب
+Çalışma süresi|Study time|Dema xebatê|وقت الدراسة
+Deneme sınavı|Practice exam|Azmûna ceribandinê|امتحان تجريبي
+Yanlış yaptığın sorular unutmaman için belirli aralıklarla geri gelir|Questions you got wrong come back at intervals so you don't forget|Pirsên ku te şaş kirine di navberên diyarkirî de vedigerin|تعود الأسئلة التي أخطأت فيها على فترات كي لا تنسى
+Öğrenme yolun|Your learning path|Rêya te ya hînbûnê|مسار تعلمك
+Final konusu|Final topic|Mijara fînalê|موضوع النهائي
+Vize konusu|Midterm topic|Mijara vîzeyê|موضوع النصفي
+En çok zorlandığın beceriler|Skills you struggle with most|Jêhatîbûnên ku tu herî zêde zehmetiyê dikişînî|المهارات الأصعب عليك
+Sınava hazırlık|Exam readiness|Amadekariya azmûnê|الجاهزية للامتحان
+Tüm ölçütleri karşılıyorsun.|You meet all the criteria.|Tu hemû pîvanan pêk tînî.|تستوفي كل المعايير.
+Yeni deneme başlat|Start a new practice exam|Ceribandineke nû dest pê bike|ابدأ محاولة جديدة
+Denemeyi başlat|Start practice exam|Ceribandinê dest pê bike|ابدأ المحاولة
+Konuların hepsini öğrenince açılır|Unlocks when you have learned all topics|Dema hemû mijar hatin hînbûn vedibe|يُفتح عند تعلم كل المواضيع
+Seviye tespitini yeniden yap|Retake the level check|Destnîşankirina astê dîsa bike|أعد تحديد المستوى
+İlerlememi sıfırla|Reset my progress|Pêşketina min sifir bike|أعد ضبط تقدمي
+Emin misin? Tekrar dokun|Are you sure? Tap again|Tu bawer î? Dîsa dest bidê|هل أنت متأكد؟ المس مجددًا
+Önceki konuya git|Go to the previous topic|Here mijara berê|اذهب إلى الموضوع السابق
+Bu konuda öğreneceklerin|What you'll learn here|Tiştên ku tu ê hîn bibî|ما ستتعلمه هنا
+Öğren|Learn|Hîn bibe|تعلّم
+Adım adım anlatım|Step-by-step lesson|Vegotina gav bi gav|شرح خطوة بخطوة
+Tekrar oku|Read again|Dîsa bixwîne|اقرأ مجددًا
+Alıştır|Practise|Rahênan bike|تمرّن
+Anında geri bildirimli sorular|Questions with instant feedback|Pirsên bi bersiva tavilê|أسئلة بتقييم فوري
+Yeni tur|New round|Gera nû|جولة جديدة
+Konu sınavı|Topic test|Azmûna mijarê|اختبار الموضوع
+Geçildi|Passed|Derbas bû|ناجح
+Tekrar gir|Retake|Dîsa bikeve|أعد الدخول
+Sınava gir|Take the test|Bikeve azmûnê|ادخل الاختبار
+Farklı anlatımla öğren|Learn it another way|Bi vegotineke din hîn bibe|تعلّم بشرح مختلف
+Bu konudaki zayıf noktaların|Your weak points here|Xalên te yên qels di vê mijarê de|نقاط ضعفك في هذا الموضوع
+Kısa özet|Quick summary|Kurteya bilez|ملخص قصير
+Konu sınavı geçmişi|Topic test history|Dîroka azmûna mijarê|سجل اختبارات الموضوع
+Farklı anlatım|Another explanation|Vegotina cuda|شرح مختلف
+Konu anlatımı|Lesson|Vegotina mijarê|شرح الموضوع
+Anladım, alıştırmaya geç|Got it, go to practice|Min fêm kir, derbasî rahênanê bibe|فهمت، انتقل إلى التمرين
+Asıl anlatımı oku|Read the main lesson|Vegotina sereke bixwîne|اقرأ الشرح الأساسي
+Anlamadım, başka türlü anlat|I didn't get it, explain differently|Min fêm nekir, bi awayekî din vebêje|لم أفهم، اشرح بطريقة أخرى
+Anlamışsın!|You've got it!|Te fêm kiriye!|لقد فهمت!
+Tam oturmamış, sorun değil|Not quite there yet, that's fine|Hê baş rûneniştiye, ne pirsgirêk e|لم يترسخ بعد، لا بأس
+Bu kısmı başka türlü anlat|Explain this part differently|Vê beşê bi awayekî din vebêje|اشرح هذا الجزء بطريقة أخرى
+Aralıklı tekrar|Spaced review|Dubareya bi navber|مراجعة متباعدة
+Şu an tekrar bekleyen sorun yok. Yanlış yaptığın sorular burada belirli aralıklarla geri gelir.|Nothing to review right now. Questions you got wrong come back here at intervals.|Niha pirsa li benda dubarekirinê tune. Pirsên ku te şaş kirine di navberan de li vir vedigerin.|لا أسئلة للمراجعة الآن. تعود الأسئلة التي أخطأت فيها هنا على فترات.
+Panele dön|Back to panel|Vegere panelê|العودة إلى اللوحة
+Alıştırma|Practice|Rahênan|تمرين
+Değerlendirmemi kaydet|Save my assessment|Nirxandina min tomar bike|احفظ تقييمي
+Benzer bir soruyla dene ›|Try a similar question ›|Bi pirseke wekhev biceribîne ›|جرّب سؤالًا مشابهًا ›
+Sonucu gör ›|See result ›|Encamê bibîne ›|عرض النتيجة ›
+Tekrar tamamlandı|Review complete|Dubare qediya|انتهت المراجعة
+Alıştırma tamamlandı|Practice complete|Rahênan qediya|انتهى التمرين
+Hafızan sağlam.|Your memory is solid.|Bîra te xurt e.|ذاكرتك قوية.
+Bazıları hâlâ zorluyor.|Some are still tricky.|Hin hê jî zehmet in.|بعضها لا يزال صعبًا.
+Çok iyi gidiyorsun.|You're doing great.|Tu pir baş diçî.|أنت تسير بشكل ممتاز.
+İyi yoldasın.|You're on the right track.|Tu li rêya rast î.|أنت على الطريق الصحيح.
+Bu konu biraz daha çalışma istiyor.|This topic needs a bit more work.|Ev mijar hinekî din xebatê dixwaze.|يحتاج هذا الموضوع إلى مزيد من الدراسة.
+Konu sınavına gir|Take the topic test|Bikeve azmûna mijarê|ادخل اختبار الموضوع
+Bir tur daha|One more round|Gerek din|جولة أخرى
+Gerçek sınav simülasyonu|Realistic exam simulation|Sîmulasyona azmûna rast|محاكاة امتحان حقيقي
+Süre bitince sınav otomatik teslim edilir.|The exam is submitted automatically when time runs out.|Dema wext qediya azmûn bixweber tê radestkirin.|يُسلَّم الامتحان تلقائيًا عند انتهاء الوقت.
+Sayfayı kapatsan bile kaldığın yerden devam edersin.|You can close the page and pick up where you left off.|Heke rûpelê bigirî jî ji cihê ku te hiştî didomînî.|حتى إن أغلقت الصفحة ستتابع من حيث توقفت.
+Sınavı başlat|Start the exam|Azmûnê dest pê bike|ابدأ الامتحان
+İşaretli|Marked|Nîşankirî|معلَّم
+İşaretle|Mark|Nîşan bike|علّم
+Teslim et|Submit|Radest bike|سلّم
+Sınavı bitir ve teslim et|Finish and submit|Biqedîne û radest bike|أنهِ الامتحان وسلّمه
+Sonuç raporu|Result report|Rapora encamê|تقرير النتيجة
+Sonuç raporunu gör ›|See the report ›|Raporê bibîne ›|عرض التقرير ›
+Tebrikler, konuyu öğrendin!|Congratulations, you learned the topic!|Pîroz be, te mijar hîn bû!|تهانينا، تعلمت الموضوع!
+Bu konuya biraz daha çalışalım|Let's work on this topic a bit more|Em hinekî din li ser vê mijarê bixebitin|لندرس هذا الموضوع أكثر
+Mükemmel bir sonuç.|An excellent result.|Encameke bêkêmasî.|نتيجة ممتازة.
+Sınava hazır seviyedesin.|You're ready for the exam.|Tu ji azmûnê re amade yî.|أنت جاهز للامتحان.
+Geçer seviyedesin ama risk var.|You'd pass, but it's risky.|Tu derbas dibî lê rîsk heye.|مستواك كافٍ للنجاح لكن هناك خطر.
+Henüz hazır değilsin.|You're not ready yet.|Tu hê ne amade yî.|لست جاهزًا بعد.
+Başarı|Success|Serkeftin|النجاح
+Konu bazlı başarı|Results by topic|Serkeftin li gorî mijaran|النجاح حسب الموضوع
+Tekrar çalışman gereken konular|Topics to revisit|Mijarên ku divê dubare bikî|مواضيع عليك مراجعتها
+Eksik konuya git|Go to a weak topic|Here mijara kêm|اذهب إلى الموضوع الناقص
+Kişisel raporun hazır|Your report is ready|Rapora te amade ye|تقريرك الشخصي جاهز
+Seviye tespiti sonucu|Level check result|Encama destnîşankirina astê|نتيجة تحديد المستوى
+Sıfırdan, sağlam bir temelle başlayacağız.|We'll start from scratch with a solid foundation.|Em ê ji sifirê, bi bingeheke xurt dest pê bikin.|سنبدأ من الصفر بأساس متين.
+Konu konu durumun|Your status by topic|Rewşa te mijar bi mijar|وضعك حسب المواضيع
+Kısmen|Partly|Qismî|جزئيًا
+Sorulmadı|Not asked|Nehat pirsîn|لم يُسأل
+Senin için plan|Your plan|Plana te|خطتك
+Hızlı geçiş: doğrudan konu sınavı|Fast track: straight to the topic test|Derbasbûna bilez: rasterast azmûna mijarê|مسار سريع: اختبار الموضوع مباشرة
+Anlatım + alıştırma (eksiklerini kapat)|Lesson + practice (fill the gaps)|Vegotin + rahênan (kêmasiyan temam bike)|شرح + تمرين (سد النواقص)
+Sıfırdan öğren: anlatım → alıştırma → sınav|Learn from scratch: lesson → practice → test|Ji sifirê: vegotin → rahênan → azmûn|من الصفر: شرح ← تمرين ← اختبار
+Plana başla|Start the plan|Dest bi planê bike|ابدأ الخطة
+Çoktan seçmeli soru|Multiple choice|Pirsa bijarte|اختيار من متعدد
+Emin misin?|Are you sure?|Tu bawer î?|هل أنت متأكد؟
+`,
+
+  /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
+  kaliplar: [
+    ["{b} tarihine kadar sürüyor, başarılar", "Until {b}, good luck", "Heta {b} didome, serkeftin", "حتى {b}، بالتوفيق"],
+    ["{b} tarihinde başlıyor ({n} gün)", "Starts {b} ({n} days)", "{b} dest pê dike ({n} roj)", "يبدأ {b} (بعد {n} يومًا)"],
+    ["Bugün · {a}", "Today · {a}", "Îro · {a}", "اليوم · {a}"],
+    ["Ulu Önder Mustafa Kemal Atatürk'ü aramızdan ayrılışının {n}. yılında rahmet, minnet ve özlemle anıyoruz.", "We remember Mustafa Kemal Atatürk with gratitude and longing, {n} years after his passing.", "Em Mustafa Kemal Atatürk di {n}. salvegera koça wî ya dawî de bi minetdarî û bêrîkirin bi bîr tînin.", "نستذكر مصطفى كمال أتاتورك بامتنان وشوق بعد {n} عامًا على رحيله."],
+    ["{n} sana sağlık, başarı ve bol mutluluk getirsin.", "May {n} bring you health, success and happiness.", "Bila {n} ji te re tenduristî, serkeftin û bextewarî bîne.", "نتمنى أن يحمل لك عام {n} الصحة والنجاح والسعادة."],
+    ["Ramazan'ın {n}. günü", "Day {n} of Ramadan", "Roja {n}. a Remezanê", "اليوم {n} من رمضان"],
+    ["{n}/{m}. gün", "Day {n}/{m}", "Roj {n}/{m}", "اليوم {n}/{m}"],
+    ["{n}. gün", "Day {n}", "Roja {n}.", "اليوم {n}"],
+    ["Ulusal Egemenlik ve Çocuk Bayramımızın {n}. yılı kutlu olsun.", "Happy {n}th anniversary of National Sovereignty and Children's Day.", "Salvegera {n}. a Cejna Serweriya Neteweyî û Zarokan pîroz be.", "الذكرى {n} لعيد السيادة الوطنية والطفل مباركة."],
+    ["Atatürk'ü Anma, Gençlik ve Spor Bayramımızın {n}. yılı kutlu olsun.", "Happy {n}th anniversary of Youth and Sports Day.", "Salvegera {n}. a Cejna Ciwan û Werzişê pîroz be.", "الذكرى {n} لعيد الشباب والرياضة مباركة."],
+    ["Büyük Zafer'in {n}. yıl dönümü kutlu olsun.", "Happy {n}th anniversary of the Great Victory.", "Salvegera {n}. a Serkeftina Mezin pîroz be.", "الذكرى {n} للنصر الكبير مباركة."],
+    ["{n}. öğretim için bu sınıfın programı yayımlanmamış.", "No timetable has been published for this year ({n}).", "Ji bo vê polê bernameya ferma {n}. nehatiye weşandin.", "لم يُنشر جدول هذه السنة ({n})."],
+    ["Her hesabın tek bir adı olur, başkası aynı adı alamaz. Adını {n} günde bir değiştirebilirsin.", "Each account has one name and nobody else can take it. You can change yours every {n} days.", "Her hesab navekî tenê heye, kesekî din nikare heman navî bigire. Tu dikarî {n} rojan carekê navê xwe biguherî.", "لكل حساب اسم واحد لا يمكن لغيرك أخذه. يمكنك تغيير اسمك كل {n} أيام."],
+    ["Yorum yazma cezan var. Yaklaşık {n} gün sonra ({b}) tekrar yazabilirsin.", "You are banned from commenting. You can write again in about {n} days ({b}).", "Cezayê te yê şîroveyê heye. Tu dikarî piştî nêzîkî {n} rojan ({b}) dîsa binivîsî.", "أنت ممنوع من التعليق. يمكنك الكتابة مجددًا بعد حوالي {n} أيام ({b})."],
+    ["%{n} başarı", "{n}% correct", "Serkeftin %{n}", "نجاح {n}%"],
+    ["{n} doğru · {m} yanlış", "{n} correct · {m} wrong", "{n} rast · {m} şaş", "{n} صحيح · {m} خطأ"],
+    ["{n} hata", "{n} mistakes", "{n} şaşî", "{n} أخطاء"],
+    ["Soru {n} / {m}", "Question {n} / {m}", "Pirs {n} / {m}", "السؤال {n} / {m}"],
+    ["Tekrar zamanı · {b}", "Time to review · {b}", "Wextê dubarekirinê · {b}", "وقت المراجعة · {b}"],
+    ["Yeterlilik %{n}", "Mastery {n}%", "Jêhatîbûn %{n}", "الإتقان {n}%"],
+    ["Sınava hazırlık: %{n}", "Exam readiness: {n}%", "Amadekariya azmûnê: %{n}", "الجاهزية للامتحان: {n}%"],
+    ["Konu yeterliliğin: %{n}", "Your mastery: {n}%", "Jêhatîbûna te: %{n}", "إتقانك: {n}%"],
+    ["Sınava {n} gün kaldı", "{n} days until your exam", "{n} roj ji azmûnê re maye", "بقي {n} يومًا على الامتحان"],
+    ["{n} gün hakkın", "{n} days", "{n} roj", "{n} يومًا"],
+    ["{r}. Kurul sınavı", "Block {r} exam", "Azmûna Kurula {r}", "امتحان المجموعة {r}"],
+    ["{r}. Ders Kurulu", "Block {r}", "Kurula Dersan {r}", "مجموعة المواد {r}"],
+    ["{a} başlıyor", "{a} begins", "{a} dest pê dike", "يبدأ {a}"],
+    ["{n}. sınıf", "Year {n}", "Pola {n}", "السنة {n}"],
+    ["YBS {n}. sınıf", "MIS, year {n}", "YBS, pola {n}", "نظم المعلومات الإدارية، السنة {n}"],
+    ["{n}. sınıf · {a}", "Year {n} · {a}", "Pola {n} · {a}", "السنة {n} · {a}"],
+    ["{n} çıkmış sınav", "{n} past exams", "{n} azmûnên derketî", "{n} امتحانات سابقة"],
+    ["{n} çıkmış soru", "{n} past questions", "{n} pirsên derketî", "{n} سؤالًا سابقًا"],
+    ["{n} bölüm", "{n} chapters", "{n} beş", "{n} فصلًا"],
+    ["{n} ünite", "{n} units", "{n} unîte", "{n} وحدات"],
+    ["{n} ünitede test", "quizzes in {n} units", "di {n} unîteyan de test", "اختبارات في {n} وحدات"],
+    ["{n} soru", "{n} questions", "{n} pirs", "{n} سؤالًا"],
+    ["{n} prova", "{n} mock exams", "{n} prova", "{n} اختبارات تجريبية"],
+    ["{n} vize provası", "{n} midterm mock exams", "{n} provayên vîzeyê", "{n} اختبارات تجريبية للنصفي"],
+    ["{n} vize/final provası", "{n} midterm/final mock exams", "{n} provayên vîze/fînalê", "{n} اختبارات تجريبية للنصفي/النهائي"],
+    ["vize provası", "midterm mock exam", "provaya vîzeyê", "اختبار تجريبي للنصفي"],
+    ["{n} sayfa not", "{n} pages of notes", "{n} rûpel nîşe", "{n} صفحات ملاحظات"],
+    ["{n} dk", "{n} min", "{n} deq", "{n} دقيقة"],
+    ["{n} dk okuma", "{n} min read", "{n} deq xwendin", "قراءة {n} دقائق"],
+    ["Ünite {n}", "Unit {n}", "Unîte {n}", "الوحدة {n}"],
+    ["Ünite {n} ·", "Unit {n} ·", "Unîte {n} ·", "الوحدة {n} ·"],
+    ["Bölüm {n}", "Chapter {n}", "Beş {n}", "الفصل {n}"],
+    ["Bölüm {n}–{m} konuları", "Topics of chapters {n}–{m}", "Mijarên beşên {n}–{m}", "مواضيع الفصول {n}–{m}"],
+    ["Bölüm {n}–{m}", "Chapters {n}–{m}", "Beşên {n}–{m}", "الفصول {n}–{m}"],
+    ["{n}.–{m}. hafta konuları", "topics of weeks {n}–{m}", "mijarên hefteyên {n}–{m}", "مواضيع الأسابيع {n}–{m}"],
+    ["{n}. hafta konuları", "topics of week {n}", "mijarên hefteya {n}", "مواضيع الأسبوع {n}"],
+    ["Vize Provası {n}", "Midterm mock exam {n}", "Provaya Vîzeyê {n}", "اختبار تجريبي للنصفي {n}"],
+    ["Final Provası {n}", "Final mock exam {n}", "Provaya Fînalê {n}", "اختبار تجريبي للنهائي {n}"],
+    ["Final Provası", "Final mock exam", "Provaya Fînalê", "اختبار تجريبي للنهائي"],
+    ["Vize Provası", "Midterm mock exam", "Provaya Vîzeyê", "اختبار تجريبي للنصفي"],
+    ["Soru {n}", "Question {n}", "Pirs {n}", "السؤال {n}"],
+    ["/ {n} soru", "/ {n} questions", "/ {n} pirs", "/ {n} سؤالًا"],
+    ["Teste devam et · {b}", "Continue quiz · {b}", "Testê bidomîne · {b}", "تابع الاختبار · {b}"],
+    ["{n}/{m} konu öğrenildi · kaldığın yerden devam et", "{n}/{m} topics learned · continue where you left off", "{n}/{m} mijar hatin hînbûn · ji cihê ku te hiştî bidomîne", "تعلّمت {n}/{m} مواضيع · تابع من حيث توقفت"],
+    ["{n} soru boş kaldı. Bitirirsen boş sorular sonuçta “boş” olarak görünür.", "{n} questions are blank. If you finish now they will show as blank in the result.", "{n} pirs vala man. Heke biqedînî di encamê de wek “vala” xuya dikin.", "بقي {n} أسئلة فارغة. إن أنهيت الآن ستظهر فارغة في النتيجة."],
+    ["{n} dakika süre, cevaplar sonda açıklanır. Soruları işaretleyip geri dönebilirsin. Gerçek sınav gibi.", "{n} minutes, with answers at the end. You can mark questions and come back, like in a real exam.", "{n} deqe, bersiv di dawiyê de tên eşkerekirin. Tu dikarî pirsan nîşan bikî û vegerî. Wek azmûna rast.", "المدة {n} دقيقة وتظهر الإجابات في النهاية. يمكنك تعليم الأسئلة والعودة إليها كما في الامتحان الحقيقي."],
+    ["{n} saat hakkın kaldı", "{n} hours left to miss", "{n} saet mafê te maye", "بقيت لك {n} ساعات غياب"],
+    ["{n} saat", "{n} hours", "{n} saet", "{n} ساعات"],
+    ["{n} hafta", "{n} weeks", "{n} hefte", "{n} أسابيع"],
+    ["{n} kişi", "{n} people", "{n} kes", "{n} أشخاص"],
+    ["{n} kişilik yer var", "{n} seats free", "Cihê {n} kesan heye", "يوجد مكان لـ {n} أشخاص"],
+    ["{n} kişi bu menüye baktı", "{n} people viewed this menu", "{n} kesan li vê menûyê nihêrî", "شاهد هذه القائمة {n} شخصًا"],
+    ["{n} AKTS", "{n} ECTS", "{n} AKTS", "{n} ECTS"],
+    ["{n} gün tatil olur.", "{n} days off.", "{n} roj betlane ye.", "{n} أيام عطلة."],
+    ["{n} gün tatil", "{n} days off", "{n} roj betlane", "{n} أيام عطلة"],
+    ["{n} gün sürüyor", "lasts {n} days", "{n} roj didome", "تستمر {n} أيام"],
+    ["{n} gün var", "{n} days left", "{n} roj maye", "بقي {n} يومًا"],
+    ["{b} – profili düzenle", "{b}: edit profile", "{b}: profîlê sererast bike", "{b}: تعديل الملف"],
+    ["{a} seç", "Choose {a}", "{a} hilbijêre", "اختر {a}"],
+    ["Bugün en fazla {n} yolculuğa katılabilirsin. Yarın tekrar dene.", "You can join up to {n} rides a day. Try again tomorrow.", "Tu dikarî rojê herî zêde tev li {n} rêwîtiyan bibî. Sibe dîsa biceribîne.", "يمكنك الانضمام إلى {n} رحلات يوميًا كحد أقصى. حاول غدًا."],
+    ["Kız/erkek yurdu seçimini {n} günde bir değiştirebilirsin. {b} tarihinden sonra yeniden dene. Aynı türdeki başka bir yurdu şimdi seçebilirsin.", "You can switch between women's and men's dorms once every {n} days. Try again after {b}. You can choose another dorm of the same type now.", "Tu dikarî hilbijartina wargeha keçan/kuran {n} rojan carekê biguherî. Piştî {b} dîsa biceribîne. Niha dikarî wargeheke din a heman cureyî hilbijêrî.", "يمكنك التبديل بين سكن الطالبات والطلاب مرة كل {n} يومًا. حاول بعد {b}. يمكنك الآن اختيار سكن آخر من النوع نفسه."],
+    ["Bugünlük {n} yorum hakkını kullandın. Yarın yine yazabilirsin.", "You've used your {n} comments for today. You can write again tomorrow.", "Te mafê xwe yê {n} şîroveyan ê îro bi kar anî. Sibe dîsa dikarî binivîsî.", "استخدمت تعليقاتك الـ{n} لهذا اليوم. يمكنك الكتابة غدًا."],
+    ["Yorumun paylaşıldı · bugün {n} hakkın kaldı", "Comment posted · {n} left today", "Şîroveya te hat parvekirin · îro {n} mafê te maye", "تم نشر تعليقك · بقي لك {n} اليوم"],
+    ["Adın kaydedildi: {b}", "Name saved: {b}", "Nav hat tomarkirin: {b}", "تم حفظ الاسم: {b}"],
+    ["Yeni yorum için {b}", "Next comment in {b}", "Ji bo şîroveya nû {b}", "التعليق التالي بعد {b}"],
+    ["{a} hakkında", "About {a}", "Derbarê {a} de", "عن {a}"],
+    ["Not: {b}–{c} tarihleri arasında yurdumuzda ({d}) menüsü verilecektir.", "Note: between {b} and {c} our dorm serves this menu: {d}.", "Têbînî: di navbera {b} û {c} de li wargeha me ev menû tê dayîn: {d}.", "ملاحظة: بين {b} و{c} تُقدَّم في سكننا هذه القائمة: {d}."],
+    ["otogara ~{b} km", "~{b} km to the bus station", "~{b} km heta otogarê", "~{b} كم إلى محطة الحافلات"],
+    ["Otogar ~{b} km", "Bus station ~{b} km", "Otogar ~{b} km", "محطة الحافلات ~{b} كم"],
+    ["{b} KYK Erkek Öğrenci Yurdu", "{b} KYK Men's Dorm", "Wargeha Kuran a KYK ya {b}", "سكن {b} للطلاب (KYK)"],
+    ["{b} KYK Kız Öğrenci Yurdu", "{b} KYK Women's Dorm", "Wargeha Keçan a KYK ya {b}", "سكن {b} للطالبات (KYK)"],
+    ["Geri: {a}", "Back: {a}", "Paş: {a}", "رجوع: {a}"],
+    ["{n} yıldız", "{n} stars", "{n} stêrk", "{n} نجوم"],
+    ["{n} gram", "{n} g", "{n} g", "{n} غ"]
+  ]
+};

@@ -298,7 +298,7 @@ html[data-tema="koyu"] .dg-ipucu.uyari{color:#fb7185}html[data-tema="koyu"] .dg-
 /* Admin Stilleri */
 .dg-giris-link{border:0;background:none;color:var(--soluk);font:600 11.5px var(--font);cursor:pointer;text-decoration:underline}
 .dg-giris-link:hover{color:var(--mavi)}
-.dg-tum-btn{border:0;background:var(--mavi);color:#fff;border-radius:var(--r-1);padding:4px 10px;font:700 11.5px var(--font);cursor:pointer;margin-right:6px}
+.dg-tum-btn{border:0;background:var(--dolgu,var(--mavi));color:#fff;border-radius:var(--r-1);padding:4px 10px;font:700 11.5px var(--font);cursor:pointer;margin-right:6px}
 .dg-tum-btn:hover{background:#2546e5}
 .dg-cikis-btn{border:0;background:rgba(0,0,0,.08);color:#78350f;border-radius:var(--r-1);padding:4px 8px;font:700 11.5px var(--font);cursor:pointer}
 .dg-cikis-btn:hover{background:rgba(0,0,0,.15)}

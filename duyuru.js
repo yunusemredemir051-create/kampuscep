@@ -38,7 +38,7 @@
     ".kd-liste span.ik{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;margin-top:1px}" +
     ".kd-tesekkur{margin:14px 0 0!important;font-weight:600;color:var(--yazi)!important}" +
     ".kd-btn{margin-top:18px;width:100%;border:0;cursor:pointer;padding:14px 18px;border-radius:var(--r-2);font:inherit;font-weight:700;font-size:15.5px;color:#fff;" +
-    "background:var(--mavi);box-shadow:var(--golge);transition:transform .15s}" +
+    "background:var(--dolgu,var(--mavi));box-shadow:var(--golge);transition:transform .15s}" +
     ".kd-btn:active{transform:scale(.98)}.kd-btn:focus,.kd-kapat:focus{outline:none!important}.kd-btn:focus-visible{box-shadow:0 0 0 3px rgba(139,92,246,.45), var(--golge)}" +
             "html[data-tema=\"koyu\"] .kd-kapat{background:rgba(23,29,51,.75);color:#c9cfe6}" +
     "html[data-tema=\"koyu\"] .kd-govde p{color:#aab2cf}" +

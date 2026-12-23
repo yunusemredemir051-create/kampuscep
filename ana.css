@@ -690,8 +690,7 @@ button.sekme:active, .ayar-satir:active, .satir-kart:active, .btn:active, .pf-se
 
 /* RTL Desteği (Arapça için) */
 [dir="rtl"] { text-align: right; }
-[dir="rtl"] .afis { direction: ltr; }
-[dir="rtl"] .afis .ust-bilgi { direction: rtl; text-align: right; }
+[dir="rtl"] .afis .ust-bilgi { text-align: right; }
 [dir="rtl"] .sekme { text-align: right; }
 
 /* ==========================================================================
@@ -1082,7 +1081,7 @@ button.sekme:active, .ayar-satir:active, .satir-kart:active, .btn:active, .pf-se
   html body .yan .sekme.aktif::before { content: ""; position: absolute; top: -9px; left: 50%; width: 26px; height: 3px; margin-left: -13px; border-radius: 0 0 3px 3px; background: var(--ikincil); }
   html body .yan .kc-orta.aktif::before { content: none; }
   html body .yan .kc-orta, html body .yan .kc-orta.aktif { color: #fff; font-weight: 800; }
-  html body .yan .kc-orta svg { box-sizing: border-box; width: 52px; height: 52px; margin-top: -27px; padding: 14px; border-radius: 17px; color: #fff !important; background: #2459ff; box-shadow: 0 0 0 5px var(--gece), 0 14px 24px -8px rgba(36, 89, 255, .7); transition: transform .12s; }
+  html body .yan .kc-orta svg { box-sizing: border-box; width: 52px; height: 52px; margin-top: -27px; padding: 14px; border-radius: 17px; color: #fff !important; background: var(--dolgu); box-shadow: 0 0 0 5px var(--gece), 0 14px 24px -8px rgba(36, 89, 255, .7); transition: transform .12s; }
   html[data-renk] body .yan .kc-orta svg { background: var(--sahne-renk); box-shadow: 0 0 0 5px var(--gece); }
   html body .yan .kc-orta:active svg { transform: scale(.94); }
   .kc-sheet { border-radius: var(--r-4) var(--r-4) 0 0; padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px)); background: #060a16; }

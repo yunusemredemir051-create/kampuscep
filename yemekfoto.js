@@ -1051,7 +1051,7 @@
     flex: none;
   }
   .yf-admin-btn:hover {
-    background: var(--mavi);
+    background: var(--dolgu,var(--mavi));
     color: #fff;
   }
 
@@ -1269,7 +1269,7 @@
     background: #cbd5e1;
   }
   .yf-kat-sekme.aktif {
-    background: var(--mavi);
+    background: var(--dolgu,var(--mavi));
     color: #fff;
   }
   .yf-yeni-yemek-bar {
@@ -1399,7 +1399,7 @@
   }
   .yf-btn-yukle {
     border: 0;
-    background: var(--mavi);
+    background: var(--dolgu,var(--mavi));
     color: #fff;
     border-radius: var(--r-1);
     padding: 6px 11px;

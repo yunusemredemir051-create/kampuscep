@@ -5,8 +5,8 @@
    Koyu mod ve takım renkleri tema.js içinde aynı belirteçleri değiştirir.
 
    Dil (23 Aralık 2026, 2. tur): "sahne". Finans Ekranı ve Halk Ekranı ile aynı aileden: siyaha yakın lacivert zemin,
-   sağ alttan gelen kobalt ışık, gerçek 3D nesneler (gorseller/3b/, tek başına duran nesneler; cep YOK, site sahibi istemedi),
-   tok Montserrat başlık. Tek renk kobalt; turuncu yalnızca ince çubuk ve tek vurgu. Mor ve pastel kutu yok.
+   sağdan gelen ışık logonun mavisi ve moru, tok Montserrat başlık, turuncu yalnızca tek vurgu.
+   Görseller: düz çizim öğrenciler (site sahibi 3D nesneleri ve cebi istemedi). Yeni görseli site sahibi hazırlar.
    ========================================================================== */
 
 /* ---- Yazı tipi (siteden sunulur) ---- */
@@ -27,8 +27,10 @@
   --cizgi: #e7ebf4;
 
   /* Sahne: karşılama alanı, bölüm başlıkları, kısayollar (açık temada da koyudur) */
-  --sahne-renk: #1a55ff;        /* sağ alttan gelen ışık; takım temaları değiştirir */
-  --sahne: radial-gradient(130% 120% at 104% 108%, color-mix(in srgb, var(--sahne-renk) 92%, #fff) 0, color-mix(in srgb, var(--sahne-renk) 62%, #040817) 24%, color-mix(in srgb, var(--sahne-renk) 20%, #040817) 52%, #050918 78%);
+  /* Logonun iki rengi: mavi (#3a65fc) ve mor (#9057fc). Varsayılan tema bu ikisinden kurulur; takım temaları değiştirir. */
+  --sahne-renk: #3a65fc;
+  --sahne-renk-2: #8450fb;
+  --sahne: radial-gradient(75% 95% at 104% 106%, var(--sahne-renk-2) 0, color-mix(in srgb, var(--sahne-renk-2) 0%, transparent) 100%), radial-gradient(95% 150% at 92% 60%, var(--sahne-renk) 0, color-mix(in srgb, var(--sahne-renk) 58%, #0a1130) 42%, #0c1330 84%);
   --gece: #070c1b;
   --gece-2: #131c38;
   --gece-yazi: #8e9abb;
@@ -38,14 +40,14 @@
   --soluk: #58627d;
 
   /* Marka */
-  --mavi: #1a4fe6;
-  --mavi-acik: #e6edff;
+  --mavi: #3454ea;
+  --mavi-acik: #e8ecff;
   --dolgu: var(--mavi);         /* dolu düğme ve etkin sekme zemini */
   --vurgu-yazi: #ffffff;
   --ikincil: #ff6a14;
   --ikincil-acik: #ffeee3;
-  --mor: #1a4fe6;
-  --mor-acik: #e6edff;
+  --mor: #6a3fe0;
+  --mor-acik: #efe9ff;
 
   /* Anlam renkleri */
   --turuncu: #e85a08;  --turuncu-acik: #ffeee3;
