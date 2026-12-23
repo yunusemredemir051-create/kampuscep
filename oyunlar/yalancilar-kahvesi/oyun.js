@@ -1,7 +1,7 @@
 /* Yalancılar Kahvesi arayüzü: menü, bekleme odası, masa ekranı. Oyun yalnızca yatay oynanır. Bota karşı oyunda motor sayfada çalışır; arkadaşlarla oyunda olaylar sunucudan gelir. */
-import { Sahne, kartCiz } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/sahne.js?v=22136";
-import * as ses from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/ses3.js?v=22136";
-import { SOZLER } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/sozler.js?v=22136";
+import { Sahne, kartCiz } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/sahne.js?v=22142";
+import * as ses from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/ses3.js?v=22142";
+import { SOZLER } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/sozler.js?v=22142";
 const Y = window.KC_YALANCI, K = window.KC_OYUN, S = K.S, IK = K.IK, $ = x => document.getElementById(x), SUNUCU = window.KC_MASA_SUNUCU || "https://kc-oyun.yunusemredemir051.workers.dev", ID = "yalancilar-kahvesi";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])), oku = (a, v) => { try { return localStorage.getItem(a) || v; } catch (e) { return v; } }, yaz = (a, v) => { try { localStorage.setItem(a, v); } catch (e) { } }, bekle = ms => new Promise(r => setTimeout(r, ms));
 const ADK = Y.AD, KABLO = [["Sarı", "#f2b81f", "#2a1a02"], ["Mavi", "#2f7fe0", "#fff"], ["Yeşil", "#2fa65a", "#fff"]], RENK = { G: "#c9601a", A: "#17508f", Y: "#13693f" };
@@ -80,7 +80,7 @@ function olay(m) {
 }
 async function isle() { calisiyor = true; const n = nesil; await sahneSoz.catch(() => { }); while (kuyruk.length && n === nesil) { const m = kuyruk.shift(); try { await oynat(m, n); } catch (e) { console.error(e); } } if (n === nesil) calisiyor = false; }
 /* söz: hangi replik olduğu olayın ortak sayısından (r) çıkar, herkes aynısını duyar; aynı söz arka arkaya gelmez */
-const sonSoz = {}; let sozBit = 0, cev = null; const dil = oku("kc-dil", "tr"); if (["en", "ku", "ar"].includes(dil)) fetch("/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/ses/soz-" + dil + ".json?v=12136").then(r => r.json()).then(v => { cev = v; }).catch(() => { });   // sesler Türkçedir, balonda çevirisi yazar
+const sonSoz = {}; let sozBit = 0, cev = null; const dil = oku("kc-dil", "tr"); if (["en", "ku", "ar"].includes(dil)) fetch("/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/ses/soz-" + dil + ".json?v=12142").then(r => r.json()).then(v => { cev = v; }).catch(() => { });   // sesler Türkçedir, balonda çevirisi yazar
 function soyle(i, d, r, gec) {
   const x = kisi[i]; if (!x || (!x.var && d !== "patla")) return; const l = SOZLER[x.kar][d], a = x.kar + d; let n = (r == null ? Math.floor(Math.random() * 1e6) : r) % l.length; if (l.length > 1 && sonSoz[a] === n) n = (n + 1) % l.length; sonSoz[a] = n;
   const sn = ses.konus(x.kar, d, n), s = Math.max(1.5, sn || l[n].length / 15); balon(i, cev ? cev[x.kar][d][n] : l[n], s * 1000 + 700, true); if (!sn && sahne.kis[i]) sahne.kis[i].kr.konus = s; sozBit = performance.now() + s * 1000; if (gec) sahne.soz(i);

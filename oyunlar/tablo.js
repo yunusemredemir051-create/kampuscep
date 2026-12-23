@@ -12,7 +12,7 @@
   function betik(u) { return new Promise(function (t, r) { if (window.FIREBASE_AYAR) return t(); var s = document.createElement("script"); s.src = u; s.onload = t; s.onerror = r; document.head.appendChild(s); }); }
   function hesap() {
     if (window.KC_TABLO_DENEME) return Promise.resolve(KC_TABLO_DENEME.hesap);
-    if (!hesapSoz) hesapSoz = betik("/yunusemredemir051-create/kampuscep/onizleme-108/firebase-ayar.js").then(function () { return import("/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/hesap.js?v=52136"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
+    if (!hesapSoz) hesapSoz = betik("/yunusemredemir051-create/kampuscep/onizleme-108/firebase-ayar.js").then(function () { return import("/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/hesap.js?v=52142"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
     return hesapSoz;
   }
   /* Firebase'i boşuna indirmemek için: daha önce giriş yapıldığı bilinmiyorsa hesap yalnızca sonuç ekranında sorulur */

@@ -44,7 +44,7 @@ function cumle(z) {                                             // hicaz dizisin
 /* ---- konuşma dosyaları ---- */
 let liste = null; const kayit = {}, calan = {}; let nor = null;
 const coz = u => kayit[u] ? Promise.resolve(kayit[u]) : fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => c.decodeAudioData(b)).then(b => kayit[u] = b);
-export async function konusYukle(t) { try { const r = await fetch(t + "liste.json?v=12136"); if (r.ok) liste = { t, d: await r.json() }; if (c) onYukle(); } catch (e) { } }
+export async function konusYukle(t) { try { const r = await fetch(t + "liste.json?v=12142"); if (r.ok) liste = { t, d: await r.json() }; if (c) onYukle(); } catch (e) { } }
 function onYukle() { const l = liste.d.efekt || {}; for (const a in l) coz(liste.t + l[a]).catch(() => { }); }
 /* masadaki hayvanların sözleri sırayla, arka planda indirilir: replik gecikmeden başlar */
 export async function hazirla(karlar) { nor = karlar; for (const d of ["yalanci", "at", "gunes", "ay", "yildiz", "blof", "kablo", "kurtul", "patla", "yakalan", "hakli", "suphe", "laf", "bekle", "tepki", "kazan"]) for (const k of karlar) { const l = liste && liste.d[k] && liste.d[k][d] || []; for (const x of l) { if (nor !== karlar || !c) return; await coz(liste.t + x).catch(() => { }); } } }
