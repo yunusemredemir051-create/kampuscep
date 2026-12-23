@@ -123,7 +123,7 @@
     if (ara && kutu) { kutu.value = ara; form.hidden = false; acB.setAttribute("aria-expanded", "true"); }
     var zaman = function (n) { return '<time class="hb-zaman" datetime="' + n.iso + '">' + esc(n.tarih) + (n.saat ? ", " + esc(n.saat) : "") + "</time>"; };
     var satir = function (n) {
-      return '<article class="hb-satir"><a class="hb-gorsel" href="/haberler/' + n.slug + '.html" tabindex="-1" aria-hidden="true"><img src="/gorseller/haberler/' + n.gorsel + '" alt="" width="' + n.w + '" height="' + n.h + '" loading="lazy"></a>' +
+      return '<article class="hb-satir"><a class="hb-gorsel" href="/haberler/' + n.slug + '.html" tabindex="-1" aria-hidden="true">' + (n.kucuk ? '<picture><source media="(max-width: 700px)" srcset="/gorseller/haberler/' + n.kucuk + '">' : "") + '<img src="/gorseller/haberler/' + n.gorsel + '" alt="" width="' + n.w + '" height="' + n.h + '" loading="lazy">' + (n.kucuk ? "</picture>" : "") + '</a>' +
         '<div><a class="hb-etiket" href="/haberler/?kategori=' + n.kod + '">' + esc(n.kategori) + '</a><h3 class="hb-baslik"><a href="/haberler/' + n.slug + '.html">' + esc(n.baslik) + '</a></h3><p class="hb-spot">' + esc(n.ozet) + "</p>" + zaman(n) + "</div></article>";
     };
     var baslik = ara ? "Arama: “" + esc(ara) + "”" : esc(katAd || "Haberler");

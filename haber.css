@@ -468,3 +468,5 @@ figcaption { border-bottom: 0; padding: 10px 2px 0; }
 /* Rehber başlığı görseli */
 .rh-bas { position: relative; } .rh-bas img { position: absolute; inset-inline-end: 0; bottom: 0; width: 220px; height: auto; } .rh-bas:has(img) { padding-inline-end: 250px; min-height: 150px; }
 @media (max-width: 700px) { .rh-bas:has(img) { padding-inline-end: 142px; min-height: 0; } .rh-bas img { width: 138px; } }
+
+.hb-gorsel picture { display: contents; }

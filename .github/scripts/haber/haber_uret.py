@@ -2,7 +2,7 @@
 # Yeni haber: haberler.json'un başına ekle (alanlar aşağıda), görseli gorseller/haberler/ içine koy,
 # depo kökünden çalıştır:  python3 .github/scripts/haber/haber_uret.py
 # Alanlar: gizli (isteğe bağlı, true = listelenmez), slug, baslik, tarih ("23 Kasım 2026"), iso ("2026-11-23"), saat (isteğe bağlı, "10.45"), kategori,
-#          gorsel, w, h, alt, gorsel_kaynak (isteğe bağlı), ozet, govde (HTML parçaları listesi), kaynak (düz metin),
+#          gorsel, w, h, alt, gorsel_kaynak (isteğe bağlı), kucuk (isteğe bağlı: afiş görsellerde küçük resim için 360×360 yazısız kadraj), ozet, govde (HTML parçaları listesi), kaynak (düz metin),
 #          kaynaklar (isteğe bağlı: [{"ad": "ÖSYM 2027 Sınav Takvimi", "url": "https://..."}] — haberin altında bağlantı olarak görünür),
 #          son_dakika (isteğe bağlı, true: yayından sonraki 24 saat boyunca "Son dakika" etiketi ve şeridi),
 #          one_cikan (isteğe bağlı, true: manşet ve öne çıkanlarda önceliklidir),
@@ -19,7 +19,7 @@ H = [n for n in TUM if not n.get('gizli') and not n.get('bolum')]
 REHBER = [n for n in TUM if not n.get('gizli') and n.get('bolum') == 'rehber']
 REHBER_SIRA = ['Ders ve sınav', 'Üniversite hayatı', 'Sağlıklı yaşam', 'Öğrenci işleri']
 assert all(n.get('rehber') in REHBER_SIRA for n in REHBER), 'rehber yazısında "rehber" grubu eksik'
-CSS_V, JS_V, KC_V = '7', '5', '7'
+CSS_V, JS_V = '9', '8'   # kc.css ve tema.js sürümleri hakkimizda.html'den okunur
 # Haber platformu kategorileri (site sahibi, 27 Kasım 2026). Yalnızca bunlar kullanılır.
 SIRA = ['Türkiye Gündemi', 'Memur ve Kamu', 'Eğitim', 'Ekonomi', 'Teknoloji', 'Sağlık', 'Dünya', 'Spor', 'Yaşam', 'Üniversite ve Kampüs']
 # Eski kategori adresleri (?kategori=...) paylaşılmış olabilir; haber.js bunları yeni kategoriye yönlendirir
@@ -41,10 +41,11 @@ src = open(R + 'hakkimizda.html', encoding='utf-8').read()
 head = src.split('<body>')[0]
 head = (head.replace('href="favicon.svg"', 'href="/favicon.svg"').replace('href="manifest.webmanifest"', 'href="/manifest.webmanifest"')
         .replace('href="ikonlar/', 'href="/ikonlar/').replace('register("sw.js",{scope:"./"})', 'register("/sw.js",{scope:"/"})'))
-head = re.sub(r'<link rel="stylesheet" href="/kc.css\?v=\d+">\n<style>.*?</style>',
-              f'<link rel="stylesheet" href="/kc.css?v={KC_V}">\n<link rel="preload" href="/yazitipi/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/haber.css?v={CSS_V}">',
+head = re.sub(r'(<link rel="stylesheet" href="/kc.css\?v=\d+">)\n<link rel="stylesheet" href="/arayuz.css\?v=\d+">\n<link rel="stylesheet" href="/sayfa.css\?v=\d+">',
+              f'\\1\n<link rel="preload" href="/yazitipi/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/haber.css?v={CSS_V}">',
               head, count=1, flags=re.S)
 assert 'haber.css' in head, 'şablon değişmiş'
+head = head.replace('viewport-fit=cover">', 'viewport-fit=cover, maximum-scale=1, user-scalable=no">', 1)
 
 IK = {
  'ara': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
@@ -79,7 +80,9 @@ def meta(n): return f'<p class="hb-meta">{zaman(n)}<span>{okuma(n)} dk okuma</sp
 def gorsel(n, ilk=False):
     lz = '' if ilk else ' loading="lazy"'
     fp = ' fetchpriority="high"' if ilk else ''
-    return f'<a class="hb-gorsel" href="/haberler/{n["slug"]}.html" tabindex="-1" aria-hidden="true"><img src="/gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}"{lz}{fp}></a>'
+    # telefonda küçük resimler karedir: afişlerde yazısı kesilmesin diye "kucuk" kadrajı gösterilir
+    kb, ks = (f'<picture><source media="(max-width: 700px)" srcset="/gorseller/haberler/{n["kucuk"]}">', '</picture>') if n.get('kucuk') else ('', '')
+    return f'<a class="hb-gorsel" href="/haberler/{n["slug"]}.html" tabindex="-1" aria-hidden="true">{kb}<img src="/gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}"{lz}{fp}>{ks}</a>'
 def iso_dt(n): return n['iso'] + (('T' + n['saat'].replace('.', ':') + ':00+03:00') if n.get('saat') else 'T00:00:00+03:00')
 def sd(n): return (f'<span class="hb-sd" data-sd="{iso_dt(n)}" hidden>Son dakika</span>') if n.get('son_dakika') else ''
 def etiket(n): return (f'<a class="hb-etiket" href="/rehber/#{kod(n["rehber"])}">{n["rehber"]}</a>') if n.get('bolum') == 'rehber' else f'{sd(n)}<a class="hb-etiket" href="/haberler/?kategori={kod(n["kategori"])}">{n["kategori"]}</a>'
@@ -236,7 +239,7 @@ def ana_yaz(ix, ad, ic):
     a, b = f'<!-- {ad}:bas -->', f'<!-- {ad}:son -->'
     if a not in ix: return ix
     return ix[:ix.index(a) + len(a)] + '\n' + ic + '      ' + ix[ix.index(b):]
-def ana_satir(n): return (f'        <a class="kh-s" href="/haberler/{n["slug"]}.html"><span><small>{n.get("rehber") or n["kategori"]}</small><b data-ceviri-yok>{n["baslik"]}</b><time datetime="{n["iso"]}">{n["tarih"]}</time></span><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"></a>\n')
+def ana_satir(n): return (f'        <a class="kh-s" href="/haberler/{n["slug"]}.html"><span><small>{n.get("rehber") or n["kategori"]}</small><b data-ceviri-yok>{n["baslik"]}</b><time datetime="{n["iso"]}">{n["tarih"]}</time></span><img src="gorseller/haberler/{n.get("kucuk") or n["gorsel"]}" alt="" width="{360 if n.get("kucuk") else n["w"]}" height="{360 if n.get("kucuk") else n["h"]}" loading="lazy"></a>\n')
 ix = open(R + 'index.html', encoding='utf-8').read(); ilk = ix
 # "ana" alanı (1-4) olan haberler ana sayfada o sırayla durur (site sahibi, 23 Aralık 2026: hocaların haberleri); boş yer kalırsa kampüs haberleri tamamlar
 sec = sorted([n for n in H if n.get('ana')], key=lambda n: n['ana'])
@@ -250,7 +253,7 @@ ix = ana_yaz(ix, 'rehber', ''.join(f'        <a class="kh-r" href="/haberler/{n[
 if ix != ilk: open(R + 'index.html', 'w', encoding='utf-8').write(ix)
 
 # ---------- Arama/filtre verisi ----------
-veri = [{k: n[k] for k in ('slug', 'baslik', 'ozet', 'kategori', 'tarih', 'iso', 'gorsel', 'w', 'h')} | {'saat': n.get('saat', ''), 'kod': kod(n['kategori']),
+veri = [{k: n[k] for k in ('slug', 'baslik', 'ozet', 'kategori', 'tarih', 'iso', 'gorsel', 'w', 'h')} | {'saat': n.get('saat', ''), **({'kucuk': n['kucuk']} if n.get('kucuk') else {}), 'kod': kod(n['kategori']),
          'metin': re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ' '.join(n['govde']))).strip()[:4000], 'onceki': int(n.get('onceki_okunma', 0))} for n in H]
 open(R + 'haberler/veri.js', 'w', encoding='utf-8').write('/* Otomatik üretilir: .github/scripts/haber/haber_uret.py */\nwindow.HABERLER = ' + json.dumps(veri, ensure_ascii=False) + ';\n'
     + 'window.HABER_ESKI_KOD = ' + json.dumps({kod(a): kod(b) for a, b in ESKI.items() if kod(a) != kod(b)}, ensure_ascii=False) + ';\n')
