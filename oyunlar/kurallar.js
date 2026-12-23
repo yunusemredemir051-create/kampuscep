@@ -172,10 +172,69 @@
     return { puan: sudokuPuan(sev, k.sn, yan, ip), enAzMs: k.sn * 1000 };
   }
 
+  /* ---- Kampüs Koşusu ---- kayıt: { n: toplam adım, h: [adım, hareket, …] } ; hareket 0 sol, 1 sağ, 2 zıpla, 3 kay. Saniyede 60 adım.
+     Uzunluklar metre; yol ileri doğru artar. Yalnız + − × ÷ kullanılır ki her cihazda aynı sonuç çıksın. */
+  var KS = { SERIT: 2.1, DT: 1 / 60, BOY: 1.55, EGIK: 0.75, VY: 8.6, G: 24.6, KAY: 45, GUC: 600, OTO: 9, RAMPA: 5.2, CATI: 2.6 };
+  var KTUR = { bariyer: [0.5, 0.84], saksi: [0.7, 0.80], pankart: [0.2, 2.35, 1.16], kitaplar: [1.2, 2.45], kulube: [1.3, 2.4], otobus: [9, 2.6], rampa: [5.2, 2.6] };   // boy, yükseklik, altı boşsa alt sınırı
+  function kosuHiz(s) { return 10 + 14 * (1 - 1 / (1 + s / 1500)); }
+  function kosuKur() { return { n: 0, s: 0, v: 10, l: 0, l0: 0, x: 0, y: 0, vy: 0, kay: 0, kb: 0, zb: 0, sen: 0, koru: 0, mik: 0, kal: 0, iki: 0, yildiz: 0, ek: 0, olu: 0, uc: 26, no: 0, son: "", ek2: 0, en: [], yi: [], olay: [] }; }
+  function kosuUret(d, r) {
+    var z = d.uc, v = kosuHiz(z), i, q, ek = function (k, l, a, hz) { d.en.push({ no: d.no++, k: k, l: l, a: a, b: a + KTUR[k][0], h: KTUR[k][1], alt: KTUR[k][2] || 0, hz: hz || 0 }); }, yl = function (l, a, y, g) { d.yi.push({ no: d.no++, l: l, s: a, y: y, g: g || 0 }); };
+    var alcak = function () { return r() < 0.55 ? "bariyer" : "saksi"; }, dolu = function () { return r() < 0.55 ? "kitaplar" : "kulube"; }, kar = function () { return karistir([-1, 0, 1], r); };
+    var dizi = function (l, a, n, y) { for (var i = 0; i < n; i++) yl(l, a + i * 1.6, y); }, kavis = function (l, m) { var T = KS.VY / KS.G; for (var i = -2; i < 3; i++) { var t = T + i * 0.13; yl(l, m + v * i * 0.13, 0.75 + KS.VY * t - KS.G * t * t / 2); } };
+    var guc = function (l, a, y) { var t = d.ek2++; if (t % 3 === 1) yl(l, a, y, 1 + Math.floor(r() * 3)); };                              // 1 mıknatıs, 2 kalkan, 3 iki kat
+    var satir = function (a, yasak) {                                                                                                     // bir sıra engel; en az bir şerit geçilebilir
+      var g = [], ac = kar().filter(function (l) { return l !== yasak; })[0]; [-1, 0, 1].forEach(function (l) { if (l === yasak) return; var x = r(), k = l === ac ? (x < 0.34 ? "" : x < 0.72 ? "a" : "u") : x < 0.24 ? "" : x < 0.46 ? "a" : x < 0.60 ? "u" : "d"; if (k) ek(k === "a" ? alcak() : k === "u" ? "pankart" : dolu(), l, a); if (l === ac) g = [l, k]; });
+      if (g[1] === "a") kavis(g[0], a + 0.3); else dizi(g[0], a - 3.2, 5, g[1] === "u" ? 0.45 : 0.75);
+    };
+    var zor = Math.min(1, z / 1800), p = r(), t = z < 90 ? "sira" : p < 0.30 ? "sira" : p < 0.48 ? "koridor" : p < 0.64 ? "cati" : p < 0.74 + zor * 0.06 ? "gelen" : p < 0.90 ? "slalom" : "nefes"; if (t === d.son && t !== "sira") t = "sira"; d.son = t;
+    if (t === "sira") { satir(z); z += 1.5; if (z > 400 && r() < 0.35 + zor * 0.35) { z += v * 0.78 + 3; satir(z); z += 1.5; } }
+    else if (t === "koridor") {
+      q = kar(); var n = 1 + (r() < 0.45 + zor * 0.3 ? 1 : 0), L = n * (KS.OTO + 0.6); for (i = 0; i < n; i++) { ek("otobus", q[1], z + i * (KS.OTO + 0.6)); if (r() < 0.75) ek("otobus", q[2], z + i * (KS.OTO + 0.6)); else ek(dolu(), q[2], z + i * (KS.OTO + 0.6) + 3); }
+      dizi(q[0], z - 1, Math.floor(L / 1.6), 0.75); if (n > 1) { ek(r() < 0.5 ? alcak() : "pankart", q[0], z + L / 2 + 1); d.yi = d.yi.filter(function (y) { return !(y.l === q[0] && Math.abs(y.s - z - L / 2 - 1.3) < 2.4 && !y.g && y.s > z - 2); }); } z += L;
+    } else if (t === "cati") {
+      q = kar(); var m = 1 + Math.floor(r() * (2 + zor)), a = z + KS.RAMPA; ek("rampa", q[0], z); for (i = 0; i < 3; i++) yl(q[0], z + 1 + i * 1.6, 0.75 + KS.CATI * (1 + i * 1.6) / KS.RAMPA);
+      for (i = 0; i < m; i++) { ek("otobus", q[0], a + i * (KS.OTO + 0.1)); dizi(q[0], a + 1 + i * (KS.OTO + 0.1), 5, KS.CATI + 0.75); } guc(q[0], a + m * 9 - 2, KS.CATI + 1); z = a + m * 9.1;
+      ek("otobus", q[1], a - 2); for (i = 0; i < m; i++) { if (i || r() < 0.6) ek(r() < 0.6 ? alcak() : "pankart", q[2], a + 3 + i * (v * 0.45 + 9)); if (a + 3 + i * (v * 0.45 + 9) > z) z = a + 5 + i * (v * 0.45 + 9); }
+    } else if (t === "gelen") { q = kar(); ek("otobus", q[0], z + 36, 7); satir(z + 6, q[0]); satir(z + 9 + v * 0.95, q[0]); z = Math.max(z + 37, z + 12 + v * 0.95); }
+    else if (t === "slalom") { var l = Math.floor(r() * 3) - 1, yn = r() < 0.5 ? -1 : 1, g = v * 0.66 + 3.5; for (i = 0; i < 3; i++) { [-1, 0, 1].forEach(function (x) { if (x !== l) ek(dolu(), x, z); }); dizi(l, z - 1.6, 3, 0.75); z += g; if (l + yn > 1 || l + yn < -1) yn = -yn; l += yn; } z -= g - 1.5; }
+    else { q = kar(); dizi(q[0], z, 7, 0.75); dizi(q[1], z + 14, 7, 0.75); guc(q[2], z + 12, 1); d.ek2 += d.ek2 % 3 === 1 ? 0 : 1; z += 24; }
+    d.uc = z + v * (1.12 - zor * 0.26) + 5;
+  }
+  function kosuYuk(o, s) { return o.k === "rampa" ? Math.min(o.h, Math.max(0, o.h * (s - o.a) / KS.RAMPA)) : o.h; }
+  function kosuAdim(d, r, har) {                              // d.olay: bu adımda olanlar
+    var i, o, y, S = KS.SERIT, DT = KS.DT; d.olay.length = 0; d.n++; while (d.uc < d.s + 170) kosuUret(d, r);
+    if (har === 0 && d.l > -1 || har === 1 && d.l < 1) { d.l0 = d.l; d.l += har ? 1 : -1; d.olay.push("serit"); } else if (har === 2) d.zb = 9; else if (har === 3) { if (d.y > d.yer + 0.02) { d.vy = -17; d.kb = 1; } else { d.kay = KS.KAY; d.olay.push("kay"); } }
+    d.v = kosuHiz(d.s); d.s += d.v * DT; var hx = d.l * S, e = 12.6 * DT, x0 = d.x; d.x = Math.abs(hx - d.x) <= e ? hx : d.x + (hx > d.x ? e : -e);
+    if (d.kay) d.kay--; if (d.zb) d.zb--; if (d.sen) d.sen--; if (d.koru) d.koru--; if (d.mik) d.mik--; if (d.iki) d.iki--;
+    var yer = 0; for (i = 0; i < d.en.length; i++) { o = d.en[i]; if (o.hz && o.a - d.s < 75) { o.a -= o.hz * DT; o.b -= o.hz * DT; } if (o.yok || o.alt || o.a > d.s || o.b < d.s || Math.abs(o.l * S - d.x) > 1.05) continue; y = kosuYuk(o, d.s); if (y <= d.y + 0.5 && y > yer) yer = y; }
+    if (d.y > yer + 0.001 || d.vy > 0) { d.vy -= KS.G * DT; d.y += d.vy * DT; if (d.y <= yer) { d.y = yer; d.vy = 0; d.olay.push("in"); if (d.kb) { d.kb = 0; d.kay = KS.KAY; d.olay.push("kay"); } } else if (o && d.yer > yer + 0.6 && d.vy > -1 && d.vy < 0) d.olay.push("dus"); } else d.y = yer; d.yer = yer;
+    if (d.zb && d.y <= yer + 0.001) { d.zb = 0; d.kay = 0; d.vy = KS.VY; d.y += 0.002; d.olay.push("zipla"); }
+    var boy = d.kay ? KS.EGIK : KS.BOY;
+    for (i = 0; i < d.en.length; i++) {
+      o = d.en[i]; if (o.yok || o.a > d.s + 0.28 || o.b < d.s - 0.2 || Math.abs(o.l * S - d.x) > 1.0) continue;
+      if (o.alt ? !(d.y + boy > o.alt && d.y < o.h) : d.y >= kosuYuk(o, d.s + 0.28) - 0.5) continue; if (d.koru) continue;
+      if (Math.abs(o.l * S - x0) > 1.0 && o.a < d.s && !d.sen) { i = d.l; d.l = d.l0; d.l0 = i; d.x = x0; d.sen = 270; d.olay.push("sendele"); break; }                // yandan sürtme: geri iter, kısa sürede ikincisi bitirir
+      if (d.kal) { d.kal = 0; o.yok = 1; d.koru = 70; d.olay.push("kalkan"); break; } d.olu = 1; d.olay.push("carpma"); d.carpan = o.k; break;
+    }
+    for (i = 0; i < d.yi.length; i++) {
+      o = d.yi[i]; if (o.al || o.s > d.s + (d.mik ? 3 : 0.7)) continue; if (o.s < d.s - 0.7 || !(d.mik && !o.g) && (Math.abs(o.l * S - d.x) > 0.95 || Math.abs(o.y - d.y - 0.75) > (o.g ? 1.3 : 1.05))) continue;
+      o.al = d.n; if (!o.g) { d.yildiz++; d.ek += d.iki ? 20 : 10; d.olay.push("yildiz"); } else { if (o.g === 1) d.mik = KS.GUC; else if (o.g === 2) d.kal = 1; else d.iki = KS.GUC; d.olay.push("guc"); }
+    }
+    if (d.n % 30 === 0) { d.en = d.en.filter(function (o) { return o.b > d.s - 14; }); d.yi = d.yi.filter(function (o) { return o.s > d.s - 8; }); }
+    d.puan = Math.floor(d.s) + d.ek; return d;
+  }
+  function dogrulaKosu(t, sev, k) {
+    if (!tam(k.n, 1, 216000) || !Array.isArray(k.h) || k.h.length % 2 || k.h.length > 60000) hata("kayit");
+    var r = rastgele(t), d = kosuKur(), j = 0; d.yer = 0; for (var i = 0; i < k.n; i++) { var h = null; if (j < k.h.length && k.h[j] === i) { h = k.h[j + 1]; j += 2; if (!tam(h, 0, 3)) hata("hareket"); } if (d.olu) hata("bitmis"); kosuAdim(d, r, h); }
+    if (!d.olu || j !== k.h.length) hata("bitmemis"); return { puan: d.puan, enAzMs: k.n * 1000 / 60 * 0.95 };
+  }
+
   K.KC_KURAL = {
     rastgele: rastgele, karistir: karistir,
-    oyunlar: { "2048": { dogrula: dogrula48 }, yilan: { dogrula: dogrulaYilan }, hafiza: { dogrula: dogrulaHafiza }, "kelime-avi": { dogrula: dogrulaKelime }, refleks: { dogrula: dogrulaRefleks, ters: true }, bilgi: { dogrula: dogrulaBilgi }, sudoku: { dogrula: dogrulaSudoku } },
+    oyunlar: { "2048": { dogrula: dogrula48 }, yilan: { dogrula: dogrulaYilan }, hafiza: { dogrula: dogrulaHafiza }, "kelime-avi": { dogrula: dogrulaKelime }, refleks: { dogrula: dogrulaRefleks, ters: true }, bilgi: { dogrula: dogrulaBilgi }, sudoku: { dogrula: dogrulaSudoku }, "kampus-kosusu": { dogrula: dogrulaKosu } },
     yilan: { SU: YSU, YON: YYON, kur: yilanKur, adim: yilanAdim }, hafiza: { SEV: HSEV, kur: hafizaKur, puan: hafizaPuan },
-    kelime: { SEV: KSEV, kur: kelimeKur, bul: kelimeBul, puan: kelimePuan }, refleks: { bekle: refleksBekle }, bilgi: { puan: bilgiPuan }, sudoku: { kur: sudokuKur, puan: sudokuPuan }
+    kelime: { SEV: KSEV, kur: kelimeKur, bul: kelimeBul, puan: kelimePuan }, refleks: { bekle: refleksBekle }, bilgi: { puan: bilgiPuan }, sudoku: { kur: sudokuKur, puan: sudokuPuan },
+    kosu: { S: KS, TUR: KTUR, kur: function () { var d = kosuKur(); d.yer = 0; return d; }, adim: kosuAdim, yuk: kosuYuk }
   };
 })(typeof globalThis !== "undefined" ? globalThis : window);

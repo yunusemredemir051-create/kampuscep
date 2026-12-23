@@ -1,7 +1,7 @@
 /* Oturan karakterin hareketi. Hazır animasyon yoktur: el hedefleri, baş, bakış ve yüz ifadeleri yumuşak yaylarla hedefe gider;
    kollar iki kemikli ters kinematikle çözülür. Bu yüzden hareketler birbirine karışır ve hiçbir geçiş zıplamaz.
    Karakter uzayı: +z öne (masaya) bakar, y yukarı, +x karakterin soluna düşer. */
-import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, MeshStandardMaterial, Group, MathUtils } from "/oyunlar/uc/three.js";
+import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, MeshStandardMaterial, Group, MathUtils } from "/oyunlar/uc/three.js?v=1";
 const V = (x, y, z) => new Vector3(x, y, z), Q = () => new Quaternion(), k = MathUtils.clamp, YUK = V(0, 1, 0);
 const yukle = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), PARMAK = ["Thumb", "Index", "Middle", "Ring", "Pinky"];
 export const MALZEME = (() => {                                 // pürüzlülük köşe renginin saydamlık kanalında taşınır: tek malzeme, tek çizim
