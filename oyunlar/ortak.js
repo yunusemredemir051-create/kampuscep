@@ -1,6 +1,7 @@
 /* KampüsCepte Oyunlar — bütün oyunların ortak iskeleti.
    Her oyun KC_OYUN.kur({...}) ile kurulur; başlangıç ekranı, duraklatma, sonuç ekranı, rekor, geri tuşu ve paylaşma buradadır.
-   Puanlar yalnızca bu cihazda durur (localStorage "kc-oyunlar"); internet isteği yapılmaz.
+   Kişisel rekorlar bu cihazda durur (localStorage "kc-oyunlar"); herkese açık "En iyi 10" tablosu tablo.js'dedir.
+   Rastgelelik oyun.rnd() ile üretilir, bitir({ kayit }) hamleleri taşır: sunucu oyunu baştan oynatıp puanı kendisi hesaplar (kurallar.js).
      kur({ id, ad, anlat:[…], seviyeler:[[id, ad], …], ters: true (düşük olan iyi), birim, yaz(p),
            basla(seviye, devam), dur(), surdur(), devamVar() })
      → { alan, alt, cubuk([[ad, değer], …]), bitir({ puan, baslik, satirlar, kaydetme }), seviye() } */
@@ -62,9 +63,10 @@
       ekran.innerHTML = kapak(o.id) + '<ul class="oy-anlat">' + o.anlat.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + sevSec() +
         '<dl class="oy-ozet"><div><dt>Rekorun</dt><dd data-ceviri-yok>' + (r == null ? "–" : yaz(r)) + "</dd></div><div><dt>Oynadığın</dt><dd data-ceviri-yok>" + k.n + "</dd></div></dl>" +
         (d ? '<button type="button" class="kd" data-is="devam">' + IK.oyna + '<span>Kaldığın yerden sürdür</span></button><button type="button" class="kd ikincil" data-is="basla"><span>Yeni oyun</span></button>' : '<button type="button" class="kd" data-is="basla">' + IK.oyna + "<span>Başla</span></button>");
+      if (window.KC_TABLO) { KC_TABLO.hazirla(o.id); var tb = document.createElement("section"); tb.className = "tb"; ekran.appendChild(tb); KC_TABLO.tablo(tb, { id: o.id, ters: !!o.ters, yaz: yaz, seviyeler: o.seviyeler }); }
     }
     function basla(devam) {
-      durum = "oyun"; perde.hidden = true; alan.innerHTML = ""; alt.innerHTML = ""; alan.className = "oy-alan"; gor(true); scrollTo(0, 0);
+      durum = "oyun"; if (!devam) don.otur(window.KC_TABLO ? KC_TABLO.al(o.id) : null); perde.hidden = true; alan.innerHTML = ""; alt.innerHTML = ""; alan.className = "oy-alan"; gor(true); scrollTo(0, 0);
       if (!tuzak) { tuzak = true; try { history.pushState({ oy: 1 }, ""); } catch (e) {} }
       o.basla(sev, !!devam);
     }
@@ -84,10 +86,10 @@
       setTimeout(function () {
         kutu.innerHTML = '<p class="oy-son-u">' + (yeni ? "Yeni rekor!" : s.baslik || "Oyun bitti") + '</p><h2 id="oy-kutu-b" class="oy-son-p" data-ceviri-yok>' + yaz(s.puan) + "</h2>" +
           (yeni ? (eski != null ? '<p class="oy-son-a"><span>Önceki rekorun</span> <b data-ceviri-yok>' + yaz(eski) + "</b></p>" : "") : '<p class="oy-son-a"><span>Rekorun</span> <b data-ceviri-yok>' + yaz(eski) + "</b></p>") +
-          (s.satirlar ? '<dl class="oy-ozet">' + s.satirlar.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd data-ceviri-yok>" + x[1] + "</dd></div>"; }).join("") + "</dl>" : "") + (s.ek || "") +
+          (s.satirlar ? '<dl class="oy-ozet">' + s.satirlar.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd data-ceviri-yok>" + x[1] + "</dd></div>"; }).join("") + "</dl>" : "") + (s.ek || "") + '<div class="ts" id="oy-ts" hidden></div>' +
           (v.length > 2 ? '<div class="oy-grafik" aria-hidden="true">' + v.map(function (p, i) { return '<i class="' + (i === v.length - 1 ? "son" : "") + '" style="--b:' + (mx === mn ? 60 : 18 + 82 * (o.ters ? (mx - p) / (mx - mn) : (p - mn) / (mx - mn))).toFixed(0) + '%"></i>'; }).join("") + "<small>Son oyunların</small></div>" : "") +
           '<button type="button" class="kd" data-is="basla">' + IK.bastan + '<span>Tekrar oyna</span></button><div class="oy-iki"><button type="button" class="kd ikincil" data-is="giris"><span>' + (o.seviyeler ? "Seviye değiştir" : "Oyun ekranı") + '</span></button><button type="button" class="kd ikincil" data-is="paylas" data-p="' + yaz(s.puan) + '">' + IK.paylas + "<span>Paylaş</span></button></div>";
-        perde.hidden = false; kutu.scrollTop = 0;
+        perde.hidden = false; kutu.scrollTop = 0; if (window.KC_TABLO) KC_TABLO.sonuc(document.getElementById("oy-ts"), { id: o.id, sev: sev, puan: s.puan, kayit: s.kayit, oturum: don.oturum, ters: !!o.ters, yaz: yaz, seviyeler: o.seviyeler });
       }, s.bekle == null ? 650 : s.bekle);
     }
     function cik() { if (geldi) history.go(tuzak ? -2 : -1); else location.replace("../"); }
@@ -112,15 +114,16 @@
       if (navigator.share) navigator.share({ text: m, url: u }).catch(function () {});
       else navigator.clipboard.writeText(m + " " + u).then(function () { kcBildirim("Kopyalandı", "ok"); }, function () { kcBildirim("Kopyalanamadı", "uyari"); });
     }
-    giris();
-    return { alan: alan, alt: alt, bitir: bitir, oynuyor: function () { return durum === "oyun"; }, rekor: function () { return kayit(o.id).r[sev]; },
+    var don = { alan: alan, alt: alt, bitir: bitir, oynuyor: function () { return durum === "oyun"; }, rekor: function () { return kayit(o.id).r[sev]; },
       cubuk: function (l) {                                   // aynı başlıklar gelirse yalnızca değerler değişir (çeviri ve ekran okuyucu boşuna çalışmaz)
         var ad = l.map(function (x) { return x[0]; }).join("|");
         if (cub.dataset.ad !== ad) { cub.dataset.ad = ad; cub.innerHTML = l.map(function (x) { return "<div><small>" + x[0] + "</small><b data-ceviri-yok></b></div>"; }).join(""); }
         var b = cub.querySelectorAll("b"); l.forEach(function (x, i) { x = String(x[1]); if (b[i].textContent !== x) b[i].textContent = x; });
-      } };
+      },
+      otur: function (x) { don.oturum = x || { b: null, t: (Math.random() * 4294967296) | 0 }; don.rnd = KC_KURAL.rastgele(don.oturum.t); } };
+    giris(); return don;
   }
-  function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function karistir(a) { return KC_KURAL.karistir(a, Math.random); }
   function sure(sn) { sn = Math.max(0, Math.floor(sn)); return Math.floor(sn / 60) + ":" + String(sn % 60).padStart(2, "0"); }
   /* oyun süresi: duraklatınca durur */
   function saat() { var top = 0, bas = 0; return { git: function () { if (!bas) bas = performance.now(); }, dur: function () { if (bas) { top += performance.now() - bas; bas = 0; } }, sn: function () { return (top + (bas ? performance.now() - bas : 0)) / 1000; } }; }

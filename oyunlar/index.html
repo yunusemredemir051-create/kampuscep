@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/kc.css?v=8">
 <link rel="stylesheet" href="/arayuz.css?v=8">
 <link rel="stylesheet" href="/sayfa.css?v=2">
-<link rel="stylesheet" href="/oyunlar/oyunlar.css?v=6">
+<link rel="stylesheet" href="/oyunlar/oyunlar.css?v=8">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/ikonlar/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,11 +36,14 @@
 <a class="og-k" href="/oyunlar/refleks/" data-o="refleks"><span data-kapak></span><b>Refleks Testi</b><p>Yeşili gör, hemen dokun.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
 <a class="og-k" href="/oyunlar/bilgi/" data-o="bilgi"><span data-kapak></span><b>Bilgi Yarışması</b><p>10 soru, altı konu.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
 </div>
-<section id="og-tablo" hidden><h2 class="og-b">Senin tablon</h2><div class="og-t"></div><p class="sy-not">Puanların yalnızca bu cihazda saklanır.</p></section>
+<div class="tb-dis"><h2 class="og-b">Rekor tablosu</h2><div class="tb-sec" role="group" aria-label="Oyun seç"></div><section class="tb" id="og-ilk"></section></div>
+<section id="og-tablo" hidden><h2 class="og-b">Senin tablon</h2><div class="og-t"></div><p class="sy-not">Bu liste yalnızca bu cihazdaki oyunlarını gösterir.</p></section>
 </main>
 <script src="/ses.js?v=9"></script>
 <script src="/bildirim.js?v=4"></script>
-<script src="/oyunlar/ortak.js?v=6"></script>
+<script src="/oyunlar/kurallar.js?v=3"></script>
+<script src="/oyunlar/ortak.js?v=8"></script>
+<script src="/oyunlar/tablo.js?v=3"></script>
 <script>
 /* Rekorlar ve oyun geçmişi; oyundan geri dönünce de yenilenir */
 (function(){
@@ -56,11 +59,18 @@
     });
     var s=document.getElementById("og-tablo");s.hidden=!t;s.querySelector(".og-t").innerHTML=t;
   }
+  /* herkese açık tablo: oyun seçilince o oyunun ilk 10'u */
+  var SV=[["yavas","Yavaş"],["normal","Normal"],["hizli","Hızlı"],["kolay","Kolay"],["orta","Orta"],["zor","Zor"],["karisik","Karışık"]].concat(["Genel kültür","Bilim","Tarih","Teknoloji","Coğrafya","Üniversite hayatı"].map(function(x){return [x,x]}));
+  var sc=document.querySelector(".tb-sec"),ek=document.getElementById("og-ilk");
+  document.querySelectorAll("[data-o]").forEach(function(k){sc.insertAdjacentHTML("beforeend",'<button type="button" data-t="'+k.dataset.o+'" aria-pressed="false">'+k.querySelector(":scope > b").textContent+"</button>")});
+  function ac(i){sc.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===i)});KC_TABLO.tablo(ek,{id:i,ters:!!TERS[i],yaz:function(p){return yaz(i,p)},seviyeler:SV,yonet:true})}
+  sc.onclick=function(e){var b=e.target.closest("[data-t]");if(b)ac(b.dataset.t)};
+  new IntersectionObserver(function(g,o){if(g[0].isIntersecting){o.disconnect();ac("2048")}},{rootMargin:"300px"}).observe(sc);
   ciz();addEventListener("pageshow",function(e){if(e.persisted)ciz()});
 })();
 </script>
 <script>document.getElementById("sy-geri").onclick=function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&!/\/oyunlar\/./.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}}</script>
 <script defer src="/geri.js?v=2"></script>
-<script defer src="/dil.js?v=14"></script>
+<script defer src="/dil.js?v=15"></script>
 </body>
 </html>

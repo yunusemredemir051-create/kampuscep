@@ -1,0 +1,155 @@
+/* Oyunların ortak kuralları: aynı dosya hem sayfada (window.KC_KURAL) hem de skor sunucusunda (workers/kc-oyun) çalışır.
+   Rastgelelik sunucunun verdiği tohumdan üretilir; oyun hamleleri kaydeder, sunucu aynı tohumla baştan oynatıp puanı kendisi hesaplar.
+   Bu yüzden buradaki bir kural değişince sunucu da yeniden yayınlanmalıdır. Math.random, Date ve DOM kullanılmaz. */
+(function (K) {
+  "use strict";
+  function rastgele(t) {                                      // mulberry32; .d durumu 2048 kaydında saklanır
+    var f = function () { f.d = (f.d + 0x6D2B79F5) | 0; var x = Math.imul(f.d ^ (f.d >>> 15), 1 | f.d); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    f.d = t | 0; return f;
+  }
+  function karistir(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function hata(m) { throw new Error(m); }
+  function tam(x, a, b) { return typeof x === "number" && x >= a && x <= b && Math.floor(x) === x; }
+
+  /* ---- 2048 ---- kayıt: { h: "LURDZ…" } (Z = geri al) */
+  var YON48 = { U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1] };
+  function ekle48(g, r) { var b = []; for (var i = 0; i < 16; i++) if (!g[i]) b.push(i); if (!b.length) return; var y = b[Math.floor(r() * b.length)]; g[y] = r() < 0.9 ? 2 : 4; }
+  function kay48(g, y) {
+    var n = new Array(16).fill(0), kazanc = 0, oldu = false, dr = y[0], dc = y[1];
+    for (var h = 0; h < 4; h++) {
+      var p = 0, son = 0, ilk = -1;
+      for (var k = 0; k < 4; k++) {
+        var r = dr ? (dr > 0 ? 3 - k : k) : h, c = dc ? (dc > 0 ? 3 - k : k) : h, v = g[r * 4 + c]; if (!v) continue;
+        var hedef; if (son === v) { hedef = ilk; son = 0; v *= 2; kazanc += v; } else { hedef = p++; son = v; ilk = hedef; }
+        var rr = dr ? (dr > 0 ? 3 - hedef : hedef) : h, cc = dc ? (dc > 0 ? 3 - hedef : hedef) : h; n[rr * 4 + cc] = v; if (rr !== r || cc !== c) oldu = true;
+      }
+    }
+    return { g: n, kazanc: kazanc, oldu: oldu };
+  }
+  function bitti48(g) { for (var i = 0; i < 16; i++) { if (!g[i] || i % 4 < 3 && g[i] === g[i + 1] || i < 12 && g[i] === g[i + 4]) return false; } return true; }
+  function dogrula48(t, sev, k) {
+    if (typeof k.h !== "string" || k.h.length > 60000 || !/^[UDLRZ]*$/.test(k.h)) hata("kayit");
+    var r = rastgele(t), g = new Array(16).fill(0), s = 0, once = null, hak = 3; ekle48(g, r); ekle48(g, r);
+    for (var i = 0; i < k.h.length; i++) {
+      if (k.h[i] === "Z") { if (!once || !hak) hata("geri"); hak--; g = once.g; s = once.s; once = null; continue; }
+      if (bitti48(g)) hata("bitmis"); var x = kay48(g, YON48[k.h[i]]); if (!x.oldu) hata("hamle"); once = { g: g, s: s }; g = x.g; s += x.kazanc; ekle48(g, r);
+    }
+    if (!bitti48(g)) hata("bitmemis");
+    return { puan: s, enAzMs: k.h.length * 55 };
+  }
+
+  /* ---- Yılan ---- kayıt: { sa: satır sayısı, h: [adım, yön, adım, yön…] } ; yön 0 yukarı 1 sağ 2 aşağı 3 sol */
+  var YSEV = { yavas: [190, 5], normal: [145, 10], hizli: [108, 15] }, YSU = 13, YYON = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  function yem(d, r) {
+    var x, y, n = 0, dolu = function () { return d.yil.some(function (p) { return p[0] === x && p[1] === y; }) || d.yem && d.yem.x === x && d.yem.y === y || d.ozel && d.ozel.x === x && d.ozel.y === y; };
+    do { x = Math.floor(r() * YSU); y = Math.floor(r() * d.sa); } while (dolu() && n++ < 900);
+    return { x: x, y: y, g: Math.floor(r() * 8), kal: 7000 };
+  }
+  function yilanKur(r, sev, sa) {
+    var o = Math.floor(sa / 2), d = { sa: sa, puanlik: YSEV[sev][1], yil: [[5, o], [4, o], [3, o], [2, o]], kuyruk: [1, o], yon: 1, skor: 0, sayac: 0, adim: YSEV[sev][0], n: 0, gecen: 0, ozel: null, yem: null, olu: false };
+    d.yem = yem(d, r); return d;
+  }
+  function yilanAdim(d, r, yon) {                             // olan: "" | "yem" | "ozel" | "ikisi" | "olum"
+    if (yon != null) { if (yon === d.yon || (yon + 2) % 4 === d.yon) hata("yon"); d.yon = yon; }
+    d.n++; d.gecen += d.adim; if (d.ozel) { d.ozel.kal -= d.adim; if (d.ozel.kal <= 0) d.ozel = null; }
+    var v = YYON[d.yon], b = [d.yil[0][0] + v[0], d.yil[0][1] + v[1]], ye = b[0] === d.yem.x && b[1] === d.yem.y, oz = d.ozel && b[0] === d.ozel.x && b[1] === d.ozel.y;
+    if (b[0] < 0 || b[1] < 0 || b[0] >= YSU || b[1] >= d.sa || d.yil.some(function (p, i) { return (ye || i < d.yil.length - 1) && p[0] === b[0] && p[1] === b[1]; })) { d.olu = true; return "olum"; }
+    d.yil.unshift(b);
+    if (ye) { d.kuyruk = d.yil[d.yil.length - 1]; d.skor += d.puanlik; d.sayac++; d.adim = Math.max(72, d.adim * 0.975); d.yem = null; d.yem = yem(d, r); if (d.sayac % 5 === 0) d.ozel = yem(d, r); } else d.kuyruk = d.yil.pop();
+    if (oz) { d.skor += d.puanlik * 5; if (!(ye && d.sayac % 5 === 0)) d.ozel = null; }
+    return ye ? (oz ? "ikisi" : "yem") : oz ? "ozel" : "";
+  }
+  function dogrulaYilan(t, sev, k) {
+    if (!YSEV[sev] || !tam(k.sa, 12, 24) || !Array.isArray(k.h) || k.h.length > 60000 || k.h.length % 2) hata("kayit");
+    var r = rastgele(t), d = yilanKur(r, sev, k.sa), i = 0;
+    while (!d.olu) { if (d.n > 150000) hata("uzun"); var y = null; if (i < k.h.length && k.h[i] === d.n) { y = k.h[i + 1]; if (!tam(y, 0, 3)) hata("yon"); i += 2; } yilanAdim(d, r, y); }
+    if (i !== k.h.length) hata("fazla");
+    return { puan: d.skor, enAzMs: d.gecen };
+  }
+
+  /* ---- Hafıza ---- kayıt: { h: [kart, kart…], sn } */
+  var HSEV = { kolay: [3, 4, 1], orta: [4, 5, 2], zor: [5, 6, 3] }, HCESIT = 20;
+  function hafizaKur(r, sev) { var s = HSEV[sev], b = []; for (var i = 0; i < HCESIT; i++) b.push(i); b = karistir(b, r).slice(0, s[0] * s[1] / 2); return karistir(b.concat(b), r); }
+  function hafizaPuan(sev, hamle, sn) { var s = HSEV[sev], c = s[0] * s[1] / 2; return Math.max(c * 20, c * 100 - (hamle - c) * 12 - sn * 2) * s[2]; }
+  function dogrulaHafiza(t, sev, k) {
+    if (!HSEV[sev] || !Array.isArray(k.h) || k.h.length > 4000 || k.h.length % 2 || !tam(k.sn, 0, 86400)) hata("kayit");
+    var d = hafizaKur(rastgele(t), sev), bulunan = {}, n = 0, ms = 0;
+    for (var i = 0; i < k.h.length; i += 2) { var a = k.h[i], b = k.h[i + 1]; if (!tam(a, 0, d.length - 1) || !tam(b, 0, d.length - 1) || a === b || bulunan[a] || bulunan[b]) hata("kart"); ms += 240; if (d[a] === d[b]) { bulunan[a] = bulunan[b] = 1; n += 2; } else ms += 800; }
+    if (n !== d.length) hata("bitmemis"); if (k.sn * 1000 + 700 < ms) hata("sure");
+    return { puan: hafizaPuan(sev, k.h.length / 2, k.sn), enAzMs: k.sn * 1000 };
+  }
+
+  /* ---- Kelime Avı ---- kayıt: { haric: önceki konu, b: [[r, c, r2, c2]…], ip: kullanılan ipucu, sn } */
+  var KSEV = { kolay: [8, 6, [[0, 1], [1, 0]], 3, 6, 1, 120], orta: [10, 8, [[0, 1], [1, 0], [1, 1], [-1, 1]], 4, 8, 2, 210], zor: [11, 10, [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]], 5, 9, 3, 330] };
+  var HARF = "AAAAAAAEEEEEEEİİİİİNNNNNRRRRRLLLLIIIIKKKDDDMMMUUTTTSSSYYBBOOÜÜŞZGHÇĞVCÖP";
+  /* rastgele harfler yan yana gelince uygunsuz bir sözcük oluşursa tahta yeniden doldurulur */
+  var KIRLI = new RegExp("AMK|AMC|AMI[NK]|S[İI]K|G[ÖO]T|P[İI]Ç|YARR?A|OROS|KAHP|IBNE|İBNE|PUŞT|TAŞŞ|DÖL");
+  function kirli(x) { return KIRLI.test(x) || KIRLI.test(x.split("").reverse().join("")); }
+  function kelimeYerles(r, kume, s, haric) {
+    var N = s[0], ad = Object.keys(kume).filter(function (k) { return k !== haric; }), konu = ad[Math.floor(r() * ad.length)], sec = [], g = [], hedef = [];
+    karistir(kume[konu].filter(function (w) { return w.length >= s[3] && w.length <= Math.min(N, s[4]); }), r).forEach(function (w) { if (sec.length < s[1] && !sec.some(function (x) { return x.indexOf(w) >= 0 || w.indexOf(x) >= 0; })) sec.push(w); });
+    if (sec.length < s[1]) return null; sec.sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < N * N; i++) g.push("");
+    for (i = 0; i < sec.length; i++) {
+      var w = sec[i], oldu = false;
+      for (var d = 0; d < 240 && !oldu; d++) {
+        var y = s[2][Math.floor(r() * s[2].length)], a = Math.floor(r() * N), c = Math.floor(r() * N), as = a + y[0] * (w.length - 1), cs = c + y[1] * (w.length - 1);
+        if (as < 0 || cs < 0 || as >= N || cs >= N) continue; var uy = true;
+        for (var k = 0; k < w.length; k++) { var h = g[(a + y[0] * k) * N + c + y[1] * k]; if (h && h !== w[k]) { uy = false; break; } }
+        if (!uy) continue; for (k = 0; k < w.length; k++) g[(a + y[0] * k) * N + c + y[1] * k] = w[k]; hedef.push({ w: w, r: a, c: c, y: y }); oldu = true;
+      }
+      if (!oldu) return null;
+    }
+    return { N: N, konu: konu, g: g, hedef: hedef };
+  }
+  function kelimeKur(r, kume, sev, haric) {
+    var s = KSEV[sev], t = null; for (var d = 0; d < 400 && !t; d++) t = kelimeYerles(r, kume, s, haric); if (!t) hata("tahta");
+    var N = t.N, bosl = t.g.map(function (x) { return !x; });
+    for (d = 0; d < 60; d++) {
+      t.g = t.g.map(function (x, i) { return bosl[i] ? HARF[Math.floor(r() * HARF.length)] : x; });
+      var g = t.g, h = []; for (var i = 0; i < N; i++) { var a = "", b = ""; for (var j = 0; j < N; j++) { a += g[i * N + j]; b += g[j * N + i]; } h.push(a, b); }
+      for (i = -N + 1; i < 2 * N; i++) { var e = "", f = ""; for (j = 0; j < N; j++) { if (i + j >= 0 && i + j < N) e += g[j * N + i + j]; if (i - j >= 0 && i - j < N) f += g[j * N + i - j]; } h.push(e, f); }
+      if (!h.some(kirli)) break;
+    }
+    return t;
+  }
+  function kelimeOku(t, a) { var n = Math.max(Math.abs(a[2] - a[0]), Math.abs(a[3] - a[1])), yr = Math.sign(a[2] - a[0]), yc = Math.sign(a[3] - a[1]), w = ""; for (var i = 0; i <= n; i++) w += t.g[(a[0] + yr * i) * t.N + a[1] + yc * i]; return w; }
+  function kelimeBul(t, a) { var w = kelimeOku(t, a), x = w.split("").reverse().join(""); return t.hedef.filter(function (h) { return !h.b && (h.w === w || h.w === x); })[0]; }
+  function kelimePuan(t, sev, ip, sn) { var s = KSEV[sev]; return Math.max(0, t.hedef.reduce(function (p, x) { return p + (x.b ? x.w.length * 10 * s[5] : 0); }, 0) - ip * 15 * s[5]) + (sn == null ? 0 : Math.max(0, s[6] - sn) * s[5]); }
+  function dogrulaKelime(t, sev, k, veri) {
+    if (!KSEV[sev] || !Array.isArray(k.b) || k.b.length > 20 || !tam(k.ip, 0, 3) || !tam(k.sn, 0, 86400) || typeof k.haric !== "string") hata("kayit");
+    var d = kelimeKur(rastgele(t), veri.kelimeler, sev, k.haric), N = d.N;
+    k.b.forEach(function (a) { if (!Array.isArray(a) || a.length !== 4 || !a.every(function (x) { return tam(x, 0, N - 1); })) hata("yer"); var x = kelimeBul(d, a); if (!x) hata("kelime"); x.b = true; });
+    if (d.hedef.some(function (h) { return !h.b; })) hata("bitmemis"); if (k.sn < d.hedef.length * 0.7) hata("sure");
+    return { puan: kelimePuan(d, sev, k.ip, k.sn), enAzMs: k.sn * 1000 };
+  }
+
+  /* ---- Refleks ---- kayıt: { s: [ms ×5] } ; insan sınırının altı kabul edilmez */
+  function refleksBekle(r) { return 1400 + r() * 3200; }
+  function dogrulaRefleks(t, sev, k) {
+    if (!Array.isArray(k.s) || k.s.length !== 5 || !k.s.every(function (x) { return typeof x === "number" && x >= 100 && x <= 20000; })) hata("kayit");
+    var o = k.s.reduce(function (a, b) { return a + b; }, 0) / 5, en = Math.min.apply(null, k.s), cok = Math.max.apply(null, k.s); if (o < 130 || cok - en < 3) hata("imkansiz");
+    return { puan: Math.round(o), enAzMs: 5 * 1400 + o * 5 };
+  }
+
+  /* ---- Bilgi Yarışması ---- kayıt: { s: [[konu, soru no, şık (0 doğru, −1 boş), kalan sn]×10] } */
+  function bilgiPuan(kal, seri) { return 100 + Math.round(Math.max(0, kal)) * 5 + Math.min(4, seri - 1) * 20; }
+  function dogrulaBilgi(t, sev, k, veri) {
+    var D = veri.sorular; if (!Array.isArray(k.s) || k.s.length !== 10 || sev !== "karisik" && !D[sev]) hata("kayit");
+    var gor = {}, say = {}, puan = 0, seri = 0, ms = 0;
+    k.s.forEach(function (x) {
+      if (!Array.isArray(x) || !Object.prototype.hasOwnProperty.call(D, x[0]) || !tam(x[1], 0, D[x[0]].length - 1) || !tam(x[2], -1, 3) || typeof x[3] !== "number" || !(x[3] >= 0 && x[3] <= 20) || sev !== "karisik" && x[0] !== sev) hata("soru");
+      var a = x[0] + "/" + x[1]; if (gor[a]) hata("yineleme"); gor[a] = 1; say[x[0]] = (say[x[0]] || 0) + 1; if (sev === "karisik" && say[x[0]] > 2) hata("dagilim");
+      ms += (20 - x[3]) * 1000; if (x[2] === 0) { seri++; puan += bilgiPuan(x[3], seri); } else seri = 0;
+    });
+    if (ms < 8000) hata("imkansiz");
+    return { puan: puan, enAzMs: ms };
+  }
+
+  K.KC_KURAL = {
+    rastgele: rastgele, karistir: karistir,
+    oyunlar: { "2048": { dogrula: dogrula48 }, yilan: { dogrula: dogrulaYilan }, hafiza: { dogrula: dogrulaHafiza }, "kelime-avi": { dogrula: dogrulaKelime }, refleks: { dogrula: dogrulaRefleks, ters: true }, bilgi: { dogrula: dogrulaBilgi } },
+    yilan: { SU: YSU, YON: YYON, kur: yilanKur, adim: yilanAdim }, hafiza: { SEV: HSEV, kur: hafizaKur, puan: hafizaPuan },
+    kelime: { SEV: KSEV, kur: kelimeKur, bul: kelimeBul, puan: kelimePuan }, refleks: { bekle: refleksBekle }, bilgi: { puan: bilgiPuan }
+  };
+})(typeof globalThis !== "undefined" ? globalThis : window);

@@ -42,6 +42,10 @@ const adim = [
   ["Sınav Koçum", "koc.html"], ["Mağaza", "magaza.html"], ["Yurt sayfası", "ahmet-kabakli/"], ["Haberler", "haberler/"], ["Rehber", "rehber/"],
   ["Oyunlar", "oyunlar/", () => { localStorage.setItem("kc-oyunlar", '{"2048":{"n":3,"r":{"tek":900},"s":[{"p":300},{"p":900}]}}'); location.reload(); }],
   ...["2048", "yilan", "hafiza", "kelime-avi", "refleks", "bilgi"].flatMap((o) => [["Oyun: " + o, "oyunlar/" + o + "/"], ["Oynarken: " + o, "oyunlar/" + o + "/", () => document.querySelector("[data-is=basla]").click()], ["Duraklatınca: " + o, "oyunlar/" + o + "/", () => { document.querySelector("[data-is=basla]").click(); document.getElementById("oy-dur").click(); }]]),
+  ...[["ilk 10 dışı", { sira: 15, onceki: null, yeni: true, girdi: false, kalan: 91, puan: 40, enIyi: 40 }], ["kutlama", { sira: 2, onceki: 8, yeni: true, girdi: true, kalan: 0, puan: 200, enIyi: 200 }], ["yerinde", { sira: 2, onceki: 2, yeni: false, girdi: false, kalan: 0, puan: 100, enIyi: 200 }], ["ad", null], ["misafir", "misafir"]].map(([ad, v]) => ["Rekor tablosu: " + ad, "oyunlar/yilan/", new Function(`
+    var V = ${JSON.stringify(v)}, ilk = [["Zeytin", 210], ["Lodos", 200], ["Pusula", 190], ["Bozkır", 80]].map(function (x, i) { return { sira: i + 1, ad: x[0], av: "", puan: x[1], sev: "hizli" }; });
+    window.KC_TABLO_DENEME = { hesap: { jeton: function () { return Promise.resolve(V === "misafir" ? "" : "x"); } }, iste: function (y) { return y === "/bitir" ? V ? Promise.resolve(Object.assign({ ilk: ilk }, V)) : Promise.reject({ kod: "adYok" }) : Promise.resolve({ ilk: ilk, ben: V === "misafir" ? undefined : V || { ad: "x" } }); } };
+    var o = { id: "yilan", sev: "hizli", puan: 40, kayit: {}, oturum: { b: "1" }, yaz: String, yonet: true, seviyeler: [["hizli", "Hızlı"]] }, e = document.createElement("div"); document.querySelector(".tb").before(e); KC_TABLO.sonuc(e, o); KC_TABLO.tablo(document.querySelector(".tb"), o);`)]),
   ["İletişim", "iletisim.html"], ["Hakkımızda", "hakkimizda.html"], ["Gizlilik", "gizlilik.html"], ["Koşullar", "kullanim-kosullari.html"], ["404", "404.html"]
 ];
 const diller = (process.argv[2] || "en,ku,ar").split(",");

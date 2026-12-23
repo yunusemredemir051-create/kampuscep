@@ -153,7 +153,7 @@ footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1
 <div class="gizli" id="toast"></div>
 <script src="/bildirim.js?v=4"></script>
 <script src="/secim.js?v=2"></script>
-<script defer src="/dil.js?v=14"></script>
+<script defer src="/dil.js?v=15"></script>
 <script defer src="/yeni.js?v=18"></script>
 
 <script src="../veri.js?v=38"></script>
@@ -288,6 +288,8 @@ $("hesap-sil").onclick = async () => {
       }
     }
     await deleteDoc(doc(db, "kullanicilar", uid));
+    /* Oyunların rekor tablosundaki ad ve puanlar da silinir; tablo sunucusuna ulaşılamazsa hesap silinmez, yeniden denenir */
+    const ts = await fetch("https://kc-oyun.yunusemredemir051.workers.dev/sil", { method: "POST", headers: { Authorization: "Bearer " + await ben.getIdToken(), "Content-Type": "application/json" }, body: "{}" }); if (!ts.ok) throw new Error("tablo");
     try { await deleteUser(ben); }
     catch (e) {
       if (e.code === "auth/requires-recent-login") { await googleIleGir(); await deleteUser(auth.currentUser); }
