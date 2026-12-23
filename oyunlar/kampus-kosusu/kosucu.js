@@ -46,7 +46,7 @@ export class Kosucu {
     this.yat += (h.yan * 1.5 - this.yat) * (1 - Math.exp(-14 * dt));
     for (const n of SIRA) {
       if (!b[n]) continue; let x = 0, y = 0, z = 0; for (const [a, p] of P) { const q = p[n]; if (q) { const g = w[a] / top; x += q[0] * g; y += q[1] * g; z += q[2] * g; } }
-      if (n === "Hips") { z -= this.yat * 1.0; y += this.yat * 1.6; } else if (n === "Spine1") z -= this.yat * .5; else if (n === "Head") { z += this.yat * .8; y += h.bakY || 0; x += h.bakX || 0; }
+      if (n === "Hips") { z -= this.yat * .55; y += this.yat * 1.1; } else if (n === "Spine1") z -= this.yat * .25; else if (n === "Head") { z += this.yat * .5; y += h.bakY || 0; x += h.bakX || 0; }
       this.e.set(x * R, y * R, z * R, n.endsWith("ForeArm") ? "YXZ" : "ZXY"); const e = d[n], q = this.q.setFromEuler(this.e); if (this.hiza[n]) q.multiply(this.hiza[n]); const ata = b[n].parent, A = d[ata.name]; if (A) { e.a.copy(A.a).multiply(q); e.w.copy(e.a).multiply(e.q); b[n].quaternion.copy(A.w).invert().multiply(e.w); } else { e.a.copy(q); e.w.copy(q).multiply(e.q); b[n].quaternion.copy(this.kokQ).invert().multiply(e.w); }
     }
     const H = b.Hips, o = V(0, hy, 0).applyQuaternion(this.kokQ.clone().invert()).divideScalar(this.olcek); H.position.copy(d.Hips.y).add(o);
