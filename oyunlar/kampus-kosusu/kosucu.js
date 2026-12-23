@@ -1,6 +1,6 @@
 /* Koşucu öğrencinin hareketi: koşma, zıplama, kayma, sendeleme, düşme ve bekleme duruşları açı eğrileriyle üretilir ve birbirine karışarak geçer.
    Karakter uzayı: +z öne bakar, y yukarı, +x karakterin solu. Açılar [x, y, z] derece: +x öne eğilme / dizi bükme, −x bacağı ve kolu öne kaldırma. */
-import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Euler, Group, MathUtils, MeshStandardMaterial } from "/oyunlar/uc/three.js?v=1";
+import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Euler, Group, MathUtils, MeshStandardMaterial } from "/oyunlar/uc/three.js?v=2";
 const V = (x, y, z) => new Vector3(x, y, z), R = Math.PI / 180, k01 = x => Math.max(0, Math.min(1, x)), YON = ["Left", "Right"], PAR = ["Thumb", "Index", "Middle", "Ring", "Pinky"];
 /* bir koşu çevrimi: [evre, kalça, diz, bilek] */
 const DON = [[0, -30, 18, -4], [.10, -20, 38, -16], [.22, 2, 34, -14], [.34, 22, 16, 22], [.42, 20, 42, 26], [.54, -2, 98, 12], [.68, -44, 112, 0], [.82, -60, 78, -6], [.93, -46, 26, -8]];
