@@ -4,6 +4,7 @@ from hayvan import *
 import hayvan as hv
 AC=math.radians(15)
 T=dict(T);T['aslan']=dict(T['aslan'],burun=(.041,.023,.026),brn=(.058,.050,.150,.074),agz=.056,gulus=.16)
+T['kedi']=dict(T['kedi'],burun=(.0205,.0140,.0150))
 KASB=dict(aslan=1.25,ayi=1.1,kurt=1.2,kedi=.7,tilki=.9,panda=.75)
 def smax(a,b,k):return -bir(-a,-b,k)
 class Bas2(Bas):

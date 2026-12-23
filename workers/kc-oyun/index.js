@@ -7,6 +7,8 @@
 //   POST /ad     { ad, av }              → { ad, av }
 //   POST /bitir  { oyun, sev, bilet, kayit } → { puan, yeni, sira, ilk10, girdi, kalan, ilk }
 //   POST /sil                            → oyuncunun bütün kayıtlarını siler
+//   POST /altin                          → { bakiye }  oyuncunun altını (yalnızca oyun içinde harcanır; satın alınmaz, paraya çevrilmez)
+//   POST /sikayetler { sil? }            → yalnızca yönetici: masalardan gelen şikâyetler
 //   POST /cikar  { ad }                  → yalnızca yönetici (Cloudflare gizli değişkeni YONETICI): oyuncuyu tablodan çıkarır, yeniden yazmasını engeller
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
@@ -59,6 +61,9 @@ export class Tablo extends DurableObject {
       CREATE INDEX IF NOT EXISTS skorSira ON skor (oyun, puan, zaman);
       CREATE TABLE IF NOT EXISTS bilet (id TEXT PRIMARY KEY, oyun TEXT NOT NULL, tohum INTEGER NOT NULL, verildi INTEGER NOT NULL, basladi INTEGER);
       CREATE TABLE IF NOT EXISTS mac (uid TEXT NOT NULL, rakip TEXT NOT NULL, gun INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (uid, rakip, gun));
+      CREATE TABLE IF NOT EXISTS altin (uid TEXT PRIMARY KEY, n INTEGER NOT NULL CHECK (n >= 0));
+      CREATE TABLE IF NOT EXISTS altinMac (mac TEXT NOT NULL, uid TEXT NOT NULL, gun INTEGER NOT NULL, PRIMARY KEY (mac, uid));
+      CREATE TABLE IF NOT EXISTS sikayet (id INTEGER PRIMARY KEY AUTOINCREMENT, zaman INTEGER NOT NULL, eden TEXT NOT NULL, kim TEXT NOT NULL, neden TEXT NOT NULL, veri TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS biletYas ON bilet (verildi);`);
   }
   tek(s, ...a) { return this.sql.exec(s, ...a).toArray()[0] || null; }
@@ -81,7 +86,7 @@ export class Tablo extends DurableObject {
   }
   tablo({ oyun }, kim) {
     const ilk = this.ilk(oyun, kim && kim.uid), c = { ilk, sayi: this.tek("SELECT COUNT(*) n FROM skor WHERE oyun=?", oyun).n };
-    if (kim) { const k = this.tek("SELECT ad, av FROM kisi WHERE uid=?", kim.uid), s = this.sira(oyun, kim.uid); c.ben = { ad: k && k.ad, av: k && k.av, ...(s || {}), kalan: this.kalan(oyun, s && s.puan, s && s.sira, ilk) }; if (kim.yonetici) c.yonetici = true; }
+    if (kim) { const k = this.tek("SELECT ad, av FROM kisi WHERE uid=?", kim.uid), s = this.sira(oyun, kim.uid); c.ben = { ad: k && k.ad, av: k && k.av, altin: this.altinBak(kim.uid), ...(s || {}), kalan: this.kalan(oyun, s && s.puan, s && s.sira, ilk) }; if (kim.yonetici) c.yonetici = true; }
     return c;
   }
   basla({ oyun, bilet }) {
@@ -120,7 +125,24 @@ export class Tablo extends DurableObject {
     if (puan > 0) this.sql.exec("INSERT INTO skor (oyun, uid, puan, sev, zaman) VALUES (?,?,?,'',?) ON CONFLICT(oyun, uid) DO UPDATE SET puan = puan + excluded.puan, zaman = excluded.zaman", o, uid, puan, Date.now());
     const y = this.sira(o, uid), ilk = this.ilk(o, uid); return { yazildi: puan > 0, toplam: y && y.puan, sira: y && y.sira, onceki: eski && eski.sira, kalan: this.kalan(o, y && y.puan, y && y.sira, ilk) };
   }
-  sil(g, kim) { if (!kim) throw red("giris", 401); this.sql.exec("DELETE FROM skor WHERE uid=?", kim.uid); this.sql.exec("DELETE FROM kisi WHERE uid=?", kim.uid); return { tamam: true }; }
+  altinBak(uid) { const a = this.tek("SELECT n FROM altin WHERE uid=?", uid); return a ? a.n : 0; }
+  /* bakiye yetmiyorsa null; tek SQL cümlesi olduğu için iki istek aynı altını harcayamaz ve bakiye eksiye inmez */
+  altinHarca(uid, f) { if (!(f > 0)) return null; const s = this.sql.exec("UPDATE altin SET n = n - ? WHERE uid = ? AND n >= ? RETURNING n", f, uid, f).toArray()[0]; return s ? s.n : null; }
+  altinVer(uid, mac, n, rakip) {
+    const gun = Math.floor(Date.now() / 864e5); this.sql.exec("DELETE FROM altinMac WHERE gun < ?", gun - 3); if (!this.kisi(uid) || !mac) return { bakiye: this.altinBak(uid), kazanc: 0 };
+    const say = this.tek("SELECT COUNT(*) n FROM altinMac WHERE uid=? AND gun=?", uid, gun).n, ayni = (rakip || []).length && rakip.every(r => this.tek("SELECT COUNT(*) n FROM altinMac a JOIN altinMac b ON a.mac = b.mac WHERE a.uid=? AND b.uid=? AND a.gun=?", uid, r, gun).n >= 10);
+    const y = this.sql.exec("INSERT OR IGNORE INTO altinMac (mac, uid, gun) VALUES (?,?,?) RETURNING uid", mac, uid, gun).toArray().length; if (!y || say >= 25 || ayni) return { bakiye: this.altinBak(uid), kazanc: 0 };
+    this.sql.exec("INSERT INTO altin (uid, n) VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET n = n + excluded.n", uid, n); return { bakiye: this.altinBak(uid), kazanc: n };
+  }
+  altin(g, kim) { if (!kim) throw red("giris", 401); return { bakiye: this.altinBak(kim.uid) }; }
+  /* şikâyet kayıtları 90 gün sonra kendiliğinden silinir */
+  async alarm() { this.sql.exec("DELETE FROM sikayet WHERE zaman < ?", Date.now() - 90 * 864e5); const e = this.tek("SELECT MIN(zaman) z FROM sikayet"); if (e && e.z) await this.ctx.storage.setAlarm(e.z + 90 * 864e5 + 6e4); }
+  async sikayetYaz(s) { if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 90 * 864e5 + 6e4); this.sql.exec("INSERT INTO sikayet (zaman, eden, kim, neden, veri) VALUES (?,?,?,?,?)", Date.now(), s.eden, s.kim, s.neden, JSON.stringify({ edenAd: s.edenAd, kimAd: s.kimAd, mac: s.mac, masa: s.masa, mesajlar: s.mesajlar })); }
+  sikayetler({ sil }, kim) {
+    if (!kim || !kim.yonetici) throw red("yetki", 403); if (Number.isInteger(sil)) this.sql.exec("DELETE FROM sikayet WHERE id=?", sil);
+    return { l: this.sql.exec("SELECT id, zaman, neden, veri FROM sikayet ORDER BY id DESC LIMIT 100").toArray().map(x => ({ id: x.id, zaman: x.zaman, neden: x.neden, ...JSON.parse(x.veri) })) };
+  }
+  sil(g, kim) { if (!kim) throw red("giris", 401); this.sql.exec("DELETE FROM altin WHERE uid=?", kim.uid); this.sql.exec("DELETE FROM altinMac WHERE uid=?", kim.uid); this.sql.exec("DELETE FROM sikayet WHERE eden=?", kim.uid); this.sql.exec("DELETE FROM skor WHERE uid=?", kim.uid); this.sql.exec("DELETE FROM kisi WHERE uid=?", kim.uid); return { tamam: true }; }
   cikar({ ad }, kim) {
     if (!kim || !kim.yonetici) throw red("yetki", 403); const k = this.tek("SELECT uid FROM kisi WHERE anahtar=?", kucuk(String(ad || ""))); if (!k) throw red("yok", 404);
     this.sql.exec("INSERT OR IGNORE INTO yasak (uid, zaman) VALUES (?,?)", k.uid, Date.now()); this.sql.exec("DELETE FROM skor WHERE uid=?", k.uid); this.sql.exec("DELETE FROM kisi WHERE uid=?", k.uid); return { tamam: true };
@@ -131,11 +153,11 @@ const tabloN = env => env.TABLO.get(env.TABLO.idFromName("tablo"));
 export { Salon };
 export class Masa extends MasaTemel {
   constructor(ctx, env) {
-    super(ctx, { ...env, kimdir: async j => { const k = await jetonCoz(j, env); if (!k) return null; const x = await tabloN(env).kisi(k.uid); return x ? { uid: k.uid, ...x } : null; }, puanYaz: (uid, puan, rakip) => tabloN(env).macPuan(uid, puan, rakip) });
+    super(ctx, { ...env, kimdir: async j => { const k = await jetonCoz(j, env); if (!k) return null; const x = await tabloN(env).kisi(k.uid); return x ? { uid: k.uid, ...x } : null; }, puanYaz: (uid, puan, rakip) => tabloN(env).macPuan(uid, puan, rakip), altinVer: (...a) => tabloN(env).altinVer(...a), altinHarca: (uid, f) => tabloN(env).altinHarca(uid, f), altinBak: uid => tabloN(env).altinBak(uid), sikayetYaz: s => tabloN(env).sikayetYaz(s) });
   }
 }
 
-const YOLLAR = { "GET /tablo": "tablo", "POST /basla": "basla", "POST /ad": "ad", "POST /bitir": "bitir", "POST /sil": "sil", "POST /cikar": "cikar" };
+const YOLLAR = { "GET /tablo": "tablo", "POST /basla": "basla", "POST /ad": "ad", "POST /bitir": "bitir", "POST /sil": "sil", "POST /cikar": "cikar", "POST /altin": "altin", "POST /sikayetler": "sikayetler" };
 export default {
   async fetch(req, env) {
     const o = req.headers.get("Origin") || "", izin = IZIN.concat((env.EK_IZIN || "").split(",").filter(Boolean)), u = new URL(req.url);

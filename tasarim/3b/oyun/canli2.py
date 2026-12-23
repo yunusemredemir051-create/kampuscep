@@ -76,10 +76,11 @@ class K2(Kisi):
     def ifade(s,P,alt):
         b=s.b;t=b.t;x,y,z=P.T;ax=np.abs(x);g=np.sign(x);zl=b.zl(x,y);dz=z-zl;m=t['agz'];c=A([m*.96,b.kosY-.006,float(b.zl(A([m]),A([b.kosY]))[0])]);d2=(ax-c[0])**2+(y-c[1])**2*.7+(z-c[2])**2;ko=np.exp(-d2/.00050);kg=np.exp(-d2/.0022);on=sm(b.kosY+.030,b.kosY-.018,y);dd=np.exp(-(dz/.0135)**2)*on;du=np.exp(-(dz/.026)**2)*on;u=(~alt).astype(float);l=alt.astype(float);or_=np.exp(-(ax/(m*.62))**2);yn=np.exp(-((ax-t['yn'][0]*1.02)**2+(y+t['yn'][1]+.026)**2+(z-.098)**2)/.0011);V=lambda a,b_,c_:np.stack([a*g,b_*np.ones(len(P)),c_*np.ones(len(P))],1);Z=0*x
         gz=t['gz'];ga=np.exp(-((ax-gz[0])**2+(z-(gz[1]-gz[2]*1.25))**2+(y-t['gzy']+gz[2]*.8)**2*.6)/.0005)
-        gul=V(ko*.012+dd*ax/m*.007,kg*.010,kg*.017+dd*(ax/m)**2*.006+yn*.007+ga*.004);R_=(x<0)*sm(0,.012,-x)
+        mq=np.minimum(ax/m,1.12)*sm(1.75,1.05,ax/m)
+        gul=V(ko*.012+dd*mq*.007,kg*.010,kg*.017+dd*mq**2*.006+yn*.007+ga*.004);R_=(x<0)*sm(0,.012,-x)
         gd=np.linalg.norm(np.stack([ax-gz[0],y-t['gzy'],z-gz[1]],1),axis=1)/gz[2];oz=sm(1.20,1.62,gd)[:,None]
-        I_=dict(gul=gul,uzg=V(ko*.003,Z,-kg*.013-dd*(ax/m)**2*.004+dd*or_*l*.003),alay=gul*1.15*R_[:,None]+V(Z,Z,-kg*.003)*(1-R_)[:,None],snr=V(dd*.002,Z,u*dd*np.exp(-((ax-m*.55)/(m*.36))**2)*.0095+u*dd*.003+np.exp(-((ax-.022)**2+(z-t['brn'][3]-t['brn'][1]*.9)**2)/.0003)*on*.004),
-            yay=V(ko*.008+dd*ax/m*.006,kg*.006,u*dd*.0026-l*dd*.0040+ko*.003),yuv=V(-dd*ax*.27-ko*.002,-du*.0115,u*dd*or_*.0030-l*dd*or_*.0022),bas=V(Z,dd*.0030,-u*dd*.0028+l*dd*.0040),dud=V(Z,l*dd*.0070,l*dd*or_*.0058+u*dd*or_*.0036),yan=V(yn*.0085+np.exp(-d2/.0011)*.004,-yn*.0035,yn*.0015));return {k_:v_*oz for k_,v_ in I_.items()}
+        I_=dict(gul=gul,uzg=V(ko*.003,Z,-kg*.013-dd*mq**2*.004+dd*or_*l*.003),alay=gul*1.15*R_[:,None]+V(Z,Z,-kg*.003)*(1-R_)[:,None],snr=V(dd*.002,Z,u*dd*np.exp(-((ax-m*.55)/(m*.36))**2)*.0095+u*dd*.003+np.exp(-((ax-.022)**2+(z-t['brn'][3]-t['brn'][1]*.9)**2)/.0003)*on*.004),
+            yay=V(ko*.008+dd*mq*.006,kg*.006,u*dd*.0026-l*dd*.0040+ko*.003),yuv=V(-dd*mq*m*.27-ko*.002,-du*.0115,u*dd*or_*.0030-l*dd*or_*.0022),bas=V(Z,dd*.0030,-u*dd*.0028+l*dd*.0040),dud=V(Z,l*dd*.0070,l*dd*or_*.0058+u*dd*or_*.0036),yan=V(yn*.0085+np.exp(-d2/.0011)*.004,-yn*.0035,yn*.0015));return {k_:v_*oz for k_,v_ in I_.items()}
     def kapak(s):
         t=s.b.t;gx,gz,Rg=t['gz'];gy=t['gzy'];Lk=[(1.012,1.5),(1.018,0),(1.040,-.6),(1.056,1.0),(1.058,6),(1.056,20),(1.052,45),(1.046,75),(1.04,104)];U=np.linspace(-1,1,25);m=len(U)
         for y,x in(('L',1),('R',-1)):
@@ -189,9 +190,14 @@ class K2(Kisi):
         def kiv(Q):                                     # kumaş kıvrımı: dirsek, koltuk altı, bel
             t,d=eks(Q);kl=sm(.16,.10,d)*sm(.05,.3,t);a=np.arctan2(Q[...,1]+.05,Q[...,2]-1.2);g=gur(Q*A([1,1,1]),.045)-.5;di=np.exp(-((t-1.0)/.26)**2)*np.sin(t*44+a*1.6+g*5)*.0032;bi=np.exp(-((t-1.72)/.18)**2)*np.sin(t*50-a*1.2+g*6)*.0026;om=np.exp(-((t-.22)/.22)**2)*np.sin(t*26+a*2+g*5)*.0024;return kl*(di+bi+om)+(1-kl)*np.sin(Q[...,2]*70+np.abs(Q[...,0])*46+g*6)*.0012
         def bilek(Q,x):t,d=eks(Q);return np.where(d<.13,(t-x)*.23,-.2)
+        T0,D0=eks(s.P);KW=s.Wy[:,[s.bag.index(b_) for b_ in s.bag if 'Arm' in b_ or 'Hand' in b_ or b_[:3]=='Bur']].sum(1);kv=(T0>.3)&(T0<1.7)&(np.abs(s.P[:,2]-s.P[:,2])<1);ra_=np.percentile(D0[kv&(KW>.8)],99);rg_=np.percentile(D0[kv&(KW<.1)&(D0<.2)],1);kr_=min(max(ra_+.016,.5*(ra_+.012+rg_)),rg_+.012);
+        kwi=np.where(s.P[:,2]<n[2]+.05)[0];kwt=cKDTree(s.P[kwi]);
+        akol=[s.bag.index(b_) for b_ in s.bag if 'Arm' in b_ or 'Hand' in b_ or b_[:3]=='Bur']
+        def kwg(X):return np.concatenate([np.zeros(0)]+[s.agr(X[i_:i_+40000])[:,akol].sum(1) for i_ in range(0,len(X),40000)])
+        print('AG kol yaricapi',ra_,rg_,kr_,flush=True)
         om=nor(dr*A([1,.6,.55]));sx=sh+om*.004
         def yel(Q):
-            q=Q.copy();q[...,0]=np.abs(q[...,0]);w=q-sh-A([-.006,0,.004]);tt=w@dr;rr_=np.linalg.norm(w-np.clip(tt,0,9)[...,None]*dr,axis=-1);kl=-smax(-(tt+.006),-(.086-rr_),.012);dz=(n[2]+.004)-q[...,2];vy=.066*np.clip(1-dz/.235,0,1)**.92-q[...,0];on=q[...,1]<n[1]+.012;V_=np.where(on,np.where(dz<.235,vy,-.05),-.05);T_,D_=eks(Q);kl=np.maximum(kl,np.where(D_<.14,(T_-.32)*.22,-1));V_=np.where(on&(dz<0),np.maximum(V_,.02),V_);et=(hz+.045-.040*np.exp(-((q[...,0]-.040)/.045)**2)*on)-q[...,2];kl=np.where((T_>.55)&(D_<.2),.05,kl);return np.maximum.reduce([kl,V_,et,by(Q)-.012])
+            q=Q.copy();q[...,0]=np.abs(q[...,0]);w=q-sh-A([-.006,0,.004]);tt=w@dr;rr_=np.linalg.norm(w-np.clip(tt,0,9)[...,None]*dr,axis=-1);kl=-smax(-(tt+.006),-(.086-rr_),.012);dz=(n[2]+.004)-q[...,2];vy=.066*np.clip(1-dz/.235,0,1)**.92-q[...,0];on=q[...,1]<n[1]+.012;V_=np.where(on,np.where(dz<.235,vy,-.05),-.05);T_,D_=eks(Q);kl=np.maximum(kl,np.minimum((T_-.32)*.22,(kr_-.02-D_)*1.0));kk=(T_>-.3)&(T_<1.8)&(D_<.19);kw_=np.full(T_.shape,-1.);kw_[kk]=(kwg(Q[kk])-.30)*np.clip((T_[kk]+.02)*9,.05,1)*.045;kl=np.maximum(kl,kw_);kl=np.maximum(kl,np.minimum(q[...,0]-sh[0]+.002,q[...,2]-sh[2]+.13));V_=np.where(on&(dz<0),np.maximum(V_,.02),V_);et=(hz+.045-.040*np.exp(-((q[...,0]-.040)/.045)**2)*on)-q[...,2];kl=np.where((T_>.55),np.maximum(kl,np.clip((kr_-.02-D_)*1.0,-.05,.05)),kl);return np.maximum.reduce([kl,V_,et,by(Q)-.012])
         # tek parça giysi: gömlek, yelek ve manşet aynı yüzeyin farklı kalınlıkta bölgeleridir; bu yüzden birbirine girmez, yırtılmaz
         s.Rv=lambda Q:-yel(Q)
         def Rm(Q):t,d=eks(Q);return np.where(d<.085,np.minimum(t-1.795,1.99-t)*.23,-.05)
@@ -223,7 +229,7 @@ class K2(Kisi):
         else:
             P=[];n1=16;L=np.linspace(0,1,14)
             for q in L:
-                z=-.010-.185*q;hh=bv.ray_cast(Vector((0,-1,c[2]+z)),Vector((0,1,0)));y=(hh[0][1] if hh[0] else c[1]+.012)-.006;g=np.interp(q,[0,.12,.88,1],[.0125,.0165,.0300,.0010])
+                z=-.010-.185*q;hh=bv.ray_cast(Vector((0,-1,c[2]+z)),Vector((0,1,0)));y=min((hh[0][1] if hh[0] else c[1]+.012)-.0105,(bv.ray_cast(Vector((.02,-1,c[2]+z)),Vector((0,1,0)))[0] or [0,9])[1]-.0075);g=np.interp(q,[0,.12,.88,1],[.0125,.0165,.0300,.0010])
                 for j in range(n1):a=2*math.pi*j/n1;P.append(A([g*math.cos(a),y+.0042*math.sin(a)-.002*math.cos(a)**2*0,c[2]+z]))
             P=A(P);F=[[i*n1+j,i*n1+(j+1)%n1,(i+1)*n1+(j+1)%n1,(i+1)*n1+j] for i in range(13) for j in range(n1)];g=np.arange(-.026,.026,cz,np.float32);Q=np.stack(np.meshgrid(g,g,g,indexing='ij'),-1);x,y,z=Q[...,0],Q[...,1],Q[...,2];k=.0165+.28*z;d=smax((np.sqrt((x/k)**2+(y/.0115)**2)-1)*.010,np.abs(z)-.0165,.006);v,f,_,_=measure.marching_cubes(d,0,spacing=(cz,)*3);v=v+g[0];Pd,Fd=sadelestir(v,f[:,::-1],900);Pd=Pd+c+A([0,.002,-.004]);F=[list(x) for x in F]+[[a+len(P) for a in f] for f in Fd];P=np.concatenate([P,Pd])
         cW=s.yakaW(P) if papyon else s.agr(P);s.koy('beden','kravat',P,F,cW,m='kravat')
@@ -259,7 +265,16 @@ def ac_uv(P,F,bosluk=.0035,ol=None):
     bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(72),island_margin=bosluk);bpy.ops.object.mode_set(mode='OBJECT');u=np.zeros(len(F)*6,np.float32);ob.data.uv_layers.active.data.foreach_get('uv',u);bpy.data.objects.remove(ob);return u.reshape(-1,3,2)
 def pisir(k,L,ad,T,bosluk=.0035):
     """her pikselin yüzey noktasında renk, yükseklik ve pürüzlülük hesaplanır"""
-    P,F,W,C,par,E,_=birles(L,k.bag);N=normal(P,F);uv=ac_uv(P,F,bosluk,np.concatenate([np.full(len(p['P']),{'eldiven':2.0,'giysi':1,'bas':1}.get(p['ad'],1.2)) for p in L]));uv=uv*.985+.0125;ark=np.zeros(len(F),bool);ark[:len(k.arka)]=k.arka*(ad=='yuz');uv[ark]=.005;id_=np.full(T*T,-1,np.int32);b=np.zeros((T*T,3),np.float32);C_.ras(len(F),uv.reshape(-1,6).astype(np.float32).copy().ctypes.data_as(ctypes.c_void_p),T,id_.ctypes.data_as(ctypes.c_void_p),b.ctypes.data_as(ctypes.c_void_p));I=np.where(id_>=0)[0];t=id_[I];w=b[I]
+    P,F,W,C,par,E,_=birles(L,k.bag);N=normal(P,F);ol_=np.concatenate([np.full(len(p['P']),{'eldiven':2.0,'giysi':1,'bas':1}.get(p['ad'],1.2)) for p in L]);kop=np.zeros(len(F),bool)
+    for tur in range(5):                                   # üst üste binen UV üçgenleri (kıvrımlı kumaş) ayrı adaya alınır; yoksa bir parçanın rengi başka parçada leke olur
+        P2,F2,o2=P,F,ol_
+        if kop.any():
+            kv_,ki_=np.unique(F[kop],return_inverse=True);F2=F.copy();F2[kop]=len(P)+ki_.reshape(-1,3);P2=np.concatenate([P,P[kv_]]);o2=np.concatenate([ol_,ol_[kv_]])
+        uv=ac_uv(P2,F2,bosluk,o2);uv=uv*.985+.0125;ark=np.zeros(len(F),bool);ark[:len(k.arka)]=k.arka*(ad=='yuz');uv[ark]=.005;id_=np.full(T*T,-1,np.int32);b=np.zeros((T*T,3),np.float32);C_.ras(len(F),uv.reshape(-1,6).astype(np.float32).copy().ctypes.data_as(ctypes.c_void_p),T,id_.ctypes.data_as(ctypes.c_void_p),b.ctypes.data_as(ctypes.c_void_p))
+        al=np.abs((uv[:,1,0]-uv[:,0,0])*(uv[:,2,1]-uv[:,0,1])-(uv[:,2,0]-uv[:,0,0])*(uv[:,1,1]-uv[:,0,1]))*.5*T*T;id2=np.full(T*T,-1,np.int32);b2=np.zeros((T*T,3),np.float32);C_.ras(len(F),uv[::-1].reshape(-1,6).astype(np.float32).copy().ctypes.data_as(ctypes.c_void_p),T,id2.ctypes.data_as(ctypes.c_void_p),b2.ctypes.data_as(ctypes.c_void_p));id2=np.where(id2>=0,len(F)-1-id2,-1);ck=(id_>=0)&(id2>=0)&(id_!=id2);ic=(b[ck].min(1)>.012)&(b2[ck].min(1)>.012);say=np.bincount(id2[ck][ic],minlength=len(F));kt=(say>=1)&~ark;print('AG binen',ad,tur,int(kt.sum()),flush=True)
+        if kt.sum()<1 or tur==4:break
+        kop|=kt
+    I=np.where(id_>=0)[0];t=id_[I];w=b[I]
     AO=np.minimum(golge2(P,N,k.gbv,.05,.62),1-(1-golge2(P,N,k.gbv,.16,.30))) if ad=='yuz' else golge2(P,N,k.gbv);X=(P[F[t]]*w[...,None]).sum(1);Nx=(N[F[t]]*w[...,None]).sum(1);Nx/=np.maximum(np.linalg.norm(Nx,axis=1),1e-9)[:,None];Cx=(C[F[t]]*w[...,None]).sum(1);ao=(AO[F[t]]*w).sum(1);renk=np.zeros((T*T,3));mask=np.zeros((T*T,3))
     for i,p in enumerate(L):
         q=par[t]==i
@@ -293,13 +308,13 @@ def boya(k,p,X,N,C):
         kn=np.exp(-(np.minimum(np.abs(k.Rv(X)+.0006),np.abs(k.Rm(X)+.0006))/.0011)**2);return c*(1-.55*kn)[:,None],h*(1-.5*kn),ru,0
     g=gur(X,.03)
     if ad in('gomlek','manset','yaka'):
-        d=.0011;h=.5+.18*(np.sin((X[:,0]+X[:,2])*2*math.pi/d*.5)*np.sin((X[:,2]-X[:,0]*.5+X[:,1])*2*math.pi/d*.5));c=np.tile(lin(r['gomlek'])*.74,(n,1))*(1-.05*(g-.5))[:,None]*(.965+.07*h)[:,None];ru=np.full(n,.86)
+        d=.0011;h=.5+.18*(np.sin((X[:,0]+X[:,2])*2*math.pi/d*.5)*np.sin((X[:,2]-X[:,0]*.5+X[:,1])*2*math.pi/d*.5));c=np.tile(lin(r['gomlek'])*.66,(n,1))*(1-.05*(g-.5))[:,None]*(.965+.07*h)[:,None];ru=np.full(n,.86)
         if ad=='gomlek':on=(X[:,1]<k.K['Neck']['bas'][1]);q=np.abs(np.abs(X[:,0]+.0)-.0145);m=np.exp(-(q/.0009)**2)*on;h=h-m*.45;c=c*(1-.22*m)[:,None]
         if ad=='manset':t_,_=k.eks(X);q=np.minimum(np.abs(t_-1.945),np.abs(t_-1.800));dk=(q<.0045)*(np.sin((X@A([1,1.3,.7]))*2600)>-.3);h=h-.35*dk;c=c*(1-.16*dk)[:,None]
         return c,h,ru,0
     if ad=='yelek':
         K=-k.Rv(X);a=np.arctan2(X[:,0],-X[:,1]+.05);s_=a*.17;w=.0042;z=X[:,2];kir=np.abs(((s_/w)%2)-1);h=.5+.30*np.sin((z+kir*w*1.0)*2*math.pi/.0018);cz=np.exp(-((((s_+.011)%.022)-.011)/.00055)**2)*(X[:,1]<.08);kn=np.exp(-((K+.0070)/.00055)**2);dk=kn*(np.sin((X@A([1.2,1,1.4]))*2100)>-.35);ok=np.exp(-(X[:,0]-.0135)**2/(.0007)**2)*(X[:,1]<k.K['Neck']['bas'][1])
-        c=np.tile(lin(r['yelek'])*A([.62,.55,.60]),(n,1))*(.80+.36*h+.18*(g-.5))[:,None];c=kar(c,lin('#c9a26a'),.42*cz);c=kar(c,lin('#d8b46a'),.60*dk);c=c*(1-.55*ok)[:,None];return c,h-.25*kn-.5*ok+.15*dk,.90-.05*h,0
+        c=np.tile(lin(r['yelek'])*A([.46,.40,.44]),(n,1))*(.80+.36*h+.18*(g-.5))[:,None];c=kar(c,lin('#c9a26a'),.42*cz);c=kar(c,lin('#d8b46a'),.60*dk);c=c*(1-.55*ok)[:,None];return c,h-.25*kn-.5*ok+.15*dk,.90-.05*h,0
     if ad=='kravat':
         q=X-X.mean(0);u=.0060;gx=((q[:,0]+(np.floor(q[:,2]/u)%2)*u/2)%u)/u-.5;gz_=(q[:,2]%u)/u-.5;no=np.exp(-((gx**2+gz_**2)/.022)**2);h=.5+.12*np.sin((q[:,0]-q[:,2])*2*math.pi/.0009);c=np.tile(lin(r['kravat']),(n,1))*(.86+.25*h)[:,None];c=kar(c,lin(r['yelek']),.75*no);return c,h+.1*no,.52,0
     if ad=='dugme':
@@ -352,6 +367,7 @@ def cikar(k,Ty=1024,Tb=1024):
     o.temiz();hep=[p for L in k.G.values() for p in L];n=np.cumsum([0]+[len(p['P']) for p in hep]);k.gbv=BVHTree.FromPolygons([Vector(q) for p in hep for q in p['P']],np.concatenate([p['F']+n[i] for i,p in enumerate(hep)]).tolist());M=[]
     for g in('yuz','beden'):M.append((g,*pisir(k,k.G[g],g,Ty if g=='yuz' else Tb)));print('PİŞTİ',g,flush=True)
     for g in('goz','ic','sac','alt'):
+        if not k.G[g]:continue
         P,F,W,C,par,E,U=birles(k.G[g],k.bag);N=normal(P,F) if g!='goz' else np.concatenate([nor2(p['P']-A(k.K[y+'Eye']['bas'])) for p,y in zip(k.G[g],('Left','Right'))]);a=golge2(P,N,k.gbv,.16 if g=='sac' else .10,.50 if g=='ic' else .62) if g!='goz' else np.ones(len(P));a=np.where(C[:,1]>.55,np.maximum(a,.80),a) if g=='ic' else a;c=np.ones((len(P),4));c[:,:3]=np.clip(C,0,1)*a[:,None]*(1-(1-a[:,None])*A([0,.22,.26]));M.append((g,P,F,W,c,N,U if g in('goz','sac') else None,{}))
     iris(k.r_['goz'],k.tur,yarik={'kedi':.52,'tilki':.62}.get(k.tur,1.));m=o.mal('v',None,.7);D=bpy.data.armatures.new('isk');ark=bpy.data.objects.new(k.tur,D);bpy.context.scene.collection.objects.link(ark);bpy.context.view_layer.objects.active=ark;bpy.ops.object.mode_set(mode='EDIT')
     for n_,b in k.K.items():e=D.edit_bones.new(n_);e.head=b['bas'];e.tail=b['son'];e.roll=b['roll']

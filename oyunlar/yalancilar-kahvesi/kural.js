@@ -6,7 +6,7 @@
   "use strict";
   var DESTE = "GGGGGGAAAAAAYYYYYYJJ".split(""), SURE = 30, KABLO = 3;
   /* olaylardan sonra animasyonlar bitsin diye beklenen süre (ms) */
-  var BEKLE = { basla: 2600, dagit: 6200, at: 1900, itiraz: 2300, ac: 3900, kesti: 7200, patladi: 8200 };
+  var BEKLE = { basla: 2600, dagit: 6200, at: 2500, itiraz: 2300, ac: 4900, kesti: 7200, patladi: 9900 };
   /* botun huyu: [itiraz eşiğine ek (küçük: daha şüpheci), elinde doğru kart varken dürüst oynama yüzdesi] */
   var KISI = { aslan: [-0.02, 78], kedi: [0, 66], tilki: [-0.05, 52], ayi: [0.05, 86], kurt: [-0.08, 72], panda: [0.04, 80] };
   function rnd(n) { if (G.crypto && G.crypto.getRandomValues) { var a = new Uint32Array(1), s = Math.floor(4294967296 / n) * n; do G.crypto.getRandomValues(a); while (a[0] >= s); return a[0] % n; } return Math.floor(Math.random() * n); }

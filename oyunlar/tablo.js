@@ -42,7 +42,10 @@
     return '<ol class="tb-kursu">' + k(1) + k(0) + k(2) + "</ol>" + (l.length > 3 ? '<ol class="tb-l" start="4">' + l.slice(3).map(function (x) { return "<li" + (x.ben ? ' class="ben"' : "") + '><i class="tb-n">' + x.sira + "</i>" + avatar(x) + "<span><b data-ceviri-yok>" + esc(x.ad) + "</b>" + sevAdi(o, x.sev) + "</span><strong data-ceviri-yok>" + o.yaz(x.puan) + "</strong></li>"; }).join("") + "</ol>" : "");
   }
   function kalanYazi(o, n) { return n == null ? "" : "<span>İlk 10’a " + (o.ters ? n + " ms kaldı" : KC_OYUN.sayi(n) + " puan kaldı") + "</span>"; }
-  function benim(o, v) {
+  /* oyun altını: yalnızca Yalancılar Kahvesi'nde kazanılır ve orada harcanır */
+  function altin(v) { return v.ben && v.ben.altin > 0 ? '<p class="tb-altin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f6b52c"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="#a8670c" stroke-width="1.6"/></svg><span>Altının</span><b data-ceviri-yok>' + v.ben.altin + "</b></p>" : ""; }
+  function benim(o, v) { return benimSira(o, v) + altin(v); }
+  function benimSira(o, v) {
     var b = v.ben; if (!b) return '<button type="button" class="kd ikincil tb-gir" data-tb="giris"><span>Tabloya girmek için giriş yap</span></button>';
     if (!b.sira) return '<p class="tb-ben yok"><span>Bu oyunda henüz tabloda değilsin</span></p>';
     return '<div class="tb-ben"><span class="tb-sira"><small>Sıran</small><b data-ceviri-yok>' + b.sira + "</b></span><span><small>Puanın</small><b data-ceviri-yok>" + o.yaz(b.puan) + "</b></span>" + (b.sira > 10 ? '<em>' + kalanYazi(o, b.kalan) + "</em>" : b.sira === 1 ? "<em>Zirvedesin</em>" : "<em>İlk 10’dasın</em>") + "</div>";
@@ -54,7 +57,7 @@
       if (!cevrim()) return yok("Tablo internet gelince görünür.");
       jeton().then(function (j) { return (j ? bekleyenler(j) : Promise.resolve()).then(function () { return iste("/tablo?oyun=" + o.id, null, j).then(function (v) {
         if (el.__s !== sayac) return; son = v; if (v.ben && v.ben.ad && avatarim() && avatarim() !== v.ben.av) iste("/ad", { ad: v.ben.ad, av: avatarim() }, j).catch(function () {});
-        ic.innerHTML = cizTablo(o, v) + benim(o, v) + (o.yonet && v.ben && v.ben.ad ? '<button type="button" class="tb-sil" data-tb="sil">Adımı ve puanlarımı tablodan sil</button>' : "") + (o.yonet && v.yonetici ? '<button type="button" class="tb-sil" data-tb="cikar">Yönetici: birini tablodan çıkar</button>' : ""); }); }); })
+        ic.innerHTML = cizTablo(o, v) + benim(o, v) + (o.yonet && v.ben && v.ben.ad ? '<button type="button" class="tb-sil" data-tb="sil">Adımı ve puanlarımı tablodan sil</button>' : "") + (o.yonet && v.yonetici ? '<button type="button" class="tb-sil" data-tb="cikar">Yönetici: birini tablodan çıkar</button><button type="button" class="tb-sil" data-tb="sikayet">Yönetici: şikâyetler</button>' : ""); }); }); })
         .catch(function () { yok("Tabloya şu an ulaşılamıyor.", true); });
     }
     el.onclick = function (e) {
@@ -62,6 +65,7 @@
       if (is === "yenile") getir();
       else if (is === "giris") { b.disabled = true; girisYap().then(function (ok) { b.disabled = false; if (ok) getir(); }); }
       else if (is === "sil") { if (b.dataset.emin) jeton().then(function (j) { return iste("/sil", {}, j); }).then(function () { kcBildirim("Tablodan silindin", "ok"); getir(); }).catch(function () { kcBildirim("Tabloya şu an ulaşılamıyor.", "hata"); }); else { b.dataset.emin = 1; b.classList.add("emin"); b.textContent = "Emin misin? Silmek için yeniden dokun"; } }
+      else if (is === "sikayet") { var sk = document.createElement("div"); sk.className = "tb-sk"; sk.setAttribute("data-ceviri-yok", ""); b.replaceWith(sk); var AD = { kufur: "Küfür ve hakaret", taciz: "Taciz ya da tehdit", spam: "Rahatsız edici mesaj", hile: "Hile", diger: "Başka bir neden" }, yaz = function (sil) { jeton().then(function (j) { return iste("/sikayetler", sil ? { sil: sil } : {}, j); }).then(function (c) { sk.textContent = c.l.length ? "" : "Şikâyet yok"; c.l.forEach(function (s) { var d = document.createElement("article"), h = document.createElement("b"), p = document.createElement("small"), k = document.createElement("button"); h.textContent = s.kimAd + ": " + (AD[s.neden] || s.neden); p.textContent = "Şikâyet eden: " + s.edenAd + ", " + new Date(s.zaman).toLocaleString("tr-TR") + ", masa " + s.masa; d.append(h, p); (s.mesajlar || []).forEach(function (m) { var q = document.createElement("p"); q.textContent = m.ad + ": " + m.m; d.append(q); }); k.type = "button"; k.className = "tb-sil"; k.textContent = "Kaydı sil"; k.onclick = function () { yaz(s.id); }; d.append(k); sk.append(d); }); }, function () { kcBildirim("Şikâyetler alınamadı", "uyari"); }); }; yaz(); }
       else if (is === "cikar") { var f = document.createElement("form"); f.className = "tb-form"; f.innerHTML = '<input class="ka-g" aria-label="Oyuncu adı" placeholder="Oyuncu adı" maxlength="24"><button class="kd"><span>Çıkar</span></button>'; b.replaceWith(f); f.onsubmit = function (x) { x.preventDefault(); jeton().then(function (j) { return iste("/cikar", { ad: f.firstChild.value }, j); }).then(getir, function () { kcBildirim("Bu adda oyuncu yok", "uyari"); }); }; }
     };
     if (oku(GIR, 0) !== 1 && !window.KC_TABLO_DENEME) setTimeout(function () { if (el.isConnected && cevrim()) hesap().catch(function () {}); }, 2500);   // düğmeye basınca pencere gecikmesin (tarayıcı engellemesin)

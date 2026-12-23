@@ -1698,7 +1698,6 @@ Kartını at|Play your cards|Kartê xwe bavêje|العب ورقتك
 Yalancı!|Liar!|Derewîn!|كذّاب!
 Ceza|Penalty|Ceza|العقوبة
 Joker|Joker|Joker|الجوكر
-Önündeki oyuncuya inanmıyorsan kart atmak yerine itiraz et, kartlar açılır.|If you don't believe the player before you, call them out instead of playing; the cards are revealed.|Heke ji lîstikvanê beriya xwe bawer nakî, li şûna avêtina kartê îtîraz bike, kart vedibin.|إن لم تصدّق اللاعب الذي قبلك فاعترض بدلًا من اللعب، فتُكشف الأوراق.
 Arkadaşlarınla oyna|Play with friends|Bi hevalan re bilîze|العب مع أصدقائك
 Yeni masa kur|Set up a new table|Maseyeke nû deyne|أنشئ طاولة جديدة
 ya da kodla katıl|or join with a code|an bi kodê tev bibe|أو انضم برمز
@@ -1729,16 +1728,12 @@ Masaya hoş geldin|Welcome to the table|Bi xêr hatî maseyê|أهلًا بك إ
 As|Ace|As|آس
 Kız@kart|Queen|Keç|ملكة
 Sıra sende, 1–3 kart seç|Your turn, pick 1–3 cards|Dora te ye, 1–3 kartan hilbijêre|دورك، اختر من 1 إلى 3 أوراق
-Kart at ya da itiraz et|Play cards or call it out|Kart bavêje an îtîraz bike|العب ورقة أو اعترض
-Kartı kalan tek kişisin, itiraz etmelisin|You're the only one with cards left, you must call it out|Tenê kartên te mane, divê tu îtîraz bikî|أنت الوحيد الذي بقيت لديه أوراق، عليك الاعتراض
 Kart seç|Pick cards|Kart hilbijêre|اختر ورقة
 düşünüyor|is thinking|difikire|يفكّر
-itiraz etti|called it out|îtîraz kir|اعترض
 kurtuldu|is safe|xilas bû|نجا
 elendi|is out|derket|خرج
 ayrıldı, yerine bot geçti|left, a bot took over|derket, bot ket şûnê|غادر وحلّ مكانه روبوت
 geri döndü|is back|vegeriya|عاد
-İtiraz ettin|You called it out|Te îtîraz kir|اعترضت
 Kurtuldun|You're safe|Tu xilas bûyî|نجوت
 Yalan!|A lie!|Derew!|كذب!
 Doğruymuş!|It was true!|Rast bû!|كانت صحيحة!
@@ -1772,7 +1767,6 @@ Turun kartı|Round card|Karta dorê|بطاقة الجولة
 Bomba|Bomb|Bombe|القنبلة
 Desteden bir kart açılır: Güneş, Ay ya da Yıldız. Herkese 5 kart dağıtılır.|A card is turned over: Sun, Moon or Star. Everyone gets 5 cards.|Ji destê kartek vedibe: Roj, Heyv an Stêrk. Ji her kesî re 5 kart tên dayîn.|تُكشف بطاقة: شمس أو قمر أو نجمة. ولكل لاعب 5 أوراق.
 Sıran gelince 1–3 kartı kapalı atarsın. Hepsi turun kartı sayılır; blöf yapabilirsin.|On your turn, play 1–3 cards face down. They all count as the round card, so you can bluff.|Dema dora te tê 1–3 kartan girtî davêjî. Hemû wek karta dorê tên hesibandin; dikarî blofê bikî.|في دورك ترمي 1–3 أوراق مقلوبة. تُحسب كلها بطاقة الجولة، فيمكنك الخداع.
-Yalan çıkarsa kartı atan, doğruysa itiraz eden bombasını eline alır ve bir kablo keser.|If it was a lie, the one who played picks up their bomb and cuts a wire; if it was true, the caller does.|Heke derew be yê ku avêtiye, heke rast be yê ku îtîraz kiriye bombeya xwe digire û têlekê dibire.|إن كانت كذبة فمن رمى، وإن كانت صحيحة فمن اعترض، يمسك قنبلته ويقطع سلكًا.
 Üç kablodan biri patlatır. Patlayan elenir, masada son kalan kazanır.|One of the three wires sets it off. If it blows you're out; the last one at the table wins.|Yek ji sê têlan diteqîne. Yê ku diteqe derdikeve, yê herî dawî dimîne bi ser dikeve.|أحد الأسلاك الثلاثة يفجّرها. من تنفجر عنده يخرج، والأخير على الطاولة يفوز.
 Her kartın yerine geçer. Destede 6 Güneş, 6 Ay, 6 Yıldız, 2 Joker var.|Stands in for any card. The deck has 6 Suns, 6 Moons, 6 Stars and 2 Jokers.|Dikeve şûna her kartê. Di destê de 6 Roj, 6 Heyv, 6 Stêrk û 2 Joker hene.|يحل محل أي بطاقة. في الرزمة 6 شموس و6 أقمار و6 نجوم وجوكران.
 Bu turda oynadığın tüm kartlar Güneş sayılır.|Every card you play this round counts as a Sun.|Di vê dorê de hemû kartên ku tu davêjî Roj tên hesibandin.|كل أوراقك في هذه الجولة تُحسب شمسًا.
@@ -1795,12 +1789,55 @@ Sarı|Yellow|Zer|أصفر
 Mavi|Blue|Şîn|أزرق
 Yeşil|Green|Kesk|أخضر
 Elim titriyor|My hand is shaking|Destê min dilerize|يدي ترتجف
-Telefonunu yan çevir|Turn your phone sideways|Telefona xwe bi alî ve bizivirîne|أدِر هاتفك جانبيًا
-Yalancılar Kahvesi yatay oynanır.|Liars' Coffeehouse is played in landscape.|Qehwexaneya Derewînan bi alî ve tê lîstin.|تُلعب مقهى الكذّابين بالوضع الأفقي.
-Ekranı çevir|Rotate the screen|Ekranê bizivirîne|أدِر الشاشة
 2. oldun|You came 2nd|Tu bûyî yê 2yemîn|حللت ثانيًا
 3. oldun|You came 3rd|Tu bûyî yê 3yemîn|حللت ثالثًا
 4. oldun|You came 4th|Tu bûyî yê 4emîn|حللت رابعًا
+Masadaki adın|Your name at the table|Navê te li ser maseyê|اسمك على الطاولة
+Adını yaz|Enter your name|Navê xwe binivîse|اكتب اسمك
+Ad 2–20 karakter olmalı, harf ve rakam içermeli.|The name must be 2–20 characters, letters and numbers only.|Divê nav 2–20 tîp be, tenê tîp û hejmar.|يجب أن يكون الاسم من 2 إلى 20 حرفًا، أحرف وأرقام فقط.
+Şüphelen|Doubt it|Guman bike|اشكك
+Önündeki oyuncuya inanmıyorsan kart atmak yerine şüphelen, kartlar açılır.|If you don't believe the player before you, doubt them instead of playing; the cards are revealed.|Heke tu ji lîstikvanê beriya xwe bawer nakî, li şûna avêtina kartê guman bike; kart vedibin.|إن لم تصدّق اللاعب الذي قبلك فاشكك بدل أن تلعب ورقة، فتُكشف الأوراق.
+Yalan çıkarsa kartı atan, doğruysa şüphelenen bombasını eline alır ve bir kablo keser.|If it was a lie, the one who played picks up their bomb and cuts a wire; if it was true, the one who doubted does.|Heke derew be yê ku kart avêtî, heke rast be yê ku guman kirî bombeya xwe digire destê xwe û têlekê dibire.|إن كانت كذبة يمسك من لعب الورقة قنبلته ويقطع سلكًا، وإن كانت صحيحة يفعل ذلك من شكّك.
+şüphelendi|has doubts|guman kir|شكّك
+Şüphelendin|You doubted it|Te guman kir|لقد شكّكت
+Kart at ya da şüphelen|Play cards or doubt|Kart bavêje an guman bike|العب ورقة أو اشكك
+Kartı kalan tek kişisin, şüphelenmelisin|You're the only one with cards left, you must doubt|Tenê kartên te mane, divê tu guman bikî|أنت الوحيد الذي بقيت معه أوراق، عليك أن تشكك
+Kartları gör|See cards|Kartan bibîne|انظر إلى الأوراق
+Kart oyna|Play card|Kartê bilîze|العب ورقة
+Domates|Tomato|Bacansor|طماطم
+Yumurta|Egg|Hêk|بيضة
+Gül|Rose|Gul|وردة
+Mesaj yazmak için giriş yapmalısın|Sign in to write a message|Ji bo nivîsandina peyamê divê tu têkevî|سجّل الدخول لكتابة رسالة
+Mesaj yazmak için giriş yapmalısın.|Sign in to write a message.|Ji bo nivîsandina peyamê divê tu têkevî.|سجّل الدخول لكتابة رسالة.
+Eşya atmak için giriş yapmalısın|Sign in to throw things|Ji bo avêtina tiştan divê tu têkevî|سجّل الدخول لترمي الأشياء
+Şikâyet etmek için giriş yapmalısın|Sign in to report|Ji bo gilîkirinê divê tu têkevî|سجّل الدخول للإبلاغ
+Altının yetmiyor|You don't have enough gold|Zêrê te têrê nake|ذهبك لا يكفي
+altın kazandın|gold earned|zêr te qezenc kir|ذهبًا ربحت
+Şikâyetin yöneticiye iletildi|Your report was sent to the admin|Giliya te ji rêveber re hat şandin|أُرسل بلاغك إلى المشرف
+Şikâyet nedeni|Reason for the report|Sedema giliyê|سبب البلاغ
+Küfür ve hakaret|Swearing and insults|Çêr û heqaret|شتائم وإهانات
+Taciz ya da tehdit|Harassment or threats|Tacîz an gef|تحرش أو تهديد
+Rahatsız edici mesaj|Annoying messages|Peyama bêzarker|رسائل مزعجة
+Hile|Cheating|Hîle|غش
+Başka bir neden|Another reason|Sedemeke din|سبب آخر
+Sessize al|Mute|Bêdeng bike|اكتم
+Sesini aç|Unmute|Dengê wî veke|ألغِ الكتم
+Engelle|Block|Asteng bike|احظر
+Engeli kaldır|Unblock|Astengiyê rake|ألغِ الحظر
+Engellendi. Sonraki maçlarda da mesajlarını görmezsin|Blocked. You won't see their messages in later matches either|Hat astengkirin. Di maçên din de jî tu peyamên wî nabînî|تم الحظر. لن ترى رسائله في المباريات القادمة أيضًا
+Engel kaldırıldı|Unblocked|Astengî hat rakirin|أُلغي الحظر
+Mesajları artık görünmeyecek|Their messages will no longer appear|Peyamên wî êdî xuya nabin|لن تظهر رسائله بعد الآن
+Mesajları yeniden görünecek|Their messages will appear again|Peyamên wî dîsa xuya bibin|ستظهر رسائله مجددًا
+Mesaj|Message|Peyam|رسالة
+Mesajını yaz|Write your message|Peyama xwe binivîse|اكتب رسالتك
+Mesaj yaz|Write a message|Peyamekê binivîse|اكتب رسالة
+hak|lives|maf|فرص
+kazandı!|won!|bi ser xist!|فاز!
+Kazandın!|You won!|Te bi ser xist!|فزت!
+Altının|Your gold|Zêrê te|ذهبك
+Yönetici: şikâyetler|Admin: reports|Rêveber: gilî|المشرف: البلاغات
+Şikâyetler alınamadı|Couldn't load reports|Gilî nehatin wergirtin|تعذّر تحميل البلاغات
+Yalancılar Kahvesi’nde seçtiğin adı ve yazdığın mesajları masadaki oyuncular görür. Mesaj yazmak için giriş yapman gerekir; mesajlar masa kapanınca silinir. Biri seni şikâyet ederse masadaki son 20 mesaj, adlar ve maç bilgisi yöneticiye iletilir ve 90 gün sonra silinir. Oyundaki altın yalnızca oyun içinde kullanılır; satın alınamaz, paraya çevrilemez.|In Liars' Coffeehouse, players at your table see the name you choose and the messages you write. You need to sign in to write messages; they are deleted when the table closes. If someone reports you, the last 20 messages at the table, the names and match details are sent to the admin and deleted after 90 days. Gold is only used inside the game; it can't be bought or turned into money.|Di Qehwexaneya Derewînan de lîstikvanên li ser maseyê navê ku tu hildibijêrî û peyamên ku tu dinivîsî dibînin. Ji bo nivîsandina peyamê divê tu têkevî; dema ku mase tê girtin peyam tên jêbirin. Heke kesek te gilî bike, 20 peyamên dawî yên maseyê, nav û agahiyên maçê ji rêveber re tên şandin û piştî 90 rojan tên jêbirin. Zêrê lîstikê tenê di nav lîstikê de tê bikaranîn; nayê kirîn û nabe pere.|في مقهى الكذّابين يرى اللاعبون على طاولتك الاسم الذي تختاره والرسائل التي تكتبها. عليك تسجيل الدخول لكتابة الرسائل، وتُحذف عند إغلاق الطاولة. إذا أبلغ عنك أحد تُرسل آخر 20 رسالة على الطاولة والأسماء ومعلومات المباراة إلى المشرف وتُحذف بعد 90 يومًا. يُستخدم الذهب داخل اللعبة فقط، ولا يمكن شراؤه أو تحويله إلى مال.
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
