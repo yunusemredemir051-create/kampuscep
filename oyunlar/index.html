@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <script>(function(){var u=false;try{u=/[?&]kaynak=uygulama/.test(location.search)||!!window.Capacitor;if(u)sessionStorage.setItem("kc-uyg","1");else u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}document.documentElement.classList.add(u?"uyg":"web")})()</script>
 <title>Oyunlar – KampüsCepte</title>
-<meta name="description" content="2048, Yılan, Hafıza Kartları, Kelime Avı, Refleks Testi, Bilgi Yarışması ve Sudoku. İnternetsiz de çalışır, reklam yok.">
+<meta name="description" content="Yalancılar Kahvesi, Kampüs Koşusu, 2048, Yılan, Hafıza Kartları, Kelime Avı, Refleks Testi, Bilgi Yarışması ve Sudoku. İnternetsiz de çalışır, reklam yok.">
 <link rel="canonical" href="https://kampuscepte.com.tr/oyunlar/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/kc.css?v=8">
@@ -29,6 +29,7 @@
 <header class="sy-ust og-ust"><a href="/" id="sy-geri" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Oyunlar</h1></header>
 <p class="og-ozet">Ders arasında birkaç dakikalık mola. İnternetin yokken de oynanır, reklam yok.</p>
 <div class="og-l">
+<a class="og-k og-3" href="/oyunlar/yalancilar-kahvesi/" data-o="yalancilar-kahvesi" data-sabit="1"><img src="/oyunlar/yalancilar-kahvesi/m/kapak.webp" alt="" width="1040" height="560"><b>Yalancılar Kahvesi</b><p>Kartını kapalı at, blöfünü yap. Arkadaşlarınla ya da botlara karşı.</p><span class="og-a"><span class="og-r">4 kişilik, sesli</span><span class="og-o">Oyna</span></span></a>
 <a class="og-k" href="/oyunlar/2048/" data-o="2048"><span data-kapak></span><b>2048</b><p>Sayıları birleştir, 2048’e ulaş.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
 <a class="og-k" href="/oyunlar/yilan/" data-o="yilan"><span data-kapak></span><b>Yılan</b><p>Kampüs yemeklerini topla, büyü.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
 <a class="og-k" href="/oyunlar/hafiza/" data-o="hafiza"><span data-kapak></span><b>Hafıza Kartları</b><p>Aynı yemekleri eşleştir.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
@@ -53,8 +54,8 @@
     var t="";
     document.querySelectorAll("[data-o]").forEach(function(k){
       var i=k.dataset.o,r=KC_OYUN.enIyi(i,TERS[i]),h=KC_OYUN.kayit(i),y=k.querySelector("[data-kapak]");
-      if(!y.innerHTML)y.innerHTML=KC_OYUN.kapak(i);
-      k.querySelector(".og-r").innerHTML=r==null?"<span>Henüz oynamadın</span>":"<span>Rekorun</span><strong data-ceviri-yok>"+yaz(i,r)+"</strong>";
+      if(y&&!y.innerHTML)y.innerHTML=KC_OYUN.kapak(i);
+      if(!k.dataset.sabit)k.querySelector(".og-r").innerHTML=r==null?"<span>Henüz oynamadın</span>":"<span>Rekorun</span><strong data-ceviri-yok>"+yaz(i,r)+"</strong>";
       if(h.n){var v=h.s.slice(-7).map(function(x){return x.p}),a=Math.max.apply(null,v),b=Math.min.apply(null,v);
         t+='<div class="og-s"><span><b>'+k.querySelector(":scope > b").textContent+"</b><small>"+h.n+' kez oynadın</small></span><strong data-ceviri-yok>'+yaz(i,r)+'</strong><span class="og-g" aria-hidden="true">'+(v.length<2?[]:v).map(function(p){return '<i style="--b:'+(a===b?60:Math.round(15+85*(TERS[i]?(a-p):(p-b))/(a-b)))+'%"></i>'}).join("")+"</span></div>"}
     });
