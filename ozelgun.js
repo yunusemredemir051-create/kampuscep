@@ -16,7 +16,7 @@
     try { return (localStorage.getItem("kc-birim") || (localStorage.getItem("kc-bolum") === "tip" ? "Tıp" : "")) === "Tıp"; }
     catch (e) { return false; }
   }
-  const IMG = "/yunusemredemir051-create/kampuscep/onizleme-98/gorseller/ozel/";
+  const IMG = "/yunusemredemir051-create/kampuscep/onizleme-99/gorseller/ozel/";
   /* sus: günün hareketli süsü (açılışta bir kez ya da afişte); anma: hareketsiz ve sade */
   const TUR = {
     milli:   { sus: "konfeti", renkler: ["#e30a17", "#ffffff", "#ff5a6a"] },
@@ -224,7 +224,7 @@
   } else if (t.id === "sinav") kok.classList.add("oz", "oz-ust", "oz-sinav");   // sınav haftaları: öğrencinin kendi teması kalır
 
   /* tüm sitenin arka plan görseli (temaya özel; gorseller/arka/<id>.webp) */
-  const ARKA = { "sinav": "/yunusemredemir051-create/kampuscep/onizleme-98/gorseller/arka/sinav.webp?v=30941" };
+  const ARKA = { "sinav": "/yunusemredemir051-create/kampuscep/onizleme-99/gorseller/arka/sinav.webp?v=30948" };
   if (ARKA[t.id]) {
     const st = document.createElement("style");
     st.textContent = `html.ozel-arkali{background:var(--zemin)}html.ozel-arkali body{background:transparent!important}
@@ -527,7 +527,7 @@
       if (d.showModal) d.showModal(); else d.setAttribute("open", "");
       const b = d.querySelector("tr.bugun"); if (b) b.scrollIntoView({ block: "center" });
     }
-    fetch("/yunusemredemir051-create/kampuscep/onizleme-98/vakitler.json", { cache: "no-cache" }).then(r => r.json()).then(j => { V = j.gunler || null; }).catch(() => {})
+    fetch("/yunusemredemir051-create/kampuscep/onizleme-99/vakitler.json", { cache: "no-cache" }).then(r => r.json()).then(j => { V = j.gunler || null; }).catch(() => {})
       .finally(() => { guncelle(); setInterval(guncelle, 1000); });
   }
 
