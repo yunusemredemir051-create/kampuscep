@@ -87,7 +87,7 @@ html.yurtsuz #ana > .kutular { grid-template-columns: repeat(3, minmax(0, 1fr)) 
 #ana > .kutular .kutu svg { width: 27px; height: 27px; color: var(--mavi); }
 #ana > .kutular .kutu b, html.yurtsuz #ana > .kutular .kutu b { max-width: 100%; font: 700 14px/1.2 var(--font); letter-spacing: -.01em; color: var(--yazi); overflow-wrap: anywhere; }
 @media (min-width: 821px) { #ana > .kutular .kutu { min-height: 104px; } #ana > .kutular .kutu b { font-size: 16px; } }
-#ana > .kc-haber { order: 4; } #ana > .durum { order: 5; } #ana > .kc-rehber { order: 6; } #ana > .vitrin { order: 7; }
+#ana > .kc-haber { order: 4; } #ana > .durum { order: 5; } #ana > .kc-oyun { order: 6; } #ana > .kc-rehber { order: 7; } #ana > .vitrin { order: 8; }
 
 /* Menü penceresi (alt çubuk ortasındaki düğme) */
 .kc-sheet .kc-sheet-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -334,3 +334,8 @@ html body .sss-ogesi p { margin: -4px 0 18px; font: 500 15.5px/1.6 var(--font); 
 [data-ayar-gorunum="iletisim"] .il .kg { margin: 24px 4px 9px; font: 700 14.5px/1.3 var(--font); letter-spacing: 0; color: var(--soluk); } [data-ayar-gorunum="iletisim"] .il .il-ozet { margin: 0 4px 16px; font-size: 16.5px; color: var(--yazi); } [data-ayar-gorunum="iletisim"] .il .sy-not { margin: 18px 6px 0; }
 /* Dönem kartı: kurul adı kısa başlık, konu ve hafta altında küçük yazı */
 html body .durum-ust h2 { font-size: 23px; line-height: 1.2; } html body .durum-ust .durum-konu { margin: 5px 0 0; font: 600 15px/1.4 var(--font); color: var(--yazi); text-wrap: pretty; } html body .durum-ust .durum-konu + p { margin-top: 3px; } .durum-ust > .etiket { flex: none; }
+
+/* ---------- Ana sayfada Oyunlar kartı ---------- */
+.kc-oyun { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; padding: 18px; border: 1px solid var(--cam-kenar); border-radius: 24px; background: var(--kart); color: var(--yazi); text-decoration: none; } .kc-oyun:active { transform: scale(.985); } .ko-yazi { min-width: 0; } .ko-yazi b { display: block; font: 800 21px/1.2 var(--font-b); letter-spacing: -.035em; } .ko-yazi small { display: block; margin-top: 4px; font: 500 14.5px/1.4 var(--font); color: var(--soluk); text-wrap: balance; }
+.ko-gor { flex: none; display: flex; direction: ltr; } .ko-gor i { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px; overflow: hidden; font-style: normal; box-shadow: 0 0 0 3px var(--kart); } .ko-gor i + i { margin-left: -10px; } .ko-a { background: #ffb21e; color: #3a2100; font: 800 17px/1 var(--font-b); letter-spacing: -.05em; transform: rotate(-7deg); } .ko-b { background: #0b2f27; } .ko-b svg { width: 100%; height: 100%; } .ko-c { background: #fff; transform: rotate(7deg); } .ko-c img { width: 100%; height: 100%; object-fit: cover; }
+.kc-sheet .kc-sheet-izgara button:last-child:nth-child(odd) { grid-column: 1 / -1; }

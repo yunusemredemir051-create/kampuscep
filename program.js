@@ -161,11 +161,11 @@
     if (!hafta) varsayilanHafta();
     var bugun = simdi(), bugunIso = iso(bugun);
     var baslik = (tip ? "Tıp " : p.bolum === "adli" ? "Adli Bilişim " : "YBS ") + p.sinif + ". sınıf";
-    function bosEkran(b, a) { return '<div class="kc-bos"><img src="/yunusemredemir051-create/kampuscep/onizleme-102/gorseller/bos-ekran.webp" alt="" loading="lazy"><b>' + b + "</b>" + (a ? "<p>" + a + "</p>" : "") + "</div>"; }
+    function bosEkran(b, a) { return '<div class="kc-bos"><img src="/yunusemredemir051-create/kampuscep/onizleme-103/gorseller/bos-ekran.webp" alt="" loading="lazy"><b>' + b + "</b>" + (a ? "<p>" + a + "</p>" : "") + "</div>"; }
     if (tip && +p.sinif > 3) { kutu.innerHTML = '<div class="kc-pust"><div><h2>Ders programı</h2><div class="alt">' + esc(baslik) + "</div></div></div>" + bosEkran("Klinik staj dönemi", "4–6. sınıfta staj rotasyonları olduğu için haftalık ders programı gösterilmiyor. Takvim ve sınav tarihleri aşağıda."); return; }
     if ((tip && !tipVeri[p.sinif]) || (p.bolum === "adli" && !adliVeri)) {
       kutu.innerHTML = '<div class="kc-bos"><p>Program yükleniyor…</p></div>';
-      fetch(tip ? "/yunusemredemir051-create/kampuscep/onizleme-102/tip/sinif" + p.sinif + ".json" : "/yunusemredemir051-create/kampuscep/onizleme-102/adli/program.json").then(function (r) { return r.json(); }).then(function (j) { if (tip) tipVeri[p.sinif] = j; else adliVeri = j; ciz(); })
+      fetch(tip ? "/yunusemredemir051-create/kampuscep/onizleme-103/tip/sinif" + p.sinif + ".json" : "/yunusemredemir051-create/kampuscep/onizleme-103/adli/program.json").then(function (r) { return r.json(); }).then(function (j) { if (tip) tipVeri[p.sinif] = j; else adliVeri = j; ciz(); })
         .catch(function () { kutu.innerHTML = bosEkran("Ders programı yüklenemedi", '<button type="button" class="btn ana" style="margin-top:8px">Tekrar dene</button>'); kutu.querySelector("button").onclick = ciz; });
       return;
     }

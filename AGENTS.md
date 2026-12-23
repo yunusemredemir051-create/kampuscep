@@ -58,6 +58,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `notlar.js`, `araclar.js`, `menu-gun.js`, `takvim-izgara.js` | Notlar listesi ve arama · Araçlar · gelecek günlerin menüsü · takvim |
 | `dil.js`, `dil-ek.js`, `testler/ceviri.test.mjs` | Tek çeviri sistemi. Yeni metin dört dilde birlikte `dil-ek.js`'e eklenir; yayından önce `node testler/ceviri.test.mjs` "temiz" vermelidir |
 | `rehber/` | Öğrenci Rehberi; `haber_uret.py` üretir, elle düzenlenmez |
+| `oyunlar/` | Oyunlar bölümü. `ortak.js` ortak kabuk (başlangıç, duraklatma, sonuç, rekor, geri tuşu), her oyun kendi klasöründe `oyun.js`; soru ve kelimeler `oyunlar/veri/`. İnternetsiz çalışması için dosyalar `sw.js`'deki `OYUN` listesinde; yeni dosya eklenince oraya da yazılır. Puanlar yalnızca cihazda (`kc-oyunlar`) |
 | `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Haber ekleme tarifi `GEMINI.md`'de |
 | `askeri-yemek-*/` | Askerî öğrencilere özel bağlantılı yemek listesi (sitemap'te yok) |
 | `hesap-silme/`, `iletisim.html`, `kullanim-kosullari.html` | Hesap ve veri silme (Google Play şartı), iletişim, kullanım koşulları |

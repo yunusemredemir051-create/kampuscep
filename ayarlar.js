@@ -13,7 +13,7 @@
   const AVATARLAR = AVATAR_DOSYALAR.length ? AVATAR_DOSYALAR.map(d => "img:" + d) : ["🎓", "⚡", "🚀", "💻", "🩺", "⚖️", "🎨", "🌟", "📚", "🦁"];
   const BOS_AV = '<span class="av-bos" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>';
   const gecerliAv = a => AVATARLAR.includes(a) ? a : "";
-  const avatarHtml = a => String(a).startsWith("img:") ? `<img src="/yunusemredemir051-create/kampuscep/onizleme-102/gorseller/avatar/${String(a).slice(4)}.webp" alt="" loading="lazy">` : a;
+  const avatarHtml = a => String(a).startsWith("img:") ? `<img src="/yunusemredemir051-create/kampuscep/onizleme-103/gorseller/avatar/${String(a).slice(4)}.webp" alt="" loading="lazy">` : a;
   const DIL_ADLARI = { tr: "Türkçe", en: "English", ku: "Kurdî", ar: "العربية" };
   const GORUNUMLER = { profil: "Profil", gorunum: "Görünüm", dil: "Dil", sss: "Sıkça Sorulan Sorular", iletisim: "Bize ulaş" };
 

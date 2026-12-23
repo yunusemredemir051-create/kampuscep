@@ -16,7 +16,7 @@
     try { return (localStorage.getItem("kc-birim") || (localStorage.getItem("kc-bolum") === "tip" ? "Tıp" : "")) === "Tıp"; }
     catch (e) { return false; }
   }
-  const IMG = "/yunusemredemir051-create/kampuscep/onizleme-102/gorseller/ozel/";
+  const IMG = "/yunusemredemir051-create/kampuscep/onizleme-103/gorseller/ozel/";
   /* sus: günün hareketli süsü (açılışta bir kez ya da afişte); anma: hareketsiz ve sade */
   const TUR = {
     milli:   { sus: "konfeti", renkler: ["#e30a17", "#ffffff", "#ff5a6a"] },
@@ -520,7 +520,7 @@
       if (d.showModal) d.showModal(); else d.setAttribute("open", "");
       const b = d.querySelector("tr.bugun"); if (b) b.scrollIntoView({ block: "center" });
     }
-    fetch("/yunusemredemir051-create/kampuscep/onizleme-102/vakitler.json", { cache: "no-cache" }).then(r => r.json()).then(j => { V = j.gunler || null; }).catch(() => {})
+    fetch("/yunusemredemir051-create/kampuscep/onizleme-103/vakitler.json", { cache: "no-cache" }).then(r => r.json()).then(j => { V = j.gunler || null; }).catch(() => {})
       .finally(() => { guncelle(); setInterval(guncelle, 1000); });
   }
 

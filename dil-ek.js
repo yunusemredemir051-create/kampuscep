@@ -1515,10 +1515,116 @@ Cevabın yanlış|Wrong answer|Bersiva te şaş e|إجابتك خاطئة
 Boş bıraktın|Left blank|Te vala hişt|تركتها فارغة
 Nedeni|Why|Sedem|السبب
 Cevap gösterildi|Answer shown|Bersiv hat nîşandan|عُرضت الإجابة
+Oyunlar|Games|Lîstik|الألعاب
+6 oyun, internetin yokken de çalışır|6 games that also work offline|6 lîstik, bê înternet jî dixebitin|6 ألعاب تعمل دون إنترنت أيضًا
+Ders arasında birkaç dakikalık mola. İnternetin yokken de oynanır, reklam yok.|A few minutes' break between classes. Works offline, no ads.|Di navbera dersan de çend deqe bêhnvedan. Bê înternet jî tê lîstin, reklam tune.|استراحة لبضع دقائق بين الدروس. تعمل دون إنترنت وبلا إعلانات.
+Oyna|Play|Bilîze|العب
+Yılan|Snake|Mar|الأفعى
+Hafıza Kartları|Memory Cards|Kartên Bîrê|بطاقات الذاكرة
+Kelime Avı|Word Search|Nêçîra Peyvan|البحث عن الكلمات
+Refleks Testi|Reflex Test|Testa Refleksê|اختبار رد الفعل
+Bilgi Yarışması|Quiz|Pêşbaziya Zanînê|مسابقة المعلومات
+Sayıları birleştir, 2048’e ulaş.|Merge the numbers and reach 2048.|Hejmaran bike yek, bigihîje 2048ê.|ادمج الأرقام لتصل إلى 2048.
+Kampüs yemeklerini topla, büyü.|Collect campus food and grow.|Xwarinên kampusê berhev bike, mezin bibe.|اجمع أطعمة الجامعة واكبر.
+Aynı yemekleri eşleştir.|Match the same dishes.|Xwarinên wek hev bibîne.|طابق الأطباق المتشابهة.
+Harflerin arasındaki kelimeleri bul.|Find the words among the letters.|Peyvên di nav tîpan de bibîne.|اعثر على الكلمات بين الحروف.
+Yeşili gör, hemen dokun.|See green, tap at once.|Kesk bibîne, yekser destê xwe lê bide.|عند ظهور الأخضر المس فورًا.
+10 soru, altı konu.|10 questions, six topics.|10 pirs, şeş mijar.|10 أسئلة وستة مواضيع.
+Henüz oynamadın|Not played yet|Te hîn nelîstiye|لم تلعب بعد
+Rekorun|Your best|Rekora te|رقمك القياسي
+Rekor|Best|Rekor|الرقم القياسي
+Önceki rekorun|Previous best|Rekora te ya berê|رقمك السابق
+Oynadığın|Played|Te lîstiye|مرات اللعب
+Senin tablon|Your scores|Tabloya te|جدولك
+Puanların yalnızca bu cihazda saklanır.|Your scores are kept only on this device.|Puanên te tenê di vê cîhazê de têne parastin.|تُحفظ نقاطك على هذا الجهاز فقط.
+Duraklatıldı|Paused|Hat rawestandin|متوقف مؤقتًا
+Çıkmak istiyor musun?|Do you want to quit?|Tu dixwazî derkevî?|هل تريد الخروج؟
+Oyundan çık|Quit game|Ji lîstikê derkeve|الخروج من اللعبة
+Ses açık|Sound on|Deng vekirî|الصوت مفعّل
+Ses kapalı|Sound off|Deng girtî|الصوت مغلق
+Kaldığın yerden sürdür|Resume your game|Ji cihê ku te hiştî bidomîne|تابع لعبتك
+Yeni oyun|New game|Lîstika nû|لعبة جديدة
+Yeni rekor!|New best!|Rekora nû!|رقم قياسي جديد!
+Oyun bitti|Game over|Lîstik qediya|انتهت اللعبة
+Tekrar oyna|Play again|Dîsa bilîze|العب مجددًا
+Seviye değiştir|Change level|Astê biguherîne|تغيير المستوى
+Oyun ekranı|Game screen|Ekrana lîstikê|شاشة اللعبة
+Son oyunların|Your last games|Lîstikên te yên dawî|ألعابك الأخيرة
+Seviye|Level|Ast|المستوى
+Kolay|Easy|Hêsan|سهل
+Orta|Medium|Navîn|متوسط
+Zor|Hard|Zehmet|صعب
+Yavaş|Slow|Hêdî|بطيء
+Normal|Normal|Asayî|عادي
+Hızlı|Fast|Bilez|سريع
+Puan|Score|Puan|النقاط
+Hamle|Moves|Gav|الحركات
+Boy|Length|Dirêjî|الطول
+Eş|Pairs|Cot|الأزواج
+Yemek|Food|Xwarin|الطعام
+Kelime|Words|Peyv|الكلمات
+Tur|Round|Tur|الجولة
+Soru|Question|Pirs|السؤال
+Süre doldu|Time's up|Dem qediya|انتهى الوقت
+Kaydır, aynı sayılar birleşsin.|Swipe to merge equal numbers.|Bişemitîne, hejmarên wek hev dibin yek.|اسحب لدمج الأرقام المتساوية.
+2048’e ulaş, durma devam et.|Reach 2048, then keep going.|Bigihîje 2048ê û bidomîne.|صل إلى 2048 ثم واصل.
+Üç kez hamleni geri alabilirsin.|You can undo three times.|Tu dikarî sê caran gava xwe vegerînî.|يمكنك التراجع ثلاث مرات.
+Geri al|Undo|Vegerîne|تراجع
+Hamle kalmadı|No moves left|Gav nema|لا حركات متبقية
+En büyük taş|Largest tile|Kevirê herî mezin|أكبر قطعة
+2048 yaptın! Devam edebilirsin.|You made 2048! You can keep playing.|Te 2048 çêkir! Tu dikarî bidomînî.|حققت 2048! يمكنك المتابعة.
+Kaydırarak ya da tuşlarla yön ver.|Steer by swiping or with the buttons.|Bi şemitandinê an bi bişkokan bi rê ve bibe.|وجّه بالسحب أو بالأزرار.
+Yemekleri topla; her lokmada hızlanırsın.|Collect the food; you speed up with every bite.|Xwarinan berhev bike; bi her parîyê bileztir dibî.|اجمع الطعام، وتزداد سرعتك مع كل لقمة.
+Baklava kısa süre kalır, beş kat puan verir.|Baklava stays briefly and gives five times the points.|Baqlawe demeke kurt dimîne û pênc qat puan dide.|البقلاوة تبقى قليلًا وتمنح خمسة أضعاف النقاط.
+Yukarı|Up|Jor|أعلى
+Aşağı|Down|Jêr|أسفل
+Sol|Left|Çep|يسار
+Sağ|Right|Rast|يمين
+Çarptın|You crashed|Te lê xist|اصطدمت
+İki kart çevir, aynı yemeği bul.|Flip two cards and find the same dish.|Du kartan bizivirîne, heman xwarinê bibîne.|اقلب بطاقتين واعثر على الطبق نفسه.
+Az hamle ve kısa süre daha çok puan getirir.|Fewer moves and less time mean more points.|Gavên kêm û dema kurt zêdetir puan didin.|حركات أقل ووقت أقصر يعنيان نقاطًا أكثر.
+Hepsini buldun|You found them all|Te hemû dîtin|وجدتها كلها
+Kelimenin üstünde parmağını sürükle.|Drag your finger over the word.|Tiliya xwe li ser peyvê bikişîne.|مرّر إصبعك فوق الكلمة.
+Kolayda düz, ortada çapraz, zorda ters yönler de var.|Easy is straight, medium adds diagonals, hard adds reversed words.|Hêsan rast e, navîn xaçerê, zehmet berevajî jî heye.|السهل مستقيم، والمتوسط يضيف القطري، والصعب يضيف المعكوس.
+Çabuk bitirirsen süre puanı alırsın.|Finish quickly to earn time points.|Ger zû biqedînî puanên demê digirî.|أنهِ بسرعة لتحصل على نقاط الوقت.
+İpucu|Hint|Îpûcû|تلميح
+Bütün kelimeleri buldun|You found every word|Te hemû peyv dîtin|وجدت كل الكلمات
+Süre puanı|Time points|Puana demê|نقاط الوقت
+Kelimeler yüklenemedi. İnternete bir kez bağlanıp yeniden dene.|Could not load the words. Connect to the internet once and try again.|Peyv nehatin barkirin. Carekê bi înternetê ve girê bide û dîsa biceribîne.|تعذّر تحميل الكلمات. اتصل بالإنترنت مرة وأعد المحاولة.
+Ekran yeşile dönünce hemen dokun.|Tap as soon as the screen turns green.|Dema ekran kesk bibe yekser destê xwe lê bide.|المس فور تحول الشاشة إلى الأخضر.
+Erken dokunursan o tur yeniden başlar.|If you tap early, the round restarts.|Ger zû destê xwe lê bidî, ew tur ji nû ve dest pê dike.|إذا لمست مبكرًا تُعاد الجولة.
+Beş turun ortalaması puanındır.|Your score is the average of five rounds.|Navîniya pênc turan puana te ye.|نتيجتك هي متوسط خمس جولات.
+Bekle|Wait|Li bendê be|انتظر
+Yeşil olunca dokun|Tap when it turns green|Dema kesk bibe destê xwe lê bide|المس عند ظهور الأخضر
+Dokun!|Tap!|Lê bide!|المس!
+Erken bastın|Too early|Te zû lê da|مبكر جدًا
+Yeniden denemek için dokun|Tap to try again|Ji bo dîsa ceribandinê lê bide|المس للمحاولة مجددًا
+Sıradaki tur için dokun|Tap for the next round|Ji bo tura din lê bide|المس للجولة التالية
+Şimşek gibisin|Lightning fast|Tu wek birûskê yî|سريع كالبرق
+Hızlısın|You're fast|Tu bilez î|أنت سريع
+Biraz uykulusun|A bit sleepy|Hinekî xewa te tê|تبدو نعسانًا قليلًا
+En hızlı|Fastest|Herî bilez|الأسرع
+Erken basış|Early taps|Lêdana zû|لمسات مبكرة
+10 soru, her soru için 20 saniye.|10 questions, 20 seconds each.|10 pirs, ji bo her pirsê 20 çirke.|10 أسئلة، 20 ثانية لكل سؤال.
+Hızlı cevap ve art arda doğru daha çok puan getirir.|Fast answers and streaks earn more points.|Bersiva bilez û rastên li pey hev zêdetir puan didin.|الإجابات السريعة والمتتالية تمنح نقاطًا أكثر.
+Yarı yarıya hakkın bir turda bir kez geçerli.|You can use 50:50 once per round.|Mafê te yê nîvî-nîvî di turê de carekê ye.|يمكنك استخدام حذف إجابتين مرة في الجولة.
+Yarı yarıya|50:50|Nîvî-nîvî|حذف إجابتين
+Karışık|Mixed|Tevlihev|متنوع
+Genel kültür|General knowledge|Zanîna giştî|ثقافة عامة
+Bilim|Science|Zanist|علوم
+Tarih@oyun|History|Dîrok|تاريخ
+Teknoloji|Technology|Teknolojî|تكنولوجيا
+Sıradaki soru|Next question|Pirsa din|السؤال التالي
+Kusursuz tur|Perfect round|Tura bêkêmasî|جولة مثالية
+Bir tur daha dene|Try another round|Tureke din biceribîne|جرّب جولة أخرى
+Sorular yüklenemedi. İnternete bir kez bağlanıp yeniden dene.|Could not load the questions. Connect to the internet once and try again.|Pirs nehatin barkirin. Carekê bi înternetê ve girê bide û dîsa biceribîne.|تعذّر تحميل الأسئلة. اتصل بالإنترنت مرة وأعد المحاولة.
+Kopyalanamadı|Could not copy|Nehat kopîkirin|تعذّر النسخ
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
   kaliplar: [
+    ["{b}–{c} tarihleri arasında yurdumuzda ({d}) menüsü verilecektir.", "Between {b} and {c} our dorm serves this menu: {d}.", "Di navbera {b} û {c} de li wargeha me ev menu tê dayîn: {d}.", "بين {b} و{c} تُقدَّم في سكننا هذه القائمة: {d}."],
+    ["{n} kez oynadın", "Played {n} times", "Te {n} caran lîst", "لعبت {n} مرات"],
     ["{n} sa {m} dk", "{n} h {m} min", "{n} st {m} deq", "{n} س {m} د"],
     ["{n} sa", "{n} h", "{n} st", "{n} س"],
     ["{n} sa {m} dk boş", "{n} h {m} min free", "{n} st {m} deq vala", "فراغ {n} س {m} د"],
