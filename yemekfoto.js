@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  const Y = "/yunusemredemir051-create/kampuscep/onizleme-103/gorseller/yemek/";
+  const Y = "/yunusemredemir051-create/kampuscep/onizleme-104/gorseller/yemek/";
   const TUM_KATALOG = [
   {
     "ad": "Ayran",

@@ -956,7 +956,7 @@ button.sekme:active, .ayar-satir:active, .satir-kart:active, .btn:active, .pf-se
     padding: 0 6px max(6px, env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
     background: var(--kart); border: 0; border-top: 1px solid var(--cam-kenar); border-radius: 0; box-shadow: none; }
   .yan .logo, .tema-sekme { display: none !important; }
-  html body .yan .sekme[data-sayfa="takvim"], html body .yan .sekme[data-sayfa="araclar"], html body .yan a.sekme[href^="yol"], html body .yan a.sekme[href^="magaza"], html body .yan a.sekme[href^="/yunusemredemir051-create/kampuscep/onizleme-103/haberler"], html body .yan a.sekme[href^="/yunusemredemir051-create/kampuscep/onizleme-103/oyunlar"] { display: none; }
+  html body .yan .sekme[data-sayfa="takvim"], html body .yan .sekme[data-sayfa="araclar"], html body .yan a.sekme[href^="yol"], html body .yan a.sekme[href^="magaza"], html body .yan a.sekme[href^="/yunusemredemir051-create/kampuscep/onizleme-104/haberler"], html body .yan a.sekme[href^="/yunusemredemir051-create/kampuscep/onizleme-104/oyunlar"] { display: none; }
   html body .yan .sekme, html body .yan .kc-orta { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     width: auto; height: auto; margin: 0; padding: 9px 2px 5px; border: 0; border-radius: 0; background: none; box-shadow: none;
     color: var(--soluk); font: 600 11px/1.2 var(--font); text-align: center; cursor: pointer; }
@@ -1020,20 +1020,20 @@ button.sekme:active, .ayar-satir:active, .satir-kart:active, .btn:active, .pf-se
   .yan.cam { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 2px; height: 74px; overflow: visible;
     padding: 0 max(24px, calc((100vw - 1200px) / 2)); background: var(--kart); color: var(--yazi);
     border: 0; border-radius: 0; box-shadow: 0 2px 0 var(--cam-kenar); }
-  .yan .logo { padding: 0; margin-right: auto; font-size: 23px; gap: 10px; color: var(--yazi); }
+  .yan .logo { flex: none; padding: 0; margin-right: auto; font-size: 23px; gap: 10px; color: var(--yazi); }
   .yan .logo-ikon { width: 38px; height: 38px; }
-  .yan .sekme { width: auto; margin: 0; padding: 9px 13px; border: 0; border-radius: var(--r-hap); background: none; color: var(--yazi); font: 800 15px var(--font); white-space: nowrap; }
+  .yan .sekme { width: auto; margin: 0; padding: 9px; border: 0; border-radius: var(--r-hap); background: none; color: var(--yazi); font: 800 15px var(--font); white-space: nowrap; }
   .yan .sekme > svg { display: none; }
   .yan .sekme:hover { color: var(--mavi); background: none; }
   .yan .sekme { position: relative; }
   .yan .sekme.aktif { color: var(--yazi); background: none; border: 0; }
   /* Etkin bölüm: çubuğun alt çizgisine oturan turuncu püskül rengi */
-  .yan .sekme.aktif:not([data-sayfa="ayarlar"])::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: -18px; height: 4px; background: var(--ikincil); }
+  .yan .sekme.aktif:not([data-sayfa="ayarlar"])::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: -18px; height: 4px; background: var(--ikincil); }
   .yan .sekme[data-sayfa="ayarlar"] { margin-left: 10px; padding: 8px 18px; border: 1.5px solid var(--mavi); color: var(--mavi); }
   .yan .sekme[data-sayfa="ayarlar"].aktif, .yan .sekme[data-sayfa="ayarlar"]:hover { background: var(--dolgu); color: var(--vurgu-yazi); }
   .yan .tema-sekme { margin: 0 0 0 8px; padding: 8px 10px; gap: 8px; font-size: 0; }
   .yan .tema-sekme::before { content: none; }
-  .yan .tema-sekme { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; background: var(--ikincil-acik, #fff1e6); }
+  .yan .tema-sekme, .yan .pd-masa { flex: none; } .yan .tema-sekme { width: 40px; height: 40px; gap: 0; padding: 0; justify-content: center; border-radius: 50%; background: var(--ikincil-acik, #fff1e6); }
   .yan .tema-sekme:hover { background: var(--ikincil-acik, #fff1e6); filter: brightness(.96); }
   .yan .tema-sekme > svg { display: block; width: 19px; height: 19px; color: var(--ikincil); }
   .yan .tema-sekme > .ts-gunes, html[data-tema="koyu"] .yan .tema-sekme > .ts-ay, .yan .tema-sekme .ts-anahtar { display: none; }
@@ -1042,12 +1042,13 @@ button.sekme:active, .ayar-satir:active, .satir-kart:active, .btn:active, .pf-se
   .sekme .uzun { display: inline; } .sekme .kisa { display: none; }
   main > .sayfa > .geri, main > .sayfa > button.geri { display: none; }
 }
-@media (min-width: 821px) and (max-width: 1160px) {
+@media (min-width: 821px) and (max-width: 1260px) {
   .yan.cam { padding: 0 16px; }
   .yan .logo { font-size: 0; gap: 0; }
-  .yan .sekme { padding: 8px 9px; font-size: 14px; }
+  .yan .sekme { padding: 8px 7px; font-size: 14px; }
   .yan .tema-sekme { padding: 0; font-size: 0; }
 }
+@media (min-width: 821px) and (max-width: 900px) { .yan.cam { gap: 0; } .yan .sekme { padding: 8px 4px; font-size: 13px; } .yan .sekme[data-sayfa="ayarlar"] { margin-left: 4px; padding: 7px 11px; } .yan .tema-sekme { padding: 0; font-size: 0; } }
 
 /* ---------- Telefon: uygulama çubuğu ve alt sekmeler ---------- */
 @media (max-width: 820px), (hover: none) and (pointer: coarse) {
