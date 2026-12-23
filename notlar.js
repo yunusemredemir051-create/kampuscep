@@ -50,7 +50,7 @@
     var u = (unite || []).filter(function (x) { return uyar(x.ad); }).slice(0, 25);
     var h = (d.length ? '<h2 class="kg">Dersler</h2><div class="kl">' + d.map(function (x) { return satir(x[0], x[1]); }).join("") + "</div>" : "") +
       (u.length ? '<h2 class="kg">Konular</h2><div class="kl">' + u.map(function (x) { return satir(x, x.ders); }).join("") + "</div>" : "");
-    return h || '<div class="kb"><img class="kb-g" src="/yunusemredemir051-create/kampuscep/onizleme-100/gorseller/bos-ekran.webp" alt="" loading="lazy"><h3>Sonuç bulunamadı</h3><p>Ders adını, hocayı ya da konuyu farklı yazmayı dene.</p></div>';
+    return h || '<div class="kb"><img class="kb-g" src="/yunusemredemir051-create/kampuscep/onizleme-101/gorseller/bos-ekran.webp" alt="" loading="lazy"><h3>Sonuç bulunamadı</h3><p>Ders adını, hocayı ya da konuyu farklı yazmayı dene.</p></div>';
   }
   function uniteYukle() {
     if (unite || yukleniyor) return; yukleniyor = true;

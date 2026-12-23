@@ -4,7 +4,7 @@
    - Sürüm numaralı (?v=) JS ve CSS: önbellekten anında, arkada yenisi iner. Dosyayı değiştirince ?v= numarasını artır.
    - Sürüm numarasız JS: önce internetten, olmazsa önbellekten.
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten. */
-const SURUM = "kc-v361";
+const SURUM = "kc-v362";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
                "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "araclar.js", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html"];
 const SAYFA_BEKLE = 3000;
@@ -67,7 +67,7 @@ self.addEventListener("fetch", e => {
 
   const yol = u.pathname;
   const kod = /\.(js|css)$/.test(yol);
-  const veri = yol.endsWith("/yunusemredemir051-create/kampuscep/onizleme-100/veri.js") || /\.(json|webmanifest|html)$/.test(yol) || yol.endsWith("/");
+  const veri = yol.endsWith("/yunusemredemir051-create/kampuscep/onizleme-101/veri.js") || /\.(json|webmanifest|html)$/.test(yol) || yol.endsWith("/");
 
   // Menü verisi, JSON ve sürüm numarasız JS: her zaman önce internet, olmazsa önbellek
   if (veri || (kod && !u.searchParams.has("v"))) {
