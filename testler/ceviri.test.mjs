@@ -40,6 +40,8 @@ const adim = [
   ["Yol Arkadaşı", "yol-arkadasi/"], ["Ders: ortak", "ders.html?d=ortak/inkilap-tarihi-1"], ["Ders: YBS", "ders.html?d=ybs/2/istatistik"], ["Ders: çıkmış", "ders.html?d=ortak/turk-dili-1"],
   ["Test", "ders.html?d=ybs/2/istatistik", () => [...document.querySelectorAll(".u2-butonlar .btn")][0]?.click()],
   ["Sınav Koçum", "koc.html"], ["Mağaza", "magaza.html"], ["Yurt sayfası", "ahmet-kabakli/"], ["Haberler", "haberler/"], ["Rehber", "rehber/"],
+  ["Oyunlar", "oyunlar/", () => { localStorage.setItem("kc-oyunlar", '{"2048":{"n":3,"r":{"tek":900},"s":[{"p":300},{"p":900}]}}'); location.reload(); }],
+  ...["2048", "yilan", "hafiza", "kelime-avi", "refleks", "bilgi"].flatMap((o) => [["Oyun: " + o, "oyunlar/" + o + "/"], ["Oynarken: " + o, "oyunlar/" + o + "/", () => document.querySelector("[data-is=basla]").click()], ["Duraklatınca: " + o, "oyunlar/" + o + "/", () => { document.querySelector("[data-is=basla]").click(); document.getElementById("oy-dur").click(); }]]),
   ["İletişim", "iletisim.html"], ["Hakkımızda", "hakkimizda.html"], ["Gizlilik", "gizlilik.html"], ["Koşullar", "kullanim-kosullari.html"], ["404", "404.html"]
 ];
 const diller = (process.argv[2] || "en,ku,ar").split(",");
