@@ -71,7 +71,7 @@ def mast(aktif=''):
 <nav class="hb-kat" aria-label="Haber kategorileri"><div class="hb-ic"><a href="/haberler/"{" class=\"aktif\"" if aktif == "Tümü" else ""}>Tümü</a>{kat}</div></nav>'''
 
 ALT = '''<footer class="hb-altbilgi"><div class="hb-ic"><b>KampüsCepte Haberler</b><a href="/">Uygulamaya dön</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/iletisim.html">Haber ihbarı ve iletişim</a><a href="/gizlilik.html">Gizlilik</a><a href="/kullanim-kosullari.html">Kullanım koşulları</a></div></footer>'''
-SON = f'<script src="/haberler/veri.js?v={JS_V}"></script>\n<script src="/haber.js?v={JS_V}"></script>\n<script defer src="/geri.js?v=2"></script>\n</body>\n</html>\n'
+SON = f'<script src="/haberler/veri.js?v={JS_V}"></script>\n<script src="/haber.js?v={JS_V}"></script>\n<script defer src="/geri.js?v=2"></script>\n<script defer src="/dil.js?v=10"></script>\n</body>\n</html>\n'
 
 def okuma(n): return max(1, round(len(re.sub(r'<[^>]+>', ' ', ' '.join(n['govde'])).split()) / 200))
 def zaman(n): return f'<time class="hb-zaman" datetime="{n["iso"]}"{(' data-saat="' + n["saat"] + '"') if n.get("saat") else ""}>{n["tarih"]}{(", " + n["saat"]) if n.get("saat") else ""}</time>'
@@ -84,8 +84,8 @@ def iso_dt(n): return n['iso'] + (('T' + n['saat'].replace('.', ':') + ':00+03:0
 def sd(n): return (f'<span class="hb-sd" data-sd="{iso_dt(n)}" hidden>Son dakika</span>') if n.get('son_dakika') else ''
 def etiket(n): return (f'<a class="hb-etiket" href="/rehber/#{kod(n["rehber"])}">{n["rehber"]}</a>') if n.get('bolum') == 'rehber' else f'{sd(n)}<a class="hb-etiket" href="/haberler/?kategori={kod(n["kategori"])}">{n["kategori"]}</a>'
 def bag(n): return f'<a href="/haberler/{n["slug"]}.html">{n["baslik"]}</a>'
-def kart(n): return f'<article class="hb-kart">{gorsel(n)}<div>{etiket(n)}<h3 class="hb-baslik">{bag(n)}</h3><p class="hb-spot">{n["ozet"]}</p>{meta(n)}</div></article>'
-def satir(n): return f'<article class="hb-satir">{gorsel(n)}<div>{etiket(n)}<h3 class="hb-baslik">{bag(n)}</h3><p class="hb-spot">{n["ozet"]}</p>{meta(n)}</div></article>'
+def kart(n): return f'<article class="hb-kart">{gorsel(n)}<div>{etiket(n)}<h3 class="hb-baslik" data-ceviri-yok>{bag(n)}</h3><p class="hb-spot" data-ceviri-yok>{n["ozet"]}</p>{meta(n)}</div></article>'
+def satir(n): return f'<article class="hb-satir">{gorsel(n)}<div>{etiket(n)}<h3 class="hb-baslik" data-ceviri-yok>{bag(n)}</h3><p class="hb-spot" data-ceviri-yok>{n["ozet"]}</p>{meta(n)}</div></article>'
 
 def sayfa(title, desc, canon, body, extra=''):
     h = head.replace('<title>Hakkımızda – KampüsCepte</title>', f'<title>{e(title)}</title>')
@@ -125,8 +125,8 @@ def slayt(n, i):
     yk = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
     return (f'<article class="hb-kay-slayt" aria-roledescription="slayt" aria-label="{i + 1} / {len(gundem_l)}">'
             f'<a class="hb-manset-kapak" href="/haberler/{n["slug"]}.html"><span class="hb-gorsel"><img src="/gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}"{yk}></span>'
-            f'<span class="hb-manset-yazi">{sd(n)}<span class="hb-hap">{n["kategori"]}</span>{"<h2" if i == 0 else "<h3"} class="hb-baslik">{n["baslik"]}{"</h2>" if i == 0 else "</h3>"}</span></a>'
-            f'<div class="hb-manset-alt"><p class="hb-spot">{n["ozet"]}</p>{meta(n)}</div></article>')
+            f'<span class="hb-manset-yazi">{sd(n)}<span class="hb-hap">{n["kategori"]}</span>{"<h2" if i == 0 else "<h3"} class="hb-baslik" data-ceviri-yok>{n["baslik"]}{"</h2>" if i == 0 else "</h3>"}</span></a>'
+            f'<div class="hb-manset-alt"><p class="hb-spot" data-ceviri-yok>{n["ozet"]}</p>{meta(n)}</div></article>')
 OK_SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'
 OK_SAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>'
 noktalar = ''.join(f'<button type="button" data-git="{i}" aria-label="{i + 1}. haber: {e(n["baslik"])}"{" aria-current=\"true\"" if i == 0 else ""}><i></i></button>' for i, n in enumerate(gundem_l))
@@ -135,13 +135,13 @@ kaydirici = (f'<section class="hb-manset hb-kay" id="hb-kay" aria-roledescriptio
              f'<div class="hb-kay-alt"><button type="button" class="hb-kay-ok" data-yon="-1" aria-label="Önceki haber">{OK_SOL}</button>'
              f'<div class="hb-kay-nokta">{noktalar}</div>'
              f'<button type="button" class="hb-kay-ok" data-yon="1" aria-label="Sonraki haber">{OK_SAG}</button></div></section>')
-son = ''.join(f'<li><div>{sd(n)}<h3 class="hb-baslik">{bag(n)}</h3>{zaman(n)}</div></li>' for n in gunun)
+son = ''.join(f'<li><div>{sd(n)}<h3 class="hb-baslik" data-ceviri-yok>{bag(n)}</h3>{zaman(n)}</div></li>' for n in gunun)
 def blok(k):
     ust_ids = {id(n) for n in gundem_l} | {id(n) for n in ikinci}  # üstte gösterilenler blokta en sona düşer
     l = sorted([n for n in H if n['kategori'] == k], key=lambda n: id(n) in ust_ids)[:4]
     if not l: return ''
-    ust = f'<article class="hb-blok-ust">{gorsel(l[0])}<div>{sd(l[0])}<h3 class="hb-baslik">{bag(l[0])}</h3><p class="hb-spot">{l[0]["ozet"]}</p>{zaman(l[0])}</div></article>'
-    alt = ''.join(f'<li><h3 class="hb-baslik">{bag(n)}</h3>{zaman(n)}</li>' for n in l[1:])
+    ust = f'<article class="hb-blok-ust">{gorsel(l[0])}<div>{sd(l[0])}<h3 class="hb-baslik" data-ceviri-yok>{bag(l[0])}</h3><p class="hb-spot" data-ceviri-yok>{l[0]["ozet"]}</p>{zaman(l[0])}</div></article>'
+    alt = ''.join(f'<li><h3 class="hb-baslik" data-ceviri-yok>{bag(n)}</h3>{zaman(n)}</li>' for n in l[1:])
     return (f'<section class="hb-blok" aria-labelledby="b-{kod(k)}"><div class="hb-bolum-b"><h2 id="b-{kod(k)}">{k}</h2>'
             f'<a class="hb-tumu" href="/haberler/?kategori={kod(k)}">Tümü<span aria-hidden="true"> ›</span></a></div>{ust}'
             + (f'<ul class="hb-blok-liste">{alt}</ul>' if alt else '') + '</section>')
@@ -192,20 +192,20 @@ for n in TUM:
 <article class="hb-makale">
   <header>
     {etiket(n)}
-    <h1>{n["baslik"]}</h1>
-    <p class="hb-spot">{n["ozet"]}</p>
+    <h1 data-ceviri-yok>{n["baslik"]}</h1>
+    <p class="hb-spot" data-ceviri-yok>{n["ozet"]}</p>
     <div class="hb-kunye">
       <div class="hb-yazar"><img src="/favicon.svg" alt="" width="36" height="36"><div><b>KampüsCepte Haber Merkezi</b><span>{zaman(n)} · {okuma(n)} dk okuma</span></div></div>
       {pay}
     </div>
   </header>
   <figure class="hb-kapak"><div class="hb-gorsel"><img src="/gorseller/haberler/{n["gorsel"]}" alt="{e(n["alt"])}" width="{n["w"]}" height="{n["h"]}" fetchpriority="high"></div>
-    <figcaption>{e(n.get("aciklama", n["alt"] + "."))} <small>Görsel: {n.get("gorsel_kaynak", "Fırat Üniversitesi")}</small></figcaption></figure>
-  <div class="hb-metin">
+    <figcaption data-ceviri-yok>{e(n.get("aciklama", n["alt"] + "."))} <small>Görsel: {n.get("gorsel_kaynak", "Fırat Üniversitesi")}</small></figcaption></figure>
+  <div class="hb-metin" data-yalniz-tr>
 {'<div class="kutu-bilgi hb-kesin"><p><b>Kesinleşmemiş bilgi</b> Bu haberde henüz resmî olarak açıklanmamış iddia ya da kulis bilgisi var; resmî açıklamalar metinde ayrıca belirtilmiştir.</p></div>' if n.get('kesinlesmemis') else ''}
 {chr(10).join(n["govde"])}
   </div>
-  <div class="hb-kaynak">{kaynak_satiri(n)} Haber ihbarı ve düzeltme için <a href="/iletisim.html">bize yazın</a>.</div>
+  <div class="hb-kaynak" data-ceviri-yok>{kaynak_satiri(n)} Haber ihbarı ve düzeltme için <a href="/iletisim.html">bize yazın</a>.</div>
   <div class="hb-alt-paylas"><span class="hb-zaman">{n["rehber"] if rb else n["kategori"]} · {n["tarih"]}<span class="hb-okunma" id="hb-okunma" data-haber="{n["slug"]}" data-onceki="{int(n.get("onceki_okunma", 0))}" hidden> · <b></b> görüntülenme</span></span>{pay}</div>
 </article>
 <script src="/firebase-ayar.js?v=2"></script>
@@ -222,7 +222,7 @@ if REHBER:
     govde = f'''{mast_rehber()}
 <main class="hb-sayfa rh"><div class="hb-ic">
   <header class="rh-bas"><h1>Öğrenci Rehberi</h1><p>Ders, sağlık, yurt ve öğrenci işleri için kaynaklı, uygulanabilir yazılar.</p></header>
-  <article class="rh-one">{gorsel(on, True)}<div>{etiket(on)}<h2 class="hb-baslik">{bag(on)}</h2><p class="hb-spot">{on["ozet"]}</p>{meta(on)}</div></article>
+  <article class="rh-one">{gorsel(on, True)}<div>{etiket(on)}<h2 class="hb-baslik" data-ceviri-yok>{bag(on)}</h2><p class="hb-spot" data-ceviri-yok>{on["ozet"]}</p>{meta(on)}</div></article>
   {grup}
 </div></main>'''
     os.makedirs(R + 'rehber', exist_ok=True)
@@ -236,15 +236,15 @@ def ana_yaz(ix, ad, ic):
     a, b = f'<!-- {ad}:bas -->', f'<!-- {ad}:son -->'
     if a not in ix: return ix
     return ix[:ix.index(a) + len(a)] + '\n' + ic + '      ' + ix[ix.index(b):]
-def ana_satir(n): return (f'        <a class="kh-s" href="/haberler/{n["slug"]}.html"><span><small>{n.get("rehber") or n["kategori"]}</small><b>{n["baslik"]}</b><time datetime="{n["iso"]}">{n["tarih"]}</time></span><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"></a>\n')
+def ana_satir(n): return (f'        <a class="kh-s" href="/haberler/{n["slug"]}.html"><span><small>{n.get("rehber") or n["kategori"]}</small><b data-ceviri-yok>{n["baslik"]}</b><time datetime="{n["iso"]}">{n["tarih"]}</time></span><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"></a>\n')
 ix = open(R + 'index.html', encoding='utf-8').read(); ilk = ix
 sec = ([n for n in H if n['kategori'] == 'Üniversite ve Kampüs'][:3] + [n for n in H if n['kategori'] == 'Eğitim'][:1])[:4]
 if sec:
     m0 = sec[0]
-    ix = ana_yaz(ix, 'haberler', f'        <a class="kh-m" href="/haberler/{m0["slug"]}.html"><img src="gorseller/haberler/{m0["gorsel"]}" alt="{e(m0["alt"])}" width="{m0["w"]}" height="{m0["h"]}" loading="lazy"><span><small>{m0["kategori"]}</small><b>{m0["baslik"]}</b><time datetime="{m0["iso"]}">{m0["tarih"]}</time></span></a>\n' + ''.join(ana_satir(n) for n in sec[1:]))
+    ix = ana_yaz(ix, 'haberler', f'        <a class="kh-m" href="/haberler/{m0["slug"]}.html"><img src="gorseller/haberler/{m0["gorsel"]}" alt="{e(m0["alt"])}" width="{m0["w"]}" height="{m0["h"]}" loading="lazy"><span><small>{m0["kategori"]}</small><b data-ceviri-yok>{m0["baslik"]}</b><time datetime="{m0["iso"]}">{m0["tarih"]}</time></span></a>\n' + ''.join(ana_satir(n) for n in sec[1:]))
 ORNEK = ['universite-hayatini-keyifli-gecirmek', 'saglikli-kalmanin-7-yolu', 'sinav-kaygisi-10-dakika-yazma', 'pomodoro-teknigi-ders-calisma']
 rs = [n for x in ORNEK for n in REHBER if n['slug'] == x]
-ix = ana_yaz(ix, 'rehber', ''.join(f'        <a class="kh-r" href="/haberler/{n["slug"]}.html"><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"><b>{n["baslik"]}</b></a>\n' for n in rs))
+ix = ana_yaz(ix, 'rehber', ''.join(f'        <a class="kh-r" href="/haberler/{n["slug"]}.html"><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"><b data-ceviri-yok>{n["baslik"]}</b></a>\n' for n in rs))
 if ix != ilk: open(R + 'index.html', 'w', encoding='utf-8').write(ix)
 
 # ---------- Arama/filtre verisi ----------

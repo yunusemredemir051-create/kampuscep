@@ -33,6 +33,7 @@
     ".sc-dugme img{flex:none;width:54px;height:36px;object-fit:contain}.sc-dugme>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.sc-dugme svg{flex:none;width:19px;height:19px;color:var(--soluk)}.sc-dugme.bos>span{color:var(--soluk);font-weight:600}" +
     ".sc-dugme.kisa{min-height:46px;padding:6px 10px;border-radius:13px;gap:4px;font-size:15px}.sc-dugme.kisa svg{width:16px;height:16px}" +
     "select.sc-gizli{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}" +
+    ".sc-soru{padding:0 20px calc(20px + env(safe-area-inset-bottom,0px))}.sc-soru p{margin:0 0 14px;font:500 15.5px/1.5 var(--font);color:var(--soluk)}.sc-soru p:empty{display:none}.sc-soru input{box-sizing:border-box;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--cam-kenar);border-radius:14px;background:var(--kart-2)!important;color:var(--yazi);font:700 16px var(--font)}" +
     "@media (min-width:700px){.sc-perde{align-items:center}.sc{border-radius:26px;max-height:min(80vh,720px)}}" +
     "@media (prefers-reduced-motion:no-preference){.sc-perde:not([hidden]) .sc{animation:sc-ac .26s cubic-bezier(.2,.85,.3,1)}@keyframes sc-ac{from{transform:translateY(36px);opacity:.4}}}";
   document.head.appendChild(st);
@@ -108,5 +109,19 @@
     new MutationObserver(yaz).observe(sel, { childList: true });
     yaz(); return b;
   }
-  window.KC_SECIM = { ac: ac, kapat: kapat, acik: function () { return !!perde && !perde.hidden; }, bagla: bagla };
+  /* Tarayıcının confirm/prompt penceresi yerine: KC_SECIM.sor({ baslik, metin, evet, hayir, alan: { tur, deger, ipucu } }) → Promise (metin | true | null) */
+  function sor(x) {
+    return new Promise(function (coz) {
+      var p = document.createElement("div"); p.className = "sc-perde";
+      p.innerHTML = '<form class="sc" role="alertdialog" aria-modal="true"><div class="sc-ust"><h3></h3></div><div class="sc-soru"><p></p>' + (x.alan ? '<input type="' + (x.alan.tur || "text") + '" maxlength="300">' : "") + '<button type="submit" class="kd"></button><button type="button" class="kd ikincil"></button></div></form>';
+      p.querySelector("h3").textContent = x.baslik; p.querySelector("p").textContent = x.metin || ""; p.querySelector(".kd").textContent = x.evet || "Tamam"; p.querySelector(".ikincil").textContent = x.hayir || "Vazgeç";
+      var i = p.querySelector("input"); if (i) { i.value = x.alan.deger || ""; i.placeholder = x.alan.ipucu || ""; }
+      function bit(v) { p.remove(); removeEventListener("keydown", esc, true); coz(v); }
+      function esc(e) { if (e.key === "Escape") { e.stopPropagation(); bit(null); } }
+      p.querySelector("form").onsubmit = function (e) { e.preventDefault(); bit(i ? i.value.trim() : true); };
+      p.querySelector(".ikincil").onclick = function () { bit(null); }; p.onclick = function (e) { if (e.target === p) bit(null); };
+      addEventListener("keydown", esc, true); document.body.appendChild(p); (i || p.querySelector(".kd")).focus();
+    });
+  }
+  window.KC_SECIM = { sor: sor, ac: ac, kapat: kapat, acik: function () { return !!perde && !perde.hidden; }, bagla: bagla };
 })();

@@ -690,8 +690,7 @@ button.sekme:active, .ayar-satir:active, .satir-kart:active, .btn:active, .pf-se
 
 /* RTL Desteği (Arapça için) */
 [dir="rtl"] { text-align: right; }
-[dir="rtl"] .afis { direction: ltr; }
-[dir="rtl"] .afis .ust-bilgi { direction: rtl; text-align: right; }
+[dir="rtl"] .afis .ust-bilgi { text-align: right; }
 [dir="rtl"] .sekme { text-align: right; }
 
 /* ==========================================================================

@@ -431,6 +431,7 @@ html[data-tema="koyu"] .tu-soru .sik.secili .harf { background: var(--dolgu); co
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
+<link rel="stylesheet" href="/arayuz.css?v=1">
 <script src="/tema.js?v=30"></script>
 <script src="/duyuru.js?v=5" defer></script>
 <script defer src="/ozelgun.js?v=15"></script>
@@ -492,13 +493,17 @@ async function yukle() {
     return;
   }
   document.title = ders.ad + " – KampüsCepte";
+  sonDers();
   if (ders.atolye && window.KodAtolye) KodAtolye.kur({ ders, yol: dersYolu, oku, yaz });
   document.getElementById("geri").href = "index.html#" + (ders.sinif ? dersYolu.split("/").slice(0, 2).join("-") : dersYolu.split("/")[0]);
   window.addEventListener("hashchange", yonlendir);
   yonlendir();
 }
 
+/* Notlar sayfasındaki "Kaldığın yerden devam et" kartı bunu okur */
+function sonDers() { const m = location.hash.match(/^#test-(\d+)$/); yaz("kc-son-ders", { d: dersYolu, ad: ders.ad, u: m ? +m[1] : 0 }); }
 function yonlendir() {
+  sonDers();
   clearInterval(pvZaman); P = null; pvFiltre = "hepsi";
   const m = location.hash.match(/^#test-(\d+)$/);
   const u = m && ders.uniteler.find(x => x.no === +m[1] && x.test);
@@ -531,15 +536,11 @@ function listeCiz() {
   const cozulen = ders.uniteler.reduce((t, u) => { const k = oku(anahtar(u.no)); return t + (k ? k.cevap || 0 : 0); }, 0);
   if (!sek.some(x => x[0] === listeSekme) && sek.length) listeSekme = sek[0][0];
   let h = `
-    <section class="ders-hero">
-      <span class="dh-etiket">${ikonOzet}${ders.bolum}${ders.sinif ? " · " + ders.sinif + ". sınıf" : ""}</span>
-      <h1>${ders.ad}</h1>
-      <p class="dh-yazar">Hazırlayan · <b>${ders.yazarlar}</b></p>
-      ${ders.uniteler.length ? (() => { const k = [[ders.uniteler.length, "ünite"], toplam ? [toplam, "soru"] : [ders.uniteler.reduce((a, u) => a + (+u.sayfa || 0), 0), "sayfa not"]]; if (pv + dn) k.push([pv + dn, "sınav"]); return `<div class="dh-istat" style="grid-template-columns:repeat(${k.length},1fr)">${k.map(([n, a]) => `<div><b>${n}</b>${a}</div>`).join("")}</div>`; })() : `<div class="dh-istat"><div><b>${(ders.cikmis || []).length}</b>çıkmış sınav</div></div>`}
-      ${cozulen ? (() => { const oz = ders.uniteler.filter(u => soruSayisi(u)).map(uniteOzet), dg = oz.reduce((t, o) => t + o.dogru, 0), bt = oz.filter(o => o.kod === "tamam").length; return `<div class="dh-ilerle"><small><span>${cozulen} / ${toplam} soru çözüldü · %${Math.round(dg / cozulen * 100)} doğru</span><span>${bt} / ${oz.length} ünite tamam</span></small><i><b style="width:${Math.round(cozulen / toplam * 100)}%"></b></i></div>`; })() : ""}
-    </section>
+    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/${ders.uniteler.length ? "ders-notlari" : "ortalama"}.webp" alt=""></header>
+    <p class="ds-ozet">${[ders.uniteler.length ? ders.uniteler.length + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
+    ${cozulen ? (() => { const oz = ders.uniteler.filter(u => soruSayisi(u)).map(uniteOzet), dg = oz.reduce((t, o) => t + o.dogru, 0), bt = oz.filter(o => o.kod === "tamam").length; return `<div class="ds-ilerle"><p><b>${bt} / ${oz.length} ünite tamam</b><span>%${Math.round(dg / cozulen * 100)} doğru</span></p><i><u style="width:${Math.round(cozulen / toplam * 100)}%"></u></i></div>`; })() : ""}
     ${ders.koc ? kocKart() : ""}
-    ${sek.length > 1 || !ders.uniteler.length ? `<div class="sekmeler ls-sekme" role="tablist">${sek.map(([k, ad, n]) => `<button role="tab" data-ls="${k}" class="${listeSekme === k ? "aktif" : ""}"><span>${ad}</span><i>${n}</i></button>`).join("")}</div>` : ""}`;
+    ${sek.length > 1 ? `<div class="ks ds-sek" role="tablist">${sek.map(([k, ad, n]) => `<button role="tab" data-ls="${k}" class="${listeSekme === k ? "aktif" : ""}"><span>${ad}</span></button>`).join("")}</div>` : ""}`;
   if (listeSekme === "atolye") h += KodAtolye.listeHtml();
   else if (listeSekme === "prova") h += pvProvaHtml();
   else if (listeSekme === "deneme") h += pvDenemeHtml();
@@ -558,7 +559,7 @@ function kocKart() {
   const ogr = st && st.konu ? Object.keys(st.konu).filter(n => +n <= kn && st.konu[n].gecti).length : 0;
   const alt = !st || !st.seviye ? (ders.koc_alt || "Seviye tespitiyle başla · sana özel plan, anlatım, alıştırma ve gerçek sınav simülasyonu") : ogr + " / " + kn + " konu öğrenildi · kaldığın yerden devam et";
   return `<a class="koc-kart" href="${ders.koc}"><span class="koc-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
-    <div><small>Yeni · Kişisel sınav koçun</small><b>SINAV KOÇUM</b><span>${alt}</span>${st && st.seviye ? `<i class="koc-cubuk"><em style="width:${Math.round(Math.min(ogr, kn) / kn * 100)}%"></em></i>` : ""}</div><span class="koc-ok">›</span></a>`;
+    <div><b>Sınav Koçum</b><span>${alt}</span>${st && st.seviye ? `<i class="koc-cubuk"><em style="width:${Math.round(Math.min(ogr, kn) / kn * 100)}%"></em></i>` : ""}</div><span class="koc-ok">›</span></a>`;
 }
 function cikmisHtml() {
   const indir = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
@@ -576,8 +577,8 @@ function cikmisHtml() {
       <article class="ck-kart cam" data-ck="${c.id}">
         <a class="ck-onizle" href="${yol}" target="_blank" rel="noopener"><img src="${yol}" alt="${c.ad}" loading="lazy"></a>
         <div>
-          <span class="ck-rozet${c.cevapsiz ? " ck-klasik" : ""}">● ${c.cevapsiz ? "KLASİK" : "CEVAPLI"} · ${c.soru} SORU</span>
-          <h2>${c.ad}</h2>
+          <span class="ck-rozet${c.cevapsiz ? " ck-klasik" : ""}"><span>${c.cevapsiz ? "Klasik" : "Cevaplı"}</span> · <span>${c.soru} soru</span></span>
+          <h2 data-ceviri-yok>${c.ad}</h2>
           <div class="ck-alt">${c.alt}</div>
           <div class="ck-istat">
             <div>${indir}<b class="ck-say">…</b> indirme</div>
@@ -627,7 +628,7 @@ function unitelerHtml() {
           <span class="u2-no">Ünite ${u.no}</span>
           ${t ? `<span class="u2-durum ${o.kod}">${o.ad}</span>` : ""}
         </div>
-        <h2>${u.ad}</h2>
+        <h2 data-ceviri-yok>${u.ad}</h2>
         ${u.aciklama ? `<p class="u2-acik">${u.aciklama}</p>` : ""}
         <div class="u2-meta">${t ? `<span>${t} soru</span>` : ""}<span>${u.sayfa} sayfa not</span>${o.kod !== "yok" && t ? `<span class="u2-basari">%${o.basari} başarı</span>` : ""}</div>
         ${t && o.kod !== "yok" ? `<div class="u2-cubuk" aria-hidden="true"><i class="d" style="width:${o.dogru / t * 100}%"></i><i class="y" style="width:${o.yanlis / t * 100}%"></i></div>` : ""}
@@ -738,7 +739,7 @@ function testCiz() {
     <div class="tu-ust">
       <div class="tu-satir">
         <button class="tu-ikon" onclick="listeyeDon()" aria-label="Ünitelere dön">${ikonGeri}</button>
-        <div class="tu-baslik"><small>Ünite ${u.no} · ${A.filtre ? "Yanlışları tekrar çöz" : "Kendini test et"}</small><b>${u.ad}</b></div>
+        <div class="tu-baslik"><small>Ünite ${u.no} · ${A.filtre ? "Yanlışları tekrar çöz" : "Kendini test et"}</small><b data-ceviri-yok>${u.ad}</b></div>
         <button class="tu-bitir" id="bitirBtn">Bitir</button>
       </div>
       <div class="tu-satir tu-ilerleme">
@@ -847,7 +848,7 @@ function sonucCiz() {
     <div class="tu-ust tu-ust-sade">
       <div class="tu-satir">
         <button class="tu-ikon" onclick="listeyeDon()" aria-label="Ünitelere dön">${ikonGeri}</button>
-        <div class="tu-baslik"><small>Ünite ${u.no} · Sonuç</small><b>${u.ad}</b></div>
+        <div class="tu-baslik"><small>Ünite ${u.no} · Sonuç</small><b data-ceviri-yok>${u.ad}</b></div>
       </div>
     </div>
     <section class="sonuc cam tu-sonuc">
@@ -894,7 +895,7 @@ function inceleCiz() {
     <div class="tu-ust tu-ust-sade">
       <div class="tu-satir">
         <button class="tu-ikon" id="sonucaDon" aria-label="Sonuca dön">${ikonGeri}</button>
-        <div class="tu-baslik"><small>Ünite ${u.no} · Yanlışlarımı incele</small><b>${u.ad}</b></div>
+        <div class="tu-baslik"><small>Ünite ${u.no} · Yanlışlarımı incele</small><b data-ceviri-yok>${u.ad}</b></div>
       </div>
     </div>
     <div class="pv-filtre" role="tablist">${[["yanlis", "Yanlış"], ["bos", "Boş"], ["hepsi", "Tümü"]].map(([k, ad]) => `<button role="tab" aria-selected="${A.incFiltre === k}" data-f="${k}" class="${A.incFiltre === k ? "aktif" : ""}">${ad} · ${say[k]}</button>`).join("")}</div>`;
@@ -1273,7 +1274,7 @@ function pvSonuc() {
       <div class="pv-halka" style="--p:${Math.round(oran * 100)};--renk:${renk}"><div><b>${puan}</b><small>/ ${Math.round(P.puan * n)} puan</small></div></div>
       <h2>${P.ad}</h2><p>${yorum}${metin}</p>
       <div class="pv-say"><div class="d"><b>${s.d}</b>Doğru</div><div class="y"><b>${s.y}</b>Yanlış</div><div><b>${s.b}</b>Boş</div><div><b>${dkSn(sureMs)}</b>Süre</div></div>
-      ${zl.length ? `<div class="pv-zayif"><h4>Tekrar etmen gereken bölümler</h4>${zl.map(x => `<a href="#test-${x.u.no}"><div>${x.u.no}. ${x.u.ad}</div><span>${x.k} hata</span></a>`).join("")}</div>` : ""}
+      ${zl.length ? `<div class="pv-zayif"><h4>Tekrar etmen gereken bölümler</h4>${zl.map(x => `<a href="#test-${x.u.no}"><div data-ceviri-yok>${x.u.no}. ${x.u.ad}</div><span>${x.k} hata</span></a>`).join("")}</div>` : ""}
       <div class="butonlar" style="justify-content:center">
         ${hata ? `<button class="btn ana" id="pvTekrar">Yanlışları tekrar çöz (${hata})</button>` : ""}
         ${P.id !== "tekrar" ? `<button class="btn" id="pvYeni">Yeniden dene</button>` : ""}
@@ -1309,5 +1310,6 @@ yukle();
 <script defer src="/geri.js?v=2"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
 <script src="/altbilgi.js?v=7" defer></script>
+<script defer src="/dil.js?v=9"></script>
 </body>
 </html>

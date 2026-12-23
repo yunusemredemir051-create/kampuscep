@@ -28,7 +28,7 @@
 /* Alt menü: 5 sekme + ortada yükselen "Menü" düğmesi (Takvim, Yolculuk, Araçlar burada) */
 (function () {
   function kur() {
-    var yan = document.querySelector("nav.yan");
+    var yan = document.querySelector("nav.yan, nav.alt-menu.bes");
     if (!yan || document.getElementById("kc-orta")) return;
     var ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>';
     var orta = document.createElement("button");
@@ -44,7 +44,7 @@
       '<button type="button" data-git="araclar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span>Araçlar</span></button>' +
       '<button type="button" data-href="/haberler/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg><span>Haberler</span></button>' +
       '<button type="button" data-href="/rehber/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg><span>Öğrenci Rehberi</span></button>' +
-      '<button type="button" data-href="magaza.html" class="kc-sheet-sp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></svg><span>Sponsorlarımız</span></button>' +
+      '<button type="button" data-href="/magaza.html" class="kc-sheet-sp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></svg><span>Sponsorlarımız</span></button>' +
       '</div></div>';
     document.body.appendChild(perde);
     function ac() { perde.hidden = false; requestAnimationFrame(function () { perde.classList.add("acik"); }); }
@@ -55,8 +55,9 @@
       var b = e.target.closest("button"); if (!b) return;
       kapat();
       if (b.dataset.href) location.href = b.dataset.href;
-      else if (b.dataset.yol) location.href = "yol-arkadasi/";
+      else if (b.dataset.yol) location.href = "/yol-arkadasi/";
       else if (window.sayfaAc) sayfaAc(b.dataset.git);
+      else location.href = "/#" + b.dataset.git;
     });
     function isaret(id) { orta.classList.toggle("aktif", id === "takvim" || id === "araclar"); }
     if (window.sayfaAc) {

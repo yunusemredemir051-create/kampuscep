@@ -449,50 +449,14 @@ function yurtListeyeDon() {
 /* =====================================================================
    DERS NOTLARI
    ===================================================================== */
-function ortakAc() {
-  document.getElementById("bolum-gorunum").style.display = "none";
-  document.getElementById("ortak-gorunum").style.display = "block";
-  window.scrollTo({ top: 0 });
-}
-function secmeliAc() {
-  document.getElementById("bolum-gorunum").style.display = "none";
-  document.getElementById("secmeli-gorunum").style.display = "block";
-  window.scrollTo({ top: 0 });
-}
-function bolumAc() {
-  document.getElementById("ortak-gorunum").style.display = "none";
-  document.getElementById("secmeli-gorunum").style.display = "none";
-  document.getElementById("bolum-gorunum").style.display = "none";
-  document.getElementById("sinif-gorunum").style.display = "block";
-  sinifSec(hafizaOku("secilenSinif") || "1");
-  window.scrollTo({ top: 0 });
-}
-function bolumKapat() {
-  document.getElementById("bolum-gorunum").style.display = "block";
-  document.getElementById("sinif-gorunum").style.display = "none";
-  document.getElementById("ortak-gorunum").style.display = "none";
-  document.getElementById("secmeli-gorunum").style.display = "none";
-}
-function sinifSec(s) {
-  hafizaYaz("secilenSinif", s);
-  const donem = hafizaOku("secilenDonem") || "1";
-  document.querySelectorAll("#donem-sekme button").forEach(b => b.classList.toggle("aktif", b.dataset.donem === donem));
-  document.querySelectorAll("#sinif-sekme button").forEach(b => b.classList.toggle("aktif", b.dataset.sinif === s));
-  const dersler = ybsDersleri[s].filter(d => String(d.donem || 1) === donem);
-  const renkler = ["m", "t", "y", "p", "r"];
-  document.getElementById("ders-liste").innerHTML = dersler.length
-    ? dersler.map((d, i) => {
-      const program = [d.gun && d.saat ? `${d.gun} ${d.saat}` : "", d.hoca].filter(Boolean).join(" · ");
-      return `
-      <a class="satir-kart cam ${d.link ? "" : "soluk-kart"}" ${d.link ? `href="${d.link}"${/\.pdf$/i.test(d.link) ? ' target="_blank" rel="noopener"' : ""}` : ""}>
-        <span class="ik ${renkler[i % renkler.length]}">${d.ad.charAt(0)}</span>
-        <div class="orta"><b>${d.ad}</b><small>${program || (d.kod ? d.kod : s + ". sınıf")}</small></div>
-        <span class="rozet ${d.link ? "acik" : "yakinda"}">${d.link ? "Notlar" : "Yakında"}</span>
-      </a>`; }).join("")
-    : `<div class="cam bos-kutu">${s}. sınıf ${donem}. dönem dersleri yakında eklenecek.</div>`;
-}
-document.querySelectorAll("#sinif-sekme button").forEach(b => b.onclick = () => sinifSec(b.dataset.sinif));
-document.querySelectorAll("#donem-sekme button").forEach(b => b.onclick = () => { hafizaYaz("secilenDonem", b.dataset.donem); sinifSec(hafizaOku("secilenSinif") || "1"); });
+/* Liste, arama ve süzgeç: notlar.js. Aşağıdaki adlar eski bağlantılar (#ortak, #secmeli, #ybs-2) için duruyor. */
+let notIstek = null;
+function notAc(k, s) { if (window.kcNotlar) kcNotlar(k, s); else notIstek = [k, s]; }
+function ortakAc() { notAc("ortak"); }
+function secmeliAc() { notAc("secmeli"); }
+function sinifSec(s) { notAc("ybs", s); }
+function bolumAc() {}
+function bolumKapat() {}
 
 /* Adres çubuğundan doğrudan açma ve yenilemede son bulunulan ekranda kalma */
 function adresiAc() {
@@ -509,14 +473,14 @@ function adresiAc() {
     return;
   }
 
-  if (["ana", "yurtlar", "notlar", "takvim", "araclar"].includes(h)) {
+  if (["ana", "yurtlar", "notlar", "takvim", "araclar", "ayarlar"].includes(h)) {
     sayfaAc(h);
     return;
   }
 
   // Hash yoksa veya geçersizse son kalınan sayfada kal
   const son = hafizaOku("kc-aktif-sayfa");
-  if (son && ["ana", "yurtlar", "notlar", "takvim", "araclar"].includes(son)) {
+  if (son && ["ana", "yurtlar", "notlar", "takvim", "araclar", "ayarlar"].includes(son)) {
     sayfaAc(son);
   } else {
     sayfaAc("ana");

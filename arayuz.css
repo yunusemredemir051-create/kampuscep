@@ -70,8 +70,6 @@ html:not(.ozel):not(.rz) #ana > .afis img { right: 12px; bottom: 26px; width: 50
 #selam-sinav { display: block; max-width: 42%; margin: 16px 0 0; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 #selam-sinav b { display: block; font: 800 18px/1.2 var(--font-b); letter-spacing: -.025em; }
 #selam-sinav span { display: block; margin-top: 5px; font: 600 13.5px/1.4 var(--font); opacity: .86; }
-[dir="rtl"] #ana > .afis { direction: ltr; } [dir="rtl"] #ana > .afis .ust-bilgi { text-align: left; }
-[dir="rtl"] #ana > .afis .ust-bilgi > * { direction: rtl; text-align: left; }
 @media (min-width: 700px) {
   html:not(.ozel):not(.rz) #ana > .afis, html.web:not(.ozel):not(.rz) #ana > .afis { height: 330px; min-height: 0; padding: 48px 52px; }
   html:not(.ozel):not(.rz) #ana > .afis .ust-bilgi h1, html.web:not(.ozel):not(.rz) #ana > .afis .ust-bilgi h1 { margin-top: 8px; font-size: 58px; }
@@ -232,3 +230,40 @@ html[data-renk] body .yan .kc-orta svg { background: var(--dolgu); }
 .uygulama > main, .sayfa { min-width: 0; }
 /* Alt çubuk ile kar zemini arasında açık renkli şerit kalmasın */
 @media (max-width: 820px), (hover: none) and (pointer: coarse) { html body .uygulama { padding-bottom: calc(72px + max(0px, env(safe-area-inset-bottom, 0px) - 10px)); } }
+.kb h3 { margin: 0 0 6px; font: 800 18px/1.3 var(--font-b); }
+.yurt-kart .sc-dugme { margin: 4px 0 10px; }
+
+/* ---------- Alt çubuk: ana sayfa dışındaki sayfalarda da aynı ---------- */
+body nav.alt-menu.cam.bes { position: fixed; z-index: 50; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 8px max(10px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid #1b2543; }
+body .alt-menu.bes a, body .alt-menu.bes .kc-orta { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; min-height: 52px; padding: 4px 2px 0; border: 0; background: none; color: var(--gece-yazi); font: 700 11px/1.1 var(--font); text-decoration: none; cursor: pointer; }
+body .alt-menu.bes a svg { width: 23px; height: 23px; } body .alt-menu.bes a:nth-child(-n+2) { order: 0; } body .alt-menu.bes .kc-orta { order: 1; color: #fff; font-weight: 800; } body .alt-menu.bes a:nth-child(n+3) { order: 2; }
+body .alt-menu.bes .kc-orta svg { box-sizing: border-box; width: 52px; height: 52px; margin-top: -27px; padding: 14px; border-radius: 17px; color: #fff; background: var(--dolgu); box-shadow: 0 0 0 5px var(--gece); }
+@media (min-width: 821px) and (hover: hover) { body nav.alt-menu.cam.bes { padding-inline: max(8px, calc((100% - 640px) / 2)); } }
+.kc-sheet-perde { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: flex-end; justify-content: center; background: rgba(3, 6, 16, .62); opacity: 0; transition: opacity .18s; } .kc-sheet-perde[hidden] { display: none; } .kc-sheet-perde.acik { opacity: 1; }
+.kc-sheet { box-sizing: border-box; width: 100%; max-width: 560px; padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 26px 26px 0 0; background: var(--kart); } .kc-sheet-tut { width: 40px; height: 4px; margin: 0 auto 14px; border-radius: 2px; background: var(--cam-kenar); }
+
+/* ---------- Notlar ---------- */
+.nt-ara { display: flex; align-items: center; gap: 11px; height: 56px; margin: 0 0 14px; padding: 0 17px; border: 1.5px solid var(--cam-kenar); border-radius: 18px; background: var(--kart); color: var(--soluk); } .nt-ara:focus-within { border-color: var(--mavi); } .nt-ara svg { flex: none; width: 21px; height: 21px; }
+.nt-ara input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none !important; color: var(--yazi); font: 600 16.5px var(--font); } .nt-ara input::placeholder { color: var(--soluk); opacity: 1; }
+.nt-devam { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 16px 18px; border-radius: var(--r-3); background: var(--sahne); color: #fff; text-decoration: none; } .nt-devam span { flex: 1; min-width: 0; } .nt-devam small { display: block; font: 600 14px/1.3 var(--font); color: rgba(255, 255, 255, .86); } .nt-devam b { display: block; margin-top: 3px; font: 800 18px/1.25 var(--font-b); letter-spacing: -.025em; } .nt-devam em { font: 600 14px/1.4 var(--font); color: rgba(255, 255, 255, .86); } .nt-devam svg { flex: none; width: 21px; height: 21px; } [dir="rtl"] .nt-devam svg { transform: scaleX(-1); }
+#nt .ks { margin-bottom: 10px; } #nt .ks + .kl, #nt .ks + .kb { margin-top: 16px; } #nt .kl-s { min-height: 68px; } .nt-yok { cursor: default; } .nt-yok b { font-weight: 600; } .nt-yok .kl-or { opacity: .65; }
+
+/* ---------- Ders sayfası ---------- */
+.ds-kh { min-height: 180px; } .ds-kh h1 { font-size: clamp(22px, 6.6vw, 30px); line-height: 1.12; letter-spacing: -.035em; overflow-wrap: break-word; }
+@media (min-width: 821px) { .ds-kh h1 { font-size: 42px; } }
+.ds-ozet { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 4px 16px; font: 600 15px/1.4 var(--font); color: var(--soluk); } .ds-ozet span + span::before { content: "·"; margin: 0 8px; }
+.ds-ilerle { margin: 0 4px 18px; } .ds-ilerle p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: 14.5px; color: var(--soluk); } .ds-ilerle b { color: var(--yazi); } .ds-ilerle i { display: block; height: 7px; overflow: hidden; border-radius: 4px; background: var(--cam-kenar); } .ds-ilerle u { display: block; height: 100%; background: var(--dolgu); }
+.ds-sek button { font-size: 14.5px; }
+body a.koc-kart { display: flex; align-items: center; gap: 15px; margin: 0 0 16px; padding: 17px 18px; border: 0; border-radius: var(--r-3); background: var(--sahne); color: #fff; text-decoration: none; box-shadow: none; } body .koc-kart::before, body .koc-kart::after { content: none; } body .koc-kart > div { flex: 1; min-width: 0; } body .koc-kart .koc-ikon { flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; background: none; color: #fff; } body .koc-kart .koc-ikon svg { width: 32px; height: 32px; } body .koc-kart div b { display: block; margin: 0; font: 800 19px/1.2 var(--font-b); letter-spacing: -.03em; color: #fff; } body .koc-kart div span { display: block; margin-top: 4px; font: 500 14px/1.42 var(--font); color: rgba(255, 255, 255, .86); } body .koc-kart .koc-ok { background: none; color: #fff; font-size: 26px; }
+body .unite.u2 { padding: 18px; box-shadow: none; } body .u2 .u2-no { padding: 0; background: none; color: var(--soluk); font: 700 14px/1.3 var(--font); letter-spacing: 0; text-transform: none; } body .u2 h2 { margin: 4px 0 6px; font: 800 18.5px/1.3 var(--font-b); letter-spacing: -.025em; } body .u2 .u2-acik { font-size: 14.5px; line-height: 1.5; } body .u2 .u2-meta { font-size: 14px; } body .u2 .u2-durum { font: 700 13.5px/1.2 var(--font); text-transform: none; letter-spacing: 0; }
+body .ck-kart { box-shadow: none; } body .ck-kart h2 { font: 800 17px/1.3 var(--font-b); letter-spacing: -.02em; } body .ck-kart .ck-rozet { padding: 0; background: none; color: var(--soluk); font: 600 13.5px/1.3 var(--font); letter-spacing: 0; } body .ck-kart .ck-alt { font-size: 14px; }
+body .kap .btn { min-height: 48px; border-radius: 14px; font: 700 15px/1.2 var(--font); } body .kap .btn:not(.ana) { background: var(--kart-2); border: 0; color: var(--yazi); box-shadow: none; } body .kap .btn.ana { box-shadow: none; }
+body .u2 .u2-butonlar .btn:not(.ana) svg, body .ck-kart .ck-butonlar svg { display: none; } body .u2 .u2-butonlar .btn:not(.ana) { padding: 10px 6px; font-size: 14.5px; white-space: nowrap; }
+body .ck-kart .ck-butonlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } body .ck-kart .ck-butonlar .btn { min-width: 0; padding: 10px 4px; font-size: 14.5px; }
+.ds-kh.uzun h1 { font-size: clamp(19px, 5.6vw, 34px); } .ds-kh.uzun .kh-yazi { max-width: 60%; } .ds-kh.uzun > img { width: 37%; }
+.kl-s:has(> em:not(:empty)) .kl-or { flex: 1 0 auto; max-width: 62%; } .kl-s > em { flex: 0 1 auto; }
+/* Arapça (sağdan sola): görsel solda, geri okları ters; Türkçe kalan ders içeriği kendi yönünde */
+html[dir="rtl"]:not(.ozel):not(.rz) body #ana > .afis img { right: auto; left: 12px; object-position: left bottom; }
+[dir="rtl"] .kc-geri-btn { margin-right: 0; margin-left: 10px; } [dir="rtl"] .kc-geri-btn svg, [dir="rtl"] .tu-ikon svg { transform: scaleX(-1); }
+[dir="rtl"] [data-ceviri-yok], [dir="rtl"] .soru-metin, [dir="rtl"] .sik > span, [dir="rtl"] [data-yalniz-tr] { unicode-bidi: plaintext; }
+.sayfa { scroll-margin-top: 120px; }
