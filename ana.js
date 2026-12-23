@@ -95,7 +95,9 @@ function durumHesapla() {
       const hafta = Math.floor(fark(b, bugun) / 7) + 1;
       const toplam = Math.ceil((fark(b, e) + 1) / 7);
       const yuzde = Math.min(100, Math.round(fark(b, bugun) / fark(b, e) * 100));
-      return { baslik: `${p.ad} · ${hafta}. hafta`, alt: `Derslerin bitmesine ${fark(bugun, e)} gün var`, yuzde, sol: `1. hafta`, sag: `${toplam}. hafta`, etiket: "Ders dönemi" };
+      /* "III. Ders Kurulu · Sindirim, Metabolizma ve Mikrobiyoloji": kurul adı başlık, konu ve hafta altında küçük yazı */
+      const [ad, konu] = p.ad.split(" · ");
+      return { baslik: ad, konu, hafta: `${hafta}. hafta`, alt: `Derslerin bitmesine ${fark(bugun, e)} gün var`, yuzde, sol: `1. hafta`, sag: `${toplam}. hafta`, etiket: "Ders dönemi" };
     }
   }
   const sinavda = takvim.find(o => o.tur === "sinav" && bugun >= T(o.bas) && bugun <= olayBitis(o));
@@ -111,7 +113,7 @@ function durumCiz(elId, kisaltilmis) {
   const tatil = siradaki("tatil"), sinav = siradaki("sinav");
   let html = `
     <div class="durum-ust">
-      <div><h2>${d.baslik}</h2><p>${d.alt}</p></div>
+      <div><h2>${d.baslik}</h2>${d.hafta ? `<p class="durum-konu">${d.konu ? `<span>${d.konu}</span> · ` : ""}<span>${d.hafta}</span></p>` : ""}<p>${d.alt}</p></div>
       <span class="etiket mor">${d.etiket}</span>
     </div>`;
   if (d.yuzde !== undefined) html += `

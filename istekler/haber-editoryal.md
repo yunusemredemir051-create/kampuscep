@@ -133,3 +133,5 @@ Bir tur başlarken bu listeye bak. Buradaki konu, o turun iki haberinden önce g
 Haberin konusu yalnızca beklentiyse ya da resmî karar yoksa da yazılır. Ama yönergenin bütün doğruluk kuralları geçerlidir.
 
 (Şu an bekleyen istek yok. KYK burs zammı ve asgari ücret 2027 haberleri 30 Kasım gecesi yayımlandı.)
+
+**Küçük resim:** Afiş (üzerinde yazı olan) görsellerde `kucuk` alanı da doldurulur: 360×360, yazısız, kişiyi ya da konuyu net gösteren kadraj. Afişin tamamı yalnızca haberin içinde durur.

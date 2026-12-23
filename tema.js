@@ -82,6 +82,9 @@
       z: ["#dcf0f9", "#fafeff", "#e8f5fb", "#bfe0ef", "#052436", "#48687a"], zk: ["#02121d", "#06202f", "#0b2d41", "#13425c", "#eaf9ff", "#8cb6ca"], n: ["#03202f", "#86bad0"],
       h: "linear-gradient(180deg,#062b4a,#0a6f92 60%,#18a8c4)",
       s: yol("M0 120q50-26 100 0t100 0 100 0 100 0v140H0z", "#0f8fb4", ".55") + yol("M0 156q50-26 100 0t100 0 100 0 100 0v104H0z", "#2cc3d9", ".5") + yol("M0 196q50-22 100 0t100 0 100 0 100 0v64H0z", "#8ff0ea", ".5") + yol("M0 228q50-18 100 0t100 0 100 0 100 0v32H0z", "#e6fffb", ".55") + daire(330, 50, 8, "#fff", ".25") + daire(352, 80, 5, "#fff", ".25") + daire(310, 86, 4, "#fff", ".25"),
+      /* derinlik: yüzeyden süzülen gün ışığı, aşağı indikçe koyulaşan su */
+      bg: [{ z: ["#f2fcfe", "#dff4f9", "#bfe3ef"], i: [[34, -10, 95, 44, "255,255,255", 1], [108, 26, 90, 44, "44,206,214", 0.3], [-12, 66, 90, 44, "32,150,206", 0.2], [70, 110, 120, 40, "10,96,150", 0.24]] },
+           { z: ["#07324a", "#04192a", "#020b15"], i: [[36, -12, 105, 50, "44,196,212", 0.42], [108, 38, 80, 42, "14,128,150", 0.34], [-14, 78, 80, 40, "12,72,132", 0.36]] }],
       p: [120, 48, cizgi("M0 14q15-14 30 0t30 0 30 0 30 0M0 38q15-14 30 0t30 0 30 0 30 0", "R", 1.6)] },
     { id: "lavanta", ad: "Lavanta", c: ["#a78bfa", "#f0b6dc"], a: ["#6845c9", "#cbb8ff"], d: ["#7a56dc", "#fff", "#b79dff", "#22123f"], i: ["#b0469a", "#ffb3e2"], m: ["#ffc6ea", "#5a2b8a"],
       z: ["#f0eafc", "#fefcff", "#f6f1fe", "#dccff4", "#251642", "#6a5a8a"], zk: ["#120c21", "#1e1535", "#2a1f48", "#3e2f66", "#f8f3ff", "#b7a6d6"], n: ["#22163c", "#b8a5da"],
@@ -99,9 +102,12 @@
       s: yol("M250 0h150v260H170z", "#e2571b") + yol("M290 0h110v260H210z", "#f58a12") + yol("M330 0h70v260H250z", "#fdb912"),
       p: [80, 80, yol("M0 80L80 0h-26L0 54z", "R", ".8") + yol("M80 80V54L54 80z", "R", ".8")] },
     { id: "fb", v: "#ffeb85", ad: "Fenerbahçe", c: ["#0f2a6b", "#ffe000"], a: ["#0f2f7f", "#ffe11a"], d: ["#12337f", "#ffe000", "#ffdf0f", "#0a1c4d"], i: ["#c79a00", "#ffe000"], m: ["#ffe000", "#0c2360"],
-      z: ["#fff8cf", "#fffef6", "#fffae0", "#eadf9c", "#081a47", "#56608a"], zk: ["#040d29", "#0a1a45", "#10245c", "#1d3a86", "#fdfbe8", "#a9b6dd"], n: ["#0a1f55", "#b9c6ef"],
+      z: ["#fffbe3", "#fffef8", "#fffae0", "#eadf9c", "#081a47", "#56608a"], zk: ["#040d29", "#0a1a45", "#10245c", "#1d3a86", "#fdfbe8", "#a9b6dd"], n: ["#0a1f55", "#b9c6ef"],
       h: "linear-gradient(90deg,#0a1f55,#0f2a6b)",
       s: cok(5, function (i) { return kutu(196 + i * 46, 0, 23, 260, "#ffe000", String(.55 + i * .11)); }),
+      /* gece maçı: köşelerden vuran sarı projektör ışığı, altında lacivert gökyüzü */
+      bg: [{ z: ["#fffdf0", "#fffbe6", "#fdf5cf"], i: [[-6, -6, 105, 48, "255,214,0", 0.42], [108, 12, 70, 34, "255,236,120", 0.5], [58, 48, 90, 34, "255,255,255", 0.85], [104, 104, 95, 38, "255,196,0", 0.24]] },
+           { z: ["#0c225c", "#071640", "#040c28"], i: [[104, -8, 78, 34, "255,232,130", 0.3], [-4, -8, 70, 30, "255,232,130", 0.2], [20, 40, 100, 44, "44,92,214", 0.34], [92, 88, 90, 40, "24,62,170", 0.4]] }],
       p: [56, 40, kutu(0, 0, 14, 40, "R", ".55")] },
     { id: "bjk", ad: "Beşiktaş", c: ["#111111", "#ffffff"], a: ["#111111", "#ffffff"], d: ["#141414", "#fff", "#f4f4f4", "#0b0b0b"], i: ["#111111", "#ffffff"], m: ["#ffffff", "#111111"],
       z: ["#ececec", "#ffffff", "#f5f5f5", "#d2d2d2", "#0b0b0b", "#5c5c5c"], zk: ["#050505", "#141414", "#1f1f1f", "#343434", "#ffffff", "#a9a9a9"], n: ["#0a0a0a", "#a6a6a6"],
@@ -119,9 +125,12 @@
       s: yol("M230 0h60l-70 260h-60z", "#fff", ".9") + yol("M290 0h110v260H220z", "#d3202b") + yol("M0 260v-44h18v-14h16v14h16v-14h16v14h16v-14h16v14h26v-34h12v-14h14v14h14v-14h14v14h14v-14h14v14h12v34h26v-14h16v14h16v-14h16v14h16v-14h16v14h26v-34h12v-14h14v14h14v-14h14v14h14v92z", "#0b0f0a", ".78"),
       p: [96, 56, yol("M0 56V34h12v-9h10v9h10v-9h10v9h10v-9h10v9h10v-9h10v9h14v22z", "R", ".55")] },
     { id: "erzincan", ad: "Erzincanspor", c: ["#111111", "#d71920"], a: ["#b30f16", "#ff6b70"], d: ["#161616", "#fff", "#e2262d", "#fff"], i: ["#d71920", "#ff4b52"], m: ["#d71920", "#fff"],
-      z: ["#eceae8", "#ffffff", "#f5f3f2", "#d6d0ce", "#120707", "#635856"], zk: ["#080606", "#151010", "#211818", "#3b2727", "#fff6f5", "#b8a3a1"], n: ["#0d0909", "#bba5a3"],
+      z: ["#fbf6f3", "#ffffff", "#faf3f0", "#ecdcd6", "#120707", "#635856"], zk: ["#080606", "#151010", "#211818", "#3b2727", "#fff6f5", "#b8a3a1"], n: ["#0d0909", "#bba5a3"],
       h: "linear-gradient(180deg,#0d0909,#1d1010)",
       s: cok(5, function (i) { return yol("M" + (150 + i * 14) + " " + (18 + i * 52) + "L400 " + (-22 + i * 52) + "v26L" + (156 + i * 14) + " " + (44 + i * 52) + "z", "#d71920", String(.6 + i * .09)); }),
+      /* köz: porselen beyazı üstüne sağ üstten kızıl ışık; koyuda alttan yükselen köz */
+      bg: [{ z: ["#fffaf8", "#fcf5f2", "#f7ece8"], i: [[106, -6, 100, 44, "242,84,48", 0.26], [60, -10, 85, 30, "255,176,120", 0.24], [-10, 62, 85, 44, "255,255,255", 0.9], [0, 110, 110, 38, "224,72,48", 0.14]] },
+           { z: ["#0b0605", "#080504", "#0d0504"], i: [[82, 106, 100, 52, "214,28,30", 0.46], [104, 98, 62, 28, "255,112,52", 0.3], [4, -8, 95, 40, "128,18,22", 0.42], [40, 46, 70, 30, "64,14,14", 0.22]] }],
       p: [40, 48, kutu(0, 0, 40, 14, "R", ".5")] },
     { id: "elazig", ad: "Elazığspor", c: ["#7a1426", "#ffffff"], a: ["#7a1426", "#f3a3b3"], d: ["#7a1426", "#fff", "#98203a", "#fff"], i: ["#9c4356", "#f7e9ec"], m: ["#fff8f4", "#7a1426"],
       z: ["#f5ebe6", "#fffdfb", "#f9f2ee", "#e3d0c9", "#260a10", "#75575a"], zk: ["#13060a", "#210c12", "#2e131b", "#4b212d", "#fdf4f1", "#c5a6a8"], n: ["#4d0c18", "#e0bfc2"],
@@ -174,6 +183,24 @@
     var ic = ters ? '<g transform="translate(400 0) scale(-1 1)">' + r.s + "</g>" : r.s;
     return (genis ? "" : "linear-gradient(" + (ters ? 270 : 90) + "deg," + t + " 30%," + t + "00 66%),") + svgUrl(400, 260, ic, "") + " " + (ters ? "left" : "right") + " center/" + (genis ? "cover" : "auto 100%") + " no-repeat," + r.h;
   }
+  /* ARKA PLAN (yeni): temanın "bg" alanı varsa desen yerine yumuşak ışıklar kullanılır.
+     bg = [açık, koyu]; her biri { z: [üst, orta, alt renk], i: [[x%, y%, en%, boy%, "r,g,b", güç], …] }.
+     Işıklar on iki duraklı, çan eğrisi gibi sönen geçişlerdir (kenar izi kalmaz); üstteki çok ince tanecik bantlaşmayı kırar. */
+  function isik(o) {
+    var d = [];
+    for (var k = 0; k <= 11; k++) { var t = k / 11, a = (Math.exp(-t * t * 4.2) - Math.exp(-4.2)) / (1 - Math.exp(-4.2)); d.push("rgba(" + o[4] + "," + (o[5] * a).toFixed(4) + ") " + (t * 100).toFixed(1) + "%"); }
+    return "radial-gradient(" + o[2] + "% " + o[3] + "% at " + o[0] + "% " + o[1] + "%," + d.join(",") + ")";
+  }
+  function arkaYap(b) { return b.i.map(isik).join(",") + ",linear-gradient(180deg," + b.z[0] + "," + b.z[1] + " 52%," + b.z[2] + ")"; }
+  var TANECIK = null;
+  function tanecik() {                                   // telefonun gerçek pikseli boyutunda, gözle seçilmeyen gürültü
+    if (TANECIK) return TANECIK;
+    var c = document.createElement("canvas"), N = 256; c.width = c.height = N;
+    var x = c.getContext("2d"), r = x.createImageData(N, N), d = r.data;
+    for (var i = 0; i < d.length; i += 4) { var v = Math.random() - 0.5; d[i] = d[i + 1] = d[i + 2] = v > 0 ? 255 : 0; d[i + 3] = Math.abs(v) * 11; }
+    x.putImageData(r, 0, 0);
+    return (TANECIK = "url(" + c.toDataURL() + ") 0 0/" + (N / Math.max(1, window.devicePixelRatio || 1)).toFixed(2) + "px");
+  }
   function renkCss(r) {
       var css = "";
       var S = 'html[data-renk="' + r.id + '"]', K = S + '[data-tema="koyu"]', z = r.z, k = r.zk;
@@ -187,6 +214,7 @@
       css += S + "{" + ortak(z, r.a[0], r.d[0], r.d[1], r.i[0]) + "--sahne:" + sahneYap(r) + ";--afis-bg:var(--sahne);--afis-bg-masaustu:var(--sahne);--gece:" + r.n[0] + "!important;--gece-2:rgba(255,255,255,.1);--gece-yazi:" + r.n[1] + "!important;--gece-cizgi:color-mix(in srgb," + r.i[1] + " 30%," + r.n[0] + ");--menu-dolgu:" + r.m[0] + ";--menu-simge:" + r.m[1] + ";--menu-cizgi:" + r.i[1] + ";--hb-lacivert:" + r.n[0] +
         ";--desen:" + svgUrl(r.p[0], r.p[1], r.p[2], r.a[0], 1) + ";--desen-guc:.07;--desen-isik:color-mix(in srgb," + r.c[1] + " 30%,transparent);--desen-isik-2:color-mix(in srgb," + r.c[0] + " 16%,transparent)}\n" +
         K + "{" + ortak(k, r.a[1], r.d[2], r.d[3], r.i[1]) + "--desen:" + svgUrl(r.p[0], r.p[1], r.p[2], r.a[1], 1) + ";--desen-guc:.075;--desen-isik:color-mix(in srgb," + r.c[1] + " 13%,transparent);--desen-isik-2:color-mix(in srgb," + r.c[0] + " 38%,transparent)}\n";
+      if (r.bg) css += S + "{--arka:" + arkaYap(r.bg[0]) + "}\n" + K + "{--arka:" + arkaYap(r.bg[1]) + "}\n";
       return css;
   }
   (function () {
@@ -196,6 +224,14 @@
     css += "html[data-renk] body{background:var(--zemin)!important}" +
       "html[data-renk] body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90vmax 60vmax at 105% -8%,var(--desen-isik),transparent 62%),radial-gradient(80vmax 60vmax at -12% 34%,var(--desen-isik-2),transparent 64%)}" +
       "html[data-renk] body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--desen);opacity:var(--desen-guc)}";
+    var bg = RENKLER.filter(function (r) { return r.bg; });
+    if (bg.length) {
+      var sec = function (son) { return bg.map(function (r) { return 'html[data-renk="' + r.id + '"] body' + son; }).join(","); };
+      /* Katman ekranın en büyük yüksekliğinde sabit durur (adres çubuğu açılıp kapanınca oynamaz) ve kendi katmanında çizilir: kaydırırken yeniden boyanmaz. */
+      css += sec("::before") + "{background:var(--arka);bottom:auto;height:100vh;height:100lvh;will-change:transform}" + sec("::after") + "{background:" + tanecik() + ";opacity:1;bottom:auto;height:100vh;height:100lvh;will-change:transform}";
+      /* telefondaki üst çubuk sayfanın arka planıyla aynı ışığı taşır: altında renk basamağı görünmez */
+      css += "@media (max-width:820px){" + bg.map(function (r) { return 'html[data-renk="' + r.id + '"] body header.mobil-ust.cam'; }).join(",") + "{background-color:var(--zemin)!important;background-image:var(--arka)!important;background-size:100vw 100vh!important;background-size:100vw 100lvh!important;background-position:0 0!important;background-repeat:no-repeat!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}}";
+    }
     stil(css);
   })();
   function renkOku() { var r = oku("kc-renk") || ""; return RENKLER.some(function (x) { return x.id === r; }) ? r : ""; }

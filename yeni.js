@@ -42,9 +42,9 @@
       '<button type="button" data-git="takvim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Takvim</span></button>' +
       '<button type="button" data-yol="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6h9L18 17M8 11l1-4h6l1 4"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg><span>Yol arkadaşı</span></button>' +
       '<button type="button" data-git="araclar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span>Araçlar</span></button>' +
-      '<button type="button" data-href="/yunusemredemir051-create/kampuscep/onizleme-99/haberler/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg><span>Haberler</span></button>' +
-      '<button type="button" data-href="/yunusemredemir051-create/kampuscep/onizleme-99/rehber/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg><span>Öğrenci Rehberi</span></button>' +
-      '<button type="button" data-href="/yunusemredemir051-create/kampuscep/onizleme-99/magaza.html" class="kc-sheet-sp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></svg><span>Sponsorlarımız</span></button>' +
+      '<button type="button" data-href="/yunusemredemir051-create/kampuscep/onizleme-100/haberler/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg><span>Haberler</span></button>' +
+      '<button type="button" data-href="/yunusemredemir051-create/kampuscep/onizleme-100/rehber/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg><span>Öğrenci Rehberi</span></button>' +
+      '<button type="button" data-href="/yunusemredemir051-create/kampuscep/onizleme-100/magaza.html" class="kc-sheet-sp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></svg><span>Sponsorlarımız</span></button>' +
       '</div></div>';
     document.body.appendChild(perde);
     function ac() { perde.hidden = false; requestAnimationFrame(function () { perde.classList.add("acik"); }); }
@@ -55,7 +55,7 @@
       var b = e.target.closest("button"); if (!b) return;
       kapat();
       if (b.dataset.href) location.href = b.dataset.href;
-      else if (b.dataset.yol) location.href = "/yunusemredemir051-create/kampuscep/onizleme-99/yol-arkadasi/";
+      else if (b.dataset.yol) location.href = "/yunusemredemir051-create/kampuscep/onizleme-100/yol-arkadasi/";
       else if (window.sayfaAc) sayfaAc(b.dataset.git);
       else location.href = "/#" + b.dataset.git;
     });
