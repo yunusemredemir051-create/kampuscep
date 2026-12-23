@@ -51,54 +51,150 @@
   if (!HERKESE_ACIK && !onizleme) return;
   kok.classList.add("tema-var");
 
-  /* ---------- Renk temaları (takımlar) ----------
-     Açık/Koyu moddan bağımsızdır; yalnızca vurgu rengini, açılış afişini ve arka plan ışımasını değiştirir.
-     Tercih localStorage "kc-renk": "" (klasik mavi) | turk | gs | fb | bjk | ts | amed | erzincan | elazig | antep
-     a = açık modda vurgu, k = koyu modda vurgu, t = açık vurgu zemini (rgb), h = afiş gradyanı, g1/g2 = ışıma rgb */
+  /* ---------- Renk temaları ----------
+     Her tema kendi paletini ve atmosferini taşır; açık/koyu moddan bağımsızdır. Tercih localStorage "kc-renk" ("" = Klasik).
+       c  : seçim kartı renkleri (takımın gerçek renkleri)
+       a  : [açık mod vurgu yazısı/simgesi, koyu mod vurgu]
+       d  : [açık mod dolu düğme, üstündeki yazı, koyu mod dolu düğme, üstündeki yazı]
+       i  : ikinci renk [açık, koyu]: alt menü çizgisi, gece düğmesi, başlık çizgileri
+       m  : alt menüdeki Menü düğmesi [zemin, simge]
+       z  : açık mod [zemin, kart, gömük, kenar, yazı, soluk] · zk: koyu mod aynı sıra
+       n  : alt menü [zemin, yazı]
+       h  : karşılama alanının taban geçişi · s: üstündeki çizim (400x260 SVG, sağa yaslı) · p: sayfa deseni [en, boy, SVG] (R = renk) */
+  function cok(n, f) { var o = ""; for (var i = 0; i < n; i++) o += f(i); return o; }
+  function yol(d, f, o) { return '<path d="' + d + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : "") + "/>"; }
+  function cizgi(d, r, k, o) { return '<path d="' + d + '" fill="none" stroke="' + r + '" stroke-width="' + k + '"' + (o ? ' opacity="' + o + '"' : "") + "/>"; }
+  function daire(x, y, r, f, o) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : "") + "/>"; }
+  function kutu(x, y, w, h, f, o) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : "") + "/>"; }
   var RENKLER = [
-    { id: "zumrut", m: "#0b6b4b", ad: "Zümrüt", c: ["#0e9f6e", "#0b6b4b"], a: "#0e9f6e", k: "#34d399", t: "221,243,232", h: "linear-gradient(120deg,#0e9f6e,#0b6b4b)", g1: "14,159,110", g2: "11,107,75" },
-    { id: "gunbatimi", m: "#e5484d", ad: "Gün Batımı", c: ["#ff7a45", "#e5484d"], a: "#ee5a2c", k: "#ff9566", t: "255,229,216", h: "linear-gradient(120deg,#ff7a45,#e5484d)", g1: "255,122,69", g2: "229,72,77" },
-    { id: "okyanus", m: "#3b82f6", ad: "Okyanus", c: ["#22d3ee", "#3b82f6"], a: "#1d8fd6", k: "#22d3ee", t: "216,240,252", h: "linear-gradient(120deg,#22d3ee,#3b82f6)", g1: "34,211,238", g2: "59,130,246" },
-    { id: "lavanta", m: "#6d4ae0", ad: "Lavanta", c: ["#8b5cf6", "#6d4ae0"], a: "#8b5cf6", k: "#b197fc", t: "235,227,255", h: "linear-gradient(120deg,#8b5cf6,#6d4ae0)", g1: "139,92,246", g2: "109,74,224" },
-    { id: "turk", m: "#ff8a93",     ad: "Türk",         c: ["#e30a17", "#ffffff"], a: "#d4081a", k: "#ff5a66", t: "255,222,225", h: "linear-gradient(120deg,#e30a17,#b8000f)", g1: "227,10,23", g2: "255,120,120" },
-    { id: "",         ad: "Klasik",       c: ["#3b5bfd", "#8d5cf6"], a: "#3b5bfd", k: "#6b84ff", t: "230,235,255", h: "linear-gradient(120deg,#3a63fd,#8d5cf6)", g1: "90,110,255", g2: "255,138,61" },
-    { id: "gs", m: "#fdb912",       ad: "Galatasaray",  c: ["#a90432", "#fdb912"], a: "#a90432", k: "#ff5c7d", t: "255,226,232", h: "linear-gradient(120deg,#a90432,#d9182f 55%,#fdb912)", g1: "169,4,50", g2: "253,185,18" },
-    { id: "fb", m: "#ffd800",       ad: "Fenerbahçe",   c: ["#12296b", "#ffd800"], a: "#163a93", k: "#ffd800", t: "224,232,255", h: "linear-gradient(120deg,#0c1d55,#1d3fa6 60%,#ffd800)", g1: "29,63,166", g2: "255,216,0" },
-    { id: "bjk", m: "#8a8d93",      ad: "Beşiktaş",     c: ["#111111", "#ffffff"], a: "#1b1b1b", k: "#b9bcc4", t: "232,232,234", h: "linear-gradient(120deg,#0b0b0b,#3b3b3d)", g1: "70,70,75", g2: "150,150,155" },
-    { id: "ts", m: "#1294de",       ad: "Trabzonspor",  c: ["#7d0f35", "#1294de"], a: "#7d0f35", k: "#ff6f9b", t: "255,226,236", h: "linear-gradient(120deg,#7d0f35,#a02a63 55%,#1294de)", g1: "125,15,53", g2: "18,148,222" },
-    { id: "amed", m: "#0f8a3c",     ad: "Amedspor",     c: ["#d3202b", "#0f8a3c"], a: "#c91b27", k: "#ff6a73", t: "255,228,229", h: "linear-gradient(120deg,#c91b27,#e2a817 52%,#0f8a3c)", g1: "201,27,39", g2: "15,138,60" },
-    { id: "erzincan", m: "#7a0f13", ad: "Erzincanspor", c: ["#d71920", "#141414"], a: "#d71920", k: "#ff5d63", t: "255,225,226", h: "linear-gradient(120deg,#151515,#7a0f13 55%,#d71920)", g1: "215,25,32", g2: "40,40,40" },
-    { id: "elazig", m: "#c25a6f",   ad: "Elazığspor",   c: ["#7a1426", "#ffffff"], a: "#7a1426", k: "#e5718a", t: "250,226,231", h: "linear-gradient(120deg,#5e0f1d,#8f1b33 65%,#c25a6f)", g1: "122,20,38", g2: "200,100,120" },
-    { id: "antep", m: "#8c0010",    ad: "Gaziantep FK", c: ["#e1001a", "#111111"], a: "#d4001a", k: "#ff5565", t: "255,225,228", h: "linear-gradient(120deg,#e1001a,#8c0010 60%,#111111)", g1: "225,0,26", g2: "30,30,30" },
-    { id: "bursa", m: "#c9a227", ad: "Bursaspor", c: ["#0a7a3a", "#ffffff"], a: "#0a7a3a", k: "#3ddc84", t: "221,243,230", h: "linear-gradient(120deg,#075d2c,#0a7a3a 60%,#e8efe9)", g1: "10,122,58", g2: "180,200,185" },
-    { id: "malatya", m: "#111111", ad: "Yeni Malatyaspor", c: ["#f5c400", "#111111"], a: "#a87f00", k: "#ffd21f", t: "255,243,196", h: "linear-gradient(120deg,#111111,#3a3000 55%,#f5c400)", g1: "245,196,0", g2: "40,40,40" },
-    { id: "erzurum", m: "#0d2f9c", ad: "Erzurumspor", c: ["#1b4fd8", "#ffffff"], a: "#1b4fd8", k: "#6f9bff", t: "222,232,255", h: "linear-gradient(120deg,#0d2f9c,#1b4fd8 60%,#7fb0ff)", g1: "27,79,216", g2: "170,205,255" },
-    { id: "urfa", m: "#0b6b32", ad: "Şanlıurfaspor", c: ["#0b7a3b", "#f2c400"], a: "#0b7a3b", k: "#3ddc84", t: "221,243,230", h: "linear-gradient(120deg,#075d2c,#0b7a3b 55%,#f2c400)", g1: "11,122,59", g2: "242,196,0" },
-    { id: "aydin", m: "#e3a91f", ad: "Aydınspor", c: ["#111111", "#e3a91f"], a: "#1b1b1b", k: "#f0b92a", t: "255,240,200", h: "linear-gradient(120deg,#0b0b0b,#2b2410 55%,#e3a91f)", g1: "227,169,31", g2: "40,40,40" },
-    { id: "afyon", m: "#5b2aa8", ad: "Afyonspor", c: ["#6a2fc0", "#ffffff"], a: "#6a2fc0", k: "#b38cff", t: "236,226,255", h: "linear-gradient(120deg,#4a1f8f,#6a2fc0 60%,#b38cff)", g1: "106,47,192", g2: "179,140,255" }
+    { id: "", ad: "Klasik", c: ["#3a65fc", "#8450fb"], a: ["#3454ea", "#8ba3ff"] },
+    { id: "zumrut", ad: "Zümrüt", c: ["#0c8f73", "#7ff0d0"], a: ["#04705c", "#5ff0cb"], d: ["#067a63", "#fff", "#12b893", "#02241c"], i: ["#0a8f86", "#7ff0d0"], m: ["#5ff0cb", "#03362b"],
+      z: ["#dff3ee", "#fbfffd", "#e9f6f2", "#c5e4db", "#04241d", "#46675f"], zk: ["#021613", "#06231e", "#0b312a", "#12453b", "#ecfffa", "#8fbdb1"], n: ["#03241e", "#8fc7b9"],
+      h: "linear-gradient(115deg,#03231d 20%,#066351 70%,#12a585)",
+      s: yol("M230 0h170v90L330 60z", "#35d6b0", ".45") + yol("M230 0l100 60-60 70z", "#0fae8b", ".55") + yol("M330 60l70 30v90l-60-30z", "#8ff5da", ".4") + yol("M330 60l10 90-70-20z", "#17c39d", ".5") + yol("M270 130l70 20-40 110h-70z", "#0b8e72", ".6") + yol("M340 150l60 30v80H300z", "#4ee3c0", ".4") + yol("M230 0l40 130-40 130-40-120z", "#077a62", ".5"),
+      p: [120, 104, cizgi("M0 52L30 0h60l30 52-30 52H30zM30 0l30 52L90 0M30 104l30-52 30 52M0 52h120", "R", 1.2)] },
+    { id: "gunbatimi", ad: "Gün Batımı", c: ["#ff8a3c", "#c2307a"], a: ["#b83a12", "#ffa877"], d: ["#c8430f", "#fff", "#ff8546", "#2c0b12"], i: ["#b3256e", "#ff86b4"], m: ["#e0417f", "#fff"],
+      z: ["#ffe9dc", "#fffaf6", "#fff0e6", "#f7d3bf", "#35100f", "#83534a"], zk: ["#1a0a16", "#291224", "#381a30", "#522744", "#fff2ea", "#d3a4a7"], n: ["#2a0d24", "#d9a0ac"],
+      h: "linear-gradient(180deg,#5a1a5e 0,#c2307a 38%,#ff6a3d 72%,#ffb347)",
+      s: daire(300, 150, 62, "#ffe2a0", ".95") + daire(300, 150, 92, "#ffd27a", ".3") + yol("M120 190q70-40 140-14t140-20v104H120z", "#8c2160", ".75") + yol("M60 218q90-34 180-8t160-16v66H60z", "#4a1248", ".95") + cok(3, function (i) { return kutu(262 + i * 6, 184 + i * 12, 76 - i * 12, 3, "#ffe2a0", ".5"); }),
+      p: [220, 60, cizgi("M0 30q55-30 110 0t110 0M0 52q55-30 110 0t110 0", "R", 1.4)] },
+    { id: "okyanus", ad: "Okyanus", c: ["#0891b2", "#0b3a66"], a: ["#0b6a8c", "#6fdcff"], d: ["#0a6f92", "#fff", "#20b5dd", "#03202e"], i: ["#0b8b96", "#5eead4"], m: ["#4fe0d8", "#04303c"],
+      z: ["#dcf0f9", "#fafeff", "#e8f5fb", "#bfe0ef", "#052436", "#48687a"], zk: ["#02121d", "#06202f", "#0b2d41", "#13425c", "#eaf9ff", "#8cb6ca"], n: ["#03202f", "#86bad0"],
+      h: "linear-gradient(180deg,#062b4a,#0a6f92 60%,#18a8c4)",
+      s: yol("M0 120q50-26 100 0t100 0 100 0 100 0v140H0z", "#0f8fb4", ".55") + yol("M0 156q50-26 100 0t100 0 100 0 100 0v104H0z", "#2cc3d9", ".5") + yol("M0 196q50-22 100 0t100 0 100 0 100 0v64H0z", "#8ff0ea", ".5") + yol("M0 228q50-18 100 0t100 0 100 0 100 0v32H0z", "#e6fffb", ".55") + daire(330, 50, 8, "#fff", ".25") + daire(352, 80, 5, "#fff", ".25") + daire(310, 86, 4, "#fff", ".25"),
+      p: [120, 48, cizgi("M0 14q15-14 30 0t30 0 30 0 30 0M0 38q15-14 30 0t30 0 30 0 30 0", "R", 1.6)] },
+    { id: "lavanta", ad: "Lavanta", c: ["#a78bfa", "#f0b6dc"], a: ["#6845c9", "#cbb8ff"], d: ["#7a56dc", "#fff", "#b79dff", "#22123f"], i: ["#b0469a", "#ffb3e2"], m: ["#ffc6ea", "#5a2b8a"],
+      z: ["#f0eafc", "#fefcff", "#f6f1fe", "#dccff4", "#251642", "#6a5a8a"], zk: ["#120c21", "#1e1535", "#2a1f48", "#3e2f66", "#f8f3ff", "#b7a6d6"], n: ["#22163c", "#b8a5da"],
+      h: "linear-gradient(160deg,#4a2f8f,#8c6be6 60%,#e3a9dd)",
+      s: daire(316, 62, 34, "#fff1fb", ".75") + cok(9, function (i) { var x = 150 + i * 32; return cizgi("M" + x + " 260q" + (8 - i * 2) + "-60 " + (14 - i * 3) + "-104", "#5c3fb0", 2.5, ".8") + cok(5, function (j) { return daire(x + 13 - i * 2.6 - j * .5, 160 + j * 11, 5.4, j % 2 ? "#d9c6ff" : "#ffd3f3", ".9"); }); }),
+      p: [90, 90, daire(18, 20, 3, "R") + daire(18, 30, 3, "R") + daire(18, 40, 3, "R") + cizgi("M18 43v18", "R", 1.4) + daire(63, 60, 3, "R") + daire(63, 70, 3, "R") + cizgi("M63 73v14", "R", 1.4)] },
+    { id: "turk", ad: "Türk", c: ["#e30a17", "#ffffff"], a: ["#c10814", "#ff8b92"], d: ["#d00a17", "#fff", "#e5202c", "#fff"], i: ["#d00a17", "#ffffff"], m: ["#ffffff", "#d00a17"],
+      z: ["#fbe9ea", "#ffffff", "#fdf2f2", "#f2cccf", "#2a0608", "#7a4d50"], zk: ["#160304", "#260709", "#350c0f", "#551519", "#fff5f5", "#d5a3a5"], n: ["#a30610", "#ffc9cc"],
+      h: "linear-gradient(115deg,#8f000b,#e30a17 70%)",
+      s: yol("M0 60q100-40 200 0t200 0v24q-100 40-200 0T0 84z", "#fff", ".06") + yol("M0 180q100-40 200 0t200 0v24q-100 40-200 0T0 204z", "#000", ".09") + '<g fill="#fff" opacity=".92"><path d="M268 46a62 62 0 1 0 0 124 50 50 0 1 1 0-124z" transform="translate(30 6)"/><path d="M342 86l7 21h22l-18 13 7 22-18-13-18 13 7-22-18-13h22z"/></g>',
+      p: [110, 110, '<g fill="R"><path d="M34 22a15 15 0 1 0 0 30 12 12 0 1 1 0-30z"/><path d="M44 31l2 5h5l-4 3 1 5-4-3-4 3 1-5-4-3h5z"/></g>'] },
+    { id: "gs", v: "#ffe3a6", ad: "Galatasaray", c: ["#a90432", "#fdb912"], a: ["#a00230", "#ffc53d"], d: ["#a90432", "#fff", "#c00b3c", "#fff"], i: ["#d98a00", "#fdb912"], m: ["#fdb912", "#7a0022"],
+      z: ["#fff3d9", "#fffdf7", "#fff8e8", "#f3dcaa", "#33040f", "#7a5548"], zk: ["#190308", "#2a0710", "#3a0c18", "#5c1526", "#fff6e6", "#d8a99e"], n: ["#5c0019", "#f3b9a5"],
+      h: "linear-gradient(105deg,#5c0019,#a90432 62%)",
+      s: yol("M250 0h150v260H170z", "#e2571b") + yol("M290 0h110v260H210z", "#f58a12") + yol("M330 0h70v260H250z", "#fdb912"),
+      p: [80, 80, yol("M0 80L80 0h-26L0 54z", "R", ".8") + yol("M80 80V54L54 80z", "R", ".8")] },
+    { id: "fb", v: "#ffeb85", ad: "Fenerbahçe", c: ["#0f2a6b", "#ffe000"], a: ["#0f2f7f", "#ffe11a"], d: ["#12337f", "#ffe000", "#ffdf0f", "#0a1c4d"], i: ["#c79a00", "#ffe000"], m: ["#ffe000", "#0c2360"],
+      z: ["#fff8cf", "#fffef6", "#fffae0", "#eadf9c", "#081a47", "#56608a"], zk: ["#040d29", "#0a1a45", "#10245c", "#1d3a86", "#fdfbe8", "#a9b6dd"], n: ["#0a1f55", "#b9c6ef"],
+      h: "linear-gradient(90deg,#0a1f55,#0f2a6b)",
+      s: cok(5, function (i) { return kutu(196 + i * 46, 0, 23, 260, "#ffe000", String(.55 + i * .11)); }),
+      p: [56, 40, kutu(0, 0, 14, 40, "R", ".55")] },
+    { id: "bjk", ad: "Beşiktaş", c: ["#111111", "#ffffff"], a: ["#111111", "#ffffff"], d: ["#141414", "#fff", "#f4f4f4", "#0b0b0b"], i: ["#111111", "#ffffff"], m: ["#ffffff", "#111111"],
+      z: ["#ececec", "#ffffff", "#f5f5f5", "#d2d2d2", "#0b0b0b", "#5c5c5c"], zk: ["#050505", "#141414", "#1f1f1f", "#343434", "#ffffff", "#a9a9a9"], n: ["#0a0a0a", "#a6a6a6"],
+      h: "linear-gradient(90deg,#0a0a0a,#1a1a1a)",
+      s: cok(4, function (i) { return kutu(200 + i * 56, 0, 28, 260, "#f5f5f5", String(.5 + i * .14)); }),
+      p: [44, 40, kutu(0, 0, 22, 40, "R", ".45")] },
+    { id: "ts", ad: "Trabzonspor", c: ["#7d0f35", "#2fa8e6"], a: ["#7d0f35", "#7cc8f5"], d: ["#7d0f35", "#fff", "#9c1846", "#fff"], i: ["#0f7fbe", "#57b8ef"], m: ["#38aeea", "#4a0720"],
+      z: ["#dff0fa", "#fbfdff", "#ebf6fc", "#bcdcee", "#2b0514", "#5f5468"], zk: ["#12040c", "#1f0a18", "#2c1024", "#4a1c38", "#f2faff", "#b9a4b8"], n: ["#4a0720", "#a9cbe4"],
+      h: "linear-gradient(90deg,#4a0720,#7d0f35)",
+      s: kutu(190, 0, 70, 260, "#2fa8e6", ".85") + kutu(330, 0, 70, 260, "#2fa8e6", ".95") + yol("M0 214q50-24 100 0t100 0 100 0 100 0v46H0z", "#0b3f66", ".55") + yol("M0 236q50-18 100 0t100 0 100 0 100 0v24H0z", "#d6f0ff", ".5"),
+      p: [150, 40, kutu(0, 0, 38, 40, "R", ".5") + kutu(75, 0, 6, 40, "R", ".5")] },
+    { id: "amed", ad: "Amedspor", c: ["#0f8a3c", "#d3202b"], a: ["#0a6b2d", "#6ee08f"], d: ["#0c7a35", "#fff", "#18a04a", "#04180b"], i: ["#c91b27", "#ff6b73"], m: ["#d3202b", "#fff"],
+      z: ["#eef3e4", "#fffffb", "#f5f8ee", "#d5dec4", "#0f1f12", "#58685a"], zk: ["#0a0d09", "#151a13", "#1f261c", "#334030", "#f6faf2", "#a9b6a5"], n: ["#10180f", "#a7b7a2"],
+      h: "linear-gradient(100deg,#0b1a0e,#0c5a28 55%,#0f8a3c)",
+      s: yol("M230 0h60l-70 260h-60z", "#fff", ".9") + yol("M290 0h110v260H220z", "#d3202b") + yol("M0 260v-44h18v-14h16v14h16v-14h16v14h16v-14h16v14h26v-34h12v-14h14v14h14v-14h14v14h14v-14h14v14h12v34h26v-14h16v14h16v-14h16v14h16v-14h16v14h26v-34h12v-14h14v14h14v-14h14v14h14v92z", "#0b0f0a", ".78"),
+      p: [96, 56, yol("M0 56V34h12v-9h10v9h10v-9h10v9h10v-9h10v9h10v-9h10v9h14v22z", "R", ".55")] },
+    { id: "erzincan", ad: "Erzincanspor", c: ["#111111", "#d71920"], a: ["#b30f16", "#ff6b70"], d: ["#161616", "#fff", "#e2262d", "#fff"], i: ["#d71920", "#ff4b52"], m: ["#d71920", "#fff"],
+      z: ["#eceae8", "#ffffff", "#f5f3f2", "#d6d0ce", "#120707", "#635856"], zk: ["#080606", "#151010", "#211818", "#3b2727", "#fff6f5", "#b8a3a1"], n: ["#0d0909", "#bba5a3"],
+      h: "linear-gradient(180deg,#0d0909,#1d1010)",
+      s: cok(5, function (i) { return yol("M" + (150 + i * 14) + " " + (18 + i * 52) + "L400 " + (-22 + i * 52) + "v26L" + (156 + i * 14) + " " + (44 + i * 52) + "z", "#d71920", String(.6 + i * .09)); }),
+      p: [40, 48, kutu(0, 0, 40, 14, "R", ".5")] },
+    { id: "elazig", ad: "Elazığspor", c: ["#7a1426", "#ffffff"], a: ["#7a1426", "#f3a3b3"], d: ["#7a1426", "#fff", "#98203a", "#fff"], i: ["#9c4356", "#f7e9ec"], m: ["#fff8f4", "#7a1426"],
+      z: ["#f5ebe6", "#fffdfb", "#f9f2ee", "#e3d0c9", "#260a10", "#75575a"], zk: ["#13060a", "#210c12", "#2e131b", "#4b212d", "#fdf4f1", "#c5a6a8"], n: ["#4d0c18", "#e0bfc2"],
+      h: "linear-gradient(110deg,#3e0813,#7a1426 65%)",
+      s: yol("M176 260L330 0h46L222 260z", "#fff", ".92") + yol("M240 260L394 0h6v14L256 260z", "#fff", ".45") + yol("M0 260v-24l40-8 26-26 30 4 20-20 34 8 22 22 40 10 30 34z", "#22040a", ".5"),
+      p: [70, 70, cizgi("M-10 80L80-10M-10 45L45-10M25 80L80 25", "R", 3, ".6")] },
+    { id: "antep", ad: "Gaziantep FK", c: ["#e1001a", "#111111"], a: ["#cf0018", "#ff7a86"], d: ["#d4001a", "#fff", "#e8112a", "#fff"], i: ["#1a1a1a", "#ffffff"], m: ["#111111", "#ff3347"],
+      z: ["#f6ecec", "#ffffff", "#faf4f4", "#e7cfd1", "#1c0306", "#6f5557"], zk: ["#120204", "#200608", "#2f0a0e", "#520f17", "#fff3f3", "#cfa0a4"], n: ["#7c000f", "#f0b3b8"],
+      h: "linear-gradient(100deg,#8c0010,#e1001a 65%)",
+      s: yol("M250 0h150v260H330z", "#0d0d0d") + cok(3, function (i) { return yol("M" + (176 + i * 44) + " 40q34 70 10 180q46-90 26-190z", "#0d0d0d", ".85"); }) + cok(2, function (i) { return yol("M" + (322 + i * 40) + " 40q28 70 6 170q40-84 22-180z", "#ff2b41", ".9"); }),
+      p: [90, 80, yol("M14 8q14 28 4 64q20-34 12-70zM38 8q14 28 4 64q20-34 12-70zM62 8q14 28 4 64q20-34 12-70z", "R", ".5")] },
+    { id: "bursa", ad: "Bursaspor", c: ["#0a7a3a", "#ffffff"], a: ["#0a6e35", "#7be3a0"], d: ["#0a7a3a", "#fff", "#17994f", "#fff"], i: ["#0a7a3a", "#ffffff"], m: ["#ffffff", "#0a7a3a"],
+      z: ["#eaf4ea", "#ffffff", "#f3f9f3", "#cbe2cc", "#062611", "#4f6b56"], zk: ["#041008", "#0a1d10", "#102a18", "#1c4227", "#f4fff6", "#9cbfa6"], n: ["#04582a", "#b4dcc1"],
+      h: "linear-gradient(110deg,#04471f,#0a7a3a 70%)",
+      s: cok(5, function (r) { return cok(6, function (k) { return yol("M" + (170 + k * 46 - (r % 2) * 23) + " " + (r * 52 - 4) + "a23 26 0 0 0 46 0v-26h-46z", r % 2 ? "#fff" : "#12a350", r % 2 ? ".85" : ".9"); }); }),
+      p: [48, 48, cizgi("M0 0a24 24 0 0 0 48 0M-24 24a24 24 0 0 0 48 0a24 24 0 0 0 48 0", "R", 2)] },
+    { id: "malatya", v: "#ffe493", ad: "Yeni Malatyaspor", c: ["#f5c400", "#111111"], a: ["#7d5a00", "#ffd21f"], d: ["#151515", "#ffd21f", "#f5c400", "#141000"], i: ["#e08a00", "#ff9f2e"], m: ["#f5c400", "#141414"],
+      z: ["#fdf0c4", "#fffef8", "#fff7dc", "#ead798", "#1b1500", "#6d6036"], zk: ["#0d0b02", "#1a1607", "#26200c", "#443814", "#fffbe8", "#c4b583"], n: ["#141205", "#cdbd84"],
+      h: "linear-gradient(110deg,#0f0e08,#2b2406 60%,#6b5200)",
+      s: '<g transform="translate(320 128)">' + cok(12, function (i) { return '<path d="M-13-250L0-70l13-180z" fill="#f5c400" opacity=".6" transform="rotate(' + i * 30 + ')"/>'; }) + "</g>" + daire(320, 128, 60, "#ff9f2e") + cizgi("M320 68q-26 60 0 120", "#c96a00", 3, ".7") + yol("M320 70q26-34 58-26q-14 32-58 26z", "#5f8f1f"),
+      p: [84, 84, daire(42, 42, 13, "R", ".6") + cok(8, function (i) { return '<path d="M40 22l2-14 2 14z" fill="R" transform="rotate(' + i * 45 + ' 42 42)"/>'; })] },
+    { id: "erzurum", ad: "Erzurumspor", c: ["#1b4fd8", "#ffffff"], a: ["#1a45bd", "#9dc0ff"], d: ["#1b4fd8", "#fff", "#2f66f0", "#fff"], i: ["#3b8ee0", "#ffffff"], m: ["#ffffff", "#1b4fd8"],
+      z: ["#e6effb", "#ffffff", "#f1f6fd", "#c6d8f2", "#071a45", "#4d608a"], zk: ["#040b1c", "#0a1530", "#101f45", "#1d3468", "#f4f8ff", "#9db3dc"], n: ["#0c2c80", "#b4caf6"],
+      h: "linear-gradient(180deg,#0c2c80,#1b4fd8 70%,#6fa3ff)",
+      s: yol("M100 260L220 96l46 58 52-92 82 118v80z", "#dbe9ff", ".55") + yol("M60 260l116-98 60 52 66-86 98 104v28z", "#fff", ".95") + yol("M176 162l-28 24 18-2 10 14 14-16 16 6zM302 128l-26 34 20-4 10 16 14-20 18 4z", "#a9c8ff") + cok(9, function (i) { return daire(180 + (i * 67) % 210, 16 + (i * 41) % 84, 2.6, "#fff", ".9"); }),
+      p: [120, 60, cizgi("M0 60L28 24l16 18 24-34 24 34 12-14 16 20", "R", 1.8)] },
+    { id: "urfa", v: "#f3ec9a", ad: "Şanlıurfaspor", c: ["#1c8a3c", "#f7d000"], a: ["#4c6b00", "#f7d92b"], d: ["#2c7a16", "#fff", "#f2cb00", "#1a2400"], i: ["#d9a900", "#f7d000"], m: ["#f7d000", "#235c10"],
+      z: ["#f7f4d2", "#fffff6", "#fbf9e2", "#dfdba0", "#182206", "#626a3c"], zk: ["#0b0f03", "#171d08", "#222a0d", "#3c4a17", "#fbfde8", "#b9c08b"], n: ["#1f4a0d", "#d3dc96"],
+      h: "linear-gradient(110deg,#1b430b,#2f8a1c 60%,#8bb312)",
+      s: daire(330, 74, 46, "#f7d000", ".95") + cok(3, function (i) { var x = 206 + i * 66, y = 104 + (i % 2) * 22; return yol("M" + x + " " + y + "h56v22h-18v134h-20V" + (y + 22) + "h-18z", i % 2 ? "#ffe45c" : "#f7d000", ".95") + cizgi("M" + (x + 24) + " " + (y + 60) + "h8M" + (x + 24) + " " + (y + 72) + "h8", "#4c6b00", 2.5, ".7"); }),
+      p: [90, 74, yol("M14 14h30v10h-10v40H24V24H14zM60 32h24v8h-8v28h-8V40h-8z", "R", ".5")] },
+    { id: "aydin", ad: "Aydınspor", c: ["#111111", "#e3a91f"], a: ["#6f4c00", "#f3c04a"], d: ["#2a2317", "#f6d07a", "#e3a91f", "#1b1204"], i: ["#a87400", "#ffffff"], m: ["#ffffff", "#8a5f00"],
+      z: ["#efe9dc", "#fffdf9", "#f6f2e9", "#dbcfb6", "#1d1609", "#6b604c"], zk: ["#0c0a07", "#191510", "#241f18", "#40372a", "#fdf8ee", "#bcb09a"], n: ["#1c1710", "#c5b79c"],
+      h: "linear-gradient(110deg,#14110b,#3a2c10)",
+      s: cok(4, function (r) { return cok(5, function (k) { var x = 196 + k * 52, y = 34 + r * 64; return '<path d="M' + x + " " + (y - 30) + "l24 30-24 30-24-30z" + '" fill="' + ((r + k) % 2 ? "#fff" : "#e3a91f") + '" opacity=".9"/><path d="M' + x + " " + (y - 14) + 'l11 14-11 14-11-14z" fill="#14110b"/>'; }); }),
+      p: [60, 72, cizgi("M30 6l22 30-22 30L8 36zM30 24l9 12-9 12-9-12z", "R", 2)] },
+    { id: "afyon", ad: "Afyonspor", c: ["#5b1f9e", "#ffffff"], a: ["#5b1f9e", "#d5b0ff"], d: ["#5b1f9e", "#fff", "#7a35c4", "#fff"], i: ["#c02b57", "#ffffff"], m: ["#ffffff", "#5b1f9e"],
+      z: ["#efedf1", "#ffffff", "#f7f5f8", "#d9d2df", "#1d0a33", "#645a70"], zk: ["#0f0618", "#1c0d2b", "#28153c", "#43265f", "#fbf7ff", "#b9a5cb"], n: ["#32095e", "#cfb6e6"],
+      h: "linear-gradient(110deg,#2a0650,#5b1f9e 70%)",
+      s: yol("M190 0h210v260H240q-40-70 10-130T190 0z", "#f6f2f8", ".95") + cizgi("M230 0q60 60 20 130t40 130M300 0q-20 70 40 120t20 140M400 40q-70 20-60 90t60 80", "#b69ccb", 2.5, ".75") + cizgi("M270 60q50 10 70 60M320 170q40-10 80 20", "#8d6bab", 1.5, ".7") + daire(346, 96, 26, "#c02b57") + daire(330, 110, 20, "#dc4470") + daire(362, 110, 20, "#dc4470") + daire(346, 108, 8, "#2a0650"),
+      p: [160, 140, cizgi("M0 30q50 10 60 60t100 30M40 0q10 40 60 50t60 40M0 110q30-10 50 30", "R", 1.4)] }
   ];
+  function svgUrl(w, h, ic, renk, en) {
+    return "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '">' + ic.replace(/"R"/g, '"' + renk + '"') + "</svg>") + "\")";
+  }
+  /* Yazının durduğu yanda (soldan sağa dillerde sol) taban rengine dönen bir perde var: çizim yazının okunmasını bozmaz. */
+  function sahneYap(r, ters) {
+    var genis = /^(gunbatimi|okyanus|erzurum|turk|lavanta)$/.test(r.id), t = (r.h.match(/#[0-9a-f]{6}/i) || ["#000000"])[0];
+    var ic = ters ? '<g transform="translate(400 0) scale(-1 1)">' + r.s + "</g>" : r.s;
+    return (genis ? "" : "linear-gradient(" + (ters ? 270 : 90) + "deg," + t + " 30%," + t + "00 66%),") + svgUrl(400, 260, ic, "") + " " + (ters ? "left" : "right") + " center/" + (genis ? "cover" : "auto 100%") + " no-repeat," + r.h;
+  }
   (function () {
     var css = "";
     RENKLER.forEach(function (r) {
       if (!r.id) return;
-      var S = 'html[data-renk="' + r.id + '"]';
-      var isik = { bjk: "#5b5f6a", aydin: "#8a6410", malatya: "#8a6900" }[r.id] || r.a;
-      css += S + "{--sahne-renk:" + isik + ";--sahne-renk-2:color-mix(in srgb," + isik + " 80%,#fff);--mavi:" + r.a + ";--mor:" + r.a + ";--mor-acik:rgb(" + r.t + ");--mavi-acik:rgb(" + r.t + ");--afis-bg:" + r.h + ";--afis-bg-masaustu:" + r.h + ";--afis-golge:0 18px 40px -20px " + r.a + "}" +
-        S + " .isik{background:radial-gradient(520px 380px at 90% 0%,rgba(" + r.g2 + ",.16),transparent 70%),radial-gradient(600px 460px at -5% 25%,rgba(" + r.g1 + ",.17),transparent 70%),var(--zemin)}" +
-        S + '[data-tema="koyu"]{--mavi:' + r.k + ";--mor:" + r.k + ";--mor-acik:color-mix(in srgb," + r.k + " 18%,#0c1224);--mavi-acik:color-mix(in srgb," + r.k + " 18%,#0c1224)!important}" +
-        S + '[data-tema="koyu"] .isik{background:radial-gradient(520px 380px at 90% 0%,rgba(' + r.g2 + ',.13),transparent 70%),radial-gradient(600px 460px at -5% 25%,rgba(' + r.g1 + ',.2),transparent 70%),var(--zemin)}' +
-        S + "{--dolgu:" + ({ zumrut: "#0b7f58", gunbatimi: "#cf4419", okyanus: "#1573ad", lavanta: "#7446ea", bjk: "#3a3d46", aydin: "#8a6410", malatya: "#8a6900", fb: "#1f4fd0", elazig: "#9c1f38", ts: "#a3174a" }[r.id] || r.a) + "}" + S + '[data-tema="koyu"] .btn.ana,' + S + '[data-tema="koyu"] .filtre button.aktif{color:#fff}\n';
+      var S = 'html[data-renk="' + r.id + '"]', K = S + '[data-tema="koyu"]', z = r.z, k = r.zk;
+      var ortak = function (z, a, d, dy, i) {
+        return "--zemin:" + z[0] + "!important;--kart:" + z[1] + ";--kart-2:" + z[2] + ";--cam-guclu:" + z[2] + ";--cam-kenar:" + z[3] + ";--cizgi:" + z[3] + ";--yazi:" + z[4] + ";--soluk:" + z[5] +
+          ";--mavi:" + a + ";--mor:" + a + ";--mavi-acik:color-mix(in srgb," + a + " 14%," + z[1] + ")!important;--mor-acik:color-mix(in srgb," + a + " 14%," + z[1] + ");--dolgu:" + d + ";--vurgu-yazi:" + dy +
+          ";--ikincil:" + i + ";--ikincil-acik:color-mix(in srgb," + i + " 16%," + z[1] + ");--hb-zemin:" + z[1] + ";--hb-zemin-2:" + z[2] + ";--hb-cizgi:" + z[3] + ";--hb-vurgu:" + a + ";--hb-baglanti:" + a + ";--hb-lacivert-yazi:" + a + ";";
+      };
+      css += '[dir="rtl"]' + S + "{--sahne:" + sahneYap(r, 1) + "!important}\n";
+      if (r.v) css += S + ':not([data-tema="koyu"]){--mavi-acik:' + r.v + "!important;--mor-acik:" + r.v + "!important;--ikincil-acik:" + r.v + "!important}\n";
+      css += S + "{" + ortak(z, r.a[0], r.d[0], r.d[1], r.i[0]) + "--sahne:" + sahneYap(r) + ";--afis-bg:var(--sahne);--afis-bg-masaustu:var(--sahne);--gece:" + r.n[0] + "!important;--gece-2:rgba(255,255,255,.1);--gece-yazi:" + r.n[1] + "!important;--gece-cizgi:color-mix(in srgb," + r.i[1] + " 30%," + r.n[0] + ");--menu-dolgu:" + r.m[0] + ";--menu-simge:" + r.m[1] + ";--menu-cizgi:" + r.i[1] + ";--hb-lacivert:" + r.n[0] +
+        ";--desen:" + svgUrl(r.p[0], r.p[1], r.p[2], r.a[0], 1) + ";--desen-guc:.07;--desen-isik:color-mix(in srgb," + r.c[1] + " 30%,transparent);--desen-isik-2:color-mix(in srgb," + r.c[0] + " 16%,transparent)}\n" +
+        K + "{" + ortak(k, r.a[1], r.d[2], r.d[3], r.i[1]) + "--desen:" + svgUrl(r.p[0], r.p[1], r.p[2], r.a[1], 1) + ";--desen-guc:.075;--desen-isik:color-mix(in srgb," + r.c[1] + " 13%,transparent);--desen-isik-2:color-mix(in srgb," + r.c[0] + " 38%,transparent)}\n";
     });
-    /* seçici düğmeleri (iki renkli yuvarlak) */
-    css += ".renk-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px 6px}" +
-      ".renk-dugme{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 2px;border-radius:var(--r-2);font:700 11px/1.2 var(--font,system-ui);color:var(--soluk,#6b7390);text-align:center}" +
-      ".renk-dugme i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid var(--cam-guclu,#fff);box-shadow:0 0 0 1px var(--cizgi,#e6e9f4)}" +
-      ".renk-dugme.aktif{background:var(--mavi-acik);color:var(--yazi,#141b34)}.renk-dugme.aktif i{box-shadow:0 0 0 2.5px var(--mavi)}" +
-      ".renk-dugme i.renk-img{border:0;box-shadow:none;border-radius:0;background:none;width:46px;height:46px}.renk-img img{width:100%;height:100%;object-fit:contain;display:block}" +
-      ".renk-dugme:focus-visible{outline:2px solid var(--mavi);outline-offset:1px}";
+    /* sayfa atmosferi: üstte iki renkli ışık, bütün sayfada temanın kendi deseni */
+    css += "html[data-renk] body{background:var(--zemin)!important}" +
+      "html[data-renk] body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90vmax 60vmax at 105% -8%,var(--desen-isik),transparent 62%),radial-gradient(80vmax 60vmax at -12% 34%,var(--desen-isik-2),transparent 64%)}" +
+      "html[data-renk] body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--desen);opacity:var(--desen-guc)}";
     stil(css);
   })();
-  var TEMA_IMG = { zumrut: 1, lavanta: 1, gunbatimi: 1, okyanus: 1, turk: 1, klasik: 1, gs: 1, fb: 1, bjk: 1, ts: 1, amed: 1, erzincan: 1, elazig: 1, antep: 1, bursa: 1, malatya: 1, erzurum: 1, urfa: 1, aydin: 1, afyon: 1 };
   function renkOku() { var r = oku("kc-renk") || ""; return RENKLER.some(function (x) { return x.id === r; }) ? r : ""; }
   function renkUygula() {
     var r = kok.classList.contains("ozel-renkli") ? "" : renkOku(); /* özel günde seçilen takım teması geçici olarak devre dışı */
@@ -112,7 +208,7 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m && kok.getAttribute("data-tema") !== "koyu") {
       var cur = RENKLER.filter(function (x) { return x.id === r; })[0];
-      m.setAttribute("content", r && cur ? cur.a : "#eceff6");
+      m.setAttribute("content", r && cur ? cur.z[0] : "#eceff6");
     }
   }
   function renkSecicileriKur() {
@@ -120,13 +216,16 @@
       if (kutu.getAttribute("data-kuruldu")) return;
       kutu.setAttribute("data-kuruldu", "1");
       kutu.innerHTML = RENKLER.map(function (r) {
-        return '<button type="button" class="renk-dugme" data-renk-sec="' + r.id + '" aria-pressed="false" title="' + r.ad + '" aria-label="' + r.ad + '">' + ((TEMA_IMG[r.id || "klasik"]) ? '<i class="renk-img"><img src="gorseller/tema/' + (r.id || "klasik") + '.webp" alt="" width="48" height="48" loading="lazy"></i>' : '<i style="background:linear-gradient(135deg,' +
-          r.c[0] + ' 0 50%,' + r.c[1] + ' 50% 100%)"></i>') + '<span>' + r.ad + '</span><b class="ayar-tik">✓</b></button>';
+        return '<button type="button" class="renk-dugme" data-renk-sec="' + r.id + '" aria-pressed="false" title="' + r.ad + '" aria-label="' + r.ad + '"><span class="rd-on" data-rd="' + r.id + '"><img src="gorseller/tema/' + (r.id || "klasik") + '.webp" alt="" width="48" height="48" loading="lazy"><i class="rd-tik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></i></span><span class="rd-ad">' + r.ad + '</span></button>';
       }).join("");
+    });
+    document.querySelectorAll("[data-rd]").forEach(function (e) {
+      var r = RENKLER.filter(function (x) { return x.id === e.getAttribute("data-rd"); })[0];
+      e.style.background = r.id ? sahneYap(r) : "linear-gradient(115deg,#0c1330 20%,#3a65fc 70%,#8450fb)";
     });
     renkUygula();
   }
-  window.kcRenk = { ayarla: function (r) { yaz("kc-renk", r || null); renkUygula(); }, liste: RENKLER, aktif: renkOku, yenile: renkUygula };
+  window.kcRenk = { ayarla: function (r) { yaz("kc-renk", r || null); renkUygula(); uygula(); }, liste: RENKLER, aktif: renkOku, yenile: renkUygula };
   renkUygula();
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-renk-sec]");
@@ -162,7 +261,7 @@
       K + " .ozet span," + K + " .rozet.yakinda," + K + " .sekme:hover", "background:rgba(255,255,255,.06)"],
     [" .cubuk," + K + " .ilerleme", "background:rgba(255,255,255,.08)"],
     [" .alt-menu", "background:var(--kart)"],
-    [" .filtre button.aktif", "background:var(--dolgu);border-color:var(--dolgu);color:#fff"],
+    [" .filtre button.aktif", "background:var(--dolgu);border-color:var(--dolgu);color:var(--vurgu-yazi)"],
     [" .toast", "background:#2a3150"],
     [" .vitrin", "border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.03)"],
 
@@ -177,12 +276,12 @@
     [" .ban-uyari", "color:#ff8fae"],
     [" .aciklama.iyi", "color:#5fe0ad"],
     [" .aciklama.kotu", "color:#ff8fae"],
-    [" .sik:hover:not([disabled])", "border-color:rgba(107,132,255,.6)"],
-    [" .kelime", "border-color:rgba(107,132,255,.4)"],
-    [" .bosluk-giris", "border-bottom-color:rgba(107,132,255,.5);background:rgba(107,132,255,.1)"],
-    [" .kart:not(.cam) p a," + K + " .kart:not(.cam) li a", "color:#93a5ff"],
+    [" .sik:hover:not([disabled])", "border-color:var(--mavi)"],
+    [" .kelime", "border-color:var(--cam-kenar)"],
+    [" .bosluk-giris", "border-bottom-color:var(--mavi);background:var(--mavi-acik)"],
+    [" .kart:not(.cam) p a," + K + " .kart:not(.cam) li a", "color:var(--mavi)"],
     [" .kart:not(.cam) .soluk", "color:var(--soluk)"],
-    [" a.ikincil", "background:rgba(107,132,255,.16);color:#a3b3ff"],
+    [" a.ikincil", "background:var(--mavi-acik);color:var(--mavi)"],
 
     /* yorumlar, yemek fotoğrafları, sponsor kartı */
     [" .dg-btn.secili.iyi", "background:rgba(22,182,122,.16);color:#4fd8a4;border-color:rgba(22,182,122,.35)"],
@@ -257,7 +356,8 @@
   function uygula() {
     var t = tercih(), koyu = t === "koyu" || (t === "sistem" && !!(mq && mq.matches));
     kok.setAttribute("data-tema", koyu ? "koyu" : "acik");
-    if (meta) meta.setAttribute("content", koyu ? "#05080f" : (renkOku() ? (RENKLER.filter(function (x) { return x.id === renkOku(); })[0] || {}).a || ilkRenk : ilkRenk));
+    var kr = renkOku() && !kok.classList.contains("ozel-renkli") && RENKLER.filter(function (x) { return x.id === renkOku(); })[0];
+    if (meta) meta.setAttribute("content", kr ? (koyu ? kr.zk : kr.z)[0] : koyu ? "#05080f" : ilkRenk);
     try {   // Android uygulamasında durum çubuğu
       var SB = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar;
       if (SB) { SB.setStyle({ style: koyu ? "DARK" : "LIGHT" }); SB.setBackgroundColor({ color: koyu ? "#05080f" : "#eceff6" }); }
