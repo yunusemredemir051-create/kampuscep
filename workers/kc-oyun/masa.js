@@ -1,10 +1,10 @@
 // Yalancılar Kahvesi odaları. Kartları burada, sunucuda dağıtırız: her oyuncuya yalnızca kendi eli gönderilir.
 //   POST /masa  { tur: "ozel" | "acik", yer? }  → { kod }      özel masa açar ya da boş yeri olan açık masayı bulur
 //   GET  /masa/KOD  (WebSocket)                       ilk ileti: { t:"gir", kim, kar, jeton? } ; kim: tarayıcının tuttuğu gizli koltuk anahtarı
-// İletiler: { t:"at", k:[…] } · { t:"itiraz" } · { t:"ic", n } · { t:"soz", n } · { t:"basla" } (özel masada kuran) · { t:"cik" }
+// İletiler: { t:"at", k:[…] } · { t:"itiraz" } · { t:"kes", n } · { t:"soz", n } · { t:"basla" } (özel masada kuran) · { t:"cik" }
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/yalancilar-kahvesi/kural.js";
-const Y = globalThis.KC_YALANCI, HARF = "ABCDEFGHJKLMNPRSTUVYZ23456789", BOT = ["Hamdi Usta", "Selin", "Tarık", "Nermin Hoca"], ACIK_BEKLE = 15000;
+const Y = globalThis.KC_YALANCI, HARF = "ABCDEFGHJKLMNPRSTUVYZ23456789", ACIK_BEKLE = 15000;
 export const kodUret = () => [...crypto.getRandomValues(new Uint8Array(5))].map(x => HARF[x % HARF.length]).join("");
 
 /* açık masaları tutan tek nesne: rastgele eşleşme */
@@ -55,7 +55,7 @@ export class Masa extends DurableObject {
   baslat() {
     clearTimeout(this.zaman); this.zaman = null; if (this.oyun || !this.k.length) return; clearTimeout(this.kapan); this.kapan = setTimeout(() => this.kapat(), 45 * 6e4);
     // aynı karakteri seçenlerden sonrakine boştaki verilir; boş koltuklara bot oturur
-    const bos = new Set(Y.KAR), kt = this.k.map(x => { const kar = bos.has(x.kar) ? x.kar : [...bos][0]; bos.delete(kar); return { ad: x.ad, kar, x }; }); for (const kar of bos) kt.push({ ad: BOT[Y.KAR.indexOf(kar)], kar, bot: true });
+    const bos = new Set(Y.KAR), kt = this.k.map(x => { const kar = bos.has(x.kar) ? x.kar : [...bos][0]; bos.delete(kar); return { ad: x.ad, kar, x }; }); for (const kar of [...bos].sort(() => crypto.getRandomValues(new Int8Array(1))[0])) if (kt.length < 4) kt.push({ ad: Y.AD[kar], kar, bot: true });
     for (let i = 3; i > 0; i--) { const j = crypto.getRandomValues(new Uint8Array(1))[0] % (i + 1); [kt[i], kt[j]] = [kt[j], kt[i]]; } kt.forEach((y, i) => { if (y.x) y.x.yer = i; });
     this.gercek = this.k.filter(x => x.uid).length; this.k.forEach(x => this.ver(x, { t: "masa", yer: x.yer, kod: this.kod, tur: this.tur }));
     this.oyun = new Y.Oyun({ koltuk: kt.map(y => ({ ad: y.ad, kar: y.kar, bot: y.bot })), gonder: (i, e) => { const x = this.k.find(y => y.yer === i); if (x) this.ver(x, e); }, sonra: (ms, f) => setTimeout(f, ms), bitti: s => this.bitti(s) }); this.oyun.basla();

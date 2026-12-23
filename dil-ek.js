@@ -1671,7 +1671,6 @@ Tahta doldu ama bir yerde hata var|The board is full but there's a mistake somew
 Bulmacayı çözdün|You solved the puzzle|Te bulmaca çareser kir|حللت اللغز
 Önce bir kutu seç|Pick a cell first|Pêşî qutiyekê hilbijêre|اختر خانة أولًا
 Yalancılar Kahvesi|Liars' Coffeehouse|Qehwexaneya Derewînan|مقهى الكذّابين
-Kartını kapalı at, blöfünü yap. Arkadaşlarınla ya da botlara karşı.|Play your cards face down and bluff. With friends or against bots.|Kartên xwe girtî bavêje û blofê bike. Bi hevalan re an li dijî botan.|العب أوراقك مقلوبة واخدع. مع أصدقائك أو ضد الروبوتات.
 4 kişilik|4 players|4 kesî|4 لاعبين
 Kampüs Koşusu|Campus Run|Beza Kampusê|سباق الحرم
 Zıpla, kay, servisin üstüne çık. Üç şeritte bitmeyen koşu.|Jump, slide, get on top of the shuttle. An endless three-lane run.|Bazde, bişemite, derkeve ser servîsê. Beza bêdawî li sê rêyan.|اقفز وانزلق واصعد فوق الحافلة. جري لا ينتهي في ثلاثة مسارات.
@@ -1690,8 +1689,6 @@ Mesafe|Distance|Mesafe|المسافة
 Koşu bitti|Run over|Bez qediya|انتهى السباق
 3 boyutlu sahne açılamadı. Bağlantını kontrol edip yeniden dene.|The 3D scene couldn't open. Check your connection and try again.|Dîmena 3D venebû. Girêdana xwe kontrol bike û dîsa biceribîne.|تعذر فتح المشهد ثلاثي الأبعاد. تحقق من اتصالك وحاول مجددًا.
 Sahne açılamadı. Bağlantını kontrol edip sayfayı yenile.|The scene couldn't open. Check your connection and refresh the page.|Dîmen venebû. Girêdana xwe kontrol bike û rûpelê nû bike.|تعذر فتح المشهد. تحقق من اتصالك وحدّث الصفحة.
-Kahve ocakta|Coffee's on the stove|Qehwe li ser agir e|القهوة على النار
-Kartını kapalı at, blöfünü yap. Yakalanan bir fincan içer, tuzlu kahve oyundan çıkarır.|Play face down and bluff. Get caught and you drink a cup; the salty one knocks you out.|Kartê xwe girtî bavêje û blofê bike. Yê tê girtin fîncanekê vedixwe, qehweya şor ji lîstikê derdixe.|العب بأوراق مقلوبة واخدع. من يُكشف يشرب فنجانًا، والقهوة المالحة تُخرجه من اللعبة.
 Karakterini seç|Choose your character|Karakterê xwe hilbijêre|اختر شخصيتك
 Bota karşı oyna|Play against bots|Li dijî botan bilîze|العب ضد الروبوتات
 Arkadaşlarınla|With friends|Bi hevalan re|مع أصدقائك
@@ -1700,14 +1697,8 @@ Nasıl oynanır?|How to play|Çawa tê lîstin?|كيف تُلعب؟
 Kartını at|Play your cards|Kartê xwe bavêje|العب ورقتك
 Yalancı!|Liar!|Derewîn!|كذّاب!
 Ceza|Penalty|Ceza|العقوبة
-Tuzlu kahve|Salty coffee|Qehweya şor|القهوة المالحة
 Joker|Joker|Joker|الجوكر
-Her elde bir kart belirlenir: As, Papaz ya da Kız. Herkese 5 kart dağıtılır.|Each hand has a table card: Ace, King or Queen. Everyone gets 5 cards.|Di her destî de kartek tê diyarkirin: As, Şah an Keç. Ji her kesî re 5 kart tên belavkirin.|في كل جولة تُحدد ورقة: آس أو ملك أو ملكة. ويُوزَّع على كل لاعب 5 أوراق.
-Sıran gelince 1–3 kartı kapalı atarsın. Hepsi masanın kartı sayılır; blöf yapabilirsin.|On your turn, play 1–3 cards face down. They all count as the table card, so you can bluff.|Dema dora te tê, 1–3 kartan girtî davêjî. Hemû wek karta maseyê tên hesibandin; tu dikarî blofê bikî.|في دورك العب من ورقة إلى 3 مقلوبة. تُعد كلها من ورقة الطاولة، ويمكنك الخداع.
 Önündeki oyuncuya inanmıyorsan kart atmak yerine itiraz et, kartlar açılır.|If you don't believe the player before you, call them out instead of playing; the cards are revealed.|Heke ji lîstikvanê beriya xwe bawer nakî, li şûna avêtina kartê îtîraz bike, kart vedibin.|إن لم تصدّق اللاعب الذي قبلك فاعترض بدلًا من اللعب، فتُكشف الأوراق.
-Yalan çıkarsa kartı atan, doğruysa itiraz eden bir fincan içer.|If it was a lie, the one who played drinks; if it was true, the caller drinks.|Heke derew be yê ku avêtiye, heke rast be yê ku îtîraz kiriye fîncanekê vedixwe.|إن كانت كذبة شرب من لعبها، وإن كانت صحيحة شرب المعترض.
-Altı fincandan biri tuzlu. Onu içen elenir, masada son kalan kazanır.|One of the six cups is salty. Whoever drinks it is out; the last one at the table wins.|Ji şeş fîncanan yek şor e. Yê ku wê vedixwe derdikeve, yê herî dawî li maseyê dimîne bi ser dikeve.|أحد الفناجين الستة مالح. من يشربه يخرج، والأخير على الطاولة يفوز.
-Her kartın yerine geçer. Destede 6 As, 6 Papaz, 6 Kız, 2 Joker var.|Stands in for any card. The deck has 6 Aces, 6 Kings, 6 Queens and 2 Jokers.|Dikeve şûna her kartê. Di destê de 6 As, 6 Şah, 6 Keç û 2 Joker hene.|يحل محل أي ورقة. في المجموعة 6 آسات و6 ملوك و6 ملكات وجوكران.
 Arkadaşlarınla oyna|Play with friends|Bi hevalan re bilîze|العب مع أصدقائك
 Yeni masa kur|Set up a new table|Maseyeke nû deyne|أنشئ طاولة جديدة
 ya da kodla katıl|or join with a code|an bi kodê tev bibe|أو انضم برمز
@@ -1735,40 +1726,27 @@ Boş yerlere bot koyup başlat|Fill with bots and start|Cihên vala bi botan tij
 Masayı kuran oyunu başlatınca oyun açılır.|The game opens when the host starts it.|Dema yê ku mase daniye dest pê bike, lîstik vedibe.|تبدأ اللعبة عندما يبدأها منشئ الطاولة.
 Masadan kalk|Leave the table|Ji maseyê rabe|غادر الطاولة
 Masaya hoş geldin|Welcome to the table|Bi xêr hatî maseyê|أهلًا بك إلى الطاولة
-Masanın kartı|Table card|Karta maseyê|ورقة الطاولة
 As|Ace|As|آس
-Papaz|King|Şah|ملك
 Kız@kart|Queen|Keç|ملكة
 Sıra sende, 1–3 kart seç|Your turn, pick 1–3 cards|Dora te ye, 1–3 kartan hilbijêre|دورك، اختر من 1 إلى 3 أوراق
 Kart at ya da itiraz et|Play cards or call it out|Kart bavêje an îtîraz bike|العب ورقة أو اعترض
 Kartı kalan tek kişisin, itiraz etmelisin|You're the only one with cards left, you must call it out|Tenê kartên te mane, divê tu îtîraz bikî|أنت الوحيد الذي بقيت لديه أوراق، عليك الاعتراض
 Kart seç|Pick cards|Kart hilbijêre|اختر ورقة
-Bir fincan seç, biri tuzlu|Pick a cup, one is salty|Fîncanekê hilbijêre, yek şor e|اختر فنجانًا، أحدها مالح
 düşünüyor|is thinking|difikire|يفكّر
 itiraz etti|called it out|îtîraz kir|اعترض
-fincan seçiyor|is picking a cup|fîncanekê hildibijêre|يختار فنجانًا
-içiyor|is drinking|vedixwe|يشرب
 kurtuldu|is safe|xilas bû|نجا
 elendi|is out|derket|خرج
-Tuzlu çıktı!|It was salty!|Şor derket!|كانت مالحة!
 ayrıldı, yerine bot geçti|left, a bot took over|derket, bot ket şûnê|غادر وحلّ مكانه روبوت
 geri döndü|is back|vegeriya|عاد
 İtiraz ettin|You called it out|Te îtîraz kir|اعترضت
-İçiyorsun|You're drinking|Tu vedixwî|أنت تشرب
 Kurtuldun|You're safe|Tu xilas bûyî|نجوت
-Tuzlu çıktı, elendin|It was salty, you're out|Şor derket, tu derketî|كانت مالحة، لقد خرجت
 Yalan!|A lie!|Derew!|كذب!
 Doğruymuş!|It was true!|Rast bû!|كانت صحيحة!
 Elendi|Out|Derket|خرج
 bot|bot|bot|روبوت
-Tuzlu kahve sana çıktı|You got the salty coffee|Qehweya şor ji te re derket|كانت القهوة المالحة من نصيبك
 Elendin. Masanın sonunu izleyebilirsin.|You're out. You can watch the rest of the table.|Tu derketî. Tu dikarî dawiya maseyê temaşe bikî.|لقد خرجت. يمكنك مشاهدة نهاية الطاولة.
 İzle|Watch|Temaşe bike|شاهد
-Kahveler senden!|Coffee's on you!|Qehwe ji te ne!|القهوة عليك!
 Kazandın|You won|Te bi ser xist|فزت
-2. oldun|You came 2nd|Tu bûyî 2.|حللت ثانيًا
-3. oldun|You came 3rd|Tu bûyî 3.|حللت ثالثًا
-4. oldun|You came 4th|Tu bûyî 4.|حللت رابعًا
 Bota karşı maçlar tabloya yazılmaz.|Matches against bots don't count for the board.|Maçên li dijî botan li tabloyê nayên nivîsîn.|المباريات ضد الروبوتات لا تُسجَّل في اللوحة.
 Tabloya puan yazılması için en az iki oyuncunun giriş yapmış olması gerekir.|At least two players must be signed in for points to count.|Ji bo ku puan li tabloyê were nivîsîn divê herî kêm du lîstikvan têketibin.|لتسجيل النقاط يجب أن يكون لاعبان على الأقل قد سجّلا الدخول.
 Bugünkü puan sınırına ulaştın, bu maç tabloya yazılmadı.|You've reached today's point limit, so this match wasn't counted.|Tu gihîştî sînorê puanên îro, ev maç li tabloyê nehat nivîsîn.|بلغت حد النقاط اليوم، فلم تُسجَّل هذه المباراة.
@@ -1785,62 +1763,44 @@ Güldürme beni|Don't make me laugh|Min nekenîne|لا تضحكني
 İyi oynadın|Well played|Te baş lîst|أحسنت اللعب
 Helal olsun|Hats off to you|Helal be|تستحقها
 Tüh be!|Oh no!|Wey li min!|يا للأسف!
-Kahveler benden|Coffee's on me|Qehwe ji min in|القهوة عليّ
-Al bakalım evlat.|Here you go, kid.|Han ji te re kuro.|خذ يا بني.
-Buyur, taze taze.|Here, nice and fresh.|Fermo, teze teze.|تفضل، طازجة.
-Bu elden korkulur.|Fear this hand.|Ji vî destî bitirse.|هذه اليد تُخيف.
-Yalancı! Yemezler!|Liar! Not falling for it!|Derewîn! Ez naxapim!|كذّاب! لن تخدعني!
-Yalancı! Otuz yıllık kahveciyim ben!|Liar! I've run this place thirty years!|Derewîn! Ez sî sal in qehwevan im!|كذّاب! أنا صاحب مقهى منذ ثلاثين عامًا!
-Bu kahvehanede benden iyisi yok!|Nobody beats me in this coffeehouse!|Di vê qehwexaneyê de kes ji min çêtir tune!|لا أحد أفضل مني في هذا المقهى!
-Eh, tecrübe işte.|Well, that's experience.|Eh, ezmûn e.|إنها الخبرة.
-Vay be, yakalandık.|Well, you got me.|Wey, em hatin girtin.|يا للعجب، كُشفت.
-Gözünden bir şey kaçmıyor.|Nothing gets past you.|Tiştek ji çavê te narevê.|لا يفوتك شيء.
-Ooh, mis gibi.|Ooh, lovely.|Ooh, pir xweş.|آه، رائعة.
-Elime sağlık.|I do make a good cup.|Destê min xweş be.|سلمت يداي.
-Öhö! Tuz mu kattınız buna!|Ahem! Did you put salt in this!|Ohoo! We xwê xist vê!|أحم! هل وضعتم ملحًا فيها!
-Yandım! Kim yaptı bu kahveyi!|Ugh! Who made this coffee!|Ez şewitîm! Kê ev qehwe çêkir!|احترقت! من أعدّ هذه القهوة!
-Valla doğru söylüyorum.|Honestly, I'm telling the truth.|Bi rastî ez rast dibêjim.|صدقًا أقول الحقيقة.
-Hadi inan bana.|Come on, trust me.|De ji min bawer bike.|هيا صدّقني.
-Bunlar tertemiz.|These are squeaky clean.|Ev paqij in.|هذه نظيفة تمامًا.
-Yalancı! Yüzünden belli!|Liar! It's written on your face!|Derewîn! Ji rûyê te diyar e!|كذّاب! يظهر على وجهك!
-Yalancı! Hiç inanmadım!|Liar! I never bought it!|Derewîn! Min qet bawer nekir!|كذّاب! لم أصدّقك أبدًا!
-Kazandım! Kahveler benden!|I won! Coffee's on me!|Min bi ser xist! Qehwe ji min in!|فزت! القهوة عليّ!
-Söylemiştim ben!|I told you so!|Min gotibû!|قلت لكم!
-Ay, nasıl anladın ya?|Oh, how did you know?|Wey, te çawa fêm kir?|يا، كيف عرفت؟
-Tamam tamam, yakaladın.|Okay okay, you got me.|Baş e baş e, te girt.|حسنًا حسنًا، كشفتني.
-Oh be, şekerliymiş!|Phew, it was sweet!|Oh, şîrîn bû!|الحمد لله، كانت حلوة!
-Kurtuldum!|I'm safe!|Ez xilas bûm!|نجوت!
-Iyy! Deniz suyu bu!|Eww! This is sea water!|Iyy! Ev ava deryayê ye!|مقزز! هذا ماء بحر!
-Ay çok tuzlu, ben yokum!|So salty, I'm out!|Wey pir şor e, ez tune me!|مالحة جدًا، أنا خارج!
-Rahat ol, doğru bunlar.|Relax, these are legit.|Rihet be, ev rast in.|اطمئن، هذه صحيحة.
-Hiç düşünme, devam.|Don't even think, go on.|Qet nefikire, bidomîne.|لا تفكر، تابع.
-Bende yalan olmaz.|I never lie.|Li cem min derew tune.|أنا لا أكذب.
-Yalancı! Hadi oradan!|Liar! Get out of here!|Derewîn! De here!|كذّاب! دعك من هذا!
-Yalancı! Aç bakalım!|Liar! Show them!|Derewîn! De veke!|كذّاب! اكشفها!
-İşte bu! Şampiyon benim!|That's it! I'm the champion!|Ev e! Şampiyon ez im!|هذا هو! أنا البطل!
-Çok kolay oldu ya.|That was too easy.|Pir hêsan bû.|كان سهلًا جدًا.
-Of, denemeye değerdi.|Oh well, worth a try.|Of, hêjayî ceribandinê bû.|أوف، كانت تستحق المحاولة.
-Tamam, bu sefer yakaladın.|Fine, you got me this time.|Baş e, vê carê te girt.|حسنًا، أمسكت بي هذه المرة.
-Fena değilmiş.|Not bad.|Ne xirab e.|ليست سيئة.
-Bir tane daha olsa içerim.|I could have another.|Heke yeke din hebe vedixwim.|أشرب واحدة أخرى لو وُجدت.
-Öh! Bu ne ya!|Ugh! What is this!|Oh! Ev çi ye!|أوه! ما هذا!
-Abi bu kahve değil, turşu suyu!|Man, this isn't coffee, it's pickle juice!|Keko ev ne qehwe ye, ava tirşiyê ye!|يا أخي هذه ليست قهوة بل ماء مخلل!
-Kaynak gösterebilirim.|I can cite my sources.|Ez dikarim çavkaniyê nîşan bidim.|يمكنني ذكر المصدر.
-Gayet açık, değil mi?|Quite clear, isn't it?|Pir zelal e, ne wisa?|واضح تمامًا، أليس كذلك؟
-Buyurun, inceleyin.|Please, examine them.|Fermo, lê binêrin.|تفضلوا، افحصوها.
-Yalancı! Notunu kırdım!|Liar! Points off!|Derewîn! Min nota te şikand!|كذّاب! خصمت من درجتك!
-Yalancı! Bu cevap yanlış!|Liar! Wrong answer!|Derewîn! Ev bersiv xelet e!|كذّاب! هذه إجابة خاطئة!
-Ders bitti arkadaşlar.|Class dismissed, everyone.|Ders qediya hevalno.|انتهى الدرس يا أصدقاء.
-Sonuç gayet net.|The result is quite clear.|Encam pir zelal e.|النتيجة واضحة تمامًا.
-Hm, dikkatli bir öğrenci.|Hm, an attentive student.|Hm, xwendekarekî baldar.|همم، طالب منتبه.
-Peki, bu itiraz kabul.|Fine, objection accepted.|Baş e, ev îtîraz qebûl e.|حسنًا، الاعتراض مقبول.
-Kıvamı yerinde.|Perfect consistency.|Tîrbûna wê di cih de ye.|قوامها ممتاز.
-Çok zarif bir kahve.|A very elegant coffee.|Qehweyeke pir zirav.|قهوة أنيقة جدًا.
-Aman Allahım, bu ne!|Goodness, what is this!|Ya Xwedê, ev çi ye!|يا إلهي، ما هذا!
-Bu kahve sınıfta kaldı!|This coffee fails the class!|Ev qehwe di dersê de ma!|هذه القهوة رسبت!
 Bulmacalar yüklenemedi. İnternete bir kez bağlanıp yeniden dene.|Puzzles couldn't load. Connect to the internet once and try again.|Bulmace nehatin barkirin. Carekê bi înternetê ve girê bide û dîsa biceribîne.|تعذر تحميل الألغاز. اتصل بالإنترنت مرة وحاول مجددًا.
 Sen|You|Tu|أنت
 Sudoku|Sudoku|Sudoku|سودوكو
+Kartını kapalı at, blöfünü yap. Yakalanan bombadan bir kablo keser.|Play face down and bluff. Get caught and you cut a wire on the bomb.|Kartê xwe girtî bavêje û blofê bike. Yê tê girtin têlekê ji bombeyê dibire.|ارمِ ورقتك مقلوبة واخدع. من يُكشف يقطع سلكًا من القنبلة.
+Hayvanların masasında blöf yap, yakalanırsan bombadan kablo kes.|Bluff at the animals' table; get caught and cut a wire on the bomb.|Li ser maseya heywanan blofê bike; heke bêyî girtin têlekê ji bombeyê bibire.|اخدع على طاولة الحيوانات، وإن كُشفت فاقطع سلكًا من القنبلة.
+Turun kartı|Round card|Karta dorê|بطاقة الجولة
+Bomba|Bomb|Bombe|القنبلة
+Desteden bir kart açılır: Güneş, Ay ya da Yıldız. Herkese 5 kart dağıtılır.|A card is turned over: Sun, Moon or Star. Everyone gets 5 cards.|Ji destê kartek vedibe: Roj, Heyv an Stêrk. Ji her kesî re 5 kart tên dayîn.|تُكشف بطاقة: شمس أو قمر أو نجمة. ولكل لاعب 5 أوراق.
+Sıran gelince 1–3 kartı kapalı atarsın. Hepsi turun kartı sayılır; blöf yapabilirsin.|On your turn, play 1–3 cards face down. They all count as the round card, so you can bluff.|Dema dora te tê 1–3 kartan girtî davêjî. Hemû wek karta dorê tên hesibandin; dikarî blofê bikî.|في دورك ترمي 1–3 أوراق مقلوبة. تُحسب كلها بطاقة الجولة، فيمكنك الخداع.
+Yalan çıkarsa kartı atan, doğruysa itiraz eden bombasını eline alır ve bir kablo keser.|If it was a lie, the one who played picks up their bomb and cuts a wire; if it was true, the caller does.|Heke derew be yê ku avêtiye, heke rast be yê ku îtîraz kiriye bombeya xwe digire û têlekê dibire.|إن كانت كذبة فمن رمى، وإن كانت صحيحة فمن اعترض، يمسك قنبلته ويقطع سلكًا.
+Üç kablodan biri patlatır. Patlayan elenir, masada son kalan kazanır.|One of the three wires sets it off. If it blows you're out; the last one at the table wins.|Yek ji sê têlan diteqîne. Yê ku diteqe derdikeve, yê herî dawî dimîne bi ser dikeve.|أحد الأسلاك الثلاثة يفجّرها. من تنفجر عنده يخرج، والأخير على الطاولة يفوز.
+Her kartın yerine geçer. Destede 6 Güneş, 6 Ay, 6 Yıldız, 2 Joker var.|Stands in for any card. The deck has 6 Suns, 6 Moons, 6 Stars and 2 Jokers.|Dikeve şûna her kartê. Di destê de 6 Roj, 6 Heyv, 6 Stêrk û 2 Joker hene.|يحل محل أي بطاقة. في الرزمة 6 شموس و6 أقمار و6 نجوم وجوكران.
+Bu turda oynadığın tüm kartlar Güneş sayılır.|Every card you play this round counts as a Sun.|Di vê dorê de hemû kartên ku tu davêjî Roj tên hesibandin.|كل أوراقك في هذه الجولة تُحسب شمسًا.
+Bu turda oynadığın tüm kartlar Ay sayılır.|Every card you play this round counts as a Moon.|Di vê dorê de hemû kartên ku tu davêjî Heyv tên hesibandin.|كل أوراقك في هذه الجولة تُحسب قمرًا.
+Bu turda oynadığın tüm kartlar Yıldız sayılır.|Every card you play this round counts as a Star.|Di vê dorê de hemû kartên ku tu davêjî Stêrk tên hesibandin.|كل أوراقك في هذه الجولة تُحسب نجمة.
+Bu turda|This round|Di vê dorê de|هذه الجولة
+Güneş@kart|Sun|Roj|شمس
+Ay@kart|Moon|Heyv|قمر
+Yıldız@kart|Star|Stêrk|نجمة
+Bir kablo seç, biri patlatır|Pick a wire, one sets it off|Têlekê hilbijêre, yek diteqîne|اختر سلكًا، أحدها يفجّر
+kablo seçiyor|is picking a wire|têlekê hildibijêre|يختار سلكًا
+kabloyu kesiyor|is cutting the wire|têlê dibire|يقطع السلك
+Kabloyu kesiyorsun|You're cutting the wire|Tu têlê dibirî|أنت تقطع السلك
+Kurtuldun!|You're safe!|Tu filitî!|نجوت!
+Bomba patladı!|The bomb went off!|Bombe teqiya!|انفجرت القنبلة!
+Bomba patladı, elendin|The bomb went off, you're out|Bombe teqiya, tu derketî|انفجرت القنبلة، خرجت
+Bomba sende patladı|Your bomb went off|Bombeya te teqiya|انفجرت قنبلتك
+Masada son kalan sensin!|You're the last one standing!|Yê herî dawî tu mayî!|أنت آخر من بقي!
+Sarı|Yellow|Zer|أصفر
+Mavi|Blue|Şîn|أزرق
+Yeşil|Green|Kesk|أخضر
+Elim titriyor|My hand is shaking|Destê min dilerize|يدي ترتجف
+Telefonunu yan çevir|Turn your phone sideways|Telefona xwe bi alî ve bizivirîne|أدِر هاتفك جانبيًا
+Yalancılar Kahvesi yatay oynanır.|Liars' Coffeehouse is played in landscape.|Qehwexaneya Derewînan bi alî ve tê lîstin.|تُلعب مقهى الكذّابين بالوضع الأفقي.
+Ekranı çevir|Rotate the screen|Ekranê bizivirîne|أدِر الشاشة
+2. oldun|You came 2nd|Tu bûyî yê 2yemîn|حللت ثانيًا
+3. oldun|You came 3rd|Tu bûyî yê 3yemîn|حللت ثالثًا
+4. oldun|You came 4th|Tu bûyî yê 4emîn|حللت رابعًا
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
@@ -1951,9 +1911,9 @@ Sudoku|Sudoku|Sudoku|سودوكو
     ["Geri: {a}", "Back: {a}", "Paş: {a}", "رجوع: {a}"],
     ["{n} yıldız", "{n} stars", "{n} stêrk", "{n} نجوم"],
     ["{n} gram", "{n} g", "{n} g", "{n} غ"],
-    ["{n} As attı", "played {n} Ace(s)", "{n} As avêt", "لعب {n} آس"], ["{n} As attın", "You played {n} Ace(s)", "Te {n} As avêt", "لعبت {n} آس"],
-    ["{n} Papaz attı", "played {n} King(s)", "{n} Şah avêt", "لعب {n} ملك"], ["{n} Papaz attın", "You played {n} King(s)", "Te {n} Şah avêt", "لعبت {n} ملك"],
-    ["{n} Kız attı", "played {n} Queen(s)", "{n} Keç avêt", "لعب {n} ملكة"], ["{n} Kız attın", "You played {n} Queen(s)", "Te {n} Keç avêt", "لعبت {n} ملكة"],
+    ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
+    ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],
+    ["{n} Yıldız attı", "played {n} Star(s)", "{n} Stêrk avêt", "لعب {n} نجمة"], ["{n} Yıldız attın", "You played {n} Star(s)", "Te {n} Stêrk avêt", "لعبت {n} نجمة"],
     ["{n} kartı at", "Play {n} card(s)", "{n} kartan bavêje", "العب {n} ورقة"], ["Toplam puanın: {b}", "Your total: {b}", "Puana te ya giştî: {b}", "مجموع نقاطك: {b}"]
   ]
 };
