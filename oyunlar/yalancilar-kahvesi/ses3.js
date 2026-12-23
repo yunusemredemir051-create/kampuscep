@@ -1,5 +1,5 @@
 /* Yalancılar Kahvesi sesleri. Efektler, kahvehane uğultusu ve müzik tarayıcıda üretilir; ses/liste.json içinde adı geçen efektlerin hazır dosyası çalınır.
-   Karakter konuşmaları ses/ klasöründeki dosyalardır; ağız hareketi çalan sesin şiddetinden okunur. Konuşma, efekt ve müzik ayrı ayrı kapatılabilir. */
+   Karakter konuşmaları ses/ klasöründeki dosyalardır; ağız hareketi ses/agiz.json dosyasındaki harf zamanlarından gelir (tasarim/3b/oyun/agiz.py), o yoksa sesin şiddetinden okunur. Konuşma, efekt ve müzik ayrı ayrı kapatılabilir. */
 const A = "kc-yalanci-ses"; let ayar = { konus: 1, efekt: 1, muzik: 1 }; try { ayar = { ...ayar, ...JSON.parse(localStorage.getItem(A) || "{}") }; } catch (e) { }
 let c = null, ana, ef, mz, mzA, kn, gur, ortamAcik = false, mzZ = 0, gerG = 0, tkZ = 0, tkN = 0, nbZ = 0, drn = null; const tampon = {};
 export const sesAyar = () => ({ ...ayar }); export function sesDegis(k) { ayar[k] = ayar[k] ? 0 : 1; try { localStorage.setItem(A, JSON.stringify(ayar)); } catch (e) { } if (c) { ef.gain.value = ayar.efekt; mz.gain.value = ayar.muzik; kn.gain.value = ayar.konus; } return ayar[k]; }
@@ -42,17 +42,17 @@ function cumle(z) {                                             // hicaz dizisin
   for (let m = 0; m < n; m++) for (let v = 0; v < 4; v++) { const son = m === n - 1 && v === 3, tz = z + t; if (v === 0) vurT(tz, D[0] / 2, .12); tin(tz, v === 0 ? 105 : 150, .13, v === 0 ? .075 : .035, "sine", 60, mzA); hisirti(tz + b * 1, .03, 3400, 2, .022, "bandpass", 0, mzA); if (son) vurT(tz, D[Math.random() < .6 ? 0 : 3], .16); else { let k = 0; while (k < OL[v]) { const u = Math.random() < .35 ? 2 : 1; vurT(tz + k * b, D[i], R(.10, .16)); i = Math.max(0, Math.min(7, i + [-2, -1, -1, 1, 1, 2][Math.floor(Math.random() * 6)])); k += u; } } t += OL[v] * b; } return t;
 }
 /* ---- konuşma dosyaları ---- */
-let liste = null; const kayit = {}, calan = {}; let nor = null;
+let liste = null, agizlar = null; const kayit = {}, calan = {}; let nor = null;
 const coz = u => kayit[u] ? Promise.resolve(kayit[u]) : fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => c.decodeAudioData(b)).then(b => kayit[u] = b);
-export async function konusYukle(t) { try { const r = await fetch(t + "liste.json?v=1"); if (r.ok) liste = { t, d: await r.json() }; if (c) onYukle(); } catch (e) { } }
+export async function konusYukle(t) { try { const r = await fetch(t + "liste.json?v=2"); if (r.ok) liste = { t, d: await r.json() }; fetch(t + "agiz.json?v=1").then(r => r.ok ? r.json() : null).then(j => { agizlar = j; }).catch(() => { }); if (c) onYukle(); } catch (e) { } }
 function onYukle() { const l = liste.d.efekt || {}; for (const a in l) coz(liste.t + l[a]).catch(() => { }); }
 /* masadaki hayvanların sözleri sırayla, arka planda indirilir: replik gecikmeden başlar */
 export async function hazirla(karlar) { nor = karlar; for (const d of ["yalanci", "at", "gunes", "ay", "yildiz", "blof", "kablo", "kurtul", "patla", "yakalan", "hakli", "suphe", "laf", "bekle", "tepki", "kazan"]) for (const k of karlar) { const l = liste && liste.d[k] && liste.d[k][d] || []; for (const x of l) { if (nor !== karlar || !c) return; await coz(liste.t + x).catch(() => { }); } } }
-/* sözü çalar; süresini saniye olarak döner, dosya yoksa 0 */
-export function konus(kar, durum, no) {
-  const d = liste && liste.d[kar] && liste.d[kar][durum], u = d && d[no] && liste.t + d[no]; if (!u || !c || !ayar.konus || c.state !== "running") return 0; sus(kar); const o = calan[kar] = { bit: c.currentTime + 6 };
-  const oyna = b => { if (calan[kar] !== o) return; const s = c.createBufferSource(), a = c.createAnalyser(); a.fftSize = 512; s.buffer = b; s.connect(a).connect(kn); s.start(); o.s = s; o.a = a; o.v = new Uint8Array(a.fftSize); o.bit = c.currentTime + b.duration; s.onended = () => { if (calan[kar] === o) delete calan[kar]; }; }; if (kayit[u]) { oyna(kayit[u]); return kayit[u].duration; } coz(u).then(oyna).catch(() => { delete calan[kar]; }); return 2.2;
+/* sözü çalar; süresini saniye olarak döner, dosya yoksa 0. basla(dizi): ses gerçekten çalmaya başladığı an o sözün ağız dizisiyle çağrılır, söz kesilirse null ile */
+export function konus(kar, durum, no, basla) {
+  const d = liste && liste.d[kar] && liste.d[kar][durum], u = d && d[no] && liste.t + d[no]; if (!u || !c || !ayar.konus || c.state !== "running") return 0; sus(kar); const o = calan[kar] = { bit: c.currentTime + 6, basla };
+  const oyna = b => { if (calan[kar] !== o) return; const s = c.createBufferSource(), a = c.createAnalyser(); a.fftSize = 512; s.buffer = b; s.connect(a).connect(kn); s.start(); const dz = agizlar && agizlar[d[no].replace(".mp3", "")]; if (dz && basla) { o.dizi = 1; basla(dz); } o.s = s; o.a = a; o.v = new Uint8Array(a.fftSize); o.bit = c.currentTime + b.duration; s.onended = () => { if (calan[kar] === o) delete calan[kar]; }; }; if (kayit[u]) { oyna(kayit[u]); return kayit[u].duration; } coz(u).then(oyna).catch(() => { delete calan[kar]; }); return 2.2;
 }
-export function sus(kar) { for (const k in calan) if (!kar || k === kar) { const o = calan[k]; delete calan[k]; try { o.s && o.s.stop(); } catch (e) { } } }
+export function sus(kar) { for (const k in calan) if (!kar || k === kar) { const o = calan[k]; delete calan[k]; if (o.dizi) o.basla(null); try { o.s && o.s.stop(); } catch (e) { } } }
 /* o hayvanın ağzı şu an ne kadar açık olmalı (0…1) */
-export function agiz(kar) { const o = calan[kar]; if (!o || !o.a) return 0; o.a.getByteTimeDomainData(o.v); let t = 0; for (let i = 0; i < o.v.length; i++) { const x = (o.v[i] - 128) / 128; t += x * x; } return Math.min(1, Math.max(0, Math.sqrt(t / o.v.length) * 5.2 - .06)); }
+export function agiz(kar) { const o = calan[kar]; if (!o || !o.a || o.dizi) return 0; o.a.getByteTimeDomainData(o.v); let t = 0; for (let i = 0; i < o.v.length; i++) { const x = (o.v[i] - 128) / 128; t += x * x; } return Math.min(1, Math.max(0, Math.sqrt(t / o.v.length) * 5.2 - .06)); }

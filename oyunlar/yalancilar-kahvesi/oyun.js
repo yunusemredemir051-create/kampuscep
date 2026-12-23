@@ -1,6 +1,6 @@
 /* Yalancılar Kahvesi arayüzü: menü, bekleme odası, masa ekranı. Oyun yalnızca yatay oynanır. Bota karşı oyunda motor sayfada çalışır; arkadaşlarla oyunda olaylar sunucudan gelir. */
-import { Sahne, kartCiz } from "/oyunlar/yalancilar-kahvesi/sahne.js?v=2";
-import * as ses from "/oyunlar/yalancilar-kahvesi/ses3.js?v=2";
+import { Sahne, kartCiz } from "/oyunlar/yalancilar-kahvesi/sahne.js?v=3";
+import * as ses from "/oyunlar/yalancilar-kahvesi/ses3.js?v=3";
 import { SOZLER } from "/oyunlar/yalancilar-kahvesi/sozler.js?v=2";
 const Y = window.KC_YALANCI, K = window.KC_OYUN, S = K.S, IK = K.IK, $ = x => document.getElementById(x), SUNUCU = window.KC_MASA_SUNUCU || "https://kc-oyun.yunusemredemir051.workers.dev", ID = "yalancilar-kahvesi";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])), oku = (a, v) => { try { return localStorage.getItem(a) || v; } catch (e) { return v; } }, yaz = (a, v) => { try { localStorage.setItem(a, v); } catch (e) { } }, bekle = ms => new Promise(r => setTimeout(r, ms));
@@ -83,7 +83,7 @@ async function isle() { calisiyor = true; const n = nesil; await sahneSoz.catch(
 const sonSoz = {}; let sozBit = 0, cev = null; const dil = oku("kc-dil", "tr"); if (["en", "ku", "ar"].includes(dil)) fetch("/oyunlar/yalancilar-kahvesi/ses/soz-" + dil + ".json?v=1").then(r => r.json()).then(v => { cev = v; }).catch(() => { });   // sesler Türkçedir, balonda çevirisi yazar
 function soyle(i, d, r, gec) {
   const x = kisi[i]; if (!x || (!x.var && d !== "patla")) return; const l = SOZLER[x.kar][d], a = x.kar + d; let n = (r == null ? Math.floor(Math.random() * 1e6) : r) % l.length; if (l.length > 1 && sonSoz[a] === n) n = (n + 1) % l.length; sonSoz[a] = n;
-  const sn = ses.konus(x.kar, d, n), s = Math.max(1.5, sn || l[n].length / 15); balon(i, cev ? cev[x.kar][d][n] : l[n], s * 1000 + 700, true); if (!sn && sahne.kis[i]) sahne.kis[i].kr.konus = s; sozBit = performance.now() + s * 1000; if (gec) sahne.soz(i);
+  const sn = ses.konus(x.kar, d, n, z => { if (sahne.kis[i]) sahne.kis[i].kr.soyle(z); }), s = Math.max(1.5, sn || l[n].length / 15); balon(i, cev ? cev[x.kar][d][n] : l[n], s * 1000 + 700, true); if (!sn && sahne.kis[i]) sahne.kis[i].kr.konus = s; sozBit = performance.now() + s * 1000; if (gec) sahne.soz(i);
 }
 const sonra = (ms, f) => { const n = nesil; setTimeout(() => { if (n === nesil) f(); }, ms); }, baska = (r, ...h) => { const l = kisi.map((_, i) => i).filter(i => i !== ben && kisi[i].var && !h.includes(i)); return l.length ? l[r % l.length] : -1; };
 let laf = null; const lafDur = () => { clearInterval(laf); laf = null; };

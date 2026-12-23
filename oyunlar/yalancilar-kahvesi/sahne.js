@@ -1,7 +1,7 @@
 /* Yalancılar Kahvesi sahnesi: oyuncu masaya kendi gözünden bakar. Motorun olayları (kural.js) burada sırayla canlandırılır. Koltuklar bana göre: 0 ben, 1 solum, 2 karşım, 3 sağım.
    Mekânın ışığı önceden hesaplanıp kaplamaya işlenmiştir; telefonda yalnızca karakterler, kartlar ve bombalar ışıklandırılır. */
 import * as T from "/oyunlar/uc/three.js?v=2";
-import { karakterYukle } from "/oyunlar/yalancilar-kahvesi/karakter.js?v=2";
+import { karakterYukle } from "/oyunlar/yalancilar-kahvesi/karakter.js?v=3";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), YAK = x => 1 - Math.pow(1 - x, 3), IKI = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, GERI = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), bekle = ms => new Promise(r => setTimeout(r, ms)), ra = (a, b) => a + Math.random() * (b - a);
 /* AgX'e hafif kontrast ve doygunluk: gölgeler derinleşir */
 T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace("color = agxDefaultContrastApprox( color );", "color = agxDefaultContrastApprox( color );\ncolor = pow( color, vec3( 1.16 ) ); color = mix( vec3( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ) ), color, 1.04 );");
@@ -61,7 +61,7 @@ export class Sahne {
   otur(kisi, ben) {
     this.ben = ben; this.kis.forEach(x => { this.s.remove(x.kr.kok, x.b.g, x.b.p); }); this.yigin.forEach(x => this.s.remove(x)); this.yigin = []; this.elTemizle(); this.par = []; this.gerilim = 0; this.kis = kisi.map((p, i) => {
       const y = (i - ben + kisi.length) % kisi.length, kr = this.kar[p.kar], a = ACI[y]; kr.kok.position.set(Math.sin(a) * SA, 0, Math.cos(a) * SA); kr.kok.rotation.y = a + Math.PI; kr.kok.updateMatrixWorld(true); const bev = kr.kok.localToWorld(BOMBA_EV.clone()), pev = kr.kok.localToWorld(PENSE_EV.clone()); if (!y) { bev.set(.45, MY, .40); pev.set(.59, MY + .012, .34); kr.kok.position.z += .16; kr.kok.updateMatrixWorld(true); }
-      this.s.add(kr.kok); kr.kok.visible = true; kr.canli = true; kr.ifade("sakin"); kr.mal.userData.u.kurum.value = 0; for (const n in kr.y) kr.y[n].h = 0; kr.y.egil.h = .05; kr.mesgul = false; kr.ben = !y; kr.dinlen(); for (const n of ["yuz", "kafa"]) if (kr.ag[n]) kr.ag[n].visible = y !== 0;
+      this.s.add(kr.kok); kr.kok.visible = true; kr.canli = true; kr.ifade("sakin"); kr.mal.userData.u.kurum.value = 0; for (const n in kr.y) kr.y[n].h = 0; kr.y.egil.h = .05; kr.mesgul = false; kr.ben = !y; kr.dinlen(); kr.basAg.forEach(o => { o.visible = y !== 0; });
       const b = this.bombaYap(), o = { kr, y, p, b, bev, pev, kart: [], adet: 0 }; b.g.position.copy(bev); b.g.rotation.y = b.y0 = Math.atan2(0 - bev.x, 1.36 - bev.z); b.p.position.copy(pev); b.p.rotation.set(0, kr.kok.rotation.y + .5, 0); this.bombaKur(b, p.kablo || [0, 0, 0]); if (p.var === false) { b.g.visible = b.p.visible = false; this.elendi(o, true); } return o;
     }); this.kis.forEach(x => this.bakS(x, null));
   }
@@ -103,7 +103,10 @@ export class Sahne {
   async at(i, adet, idx, el) {
     const O = this, x = O.kis[i], kr = x.kr, yat = () => new T.Quaternion().setFromEuler(new T.Euler(Math.PI / 2, 0, ra(-.9, .9))), hed = n => V(ra(-.03, .03) + (n - (adet - 1) / 2) * .04, MY + .003 + O.yigin.length * .0012 + n * .0014, ra(-.04, .04)); O.son = []; let ks = [];
     kr.mesgul = true; if (x.y === 0) { ks = idx.map(n => O.el[n]); const kl = O.el.filter((_, n) => !idx.includes(n)); ks.forEach(g => { O.c.updateMatrixWorld(true); O.s.attach(g); O.elBirak(g); }); O.secili.clear(); O.el = kl; kl.forEach((g, n) => { g.userData.i = n; O.elGorunum(g, n); }); if (!kl.length) kr.dinlen("L"); }
-    else { ks = x.kart.splice(-adet); ks.forEach(g => { g.elde = false; }); x.adet -= adet; if (!x.kart.length) setTimeout(() => kr.dinlen("L"), 500); O.bakS(x, V(0, .8, 0)); kr.elGit("R", kr.kok.worldToLocal(kr.elYeri("L")).add(V(-.03, .02, .03)), { f: V(.4, .3, .8), n: V(.6, -.2, -.7), k: "tut", s: .10 }); await bekle(300); }
+    else { ks = x.kart.splice(-adet); ks.forEach(g => { g.elde = false; }); x.adet -= adet; if (!x.kart.length) setTimeout(() => kr.dinlen("L"), 500); O.bakS(x, V(0, .8, 0)); kr.elGit("R", kr.kok.worldToLocal(kr.elYeri("L")).add(V(-.03, .02, .03)), { f: V(.4, .3, .8), n: V(.6, -.2, -.7), k: "tut", s: .10 }); await bekle(300);
+      // seçtiği kartları sağ eli yelpazeden çeker; kartlar parmaklarının arasında masaya gider
+      kr.y.egil.h = .20; kr.elGit("R", V(-.02, .90, .60), { f: V(.05, -.10, 1), n: V(0, -1, .1), k: "kiskac", dir: .3, s: .13 }); const q0 = ks.map(g => g.quaternion.clone()), p0 = ks.map(g => g.position.clone()), kq = kr.kok.getWorldQuaternion(new T.Quaternion()), yq = kq.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(Math.PI / 2 - .12, 0, 0)));
+      await O.oynat(430, (t, h) => { const f = kr.R.f.x.clone().normalize().applyQuaternion(kq), el = kr.elYeri("R").add(f.multiplyScalar(.075)), u = k01(h * 3.2); ks.forEach((g, n) => { g.position.lerpVectors(p0[n], el.clone().add(V((n - (adet - 1) / 2) * .016, -.016 - n * .002, 0).applyQuaternion(kq)), u); g.quaternion.slerpQuaternions(q0[n], yq, u); }); }); }
     kr.y.egil.h = .24; kr.elGit("R", V(-.03, .81, .78), { f: V(.12, -.18, 1), n: V(0, -1, .1), k: "tut", dir: .25, s: .13 }); O.herkesBak(i);
     await Promise.all(ks.map(async (g, n) => { await bekle(n * 100); O.ses("kart"); const p = hed(n), r = yat(); O.yigin.push(g); O.son.push(g); await O.uc(g, p, r, 440, .07); g.scale.setScalar(1); O.sars(.002); }));
     kr.elGit("R", V(-.03, .79, .74), { k: "acik", s: .09 }); await bekle(190); kr.dinlen("R"); kr.y.egil.h = .05; if (x.y) { kr.ifade(["sakin", "kurnaz", "gulum", "sakin"][Math.floor(Math.random() * 4)]); O.bakS(x, O.basK((i + 1) % O.kis.length), .3); } kr.mesgul = false;
@@ -196,7 +199,7 @@ export class Sahne {
     this.kos = this.kos.filter(a => { a.t = Math.min(1, a.t + dt * 1000 / a.ms); a.f(a.yum(a.t), a.t); if (a.t >= 1) { a.r(); return false; } return true; }); this.kameraAdim(dt); this.elYer(dt); const t = performance.now() / 1000;
     for (const x of this.kis) {
       const kr = x.kr, b = x.b, q = kr.kok.quaternion; kr.guncelle(dt);
-      if (x.kart.length && x.kart[0].elde && x.y) { const p = kr.b.LeftHandMiddle1.getWorldPosition(V()), n = x.kart.length; x.kart.forEach((g, i) => { if (!g.elde) return; const u = i - (n - 1) / 2, h = p.clone().add(V(.012 + u * .026, .058 - Math.abs(u) * .005, -.004 - i * .0014).applyQuaternion(q)); g.position.lerp(h, Math.min(1, dt * 14)); const hq = q.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(-.32, Math.PI + .12, u * .17))); g.quaternion.slerp(hq, Math.min(1, dt * 12)); }); }
+      if (x.kart.length && x.kart[0].elde && x.y) { const p = kr.b.LeftHandMiddle1.getWorldPosition(V()), n = x.kart.length; x.kart.forEach((g, i) => { if (!g.elde) return; const u = i - (n - 1) / 2, h = p.clone().add(V(-.012 + u * .026, .050 - Math.abs(u) * .005, -.022 - i * .0014).applyQuaternion(q)); g.position.lerp(h, Math.min(1, dt * 14)); const hq = q.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(-.32, Math.PI + .12, u * .17))); g.quaternion.slerp(hq, Math.min(1, dt * 12)); }); }
       // bomba: eldeyse avuca oturur, değilse yerinde durur
       if (b.g.visible) {
         const yaw = Math.atan2(this.c.position.x - b.g.position.x, this.c.position.z - b.g.position.z); b.y1 = b.elde ? yaw : b.y0; if (b.elde) { const a = kr.avuc("L").add(V(0, .024, 0)); b.g.position.lerp(a, Math.min(1, dt * 26)); } else b.g.position.lerp(x.bev, Math.min(1, dt * 9)); let f = b.y1 - b.g.rotation.y; while (f > Math.PI) f -= Math.PI * 2; while (f < -Math.PI) f += Math.PI * 2; b.g.rotation.y += f * Math.min(1, dt * 9); const eg = b.elde ? -.18 : 0; b.kf.rotation.x += (eg - b.kf.rotation.x) * Math.min(1, dt * 8);

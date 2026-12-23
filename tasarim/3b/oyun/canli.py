@@ -8,7 +8,7 @@ def BN(*a):return sum(WN[:,i] for i,k in enumerate(BON) if any(k==x or(x[-1]=='*
 def hashn(P,f=60.):q=np.sin(P@A([127.1,311.7,74.7])*f*.013)*43758.5453;return q-np.floor(q)
 A=np.array
 R=dict(
- aslan=dict(ana='#dd8f35',acik='#f5dfb4',koyu='#a85a1c',kic='#c98672',burun='#6b332a',goz='#7a4a14',kas='#7a3410',kapak='#c97d2c',sac=('#8c3a10','#d9742a'),yele=1,gomlek='#f4efe6',yelek='#7a1626',eld='#2a2326',pan='#2b2730',kravat='#d9a93a',cins='male',kilo='averageweight'),
+ aslan=dict(ana='#dd8f35',acik='#f5dfb4',koyu='#a85a1c',kic='#c98672',burun='#6b332a',goz='#7a4a14',kas='#7a3410',kapak='#c97d2c',sac=('#94480f','#dd9238'),yele=1,gomlek='#f4efe6',yelek='#7a1626',eld='#3b3034',pan='#2b2730',kravat='#d9a93a',cins='male',kilo='averageweight'),
  kedi=dict(ana='#f3e9dc',acik='#fbf6ee',koyu='#d98d4a',kic='#e9a79c',burun='#d8707a',goz='#3fae6a',kas='#6a4a3a',kapak='#e7cbb4',sac=('#e9dccb','#fbf4ea'),gomlek='#f6d9df',yelek='#2f2a45',eld='#f2ece6',pan='#2a2636',kravat='#d6456b',cins='female',kilo='averageweight'),
  tilki=dict(ana='#dc661f',acik='#faf1e4',koyu='#2c1c1a',kic='#3a2723',burun='#1c1416',goz='#d99a1c',kas='#5a2410',kapak='#c4561a',sac=('#b84a12','#f08a3a'),gomlek='#e9e4d6',yelek='#3f5a3a',eld='#4a2f22',pan='#3a3226',kravat='#8c2f2a',cins='male',kilo='minweight'),
  ayi=dict(ana='#6f4528',acik='#c4915f',koyu='#4a2c18',kic='#a87650',burun='#1b1210',goz='#3a2112',kas='#3a2112',kapak='#5f3a20',sac=('#54321b','#8a5a36'),gomlek='#c9d6c4',yelek='#8c5a22',eld='#3a2a20',pan='#33302b',kravat='#c23a2a',cins='male',kilo='maxweight'),
