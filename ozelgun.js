@@ -439,7 +439,7 @@
       .rz .afis #selam{position:absolute;top:36px;left:18px;right:18px;margin:0;z-index:2}
       .rz .afis img{order:1}
       .rz .afis .rz-kutu{order:4;margin:-30px 0 0;padding:0 18px 18px;position:relative;z-index:2}
-      html.rz body #ana>.afis::after{opacity:${S && S.t ? .72 : 0}}
+      html.rz body #ana>.afis::after{opacity:${S && S.t ? .4 : 0}}
       .rz .afis img{position:relative;display:block;width:100%;height:170px;object-fit:cover;object-position:78% 40%;
         height:210px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
       .rz .afis .ust-bilgi h1{font-size:22px}
