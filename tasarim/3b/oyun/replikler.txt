@@ -1,0 +1,301 @@
+# karakter|durum|[ton] söz   (durum: gunes, ay, yildiz, at, blof, suphe, yalanci, yakalan, hakli, kablo, kurtul, patla, kazan, bekle, laf, tepki)
+aslan|gunes|[booming] Güneş attım. Benim gibi parlak!
+aslan|ay|[booming] Ay bu! Kükreyerek söylüyorum.
+aslan|yildiz|[booming] Yıldız dedim, yıldız!
+aslan|at|[proudly] Al bakalım, kral ikramı.
+aslan|at|[confident] Bunlar saraydan taze geldi.
+aslan|at|[proudly] Ben attım, sen eğil.
+aslan|at|[deep voice] Kartlarım da yelem gibi, kusursuz.
+aslan|blof|[nervous] Aslan yalan söyler mi hiç? Hı?
+aslan|blof|[clears throat] Öhöm. Kral sözü bu.
+aslan|blof|[nervous] Terlemedim! Yelem ıslak, o kadar.
+aslan|suphe|[suspicious] Hmm. Kokunu aldım senin.
+aslan|suphe|[suspicious] Bıyıkların titriyor, hayırdır?
+aslan|suphe|[deep voice] Gözüme bak. İkisine birden!
+aslan|suphe|[suspicious] Bu ormanda bir yalan dolaşıyor.
+aslan|yalanci|[shouting] Yalancı! Kükrerim bak!
+aslan|yalanci|[shouting] Yalancı! Krala mı yutturuyorsun?
+aslan|yalanci|[shouting] Yalancıı! Aç şu kartları!
+aslan|yalanci|[furious] Yalancı! Tahtım sallandı be!
+aslan|yakalan|[embarrassed] Şey... Kral şakası yaptım.
+aslan|yakalan|[gasps] Beni mi? Beni mi yakaladın?
+aslan|yakalan|[grumbling] Bu saray darbesidir!
+aslan|hakli|[proudly] Gördün mü? Kral haklıymış!
+aslan|hakli|[laughs loudly] Ha ha! Özür dilekçeni bekliyorum.
+aslan|hakli|[booming] Doğruydu! Şimdi diz çök.
+aslan|kablo|[trembling voice] Kralım ben, elim niye titriyor?
+aslan|kablo|[whispers] Sarı yeleme benziyor. Kıyamam ki.
+aslan|kablo|[nervous] Mavi mi? Yeşil mi? Anne?
+aslan|kablo|[trembling voice] Yelem yanarsa küserim, söyleyeyim.
+aslan|kurtul|[relieved] Ohh! Kral hâlâ kral!
+aslan|kurtul|[exhales] Yelem duruyor mu? Duruyor!
+aslan|kurtul|[laughs loudly] Korkmadım ki! Kim ağladı?
+aslan|kurtul|[relieved] Tacım bile terledi be.
+aslan|patla|[dazed] Yelem... Fönüm gitti!
+aslan|patla|[coughs] Kral... biraz... mangal oldu.
+aslan|patla|[crying] Bu kömür rengi bana hiç gitmedi!
+aslan|kazan|[booming] Orman da benim, kahvehane de!
+aslan|kazan|[laughs loudly] Alkışlayın! Oturarak değil, ayakta!
+aslan|kazan|[proudly] Taç kime yakışır? Bana!
+aslan|bekle|[bored] Kral bekletilmez, hadi!
+aslan|bekle|[yawns] Bir şekerleme yapsam mı?
+aslan|bekle|[impatient] Yelem beyazladı beklerken.
+aslan|bekle|[bored] Sıra bana gelince uyandırın.
+aslan|laf|[mocking] Sen bu masaya fazla küçüksün.
+aslan|laf|[mocking] Kedi misin, minder mi?
+aslan|laf|[teasing] Yelen yok, havan var.
+aslan|laf|[laughs] Blöfün de senin gibi, tüy siklet.
+aslan|tepki|[roars] Rooaar!
+aslan|tepki|[laughs loudly] Hah hah haa!
+aslan|tepki|[grumbling] Hrrrmf.
+aslan|tepki|[gasps] Hiih!
+kedi|gunes|[flirty] Güneş canım. İçin ısınsın.
+kedi|ay|[purring] Ay ışığı gibi, tıpkı ben.
+kedi|yildiz|[flirty] Yıldız attım. Benden sana.
+kedi|at|[purring] Usulca bırakıyorum, mırr.
+kedi|at|[playful] Al şekerim, patimle seçtim.
+kedi|at|[flirty] Bana inanmayan gözüme baksın.
+kedi|at|[playful] Tıpış tıpış attım işte.
+kedi|blof|[innocent] Ben mi? Süt dökmüş kedi miyim?
+kedi|blof|[flirty] Yalan bana hiç yakışmaz ki.
+kedi|blof|[nervous giggle] Kuyruğum niye mi oynuyor? Dans!
+kedi|suphe|[suspicious] Hmm, burnuma balık kokuyor.
+kedi|suphe|[teasing] Yüzün kızardı tatlım.
+kedi|suphe|[suspicious] Bıyığım kaşındı. Yalan var.
+kedi|suphe|[purring] Emin misin canım? Çok mu emin?
+kedi|yalanci|[shouting] Yalancı! Tırnaklarım çıktı!
+kedi|yalanci|[excited] Yalancı! Yüzün kızardı, yakaladım!
+kedi|yalanci|[dramatically] Yalancı! Kalbimi kırdın, aç!
+kedi|yalanci|[shouting] Yalancı şekerim! Miyav!
+kedi|yakalan|[embarrassed] Ay, fare gibi yakalandım.
+kedi|yakalan|[innocent] Patim kaydı canım, vallahi.
+kedi|yakalan|[pouting] Küstüm. Mama da istemem.
+kedi|hakli|[smug] Demiştim tatlım. Miyav.
+kedi|hakli|[giggles] Hi hi! Özür balığı isterim.
+kedi|hakli|[purring] Haklı olmak ne güzel, mırr.
+kedi|kablo|[trembling voice] Ay ojelerim bozulacak!
+kedi|kablo|[whispers] İp gibi duruyor. Oynasam mı?
+kedi|kablo|[nervous] Sarıyı mı kessem, maviyi mi?
+kedi|kablo|[trembling voice] Dokuz canım vardı, değil mi?
+kedi|kurtul|[relieved] Oh! Sekiz canım daha var! [purring] Mırrr.
+kedi|kurtul|[giggles] Tüyüm bile kıpırdamadı canım.
+kedi|kurtul|[exhales] Mırr, bana bir süt lütfen.
+kedi|kurtul|[relieved] Ay bayılıyordum, tutun beni!
+kedi|patla|[crying] Tüylerim! Daha yeni taratmıştım!
+kedi|patla|[dazed] Miyav... kaçıncı canımdı bu?
+kedi|patla|[coughs] Siyah kedi oldum, uğursuzum artık.
+kedi|kazan|[excited] Kazandım! Bütün balıklar benim!
+kedi|kazan|[purring] Güzellik bir, siz sıfır.
+kedi|kazan|[giggles] Öpücükler! Ama uzaktan.
+kedi|bekle|[bored] Yalanıp temizlendim, hâlâ mı?
+kedi|bekle|[yawns] Minderim nerede benim?
+kedi|bekle|[impatient] Hadi canım, tırnak törpüledim bitti.
+kedi|bekle|[playful] Şu yumağı kim aldı?
+kedi|laf|[teasing] Sen blöf yap, ben gülerim.
+kedi|laf|[mocking] Ay o surat ne öyle?
+kedi|laf|[flirty] Gömleğin güzel, oyunun değil.
+kedi|laf|[giggles] Fare bile senden iyi saklanır.
+kedi|tepki|[purring] Mırrrr.
+kedi|tepki|[giggles] Hi hi hi!
+kedi|tepki|[hisses] Hısss!
+kedi|tepki|[gasps] Aaay!
+tilki|gunes|[slyly] Güneş. Balçıkla sıvamadım, söz.
+tilki|ay|[slyly] Ay attım. Yarısı da sende kalsın.
+tilki|yildiz|[slyly] Yıldız dostum, kayan cinsinden.
+tilki|at|[smooth] Buyur, garantili ürün.
+tilki|at|[slyly] İade yok, ona göre.
+tilki|at|[playful] Sana özel fiyat, sana özel kart.
+tilki|at|[smooth] Gözün kapalı inan bana.
+tilki|blof|[slyly] Tilki yalan söylemez. Pazarlama yapar.
+tilki|blof|[nervous laugh] He he. Çok doğru bu. Çok.
+tilki|blof|[whispers] Bakma öyle, dürüstüm bugün.
+tilki|suphe|[suspicious] Bu numarayı ben icat ettim.
+tilki|suphe|[slyly] Hmm. Tezgâh kokusu alıyorum.
+tilki|suphe|[suspicious] Kuyruğun açıkta kalmış dostum.
+tilki|suphe|[teasing] Az önce bir yutkundun sanki?
+tilki|yalanci|[shouting] Yalancı! Usta çırağı tanır!
+tilki|yalanci|[excited] Yalancı! Kümeste yakaladım seni!
+tilki|yalanci|[shouting] Yalancı! Numaran son kullanmış!
+tilki|yalanci|[laughs] Yalancı! Bana mı satıyorsun bunu?
+tilki|yakalan|[nervous laugh] He he. Eğitim amaçlıydı.
+tilki|yakalan|[embarrassed] Kahretmesin, müşteri uyanık çıktı.
+tilki|yakalan|[slyly] Sen de tilkiymişsin, helal.
+tilki|hakli|[smug] Faturasını da keseyim mi?
+tilki|hakli|[laughs] Bir kere doğru söyledim, inanmadın!
+tilki|hakli|[slyly] Dürüstlük en iyi tuzakmış.
+tilki|kablo|[nervous] Bunun kullanma kılavuzu yok mu?
+tilki|kablo|[whispers] Mavi fazla sessiz. Şüpheli.
+tilki|kablo|[trembling voice] Pazarlık yapsak mı bomba kardeş?
+tilki|kablo|[nervous] Kuyruğumla kessem sayılır mı?
+tilki|kurtul|[relieved] Oh be, ucuz atlattım! [evil laugh] He he hee!
+tilki|kurtul|[laughs] Hesapladım ben onu. Şansla.
+tilki|kurtul|[exhales] Kürküm sigortasızdı, ucuz kurtuldu.
+tilki|kurtul|[relieved] Kurnazlık bu işte, he he!
+tilki|patla|[dazed] İade... etmek... istiyorum.
+tilki|patla|[coughs] Kızıldım, füme oldum.
+tilki|patla|[crying] Kuyruğumdan duman çıkıyor!
+tilki|kazan|[laughs] Dükkânı kapatıyorum, hepsi satıldı!
+tilki|kazan|[smug] Zekâ bende, bomba sizde.
+tilki|kazan|[excited] He he he! Tilki yine kümeste!
+tilki|bekle|[impatient] Vakit nakit dostum, hadi.
+tilki|bekle|[bored] Bu arada halı lazım mı?
+tilki|bekle|[slyly] Düşün düşün, ben beklerim.
+tilki|bekle|[whispers] Bir plan kurdum bile.
+tilki|laf|[teasing] Senin blöfün bana ninni gelir.
+tilki|laf|[mocking] Bu yüzle poker oynama sakın.
+tilki|laf|[slyly] Sana bir köprü satayım mı?
+tilki|laf|[laughs] Tavuk bile daha iyi saklar.
+tilki|tepki|[evil laugh] He he hee!
+tilki|tepki|[whistles] Fiyuuu.
+tilki|tepki|[gasps] Hiii!
+tilki|tepki|[sighs] Off of.
+ayi|gunes|[slowly] Güneş. Bal gibi sarı.
+ayi|ay|[slowly] Ay bu. Yuvarlak, kurabiye gibi.
+ayi|yildiz|[warmly] Yıldız attım. Yenmiyor, denedim.
+ayi|at|[slowly] Al. Pençem sıkıştı biraz.
+ayi|at|[warmly] Koca patiyle zor oluyor bu iş.
+ayi|at|[deep voice] Attım. Şimdi yemek var mı?
+ayi|at|[slowly] Bunlar doğru. Galiba.
+ayi|blof|[nervous] Ayılar yalan bilmez. Yani, az bilir.
+ayi|blof|[mumbling] Bakma bana, bal yedim ondan.
+ayi|blof|[nervous] Doğru canım. Çok doğru. Offf.
+ayi|suphe|[suspicious] Hımm. Burnum bir şey diyor.
+ayi|suphe|[slowly] Dur. Düşünüyorum. Zor oluyor.
+ayi|suphe|[grumbling] Bana ayı muamelesi yapma.
+ayi|suphe|[suspicious] Sen o kartı saydın mı?
+ayi|yalanci|[shouting] Yalancı! Kış uykumdan uyandım!
+ayi|yalanci|[shouting] Yalancı! Masayı deviririm ha!
+ayi|yalanci|[furious] Yalancı! Balıma mı göz diktin?
+ayi|yalanci|[shouting] Yalancıı! Ayıp be ayıp!
+ayi|yakalan|[embarrassed] Eee, patim yanlış saydı.
+ayi|yakalan|[sadly] Yakalandım. Sarılsak geçer mi?
+ayi|yakalan|[mumbling] Yalan ağır geldi zaten.
+ayi|hakli|[laughs] Ho ho! Ayı doğru söylemiş!
+ayi|hakli|[proudly] Gördün mü? Bir kavanoz bal isterim.
+ayi|hakli|[warmly] Olsun, üzülme. Ama kes kabloyu.
+ayi|kablo|[trembling voice] Bu kablolar çok ince be!
+ayi|kablo|[nervous] Sarı bal rengi. Kesmem, kıyamam.
+ayi|kablo|[mumbling] Keşke uyuyor olsaydım.
+ayi|kablo|[trembling voice] Anneciğim, patim terledi.
+ayi|kurtul|[relieved] Ohhh! Acıktım şimdi.
+ayi|kurtul|[exhales] Uff. Göbeğim bile titredi.
+ayi|kurtul|[laughs] Ho ho! Yaşasın, bal!
+ayi|kurtul|[relieved] Gel bir sarılayım, korktum be.
+ayi|patla|[dazed] Kış mı geldi? Uyuyayım ben.
+ayi|patla|[coughs] Izgara kokuyor. Aa, benmişim.
+ayi|patla|[crying] Balım da gitti, tüyüm de!
+ayi|kazan|[laughs] Ho ho ho! Ziyafet benden!
+ayi|kazan|[excited] Kazandım! Şimdi uyuyabilirim!
+ayi|kazan|[warmly] Hepinizi sıkıca kucaklıyorum!
+ayi|bekle|[yawns] Uyumuşum. Sıra kimde?
+ayi|bekle|[bored] Karnım gurulduyor, duydunuz mu?
+ayi|bekle|[slowly] Acele etme. Kışa daha var.
+ayi|bekle|[mumbling] Bal. Bal. Bal. Efendim?
+ayi|laf|[teasing] Sen bir lokmalıksın be.
+ayi|laf|[laughs] O blöfe arılar bile güler.
+ayi|laf|[slowly] Küçüksün ama sesin çok çıkıyor.
+ayi|laf|[warmly] Kızma, yanağını sıkarım.
+ayi|tepki|[grumbling] Hommm.
+ayi|tepki|[laughs] Ho ho ho!
+ayi|tepki|[yawns] Aaahh.
+ayi|tepki|[gasps] Hooo!
+kurt|gunes|[raspy] Güneş. Sevmem ama attım.
+kurt|ay|[dramatically] Ay! Uluyasım geldi!
+kurt|yildiz|[raspy] Yıldız. Gecenin şahidi var.
+kurt|at|[deep voice] Kart masada. Soru yok.
+kurt|at|[raspy] Attım. Gerisi senin derdin.
+kurt|at|[serious] Kurt sözü kısa olur.
+kurt|at|[deep voice] Al. Dişlerimi göstermeden.
+kurt|blof|[serious] Yalan mı? Ben mi? Komik.
+kurt|blof|[nervous] Kulağım seğirmiyor. Rüzgâr o.
+kurt|blof|[raspy] Fazla soru soran üşür.
+kurt|suphe|[suspicious] İzini sürüyorum, haberin olsun.
+kurt|suphe|[whispers] Kalbin hızlı atıyor. Duyuyorum.
+kurt|suphe|[raspy] Bu koku. Yalan kokusu.
+kurt|suphe|[suspicious] Kuzu postuna mı girdin sen?
+kurt|yalanci|[shouting] Yalancı! Sürü seni duydu!
+kurt|yalanci|[furious] Yalancı! Dişime göresin!
+kurt|yalanci|[shouting] Yalancı! Av bitti, aç kartı!
+kurt|yalanci|[growls] Yalancı! Kurda kurt numarası ha!
+kurt|yakalan|[grumbling] Hrrr. Bu gece uğursuz.
+kurt|yakalan|[embarrassed] Yalnız kurt, yalnız yakalandı.
+kurt|yakalan|[raspy] Kimseye anlatma bunu.
+kurt|hakli|[smug] Kurt izini şaşırmaz.
+kurt|hakli|[raspy] Şimdi kim kuzu, söyle?
+kurt|hakli|[evil laugh] Hah. Bombayı al bakalım.
+kurt|kablo|[whispers] Sessiz olun. Nefes bile almayın.
+kurt|kablo|[trembling voice] Karanlıktan korkmam. Bundan korkarım.
+kurt|kablo|[serious] Yeşil. Hayır. Mavi. Hayır!
+kurt|kablo|[nervous] Dolunayda gelseydik keşke.
+kurt|kurtul|[howls] Auuuu! Yaşıyorum!
+kurt|kurtul|[exhales] Hiç korkmadım. Pençem ıslak sadece.
+kurt|kurtul|[relieved] Ay beni korudu yine.
+kurt|kurtul|[raspy] Bir çay. Demli olsun.
+kurt|patla|[dazed] Auu... Yıldızlar çok yakın.
+kurt|patla|[coughs] Kara kurt derlerdi, oldu işte.
+kurt|patla|[crying] Karizmam duman oldu be!
+kurt|kazan|[howls] Auuuuu! Gece benim!
+kurt|kazan|[deep voice] Tek geldim, tek kazandım.
+kurt|kazan|[evil laugh] Sürü lideri belli oldu.
+kurt|bekle|[impatient] Ay battı, sen hâlâ düşün.
+kurt|bekle|[raspy] Avını bekleyen kurt sabırlıdır.
+kurt|bekle|[bored] Şu köşede uluyup gelsem?
+kurt|bekle|[growls] Hrrr. Hadi ama.
+kurt|laf|[mocking] Kuzucuk konuştu, dinleyin.
+kurt|laf|[teasing] Titreme, ısırmam. Bugün.
+kurt|laf|[raspy] Senden atkı bile olmaz.
+kurt|laf|[serious] Gözlerin çok şey anlatıyor.
+kurt|tepki|[howls] Auuuuuu!
+kurt|tepki|[growls] Hrrrrr.
+kurt|tepki|[evil laugh] Heh heh heh.
+kurt|tepki|[gasps] Hıhh!
+panda|gunes|[cheerful] Güneş! Sıcacık, mis gibi!
+panda|ay|[sleepy] Ay attım. Uykum geldi bak.
+panda|yildiz|[excited] Yıldız! Dilek tuttum, söylemem!
+panda|at|[cheerful] Pat pat, attım!
+panda|at|[innocent] Siyahı beyazı belli, doğru bunlar.
+panda|at|[playful] Yuvarlana yuvarlana geldi kartlar.
+panda|at|[cheerful] Buyrun, bambu soslu!
+panda|blof|[innocent] Bu gözler yalan söyler mi?
+panda|blof|[nervous giggle] Hı hı! Doğru! Hı hı!
+panda|blof|[whispers] Yalan değil, şaka diyelim.
+panda|suphe|[curious] Aaa, sen niye terledin?
+panda|suphe|[suspicious] Bambum eğildi. Kesin yalan.
+panda|suphe|[innocent] Bir daha söylesene, gözümden kaçtı.
+panda|suphe|[suspicious] Hmm hmm hmm. Hmm!
+panda|yalanci|[shouting] Yalancı! Yalancı! Yalancı!
+panda|yalanci|[excited] Yalancı! Gördüm, iki gözümle!
+panda|yalanci|[shouting] Yalancı! Bambumu yere attım bak!
+panda|yalanci|[gasps] Yalancı! Çok ayıp, çok!
+panda|yakalan|[embarrassed] Ayy. Gözlerim zaten mordu.
+panda|yakalan|[crying] Bir kerecik yaptım, bir!
+panda|yakalan|[giggles] Hi hi, saklandım ama bulundum.
+panda|hakli|[cheerful] Yaşasın! Panda haklı, panda haklı!
+panda|hakli|[proudly] Ben dürüst bir pandayım.
+panda|hakli|[giggles] Oldu mu şimdi? Kes kes!
+panda|kablo|[trembling voice] Yeşil bambuya benziyor. Yesem? [giggles] Hi hi hi!
+panda|kablo|[nervous] O piti piti, karamela sepeti!
+panda|kablo|[whispers] Gözümü kapatıp kessem olur mu?
+panda|kablo|[crying] Ben yuvarlanmak istiyordum sadece!
+panda|kurtul|[excited] Yaşasın! Yuvarlanma zamanı!
+panda|kurtul|[relieved] Oh be! Nefesim göbeğime kaçmış.
+panda|kurtul|[giggles] Hi hi hi! Bomba beni sevdi!
+panda|kurtul|[exhales] Fuuuh. Bir bambu alayım.
+panda|patla|[dazed] Artık tamamen siyahım.
+panda|patla|[coughs] Beyaz yerlerim nereye gitti?
+panda|patla|[crying] Zebra bile olamadım!
+panda|kazan|[excited] Kazandım! Herkese bambu!
+panda|kazan|[laughs] Hey hey! Yuvarlak şampiyon!
+panda|kazan|[cheerful] Panda bir numara! Tombul bir numara!
+panda|bekle|[yawns] Aaah. Uyudum uyandım, hâlâ sen.
+panda|bekle|[playful] Lay lay lom. Sıra kimde?
+panda|bekle|[munching] Kıtır kıtır. Beni beklemeyin.
+panda|bekle|[impatient] Hadi hadi hadi hadi!
+panda|laf|[teasing] Blöfün göbeğimden büyük.
+panda|laf|[giggles] Suratın bambu gibi uzadı.
+panda|laf|[playful] Sen üzül, ben yuvarlanayım.
+panda|laf|[innocent] Kötü oynuyorsun ama tatlısın.
+panda|tepki|[giggles] Hi hi hi hi!
+panda|tepki|[yawns] Aaaahh.
+panda|tepki|[gasps] Aaa!
+panda|tepki|[crying] Ühü ühü.
