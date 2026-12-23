@@ -91,14 +91,14 @@
     }
     if (tip) {
       var v = tipVeri[p.sinif];
-      if (!v) { kutu.innerHTML = '<div class="kc-bos">Program yükleniyor…</div>'; fetch("/yunusemredemir051-create/kampuscep/onizleme-97/tip/sinif" + p.sinif + ".json").then(function (r) { return r.json(); }).then(function (j) { tipVeri[p.sinif] = j; ciz(); }).catch(function () { kutu.innerHTML = '<div class="kc-bos">Program şu an yüklenemedi.</div>'; }); return; }
+      if (!v) { kutu.innerHTML = '<div class="kc-bos">Program yükleniyor…</div>'; fetch("/yunusemredemir051-create/kampuscep/onizleme-98/tip/sinif" + p.sinif + ".json").then(function (r) { return r.json(); }).then(function (j) { tipVeri[p.sinif] = j; ciz(); }).catch(function () { kutu.innerHTML = '<div class="kc-bos">Program şu an yüklenemedi.</div>'; }); return; }
       var w = haftaBul(v, hafta);
       if (w) { w.gunler.forEach(function (g, i) { if (i < 5) dersler[i] = w.p[i] || []; }); }
       else bilgi = "Bu hafta için ders programı yok (tatil ya da sınav haftası olabilir).";
       ilkHafta = iso(hafta) <= v.haftalar[0].gunler[0]; sonHafta = iso(hafta) >= v.haftalar[v.haftalar.length - 1].gunler[0];
       bilgi = bilgi || "";
     } else if (p.bolum === "adli") {
-      if (!adliVeri) { kutu.innerHTML = '<div class="kc-bos">Program yükleniyor…</div>'; fetch("/yunusemredemir051-create/kampuscep/onizleme-97/adli/program.json").then(function (r) { return r.json(); }).then(function (j) { adliVeri = j; ciz(); }).catch(function () { kutu.innerHTML = '<div class="kc-bos">Program şu an yüklenemedi.</div>'; }); return; }
+      if (!adliVeri) { kutu.innerHTML = '<div class="kc-bos">Program yükleniyor…</div>'; fetch("/yunusemredemir051-create/kampuscep/onizleme-98/adli/program.json").then(function (r) { return r.json(); }).then(function (j) { adliVeri = j; ciz(); }).catch(function () { kutu.innerHTML = '<div class="kc-bos">Program şu an yüklenemedi.</div>'; }); return; }
       var kayit = (adliVeri["o" + p.ogretim] || {})[p.sinif] || [];
       kayit.forEach(function (e) {
         if (p.sube !== "0" && e.sube && String(e.sube) !== p.sube) return;
