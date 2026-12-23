@@ -108,7 +108,7 @@ def kaynak_satiri(n):
 # Gündem kaydırıcısı: son dakika → öne çıkan → en yeniler; en fazla 8 haber
 KAY_SAYI = 8
 gundem_l = []
-for n in [x for x in H[:30] if x.get('son_dakika')] + [x for x in H[:30] if x.get('one_cikan')] + H:
+for n in sorted([x for x in H if x.get('ana')], key=lambda x: x['ana']) + [x for x in H[:30] if x.get('son_dakika')] + [x for x in H[:30] if x.get('one_cikan')] + H:
     if all(n is not g for g in gundem_l): gundem_l.append(n)
     if len(gundem_l) == KAY_SAYI: break
 m = gundem_l[0]
@@ -238,7 +238,9 @@ def ana_yaz(ix, ad, ic):
     return ix[:ix.index(a) + len(a)] + '\n' + ic + '      ' + ix[ix.index(b):]
 def ana_satir(n): return (f'        <a class="kh-s" href="/haberler/{n["slug"]}.html"><span><small>{n.get("rehber") or n["kategori"]}</small><b data-ceviri-yok>{n["baslik"]}</b><time datetime="{n["iso"]}">{n["tarih"]}</time></span><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"></a>\n')
 ix = open(R + 'index.html', encoding='utf-8').read(); ilk = ix
-sec = ([n for n in H if n['kategori'] == 'Üniversite ve Kampüs'][:3] + [n for n in H if n['kategori'] == 'Eğitim'][:1])[:4]
+# "ana" alanı (1-4) olan haberler ana sayfada o sırayla durur (site sahibi, 23 Aralık 2026: hocaların haberleri); boş yer kalırsa kampüs haberleri tamamlar
+sec = sorted([n for n in H if n.get('ana')], key=lambda n: n['ana'])
+sec = (sec + [n for n in H if n['kategori'] == 'Üniversite ve Kampüs' and n not in sec])[:4]
 if sec:
     m0 = sec[0]
     ix = ana_yaz(ix, 'haberler', f'        <a class="kh-m" href="/haberler/{m0["slug"]}.html"><img src="gorseller/haberler/{m0["gorsel"]}" alt="{e(m0["alt"])}" width="{m0["w"]}" height="{m0["h"]}" loading="lazy"><span><small>{m0["kategori"]}</small><b data-ceviri-yok>{m0["baslik"]}</b><time datetime="{m0["iso"]}">{m0["tarih"]}</time></span></a>\n' + ''.join(ana_satir(n) for n in sec[1:]))

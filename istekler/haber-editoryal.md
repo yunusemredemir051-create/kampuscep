@@ -104,6 +104,12 @@ gerçek kişi, sporcu, siyasetçi, takım forması/logosu, kurum amblemi çizdir
 - Figma'ya erişilemezse özel görsel gereken haber havuzdan görselle yayımlanır; havuz da boşsa haber yayımlanmaz ve site sahibine bildirilir.
 - Kullanılan promptlar PR açıklamasına ve site sahibine giden bildirime yazılır.
 
+## Eklenmeyecek haber türleri (site sahibi, 23 Aralık 2026)
+Şu türler bir daha yayımlanmaz: öğrenci affı, sınav tarihi ve sınav sonucu duyuruları (ALES, YDS, YKS, AGS, Oxford Test of English vb.),
+üniversitenin final/vize tarihleri (zaten Takvim'de var), genelge ve yönetmelik haberleri. Eskileri `bolum: "arsiv"` ile saklıdır.
+Ana sayfada bölüm hocalarının ve öğrencilerinin haberleri durur: Doç. Dr. Mesut Toğaçar, Dr. Öğr. Üyesi Yunus Emre Gür, Dr. Öğr. Üyesi Yeşim Ülgen Sönmez.
+Sıra `ana: 1-4` alanıyla verilir. Kaynak: yonbil.firat.edu.tr haberleri ya da site sahibinin verdiği bilgi; olmayan başarı uydurulmaz, unvan kaynaktaki gibi yazılır.
+
 ## Yayın akışı
 1. `haberler.json` başına yeni haberleri ekle (yeni olan en üstte).
 2. Kapakları hazırla (Görsel bölümü), `python3 .github/scripts/haber/haber_uret.py` çalıştır.

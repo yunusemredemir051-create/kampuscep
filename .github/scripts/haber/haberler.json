@@ -13,7 +13,6 @@
   "aciklama": "Eğitim Süreçlerinin Güvenliği Genelgesi, okul giriş-çıkış denetiminden sosyal medyadaki 15 yaş sınırına kadar 23 maddelik tedbir paketi getiriyor.",
   "gorsel_kaynak": "Temsilî görsel",
   "son_dakika": true,
-  "one_cikan": true,
   "ozet": "Eğitim Süreçlerinin Güvenliği konulu 2026/15 sayılı Cumhurbaşkanlığı Genelgesi 12 Aralık'ta Resmî Gazete'de yayımlandı. Okul güvenliği için 23 madde var.",
   "kaynak": "12 Aralık 2026 tarihli ve 33458 sayılı Resmî Gazete'de yayımlanan 2026/15 sayılı Eğitim Süreçlerinin Güvenliği konulu Cumhurbaşkanlığı Genelgesi (Memurlar.net/AA, Eğitim.net.tr, GDH Dijital ve 12punto aktarımıyla)",
   "kaynaklar": [
@@ -53,7 +52,8 @@
    "<p><b>Genelge hangi kurumları bağlıyor?</b> Metin, okul güvenliğiyle ilgili bütün kamu kurumlarına görev veriyor; protokolün taraf bakanlıkları başta olmak üzere valilikler ve emniyet birimleri uygulamada yer alıyor.</p>",
    "<p><b>15 yaş sınırı yeni mi getirildi?</b> Hayır. Kural, 10 Ekim 2026'da yayımlanan yönetmelikle belirlenmişti. Genelge, bu kuralın uygulanmasının takip edilmesini istiyor.</p>",
    "<p><b>Disiplin yönetmeliği değişti mi?</b> Henüz değil. Genelge, mevzuatın gözden geçirilmesini ve hazırlıkların hızla tamamlanmasını istiyor. Eğitim gündemindeki diğer gelişmeler için <a href=\"/haberler/?kategori=egitim\">KampüsCepte Eğitim haberlerine</a> göz atabilirsiniz.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "erdogan-trump-gorusmesi-ne-zaman-g20-miami",
@@ -1115,7 +1115,8 @@
    "<p><b>Sonuçlara nereden bakılır?</b> sonuc.osym.gov.tr adresinden ya da ÖSYM mobil uygulamasından, T.C. kimlik numarası ve aday şifresiyle.</p>",
    "<p><b>Yanlışlar doğruları götürüyor mu?</b> Hayır, yalnızca doğru cevaplar değerlendiriliyor.</p>",
    "<p><b>Sonuç belgesi eve gelir mi?</b> Hayır, ÖSYM basılı belge göndermiyor; belge sonuç sisteminden alınıyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "8-aralik-okullar-tatil-mi-kar-tatili-olan-iller",
@@ -1909,7 +1910,8 @@
     "ad": "İlkses (AA): 2026-ALES/3 tamamlandı, soru kitapçığı ve cevap anahtarı yayımlandı",
     "url": "https://ilkses.com.tr/egitim/2026-ales-3-tamamlandi-soru-kitapcigi-ve-cevap-anahtari-yayimlandi-469360"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "asgari-ucret-2027-ne-kadar-olacak",
@@ -4258,7 +4260,8 @@
    "<p><b>Sonuçlara nereden bakılır?</b> sonuc.osym.gov.tr adresinden ya da ÖSYM'nin mobil uygulamasından, T.C. kimlik numarası ve aday şifresiyle.</p>",
    "<p><b>YDS'de yanlışlar doğruyu götürüyor mu?</b> Hayır. ÖSYM kılavuzuna göre yalnızca doğru cevaplar değerlendiriliyor.</p>",
    "<p><b>YDS puanı kaç yıl geçerli?</b> Sınav tarihinden itibaren beş yıl; ancak kurumlar kendi ilanlarında farklı süre isteyebiliyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "ogrenci-affi-dgs-lisans-tamamlama",
@@ -4320,7 +4323,8 @@
    "<p><b>Son başvuru tarihi ne zaman?</b> 9 Aralık 2026. Mücbir sebep ve askerlik için ayrı süreler var.</p>",
    "<p><b>Başvuru nereye yapılıyor?</b> Kayıt hakkı kazandığınız ya da ilişiğinizin kesildiği üniversiteye.</p>",
    "<p><b>Geçmiş yılların harcı istenecek mi?</b> Hayır. YÖK'e göre kayıt tarihinden önceki yıllar için ücret alınmıyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "firat-oxford-test-of-english-23-aralik",
@@ -4381,7 +4385,8 @@
    "<p><b>Fırat Üniversitesi'ndeki sınav ne zaman?</b> 23 Aralık 2026 Çarşamba, saat 13.00'te YDYO binasındaki bilgisayar laboratuvarında.</p>",
    "<p><b>Dört modüle de girmek zorunlu mu?</b> Hayır. OUP'a göre modüller tek tek ya da birlikte alınabiliyor.</p>",
    "<p><b>Sonuçlar ne zaman açıklanıyor?</b> Dinleme ve okuma aynı gün; konuşma ve yazma çoğunlukla beş iş günü içinde, en geç 14 gün içinde.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "gecikme-zammi-yuzde-3-2",
@@ -5042,7 +5047,7 @@
    "<p><b>Hazırlık eğitimi ne zaman başlıyor?</b> Kayıtlar tamamlandıktan sonra 22 Şubat 2027'de başlayacak.</p>"
   ],
   "son_dakika": true,
-  "one_cikan": true
+  "bolum": "arsiv"
  },
  {
   "slug": "bina-yangin-yonetmeligi-2026",
@@ -5387,7 +5392,8 @@
     "ad": "ÖSYM duyurusu: 2026-ALES/3 sınava giriş belgeleri",
     "url": "https://osym.gov.tr/2026-ales3-sinava-giris-belgeleri-erisime-acildi"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "2027-ags-sinav-tarihi",
@@ -5432,7 +5438,8 @@
     "ad": "ÖSYM 2026 MEB-AGS Kılavuzu",
     "url": "https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-p9djhk-30105733.pdf"
    }
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "kpss-2026-2-tercih-tarihleri",
@@ -5861,7 +5868,8 @@
    "<p><b>Hem burs hem kredi alınabilir mi?</b> Hayır. KYK'da aynı dönemde yalnızca biri, burs ya da öğrenim kredisi alınabiliyor.</p>",
    "<p><b>Yeni kayıtlı öğrenciler aralıkta ne alacak?</b> Kasımda ekim ve kasımı birlikte alan öğrenciler, aralıkta diğer öğrenciler gibi bir aylık tutar alacak.</p>",
    "<p><b>Ödeme günü hafta sonuna denk gelirse ertelenir mi?</b> Kasımda ödemeler pazar günü de yapıldı. KYGM aksi yönde bir duyuru yapmadıkça aralıkta da 6 Aralık Pazar günü ödeme bekleniyor.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "2027-resmi-tatiller",
@@ -5937,7 +5945,8 @@
    "<p><b>Finaller hafta sonu da yapılabilir mi?</b> Evet. Takvimdeki final dönemi 4 Ocak Pazartesi ile 17 Ocak Pazar arasını kapsıyor; bölümler sınavları bu aralıktaki hafta sonlarına da yerleştirebilir.</p>",
    "<p><b>Bahar dönemi ne zaman başlıyor?</b> Dersler 8 Şubat 2027 Pazartesi günü başlıyor. Ders kaydı ve harç ödemesi ondan önceki hafta, 1-4 Şubat arasında.</p>",
    "<p><b>Bütünleme notu finalin yerine mi geçer?</b> Bütünleme sınavı, o dersin final sınavının yerine geçer; başarı notu vize ile bütünleme notu üzerinden hesaplanır. Ağırlıklar dersin ve birimin uygulamasına göre değişebileceği için bölümünüzün duyurusunu kontrol edin.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "gunde-kac-kahve-icilmeli-kafein-siniri",
@@ -6008,7 +6017,8 @@
    "<h2>Dönem planına nasıl yerleştirilmeli?</h2>",
    "<p>Fırat Üniversitesi'nin akademik takviminde bahar dönemi ara sınavları genellikle nisan ayına, finaller ise haziran ayına denk geliyor. Bu tablo, nisan ortasındaki ALES/1 için hazırlığın büyük bölümünün şubat ve mart aylarında tamamlanmasını gerektiriyor. Temmuz ayında art arda gelen ALES/2 ve YÖKDİL/2 ise finallerden sonra yoğun bir yaz çalışmasına imkân tanıyor. Sınav tarihlerini KampüsCepte'deki akademik takvimle yan yana koymak, hangi haftaların yükünün ağır olacağını önceden görmeyi kolaylaştırır.</p>",
    "<p>ÖSYM, sınav takviminin gerekli görülmesi hâlinde güncellenebileceğini belirtiyor; sonuç tarihleri de planlanan tarihler olarak yer alıyor. Başvuru ücretleri, oturum saatleri ve sınav kuralları her sınavın kılavuzuyla birlikte duyurulacak. Bu nedenle başvuru öncesinde ÖSYM'nin resmî sitesindeki duyuruları kontrol etmek en sağlıklı yol.</p>"
-  ]
+  ],
+  "bolum": "arsiv"
  },
  {
   "slug": "dso-saglikli-beslenme-olculeri-ogrenciler",
@@ -6080,7 +6090,8 @@
   "gorsel_kaynak": "Temsilî görsel",
   "saat": "18.45",
   "kaynak": "Dr. Öğr. Üyesi Yunus Emre Gür'ün öğrencilere duyurusu ve Finansal Veri Masası 1.0.1 kullanım kılavuzu",
-  "onceki_okunma": 49
+  "onceki_okunma": 49,
+  "ana": 1
  },
  {
   "slug": "yks-2027-takvimi-aciklandi",
@@ -6109,7 +6120,8 @@
    "<div class=\"kutu-bilgi\"><p><b>Üniversite öğrencilerini de ilgilendiriyor</b> Yerleştiği programı değiştirmek isteyen öğrenciler de YKS'ye yeniden girebiliyor. Sınava girmeyi düşünenlerin başvuru tarihlerini şimdiden takvimlerine işlemesi, vize ve final dönemleriyle çakışan hazırlık planını erkenden yapmalarını kolaylaştırır.</p></div>",
    "<p>Takvimin erken açıklanması, adaylara yaklaşık yedi aylık bir hazırlık süresini net biçimde planlama imkânı veriyor. Başvuru ve sınav tarihlerinde yapılabilecek olası değişiklikler ÖSYM tarafından duyurulacak.</p>"
   ],
-  "kaynak": "ÖSYM 2027 Yılı Sınav Takvimi (28 Ekim 2026)"
+  "kaynak": "ÖSYM 2027 Yılı Sınav Takvimi (28 Ekim 2026)",
+  "bolum": "arsiv"
  },
  {
   "slug": "kyk-burs-kredi-2026-2027-odemeler",
@@ -6521,7 +6533,8 @@
    "<p>Finans, yapay zekâ ve veri analitiğini bir araya getiren proje, yönetim bilişim sistemleri alanının disiplinler arası yapısını iyi yansıtan bir örnek olarak öne çıktı. Teknokent ödülü, öğrenci projelerinin laboratuvar ortamından çıkıp ticarileşme yolunda değerlendirilebileceğini gösteren önemli bir işaret olarak görülüyor.</p>",
    "<p>KampüsCepte olarak Ahmet Gün'ü ve danışmanı Prof. Dr. Bilal Solak'ı tebrik ediyoruz.</p>"
   ],
-  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu"
+  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu",
+  "ana": 4
  },
  {
   "slug": "mesut-togacar-akademik-basari-belgesi",
@@ -6542,7 +6555,8 @@
    "<div class=\"kutu-bilgi\"><p><b>Öğrenciler için not:</b> Akademik başarı listeleri yalnızca hocaların değil, bölümlerin de görünürlüğünü artırır. Lisansüstü eğitim, proje ve araştırma fırsatları ararken bölümündeki hocaların çalışma alanlarına göz atmak iyi bir başlangıç noktasıdır.</p></div>",
    "<p>KampüsCepte olarak Doç. Dr. Mesut Toğaçar'ı tebrik ediyoruz.</p>"
   ],
-  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu"
+  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu",
+  "ana": 2
  },
  {
   "slug": "tubitak-2209a-14-proje",
@@ -6566,7 +6580,8 @@
    "<p>2209-A'ya başvurmayı düşünüyorsan ilk adım, ilgi alanına yakın çalışan bir öğretim elemanıyla konuşmak. Ardından çözmek istediğin problemi net bir şekilde tanımlamak, benzer çalışmaları taramak ve uygulanabilir bir yöntem ile iş-zaman planı hazırlamak gerekiyor. Program takvimi ve güncel başvuru koşulları için TÜBİTAK'ın resmî duyurularını takip etmek en doğrusu.</p>",
    "<p>KampüsCepte olarak projeleri kabul edilen öğrencileri ve danışmanlarını tebrik ediyoruz.</p>"
   ],
-  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu"
+  "kaynak": "Fırat Üniversitesi Yönetim Bilişim Sistemleri Bölümü duyurusu",
+  "ana": 3
  },
  {
   "slug": "tipta-yapay-zeka-kongre-sunumu",
