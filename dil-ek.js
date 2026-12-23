@@ -1141,6 +1141,7 @@ Diğer rehber yazıları|More guides|Nivîsên din ên rêber|مقالات أخ�
 İlgili haberler|Related news|Nûçeyên têkildar|أخبار ذات صلة
 Paylaş|Share|Parve bike|مشاركة
 Bağlantıyı kopyala|Copy link|Girêdanê kopî bike|انسخ الرابط
+Geri:|Back:|Paş:|رجوع:
 Kapalı|Closed|Girtî|مغلق
 Çevre Sorunları|Environmental Issues|Pirsgirêkên Jîngehê|مشكلات البيئة
 Tarih Felsefesi|Philosophy of History|Felsefeya Dîrokê|فلسفة التاريخ

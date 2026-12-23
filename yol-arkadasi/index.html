@@ -53,6 +53,7 @@ body:not(.yeni) .onz { display: none !important; }
 body.banli #ekle-ac, body.banli [data-katil] { display: none !important; }
 body.misafir .profil, body.misafir #ekle-ac, body.misafir #form, body.misafir #filtre [data-f="benim"] { display: none !important; }
 footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1.6; color: var(--soluk); } footer a { color: inherit; }
+  @media (min-width: 821px) { .kh h1 { font-size: 36px; } .kh > img { width: 50%; max-width: 300px; inset-inline-end: 10px; } }
 </style>
 <!-- PWA -->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -152,8 +153,8 @@ footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1
 <div class="gizli" id="toast"></div>
 <script src="/bildirim.js?v=3"></script>
 <script src="/secim.js?v=1"></script>
-<script defer src="/dil.js?v=9"></script>
-<script defer src="/yeni.js?v=12"></script>
+<script defer src="/dil.js?v=10"></script>
+<script defer src="/yeni.js?v=13"></script>
 
 <script src="../veri.js?v=38"></script>
 <script src="../firebase-ayar.js?v=2"></script>
@@ -430,7 +431,7 @@ function listeCiz() {
   if (filtre === "otogar" || filtre === "havaalani" || filtre === "miniterminal") l = l.filter(i => i.yer === filtre);
   if (filtre === "benim" && ben) l = l.filter(i => i.sahipUid === ben.uid || (i.katilanlar || []).includes(ben.uid));
   if (!l.length) {
-    $("liste").innerHTML = `<div class="kb"><h3>${filtre === "benim" ? "Henüz bir yolculuğun yok" : "Şimdilik ilan yok"}</h3><p>${ben ? "Gideceğin saati ekle, aynı saatte gidenler seni bulsun." : "Giriş yapıp ilk ilanı sen ver, aynı saatte gidenler seni bulsun."}</p></div>`; detayCiz();
+    $("liste").innerHTML = `<div class="kb"><img class="kb-g" src="/gorseller/bos-ekran.webp" alt="" loading="lazy"><h3>${filtre === "benim" ? "Henüz bir yolculuğun yok" : "Şimdilik ilan yok"}</h3><p>${ben ? "Gideceğin saati ekle, aynı saatte gidenler seni bulsun." : "Giriş yapıp ilk ilanı sen ver, aynı saatte gidenler seni bulsun."}</p></div>`; detayCiz();
     return;
   }
   let html = "", sonGun = "";

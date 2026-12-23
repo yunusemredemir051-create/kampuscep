@@ -3,6 +3,13 @@
 Bu dosya haber üreten her ajanın uyacağı kurallardır. Site sahibinin istek metinleri: `istekler/haberler.md` (23 Kasım 2026,
 tasarım), `istekler/haber-platformu.md` (27 Kasım 2026, Türkiye haber platformuna dönüşüm). Çelişkide en yeni karar geçerlidir.
 
+**23 Aralık 2026 kararı (site sahibi, EN YENİ, aşağıdakilerin önündedir):** Haberler yalnızca **eğitim, kampüs ve öğrenci** haberleridir.
+- **Yazılmaz:** siyaset, 3. sayfa ve olay haberi, spor, magazin, genel ekonomi, dünya gündemi, "okullar tatil mi" türü tahmin haberleri.
+- Ana sayfada haber bölümü **vardır** ama menülerden sonra gelir. Bölüm `<!-- haberler:bas/son -->` işaretleri arasına üretici tarafından yazılır; elle düzenlenmez.
+- **Öğrenci Rehberi haberden ayrıdır** (`/rehber/`). Kalıcı "nasıl yapılır" yazısı haber listesine girmez.
+- Eski kapsam dışı haberler silinmedi: `"bolum": "arsiv"` ile listelerden kalktı, adresleri açılmaya devam eder.
+- 16 Aralık ("ana sayfada haber olmasın") ve 27 Kasım (Türkiye haber platformu) kararları bu kararla geçersizdir.
+
 **11 Aralık 2026 kararı (site sahibi):** "Haberleri aktifleştir." Haberler uygulamaya geri döndü (ana sayfadaki haber bölümü,
 masaüstü yan menüdeki ve mobil menüdeki "Haberler" bağlantısı) ve otomatik haber turları (günde 3 tur × 2 haber) yeniden açıldı.
 10 Aralık'taki durdurma kararı geçersizdir.
@@ -11,35 +18,32 @@ masaüstü yan menüdeki ve mobil menüdeki "Haberler" bağlantısı) ve otomati
 bölümü kaldırıldı; haberlere yalnızca yan menüdeki ve mobil menüdeki "Haberler" bağlantısından girilir. Haber turları sürer;
 haber_uret.py ana sayfada haber bölümü yoksa index.html'e dokunmaz. Bölümü geri eklemeyin.
 
-**27 Kasım 2026 kararı:** KampüsCepte Haberler yalnızca kampüs haberleri yayımlayan bir pano değildir. Memurlar.net gibi Türkiye ve dünya
-gündemini, kamu, eğitim, ekonomi, teknoloji, sağlık, spor ve yaşam haberlerini birlikte sunan bir haber platformudur. Öğrenciler,
-memurlar, kamu personeli adayları ve vatandaşların günlük hayatını doğrudan etkileyen haberler önceliklidir.
-
 ## Yayın ritmi
 - Günde **3 tur**: sabah, öğle ve akşam. Her turda **2 haber**, kontrol edildikten sonra **doğrudan yayına** girer (site sahibinin 23 Kasım onayı).
-- Bir turda iki haber **farklı kategoride** olur. Gün içinde mümkün olduğunca çok kategoriye yayılır; tek kategori günde 3 haberi geçmez.
+- Uygun konu yoksa tur **tek haberle ya da habersiz** kapatılır; sayıyı doldurmak için kapsam genişletilmez.
 - O turda yayımlanacak kadar güncel ve doğrulanmış konu yoksa eksik haberle tur kapatılır. **Haber uydurulmaz, doldurmak için zayıf haber yazılmaz.**
 
-## Kategoriler (yalnızca bunlar; `haber_uret.py` başka kategoriyi reddeder)
+## Kategoriler (yalnızca bu ikisi; `haber_uret.py` başka kategoriyi reddeder)
 | Kategori | Kapsam |
 |---|---|
-| Türkiye Gündemi | Ülke gündemi, Resmî Gazete kararları, yasalar, afetler, kamuoyunu ilgilendiren olaylar, siyasi gelişmeler (tarafsız) |
-| Memur ve Kamu | Memur maaşı ve zamları, toplu sözleşme, atama, tayin, görevde yükselme, kamu personel alımı, KPSS tercih/atama, sözleşmeli personel, kurum duyuruları |
-| Eğitim | YKS/TYT/AYT, ÖSYM sınavları (ALES, YDS, KPSS, AGS…), MEB, YÖK, öğretmen atamaları, KYK burs/kredi ve yurt, harç, burslar |
-| Ekonomi | Altın, döviz, enflasyon (TÜİK), faiz (TCMB), asgari ücret, emekli maaşları, vergiler ve ekonomik kararlar |
-| Teknoloji | Yapay zekâ, bilim, yeni teknolojiler, dijital dünya, siber güvenlik |
-| Sağlık | Sağlık sistemi, Sağlık Bakanlığı kararları, bilimsel araştırmalar, sağlıklı yaşam (kişisel tıbbi tavsiye yok) |
-| Dünya | Uluslararası gelişmeler |
-| Spor | Futbol, basketbol, voleybol ve diğer branşlar |
-| Yaşam | Günlük hayat, sosyal yaşam, kültür-sanat, resmî tatiller, ulaşım, hava ve mevsimsel gelişmeler |
-| Üniversite ve Kampüs | Üniversitelerden (öncelik Fırat Üniversitesi ve Elazığ) haberler, öğrenci etkinlikleri, akademik gelişmeler, öğrenci işleri rehberleri |
+| Üniversite ve Kampüs | Fırat Üniversitesi ve Elazığ (öncelik), diğer üniversiteler, öğrenci etkinlikleri, yurt, burs, staj, değişim programları, öğrenci işleri |
+| Eğitim | YÖK, ÖSYM ve MEB kararları, sınav takvimleri ve sonuçları (öğrenciyi ilgilendirenler), KYK burs/kredi, akademik takvim, mezuniyet |
+
+Kendine sor: "Bu haber Elazığ'daki bir üniversite öğrencisinin okulunu, sınavını, bursunu ya da yurdunu etkiliyor mu?" Cevap hayırsa yazma.
+
+## Öğrenci Rehberi (`"bolum": "rehber"`)
+- `"rehber"` alanı dört gruptan biridir: Ders ve sınav · Üniversite hayatı · Sağlıklı yaşam · Öğrenci işleri.
+- Özgün, en az ~350 kelime; soruya doğrudan cevap verir, uygulanabilir adım listesi içerir, boş genelleme yapmaz.
+- Her rakam ve araştırma sonucu gerçek kaynaktan alınır, `kaynak` alanına yazılır. Kaynağı olmayan öneri "öneri" gibi yazılır, bilimsel gerçek gibi sunulmaz.
+- Sağlık yazısında kişisel tıbbi tavsiye verilmez; gerektiğinde uzmana yönlendirilir.
+- Kapak gerçek fotoğraf gibi durur; aşağıdaki görsel kuralları geçerlidir.
 
 ## Konu seçimi: önem ve arama talebi
 Öncelik sırası:
 1. **Bugün açıklanan resmî karar ya da duyuru** (Resmî Gazete, ÖSYM, MEB, YÖK, KYK, bakanlıklar, TÜİK, TCMB, SGK, Devlet Personel Başkanlığı).
-2. Milyonları etkileyen gündem: maaş ve zam, asgari ücret, enflasyon, sınav sonuçları, atamalar, afet ve önemli olaylar.
+2. Çok öğrenciyi etkileyen gelişme: burs ve kredi, sınav sonucu, akademik takvim, yurt, harç, öğrenci affı.
 3. Çok aranan "ne zaman, kaç TL, nasıl başvurulur" soruları (bkz. "Aranan haberler ve Google'da üst sıra").
-4. Kalıcı (evergreen) rehber içerik yalnızca o tur için güncel ve doğrulanmış haber yoksa.
+4. Kalıcı içerik haber değil, Öğrenci Rehberi yazısıdır.
 
 Gündem takibi için bakılacak yerler: Memurlar.net, Anadolu Ajansı, TRT Haber, BBC Türkçe, NTV, CNN Türk, Habertürk, Dünya Gazetesi,
 Ekonomim; resmî kurumların duyuru sayfaları ve Resmî Gazete.
@@ -61,12 +65,10 @@ rehber olarak yazılabilir ve metinde ne zaman açıklandığı açıkça söyle
   Başlıkta iddia kesin bilgi gibi yazılmaz ("… iddiası", "… bekleniyor").
 - Alıntı yalnızca gerçek, kısa ve kaynağı belli olabilir (`hb-alinti` + `cite`).
 
-## Siyaset ve hassas konular
-- Siyasi haberler yer alabilir; dil **tarafsız ve yorumsuzdur**. Taraflar aynı ağırlıkta ve kendi açıklamalarıyla verilir; KampüsCepte'nin görüşü yazılmaz.
-- Yargılanan kişiler hakkında masumiyet karinesine uyulur; suç isnadı kesin hüküm gibi yazılmaz. Mağdurların, çocukların kimliği verilmez.
-- Afet ve olaylarda yalnızca AFAD, valilik, bakanlık gibi resmî kaynakların doğruladığı can kaybı ve rakamlar yazılır.
+## Hassas konular
+- Siyasi haber yazılmaz. Bir eğitim kararını siyasetçi duyurduysa yalnızca kararın öğrenciye etkisi yazılır; yorum, polemik ve parti adı girmez.
+- Suç, kaza ve intihar haberi yazılmaz. Mağdurların ve çocukların kimliği hiçbir metinde verilmez.
 - Sağlık içeriğinde kişisel tıbbi tavsiye verilmez; gerekiyorsa "uzmana danışın" notu eklenir.
-- Ekonomi haberlerinde yatırım tavsiyesi verilmez; altın/döviz fiyatı yazılıyorsa saatiyle ve kaynağıyla verilir.
 
 ## Haber alanları (`haber_uret.py` başında da yazılı)
 `slug, baslik, tarih ("27 Kasım 2026"), iso, saat (gerçek yayın saati, "08.15"), kategori, gorsel, w, h, alt, aciklama, gorsel_kaynak, ozet, govde, kaynak, kaynaklar`

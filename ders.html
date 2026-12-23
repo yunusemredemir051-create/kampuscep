@@ -457,7 +457,7 @@ html[data-tema="koyu"] .tu-soru .sik.secili .harf { background: var(--dolgu); co
   </footer>
 </div>
 
-<script src="kodatolye.js?v=3"></script>
+<script src="kodatolye.js?v=4"></script>
 <script>
 /* =====================================================================
    Ders sayfası: ders.html?d=ybs/1/bilisim-sistemleri
@@ -536,7 +536,7 @@ function listeCiz() {
   const cozulen = ders.uniteler.reduce((t, u) => { const k = oku(anahtar(u.no)); return t + (k ? k.cevap || 0 : 0); }, 0);
   if (!sek.some(x => x[0] === listeSekme) && sek.length) listeSekme = sek[0][0];
   let h = `
-    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/${ders.uniteler.length ? "ders-notlari" : "ortalama"}.webp" alt=""></header>
+    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/ders-sayfasi.webp" alt="" class="dibe"></header>
     <p class="ds-ozet">${[ders.uniteler.length ? ders.uniteler.length + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
     ${cozulen ? (() => { const oz = ders.uniteler.filter(u => soruSayisi(u)).map(uniteOzet), dg = oz.reduce((t, o) => t + o.dogru, 0), bt = oz.filter(o => o.kod === "tamam").length; return `<div class="ds-ilerle"><p><b>${bt} / ${oz.length} ünite tamam</b><span>%${Math.round(dg / cozulen * 100)} doğru</span></p><i><u style="width:${Math.round(cozulen / toplam * 100)}%"></u></i></div>`; })() : ""}
     ${ders.koc ? kocKart() : ""}
@@ -558,7 +558,7 @@ function kocKart() {
   let st = null; try { st = JSON.parse(localStorage.getItem("kc-koc:" + kid)); } catch (e) {}
   const ogr = st && st.konu ? Object.keys(st.konu).filter(n => +n <= kn && st.konu[n].gecti).length : 0;
   const alt = !st || !st.seviye ? (ders.koc_alt || "Seviye tespitiyle başla · sana özel plan, anlatım, alıştırma ve gerçek sınav simülasyonu") : ogr + " / " + kn + " konu öğrenildi · kaldığın yerden devam et";
-  return `<a class="koc-kart" href="${ders.koc}"><span class="koc-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+  return `<a class="koc-kart" href="${ders.koc}"><img class="koc-g" src="gorseller/sinav-kocum.webp" alt="" width="810" height="840">
     <div><b>Sınav Koçum</b><span>${alt}</span>${st && st.seviye ? `<i class="koc-cubuk"><em style="width:${Math.round(Math.min(ogr, kn) / kn * 100)}%"></em></i>` : ""}</div><span class="koc-ok">›</span></a>`;
 }
 function cikmisHtml() {
@@ -1310,6 +1310,6 @@ yukle();
 <script defer src="/geri.js?v=2"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
 <script src="/altbilgi.js?v=7" defer></script>
-<script defer src="/dil.js?v=9"></script>
+<script defer src="/dil.js?v=10"></script>
 </body>
 </html>

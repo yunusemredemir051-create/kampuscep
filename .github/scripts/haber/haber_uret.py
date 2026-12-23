@@ -221,7 +221,7 @@ if REHBER:
                    + ''.join(kart(n) for n in REHBER if n['rehber'] == g and n is not on) + '</div></section>' for g in REHBER_SIRA)
     govde = f'''{mast_rehber()}
 <main class="hb-sayfa rh"><div class="hb-ic">
-  <header class="rh-bas"><h1>Öğrenci Rehberi</h1><p>Ders, sağlık, yurt ve öğrenci işleri için kaynaklı, uygulanabilir yazılar.</p></header>
+  <header class="rh-bas"><h1>Öğrenci Rehberi</h1><p>Ders, sağlık, yurt ve öğrenci işleri için kaynaklı, uygulanabilir yazılar.</p><img src="/gorseller/rehber.webp" alt="" width="840" height="700"></header>
   <article class="rh-one">{gorsel(on, True)}<div>{etiket(on)}<h2 class="hb-baslik" data-ceviri-yok>{bag(on)}</h2><p class="hb-spot" data-ceviri-yok>{on["ozet"]}</p>{meta(on)}</div></article>
   {grup}
 </div></main>'''
