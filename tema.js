@@ -164,6 +164,7 @@
       s: yol("M190 0h210v260H240q-40-70 10-130T190 0z", "#f6f2f8", ".95") + cizgi("M230 0q60 60 20 130t40 130M300 0q-20 70 40 120t20 140M400 40q-70 20-60 90t60 80", "#b69ccb", 2.5, ".75") + cizgi("M270 60q50 10 70 60M320 170q40-10 80 20", "#8d6bab", 1.5, ".7") + daire(346, 96, 26, "#c02b57") + daire(330, 110, 20, "#dc4470") + daire(362, 110, 20, "#dc4470") + daire(346, 108, 8, "#2a0650"),
       p: [160, 140, cizgi("M0 30q50 10 60 60t100 30M40 0q10 40 60 50t60 40M0 110q30-10 50 30", "R", 1.4)] }
   ];
+  var ozelGun = null;
   function svgUrl(w, h, ic, renk, en) {
     return "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '">' + ic.replace(/"R"/g, '"' + renk + '"') + "</svg>") + "\")";
   }
@@ -173,10 +174,8 @@
     var ic = ters ? '<g transform="translate(400 0) scale(-1 1)">' + r.s + "</g>" : r.s;
     return (genis ? "" : "linear-gradient(" + (ters ? 270 : 90) + "deg," + t + " 30%," + t + "00 66%),") + svgUrl(400, 260, ic, "") + " " + (ters ? "left" : "right") + " center/" + (genis ? "cover" : "auto 100%") + " no-repeat," + r.h;
   }
-  (function () {
-    var css = "";
-    RENKLER.forEach(function (r) {
-      if (!r.id) return;
+  function renkCss(r) {
+      var css = "";
       var S = 'html[data-renk="' + r.id + '"]', K = S + '[data-tema="koyu"]', z = r.z, k = r.zk;
       var ortak = function (z, a, d, dy, i) {
         return "--zemin:" + z[0] + "!important;--kart:" + z[1] + ";--kart-2:" + z[2] + ";--cam-guclu:" + z[2] + ";--cam-kenar:" + z[3] + ";--cizgi:" + z[3] + ";--yazi:" + z[4] + ";--soluk:" + z[5] +
@@ -188,7 +187,11 @@
       css += S + "{" + ortak(z, r.a[0], r.d[0], r.d[1], r.i[0]) + "--sahne:" + sahneYap(r) + ";--afis-bg:var(--sahne);--afis-bg-masaustu:var(--sahne);--gece:" + r.n[0] + "!important;--gece-2:rgba(255,255,255,.1);--gece-yazi:" + r.n[1] + "!important;--gece-cizgi:color-mix(in srgb," + r.i[1] + " 30%," + r.n[0] + ");--menu-dolgu:" + r.m[0] + ";--menu-simge:" + r.m[1] + ";--menu-cizgi:" + r.i[1] + ";--hb-lacivert:" + r.n[0] +
         ";--desen:" + svgUrl(r.p[0], r.p[1], r.p[2], r.a[0], 1) + ";--desen-guc:.07;--desen-isik:color-mix(in srgb," + r.c[1] + " 30%,transparent);--desen-isik-2:color-mix(in srgb," + r.c[0] + " 16%,transparent)}\n" +
         K + "{" + ortak(k, r.a[1], r.d[2], r.d[3], r.i[1]) + "--desen:" + svgUrl(r.p[0], r.p[1], r.p[2], r.a[1], 1) + ";--desen-guc:.075;--desen-isik:color-mix(in srgb," + r.c[1] + " 13%,transparent);--desen-isik-2:color-mix(in srgb," + r.c[0] + " 38%,transparent)}\n";
-    });
+      return css;
+  }
+  (function () {
+    var css = "";
+    RENKLER.forEach(function (r) { if (r.id) css += renkCss(r); });
     /* sayfa atmosferi: üstte iki renkli ışık, bütün sayfada temanın kendi deseni */
     css += "html[data-renk] body{background:var(--zemin)!important}" +
       "html[data-renk] body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90vmax 60vmax at 105% -8%,var(--desen-isik),transparent 62%),radial-gradient(80vmax 60vmax at -12% 34%,var(--desen-isik-2),transparent 64%)}" +
@@ -197,17 +200,17 @@
   })();
   function renkOku() { var r = oku("kc-renk") || ""; return RENKLER.some(function (x) { return x.id === r; }) ? r : ""; }
   function renkUygula() {
-    var r = kok.classList.contains("ozel-renkli") ? "" : renkOku(); /* özel günde seçilen takım teması geçici olarak devre dışı */
+    var r = ozelGun ? ozelGun.id : renkOku(); /* özel günde o günün kendi paleti kullanılır; seçilen tema ertesi gün geri gelir */
     if (r) kok.setAttribute("data-renk", r); else kok.removeAttribute("data-renk");
     var b = document.querySelectorAll("[data-renk-sec]");
     for (var i = 0; i < b.length; i++) {
-      var on = b[i].getAttribute("data-renk-sec") === r;
+      var on = b[i].getAttribute("data-renk-sec") === renkOku();
       b[i].classList.toggle("aktif", on);
       if (on && b[i].parentNode) b[i].parentNode.setAttribute("data-aktif-ad", b[i].getAttribute("title") || ""); b[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
     var m = document.querySelector('meta[name="theme-color"]');
     if (m && kok.getAttribute("data-tema") !== "koyu") {
-      var cur = RENKLER.filter(function (x) { return x.id === r; })[0];
+      var cur = ozelGun || RENKLER.filter(function (x) { return x.id === r; })[0];
       m.setAttribute("content", r && cur ? cur.z[0] : "#eceff6");
     }
   }
@@ -225,11 +228,15 @@
     });
     renkUygula();
   }
-  window.kcRenk = { ayarla: function (r) { yaz("kc-renk", r || null); renkUygula(); uygula(); }, liste: RENKLER, aktif: renkOku, yenile: renkUygula };
+  /* ozelgun.js buradan o günün paletini verir (RENKLER ile aynı alanlar) */
+  function ozelAyarla(r) { stil(renkCss(r)); ozelGun = r; renkUygula(); uygula(); }
+  window.kcRenk = { ozel: ozelAyarla, cizim: { cok: cok, yol: yol, cizgi: cizgi, daire: daire, kutu: kutu }, ayarla: function (r) { yaz("kc-renk", r || null); renkUygula(); uygula(); }, liste: RENKLER, aktif: renkOku, yenile: renkUygula };
   renkUygula();
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-renk-sec]");
-    if (b) kcRenk.ayarla(b.getAttribute("data-renk-sec"));
+    if (!b) return;
+    kcRenk.ayarla(b.getAttribute("data-renk-sec"));
+    if (ozelGun && window.kcBildirim) kcBildirim("Bugün özel gün görünümü açık. Seçtiğin tema yarın uygulanacak.", "bilgi");
   });
 
   var K = 'html[data-tema="koyu"]';
@@ -356,7 +363,7 @@
   function uygula() {
     var t = tercih(), koyu = t === "koyu" || (t === "sistem" && !!(mq && mq.matches));
     kok.setAttribute("data-tema", koyu ? "koyu" : "acik");
-    var kr = renkOku() && !kok.classList.contains("ozel-renkli") && RENKLER.filter(function (x) { return x.id === renkOku(); })[0];
+    var kr = ozelGun || (renkOku() && RENKLER.filter(function (x) { return x.id === renkOku(); })[0]);
     if (meta) meta.setAttribute("content", kr ? (koyu ? kr.zk : kr.z)[0] : koyu ? "#05080f" : ilkRenk);
     try {   // Android uygulamasında durum çubuğu
       var SB = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar;
