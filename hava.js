@@ -19,10 +19,9 @@
   try { hareketsiz = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var KAR_BIRIKIMI = true;
   /* KAR YAĞIŞI: hava durumuna bağlı düşen kar ve afişteki "Elazığ'da kar yağıyor" notu.
-     18 Aralık 2026: site sahibinin isteğiyle düşen kar durduruldu, biriken kar (KAR_BIRIKIMI) ve kardan adam kalıyor.
-     Hava sorgusu, "Elazığ'da kar yağıyor" notu ve karda koyu tema çalışmaya devam eder; yalnızca düşen kar taneleri çizilmez.
-     Geri açmak için KAR_YAGISI = true yapılır. */
-  var KAR_YAGISI = false;
+     18 Aralık 2026'da durdurulmuştu; 23 Aralık 2026'da site sahibinin isteğiyle gerçekçi hâliyle yeniden açıldı.
+     Yalnızca Elazığ'da kar varken yağar. Kapatmak için KAR_YAGISI = false yapılır. */
+  var KAR_YAGISI = true;
   /* Kar yüzeyi gerçek piksel genişliğinde çizilir (esnetilmez): tümsekler telefonda da bilgisayarda da doğal boyutta.
      Profil = birkaç dalganın toplamı + savrulmuş kar tepecikleri ([konum 0–1, genişlik, yükseklik]; sabit, her açılışta aynı). */
   var KENAR_TEPELER = [[0.0, 0.05, 1.55], [0.09, 0.05, 0.35], [0.33, 0.09, 0.28], [0.57, 0.04, 0.3], [0.71, 0.05, 0.42], [0.9, 0.04, 0.35], [1.0, 0.05, 1.45]];
@@ -46,74 +45,6 @@
     }
     return p;
   }
-  function yol(p, H, kay) {
-    var d = "M0," + (H + 14) + " L" + p[0][0] + "," + (p[0][1] + kay);
-    for (var i = 1; i < p.length; i++) {
-      var a = p[i - 1], b = p[i];
-      d += " Q" + a[0] + "," + (a[1] + kay) + " " + ((a[0] + b[0]) / 2) + "," + ((a[1] + b[1]) / 2 + kay);
-    }
-    return d + " L" + p[p.length - 1][0] + "," + (H + 14) + " Z";   // taban görünen alanın altına uzar: ışık filtresi alt kenarı karartmasın
-  }
-  var kimlik = 0;
-  /* Ortak kar çizimi: p = üst yüzey noktaları, H = tabanın y'si. Aynı katmanlar her yerde: gölge, kabarık gövde, doku, tepe ışığı, parıltı. */
-  function karSvg(w, H, p, altYol, ince, pay) {    // pay: yığılan kar için svg'nin üstünde bırakılan boş alan (px)
-    pay = pay || 0;
-    var n = "kb" + (++kimlik), ust = ustYol(p);
-    var parilti = "";
-    for (var s = 0, m = Math.round(w / 18); s < m; s++) {
-      var q = p[(s * 37 + 11) % p.length], r = 0.5 + ((s * 7) % 5) * 0.18;
-      if (q[1] >= H - 1) continue;
-      var ofs = Math.min(H - 1, q[1] + 2 + (s * 13 % 5)) - q[1];
-      parilti += '<circle data-i="' + ((s * 37 + 11) % p.length) + '" data-o="' + ofs.toFixed(1) + '" cx="' + q[0] + '" cy="' + (q[1] + ofs).toFixed(1) + '" r="' + r.toFixed(2) + '" fill="#fff" opacity="' + (0.55 + (s % 4) * 0.12).toFixed(2) + '"/>';
-    }
-    var govde = altYol(0), golge = altYol(3);
-    return '<svg width="' + w + '" height="' + (H + 2 + pay) + '" viewBox="0 ' + (-pay) + " " + w + " " + (H + 2 + pay) + '"><defs>' +
-      '<linearGradient id="' + n + 'g" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f5f8fd"/>' +
-        (ince ? '<stop offset="1" stop-color="#e9eef8"/>' : '<stop offset=".75" stop-color="#e2e9f5"/><stop offset="1" stop-color="#cfd9ec"/>') + '</linearGradient>' +
-      '<filter id="' + n + 'd" x="0" y="0" width="100%" height="100%">' +
-        '<feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/>' +
-        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 .62  0 0 0 0 .69  0 0 0 0 .84  0 0 0 -.9 .42" result="g"/>' +
-        '<feComposite in="g" in2="SourceGraphic" operator="in" result="d"/>' +
-        '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter>' +
-      '<filter id="' + n + 'b"><feGaussianBlur stdDeviation="1.6"/></filter>' +
-      '<filter id="' + n + 'i" x="0" y="-20%" width="100%" height="140%">' +
-        '<feGaussianBlur in="SourceAlpha" stdDeviation="' + (H < 20 ? 1.8 : 3.2) + '" result="y"/>' +
-        '<feDiffuseLighting in="y" surfaceScale="5" diffuseConstant="1.18" lighting-color="#ffffff" result="l">' +
-          '<feDistantLight azimuth="250" elevation="52"/></feDiffuseLighting>' +
-        '<feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1=".92" k2="0" k3=".1" k4=".04" result="m"/>' +
-        '<feComposite in="m" in2="SourceAlpha" operator="in"/></filter></defs>' +
-      (ince ? "" : '<path class="kb-golge" d="' + golge + '" fill="#9fb0d3" opacity=".45" filter="url(#' + n + 'b)"/>') +
-      '<g filter="url(#' + n + 'd)"><path class="kb-govde" d="' + govde + '" fill="url(#' + n + 'g)" filter="url(#' + n + 'i)"/></g>' +
-      '<path class="kb-ust" d="' + ust + '" fill="none" stroke="#b9c6e2" stroke-width="1.2" opacity=".55" transform="translate(0 2.2)"/>' +
-      '<path class="kb-ust" d="' + ust + '" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>' +
-      parilti + "</svg>";
-  }
-  /* Kar yüzeyinin yumuşak üst çizgisi (kırık çizgi değil, eğri) */
-  function ustYol(p) {
-    var s = "M" + p[0][0].toFixed(1) + "," + p[0][1].toFixed(1);
-    for (var i = 1; i < p.length; i++) {
-      var a = p[i - 1], b = p[i];
-      s += " Q" + a[0].toFixed(1) + "," + a[1].toFixed(1) + " " + ((a[0] + b[0]) / 2).toFixed(1) + "," + ((a[1] + b[1]) / 2).toFixed(1);
-    }
-    return s + " L" + p[p.length - 1][0].toFixed(1) + "," + p[p.length - 1][1].toFixed(1);
-  }
-  /* Var olan kar çiziminin yalnızca yollarını günceller (filtreler yeniden kurulmaz; oynarken akıcı kalır).
-     Parıltılar karın yüzeyiyle birlikte iner/kalkar, kar çok incelince söner. */
-  function yollariGuncelle(svg, p, altYol, kalin) {
-    var ust = ustYol(p);
-    var g = svg.querySelector(".kb-govde"), s = svg.querySelector(".kb-golge"), u = svg.querySelectorAll(".kb-ust");
-    if (g) g.setAttribute("d", altYol(0));
-    if (s) s.setAttribute("d", altYol(3));
-    for (var k = 0; k < u.length; k++) u[k].setAttribute("d", ust);
-    var c = svg.querySelectorAll("circle[data-i]");
-    for (var j = 0; j < c.length; j++) {
-      var i = +c[j].getAttribute("data-i"), q = p[i]; if (!q) continue;
-      c[j].setAttribute("cy", (q[1] + +c[j].getAttribute("data-o")).toFixed(1));
-      c[j].style.opacity = kalin && kalin(i) < 4 ? "0" : "";
-    }
-  }
-
   /* ---------------- KARLA OYNAMA: FİZİK TABANLI KAR ----------------
      Kar, yan yana dar sütunlardan oluşur. Her sütunun bir kütlesi (m) ve yoğunluğu (r) vardır; görünen yükseklik m / r.
      - Parmak yuvarlak uçlu bir kürektir: parmak hizasının üstünde kalan kar, küreğin hemen önündeki sütunlara taşınır.
@@ -500,45 +431,45 @@
   }
 
   /* ---------------- KARIN GÖRÜNTÜSÜ (tuval) ----------------
-     Şerit karlar (afiş altı, Bugün/Yarın üstü, sayfa altı) tuvale (canvas) çizilir; dokunma için üstünde görünmez bir
-     svg yolu durur. Gerçek kara benzemesi için:
-     - Tanecikli doku (önceden üretilmiş gürültü deseni), ışık sol üstten: ışığa bakan yüzler parlak, arkası mavimsi gölge.
-     - Çukur içleri ve dar yarıklar ortam gölgesiyle mavimsi; sıkışmış kar daha gri ve düz.
-     - Üst kenar pürüzlü: karıştırılan (bozuk) yerlerde ufalanmış, düzensiz.
-     - Parlak tepe çizgisi, altında ince gölge; ara ara pırıldayan kar kristalleri.
-     - Kopan topaklar düzensiz, gölgeli küçük kar parçaları; yağan kar taneleri yumuşak beyaz noktalar. */
-  var DOKU = null, RAMPA = {};
-  function doku() {
-    if (DOKU) return DOKU;
-    var c = document.createElement("canvas"); c.width = c.height = 160; var x = c.getContext("2d"), i;
-    for (i = 0; i < 2200; i++) { x.fillStyle = "rgba(105,125,180," + (0.025 + Math.random() * 0.075).toFixed(3) + ")"; x.fillRect(Math.random() * 160, Math.random() * 160, 0.8 + Math.random() * 1.2, 0.8 + Math.random() * 1.2); }
-    for (i = 0; i < 420; i++) { x.fillStyle = "rgba(255,255,255," + (0.35 + Math.random() * 0.55).toFixed(2) + ")"; x.fillRect(Math.random() * 160, Math.random() * 160, 1, 1); }
-    for (i = 0; i < 90; i++) { x.fillStyle = "rgba(90,110,170," + (0.05 + Math.random() * 0.06).toFixed(3) + ")"; x.beginPath(); x.arc(Math.random() * 160, Math.random() * 160, 1 + Math.random() * 2.2, 0, 6.283); x.fill(); }
-    return (DOKU = c);
-  }
-  function rampa(renk) {                                // 1 px genişliğinde, yukarıdan aşağı sönen dikey şerit
-    if (RAMPA[renk]) return RAMPA[renk];
-    var c = document.createElement("canvas"); c.width = 1; c.height = 32; var x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 32);
-    g.addColorStop(0, "rgba(" + renk + ",1)"); g.addColorStop(0.45, "rgba(" + renk + ",.45)"); g.addColorStop(1, "rgba(" + renk + ",0)");
-    x.fillStyle = g; x.fillRect(0, 0, 1, 32); return (RAMPA[renk] = c);
-  }
-  function karTuval(k, w, H, pay, adim, n, ince) {
-    var dpr = Math.min(2, window.devicePixelRatio || 1), Ht = H + 2 + pay;
-    k.innerHTML = '<canvas class="kar-tuval" width="' + Math.round(w * dpr) + '" height="' + Math.round(Ht * dpr) + '" style="width:' + w + 'px;height:' + Ht + 'px"></canvas>' +
-      '<svg class="kar-vur" width="' + w + '" height="' + Ht + '" viewBox="0 ' + (-pay) + " " + w + " " + Ht + '"><path class="kb-govde" fill="#000" fill-opacity="0"/></svg>';
-    var cv = k.querySelector("canvas"), cx = cv.getContext("2d"), vur = k.querySelector(".kb-govde"), desen = null;
-    var puruz = [], parilti = [], ys = new Array(n), yd = new Array(n), gol = new Array(n), i;
-    for (i = 0; i < n; i++) {                           // pürüz: birkaç sütun boyunca yumuşak geçen değer gürültüsü (testere dişi olmasın)
-      var b0 = Math.floor(i / 3), u0 = (i % 3) / 3, s0 = (1 - Math.cos(u0 * Math.PI)) / 2;
-      var A0 = puruzlu(b0 + 40) - 0.5, B0 = puruzlu(b0 + 41) - 0.5;
-      var b1 = Math.floor(i / 8), u1 = (i % 8) / 8, s1 = (1 - Math.cos(u1 * Math.PI)) / 2;
-      puruz.push((A0 + (B0 - A0) * s0) * 1.0 + ((puruzlu(b1 + 300) - 0.5) + ((puruzlu(b1 + 301) - 0.5) - (puruzlu(b1 + 300) - 0.5)) * s1) * 0.9 + (puruzlu(i * 3 + 1) - 0.5) * 0.18);
+     Biriken kar (afiş altı, Bugün/Yarın üstü, bina çatısı, sayfa altı) tuvale piksel piksel çizilir; dokunma için üstünde
+     görünmez bir svg yolu durur. Her pikselin ışığı ayrı hesaplanır:
+     - Yüzey yastık gibi yuvarlanır: üst kenar gökyüzünden ışık alır, öne dönen yüz yumuşakça mavimsi gölgeye geçer.
+     - Işık sol üstten gelir; tümseklerin ışığa bakan yanı parlak, arkası hafif gölgelidir (tabii tümsek dokusu: NOKTA).
+     - Kenar keskin kesilmez: birkaç piksellik yumuşak geçiş ve ince pürüz vardır; karın arkasına hafif gölge düşer.
+     - Düğme üstünde ve çatıda karın alt kenarı da düzensizdir: kenardan birkaç piksel sarkar, altına gölge bırakır. */
+  var NOKTA = null;
+  function nokta() {                                    // 256×256, kenarları birbirini tutan tümsek dokusu: eğim (x, y) ve ince tanecik
+    if (NOKTA) return NOKTA;
+    var N = 256, h = new Float32Array(N * N), gx = new Float32Array(N * N), gy = new Float32Array(N * N), tn = new Float32Array(N * N), x, y;
+    [[6, 1], [13, 0.6], [27, 0.2], [70, 0.05]].forEach(function (o, k) {
+      var c = o[0], izg = []; for (var i = 0; i < c * c; i++) izg.push(puruzlu(i * 3.7 + k * 911 + 13));
+      for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+        var fx = x / N * c, fy = y / N * c, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
+        tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+        var x1 = (ix + 1) % c, y1 = (iy + 1) % c, A = izg[iy * c + ix], B = izg[iy * c + x1], C = izg[y1 * c + ix], D = izg[y1 * c + x1];
+        h[y * N + x] += o[1] * (A + (B - A) * tx + (C - A) * ty + (A - B - C + D) * tx * ty);
+      }
+    });
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+      gx[y * N + x] = h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N]; gy[y * N + x] = h[((y + 1) % N) * N + x] - h[((y + N - 1) % N) * N + x];
+      tn[y * N + x] = Math.random() - 0.5;
     }
-    for (i = 0; i < n; i++) if (puruzlu(i * 7 + 3) < 0.07) parilti.push([i, puruzlu(i * 11 + 5), puruzlu(i * 13 + 2) * 6.283]);
+    return (NOKTA = { gx: gx, gy: gy, tn: tn });
+  }
+  /* alt(i): sütunun oturduğu çizgi (yoksa null). sarkan: alt kenar düzensiz sarksın mı (düğme üstü, çatı) */
+  function karTuval(k, w, H, pay, adim, n, sarkan, alt) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1), sark = sarkan ? 5 : 0, Ht = H + 2 + pay + sark, W = Math.round(w * dpr), HT = Math.round(Ht * dpr);
+    var yer = "position:absolute;left:0;" + (alt ? "top:" + (-pay) + "px" : "bottom:" + (-sark) + "px") + ";width:" + w + "px;height:" + Ht + "px";
+    k.innerHTML = '<canvas class="kar-tuval" width="' + W + '" height="' + HT + '" style="' + yer + '"></canvas>' +
+      '<svg class="kar-vur" width="' + w + '" height="' + (H + 2 + pay) + '" viewBox="0 ' + (-pay) + " " + w + " " + (H + 2 + pay) + '"' + (alt ? ' style="position:absolute;left:0;top:' + (-pay) + 'px"' : "") + '><path class="kb-govde" fill="#000" fill-opacity="0"/></svg>';
+    var cx = k.querySelector("canvas").getContext("2d"), vur = k.querySelector(".kb-govde"), D = nokta(), i;
+    var res = cx.createImageData(W, HT), px = res.data, U = new Float32Array(W), A = new Float32Array(W), E = new Float32Array(W), BZ = new Float32Array(W);
+    var ys = new Array(n), yb = new Array(n);
+    for (i = 0; i < n; i++) yb[i] = alt ? alt(i) : H + 3;
     function topakCiz(q) {
-      var j, a, rr, px, py, ca = Math.cos(q.a), sa = Math.sin(q.a);
+      var j, a, rr, X0, Y0, ca = Math.cos(q.a), sa = Math.sin(q.a);
       cx.beginPath();
-      for (j = 0; j < 8; j++) { a = j / 8 * 6.283; rr = q.rad * q.sekil[j]; px = Math.cos(a) * rr; py = Math.sin(a) * rr; var X = q.x + px * ca - py * sa, Y = q.y + px * sa + py * ca; j ? cx.lineTo(X, Y) : cx.moveTo(X, Y); }
+      for (j = 0; j < 8; j++) { a = j / 8 * 6.283; rr = q.rad * q.sekil[j]; X0 = Math.cos(a) * rr; Y0 = Math.sin(a) * rr; var X = q.x + X0 * ca - Y0 * sa, Y = q.y + X0 * sa + Y0 * ca; j ? cx.lineTo(X, Y) : cx.moveTo(X, Y); }
       cx.closePath();
       var g = cx.createRadialGradient(q.x - q.rad * 0.35, q.y - q.rad * 0.45, q.rad * 0.1, q.x, q.y, q.rad * 1.2);
       g.addColorStop(0, "#ffffff"); g.addColorStop(0.55, "#eef2fa"); g.addColorStop(1, "#c3cee6");
@@ -546,79 +477,58 @@
       cx.shadowColor = "transparent"; cx.shadowBlur = 0; cx.shadowOffsetY = 0;
     }
     return function ciz(kalin, ek) {
-      var t = performance.now(), bz = ek ? ek.bozuk : null, rr = ek ? ek.r : null, kl, x;
+      var bz = ek ? ek.bozuk : null, x, y, s = "", acik = false;
       for (i = 0; i < n; i++) {
-        kl = kalin(i);
-        yd[i] = H - kl;                                  // pürüzsüz yüzey (ışık hesabı bunun üstünden)
-        ys[i] = yd[i] + (kl > 1.2 ? puruz[i] * (0.5 + (bz ? bz[i] : 0) * 1.5) : 0);
-        if (ys[i] > H) ys[i] = H;
+        var kl = yb[i] == null ? 0 : kalin(i); ys[i] = yb[i] == null ? null : (alt ? yb[i] : H) - kl;
+        if (kl > 0.6) { s += (acik ? " L" : " M" + (i * adim).toFixed(1) + "," + (alt ? yb[i] : H + 14).toFixed(1) + " L") + ((i + 0.5) * adim).toFixed(1) + "," + ys[i].toFixed(1); acik = true; }
+        if (acik && (kl <= 0.6 || i === n - 1)) { var g0 = kl <= 0.6 ? i - 1 : i; s += " L" + ((g0 + 1) * adim).toFixed(1) + "," + (alt ? yb[g0] : H + 14).toFixed(1); if (alt) for (; g0 >= 0 && yb[g0] != null && yb[g0] - ys[g0] > 0.6; g0--) s += " L" + (g0 * adim).toFixed(1) + "," + yb[g0].toFixed(1); s += " Z"; acik = false; }
       }
-      var s = "M0," + (H + 14); for (i = 0; i < n; i++) s += " L" + ((i + 0.5) * adim).toFixed(1) + "," + ys[i].toFixed(1);
-      vur.setAttribute("d", s + " L" + w + "," + (H + 14) + " Z");
-      cx.setTransform(dpr, 0, 0, dpr, 0, pay * dpr); cx.clearRect(0, -pay, w, Ht);
-      var ust = new Path2D(); ust.moveTo(0, ys[0]); for (i = 0; i < n; i++) ust.lineTo((i + 0.5) * adim, ys[i]); ust.lineTo(w, ys[n - 1]);
-      var govde = new Path2D(ust); govde.lineTo(w, H + 2); govde.lineTo(0, H + 2); govde.closePath();
-      var g = cx.createLinearGradient(0, H - H * 1.25, 0, H);
-      g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, "#f4f7fc"); g.addColorStop(1, ince ? "#e4eaf6" : "#d8e1f0");
-      cx.fillStyle = g; cx.shadowColor = "rgba(20,30,70,.3)"; cx.shadowBlur = 6; cx.shadowOffsetY = -1; cx.fill(govde);
-      cx.shadowColor = "transparent"; cx.shadowBlur = 0; cx.shadowOffsetY = 0;
-      cx.save(); cx.clip(govde);
-      if (!desen) desen = cx.createPattern(doku(), "repeat");
-      cx.fillStyle = desen; cx.fillRect(0, -pay, w, Ht);
-      for (i = 0; i < n; i++) {                         // ışık: yüzey eğiminden; komşularla yumuşatılır (çizgi çizgi olmasın)
-        var e0 = (yd[Math.min(n - 1, i + 2)] - yd[Math.max(0, i - 2)]) / (4 * adim);
-        gol[i] = (-0.55 * e0 + 0.835) / Math.sqrt(e0 * e0 + 1);
+      vur.setAttribute("d", s || "M0,0");
+      /* sütunlardan piksel sütunlarına: yüzey, taban ve yumuşatılmış eğim */
+      for (x = 0; x < W; x++) {
+        var c = x / dpr / adim - 0.5, a0 = Math.max(0, Math.min(n - 1, Math.floor(c))), a1 = Math.min(n - 1, a0 + 1), t = Math.max(0, Math.min(1, c - a0));
+        if (ys[a0] == null || ys[a1] == null || Math.abs(yb[a0] - yb[a1]) > 7) { if (t > 0.5) a0 = a1; else a1 = a0; }
+        if (ys[a0] == null) { U[x] = 1e6; continue; }
+        t = t * t * (3 - 2 * t);
+        U[x] = ys[a0] + (ys[a1] - ys[a0]) * t; A[x] = yb[a0] + (yb[a1] - yb[a0]) * t; BZ[x] = bz ? Math.max(bz[a0], bz[a1]) : 0;
+        if (sarkan) { var kk = A[x] - U[x], qx = x / dpr; A[x] += (alt ? 0.25 : 1) * Math.min(1, kk / 6) * (1.6 + 1.5 * Math.sin(qx / 9.3 + 1) * Math.sin(qx / 23 + 0.4) + 0.9 * Math.sin(qx / 4.1)); }
       }
-      /* Işık ve gölge, yüzey boyunca kalın şeritler olarak çizilir (sütun sütun değil): eğimli yerlerde
-         merdiven/çizgi deseni oluşmaz. Benzer koyulukta parçalar tek yolda toplanır (az çizim çağrısı). */
-      var KAT = 5, katlar = { g: [], l: [], o: [], s: [] }, kk;
-      for (kk = 0; kk < KAT; kk++) { katlar.g.push(new Path2D()); katlar.l.push(new Path2D()); katlar.o.push(new Path2D()); katlar.s.push(new Path2D()); }
-      var sonKat = { g: -1, l: -1, o: -1, s: -1 };          // aynı koyuluktaki ardışık parçalar tek çizgi olur (üst üste binme boncuk yapmasın)
-      function parca(ad, deger, ust1) {
-        var kat = katlar[ad];
-        if (deger <= 0.02) { sonKat[ad] = -1; return; }
-        var b = Math.min(KAT - 1, Math.floor(deger / ust1 * KAT));
-        if (sonKat[ad] !== b) kat[b].moveTo(i * adim + adim * 0.5, ys[i]);
-        kat[b].lineTo((i + 1) * adim + adim * 0.5, ys[i + 1]); sonKat[ad] = b;
+      var R = Math.round(3.5 * dpr);
+      for (x = 0; x < W; x++) {
+        var l = Math.max(0, x - R), r = Math.min(W - 1, x + R); if (U[l] > 1e5) l = x; if (U[r] > 1e5) r = x;
+        E[x] = r > l ? Math.max(-1.4, Math.min(1.4, (U[r] - U[l]) / (r - l) * dpr)) : 0;
       }
-      for (i = 0; i < n - 1; i++) {
-        if (H - ys[i] < 0.4 && H - ys[i + 1] < 0.4) continue;
-        var d = (gol[Math.max(0, i - 2)] + gol[Math.max(0, i - 1)] * 2 + gol[i] * 3 + gol[i + 1] * 2 + gol[Math.min(n - 1, i + 2)]) / 9;
-        parca("g", Math.min(0.5, (0.8 - d) * 1.2), 0.5);
-        parca("l", Math.min(0.55, (d - 0.9) * 5), 0.55);
-        var c = yd[i] - (yd[Math.max(0, i - 6)] + yd[Math.min(n - 1, i + 6)]) / 2;      // çukur içi: ortam gölgesi
-        parca("o", Math.min(0.42, (c - 0.8) * 0.045), 0.42);
-        if (rr) parca("s", Math.min(0.38, ((rr[i] + rr[i + 1]) / 2 - 1.03) * 0.9), 0.38);   // sıkışmış kar: gri ve düz
-      }
-      cx.lineJoin = "round"; cx.lineCap = "butt";
-      function boya(kat, renk, ust1, kalinliklar) {
-        for (var b = 0; b < KAT; b++) {
-          var a = ust1 * (b + 0.5) / KAT;
-          for (var z = 0; z < kalinliklar.length; z++) {
-            cx.strokeStyle = "rgba(" + renk + "," + (a * kalinliklar[z][1]).toFixed(3) + ")"; cx.lineWidth = kalinliklar[z][0]; cx.stroke(kat[b]);
-          }
+      px.fill(0);
+      for (x = 0; x < W; x++) {
+        if (U[x] > 1e5) continue;
+        var kln = A[x] - U[x]; if (kln < 0.7) continue;
+        var ince = Math.min(1, kln / 7), yv = 3 + Math.min(11, kln * 0.42), xi = x & 255, eg = E[x];
+        var pz = D.gx[(90 << 8) + xi] * (3 + 10 * BZ[x]) + D.gy[(37 << 8) + (x * 2 & 255)] * 2;      // kenar pürüzü
+        var y0 = Math.max(0, Math.floor((U[x] + pay - 6) * dpr)), y1 = Math.min(HT - 1, Math.ceil((A[x] + pay + 4) * dpr));
+        for (y = y0; y <= y1; y++) {
+          var d = y / dpr - pay - U[x] + pz, o = (y * W + x) * 4, q = ((y * 1.35 | 0) & 255) << 8 | xi, asag = A[x] - (y / dpr - pay);
+          var ka = d < -0.9 ? 0 : d > 1.3 ? 1 : (d + 0.9) / 2.2; ka = ka * ka * (3 - 2 * ka);
+          if (sarkan) { var kb = asag < -0.7 ? 0 : asag > 0.8 ? 1 : (asag + 0.7) / 1.5; ka *= kb; }
+          var gl = 0;                                       // karın çevresine düşen hafif gölge
+          if (d < 0.5) { gl = Math.max(0, 1 + d / 6); gl = 0.17 * gl * gl * ince; }
+          else if (sarkan && asag < 0.6) { gl = Math.max(0, 1 + asag / 4); gl = 0.3 * gl * gl * ince; }
+          if (ka <= 0) { px[o] = 22; px[o + 1] = 34; px[o + 2] = 78; px[o + 3] = gl * 255; continue; }
+          var yuv = Math.exp(-Math.max(0, d) / yv);        // 1: gökyüzüne bakan üst yüz, 0: öne bakan yüz
+          var isik = 0.68 + 0.36 * yuv - eg * (0.1 + 0.26 * yuv) - (D.gx[q] * 0.75 + D.gy[q] * 0.6) * (0.55 + 1.1 * (1 - yuv)) * ince;
+          isik -= sarkan ? 0.2 * Math.max(0, 1 - asag / (2 + kln * 0.3)) : 0.1 * Math.min(1, d / 40);
+          isik += D.tn[(y * 7 & 255) << 8 | (x * 5 & 255)] * 0.055;
+          if (isik < 0.2) isik = 0.2; else if (isik > 1) isik = 1;
+          var m = isik < 0.7 ? (isik - 0.2) / 0.5 : 1, z = isik < 0.7 ? 0 : (isik - 0.7) / 0.3;     // gölge → ara ton → beyaz
+          px[o] = 168 + 58 * m + 29 * z; px[o + 1] = 188 + 46 * m + 21 * z; px[o + 2] = 224 + 24 * m + 7 * z;
+          px[o + 3] = 255 * (ka + (1 - ka) * gl);
         }
       }
-      boya(katlar.o, "110,130,190", 0.42, [[22, 0.28], [9, 0.32]]);
-      boya(katlar.s, "160,172,205", 0.38, [[24, 0.4]]);
-      boya(katlar.g, "125,145,200", 0.5, [[16, 0.3], [6, 0.4]]);
-      boya(katlar.l, "255,255,255", 0.55, [[11, 0.55], [4, 0.5]]);
-      cx.lineCap = "butt";
-      cx.globalAlpha = 1;
-      cx.restore();
-      cx.save(); cx.translate(0, 1.4); cx.strokeStyle = "rgba(140,158,205,.38)"; cx.lineWidth = 1; cx.stroke(ust); cx.restore();
-      cx.strokeStyle = "rgba(255,255,255,.96)"; cx.lineWidth = 1.1; cx.stroke(ust);
-      for (i = 0; i < parilti.length; i++) {             // pırıldayan kar kristalleri
-        var p = parilti[i]; kl = H - ys[p[0]]; if (kl < 4) continue;
-        var a = 0.25 + 0.75 * Math.pow(Math.max(0, Math.sin(t * 0.0018 + p[2])), 12);
-        var px = (p[0] + 0.5) * adim, py = ys[p[0]] + 2 + p[1] * Math.min(kl * 0.55, 14);
-        cx.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")"; cx.fillRect(px - 0.6, py - 0.6, 1.2, 1.2);
-        if (a > 0.75) { cx.fillRect(px - 2.2, py - 0.25, 4.4, 0.5); cx.fillRect(px - 0.25, py - 2.2, 0.5, 4.4); }
-      }
-      if (ek) {
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.putImageData(res, 0, 0);
+      if (ek && (ek.topaklar.length || ek.yagis.length)) {
+        cx.setTransform(dpr, 0, 0, dpr, 0, pay * dpr);
         for (i = 0; i < ek.topaklar.length; i++) topakCiz(ek.topaklar[i]);
         cx.fillStyle = "rgba(255,255,255,.95)"; cx.strokeStyle = "rgba(110,130,185,.35)"; cx.lineWidth = 0.5;
-        for (i = 0; i < ek.yagis.length; i++) { var y = ek.yagis[i]; cx.beginPath(); cx.arc(y.x, y.y, y.b, 0, 6.283); cx.fill(); cx.stroke(); }
+        for (i = 0; i < ek.yagis.length; i++) { var yg = ek.yagis[i]; cx.beginPath(); cx.arc(yg.x, yg.y, yg.b, 0, 6.283); cx.fill(); cx.stroke(); }
       }
     };
   }
@@ -631,7 +541,7 @@
     k.className = "kar-serit " + sinif; k.setAttribute("aria-hidden", "true");
     var w, H, p0, api = { el: el };
     function kur() {
-      w = Math.round(el.clientWidth); H = w < 600 ? kucuk : buyuk;
+      w = Math.max(40, Math.round(el.clientWidth)); H = w < 600 ? kucuk : buyuk;
       var ad = w > 900 ? 3 : 2;                         // sütun genişliği: ince sütunlar = ufalanan, pürüzlü kenar
       p0 = profil(w, H, ust ? UST_TEPELER : KENAR_TEPELER, taban, ust ? 14 : 0, ad);
       var cizici = karTuval(k, w, H, Math.ceil(H * 1.7), ad, p0.length, ust);
@@ -647,7 +557,7 @@
     function olc() {
       clearTimeout(zam);
       zam = setTimeout(function () {
-        if (Math.round(el.clientWidth) === Math.round(son)) return;
+        if (!el.clientWidth || Math.round(el.clientWidth) === Math.round(son)) return;      // 0: sayfa gizli (başka bölüme geçildi)
         son = el.clientWidth;
         var yeni = k.cloneNode(false); k.replaceWith(yeni); k = yeni; kur();   // eski dinleyiciler eski öğeyle gider
         if (api.yenilendi) api.yenilendi();
@@ -680,33 +590,19 @@
           var t = kal * Math.max(0, 1 - e / 6) * (0.75 + 0.25 * Math.sin(i2 / 3.1) * Math.sin(i2 / 7.3 + 1));
           dolu0.push(t); p.push([i2 * o, y0 * o]);
         }
-        var dolu = dolu0.slice();
-        /* üst yüzey = çatı çizgisi − kalınlık; alt kenar = çatı çizgisi (kar çatının üstüne oturur) */
-        var yuzey = function () { return p.map(function (q, k2) { return [q[0], q[1] - dolu[k2]]; }); };
-        var d = function (kay) {
-          var yuz = yuzey(), s2 = "", acik = false;
-          for (var k3 = 0; k3 < p.length; k3++) {
-            if (dolu[k3] < 0.6) { if (acik) { s2 += " Z"; acik = false; } continue; }
-            if (!acik) { s2 += " M" + p[k3][0].toFixed(1) + "," + (p[k3][1] + 1.5).toFixed(1); acik = true; }
-            s2 += " L" + yuz[k3][0].toFixed(1) + "," + (yuz[k3][1] + kay).toFixed(1);
-            var son2 = k3 === p.length - 1 || dolu[k3 + 1] < 0.6;
-            if (son2) {
-              for (var g = k3; g >= 0 && dolu[g] >= 0.6; g--) s2 += " L" + p[g][0].toFixed(1) + "," + (p[g][1] + 1.5).toFixed(1);
-              s2 += " Z"; acik = false;
-            }
-          }
-          return s2;
-        };
+        for (var tur = 0; tur < 2; tur++) dolu0 = dolu0.map(function (v0, i3) {   // kalınlık komşularıyla yumuşar: basamak basamak durmaz
+          if (ust[i3] < 0) return 0; var top = 0, ag = 0;
+          for (var u = -3; u <= 3; u++) { var i4 = i3 + u; if (i4 < 0 || i4 >= cw || ust[i4] < 0 || Math.abs(ust[i4] - ust[i3]) > 9) continue; top += dolu0[i4]; ag++; }
+          return top / ag;
+        });
         var kap = document.createElement("span");
         kap.className = "kar-bina"; img.parentNode.insertBefore(kap, img); kap.appendChild(img);
         var k = document.createElement("span");
-        k.className = "kar-cati"; k.setAttribute("aria-hidden", "true");
-        k.innerHTML = karSvg(Math.round(gw), Math.round(gh), yuzey(), d).replace(/<circle[^>]*>/g, "");
-        kap.appendChild(k);
-        karMotoru(k, o, function (i) { return ust[i] < 0 ? null : p[i][1]; }, dolu0, kal * 2.8, 14, function (kalin) {
-          for (var i5 = 0; i5 < cw; i5++) dolu[i5] = ust[i5] < 0 ? 0 : kalin(i5);
-          var svg = k.querySelector("svg"); if (svg) yollariGuncelle(svg, yuzey(), d);
-        }, { domTopak: true });
+        k.className = "kar-cati"; k.setAttribute("aria-hidden", "true"); kap.appendChild(k);
+        var taban = function (i5) { return ust[i5] < 0 ? null : p[i5][1] + 0.6; };
+        var cizici = karTuval(k, Math.round(gw), Math.round(gh), Math.ceil(kal * 2), o, cw, true, taban);
+        var motor = karMotoru(k, o, function (i6) { return ust[i6] < 0 ? null : p[i6][1]; }, dolu0, kal * 2.8, 14, cizici, { domTopak: true });
+        cizici(motor.kalin, motor.ek);
       } catch (e) {}
     };
     if (img.complete && img.naturalWidth) calis(); else img.addEventListener("load", calis, { once: true });
@@ -949,13 +845,13 @@
     css.textContent =
       ".kar-serit{position:absolute;left:0;right:0;z-index:3;pointer-events:none;line-height:0}" +
       ".kar-serit svg{display:block;position:relative}" +
-      ".kar-serit canvas{position:absolute;left:0;bottom:0;display:block;pointer-events:none}" +
+      ".kar-serit canvas,.kar-cati canvas{display:block;pointer-events:none}" +
       ".kar-afis{bottom:-2px}" +
-      ".kar-ust{bottom:calc(100% - 3px)}" +
+      ".kar-ust{bottom:calc(100% - 4px)}" +
       ".gun-sec{position:relative}" +
       ".kar-bina{position:relative;display:inline-block;flex:none;line-height:0}" +
       ".kar-cati{position:absolute;left:0;top:0;pointer-events:none}" +
-      ".kar-cati svg{display:block;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(25,35,80,.25))}" +
+      ".kar-cati svg{display:block;overflow:visible}" +
       ".kar-serit svg,.kar-cati svg{pointer-events:none}" +
       ".kb-govde{pointer-events:visiblePainted;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}" +   // yalnızca karın kendisi dokunulabilir
       ".kar-parca{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}" +
@@ -967,7 +863,7 @@
       ".kar-zemin{position:relative;height:178px;margin-top:8px;min-width:0}" +
       ".kar-zemin-ic{position:absolute;top:0;left:0;width:100%;height:100%}" +
       ".kar-taban{bottom:0}" +
-      ".kar-dolgu{position:absolute;left:0;right:0;top:100%;margin-top:-2px;background:linear-gradient(#e2e9f5,#d7e0ef 120px,#cfd8ea);pointer-events:none}" +
+      ".kar-dolgu{position:absolute;left:0;right:0;top:100%;margin-top:-2px;background:linear-gradient(#dbe5f6,#d2def1 90px,#cbd8ee);pointer-events:none}" +
       ".kardan-adam{position:absolute;left:0;top:0;width:88px;height:126px;z-index:4;transform-origin:50% 100%;cursor:grab;" +
         "touch-action:none;-webkit-tap-highlight-color:transparent;will-change:transform;filter:drop-shadow(0 2px 3px rgba(25,35,80,.22))}" +
       ".kardan-adam svg{display:block;overflow:visible}.kardan-adam.tutuldu{cursor:grabbing}" +
@@ -992,7 +888,8 @@
     var bina = document.querySelector(".baslik-g img.yurt-b");                   // yurt sayfaları: bina çatısı
     if (bina) cati(bina);
   }
-  if (KAR_BIRIKIMI) {
+  /* Özel günlerin çoğunda (anma günleri, bayramlar, kandiller) kar süsü çizilmez; o günün kendi görünümü vardır. */
+  if (KAR_BIRIKIMI && !document.documentElement.classList.contains("ozel-karsiz")) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", birikim); else birikim();
   }
 
@@ -1006,33 +903,70 @@
     onizleme = sessionStorage.getItem("kc-kar-onizleme");
   } catch (e) {}
 
+  /* DÜŞEN KAR: tek tuval, üç derinlik katmanı. Uzaktaki taneler küçük, soluk ve yavaş; yakındakiler büyük, hafif bulanık ve hızlı.
+     Rüzgâr ortaktır ve yavaş yavaş değişir (esinti); her tane ayrıca kendi salınımıyla süzülür.
+     Pil: saniyede 30 kare; sekme gizliyken, "hareketi azalt" açıkken ve şarj %15'in altındayken durur; telefon zorlanırsa tane sayısı yarıya iner. */
+  function karYagisi() {
+    var cv = document.createElement("canvas"), cx = cv.getContext("2d"), dpr = Math.min(1.5, window.devicePixelRatio || 1), W, H, taneler = [], dur = false, id = 0;
+    cv.className = "hava-kar"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+    function resim(R, bulanik) {                         // önceden çizilen tane: birkaç üst üste yumuşak leke (tam yuvarlak olmaz)
+      var c = document.createElement("canvas"), b = Math.ceil(R * 2 + 8), x = c.getContext("2d"), i; c.width = c.height = b * 2; x.translate(b, b);
+      var leke = function (px, py, r, renk, a, ic) { var g = x.createRadialGradient(px, py, r * ic, px, py, r); g.addColorStop(0, "rgba(" + renk + "," + a + ")"); g.addColorStop(1, "rgba(" + renk + ",0)"); x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 6.283); x.fill(); };
+      leke(R * 0.1, R * 0.3, R * 1.5, "58,80,140", bulanik ? 0.16 : 0.34, 0.1);                       // ince gölge: açık zeminde de seçilsin
+      for (i = 0; i < 5; i++) { var a = i * 1.256 + Math.random(), u = R * (0.18 + Math.random() * 0.24); leke(Math.cos(a) * u, Math.sin(a) * u, R * (0.6 + Math.random() * 0.25), "255,255,255", bulanik ? 0.5 : 0.95, bulanik ? 0.05 : 0.45); }
+      return c;
+    }
+    var KAT = [                                          // pay, boy (px), düşüş (px/sn), rüzgâr payı, görünürlük
+      { p: 0.56, b: [1, 1.9], v: [20, 34], r: 0.45, o: [0.5, 0.8], s: [0, 1, 2].map(function () { return resim(8, false); }) },
+      { p: 0.34, b: [2, 3.4], v: [40, 62], r: 0.8, o: [0.7, 0.92], s: [0, 1, 2].map(function () { return resim(12, false); }) },
+      { p: 0.1, b: [5, 9], v: [82, 120], r: 1.35, o: [0.3, 0.46], s: [0, 1, 2].map(function () { return resim(20, true); }) }
+    ];
+    function ara(a) { return a[0] + Math.random() * (a[1] - a[0]); }
+    function yeni(k, y) { var u = Math.random(), b = k.b[0] + u * (k.b[1] - k.b[0]); return { k: k, x: Math.random() * (W + 80) - 40, y: y, b: b, v: (k.v[0] + u * (k.v[1] - k.v[0])) * (0.85 + Math.random() * 0.3), o: ara(k.o), g: k.s[Math.floor(Math.random() * 3)], f: 0.5 + Math.random() * 1.1, s: Math.random() * 6.283, w: 5 + Math.random() * 13, a: Math.random() * 6.283, d: (Math.random() - 0.5) * 0.9 }; }
+    function boyut() {
+      W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var adet = Math.min(190, Math.round(W * H / 3600)), t = [];
+      KAT.forEach(function (k) { for (var i = Math.round(adet * k.p); i > 0; i--) t.push(yeni(k, Math.random() * H)); });
+      taneler = t;
+    }
+    var once = 0, zaman = 0, yuk = 0, say = 0;
+    function kare(z) {
+      id = 0; if (dur || document.hidden) return;
+      id = requestAnimationFrame(kare);
+      if (z - once < 30) return;
+      var dt = Math.min(0.06, (z - once) / 1000), bas = performance.now(); once = z; zaman += dt;
+      var ruzgar = 9 + 13 * Math.sin(zaman * 0.11) + 9 * Math.sin(zaman * 0.29 + 1.7) + 5 * Math.sin(zaman * 0.83 + 0.4);
+      var acikMod = document.documentElement.getAttribute("data-tema") !== "koyu";              // açık modda tane koyu yazının üstünde daha saydam
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+      for (var i = 0; i < taneler.length; i++) {
+        var q = taneler[i], k = q.k, sal = Math.sin(zaman * q.f + q.s);
+        q.y += q.v * (0.9 + 0.16 * Math.cos(zaman * q.f * 1.7 + q.s)) * dt;                    // süzülürken hafifçe yavaşlar, hızlanır
+        q.x += (ruzgar * k.r + sal * q.w * k.r) * dt; q.a += q.d * dt;
+        if (q.y > H + 14) { taneler[i] = q = yeni(k, -14); }
+        if (q.x > W + 40) q.x -= W + 80; else if (q.x < -40) q.x += W + 80;
+        var c = Math.cos(q.a) * dpr, s = Math.sin(q.a) * dpr, r = q.b * 2;
+        cx.setTransform(c, s, -s, c, q.x * dpr, q.y * dpr); cx.globalAlpha = q.o * (acikMod ? 0.72 : 1); cx.drawImage(q.g, -r, -r, r * 2, r * 2);
+      }
+      yuk += performance.now() - bas; if (++say === 60) { if (yuk / 60 > 7 && taneler.length > 24) taneler = taneler.filter(function (_, j) { return j % 2; }); yuk = say = 0; }
+    }
+    function calis() { if (!id && !dur && !document.hidden) { once = performance.now(); id = requestAnimationFrame(kare); } }
+    function durdur(d) { dur = d; if (d) { if (id) cancelAnimationFrame(id); id = 0; cv.style.display = "none"; } else { cv.style.display = ""; calis(); } }
+    boyut(); calis();
+    var gen = innerWidth;
+    addEventListener("resize", function () { if (innerWidth !== gen) { gen = innerWidth; boyut(); } });   // yalnızca adres çubuğu gizlenince kar baştan başlamasın
+    document.addEventListener("visibilitychange", calis);
+    try { var mm = matchMedia("(prefers-reduced-motion: reduce)"); mm.addEventListener("change", function () { durdur(mm.matches); }); } catch (e) {}
+    try { if (navigator.getBattery) navigator.getBattery().then(function (b) { var bak = function () { durdur(hareketsiz || (!b.charging && b.level <= 0.15)); }; bak(); b.addEventListener("levelchange", bak); b.addEventListener("chargingchange", bak); }); } catch (e) {}
+  }
+
   function yagdir(not) {
-    if (hareketsiz) return;
     if (document.querySelector(".ozel-sayfa-kar, .hava-kar")) return;   // yılbaşı karı varsa ikinci kat ekleme
     var css = document.createElement("style");
     css.textContent =
-      ".hava-kar{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}" +
-      ".hava-kar i{position:absolute;top:-12px;display:block;border-radius:50%;background:#fff;" +
-      "box-shadow:0 0 0 .6px rgba(96,112,170,.45),0 1px 4px rgba(70,90,160,.4);animation:hava-kar linear infinite;will-change:transform}" +
-      "html[data-tema=\"koyu\"] .hava-kar i{box-shadow:0 0 6px rgba(255,255,255,.55)}" +
-      ".hava-not{display:block;margin-top:2px;font-weight:600;color:var(--mavi)}" +
-      "@keyframes hava-kar{to{transform:translate(var(--x),105vh)}}" +
-      "@media (prefers-reduced-motion:reduce){.hava-kar{display:none}}";
+      ".hava-kar{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:40}" +
+      ".hava-not{display:block;margin-top:2px;font-weight:600;color:inherit;opacity:.9}";
     document.head.appendChild(css);
-    if (KAR_YAGISI) {
-    var k = document.createElement("div");
-    k.className = "hava-kar"; k.setAttribute("aria-hidden", "true");
-    var r = function (a, b) { return a + Math.random() * (b - a); };
-    var adet = innerWidth < 600 ? 22 : 34;
-    for (var i = 0; i < adet; i++) {
-      var e = document.createElement("i"), b = r(3, 7);
-      e.style.left = r(0, 100) + "vw"; e.style.width = e.style.height = b + "px";
-      e.style.opacity = r(.4, .85); e.style.setProperty("--x", r(-30, 40) + "px");
-      e.style.animationDuration = r(14, 26) + "s"; e.style.animationDelay = -r(0, 26) + "s";   // yavaş, süzülen kar
-      k.appendChild(e);
-    }
-    document.body.appendChild(k);
-    }
+    if (KAR_YAGISI && !hareketsiz && !document.documentElement.classList.contains("ozel-karsiz")) karYagisi();
     /* afişte tarihin altına kısa not: şu an yağıyorsa "Elazığ'da kar yağıyor", son saatlerde yağdıysa "Elazığ karlı" */
     var t = document.getElementById("tarih");
     if (t && !t.querySelector(".hava-not")) {

@@ -953,7 +953,7 @@
   .yf-algotur { margin-top: 10px; border-radius: 16px; border: 1px solid var(--cizgi, #e6e9f4); background: var(--cam-guclu, rgba(255,255,255,.9)); overflow: hidden; }
   .yf-ag-dugme { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 13px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .yf-ag-dugme:focus-visible { outline: 2px solid var(--mavi, #3b5bfd); outline-offset: -2px; border-radius: 16px; }
-  .yf-ag-ikon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, #ffb347, #ff7a3d); color: #fff; box-shadow: 0 6px 14px -8px rgba(255,122,61,.9); }
+  .yf-ag-ikon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #d9530a; color: #fff; box-shadow: 0 6px 14px -8px rgba(255,122,61,.9); }
   .yf-ag-yazi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .yf-ag-yazi b { font-size: 14px; font-weight: 700; color: var(--yazi, #141b34); }
   .yf-ag-yazi small { font-size: 11.5px; color: var(--soluk, #6b7390); }
@@ -1051,7 +1051,7 @@
     flex: none;
   }
   .yf-admin-btn:hover {
-    background: var(--mavi);
+    background: var(--dolgu,var(--mavi));
     color: #fff;
   }
 
@@ -1061,7 +1061,7 @@
     bottom: 24px;
     right: 20px;
     z-index: 9990;
-    background: var(--yazi);
+    background: #1b2543;
     color: #fff;
     border: 0;
     border-radius: var(--r-hap);
@@ -1269,7 +1269,7 @@
     background: #cbd5e1;
   }
   .yf-kat-sekme.aktif {
-    background: var(--mavi);
+    background: var(--dolgu,var(--mavi));
     color: #fff;
   }
   .yf-yeni-yemek-bar {
@@ -1399,7 +1399,7 @@
   }
   .yf-btn-yukle {
     border: 0;
-    background: var(--mavi);
+    background: var(--dolgu,var(--mavi));
     color: #fff;
     border-radius: var(--r-1);
     padding: 6px 11px;
@@ -1428,6 +1428,32 @@
     font: 700 11.5px var(--font);
     cursor: pointer;
   }
+  
+  /* ---------- Yemek listesi: yurt ve Üniversite Evi aynı düzen (Aralık 2026) ---------- */
+  html body ul.yemekler li, html body ul.yemekler li.fotolu { display: grid !important; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center !important; gap: 0 14px !important; min-height: 82px; padding: 10px 0 !important; border-bottom: 1px solid var(--cizgi); font: 700 16px/1.32 var(--font); }
+  html body ul.yemekler li:last-child { border-bottom: 0; }
+  html body ul.yemekler li.not[hidden], html body ul.yemekler li[hidden] { display: none !important; }
+  #kart-kahvalti .etiket, #kart-aksam .etiket { display: none; }
+  html body ul.yemekler li:not(.fotolu)::before { grid-column: 1; justify-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--mavi); animation: none; }
+  html body ul.yemekler li.not, html body ul.yemekler li.bos, html body ul.yemekler li.bos-menu { display: block !important; min-height: 0; padding: 14px 0 !important; font: 500 14.5px/1.5 var(--font); color: var(--soluk); }
+  html body ul.yemekler li.not::before, html body ul.yemekler li.bos::before { display: none; }
+  html body .yf-grup { position: relative; display: block; width: 62px; height: 62px; }
+  html body .yf-grup .yf { width: 62px; height: 62px; border-radius: 17px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 30, 70, .07) !important; }
+  html body .yf-grup.cift .yf { position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 14px; }
+  html body .yf-grup.cift .yf + .yf { left: 24px; top: 24px; width: 38px; height: 38px; margin: 0; border-radius: 12px; box-shadow: 0 0 0 3px var(--kart) !important; }
+  html body ul.yemekler li .yf-metin { flex: none; min-width: 0; letter-spacing: -.012em; overflow-wrap: anywhere; }
+  html body ul.yemekler li .yf-besin { display: flex; flex-wrap: wrap; gap: 1px 10px; margin-top: 4px; opacity: 1; font: 500 13px/1.35 var(--font); letter-spacing: 0; color: var(--soluk); white-space: normal; } html body ul.yemekler li .yf-besin b { font-weight: 600; } html body ul.yemekler li .yf-besin span { white-space: nowrap; }
+  html body ul.yemekler li .yf-kcal, html body ul.yemekler li .yf-fiyat { display: block; margin: 0; padding: 0; background: none; text-align: end; font: 800 18px/1.1 var(--font); letter-spacing: -.03em; color: var(--yazi); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  html body ul.yemekler li .yf-fiyat b { padding: 0; background: none; font: inherit; color: inherit; } html body ul.yemekler li .yf-kcal small { opacity: 1; font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--soluk); }
+  html body .yf-sec-fiyat { gap: 7px; margin-inline-start: 8px; } html body .yf-sec-fiyat b { padding: 0; background: none; font: 700 14px/1.3 var(--font); color: var(--yazi); } html body .yf-sec-fiyat em { opacity: 1; font: 500 13px/1.3 var(--font); color: var(--soluk); }
+  .yf-ozet { margin: 8px 0 0; padding: 15px 16px 14px; border-radius: 19px; background: var(--kart-2); color: var(--yazi); }
+  .yf-oz-ust { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .yf-oz-ust > span { font: 700 15px/1.3 var(--font); } .yf-oz-ust > b { font: 800 27px/1 var(--font-b); letter-spacing: -.045em; color: var(--mavi); font-variant-numeric: tabular-nums; } .yf-oz-ust small { font: 600 14px/1 var(--font); letter-spacing: 0; color: var(--soluk); }
+  .yf-oz-besin { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 9px; font: 500 13.5px/1.4 var(--font); color: var(--soluk); } .yf-oz-besin b { font-weight: 700; color: var(--yazi); }
+  .yf-oz-ek { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .yf-oz-ust ~ .yf-oz-ek { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--cizgi); } .yf-oz-ek > span { font: 700 15px/1.3 var(--font); } .yf-oz-ek > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; }
+  .yf-oz-ek button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 7px; min-height: 38px; font: 600 14.5px/1 var(--font); cursor: zoom-in; } .yf-oz-ek button:focus-visible { outline: 2px solid var(--mavi); outline-offset: 2px; border-radius: 9px; } .yf-oz-ek img { width: 34px; height: 34px; border-radius: 11px; object-fit: cover; background: #fff; }
+  .yf-ozet p { margin: 10px 0 0; font: 500 13px/1.45 var(--font); color: var(--soluk); }
+  html body .yf-algotur { margin-top: 10px; border: 0; border-radius: 19px; background: var(--kart-2); } html body .yf-ag-dugme { min-height: 66px; padding: 12px 16px; } html body .yf-ag-ikon { width: 40px; height: 40px; border-radius: 13px; background: var(--mavi-acik); color: var(--mavi); box-shadow: none; } html body .yf-ag-yazi b { font: 700 15.5px/1.3 var(--font); } html body .yf-ag-yazi small { font: 500 14px/1.3 var(--font); }
+  html body .yf-ag-urunler { padding: 2px 14px 0; } html body .yf-ag-urun { border: 0; border-radius: 15px; background: var(--kart) !important; } html body .yf-ag-ad b { font-size: 14px; line-height: 1.25; } html body .yf-ag-ad small { font-size: 13px; } html body .yf-ag-not { margin: 11px 16px 15px; font-size: 14px; }
   `;
   document.head.appendChild(css);
 
@@ -1973,9 +1999,7 @@
 
   function guncelle(ul) {
     const kimlik = menuKimligi(ul);
-    const eskiEk = ul.parentNode.querySelector(".yf-ek"); if (eskiEk) eskiEk.remove();
-    const eskiToplam = ul.parentNode.querySelector(".yf-besin-toplam"); if (eskiToplam) eskiToplam.remove();
-    const eskiFt = ul.parentNode.querySelector(".yf-fiyat-toplam"); if (eskiFt) eskiFt.remove();
+    const eskiOz = ul.parentNode.querySelector(".yf-ozet"); if (eskiOz) eskiOz.remove();
     const eskiAg = ul.parentNode.querySelector(".yf-algotur"); if (eskiAg) eskiAg.remove();
     if (!kimlik) return;
     const [yer, tarih, ogun] = kimlik.split("_");
@@ -1991,6 +2015,7 @@
     const besin = yer === "unievi" && typeof uniEviBesin !== "undefined" ? uniEviBesin[tarih] : null;
     let sira = -1;
     ul.querySelectorAll("li").forEach(li => {
+      if (li.classList.contains("not") && /al götür/i.test(li.textContent)) { li.hidden = true; return; }   // bu bilgi "Al götür kahvaltı" kartında
       if (!(li.classList.contains("bos-menu") || li.classList.contains("not") || li.classList.contains("bos"))) sira++;
       const bv = besin && besin.y ? besin.y[sira] : null;
       if (li.classList.contains("bos-menu") || li.classList.contains("not") || li.classList.contains("bos")) return;
@@ -2019,8 +2044,8 @@
 
       if (secenekler.length) {
         li.textContent = "";
-        const kutu = document.createElement("span"); kutu.className = "yf-grup";
-        secenekler.slice(0, 4).forEach(([ad, g]) => {
+        const kutu = document.createElement("span"); kutu.className = "yf-grup" + (secenekler.length > 1 ? " cift" : "");
+        secenekler.slice(0, 2).forEach(([ad, g]) => {
           const b = document.createElement("button"); b.className = "yf"; b.type = "button"; b.setAttribute("aria-label", ad + " fotoğrafı");
           b.title = ad;
           b.innerHTML = `<img src="${resimSrc(g)}" alt="${ad}" loading="lazy">`;
@@ -2045,11 +2070,6 @@
 
       if (bv) {
         const hedef = li.querySelector(".yf-metin") || li;
-        const ETIKET = ["Ana yemek", "Yardımcı yemek", "Eşlikçi", "Tamamlayıcı"];
-        if (ETIKET[sira]) {
-          const et = document.createElement("small"); et.className = "yf-besin-etiket"; et.textContent = ETIKET[sira];
-          hedef.prepend(et);
-        }
         const sat = document.createElement("small"); sat.className = "yf-besin";
         const m = [["Protein", bv[1]], ["Karb.", bv[2]], ["Yağ", bv[3]]].filter(x => x[1] != null)
           .map(([e, v]) => `<span>${e} <b>${String(v).replace(".", ",")} g</b></span>`).join("");
@@ -2080,8 +2100,10 @@
             return;
           }
           const fe = document.createElement("span"); fe.className = "yf-fiyat";
-          fe.innerHTML = `<b>${lo === hi ? tlYaz(lo) : lo + "–" + tlYaz(hi)}</b><small>${gr.length === 1 ? gr[0] : "porsiyon"}</small>`;
+          fe.innerHTML = `<b>${lo === hi ? tlYaz(lo) : lo + "–" + tlYaz(hi)}</b>`;
           li.appendChild(fe);
+          const g = document.createElement("small"); g.className = "yf-besin"; g.innerHTML = `<span>${gr.length === 1 ? gr[0] : "porsiyon"}</span>`;
+          metin.querySelectorAll(":scope > .yf-besin").forEach(x => x.remove()); if (metin !== li) metin.appendChild(g);
         }
       }
 
@@ -2106,35 +2128,30 @@
       }
     });
 
-    if (fiyatli && fSay >= 2) {
-      const kutu = document.createElement("div"); kutu.className = "yf-fiyat-toplam";
-      kutu.innerHTML = `<div><span>Bu öğünün değeri</span><b>${fMin === fMax ? tlYaz(fMin) : tlYaz(fMin).replace(" ₺", "") + "–" + tlYaz(fMax)}</b></div>
-        <small>GSB Elazığ İl Müdürlüğü 2026-2027 yemek gramaj ve fiyat listesine göre${fMin !== fMax ? " · seçimine göre değişir" : ""}</small>`;
-      ul.after(kutu);
-    }
-    if (besin && besin.t && ul.querySelector("li:not(.bos-menu):not(.bos)")) {
-      const t = besin.t, f = v => String(v).replace(".", ",");
-      const kutu = document.createElement("div"); kutu.className = "yf-besin-toplam";
-      kutu.innerHTML = `<div class="yf-bt-ust"><span>Toplam enerji <small>(bir öğün)</small></span><b>${t[0]} <small>kcal</small></b></div>
-        <div class="yf-bt-alt"><span>Protein <b>${f(t[1])} g</b></span><span>Karbonhidrat <b>${f(t[2])} g</b></span><span>Yağ <b>${f(t[3])} g</b></span></div>`;
-      ul.after(kutu);
-    }
-
-    let ek = YANINDA[yer === "unievi" ? "unievi" : "yurt"];
-    /* Ekmek arası köfte ve hamburger olan menülerde ketçap + mayonez de verilir */
-    const menuMetni = [...ul.querySelectorAll("li")].map(li => li.dataset.yemek || li.textContent).join(" ").toLocaleLowerCase("tr-TR");
-    if (ek && /ekmek arası|burger/.test(menuMetni)) ek = ek.concat([["Ketçap", "sos-ketcap"], ["Mayonez", "sos-mayonez"]]);
-    if (ek && ul.querySelector("li:not(.bos-menu):not(.bos)")) {
-      const d = document.createElement("div"); d.className = "yf-ek";
-      d.innerHTML = "<span>Menüyle verilir:</span>";
+    /* Özet: öğünün değeri ya da enerjisi ile menünün yanında verilenler tek alanda (yurt ve Üniversite Evi aynı düzen) */
+    if (ul.querySelector("li:not(.bos-menu):not(.bos):not(.not)")) {
+      const oz = document.createElement("div"); oz.className = "yf-ozet"; let ic = "", dip = "";
+      const f = v => String(v).replace(".", ",");
+      if (fiyatli && fSay >= 2) {
+        ic = `<div class="yf-oz-ust"><span>Öğün değeri</span><b>${fMin === fMax ? tlYaz(fMin) : tlYaz(fMin).replace(" ₺", "") + "–" + tlYaz(fMax)}</b></div>`;
+        dip = `GSB Elazığ 2026–2027 listesine göre${fMin !== fMax ? ", seçimine göre değişir" : ""}`;
+      } else if (besin && besin.t) {
+        const t = besin.t;
+        ic = `<div class="yf-oz-ust"><span>Toplam enerji</span><b>${t[0]}<small> kcal</small></b></div><div class="yf-oz-besin"><span>Protein <b>${f(t[1])} g</b></span><span>Karbonhidrat <b>${f(t[2])} g</b></span><span>Yağ <b>${f(t[3])} g</b></span></div>`;
+      }
+      let ek = YANINDA[yer === "unievi" ? "unievi" : "yurt"];
+      /* Ekmek arası köfte ve hamburger olan menülerde ketçap + mayonez de verilir */
+      const menuMetni = [...ul.querySelectorAll("li")].map(li => li.dataset.yemek || li.textContent).join(" ").toLocaleLowerCase("tr-TR");
+      if (ek && /ekmek arası|burger/.test(menuMetni)) ek = ek.concat([["Ketçap", "sos-ketcap"], ["Mayonez", "sos-mayonez"]]);
+      oz.innerHTML = ic + '<div class="yf-oz-ek"><span>Yanında</span><div></div></div>' + (dip ? `<p>${dip}</p>` : "");
+      const kap = oz.querySelector(".yf-oz-ek div");
       ek.forEach(([adLabel, dosyaAd]) => {
         const b = document.createElement("button"); b.type = "button";
-        b.innerHTML = `<img src="${Y}k/${dosyaAd}.webp" alt="">${adLabel}`;
+        b.innerHTML = `<img src="${Y}k/${dosyaAd}.webp" alt=""><span>${adLabel}</span>`;
         b.onclick = () => buyut(dosyaAd, adLabel);
-        d.appendChild(b);
+        kap.appendChild(b);
       });
-      const tp = ul.nextElementSibling;
-      (tp && (tp.classList.contains("yf-besin-toplam") || tp.classList.contains("yf-fiyat-toplam")) ? tp : ul).after(d);
+      ul.after(oz);
     }
 
     /* Yurt kahvaltısı: menüyü istemeyen 2 kek + 1 meyve suyu alabiliyor (al götür) */
@@ -2145,12 +2162,12 @@
       const id = "yf-ag-" + kimlik;
       ag.innerHTML = `<button type="button" class="yf-ag-dugme" aria-expanded="${acik}" aria-controls="${id}">
           <span class="yf-ag-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
-          <span class="yf-ag-yazi"><b>Al götür kahvaltı</b><small>Menü yerine sandviç, 2 kek + meyve suyu</small></span>
+          <span class="yf-ag-yazi"><b>Al götür kahvaltı</b><small>Her gün 10.30’a kadar</small></span>
           <svg class="yf-ag-ok" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="yf-ag-govde" id="${id}"><div class="yf-ag-ic">
           <div class="yf-ag-urunler"></div>
-          <p class="yf-ag-not">Tabldot yerine bu paketi alıp götürebilirsin · her gün 10.30’a kadar.</p>
+          <p class="yf-ag-not">Menü yerine bu paketi alıp götürebilirsin.</p>
         </div></div>`;
       const urunler = [["yurt-algotur-sandvic", "Sandviç", "Peynirli, sebzeli", "1 adet"], ["yurt-algotur-kek", "Meyveli kek", "Torku Favorimo", "2 adet"], ["yurt-algotur-meyve-suyu", "Meyve suyu", "Lavi Fruitmix · 200 ml", "1 adet"]];
       const kap = ag.querySelector(".yf-ag-urunler");
@@ -2170,7 +2187,7 @@
         try { if (window.KC_SES && KC_SES.titret) KC_SES.titret(8); } catch (er) {}
       };
       let son = ul;
-      while (son.nextElementSibling && /\byf-(besin-toplam|fiyat-toplam|ek)\b/.test(son.nextElementSibling.className)) son = son.nextElementSibling;
+      while (son.nextElementSibling && /\byf-ozet\b/.test(son.nextElementSibling.className)) son = son.nextElementSibling;
       son.after(ag);
     }
   }

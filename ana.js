@@ -95,7 +95,9 @@ function durumHesapla() {
       const hafta = Math.floor(fark(b, bugun) / 7) + 1;
       const toplam = Math.ceil((fark(b, e) + 1) / 7);
       const yuzde = Math.min(100, Math.round(fark(b, bugun) / fark(b, e) * 100));
-      return { baslik: `${p.ad} · ${hafta}. hafta`, alt: `Derslerin bitmesine ${fark(bugun, e)} gün var`, yuzde, sol: `1. hafta`, sag: `${toplam}. hafta`, etiket: "Ders dönemi" };
+      /* "III. Ders Kurulu · Sindirim, Metabolizma ve Mikrobiyoloji": kurul adı başlık, konu ve hafta altında küçük yazı */
+      const [ad, konu] = p.ad.split(" · ");
+      return { baslik: ad, konu, hafta: `${hafta}. hafta`, alt: `Derslerin bitmesine ${fark(bugun, e)} gün var`, yuzde, sol: `1. hafta`, sag: `${toplam}. hafta`, etiket: "Ders dönemi" };
     }
   }
   const sinavda = takvim.find(o => o.tur === "sinav" && bugun >= T(o.bas) && bugun <= olayBitis(o));
@@ -106,11 +108,12 @@ function durumHesapla() {
 }
 
 function durumCiz(elId, kisaltilmis) {
+  if (!document.getElementById(elId)) return;
   const d = durumHesapla();
   const tatil = siradaki("tatil"), sinav = siradaki("sinav");
   let html = `
     <div class="durum-ust">
-      <div><h2>${d.baslik}</h2><p>${d.alt}</p></div>
+      <div><h2>${d.baslik}</h2>${d.hafta ? `<p class="durum-konu">${d.konu ? `<span>${d.konu}</span> · ` : ""}<span>${d.hafta}</span></p>` : ""}<p>${d.alt}</p></div>
       <span class="etiket mor">${d.etiket}</span>
     </div>`;
   if (d.yuzde !== undefined) html += `
@@ -134,24 +137,12 @@ function selamSinavCiz() {
   let el = document.getElementById("selam-sinav");
   const tip = typeof akademikProfil === "function" && akademikProfil().bolum === "tip";
   const s = tip ? siradaki("sinav") : null;
-  if (!s) { if (el) el.remove(); return; }
+  if (!s) { if (el) el.remove(); h.parentNode.classList.remove("sinavli"); return; }
   if (!el) { el = document.createElement("div"); el.id = "selam-sinav"; h.after(el); }
   const b = T(s.bas), g = fark(bugun, b);
   const yazi = bugun >= b ? "Bugün sınav günü, başarılar" : g === 1 ? "Sınav yarın, başarılar" : `Sınava ${g} gün kaldı`;
-  el.innerHTML = `<b>${yazi}</b><span>${s.ad} · ${kisa(b)}</span>`;
-}
-
-/* Sayaç kartları (takvim sayfası) */
-function sayaclarCiz() {
-  const sinav = siradaki("sinav"), tatil = siradaki("tatil");
-  const final = takvim.find(o => o.ad === "Final sınavları" && olayBitis(o) >= bugun);
-  const kart = (baslik, o, renk) => {
-    if (!o) return "";
-    const k = kalanYazi(o);
-    return `<div class="sayac cam"><small>${baslik}</small><div class="sayi ${renk}">${k.sayi}<span>${k.ek}</span></div><b>${o.ad}${o.tahmini ? '<span class="tahmini">tahmini</span>' : ""}</b><span class="tarih">${aralik(o)}</span></div>`;
-  };
-  document.getElementById("sayaclar").innerHTML =
-    kart("Sıradaki sınav", sinav, "pembe") + kart("Sıradaki tatil", tatil, "yesil") + kart("Finallere", final, "mavi");
+  el.innerHTML = `<b>${yazi}</b><span>${s.ad}</span><span>${kisa(b)}</span>`;
+  h.parentNode.classList.add("sinavli");
 }
 
 /* Tatil analizi: kaç gün, kaç ders günü, köprü */
@@ -198,60 +189,10 @@ function tatilAnaliz(o) {
   return { resmi, dersKaybi, birlesik, kopru, donemDisi: dersKaybi === 0 };
 }
 
-function tatillerCiz() {
-  document.getElementById("tatiller").innerHTML = takvim.filter(o => o.tur === "tatil").map(o => {
-    const a = tatilAnaliz(o);
-    const gecti = olayBitis(o) < bugun;
-    const k = kalanYazi(o);
-    let alt;
-    if (a.kopru) alt = `<div class="kopru">Araya kalan ${a.kopru.gunler} ${a.kopru.gunler.includes(" ve ") ? "günlerini" : "gününü"} de tatil yaparsan, hafta sonuyla birlikte toplam ${sayiYaz(a.kopru.toplam)} gün tatil olur.</div>`;
-    else if (a.donemDisi) alt = `<div class="kopru notr">${haftaSonu(T(o.bas)) && !o.bit ? "Hafta sonuna denk geliyor; derslere etkisi yok." : "Dersler yokken geliyor; derslere etkisi yok."}</div>`;
-    else alt = `<div class="kopru notr">Hafta sonuyla birleşince toplam ${sayiYaz(a.birlesik)} gün tatil olur.</div>`;
-    return `
-      <div class="tatil cam ${gecti ? "gecti" : ""}">
-        <div class="tatil-ust">
-          <div><h3>${o.ad}</h3><div class="tarih">${aralik(o)}</div></div>
-          <span class="etiket yesil">${gecti ? "Geçti" : (typeof k.sayi === "number" ? k.sayi + " gün" : k.sayi)}</span>
-        </div>
-        <div class="tatil-bilgi">
-          <div><small>Resmi tatil</small><b>${sayiYaz(a.resmi)} gün</b>${o.yarim ? '<small>arife günü öğleden sonra başlar</small>' : ""}</div>
-          <div><small>Ders yapılmayan gün</small><b>${sayiYaz(a.dersKaybi)}</b></div>
-        </div>
-        ${alt}
-      </div>`;
-  }).join("");
-}
-
-/* Zaman çizelgesi */
-const turAdi = { sinav: "Sınav", tatil: "Tatil", kayit: "Kayıt", donem: "Dönem" };
-let takvimFiltre = "hepsi";
-function zamanCiz() {
-  const liste = takvim.filter(o =>
-    takvimFiltre === "hepsi" ? true :
-    takvimFiltre === "gelecek" ? olayBitis(o) >= bugun :
-    o.tur === takvimFiltre);
-  let html = "", sonAy = "";
-  for (const o of liste) {
-    const b = T(o.bas), e = olayBitis(o);
-    const ay = b.toLocaleDateString("tr-TR", { month: "long", year: "numeric" });
-    if (ay !== sonAy) { html += `<div class="ay">${ay}</div>`; sonAy = ay; }
-    const durum = e < bugun ? "gecti" : (bugun >= b ? "simdi" : "");
-    const ne = durum === "gecti" ? "Geçti" : durum === "simdi" ? "Şu an" :
-      (fark(bugun, b) === 1 ? "Yarın" : fark(bugun, b) + " gün sonra");
-    html += `
-      <div class="olay ${durum}">
-        <span class="nokta ${o.tur}"></span>
-        <div><b>${o.ad}${o.tahmini ? '<span class="tahmini">tahmini</span>' : ""}</b><small>${aralik(o)} · ${turAdi[o.tur]}</small></div>
-        <span class="ne-zaman">${ne}</span>
-      </div>`;
-  }
-  document.getElementById("zaman").innerHTML = html || `<div class="bos-kutu">Bu filtrede tarih yok.</div>`;
-}
-document.querySelectorAll("#takvim-filtre button").forEach(b => b.onclick = () => {
-  takvimFiltre = b.dataset.tur;
-  document.querySelectorAll("#takvim-filtre button").forEach(x => x.classList.toggle("aktif", x === b));
-  zamanCiz();
-});
+/* Takvim sayfası: takvim-izgara.js (zamanCiz). Eski adlar program.js için duruyor. */
+function sayaclarCiz() {}
+function tatillerCiz() {}
+function zamanCiz() {}
 
 /* Telefon takvimine ekle (.ics dosyası) */
 function takvimIndir() {
@@ -274,10 +215,6 @@ function takvimIndir() {
 }
 
 durumCiz("ana-durum", true);
-durumCiz("takvim-durum", false);
-sayaclarCiz();
-tatillerCiz();
-zamanCiz();
 
 /* =====================================================================
    YURT MENÜLERİ
@@ -304,9 +241,9 @@ function yurtMenuYaz(elId, id, ogun, d = bugun) {
   }
   if (notEl) {
     const ym = yurtMenuleri[id];
-    const notMetni = ogun === "kahvalti" ? (ym && ym.kahvaltiNotu) : (m && m.aksamNotu);
+    const notMetni = ogun === "kahvalti" ? "" : (m && m.aksamNotu);   /* kahvaltı notu "Al götür kahvaltı" kartında yazar */
     if (notMetni) {
-      notEl.innerHTML = `📌 <b>Not:</b> ${notMetni.replace(/^Not:\s*/i, "")}`;
+      notEl.innerHTML = `${notMetni.replace(/^Not:\s*/i, "")}`;
       notEl.classList.add("aktif");
     } else {
       notEl.classList.remove("aktif");
@@ -330,6 +267,7 @@ function anaMenuGuncelle() {
 }
 document.querySelectorAll("#ana-secici button").forEach(b => b.onclick = () => { anaOgun = b.dataset.ogun; anaMenuGuncelle(); });
 anaMenuGuncelle();
+if (window.KC_SECIM) KC_SECIM.bagla(anaSec, { baslik: "Yurdunu seç", gorsel: id => "gorseller/yurtlar/k/" + id + ".webp" });
 /* Üniversite Evi: tarihe göre menü */
 function tarihAnahtar(d) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -491,133 +429,7 @@ function detayMenuGuncelle() {
 }
 document.querySelectorAll("#detay-secici button").forEach(b => b.onclick = () => { detayOgun = b.dataset.ogun; detayMenuGuncelle(); });
 
-/* ================= AYLIK MENÜ MODAL MANTIĞI ================= */
-/* Kitap sayfası gibi ilerleyen menü görünümü */
-function sayfaBaslik(d, rozet) {
-  const ay = d.toLocaleDateString("tr-TR", { month: "long" });
-  const gun = d.toLocaleDateString("tr-TR", { weekday: "long" });
-  return `<div class="kb-baslik"><div class="kb-no">${d.getDate()}</div><div class="kb-tarih"><b>${ay}</b><span>${gun}</span></div>${rozet || ""}</div>`;
-}
-function kitapKur(el, sayfalar, ilk, sekme) {
-  const n = sayfalar.length;
-  if (!n) { el.classList.remove("kitap"); el.innerHTML = ""; return; }
-  el.classList.add("kitap");
-  const sekmeHtml = sekme ? `<div class="kb-sekme">${sekme.liste.map(x => `<button type="button" data-k="${x[0]}" class="${x[0] === sekme.aktif ? "aktif" : ""}">${x[1]}</button>`).join("")}</div>` : "";
-  el.innerHTML = sekmeHtml + `<div class="kb-ust"><button type="button" class="kb-ok" data-y="-1" aria-label="Önceki gün">‹</button><div class="kb-say"><b class="kb-n">1</b> / ${n}</div><button type="button" class="kb-ok" data-y="1" aria-label="Sonraki gün">›</button></div>
-    <div class="kb-iz">${sayfalar.map((h, i) => `<section class="kb-sayfa" aria-label="Gün ${i + 1}"><div class="kb-kart">${h}</div></section>`).join("")}</div>
-    <div class="kb-noktalar">${sayfalar.map((_, i) => `<i data-i="${i}"></i>`).join("")}</div>`;
-  el.querySelectorAll(".kb-sekme button").forEach(b => b.onclick = () => sekme.sec(b.dataset.k, akt));
-  const iz = el.querySelector(".kb-iz"), sayac = el.querySelector(".kb-n");
-  const noktalar = [...el.querySelectorAll(".kb-noktalar i")], oklar = [...el.querySelectorAll(".kb-ok")];
-  let akt = -1;
-  const guncelle = () => {
-    const i = Math.max(0, Math.min(n - 1, Math.round(iz.scrollLeft / iz.clientWidth)));
-    if (i === akt) return; akt = i;
-    sayac.textContent = i + 1;
-    noktalar.forEach((x, j) => x.classList.toggle("aktif", j === i));
-    oklar[0].disabled = i === 0; oklar[1].disabled = i === n - 1;
-  };
-  const git = (i, yumusak) => iz.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * iz.clientWidth, behavior: yumusak ? "smooth" : "auto" });
-  oklar.forEach(b => b.onclick = () => git(akt + +b.dataset.y, true));
-  noktalar.forEach(x => x.onclick = () => git(+x.dataset.i, true));
-  iz.addEventListener("scroll", guncelle, { passive: true });
-  iz.tabIndex = 0;
-  iz.onkeydown = e => { if (e.key === "ArrowRight") git(akt + 1, true); if (e.key === "ArrowLeft") git(akt - 1, true); };
-  requestAnimationFrame(() => { git(ilk || 0, false); guncelle(); });
-}
-
-function aylikMenuAc(yurtId, secOgun) {
-  if (window.KC_SES) KC_SES.cal("menu");
-  const sabitOgun = secOgun === "kahvalti" ? "kahvalti" : "aksam";
-  const y = yurtlar.find(x => x.id === yurtId);
-  const ym = yurtMenuleri[yurtId];
-  const baslikEl = document.getElementById("aylik-modal-baslik");
-  const icerikEl = document.getElementById("aylik-modal-icerik");
-  baslikEl.textContent = (y ? y.ad : "Yurt") + (sabitOgun === "kahvalti" ? " – Gelecek Kahvaltılar" : " – Gelecek Akşam Yemekleri");
-  const altEl0 = document.getElementById("aylik-modal-alt"); if (altEl0) altEl0.textContent = "Sayfaları kaydırarak günleri gez";
-
-  if (!ym) {
-    icerikEl.innerHTML = '<div class="bos-menu">Bu yurdun menüsü henüz eklenmedi.</div>';
-  } else {
-    const bugunStr = tarihAnahtar(bugun);
-    // Geçen günleri ve bugünü koyma: yalnızca bugünden sonraki (yarın ve sonrası) günleri al
-    const tarihler = Object.keys(ym).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k > bugunStr).sort();
-    if (!tarihler.length) {
-      icerikEl.innerHTML = '<div class="bos-menu">Bu ay için kalan başka menü bulunmuyor.</div>';
-    } else {
-      const ilkIdx = Math.max(0, tarihler.findIndex(k => k > bugunStr));
-      const ciz = (ogunKey, ilk) => kitapKur(icerikEl, tarihler.map(k => {
-        const d = T(k);
-        const bugunMu = +d === +bugun;
-        const yarinMu = +d === +ekle(bugun, 1);
-        const rozet = bugunMu ? '<span class="etiket mavi">Bugün</span>' : yarinMu ? '<span class="etiket yesil">Yarın</span>' : '';
-        const sinif = bugunMu ? ' bugun' : yarinMu ? ' yarin' : '';
-        const idAttr = bugunMu ? ' id="aylik-bugun"' : (yarinMu ? ' id="aylik-yarin"' : '');
-        const gun = ym[k];
-        const tarihBaslik = d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
-        const ogun = (liste) => {
-          if (!liste || !liste.length) return '<div class="aylik-bos">Menü yok</div>';
-          return liste.map(y => {
-            const parcalar = (window.KC_FOTO ? KC_FOTO.ayir(y) : [y]);
-            const resimler = window.KC_FOTO ? parcalar.flatMap(p => (KC_FOTO.hepsi(p, "yurt") || []).map(f => [p, f])) : [];
-            const kucukler = resimler.slice(0, 3).map(x => `<img loading="lazy" src="${KC_FOTO.src(x[1])}" alt=""${KC_FOTO.gercekMi(x[1]) ? ` data-buyut="${x[1]}" data-ad="${String(x[0]).replace(/"/g, "&quot;")}"` : ""}>`).join("");
-            return `<div class="aylik-yemek">${kucukler ? `<span class="aylik-resim n${Math.min(resimler.length,3)}">${kucukler}</span>` : '<span class="aylik-nokta"></span>'}<span class="aylik-ad">${parcalar.join("<br>")}</span></div>`;
-          }).join("");
-        };
-
-        return `<div class="kb-ic${sinif}">
-          ${sayfaBaslik(d, rozet)}
-          <div class="aylik-ogun-bloku">
-            <b>${ogunKey === "kahvalti" ? "Kahvaltı" : "Akşam yemeği"}</b>
-            ${ogun(gun[ogunKey])}
-          </div>
-          ${ogunKey === "aksam" && gun.aksamNotu ? `<div class="menu-not-kutu aktif" style="margin-top:8px">📌 ${gun.aksamNotu}</div>` : ""}
-        </div>`;
-      }), ilk);
-      ciz(sabitOgun, ilkIdx);
-    }
-  }
-
-  document.getElementById("aylik-modal").classList.add("aktif");
-  document.body.style.overflow = "hidden";
-}
-
-function uniEviHaftaAc() {
-  const baslikEl = document.getElementById("aylik-modal-baslik");
-  const altEl = document.getElementById("aylik-modal-alt");
-  const icerikEl = document.getElementById("aylik-modal-icerik");
-  baslikEl.textContent = "Üniversite Evi – Haftalık Menü";
-  if (altEl) altEl.textContent = "Bugünden itibaren öğle menüsü";
-  const bugunStr = tarihAnahtar(bugun);
-  const kapali = typeof uniEviKapali !== "undefined" ? uniEviKapali : {};
-  const gunler = [...new Set([...Object.keys(uniEviMenuleri), ...Object.keys(kapali)])].filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k >= bugunStr).sort();
-  if (!gunler.length) {
-    icerikEl.innerHTML = '<div class="bos-menu">Bu hafta için menü henüz yayımlanmadı.</div>';
-  } else {
-    kitapKur(icerikEl, gunler.map(k => {
-      const d = T(k);
-      const bugunMu = k === bugunStr, yarinMu = +d === +ekle(bugun, 1);
-      const rozet = bugunMu ? '<span class="etiket mavi">Bugün</span>' : yarinMu ? '<span class="etiket yesil">Yarın</span>' : '';
-      const sinif = bugunMu ? " bugun" : yarinMu ? " yarin" : "";
-      const baslik = d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
-      let govde;
-      if (uniEviMenuleri[k]) {
-        govde = uniEviMenuleri[k].map(y => {
-          const parcalar = window.KC_FOTO ? KC_FOTO.ayir(y) : [y];
-          const resimler = window.KC_FOTO ? parcalar.flatMap(p => (KC_FOTO.hepsi(p, "unievi") || []).map(f => [p, f])) : [];
-          const kucukler = resimler.slice(0, 3).map(x => `<img loading="lazy" src="${KC_FOTO.src(x[1])}" alt=""${KC_FOTO.gercekMi(x[1]) ? ` data-buyut="${x[1]}" data-ad="${String(x[0]).replace(/"/g, "&quot;")}"` : ""}>`).join("");
-          return `<div class="aylik-yemek">${kucukler ? `<span class="aylik-resim n${Math.min(resimler.length,3)}">${kucukler}</span>` : '<span class="aylik-nokta"></span>'}<span class="aylik-ad">${parcalar.join("<br>")}</span></div>`;
-        }).join("");
-      } else {
-        govde = `<div class="aylik-bos">Yemekhane kapalı${kapali[k] ? " · " + kapali[k] : ""}</div>`;
-      }
-      return `<div class="kb-ic${sinif}">${sayfaBaslik(d, rozet)}<div class="aylik-ogun-bloku"><b>Öğle yemeği</b>${govde}</div></div>`;
-    }), 0);
-  }
-  document.getElementById("aylik-modal").classList.add("aktif");
-  document.body.style.overflow = "hidden";
-}
-
+/* Gelecek günlerin menüsü (aylikMenuAc, uniEviHaftaAc): menu-gun.js */
 /* Menü sayfalarındaki gerçek yemek fotoğrafına dokununca büyüt */
 document.addEventListener("click", e => {
   const img = e.target.closest && e.target.closest("img[data-buyut]");
@@ -639,50 +451,14 @@ function yurtListeyeDon() {
 /* =====================================================================
    DERS NOTLARI
    ===================================================================== */
-function ortakAc() {
-  document.getElementById("bolum-gorunum").style.display = "none";
-  document.getElementById("ortak-gorunum").style.display = "block";
-  window.scrollTo({ top: 0 });
-}
-function secmeliAc() {
-  document.getElementById("bolum-gorunum").style.display = "none";
-  document.getElementById("secmeli-gorunum").style.display = "block";
-  window.scrollTo({ top: 0 });
-}
-function bolumAc() {
-  document.getElementById("ortak-gorunum").style.display = "none";
-  document.getElementById("secmeli-gorunum").style.display = "none";
-  document.getElementById("bolum-gorunum").style.display = "none";
-  document.getElementById("sinif-gorunum").style.display = "block";
-  sinifSec(hafizaOku("secilenSinif") || "1");
-  window.scrollTo({ top: 0 });
-}
-function bolumKapat() {
-  document.getElementById("bolum-gorunum").style.display = "block";
-  document.getElementById("sinif-gorunum").style.display = "none";
-  document.getElementById("ortak-gorunum").style.display = "none";
-  document.getElementById("secmeli-gorunum").style.display = "none";
-}
-function sinifSec(s) {
-  hafizaYaz("secilenSinif", s);
-  const donem = hafizaOku("secilenDonem") || "1";
-  document.querySelectorAll("#donem-sekme button").forEach(b => b.classList.toggle("aktif", b.dataset.donem === donem));
-  document.querySelectorAll("#sinif-sekme button").forEach(b => b.classList.toggle("aktif", b.dataset.sinif === s));
-  const dersler = ybsDersleri[s].filter(d => String(d.donem || 1) === donem);
-  const renkler = ["m", "t", "y", "p", "r"];
-  document.getElementById("ders-liste").innerHTML = dersler.length
-    ? dersler.map((d, i) => {
-      const program = [d.gun && d.saat ? `${d.gun} ${d.saat}` : "", d.hoca].filter(Boolean).join(" · ");
-      return `
-      <a class="satir-kart cam ${d.link ? "" : "soluk-kart"}" ${d.link ? `href="${d.link}"${/\.pdf$/i.test(d.link) ? ' target="_blank" rel="noopener"' : ""}` : ""}>
-        <span class="ik ${renkler[i % renkler.length]}">${d.ad.charAt(0)}</span>
-        <div class="orta"><b>${d.ad}</b><small>${program || (d.kod ? d.kod : s + ". sınıf")}</small></div>
-        <span class="rozet ${d.link ? "acik" : "yakinda"}">${d.link ? "Notlar" : "Yakında"}</span>
-      </a>`; }).join("")
-    : `<div class="cam bos-kutu">${s}. sınıf ${donem}. dönem dersleri yakında eklenecek.</div>`;
-}
-document.querySelectorAll("#sinif-sekme button").forEach(b => b.onclick = () => sinifSec(b.dataset.sinif));
-document.querySelectorAll("#donem-sekme button").forEach(b => b.onclick = () => { hafizaYaz("secilenDonem", b.dataset.donem); sinifSec(hafizaOku("secilenSinif") || "1"); });
+/* Liste, arama ve süzgeç: notlar.js. Aşağıdaki adlar eski bağlantılar (#ortak, #secmeli, #ybs-2) için duruyor. */
+let notIstek = null;
+function notAc(k, s) { if (window.kcNotlar) kcNotlar(k, s); else notIstek = [k, s]; }
+function ortakAc() { notAc("ortak"); }
+function secmeliAc() { notAc("secmeli"); }
+function sinifSec(s) { notAc("ybs", s); }
+function bolumAc() {}
+function bolumKapat() {}
 
 /* Adres çubuğundan doğrudan açma ve yenilemede son bulunulan ekranda kalma */
 function adresiAc() {
@@ -699,14 +475,14 @@ function adresiAc() {
     return;
   }
 
-  if (["ana", "yurtlar", "notlar", "takvim", "araclar"].includes(h)) {
+  if (["ana", "yurtlar", "notlar", "takvim", "araclar", "ayarlar"].includes(h)) {
     sayfaAc(h);
     return;
   }
 
   // Hash yoksa veya geçersizse son kalınan sayfada kal
   const son = hafizaOku("kc-aktif-sayfa");
-  if (son && ["ana", "yurtlar", "notlar", "takvim", "araclar"].includes(son)) {
+  if (son && ["ana", "yurtlar", "notlar", "takvim", "araclar", "ayarlar"].includes(son)) {
     sayfaAc(son);
   } else {
     sayfaAc("ana");
@@ -715,41 +491,4 @@ function adresiAc() {
 adresiAc();
 window.addEventListener("hashchange", adresiAc);
 
-/* =====================================================================
-   ORTALAMA
-   ===================================================================== */
-/* Fırat Üniversitesi Önlisans ve Lisans Eğitim-Öğretim Yönetmeliği, Madde 31 */
-const harfler = { AA: 4, BA: 3.5, BB: 3, CB: 2.5, CC: 2, DC: 1.5, DD: 1, FF: 0 };
-function dersEkle() {
-  const s = document.createElement("div");
-  s.className = "ders-satir";
-  const secenek = Object.entries(harfler).map(([h, p]) => `<option value="${p}">${h}</option>`).join("");
-  s.innerHTML = `
-    <input placeholder="Ders adı" aria-label="Ders adı">
-    <input type="number" min="1" value="5" class="kredi" aria-label="AKTS kredisi" title="AKTS kredisi">
-    <select class="harf" aria-label="Harf notu">${secenek}</select>
-    <button class="sil" aria-label="Dersi sil" onclick="this.parentElement.remove()">×</button>`;
-  document.getElementById("dersler").appendChild(s);
-}
-function hesapla() {
-  let kredi = 0, puan = 0;
-  document.querySelectorAll("#dersler .ders-satir").forEach(s => {
-    const k = parseFloat(s.querySelector(".kredi").value) || 0;
-    kredi += k; puan += k * parseFloat(s.querySelector(".harf").value);
-  });
-  if (!kredi) { document.getElementById("ort-yazi").textContent = "Önce en az bir ders ekle"; return; }
-  const ort = puan / kredi;
-  document.getElementById("ort").textContent = ort.toFixed(2).replace(".", ",");
-  document.getElementById("ort-yazi").textContent =
-    ort >= 2 ? "2,00 ve üstü: DC ve DD notların da başarılı sayılır" : "2,00'ın altında: DC ve DD notların koşullu kalır";
-}
-dersEkle(); dersEkle(); dersEkle();
-
-function geriSay() {
-  const d = document.getElementById("sinav").value;
-  if (!d) return;
-  const gun = fark(bugun, T(d));
-  document.getElementById("kalan").textContent = gun >= 0 ? gun : "–";
-  document.getElementById("kalan-yazi").textContent =
-    gun > 0 ? "gün kaldı" : gun === 0 ? "Sınav bugün, başarılar" : "Bu tarih geçmiş";
-}
+/* Araçlar sayfası: araclar.js */

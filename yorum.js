@@ -86,10 +86,19 @@ function yorumHavuzId(menuId) {
   return menuId;
 }
 
-async function kimlik() {
+/* Bağlantı hatası: ilk denemede kopan istek kısa bir bekleme ile bir kez daha denenir; yine olmazsa "Tekrar dene" düğmeli bildirim çıkar.
+   sessiz: kullanıcının başlatmadığı işlerde (görüntülenme sayımı) bildirim gösterilmez. */
+async function kimlik(tekrar, sessiz) {
   if (auth.currentUser) return true;
-  try { await signInAnonymously(auth); return true; }
-  catch (e) { console.error(e); toast("Bağlantı kurulamadı, tekrar dener misin?"); return false; }
+  for (let i = 0; i < 2; i++) {
+    try { await signInAnonymously(auth); return true; }
+    catch (e) { console.error(e); if (i === 0 && navigator.onLine !== false) await new Promise(r => setTimeout(r, 900)); else break; }
+  }
+  if (!sessiz) baglantiHata(tekrar);
+  return false;
+}
+function baglantiHata(tekrar) {
+  toast(navigator.onLine === false ? "İnternet bağlantın yok. Bağlanınca tekrar dene." : "Sunucuya ulaşılamadı, işlemin kaydedilmedi.", "hata", tekrar ? { dugme: "Tekrar dene", tikla: tekrar } : null);
 }
 
 /* Google girişi: anonim oturum varsa Google hesabına bağlanır (puan ve beğeniler korunur).
@@ -173,8 +182,8 @@ const ayniGun = (a, b) => a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCM
 
 const adOku = () => { try { return localStorage.getItem("kc-ad") || ""; } catch (e) { return ""; } };
 const adYaz = a => { try { localStorage.setItem("kc-ad", a); } catch (e) {} };
-function toast(m) {
-  if (window.kcBildirim) return window.kcBildirim(m);
+function toast(m, tur, sec) {
+  if (window.kcBildirim) return window.kcBildirim(m, tur, sec);
   let t = document.getElementById("dg-toast");
   if (!t) { t = document.createElement("div"); t.id = "dg-toast"; document.body.appendChild(t); }
   t.textContent = m; t.classList.add("goster"); clearTimeout(toast.z); toast.z = setTimeout(() => t.classList.remove("goster"), 3200);
@@ -184,34 +193,26 @@ function toast(m) {
 const css = document.createElement("style");
 css.textContent = `
 .degerlendir{--dg-yuzey:var(--kart);--dg-yuzey2:var(--kart-2);--dg-cizgi:var(--cam-kenar);--dg-yazi:var(--yazi);--dg-soluk:var(--soluk);--dg-vurgu:var(--mavi);--dg-vurgu-acik:color-mix(in srgb,var(--mavi) 10%,transparent);
-  margin-top:14px;border-top:1px solid var(--dg-cizgi);padding-top:14px}
+  margin-top:10px}
 html[data-tema="koyu"] .degerlendir{--dg-vurgu-acik:rgba(120,140,255,.16)}
 .degerlendir{min-width:0;max-width:100%;overflow-x:clip}
 .degerlendir *{min-width:0;box-sizing:border-box}
 .degerlendir[data-menu=""]{display:none}
-.dg-gor{display:flex;align-items:center;gap:6px;margin:8px 2px 0;font:600 12px var(--font);color:var(--dg-soluk)}
-.dg-gor b{color:var(--dg-yazi,inherit);font-weight:700}
-.dg-gor-ik{font-size:13px;line-height:1}
-.dg-bar{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.dg-sol{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.dg-puan-alani{display:inline-flex;align-items:center;gap:8px;background:var(--dg-yuzey);padding:5px 13px;border-radius:var(--r-hap);border:1px solid var(--dg-cizgi)}
-.dg-yildizlar{display:inline-flex;align-items:center;gap:1px}
-.dg-star{background:none;border:0;padding:0 1px;font-size:21px;line-height:1;color:#c9d0e2;cursor:pointer;transition:transform .12s,color .12s;user-select:none}
-html[data-tema="koyu"] .dg-star{color:#47507a}
-.dg-star:hover,.dg-star.aktif{color:#f59e0b;transform:scale(1.18)}
-.dg-star.secili{color:#f59e0b}
-.dg-puan-bilgi{font-size:12.5px;font-weight:700;color:var(--dg-soluk);display:inline-flex;align-items:baseline;gap:4px}
-.dg-puan-bilgi b{color:#d97706;font-size:13.5px;font-weight:700}
-.dg-puan-bilgi small{font-size:11.5px;font-weight:600;color:var(--dg-soluk)}
-.dg-reaksiyonlar{display:inline-flex;gap:6px;align-items:center}
-.dg-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--dg-cizgi);background:var(--dg-yuzey);color:var(--dg-soluk);
-  font:700 12.5px var(--font);padding:6px 12px;border-radius:var(--r-hap);cursor:pointer;transition:transform .15s,background .15s,color .15s}
-.dg-btn svg{width:15px;height:15px}
-.dg-btn:active{transform:scale(.95)}
-.dg-btn.secili.iyi{background:#e7f8ee;color:#1a9d55;border-color:#bfe9d1}
-.dg-btn.secili.kotu{background:#fdebec;color:#d23b4b;border-color:#f5c6cc}
-.dg-btn.yorum{margin-left:auto}
-.dg-btn.yorum.acik{background:var(--dg-vurgu-acik);color:var(--dg-vurgu);border-color:transparent}
+.dg-bar{padding:15px 16px 14px;border-radius:19px;background:var(--dg-yuzey2)}
+.dg-puan-alani{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dg-puan-bilgi{display:flex;align-items:baseline;gap:6px;font:600 13.5px/1.2 var(--font);color:var(--dg-soluk)} .dg-puan-bilgi b{font:700 15px/1.2 var(--font);color:var(--dg-yazi)} .dg-puan-bilgi b.ort{font:800 25px/1 var(--font-b);letter-spacing:-.04em;font-variant-numeric:tabular-nums} .dg-puan-bilgi small{font-size:13.5px}
+.dg-yildizlar{display:flex;margin-inline-end:-5px}
+.dg-star{all:unset;box-sizing:border-box;display:grid;place-items:center;width:39px;height:42px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dg-star svg{width:29px;height:29px;fill:none;stroke:color-mix(in srgb,var(--dg-soluk) 75%,transparent);stroke-width:1.7;stroke-linejoin:round;transition:transform .15s,fill .15s}
+html .dg-star.secili svg,html .dg-star.aktif svg{fill:#f7a91b;stroke:#f7a91b}
+.dg-star:active svg{transform:scale(.86)}.dg-star:focus-visible{outline:3px solid var(--dg-vurgu);border-radius:10px}
+.dg-reaksiyonlar{display:grid;grid-template-columns:1fr 1fr 1.9fr;gap:8px;margin-top:12px}
+html body .dg-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:0 10px;border:1.5px solid var(--dg-cizgi);border-radius:14px;background:var(--dg-yuzey);color:var(--dg-soluk);font:700 14.5px/1 var(--font);font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.dg-btn svg{flex:none;width:18px;height:18px}.dg-btn em{font-style:normal;color:var(--dg-yazi)}
+.dg-btn:active{transform:scale(.96)}html body .dg-btn:focus-visible{outline:3px solid var(--dg-vurgu);outline-offset:1px}
+html body .dg-btn.secili.iyi{background:#0c8a56;border-color:#0c8a56;color:#fff}html body .dg-btn.secili.kotu{background:#cf2f57;border-color:#cf2f57;color:#fff}
+html body .dg-btn.yorum.acik{background:var(--dg-vurgu-acik);border-color:var(--dg-vurgu);color:var(--dg-vurgu)}.dg-btn.yorum.acik em{color:inherit}
+.dg-gor{margin-top:11px;font:500 13.5px/1.35 var(--font);color:var(--dg-soluk)}.dg-gor[hidden]{display:none}.dg-gor b{font-weight:700;color:var(--dg-yazi)}
 
 .dg-panel{margin-top:14px;padding:14px;border-radius:var(--r-3);background:var(--dg-yuzey);border:1px solid var(--dg-cizgi);
   box-shadow:var(--golge);animation:dg-ac .28s ease both}
@@ -298,7 +299,7 @@ html[data-tema="koyu"] .dg-ipucu.uyari{color:#fb7185}html[data-tema="koyu"] .dg-
 /* Admin Stilleri */
 .dg-giris-link{border:0;background:none;color:var(--soluk);font:600 11.5px var(--font);cursor:pointer;text-decoration:underline}
 .dg-giris-link:hover{color:var(--mavi)}
-.dg-tum-btn{border:0;background:var(--mavi);color:#fff;border-radius:var(--r-1);padding:4px 10px;font:700 11.5px var(--font);cursor:pointer;margin-right:6px}
+.dg-tum-btn{border:0;background:var(--dolgu,var(--mavi));color:var(--vurgu-yazi);border-radius:var(--r-1);padding:4px 10px;font:700 11.5px var(--font);cursor:pointer;margin-right:6px}
 .dg-tum-btn:hover{background:#2546e5}
 .dg-cikis-btn{border:0;background:rgba(0,0,0,.08);color:#78350f;border-radius:var(--r-1);padding:4px 8px;font:700 11.5px var(--font);cursor:pointer}
 .dg-cikis-btn:hover{background:rgba(0,0,0,.15)}
@@ -311,7 +312,7 @@ html[data-tema="koyu"] .dg-ipucu.uyari{color:#fb7185}html[data-tema="koyu"] .dg-
 .dg-cezali-kutu{background:#fee2e2;border:1px solid #fecaca;border-radius:var(--r-2);padding:12px;color:#991b1b;font-size:13px;font-weight:700;text-align:center;margin-top:8px}
 
 #dg-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
-  background:var(--yazi);color:#fff;font:700 13px var(--font);padding:9px 18px;border-radius:var(--r-hap);
+  background:#1b2543;color:#fff;font:700 13px var(--font);padding:9px 18px;border-radius:var(--r-hap);
   box-shadow:var(--golge);transition:opacity .2s,transform .2s;z-index:9999}
 #dg-toast.goster{opacity:1;transform:translateX(-50%) translateY(0)}
 `;
@@ -397,25 +398,19 @@ function kur(el) {
   };
   kutular.set(el, d);
 
+  const YILDIZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.800-4.700 4.500 1.200 6.400L12 17.200l-5.700 3.200 1.200-6.400L2.800 9.500l6.400-.800z"/></svg>';
   el.innerHTML = `<div class="dg-bar">
-      <div class="dg-sol">
-        <div class="dg-puan-alani">
-          <div class="dg-yildizlar" role="radiogroup" aria-label="5 yıldız üzerinden puanla">
-            <button type="button" class="dg-star" data-puan="1" aria-label="1 yıldız">★</button>
-            <button type="button" class="dg-star" data-puan="2" aria-label="2 yıldız">★</button>
-            <button type="button" class="dg-star" data-puan="3" aria-label="3 yıldız">★</button>
-            <button type="button" class="dg-star" data-puan="4" aria-label="4 yıldız">★</button>
-            <button type="button" class="dg-star" data-puan="5" aria-label="5 yıldız">★</button>
-          </div>
-          <span class="dg-puan-bilgi"><small>Puan ver</small></span>
-        </div>
-        <div class="dg-reaksiyonlar">
-          <button type="button" class="dg-btn iyi" data-reak="1" aria-label="Beğendim">${IKON.iyi}<span>0</span></button>
-          <button type="button" class="dg-btn kotu" data-reak="-1" aria-label="Beğenmedim">${IKON.kotu}<span>0</span></button>
-        </div>
+      <div class="dg-puan-alani">
+        <span class="dg-puan-bilgi"><b>Puan ver</b></span>
+        <div class="dg-yildizlar" role="group" aria-label="5 yıldız üzerinden puanla">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="dg-star" data-puan="${n}" aria-label="${n} yıldız">${YILDIZ}</button>`).join("")}</div>
       </div>
-      <button class="dg-btn yorum" aria-expanded="false">${IKON.yorum}Yorumlar <span>0</span></button>
-    </div><div class="dg-gor" hidden></div><div class="dg-panel" hidden></div>`;
+      <div class="dg-reaksiyonlar">
+        <button type="button" class="dg-btn iyi" data-reak="1" aria-label="Beğendim">${IKON.iyi}<span>0</span></button>
+        <button type="button" class="dg-btn kotu" data-reak="-1" aria-label="Beğenmedim">${IKON.kotu}<span>0</span></button>
+        <button type="button" class="dg-btn yorum" aria-expanded="false">${IKON.yorum}<em>Yorumlar</em> <span>0</span></button>
+      </div>
+      <div class="dg-gor" hidden></div>
+    </div><div class="dg-panel" hidden></div>`;
 
   // Yıldız tıklamaları
   const stars = el.querySelectorAll(".dg-star");
@@ -453,7 +448,7 @@ function gorYaz(el) {
   const k = el.querySelector(".dg-gor"); if (!k) return;
   if (d.goren > 0) {
     k.hidden = false;
-    k.innerHTML = `<span class="dg-gor-ik" aria-hidden="true">👁</span><b>${d.goren}</b> kişi bu menüye baktı`;
+    k.innerHTML = `<b>${d.goren}</b> kişi bu menüye baktı`;
     k.title = "Her cihaz bir menüyü bir kez sayılır";
   } else k.hidden = true;
 }
@@ -470,7 +465,7 @@ async function gorKaydet(el) {
   const d = kutular.get(el); if (!d) return;
   const anahtar = "kc-gor-" + d.oyId;
   try { if (localStorage.getItem(anahtar)) return; } catch (e) {}
-  if (!(await kimlik())) return;
+  if (!(await kimlik(null, true))) return;
   const u = auth.currentUser; if (!u) return;
   try {
     await setDoc(doc(db, "menuler", d.oyId, "gorenler", u.uid), { zaman: serverTimestamp() });
@@ -614,16 +609,16 @@ function barCiz(el) {
 
   const stars = el.querySelectorAll(".dg-star");
   stars.forEach(s => {
-    s.classList.toggle("secili", +s.dataset.puan <= d.benimPuan);
+    s.classList.toggle("secili", +s.dataset.puan <= d.benimPuan); s.setAttribute("aria-pressed", +s.dataset.puan === d.benimPuan);
   });
   const puanYazi = el.querySelector(".dg-puan-bilgi");
   if (puanYazi) {
     if (d.sayi.starAdet > 0) {
-      puanYazi.innerHTML = `<b>★ ${d.sayi.starOrt}</b> <small>(${d.sayi.starAdet} oy)</small>`;
+      puanYazi.innerHTML = `<b class="ort">${String(d.sayi.starOrt).replace(".", ",")}</b> <small>${d.sayi.starAdet} oy</small>`;
     } else if (d.benimPuan > 0) {
-      puanYazi.innerHTML = `<b>★ ${d.benimPuan}.0</b> <small>(Senin oyun)</small>`;
+      puanYazi.innerHTML = `<b class="ort">${d.benimPuan}</b> <small>Senin puanın</small>`;
     } else {
-      puanYazi.innerHTML = `<small>Puan ver</small>`;
+      puanYazi.innerHTML = `<b>Puan ver</b>`;
     }
   }
 
@@ -657,14 +652,14 @@ async function starPuanVer(el, p) {
   try { localStorage.setItem("kc-puan-" + d.oyId, yeni); } catch (e) {}
   barCiz(el);
 
-  if (yeni > 0) toast(`${yeni} yıldız verdin! ⭐`);
-
-  if (!(await kimlik())) return;
+  const geri = () => { if (kutular.get(el) !== d) return; d.benimPuan = onceki; try { localStorage.setItem("kc-puan-" + d.oyId, onceki); } catch (e) {} barCiz(el); };
+  if (!(await kimlik(() => starPuanVer(el, p)))) return geri();
   const ref = doc(db, "menuler", d.oyId, "oylar", auth.currentUser.uid);
   try {
     await setDoc(ref, { puan: yeni, zaman: serverTimestamp() }, { merge: true });
+    if (yeni > 0) toast(`${yeni} yıldız verdin`, "ok");
   } catch (e) {
-    console.error("Firestore puan hatası:", e);
+    console.error("Firestore puan hatası:", e); geri(); baglantiHata(() => starPuanVer(el, p));
   }
 }
 
@@ -677,12 +672,13 @@ async function reaksiyonVer(el, r) {
   try { localStorage.setItem("kc-reak-" + d.oyId, yeni); } catch (e) {}
   barCiz(el);
 
-  if (!(await kimlik())) return;
+  const geri = () => { if (kutular.get(el) !== d) return; d.benimReaksiyon = onceki; try { localStorage.setItem("kc-reak-" + d.oyId, onceki); } catch (e) {} barCiz(el); };
+  if (!(await kimlik(() => reaksiyonVer(el, r)))) return geri();
   const ref = doc(db, "menuler", d.oyId, "oylar", auth.currentUser.uid);
   try {
     await setDoc(ref, { reaksiyon: yeni, zaman: serverTimestamp() }, { merge: true });
   } catch (e) {
-    console.error("Firestore reaksiyon hatası:", e);
+    console.error("Firestore reaksiyon hatası:", e); geri(); baglantiHata(() => reaksiyonVer(el, r));
   }
 }
 

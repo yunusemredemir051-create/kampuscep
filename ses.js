@@ -1,4 +1,5 @@
-/* KampüsCepte ses efektleri — dosya yok, WebAudio ile üretilir (yumuşak kalimba/cam tınıları + hafif yankı).
+/* KampüsCepte ses efektleri — ses dosyası yoktur; hepsi bu dosyadaki kodla (WebAudio) üretilir. Hazır kayıt ya da örnek kullanılmadığı için telif/lisans sorunu yoktur.
+   Dinleme sayfası: /tasarim/sesler.html
    window.KC_SES.cal(ad); KC_SES.acik(bool). Arka planda medya bildirimi çıkarmaz (<audio> kullanılmaz). */
 (function () {
   var ctx = null, ana = null, yank = null;
@@ -6,9 +7,9 @@
     var g = c.createGain(); g.gain.value = 0.85;
     var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 6500; lp.Q.value = 0.4;
     var kuru = c.createGain(); kuru.gain.value = 1;
-    var islak = c.createGain(); islak.gain.value = 0.22;
+    var islak = c.createGain(); islak.gain.value = 0.07;
     var cv = c.createConvolver();
-    var n = Math.floor(c.sampleRate * 1.3), ir = c.createBuffer(2, n, c.sampleRate);
+    var n = Math.floor(c.sampleRate * 0.7), ir = c.createBuffer(2, n, c.sampleRate);
     for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
     cv.buffer = ir;
     var k = c.createDynamicsCompressor();
@@ -21,64 +22,38 @@
     ctx = new AC(); ana = zincir(ctx);
     return ctx;
   }
-  /* zarf: hızlı atak, üstel sönüm */
-  function zarf(g, z, d, v, atak) {
-    atak = atak || 0.008;
-    g.gain.setValueAtTime(0.0001, z); g.gain.linearRampToValueAtTime(v, z + atak); g.gain.exponentialRampToValueAtTime(0.0001, z + d);
-  }
-  /* kalimba/marimba: temel sinüs + hızlı sönen 4. harmonik */
-  function pluck(f, t, d, v) {
-    var c = ctx, z = c.currentTime + t;
-    [[1, 1, d], [4, 0.22, d * 0.22], [9.2, 0.05, d * 0.1]].forEach(function (p) {
+  /* Tek çalgı: keçe tokmaklı, kısa ve yumuşak bir tuş. Bütün sesler aynı çalgıdan ve aynı dizideki notalardan
+     (Re majör pentatonik) kurulur; bu yüzden art arda gelseler de birbirleriyle uyumlu kalırlar. */
+  function kece(f, t, d, v) {
+    var c = ctx, z = c.currentTime + t, lp = c.createBiquadFilter(), cik = c.createGain();
+    lp.type = "lowpass"; lp.Q.value = 0.3; lp.frequency.setValueAtTime(Math.min(5200, f * 5), z); lp.frequency.exponentialRampToValueAtTime(Math.max(700, f * 1.6), z + d * 0.6);
+    cik.gain.setValueAtTime(0.0001, z); cik.gain.linearRampToValueAtTime(v, z + 0.009); cik.gain.exponentialRampToValueAtTime(v * 0.32, z + d * 0.38); cik.gain.exponentialRampToValueAtTime(0.0001, z + d);
+    lp.connect(cik); cik.connect(ana);
+    [["sine", 1, 1, 0], ["triangle", 1, 0.16, 3], ["sine", 2, 0.13, -2]].forEach(function (p) {
       var o = c.createOscillator(), g = c.createGain();
-      o.type = "sine"; o.frequency.value = f * p[0]; zarf(g, z, p[2], v * p[1], 0.004);
-      o.connect(g); g.connect(ana); o.start(z); o.stop(z + p[2] + 0.05);
+      o.type = p[0]; o.frequency.value = f * p[1]; o.detune.value = p[3]; g.gain.value = p[2];
+      o.connect(g); g.connect(lp); o.start(z); o.stop(z + d + 0.04);
     });
   }
-  /* cam/çan: FM, modülasyon hızla sönerek yumuşak tını bırakır */
-  function cam(f, t, d, v) {
-    var c = ctx, z = c.currentTime + t;
-    var o = c.createOscillator(), m = c.createOscillator(), mg = c.createGain(), g = c.createGain();
-    o.type = "sine"; o.frequency.value = f; m.type = "sine"; m.frequency.value = f * 3.5;
-    mg.gain.setValueAtTime(f * 1.6, z); mg.gain.exponentialRampToValueAtTime(f * 0.02, z + d * 0.45);
-    m.connect(mg); mg.connect(o.frequency); zarf(g, z, d, v, 0.006);
-    o.connect(g); g.connect(ana); o.start(z); m.start(z); o.stop(z + d + 0.05); m.stop(z + d + 0.05);
+  /* dokunma: 30 ms'lik çok hafif, tok bir temas; tiz yok */
+  function temas(f, v) {
+    var c = ctx, z = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(f, z); o.frequency.exponentialRampToValueAtTime(f * 0.7, z + 0.03);
+    g.gain.setValueAtTime(0.0001, z); g.gain.linearRampToValueAtTime(v, z + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, z + 0.034);
+    o.connect(g); g.connect(ana); o.start(z); o.stop(z + 0.05);
   }
-  /* hışırtı: filtrelenmiş gürültü, frekans süpürmeli */
-  function hisirti(t, d, v, f1, f2) {
-    var c = ctx, z = c.currentTime + t, n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0);
-    for (var i = 0; i < n; i++) x[i] = Math.random() * 2 - 1;
-    var s = c.createBufferSource(); s.buffer = b;
-    var f = c.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 1.2; f.frequency.setValueAtTime(f1, z); f.frequency.exponentialRampToValueAtTime(f2, z + d);
-    var g = c.createGain(); g.gain.setValueAtTime(0.0001, z); g.gain.linearRampToValueAtTime(v, z + d * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, z + d);
-    s.connect(f); f.connect(g); g.connect(ana); s.start(z);
-  }
-  /* yumuşak vuruş (tok, düşük) */
-  function vurus(f, t, d, v) {
-    var c = ctx, z = c.currentTime + t, o = c.createOscillator(), g = c.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(f * 1.5, z); o.frequency.exponentialRampToValueAtTime(f, z + 0.06);
-    zarf(g, z, d, v, 0.004); o.connect(g); g.connect(ana); o.start(z); o.stop(z + d + 0.05);
-  }
-  /* dokunma: kısa, yuvarlak, tok bir "tık" (klavye/cam tuş hissi); süre ~40 ms, çok düşük ses */
-  function tuk(yuk, v) {
-    var c = ctx, z = c.currentTime, o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
-    o.type = "sine"; o.frequency.setValueAtTime(520 * yuk, z); o.frequency.exponentialRampToValueAtTime(300 * yuk, z + 0.04);
-    f.type = "lowpass"; f.frequency.value = 1800;
-    g.gain.setValueAtTime(0.0001, z); g.gain.linearRampToValueAtTime(0.3 * v, z + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, z + 0.05);
-    o.connect(f); f.connect(g); g.connect(ana); o.start(z); o.stop(z + 0.07);
-  }
-  var N = { G4: 392, B4: 493.88, D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, B5: 987.77, D6: 1174.66, E4: 329.63, A4: 440, A5: 880 };
+  var N = { A3: 220, B3: 246.94, D4: 293.66, E4: 329.63, Fs4: 369.99, A4: 440, B4: 493.88, D5: 587.33, E5: 659.25, Fs5: 739.99, A5: 880 };
   var SESLER = {
-    acilis: function () { pluck(N.D5, 0, 0.8, 0.07); pluck(N.G5, 0.16, 1.1, 0.06); },
-    menu: function () { hisirti(0, 0.22, 0.06, 500, 2400); pluck(N.D5, 0.1, 0.5, 0.12); },
-    kapat: function () { hisirti(0, 0.2, 0.08, 2200, 450); pluck(N.G4, 0.04, 0.4, 0.14); },
-    basari: function () { cam(N.E5, 0, 0.7, 0.14); cam(N.B5, 0.11, 1.0, 0.13); },
-    hata: function () { vurus(165, 0, 0.35, 0.22); vurus(130, 0.15, 0.45, 0.2); },
-    bilgi: function () { cam(N.A5, 0, 0.6, 0.2); },
-    sekme: function () { tuk(1, 0.5); },
-    tik: function () { tuk(0.8, 0.4); },
-    yildiz: function () { cam(N.G5, 0, 0.6, 0.12); cam(N.B5, 0.09, 0.6, 0.12); cam(N.D6, 0.18, 1.1, 0.13); },
-    yenile: function () { hisirti(0, 0.35, 0.06, 400, 3000); pluck(N.E5, 0.28, 0.5, 0.1); }
+    acilis: function () { kece(N.D4, 0, 0.5, 0.10); kece(N.A4, 0.09, 0.55, 0.09); kece(N.Fs5, 0.19, 0.7, 0.06); },
+    menu: function () { kece(N.A4, 0, 0.2, 0.09); kece(N.D5, 0.05, 0.28, 0.08); },
+    kapat: function () { kece(N.D5, 0, 0.18, 0.07); kece(N.A4, 0.05, 0.26, 0.08); },
+    basari: function () { kece(N.A4, 0, 0.26, 0.12); kece(N.D5, 0.08, 0.45, 0.12); },
+    hata: function () { kece(N.E4, 0, 0.24, 0.14); kece(N.B3, 0.1, 0.4, 0.15); },
+    bilgi: function () { kece(N.B4, 0, 0.38, 0.12); },
+    sekme: function () { temas(250, 0.10); },
+    tik: function () { temas(210, 0.07); },
+    yildiz: function () { kece(N.D5, 0, 0.24, 0.09); kece(N.Fs5, 0.07, 0.28, 0.08); kece(N.A5, 0.14, 0.5, 0.07); },
+    yenile: function () { kece(N.A4, 0, 0.2, 0.07); kece(N.B4, 0.06, 0.2, 0.07); kece(N.E5, 0.12, 0.36, 0.07); }
   };
   var acik = true; try { acik = localStorage.getItem("kc-ses") !== "0"; } catch (e) {}
   function ac() { var c = hazir(); if (c && c.state === "suspended") c.resume(); }

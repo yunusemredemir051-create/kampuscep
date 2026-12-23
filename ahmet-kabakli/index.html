@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://kampuscepte.com.tr/ahmet-kabakli/">
 <meta property="og:locale" content="tr_TR">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/kc.css?v=6">
+<link rel="stylesheet" href="/kc.css?v=8">
 <style> 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
@@ -29,7 +29,7 @@ main { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
 .ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--yazi); text-decoration: none; }
 .logo-ikon { width: 34px; height: 34px; border-radius: var(--r-2); display: grid; place-items: center;
-  background: var(--mavi); color: #fff; font-weight: 700; }
+  background: var(--dolgu); color: var(--vurgu-yazi); font-weight: 700; }
 .site-btn { border: 0; background: #fff; color: var(--mavi); font: 700 13px var(--font); padding: 9px 14px; border-radius: var(--r-2);
   text-decoration: none; box-shadow: var(--golge); white-space: nowrap; }
 h1 { font-size: 26px; letter-spacing: -.5px; margin: 0 0 4px; }
@@ -95,10 +95,10 @@ footer a { color: inherit; }
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
-<script src="/tema.js?v=29"></script>
+<script src="/tema.js?v=33"></script>
 <script src="/duyuru.js?v=5" defer></script>
-<script defer src="/ozelgun.js?v=14"></script>
-<script defer src="/hava.js?v=17"></script>
+<script defer src="/ozelgun.js?v=17"></script>
+<script defer src="/hava.js?v=19"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 <!-- /PWA -->
 </head>
@@ -221,14 +221,14 @@ function goster(ekGun) {
 document.querySelectorAll(".gun-sec button").forEach(b => b.onclick = () => goster(+b.dataset.g));
 goster(0);
 </script>
-<script src="/yemekfoto.js?v=61"></script>
+<script src="/yemekfoto.js?v=63"></script>
 <script src="/firebase-ayar.js?v=2"></script>
-<script src="/bildirim.js?v=2"></script>
+<script src="/bildirim.js?v=4"></script>
 <script>/* Yorum ve puanlama (Firebase) sayfa açıldıktan sonra yüklenir, açılışı yavaşlatmaz */
-(function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=33";document.body.appendChild(s)}
+(function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=35";document.body.appendChild(s)}
 if(document.readyState==="complete")f();else{addEventListener("load",f);addEventListener("DOMContentLoaded",function(){setTimeout(f,2000)})}})();</script>
-<script src="/vitrin.js?v=14"></script>
-<script src="/dil.js?v=4"></script>
+<script src="/vitrin.js?v=15"></script>
+<script src="/dil.js?v=10"></script>
 <script defer src="/skor.js?v=8"></script>
 <script defer src="/geri.js?v=2"></script>
 </body>

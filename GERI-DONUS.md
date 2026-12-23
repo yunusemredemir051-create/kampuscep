@@ -6,6 +6,7 @@ geri döndürülebilir. **Bu dallar asla silinmez, üzerine yazılmaz, `push --f
 | Dal | Tarih | Ne zamanki hâl |
 |---|---|---|
 | `yedek/codex-oncesi` | 11 Aralık 2026, 10:18 (commit `e02d961`) | Codex ile büyük geliştirme (ILERLEME.md 3. maddeden sonrası) başlamadan önceki tam site |
+| `yedek/tasarim-2-oncesi` | 23 Aralık 2026 (commit `c135e2d`) | "Sahne" tasarım dilinden (koyu zemin, 3D nesneler) önceki, mor temalı site |
 
 Firestore güvenlik kurallarının o günkü hâli de bu dalda: `firebase/firestore.rules`. Kullanıcı verileri (yorumlar, puanlar,
 ilanlar) Git'te değil Firebase'dedir; onların yedeği ILERLEME.md 46. madde (Ek 4 / 2) ile kurulacak.

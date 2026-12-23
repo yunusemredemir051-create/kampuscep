@@ -15,114 +15,45 @@
 <meta property="og:url" content="https://kampuscepte.com.tr/yol-arkadasi/">
 <meta property="og:locale" content="tr_TR">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/kc.css?v=6">
-<style> 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
-.isik { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(520px 380px at 90% 0%, rgba(255,170,110,.45), transparent 70%),
-              radial-gradient(600px 460px at -5% 25%, rgba(120,150,255,.40), transparent 70%),
-              radial-gradient(520px 420px at 80% 100%, rgba(90,220,170,.30), transparent 70%), var(--zemin); }
-.cam { background: var(--cam); border: 1px solid var(--cam-kenar); border-radius: var(--r-3); box-shadow: var(--golge);
-  }
-main { max-width: 600px; margin: 0 auto; padding: 16px 16px 120px; }
-.ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--yazi); text-decoration: none; }
-.logo-ikon { width: 34px; height: 34px; border-radius: var(--r-2); display: grid; place-items: center;
-  background: var(--mavi); color: #fff; font-weight: 700; }
-.kucuk-btn { border: 0; background: #fff; color: var(--mavi); font: 700 13px var(--font); padding: 9px 14px; border-radius: var(--r-2);
-  text-decoration: none; box-shadow: var(--golge); white-space: nowrap; cursor: pointer; }
-h1 { font-size: 28px; letter-spacing: -.6px; margin: 0 0 4px; }
-.alt { color: var(--soluk); font-weight: 600; font-size: 14px; margin: 0 0 18px; line-height: 1.5; }
-.kart { padding: 18px 20px; margin-bottom: 14px; }
-.kart h2 { font-size: 17px; margin: 0 0 6px; }
-.kart p { margin: 0 0 12px; color: var(--soluk); font-size: 14px; line-height: 1.55; }
-.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: var(--r-2);
-  padding: 14px; font: 700 15px var(--font); cursor: pointer; text-decoration: none; }
-.btn.ana { background: var(--mavi); color: #fff; }
-.btn.beyaz { background: #fff; color: var(--yazi); border: 1px solid var(--cizgi); }
-.btn.yesil { background: var(--wp); color: #fff; }
-.btn.soluk { background: color-mix(in srgb,var(--yazi) 6%,transparent); color: var(--soluk); }
-.btn:disabled { opacity: .55; cursor: default; }
-.btn svg { width: 20px; height: 20px; }
-.adimlar { margin: 0; padding: 0; list-style: none; counter-reset: a; }
-.adimlar li { counter-increment: a; display: flex; gap: 12px; padding: 8px 0; font-size: 14px; font-weight: 600; }
-.adimlar li::before { content: counter(a); flex: none; width: 24px; height: 24px; border-radius: var(--r-1); background: var(--mavi-acik); color: var(--mavi);
-  display: grid; place-items: center; font-size: 12px; font-weight: 700; }
-.profil { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--soluk); font-weight: 600; margin-bottom: 14px; }
-.profil b { color: var(--yazi); }
-.profil button { border: 0; background: none; color: var(--mavi); font: 700 13px var(--font); cursor: pointer; padding: 4px; }
-label { display: block; font-size: 12px; font-weight: 700; color: var(--soluk); margin: 12px 0 6px; }
-select, input, textarea { width: 100%; border: 1px solid var(--cizgi); background: #fff; border-radius: var(--r-2); padding: 12px; font: 600 15px var(--font); color: var(--yazi); }
-textarea { resize: vertical; min-height: 60px; }
-.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.secim { display: grid; grid-template-columns: 1fr 1fr; background: color-mix(in srgb,var(--yazi) 5%,transparent); border-radius: var(--r-2); padding: 4px; }
-.secim.uc { grid-template-columns: 1fr 1fr 1fr; }
-.secim button { border: 0; background: transparent; color: var(--soluk); font: 700 14px var(--font); padding: 10px 6px; border-radius: var(--r-1); cursor: pointer; }
-.secim button.aktif { background: #fff; color: var(--yazi); box-shadow: var(--golge); }
-.filtre { display: flex; gap: 8px; margin: 4px 0 14px; overflow-x: auto; scrollbar-width: none; }
-.filtre button { flex: none; border: 1px solid var(--cizgi); background: #fff; color: var(--soluk); font: 700 13px var(--font); padding: 8px 14px; border-radius: var(--r-hap); cursor: pointer; }
-.filtre button.aktif { background: var(--yazi); border-color: var(--yazi); color: #fff; }
-.gun-baslik { font-size: 13px; font-weight: 700; color: var(--soluk); margin: 18px 4px 8px; }
-.ilan { padding: 16px 18px; margin-bottom: 10px; }
-.ilan.benim { border: 2px solid var(--mavi); }
-.ilan-ust { display: flex; align-items: center; gap: 14px; }
-.saat { font-size: 24px; font-weight: 700; letter-spacing: -.5px; min-width: 70px; }
-.rota { flex: 1; min-width: 0; }
-.rota b { display: block; font-size: 15px; }
-.rota small { color: var(--soluk); font-weight: 600; font-size: 13px; }
-.yer-rozet { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: var(--r-1); white-space: nowrap; }
-.yer-rozet.otogar { background: var(--turuncu-acik); color: var(--turuncu); }
-.yer-rozet.havaalani { background: var(--mavi-acik); color: var(--mavi); }
-.yer-rozet.miniterminal { background: #e8f5e9; color: #2e7d32; }
-[data-tema="koyu"] .yer-rozet.miniterminal { background: rgba(46,125,50,0.25); color: #a5d6a7; }
-.ilan-bilgi { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-.ilan-bilgi span { background: color-mix(in srgb,var(--yazi) 5%,transparent); border-radius: var(--r-1); padding: 5px 9px; font-size: 12px; font-weight: 700; color: var(--soluk); }
-.ilan-bilgi span.yesil { background: var(--yesil-acik); color: var(--yesil); }
-.ilan-bilgi span.dolu { background: var(--pembe-acik); color: var(--pembe); }
-.ilan-not { font-size: 14px; color: var(--yazi); margin: 0 0 12px; line-height: 1.5; }
-.ilan-btnler { display: grid; gap: 8px; }
-.kisiler { margin: 0 0 10px; padding: 0; list-style: none; }
-.kisiler li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-top: 1px solid var(--cizgi); font-weight: 700; font-size: 14px; }
-.kisiler a { color: #fff; background: var(--wp); text-decoration: none; font-size: 13px; padding: 7px 12px; border-radius: var(--r-1); }
-.alt-link { display: flex; justify-content: space-between; margin-top: 8px; }
-.alt-link button { border: 0; background: none; color: var(--soluk); font: 600 12px var(--font); cursor: pointer; padding: 4px 0; text-decoration: underline; }
-.kapak { display: block; width: 100%; max-width: 400px; height: auto; margin: 4px auto -4px; }
-.bos img { display: block; width: 130px; height: auto; margin: 0 auto 10px; }
-.bos { text-align: center; padding: 28px 20px; color: var(--soluk); font-weight: 600; font-size: 14px; }
-.bos b { display: block; color: var(--yazi); font-size: 16px; margin-bottom: 4px; }
-.hata { background: var(--pembe-acik); color: var(--pembe); border-radius: var(--r-2); padding: 10px 12px; font-size: 13px; font-weight: 700; margin-top: 10px; display: none; }
-.uyari { background: var(--turuncu-acik); color: #b35a17; border-radius: var(--r-2); padding: 10px 12px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+<link rel="stylesheet" href="/kc.css?v=8">
+<link rel="stylesheet" href="/arayuz.css?v=3">
+<style>
+main { max-width: 640px; margin: 0 auto; padding: 14px 16px 130px; }
+.ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 19px; text-decoration: none; } .logo-ikon { width: 34px; height: 34px; border-radius: 10px; }
 .gizli { display: none !important; }
+.kh p { margin: 9px 0 0; font: 500 14.5px/1.45 var(--font); color: rgba(255, 255, 255, .86); } .kh { min-height: 210px; } .kh > img { width: 56%; max-width: 330px; inset-inline-end: 6px; bottom: 14px; } .kh .kh-yazi { max-width: 100%; align-self: flex-start; } .kh p { max-width: 46%; } .ust .kc-geri-sar.kc-dar .logo { font-size: 19px !important; gap: 10px !important; }
+.profil { display: flex; align-items: center; gap: 12px; margin: 0 4px 14px; font-size: 14.5px; color: var(--soluk); } .profil > span:first-child { flex: 1; min-width: 0; } .profil b { display: block; font: 800 18px/1.3 var(--font-b); color: var(--yazi); }
+.profil button { padding: 9px 12px; border: 0; border-radius: 12px; background: var(--kart); color: var(--yazi); font: 700 14px/1.2 var(--font); cursor: pointer; border: 1px solid var(--cam-kenar); } .profil > span:last-child { display: flex; gap: 6px; }
+.adimlar { margin: 0; padding: 0; list-style: none; counter-reset: a; } .adimlar li { counter-increment: a; display: flex; gap: 14px; padding: 12px 0; font: 600 15.5px/1.45 var(--font); border-top: 1px solid var(--cizgi); } .adimlar li:first-child { border-top: 0; } .adimlar li::before { content: counter(a); flex: none; width: 22px; font: 800 20px/1.1 var(--font-b); color: var(--mavi); }
+.gun-baslik { margin: 20px 4px 9px; font: 800 18px/1.3 var(--font-b); letter-spacing: -.02em; }
+.yi { overflow: hidden; margin: 0 0 10px; background: var(--kart); border: 1px solid var(--cam-kenar); border-radius: var(--r-3); } .yi.benim { border: 2px solid var(--mavi); }
+.yi button { box-sizing: border-box; display: flex; align-items: center; gap: 15px; width: 100%; padding: 15px 16px; border: 0; background: none; color: var(--yazi); text-align: start; cursor: pointer; font-family: var(--font); }
+.yi-s { flex: none; min-width: 66px; font: 800 24px/1 var(--font-b); letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .yi-o { flex: 1; min-width: 0; } .yi-o b { display: block; font: 700 16px/1.3 var(--font); } .yi-o small { display: block; margin-top: 2px; font: 500 14px/1.35 var(--font); color: var(--soluk); } .yi svg { flex: none; width: 17px; height: 17px; color: var(--soluk); } [dir="rtl"] .yi svg { transform: scaleX(-1); }
+.yi-k { color: var(--yesil); font-weight: 700; } .yi-k.dolu { color: var(--pembe); }
+.yp { position: fixed; inset: 0; z-index: 900; display: flex; align-items: flex-end; justify-content: center; background: rgba(3, 6, 16, .62); }
+.yp-ic { box-sizing: border-box; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: 20px 20px calc(22px + env(safe-area-inset-bottom, 0px)); background: var(--kart); border-radius: 26px 26px 0 0; }
+.yp-ust { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; } .yp-ust h2 { margin: 0; font-size: 21px; } .yp-x { flex: none; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--kart-2); color: var(--yazi); cursor: pointer; } .yp-x svg { width: 19px; height: 19px; }
+@media (min-width: 700px) { .yp { align-items: center; } .yp-ic { border-radius: 26px; } }
+.yd-saat { font: 800 46px/1 var(--font-b); letter-spacing: -.055em; } .yd-gun { margin: 6px 0 0; font: 600 15px/1.35 var(--font); color: var(--soluk); }
+.yd-rota { display: grid; grid-template-columns: 14px 1fr; gap: 0 14px; margin: 18px 0; } .yd-rota i { width: 12px; height: 12px; margin-top: 5px; border: 3px solid var(--mavi); border-radius: 50%; } .yd-rota i + b + i { background: var(--mavi); } .yd-rota b { padding-bottom: 16px; font: 700 17px/1.3 var(--font); } .yd-rota b:last-child { padding-bottom: 0; }
+.yd-l { margin: 0 0 14px; } .yd-l div { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--cizgi); font-size: 15.5px; } .yd-l dt { color: var(--soluk); } .yd-l dd { margin: 0; font-weight: 700; text-align: end; }
+.yd-not { margin: 0 0 14px; padding: 14px; border-radius: 14px; background: var(--kart-2); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.kisiler { margin: 0; padding: 0; list-style: none; } .kisiler li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-top: 1px solid var(--cizgi); font: 700 16px/1.35 var(--font); } .kisiler a { padding: 11px 14px; border-radius: 13px; background: #168a45; color: #fff; font: 700 14.5px/1.2 var(--font); text-decoration: none; }
+.yd-sik { display: block; margin: 14px auto 0; padding: 8px; border: 0; background: none; color: var(--soluk); font: 600 14px/1.2 var(--font); text-decoration: underline; cursor: pointer; }
+.ka textarea { box-sizing: border-box; width: 100%; min-height: 78px; padding: 12px 14px; border: 1.5px solid var(--cam-kenar); border-radius: 14px; background: var(--kart-2); color: var(--yazi); font: 600 16px/1.4 var(--font); resize: vertical; }
+.ks button { font-size: 14.5px; } .ks.ys { margin-bottom: 14px; }
+.hata { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--pembe-acik); color: var(--pembe); font: 700 14.5px/1.4 var(--font); }
+.kd:disabled { opacity: .55; cursor: default; }
 /* Sahte ilan önlemleri (önizleme: ?yeni=onizleme) */
 body:not(.yeni) .onz { display: none !important; }
-.ban-uyari { background: var(--pembe-acik); color: #b3264d; border-radius: var(--r-2); padding: 11px 12px; font-size: 13px; font-weight: 600; line-height: 1.5; margin: 14px 0 0; }
-.ban-uyari b { display: block; font-weight: 700; margin-bottom: 2px; }
-.onay { display: flex; gap: 10px; align-items: flex-start; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; color: var(--yazi); margin: 12px 0; cursor: pointer; line-height: 1.45; }
-.onay input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--mavi); }
+.ban-uyari { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--pembe-acik); color: var(--pembe); font-size: 14px; line-height: 1.5; } .ban-uyari b { display: block; }
+.onay { display: flex; gap: 10px; margin: 14px 0 0; font: 600 14.5px/1.45 var(--font); cursor: pointer; } .onay input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--dolgu); }
+.dogru-tel { color: var(--yesil); font-weight: 700; } .yonetici { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--cizgi); font-size: 14px; }
 body.banli #ekle-ac, body.banli [data-katil] { display: none !important; }
-.dogru-tel { color: var(--yesil); font-weight: 700; }
-.yonetici { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--cizgi); }
-.yonetici small { display: block; font-size: 12px; font-weight: 700; color: var(--soluk); margin-bottom: 8px; line-height: 1.45; }
-.yonetici small.var { color: var(--pembe); }
-.yonetici .iki .btn { padding: 10px; font-size: 13px; }
 body.misafir .profil, body.misafir #ekle-ac, body.misafir #form, body.misafir #filtre [data-f="benim"] { display: none !important; }
-body.misafir #liste { margin-top: 4px; }
-.alt-menu { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 600px; z-index: 50;
-  display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px; border-radius: var(--r-3); background: rgba(255,255,255,.88); }
-.alt-menu a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 2px; border-radius: var(--r-2);
-  color: var(--soluk); text-decoration: none; font: 600 10.5px var(--font); }
-.alt-menu a svg { width: 20px; height: 20px; }
-.alt-menu a.aktif { color: var(--mavi); background: var(--mavi-acik); }
-footer { text-align: center; color: var(--soluk); font-size: 12px; margin-top: 24px; line-height: 1.6; }
-footer a { color: inherit; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--yazi); color: #fff; padding: 12px 18px; border-radius: var(--r-2);
-  font-weight: 700; font-size: 14px; box-shadow: var(--golge); opacity: 0; transition: .25s; pointer-events: none; max-width: 90vw; text-align: center; }
-.toast.goster { opacity: 1; }
-@keyframes kc-yol { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-.kapak { animation: kc-yol 3.4s ease-in-out infinite; }
-.bos img { animation: kc-yol 2.8s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .kapak, .bos img { animation: none !important; } }
+footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1.6; color: var(--soluk); } footer a { color: inherit; }
+  @media (min-width: 821px) { .kh h1 { font-size: 36px; } .kh > img { width: 50%; max-width: 300px; inset-inline-end: 10px; } }
 </style>
 <!-- PWA -->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -134,9 +65,9 @@ footer a { color: inherit; }
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
-<script src="/tema.js?v=29"></script>
+<script src="/tema.js?v=33"></script>
 <script src="/duyuru.js?v=5" defer></script>
-<script defer src="/ozelgun.js?v=14"></script>
+<script defer src="/ozelgun.js?v=17"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 <!-- /PWA -->
 </head>
@@ -147,116 +78,83 @@ footer a { color: inherit; }
     <a class="logo" href="../"><img class="logo-ikon" src="/ikonlar/logo-128.png" alt="" width="34" height="34">KampüsCepte</a>
   </div>
 
-  <img class="kapak" src="../gorseller/yol-arkadasi.webp" alt="" width="900" height="469">
-  <h1>Yol arkadaşı</h1>
-  <p class="alt">Aynı saatte otogara ya da havaalanına gidecek yurt arkadaşını bul, tek taksiye binin, ücreti bölüşün.</p>
+  <header class="kh"><div class="kh-yazi"><small>Taksiyi paylaş</small><h1>Yol arkadaşı</h1><p>Aynı saatte gideni bul, ücreti bölüşün.</p></div><img src="../gorseller/yol-arkadasi.webp" alt="" width="900" height="469"></header>
 
   <!-- Yükleniyor -->
-  <section class="kart cam" id="yukleniyor"><p style="margin:0">Yükleniyor…</p></section>
+  <section class="kb" id="yukleniyor"><p>Yükleniyor…</p></section>
 
 
   <!-- Yurt seçimi (ilk girişte) -->
-  <section class="kart cam gizli" id="yurt-secim">
-    <h2>Hangi yurtta kalıyorsun?</h2>
+  <section class="kk gizli" id="yurt-secim">
+    <h3>Hangi yurtta kalıyorsun?</h3>
     <p>İlanlar yurduna göre gösterilir. Daha sonra değiştirebilirsin.</p>
     <select id="yurt-select"></select>
-    <div style="height:12px"></div>
-    <button class="btn ana" id="yurt-kaydet">Devam et</button>
+    <button class="kd" id="yurt-kaydet">Devam et</button>
     <div class="hata" id="yurt-hata"></div>
+  </section>
+
+  <!-- Giriş -->
+  <section class="kk gizli" id="giris">
+    <h3>Nasıl çalışır?</h3>
+    <ul class="adimlar">
+      <li>Yurdunu, gideceğin yeri ve saati yaz.</li>
+      <li>Aynı saatte gidenler ilanına katılır.</li>
+      <li>Numaralar yalnızca eşleşenlere açılır; WhatsApp'tan konuşursunuz.</li>
+    </ul>
+    <button class="kd" id="google-giris">Google ile giriş yap</button>
+    <p class="kn">İlanlar girişsiz isimsiz görünür. Kız yurdu ilanlarına yalnızca kız yurdunda, erkek yurdu ilanlarına yalnızca erkek yurdunda kalanlar katılabilir.</p>
+    <div class="hata" id="giris-hata"></div>
   </section>
 
   <!-- Ana görünüm -->
   <div id="uygulama" class="gizli">
     <div class="profil">
-      <span>Merhaba <b id="ben-ad"></b> · <span id="ben-yurt"></span><span id="ben-tel" class="dogru-tel"></span></span>
+      <span><b id="ben-ad" data-ceviri-yok></b><span id="ben-yurt"></span><span id="ben-tel" class="dogru-tel"></span></span>
       <span><button id="yurt-degistir">Yurdu değiştir</button><button id="cikis">Çıkış</button></span>
     </div>
-
-    <section class="kart cam gizli" id="banli-kart" style="margin-bottom:14px">
-      <h2>Hesabın engellendi</h2>
-      <p style="margin:0">Sahte ilan verdiğin için yol arkadaşı bölümünde süresiz olarak ilan veremez ve ilanlara katılamazsın. Bir hata olduğunu düşünüyorsan <a href="mailto:iletisim@kampuscepte.com.tr">iletisim@kampuscepte.com.tr</a> adresine yaz.</p>
-    </section>
-
-    <button class="btn ana" id="ekle-ac">+ Yolculuk ekle</button>
-
-    <section class="kart cam gizli" id="form" style="margin-top:14px">
-      <h2>Yeni yolculuk</h2>
-      <label>Yön</label>
-      <div class="secim" id="f-yon">
-        <button data-v="gidis" class="aktif">Yurttan çıkış</button>
-        <button data-v="donus">Yurda dönüş</button>
-      </div>
-      <label>Nereye / nereden</label>
-      <div class="secim" id="f-yer">
-        <button data-v="otogar" class="aktif">Otogar</button>
-        <button data-v="havaalani">Havaalanı</button>
-        <button data-v="miniterminal">Mini Terminal</button>
-      </div>
-      <div class="iki">
-        <div><label for="f-tarih">Tarih</label><input type="date" id="f-tarih"></div>
-        <div><label for="f-saat">Saat</label><input type="time" id="f-saat" step="300"></div>
-      </div>
-      <label>Kaç kişi daha arıyorsun?</label>
-      <div class="secim uc" id="f-aranan">
-        <button data-v="1">1</button><button data-v="2" class="aktif">2</button><button data-v="3">3</button>
-      </div>
-      <div class="iki">
-        <div><label for="f-ucret">Tahmini taksi (TL)</label><input type="number" id="f-ucret" inputmode="numeric" min="0" max="5000" placeholder="İsteğe bağlı"></div>
-        <div><label for="f-tel">WhatsApp numaran</label><input type="tel" id="f-tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="tel"></div>
-      </div>
-      <label for="f-not">Not <span style="text-transform:none;font-weight:600">(isteğe bağlı)</span></label>
-      <textarea id="f-not" maxlength="120" placeholder="Örn. 13:30 otobüsüne yetişmem lazım, büyük valizim var"></textarea>
-      <p style="margin:10px 0 12px;font-size:12px">Numaran listede görünmez; yalnızca seninle eşleşen kişilere açılır.</p>
-      <div class="ban-uyari onz"><b>Sahte ilan verenler sistemden süresiz olarak banlanacaktır.</b>Google hesabın ve WhatsApp numaran birlikte engellenir; yeni hesap açsan da aynı numarayla ilan veremezsin.</div>
-      <label class="onay onz"><input type="checkbox" id="f-onay">Bu ilanın gerçek olduğunu ve bu saatte gerçekten yolculuk yapacağımı onaylıyorum.</label>
-      <button class="btn ana" id="f-kaydet">İlanı yayınla</button>
-      <div style="height:8px"></div>
-      <button class="btn soluk" id="f-vazgec">Vazgeç</button>
-      <div class="hata" id="f-hata"></div>
-    </section>
-
-    <div class="filtre" id="filtre" style="margin-top:16px">
-      <button data-f="hepsi" class="aktif">Hepsi</button>
-      <button data-f="otogar">Otogar</button>
-      <button data-f="havaalani">Havaalanı</button>
-      <button data-f="miniterminal">Mini Terminal</button>
-      <button data-f="benim">Benimkiler</button>
+    <section class="kk gizli" id="banli-kart"><h3>Hesabın engellendi</h3><p style="margin:0">Sahte ilan verdiğin için yol arkadaşı bölümünde süresiz olarak ilan veremez ve ilanlara katılamazsın. Bir hata olduğunu düşünüyorsan <a href="mailto:iletisim@kampuscepte.com.tr">iletisim@kampuscepte.com.tr</a> adresine yaz.</p></section>
+    <button class="kd" id="ekle-ac" style="margin:0 0 16px">Yolculuk ilanı ver</button>
+    <div class="kf" id="filtre">
+      <button data-f="hepsi" class="aktif">Hepsi</button><button data-f="otogar">Otogar</button><button data-f="havaalani">Havaalanı</button><button data-f="miniterminal">Mini Terminal</button><button data-f="benim">Benimkiler</button>
     </div>
     <div id="liste"></div>
-
-  <!-- Giriş -->
-  <section class="kart cam gizli" id="giris" style="margin-top:14px">
-    <h2>Nasıl çalışır?</h2>
-    <ul class="adimlar">
-      <li>Yurdunu, gideceğin yeri ve saati yaz.</li>
-      <li>Aynı saatte aynı yere gidenler ilanını görür, “Ben de geliyorum” der.</li>
-      <li>Telefonlar yalnızca eşleşen kişiler arasında açılır; WhatsApp'tan buluşma yerini konuşursunuz.</li>
-    </ul>
-    <p style="margin-top:10px">İlanlar aşağıda isimsiz görünür. İlan vermek ya da bir ilana katılmak için Google ile giriş yap. Kız yurdu ilanlarına yalnızca kız yurdunda kalanlar, erkek yurdu ilanlarına yalnızca erkek yurdunda kalanlar katılabilir.</p>
-    <button class="btn ana" id="google-giris">
-      <svg viewBox="0 0 24 24"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#dfe6ff" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#c3cfff" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#fff" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z"/></svg>
-      Google ile giriş yap
-    </button>
-    <div class="hata" id="giris-hata"></div>
-  </section>
-
-    <section class="kart cam" style="margin-top:18px">
-      <div class="uyari">Tanımadığın biriyle yolculuk yapmadan önce WhatsApp'tan konuş, buluşmayı yurt kapısında yap. Rahatsız edici bir ilan görürsen “Şikâyet et”e bas.<span class="onz"> <b>Sahte ilan verenler sistemden süresiz olarak banlanacaktır.</b></span></div>
-    </section>
+    <p class="kn">Tanımadığın biriyle yolculuk yapmadan önce WhatsApp'tan konuş, buluşmayı yurt kapısında yap. Rahatsız edici bir ilan görürsen ilanı açıp “Şikâyet et”e bas.<span class="onz"> <b>Sahte ilan verenler sistemden süresiz olarak banlanacaktır.</b></span></p>
   </div>
+
+  <!-- İlan verme -->
+  <div class="yp gizli" id="form"><div class="yp-ic" role="dialog" aria-modal="true" aria-label="Yolculuk ilanı ver">
+    <div class="yp-ust"><h2>Yolculuk ilanı ver</h2><button type="button" class="yp-x" id="f-vazgec" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="ks ys" id="f-yon"><button data-v="gidis" class="aktif">Yurttan çıkış</button><button data-v="donus">Yurda dönüş</button></div>
+    <div class="ka"><span>Yer</span><div class="ks" id="f-yer"><button data-v="otogar" class="aktif">Otogar</button><button data-v="havaalani">Havaalanı</button><button data-v="miniterminal">Mini Terminal</button></div></div>
+    <div class="ar-iki"><label class="ka"><span>Tarih</span><input type="date" id="f-tarih"></label><label class="ka"><span>Saat</span><input type="time" id="f-saat" step="300"></label></div>
+    <div class="ka" style="margin-top:12px"><span>Kaç kişi daha arıyorsun?</span><div class="ks" id="f-aranan"><button data-v="1">1</button><button data-v="2" class="aktif">2</button><button data-v="3">3</button></div></div>
+    <div><label class="ka"><span>WhatsApp numaran</span><input type="tel" id="f-tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="tel"></label></div>
+    <label class="ka"><span>Tahmini taksi ücreti (isteğe bağlı)</span><input type="number" id="f-ucret" inputmode="numeric" min="0" max="5000" placeholder="200 TL"></label>
+    <label class="ka"><span>Not (isteğe bağlı)</span><textarea id="f-not" maxlength="120" placeholder="Örn. büyük valizim var"></textarea></label>
+    <p class="kn" style="margin-top:0">Numaran listede görünmez; yalnızca seninle eşleşen kişilere açılır.</p>
+    <div class="ban-uyari onz"><b>Sahte ilan verenler sistemden süresiz olarak banlanacaktır.</b>Google hesabın ve WhatsApp numaran birlikte engellenir; yeni hesap açsan da aynı numarayla ilan veremezsin.</div>
+    <label class="onay onz"><input type="checkbox" id="f-onay"><span>Bu ilanın gerçek olduğunu ve bu saatte gerçekten yolculuk yapacağımı onaylıyorum.</span></label>
+    <button class="kd" id="f-kaydet">İlanı yayınla</button>
+    <div class="hata" id="f-hata"></div>
+  </div></div>
+
+  <!-- İlan detayı -->
+  <div class="yp gizli" id="detay"><div class="yp-ic" role="dialog" aria-modal="true" aria-label="İlan detayı"><div id="detay-ic"></div></div></div>
 
   <p class="gizli" id="sil-satir" style="text-align:center;margin:18px 0 0"><button id="hesap-sil" style="border:0;background:none;color:var(--pembe);font:700 13px var(--font);cursor:pointer;text-decoration:underline">Hesabımı ve bilgilerimi sil</button></p>
   <footer>Yolculuk saatinden 2 saat sonra ilanlar listeden kalkar. · <a href="../gizlilik.html">Gizlilik</a></footer>
 </main>
-<nav class="alt-menu cam">
-  <a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfa</a>
-  <a href="../#yurtlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg>Yurtlar</a>
-  <a href="../#notlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h14"/></svg>Notlar</a>
-  <a href="../#takvim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Takvim</a>
-  <a href="./" class="aktif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6h9L18 17M8 11l1-4h6l1 4"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>Yolculuk</a>
-  <a href="../#araclar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Araçlar</a>
+<nav class="alt-menu cam bes">
+  <a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.500 12 3l9 7.500V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana sayfa</span></a>
+  <a href="../#yurtlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg><span>Yurtlar</span></a>
+  <a href="../#notlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.500V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h14"/></svg><span>Notlar</span></a>
+  <a href="../#ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ayarlar</span></a>
 </nav>
-<div class="toast" id="toast"></div>
+<div class="gizli" id="toast"></div>
+<script src="/bildirim.js?v=4"></script>
+<script src="/secim.js?v=2"></script>
+<script defer src="/dil.js?v=10"></script>
+<script defer src="/yeni.js?v=13"></script>
 
 <script src="../veri.js?v=38"></script>
 <script src="../firebase-ayar.js?v=2"></script>
@@ -286,7 +184,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const goster = (...ids) => ["yukleniyor", "giris", "yurt-secim", "uygulama"].forEach(i => $(i).classList.toggle("gizli", !ids.includes(i)));
 const hataYaz = (id, m) => { $(id).textContent = m; $(id).style.display = m ? "block" : "none"; };
-function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("goster"); clearTimeout(toast.z); toast.z = setTimeout(() => t.classList.remove("goster"), 2600); }
+function toast(m) { if (window.kcBildirim) return kcBildirim(m); const t = $("toast"); t.textContent = m; t.classList.add("goster"); clearTimeout(toast.z); toast.z = setTimeout(() => t.classList.remove("goster"), 2600); }
 const hafiza = { oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, yaz(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
 const YURT = Object.fromEntries(yurtlar.map(y => [y.id, y]));
@@ -376,7 +274,7 @@ $("cikis").onclick = async () => { try { if (yerel) await yerelGiris().signOut()
 
 /* Hesabı silme: ilanların, numaran ve yurt seçimin silinir, Google bağlantın kaldırılır */
 $("hesap-sil").onclick = async () => {
-  if (!confirm("Hesabını silmek istiyor musun? Verdiğin ilanlar, katıldığın yolculuklardaki numaran ve yurt seçimin kalıcı olarak silinir.")) return;
+  if (!await KC_SECIM.sor({ baslik: "Hesabın silinsin mi?", metin: "Verdiğin ilanlar, katıldığın yolculuklardaki numaran ve yurt seçimin kalıcı olarak silinir.", evet: "Hesabımı sil" })) return;
   const uid = ben.uid;
   try {
     for (const i of ilanlar) {
@@ -436,6 +334,7 @@ function yurtSecimAc() {
   sec.innerHTML = '<option value="">Yurt seç…</option>' +
     `<optgroup label="Kız yurtları">${yurtlar.filter(y => y.tur === "kiz").map(y => `<option value="${y.id}">${esc(y.ad)}</option>`).join("")}</optgroup>` +
     `<optgroup label="Erkek yurtları">${yurtlar.filter(y => y.tur === "erkek").map(y => `<option value="${y.id}">${esc(y.ad)}</option>`).join("")}</optgroup>`;
+  KC_SECIM.bagla(sec, { baslik: "Yurdunu seç", gorsel: v => "../gorseller/yurtlar/k/" + v + ".webp" });
   sec.value = (profil && profil.yurt) || hafiza.oku("secilenYurt") || "";
   hataYaz("yurt-hata", "");
   goster("yurt-secim");
@@ -473,7 +372,7 @@ function misafirAc() {
   document.querySelectorAll("#filtre button").forEach(x => x.classList.toggle("aktif", x.dataset.f === filtre));
   goster("giris", "uygulama");
   dinleyici = onSnapshot(collection(db, "yolculuklar"), s => { ilanlar = ilanlariOku(s); listeCiz(); },
-    e => { $("liste").innerHTML = `<div class="kart cam bos"><b>İlanlar yüklenemedi</b>Sayfayı yenileyip tekrar dene.</div>`; console.error(e); });
+    e => { $("liste").innerHTML = `<div class="kb"><h3>İlanlar yüklenemedi</h3><p>Sayfayı yenileyip tekrar dene.</p></div>`; console.error(e); });
 }
 function girisIste(mesaj) {
   toast(mesaj);
@@ -490,7 +389,7 @@ function uygulamaAc() {
   const dt = dogruTel();
   $("ben-tel").textContent = yeni && dt ? " · ✓ 0" + dt.slice(2) : "";
   document.body.classList.remove("dogrulanmamis");
-  $("ben-ad").textContent = adim();
+  $("ben-ad").textContent = ben.displayName || adim();
   $("ben-yurt").textContent = YURT[profil.yurt] ? YURT[profil.yurt].ad : "";
   goster("uygulama");
   $("sil-satir").classList.remove("gizli");
@@ -509,7 +408,7 @@ function uygulamaAc() {
   }
   const q = query(collection(db, "yolculuklar"), where("yurtTur", "==", profil.tur));
   dinleyici = onSnapshot(q, s => { ilanlar = ilanlariOku(s); listeCiz(); },
-    e => { $("liste").innerHTML = `<div class="kart cam bos"><b>İlanlar yüklenemedi</b>Sayfayı yenileyip tekrar dene.</div>`; console.error(e); });
+    e => { $("liste").innerHTML = `<div class="kb"><h3>İlanlar yüklenemedi</h3><p>Sayfayı yenileyip tekrar dene.</p></div>`; console.error(e); });
 }
 
 document.querySelectorAll("#filtre button").forEach(b => b.onclick = () => {
@@ -532,7 +431,7 @@ function listeCiz() {
   if (filtre === "otogar" || filtre === "havaalani" || filtre === "miniterminal") l = l.filter(i => i.yer === filtre);
   if (filtre === "benim" && ben) l = l.filter(i => i.sahipUid === ben.uid || (i.katilanlar || []).includes(ben.uid));
   if (!l.length) {
-    $("liste").innerHTML = `<div class="kart cam bos"><img src="../gorseller/bos-durum.webp" alt=""><b>${filtre === "benim" ? "Henüz bir yolculuğun yok" : "Şimdilik ilan yok"}</b>${ben ? "Gideceğin saati ekle, aynı saatte gidenler seni bulsun." : "Giriş yapıp ilk ilanı sen ver, aynı saatte gidenler seni bulsun."}</div>`;
+    $("liste").innerHTML = `<div class="kb"><img class="kb-g" src="/gorseller/bos-ekran.webp" alt="" loading="lazy"><h3>${filtre === "benim" ? "Henüz bir yolculuğun yok" : "Şimdilik ilan yok"}</h3><p>${ben ? "Gideceğin saati ekle, aynı saatte gidenler seni bulsun." : "Giriş yapıp ilk ilanı sen ver, aynı saatte gidenler seni bulsun."}</p></div>`; detayCiz();
     return;
   }
   let html = "", sonGun = "";
@@ -541,52 +440,52 @@ function listeCiz() {
     if (gun !== sonGun) { html += `<div class="gun-baslik">${esc(gun)}</div>`; sonGun = gun; }
     html += ilanHtml(i, d);
   }
-  $("liste").innerHTML = html;
+  $("liste").innerHTML = html; detayCiz();
   if (!ben) return;
   const grubum = ilanlar.filter(i => i.sahipUid === ben.uid || (i.katilanlar || []).includes(ben.uid));
   iletisimTemizle(new Set(grubum.map(i => i.id)));
   grubum.forEach(i => { iletisimAbone(i); kisilerCiz(i.id); });
 }
 
-function ilanHtml(i, d) {
-  const uid = ben ? ben.uid : null;
-  const benim = !!uid && i.sahipUid === uid, katildim = !!uid && (i.katilanlar || []).includes(uid);
-  const katilan = (i.katilanlar || []).length, kalan = Math.max(0, i.aranan - katilan);
-  const saat = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-  const yurt = kisaAd(i.yurt), yer = YER[i.yer] || i.yer;
-  const rota = i.yon === "gidis" ? `${esc(yurt)} → ${esc(yer)}` : `${esc(yer)} → ${esc(yurt)}`;
-  const kisiBasi = i.ucret ? Math.round(i.ucret / (katilan + 1)) : 0;
-  let bilgi = `<span class="${kalan ? "yesil" : "dolu"}">${kalan ? kalan + " kişilik yer var" : "Dolu"}</span>`;
-  if (katilan) bilgi += `<span>${katilan + 1} kişi gidiyor</span>`;
-  if (i.ucret) bilgi += `<span>Taksi ~${esc(i.ucret)} TL · kişi başı ~${esc(kisiBasi)} TL</span>`;
-  let btn = "";
-  if (benim) {
-    btn = `<ul class="kisiler" id="k-${i.id}"><li style="border:0;color:var(--soluk);font-weight:600">${katilan ? "Katılanlar yükleniyor…" : "Henüz katılan yok. Biri katılınca numarası burada görünür."}</li></ul>
-           <button class="btn soluk" data-sil="${i.id}">İlanı kaldır</button>`;
-  } else if (katildim) {
-    btn = `<ul class="kisiler" id="k-${i.id}"></ul>
-           <button class="btn soluk" data-vazgec="${i.id}">Vazgeç</button>`;
-  } else {
-    btn = `<button class="btn ana" data-katil="${i.id}" ${kalan ? "" : "disabled"}>${kalan ? "Ben de geliyorum" : "Yer kalmadı"}</button>`;
-  }
-  return `<article class="ilan cam${benim ? " benim" : ""}">
-    <div class="ilan-ust">
-      <div class="saat">${saat}</div>
-      <div class="rota"><b>${rota}</b><small>${benim ? "Senin ilanın · " : ""}${esc(YURT[i.yurt] ? YURT[i.yurt].ad : i.yurt)}</small></div>
-      <span class="yer-rozet ${esc(i.yer)}">${esc(yer)}</span>
-    </div>
-    <div class="ilan-bilgi">${bilgi}</div>
-    ${i.not ? `<p class="ilan-not">“${esc(i.not)}”</p>` : ""}
-    <div class="ilan-btnler">${btn}</div>
-    ${benim ? "" : `<div class="alt-link"><span></span><button data-sikayet="${i.id}">Şikâyet et</button></div>`}
-    ${yoneticiMi() && !benim ? yoneticiHtml(i) : ""}
-  </article>`;
+/* Liste satırı: saat, yön, boş yer. Dokununca ilan detayı açılır. */
+function ilanOku(i) {
+  const uid = ben ? ben.uid : null, katilan = (i.katilanlar || []).length;
+  return { benim: !!uid && i.sahipUid === uid, katildim: !!uid && (i.katilanlar || []).includes(uid), katilan, kalan: Math.max(0, i.aranan - katilan),
+    saat: i.zaman.toDate().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }), yurt: YURT[i.yurt] ? YURT[i.yurt].ad : i.yurt, yer: YER[i.yer] || i.yer };
 }
+function ilanHtml(i) {
+  const o = ilanOku(i);
+  return `<article class="yi${o.benim ? " benim" : ""}"><button type="button" data-detay="${i.id}">
+    <span class="yi-s">${o.saat}</span>
+    <span class="yi-o"><b>${i.yon === "gidis" ? `<span>${esc(kisaAd(i.yurt))}</span> → <span>${esc(o.yer)}</span>` : `<span>${esc(o.yer)}</span> → <span>${esc(kisaAd(i.yurt))}</span>`}</b>
+    <small><span class="yi-k${o.kalan ? "" : " dolu"}">${o.kalan ? o.kalan + " kişilik yer var" : "Dolu"}</span>${o.benim ? " · <span>Senin ilanın</span>" : o.katildim ? " · <span>Katıldın</span>" : ""}</small></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></article>`;
+}
+let detayId = null;
+function detayKapat() { detayId = null; $("detay").classList.add("gizli"); document.body.style.overflow = ""; }
+function detayCiz() {
+  if (!detayId) return;
+  const i = ilanlar.find(x => x.id === detayId); if (!i) return detayKapat();
+  const o = ilanOku(i), d = i.zaman.toDate();
+  const btn = o.benim ? `<ul class="kisiler" id="k-${i.id}"><li>${o.katilan ? "Katılanlar yükleniyor…" : "Henüz katılan yok. Biri katılınca numarası burada görünür."}</li></ul><button class="kd ikincil" data-sil="${i.id}">İlanı kaldır</button>`
+    : o.katildim ? `<ul class="kisiler" id="k-${i.id}"></ul><button class="kd ikincil" data-vazgec="${i.id}">Yolculuktan çık</button>`
+    : `<button class="kd" data-katil="${i.id}" ${o.kalan ? "" : "disabled"}>${o.kalan ? "Ben de geliyorum" : "Yer kalmadı"}</button>`;
+  $("detay-ic").innerHTML = `<div class="yp-ust"><div><div class="yd-saat">${o.saat}</div><p class="yd-gun">${esc(gunEtiketi(d))}</p></div><button type="button" class="yp-x" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="yd-rota"><i></i><b>${esc(i.yon === "gidis" ? o.yurt : o.yer)}</b><i></i><b>${esc(i.yon === "gidis" ? o.yer : o.yurt)}</b></div>
+    <dl class="yd-l"><div><dt>Boş yer</dt><dd>${o.kalan ? o.kalan + " kişi" : "Dolu"}</dd></div>${o.katilan ? `<div><dt>Giden</dt><dd>${o.katilan + 1} kişi</dd></div>` : ""}${i.ucret ? `<div><dt>Tahmini taksi</dt><dd data-ceviri-yok>${esc(i.ucret)} TL</dd></div><div><dt>Kişi başı</dt><dd data-ceviri-yok>~${esc(Math.round(i.ucret / (o.katilan + 1)))} TL</dd></div>` : ""}</dl>
+    ${i.not ? `<p class="yd-not" data-ceviri-yok>${esc(i.not)}</p>` : ""}${btn}
+    ${o.benim ? "" : `<button class="yd-sik" data-sikayet="${i.id}">Şikâyet et</button>`}${yoneticiMi() && !o.benim ? yoneticiHtml(i) : ""}`;
+  if (ben && (o.benim || o.katildim)) kisilerCiz(i.id);
+}
+function detayAc(id) { detayId = id; detayCiz(); if (detayId) { $("detay").classList.remove("gizli"); document.body.style.overflow = "hidden"; } }
+$("detay").addEventListener("click", e => { if (e.target === $("detay") || e.target.closest("[data-kapat]")) detayKapat(); });
+$("form").addEventListener("click", e => { if (e.target === $("form")) formKapat(); });
+addEventListener("keydown", e => { if (e.key === "Escape") { detayKapat(); formKapat(); } });
 function yoneticiHtml(i) {
   const s = sikayetler[i.id] || [];
   return `<div class="yonetici">
     <small class="${s.length ? "var" : ""}">${s.length ? `${s.length} şikâyet: ${s.map(esc).join(" · ")}` : "Yönetici · şikâyet yok"}</small>
-    <div class="iki"><button class="btn soluk" data-ykaldir="${i.id}">Kaldır</button><button class="btn" data-yban="${i.id}" style="color:var(--pembe)">Kaldır ve banla</button></div>
+    <div class="iki"><button class="kd ikincil" data-ykaldir="${i.id}">Kaldır</button><button class="kd ikincil" data-yban="${i.id}" style="color:var(--pembe)">Kaldır ve banla</button></div>
   </div>`;
 }
 
@@ -623,11 +522,11 @@ function telDuzelt(t) {
   if (s.startsWith("0")) s = s.slice(1);
   return /^5\d{9}$/.test(s) ? "90" + s : null;
 }
-function telSor() {
+async function telSor() {
   if (dogruTel()) return dogruTel();
   const kayitli = hafiza.oku("kc-tel");
   if (kayitli) return kayitli;
-  const t = prompt("WhatsApp numaranı yaz (ilan sahibi seninle iletişime geçebilsin):", "05");
+  const t = await KC_SECIM.sor({ baslik: "WhatsApp numaran", metin: "Yalnızca ilan sahibi görür; buluşma yerini konuşmanız için gerekli.", evet: "Katıl", alan: { tur: "tel", deger: "05", ipucu: "05xx xxx xx xx" } });
   const n = telDuzelt(t);
   if (!n) { if (t !== null) toast("Numara 05xx xxx xx xx biçiminde olmalı."); return null; }
   hafiza.yaz("kc-tel", n);
@@ -650,9 +549,10 @@ $("ekle-ac").onclick = () => {
   if (tel) $("f-tel").value = "0" + tel.slice(2);
   $("f-tel").closest("div").classList.toggle("gizli", !!dogruTel());
   hataYaz("f-hata", "");
-  $("form").classList.remove("gizli"); $("ekle-ac").classList.add("gizli");
+  $("form").classList.remove("gizli"); document.body.style.overflow = "hidden";
 };
-$("f-vazgec").onclick = () => { $("form").classList.add("gizli"); $("ekle-ac").classList.remove("gizli"); };
+function formKapat() { $("form").classList.add("gizli"); document.body.style.overflow = detayId ? "hidden" : ""; }
+$("f-vazgec").onclick = formKapat;
 
 $("f-kaydet").onclick = async () => {
   hataYaz("f-hata", "");
@@ -678,7 +578,7 @@ $("f-kaydet").onclick = async () => {
     catch (e2) { await deleteDoc(ref).catch(() => {}); e2.numara = true; throw e2; }
     hafiza.yaz("kc-tel", tel);
     $("f-not").value = ""; $("f-ucret").value = ""; $("f-onay").checked = false;
-    $("form").classList.add("gizli"); $("ekle-ac").classList.remove("gizli");
+    formKapat();
     toast("İlanın yayında. Biri katılınca burada göreceksin.");
   } catch (e) {
     console.error(e);
@@ -690,16 +590,18 @@ $("f-kaydet").onclick = async () => {
 };
 
 /* ---------------- İlan düğmeleri ---------------- */
-$("liste").addEventListener("click", async e => {
+$("liste").addEventListener("click", ilanTik); $("detay-ic").addEventListener("click", ilanTik);
+async function ilanTik(e) {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.detay) return detayAc(b.dataset.detay);
   const bul = id => ilanlar.find(i => i.id === id);
   if (!ben && (b.dataset.katil || b.dataset.sikayet)) {
-    girisIste(b.dataset.katil ? "Katılmak için önce Google ile giriş yap." : "Şikâyet etmek için önce giriş yap.");
+    detayKapat(); girisIste(b.dataset.katil ? "Katılmak için önce Google ile giriş yap." : "Şikâyet etmek için önce giriş yap.");
     return;
   }
   if (b.dataset.katil) {
     const i = bul(b.dataset.katil); if (!i) return;
-    const tel = telSor(); if (!tel) return;
+    const tel = await telSor(); if (!tel) return;
     b.disabled = true;
     try {
       // Katılma sınırı (Ek 6 / Y-1): katılma, sınır kaydıyla aynı anda yazılır; günü UTC'ye göre sayar (kurallar gibi)
@@ -717,7 +619,7 @@ $("liste").addEventListener("click", async e => {
         await updateDoc(doc(db, "yolculuklar", i.id), { katilanlar: (i.katilanlar || []).filter(u => u !== ben.uid) }).catch(() => {});
         e2.numara = true; throw e2;
       }
-      toast("Katıldın! Aşağıdan ilan sahibine WhatsApp'tan yaz.");
+      toast("Katıldın! Buradan ilan sahibine WhatsApp'tan yaz.");
     } catch (err) {
       console.error(err); b.disabled = false;
       toast(yeni && err.numara && err.code === "permission-denied" ? "Bu WhatsApp numarası sahte ilan nedeniyle engellendi." : "Katılamadın; yer dolmuş olabilir.");
@@ -725,7 +627,7 @@ $("liste").addEventListener("click", async e => {
   }
   if (b.dataset.vazgec) {
     const i = bul(b.dataset.vazgec); if (!i) return;
-    if (!confirm("Bu yolculuktan vazgeçmek istiyor musun?")) return;
+    if (!await KC_SECIM.sor({ baslik: "Yolculuktan çıkılsın mı?", metin: "Yerin başkasına açılır.", evet: "Yolculuktan çık" })) return;
     try {
       await deleteDoc(doc(db, "yolculuklar", i.id, "iletisim", ben.uid));
       await updateDoc(doc(db, "yolculuklar", i.id), { katilanlar: (i.katilanlar || []).filter(u => u !== ben.uid) });
@@ -733,7 +635,7 @@ $("liste").addEventListener("click", async e => {
     } catch (err) { console.error(err); toast("Bir sorun oldu, tekrar dene."); }
   }
   if (b.dataset.sil) {
-    if (!confirm("İlanını kaldırmak istiyor musun? Katılanlar da listeden çıkar.")) return;
+    if (!await KC_SECIM.sor({ baslik: "İlan kaldırılsın mı?", metin: "Katılanlar da listeden çıkar.", evet: "İlanı kaldır" })) return;
     try {
       const s = await getDocs(collection(db, "yolculuklar", b.dataset.sil, "iletisim"));
       await Promise.all(s.docs.map(d => deleteDoc(d.ref)));
@@ -759,7 +661,7 @@ $("liste").addEventListener("click", async e => {
     } catch (err) { console.error(err); toast("Banlanamadı: " + (err.code || "")); }
   }
   if (b.dataset.sikayet) {
-    const neden = (prompt("Bu ilanı neden şikâyet ediyorsun? (kısaca)") || "").trim();
+    const neden = (await KC_SECIM.sor({ baslik: "İlanı şikâyet et", metin: "Bu ilanı neden şikâyet ediyorsun? Kısaca yaz.", evet: "Gönder", alan: {} }) || "").trim();
     if (neden.length < 2) return;
     try {
       // Her kişi bir ilanı bir kez şikâyet edebilir (belge kimliği sunucuda denetlenir)
@@ -767,7 +669,7 @@ $("liste").addEventListener("click", async e => {
       toast("Şikâyetin bize ulaştı, teşekkürler.");
     } catch (err) { toast(err && err.code === "permission-denied" ? "Bu ilanı zaten şikâyet etmiştin, teşekkürler." : "Gönderilemedi, tekrar dene."); }
   }
-});
+}
 
 
 
