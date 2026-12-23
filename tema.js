@@ -258,7 +258,7 @@
       K + " input:not([type=checkbox]):not([type=radio]):not([type=range])," + K + " select," + K + " textarea," +
       K + " .btn:not(.ana):not(.yesil):not(.soluk)," + K + " .noktalar button:not(.dogru):not(.yanlis)," + K + " .kelime," +
       K + " .sik:not(.dogru):not(.yanlis)," + K + " .kucuk-btn," + K + " .site-btn," + K + " .kisayol a," + K + " .kart:not(.cam)," +
-      K + " .dg-btn," + K + " .dg-ad," + K + " .dg-form textarea," + K + " .yf-ek button",
+      K + " .dg-ad," + K + " .dg-form textarea",
       "background:var(--kart)"],
     [" .kart:not(.cam)", "box-shadow:var(--golge)"],
     [" .secici button.aktif," + K + " .sekmeler button.aktif," + K + " .gun-sec button.aktif," + K + " .secim button.aktif",
@@ -291,8 +291,6 @@
     [" a.ikincil", "background:var(--mavi-acik);color:var(--mavi)"],
 
     /* yorumlar, yemek fotoğrafları, sponsor kartı */
-    [" .dg-btn.secili.iyi", "background:rgba(22,182,122,.16);color:#4fd8a4;border-color:rgba(22,182,122,.35)"],
-    [" .dg-btn.secili.kotu", "background:rgba(242,85,127,.16);color:#ff8fae;border-color:rgba(242,85,127,.35)"],
     [" .dg-y", "background:rgba(255,255,255,.04)"],
     [" .yf", "box-shadow:0 0 0 2px rgba(255,255,255,.08), var(--golge)"],
     [" .ck", "background:var(--cam);border-color:var(--cam-kenar)"],

@@ -239,9 +239,9 @@ function yurtMenuYaz(elId, id, ogun, d = bugun) {
   }
   if (notEl) {
     const ym = yurtMenuleri[id];
-    const notMetni = ogun === "kahvalti" ? (ym && ym.kahvaltiNotu) : (m && m.aksamNotu);
+    const notMetni = ogun === "kahvalti" ? "" : (m && m.aksamNotu);   /* kahvaltı notu "Al götür kahvaltı" kartında yazar */
     if (notMetni) {
-      notEl.innerHTML = `📌 <b>Not:</b> ${notMetni.replace(/^Not:\s*/i, "")}`;
+      notEl.innerHTML = `${notMetni.replace(/^Not:\s*/i, "")}`;
       notEl.classList.add("aktif");
     } else {
       notEl.classList.remove("aktif");
