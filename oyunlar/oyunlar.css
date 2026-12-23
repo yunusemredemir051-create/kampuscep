@@ -88,3 +88,4 @@ html.oy-oyunda, html.oy-oyunda body { overflow: hidden; overscroll-behavior: non
 @media (prefers-reduced-motion: reduce) { .tb-bek i, .ts-bek i { animation: none; } }
 #og-ilk { margin: 0; } #og-ilk > .og-b { display: none; }
 .oy-giris .kp { flex: none; } .oy-giris .kd:first-of-type { margin-top: 12px; } .tb-l li { text-align: start; }
+.oy-giris .kp { max-height: max(120px, min(40vh, calc(100vh - 490px))); }
