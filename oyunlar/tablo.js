@@ -72,7 +72,7 @@
     getir();
   }
   function girisYap() {
-    return hesap().then(function (h) { return h.giris(); }).then(function (s) { if (s === true) { sakla(GIR, 1); return true; } if (s === "tarayici") kcBildirim("Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de aç.", "uyari"); else if (s) kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; }, function () { kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; });
+    return hesap().then(function (h) { return h.giris(); }).then(function (s) { if (s === true) { sakla(GIR, 1); try { dispatchEvent(new Event("kc-oyun-giris")); } catch (e) {} return true; } if (s === "tarayici") kcBildirim("Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de aç.", "uyari"); else if (s) kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; }, function () { kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; });
   }
 
   /* ---- sonuç: gönderilemeyen skor (giriş yok, bağlantı koptu) saklanır, ilk fırsatta gönderilir ---- */
@@ -122,5 +122,5 @@
     for (var i = 0; i < 90; i++) { var s = i % 2 ? 1 : -1, a = -Math.PI / 2 - s * (0.15 + Math.random() * 0.55), h = 520 + Math.random() * 620; P.push({ x: s > 0 ? g + 8 : -8, y: y * 0.62, vx: Math.cos(a) * h * (s > 0 ? 1 : 1), vy: Math.sin(a) * h, r: Math.random() * 6, w: (Math.random() - 0.5) * 12, e: 6 + Math.random() * 6, k: R[i % 5] }); }
     requestAnimationFrame(function f(z) { var dt = Math.min(0.04, (z - once) / 1000), t = (z - t0) / 1000; once = z; x.clearRect(0, 0, g, y); P.forEach(function (p) { p.vy += 1150 * dt; p.vx *= 1 - 0.9 * dt; p.vy *= 1 - 0.5 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.w * dt; x.save(); x.globalAlpha = Math.max(0, Math.min(1, (2.6 - t) * 2)); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.r * 1.7)); x.fillStyle = p.k; x.fillRect(-p.e / 2, -p.e / 3, p.e, p.e / 1.5); x.restore(); }); if (t < 2.6) requestAnimationFrame(f); else c.remove(); });
   }
-  window.KC_TABLO = { hazirla: hazirla, al: al, tablo: tablo, sonuc: sonuc, jeton: jeton };
+  window.KC_TABLO = { hazirla: hazirla, al: al, tablo: tablo, sonuc: sonuc, jeton: jeton, giris: girisYap };
 })();

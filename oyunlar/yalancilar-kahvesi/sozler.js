@@ -19,7 +19,14 @@ export const SOZLER = {
     laf: ["Sen bu masaya fazla küçüksün.", "Kedi misin, minder mi?", "Yelen yok, havan var.", "Blöfün de senin gibi, tüy siklet.", "Yalan parayla olsa çoktan batardın sen.", "Bu yalanı söylerken yüzün bile kızarmadı, helal olsun."],
     tepki: ["Rooaar!", "Hah hah haa!", "Hrrrmf.", "Hiih!"],
     say: ["Bir Güneş!", "Bir Ay!", "Bir Yıldız!", "İki Güneş!", "İki Ay!", "İki Yıldız!", "Üç Güneş!", "Üç Ay!", "Üç Yıldız!"],
-    yut: ["Ulan senin ben... Neyse. Ortam güzel, bozmayayım.", "Bak şimdi ağzımı... Çay içer misin?", "Senin o yelesiz kafanı... Kralım ben, yakışmaz."]
+    yut: ["Ulan senin ben... Neyse. Ortam güzel, bozmayayım.", "Bak şimdi ağzımı... Çay içer misin?", "Senin o yelesiz kafanı... Kralım ben, yakışmaz."],
+    esya: ["Yeleme mi attın sen onu?", "Krala sebze atılmaz!"],
+    gulgel: ["Gül mü? Yakışır bana."],
+    cokat: ["Oo, desteyi mi boşalttın?", "O kadar kartı nereden buldun?"],
+    cevap: ["Kralın sözü sorgulanmaz.", "Çok konuşma, kartını oyna."],
+    korktu: ["Yelem tutuştu sandım!", "Kulağım çınlıyor be!"],
+    pisman: ["Kral da yanılır bazen."],
+    ciglik: ["Aaaaah!"]
   },
   kedi: {
     gunes: ["Güneş canım. İçin ısınsın."],
@@ -38,7 +45,14 @@ export const SOZLER = {
     bekle: ["Yalanıp temizlendim, hâlâ mı?", "Minderim nerede benim?", "Hadi canım, tırnak törpüledim bitti.", "Şu yumağı kim aldı?", "Tırnağım uzadı, kestim, yine uzadı."],
     laf: ["Sen blöf yap, ben gülerim.", "Ay o surat ne öyle?", "Gömleğin güzel, oyunun değil.", "Fare bile senden iyi saklanır.", "Senin bu kartlara annen bile inanmaz tatlım.", "Yalancı Bilo bile karşında saygıyla eğilir vallahi.", "O nasıl bakış öyle? Kedi görmüş fare gibi."],
     tepki: ["Mırrrr.", "Hi hi hi!", "Hısss!", "Aaay!"],
-    say: ["Bir Güneş!", "Bir Ay!", "Bir Yıldız!", "İki Güneş!", "İki Ay!", "İki Yıldız!", "Üç Güneş!", "Üç Ay!", "Üç Yıldız!"]
+    say: ["Bir Güneş!", "Bir Ay!", "Bir Yıldız!", "İki Güneş!", "İki Ay!", "İki Yıldız!", "Üç Güneş!", "Üç Ay!", "Üç Yıldız!"],
+    esya: ["Ay! Tüylerim battı!", "Bunu temizlemesi üç saat!"],
+    gulgel: ["Ay, bana mı? Çok şeker."],
+    cokat: ["Hepsi birden mi? Yok artık canım.", "Aceleci pati, yalancı pati."],
+    cevap: ["Bana mı dedin? Ayıp ettin.", "Kıskanma tatlım, çalış senin de olur."],
+    korktu: ["Yüreğim ağzıma geldi!", "Ay kuyruğum kabardı!"],
+    pisman: ["Tüh. Bıyığım yanılttı beni."],
+    ciglik: ["Miyaaaav!"]
   },
   tilki: {
     gunes: ["Güneş. Balçıkla sıvamadım, söz."],
@@ -58,7 +72,14 @@ export const SOZLER = {
     laf: ["Senin blöfün bana ninni gelir.", "Bu yüzle poker oynama sakın.", "Sana bir köprü satayım mı?", "Tavuk bile daha iyi saklar.", "Bu blöfü ikinci elden mi aldın dostum?", "Senin yalanın bacağı kısa değil, bacağı yok."],
     tepki: ["He he hee!", "Fiyuuu.", "Hiii!", "Off of."],
     say: ["Bir Güneş!", "Bir Ay!", "Bir Yıldız!", "İki Güneş!", "İki Ay!", "İki Yıldız!", "Üç Güneş!", "Üç Ay!", "Üç Yıldız!"],
-    yut: ["Bana bak, senin var ya... Müşteri velinimettir. Sustum.", "Dilimin ucunda bir laf var... Yuttum. Acıymış.", "Seni gidi seni, sana bir... indirim yaparım ancak."]
+    yut: ["Bana bak, senin var ya... Müşteri velinimettir. Sustum.", "Dilimin ucunda bir laf var... Yuttum. Acıymış.", "Seni gidi seni, sana bir... indirim yaparım ancak."],
+    esya: ["Kürkümün iadesi yok bunun!", "Bunun faturası sana kesilir!"],
+    gulgel: ["Gül ha? Karşılığında ne istiyorsun?"],
+    cokat: ["Toptan satış mı bu dostum?", "Bu kadar bolluk hayra alamet değil."],
+    cevap: ["İspatla dostum, konuşmak bedava.", "Laf ucuz, kart pahalı."],
+    korktu: ["Bu dükkân sigortalı mıydı?", "Kuyruğum yerinde mi?"],
+    pisman: ["Kötü yatırım yaptım."],
+    ciglik: ["Aaaaay!"]
   },
   ayi: {
     gunes: ["Güneş. Bal gibi sarı."],
@@ -78,7 +99,14 @@ export const SOZLER = {
     laf: ["Sen bir lokmalıksın be.", "O blöfe arılar bile güler.", "Küçüksün ama sesin çok çıkıyor.", "Kızma, yanağını sıkarım.", "Öyle bir yalan attın ki kış uykum kaçtı.", "Sen yalan söyleme evladım, eline yüzüne bulaşıyor."],
     tepki: ["Hommm.", "Ho ho ho!", "Aaahh.", "Hooo!"],
     say: ["Bir Güneş!", "Bir Ay!", "Bir Yıldız!", "İki Güneş!", "İki Ay!", "İki Yıldız!", "Üç Güneş!", "Üç Ay!", "Üç Yıldız!"],
-    yut: ["Ulan ben seni var ya... Bal. Bal düşün. Sakin.", "Şimdi bir kalkarım, senin o... Üşendim. Otur.", "Ağzımı bozdurma, bozarsam... toplayamam sonra."]
+    yut: ["Ulan ben seni var ya... Bal. Bal düşün. Sakin.", "Şimdi bir kalkarım, senin o... Üşendim. Otur.", "Ağzımı bozdurma, bozarsam... toplayamam sonra."],
+    esya: ["Bu ne be, yapış yapış!", "Bari bal ataydın!"],
+    gulgel: ["Çiçek mi? Yenir mi bu?"],
+    cokat: ["Dur dur. O kaç karttı öyle?", "Çok attın sen. Çok."],
+    cevap: ["Lafı bırak, oyununa bak.", "Duydum. Umursamadım."],
+    korktu: ["Kış uykum kaçtı yahu!", "Yer mi oynadı, ben mi?"],
+    pisman: ["Hımm. Yanlış koku almışım."],
+    ciglik: ["Oooooh!"]
   },
   kurt: {
     gunes: ["Güneş. Sevmem ama attım."],
@@ -98,7 +126,14 @@ export const SOZLER = {
     laf: ["Kuzucuk konuştu, dinleyin.", "Titreme, ısırmam. Bugün.", "Senden atkı bile olmaz.", "Gözlerin çok şey anlatıyor.", "Bu blöfle seni sürüye çaycı bile almazlar.", "Yalanın topallıyor. Baston verelim mi?"],
     tepki: ["Auuuuuu!", "Hrrrrr.", "Heh heh heh.", "Hıhh!"],
     say: ["Bir Güneş!", "Bir Ay!", "Bir Yıldız!", "İki Güneş!", "İki Ay!", "İki Yıldız!", "Üç Güneş!", "Üç Ay!", "Üç Yıldız!"],
-    yut: ["Senin ben taa... Kurt susar. Ama unutmaz.", "Bir laf ederim ki... dolunay bile kızarır. Geçelim.", "Ulan var ya... Hrrr. Mekân sahibine saygımdan."]
+    yut: ["Senin ben taa... Kurt susar. Ama unutmaz.", "Bir laf ederim ki... dolunay bile kızarır. Geçelim.", "Ulan var ya... Hrrr. Mekân sahibine saygımdan."],
+    esya: ["Bunu unutmam, bilesin.", "Kurda bu yapılmaz!"],
+    gulgel: ["Gül. Dikeni nerede bunun?"],
+    cokat: ["Sürüyle geldiler ha? Şüpheli.", "Çok kart, çok ter."],
+    cevap: ["Havlayan ısırmaz derler.", "Gözüme bak da öyle söyle."],
+    korktu: ["Kulaklarım! Hiçbir şey duymuyorum!", "Bir eksildik."],
+    pisman: ["Burnum beni yanılttı."],
+    ciglik: ["Aaauuuu!"]
   },
   panda: {
     gunes: ["Güneş! Sıcacık, mis gibi!"],
@@ -118,6 +153,13 @@ export const SOZLER = {
     laf: ["Blöfün göbeğimden büyük.", "Suratın bambu gibi uzadı.", "Sen üzül, ben yuvarlanayım.", "Kötü oynuyorsun ama tatlısın.", "Yalanın o kadar tatlı ki az kalsın yiyordum.", "Kulağın kızardı. Yalan kulaktan çıkar derler."],
     tepki: ["Hi hi hi hi!", "Aaaahh.", "Aaa!", "Ühü ühü."],
     say: ["Bir Güneş!", "Bir Ay!", "Bir Yıldız!", "İki Güneş!", "İki Ay!", "İki Yıldız!", "Üç Güneş!", "Üç Ay!", "Üç Yıldız!"],
-    yut: ["Seni var ya seni... Annem kızar, söylemem!", "Sana öyle bir şey derim ki... İyi akşamlar derim!", "Hay ben senin bambunu... Bambuya küfredilmez. Günah."]
+    yut: ["Seni var ya seni... Annem kızar, söylemem!", "Sana öyle bir şey derim ki... İyi akşamlar derim!", "Hay ben senin bambunu... Bambuya küfredilmez. Günah."],
+    esya: ["Ama ben beyazdım!", "Hiii! Yüzüme geldi!"],
+    gulgel: ["Aaa çiçek! Yiyebilir miyim?"],
+    cokat: ["Aaa, ne çok kart attın!", "Parmaklarım yetmedi saymaya."],
+    cevap: ["Ben sadece bambu yiyorum ya.", "Sensin o! Hi hi!"],
+    korktu: ["Çok ses çıktı, korktum!", "Bambularım yandı mı?"],
+    pisman: ["Ay pardon, yanlış saydım."],
+    ciglik: ["Aaaaaay!"]
   }
 };

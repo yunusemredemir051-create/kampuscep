@@ -44,6 +44,7 @@ for f in sorted(glob.glob('/tmp/claude-tool-results/*/*.txt')):
             p,q=int(max(0,a-.05)*SR),int((b+.05)*SR);ks.append(p+int(en[p:q].argmin()) if q>p else int((a+b)/2*SR))
         ks.append(len(x))
         for s,a,b in zip(seg,ks,ks[1:]):
+            if os.path.exists(CIK+L[(k,s)]+'.mp3'):continue                       # var olan söz yeniden kesilmez
             if L[(k,s)] in('tilki-laf-4','tilki-tepki-1'):continue                 # elle kesildi
             y=x[a:b];e=en[a:b];v=np.where(e>max(.004,e.max()*.02))[0]
             if len(v)<1500:print('SESSİZ',k,s,round(a/SR,2),round(b/SR,2),[(w['text'],w['start'],w['end']) for w in W[-6:]]);continue
