@@ -1848,6 +1848,50 @@ Son kartlar açılıyor|Revealing the last cards|Kartên dawî vedibin|يجري 
 Eşya şu an atılamıyor|You can't throw items right now|Niha tişt nayên avêtin|لا يمكن رمي الأغراض الآن
 Bedava|Free|Belaş|مجانًا
 Oyunlarda giriş yapmadan oynarsan tarayıcında rastgele bir anahtar oluşturulur. Altının, adın, karakterin ve puanın bu anahtarın özetiyle oyun sunucusunda tutulur; e-posta ya da telefon numarası istenmez. Google ile girersen kazandıkların hesabına taşınır.|If you play games without signing in, a random key is created in your browser. Your gold, name, character and points are kept on the game server under a hash of this key; no email or phone number is asked for. If you sign in with Google, what you earned moves to your account.|Heke tu bê têketin bilîzî, di geroka te de mifteyeke rasthatî tê çêkirin. Zêr, nav, karakter û xalên te bi kurteya vê mifteyê li ser pêşkêşkara lîstikê tên parastin; e-name an hejmara telefonê nayê xwestin. Heke tu bi Google têkevî, tiştên ku te qezenc kirine derbasî hesabê te dibin.|إذا لعبت دون تسجيل الدخول يُنشأ مفتاح عشوائي في متصفحك. يُحفظ ذهبك واسمك وشخصيتك ونقاطك على خادم اللعبة بملخّص هذا المفتاح، ولا يُطلب بريد إلكتروني أو رقم هاتف. إذا سجّلت الدخول عبر Google ينتقل ما كسبته إلى حسابك.
+Yalancılar Kahvesi’nde istersen bir profil fotoğrafı yükleyebilirsin; bunun için Google ile giriş yapman gerekir. Fotoğraf telefonunda kırpılıp küçültülür, konum ve cihaz bilgisi silinir; oyun sunucusunda tutulur ve masadaki oyunculara, rekor tablosuna bakan herkese görünür. İstediğin zaman değiştirebilir ya da silebilirsin; hesabını sildiğinde o da silinir. Uygunsuz fotoğraflar bildirilebilir ve yönetici tarafından kaldırılır.|In Liars' Coffeehouse you can add a profile photo if you like; you need to sign in with Google for this. The photo is cropped and made smaller on your phone and its location and device information is removed; it is kept on the game server and is visible to the players at your table and to anyone viewing the leaderboard. You can change or delete it at any time; it is also deleted when you delete your account. Inappropriate photos can be reported and are removed by the admin.|Di Qehwexaneya Derewînan de, ger bixwazî, tu dikarî wêneyekî profîlê bar bikî; ji bo vê divê tu bi Google têkevî. Wêne li ser telefona te tê birîn û biçûkkirin, agahiyên cih û cîhazê tên jêbirin; li ser pêşkêşkara lîstikê tê parastin û lîstikvanên li ser maseyê û her kesê ku li tabloya rekoran dinêre wê dibînin. Tu dikarî her gav biguherînî an jê bibî; dema tu hesabê xwe jê bibî ew jî tê jêbirin. Wêneyên neguncav dikarin bên ragihandin û ji aliyê rêveber ve tên rakirin.|في مقهى الكذّابين يمكنك إضافة صورة للملف الشخصي إن أردت، ويلزم لذلك تسجيل الدخول عبر Google. تُقصّ الصورة وتُصغّر على هاتفك وتُحذف منها معلومات الموقع والجهاز، ثم تُحفظ على خادم اللعبة ويراها لاعبو طاولتك وكل من يشاهد لوحة الأرقام. يمكنك تغييرها أو حذفها في أي وقت، وتُحذف أيضًا عند حذف حسابك. يمكن الإبلاغ عن الصور غير اللائقة ويزيلها المشرف.
+Günlük ödül|Daily reward|Xelata rojane|المكافأة اليومية
+Her gün gir, ödülün büyüsün. Bir gün atlarsan baştan başlar.|Come back every day and the reward grows. Miss a day and it starts over.|Her roj were, xelata te mezin dibe. Ger rojekê neyê, ji nû ve dest pê dike.|ادخل كل يوم لتكبر مكافأتك. إذا فوّتّ يومًا تبدأ من جديد.
+Sonra|Later|Paşê|لاحقًا
+Ödül alınamadı, yeniden dene|Could not collect the reward, try again|Xelat nehat standin, dîsa biceribîne|تعذّر أخذ المكافأة، حاول مجددًا
+Profil fotoğrafı|Profile photo|Wêneyê profîlê|صورة الملف الشخصي
+Galeriden fotoğraf seç|Choose a photo from your gallery|Ji galeriyê wêneyek hilbijêre|اختر صورة من المعرض
+Fotoğrafı değiştir|Change photo|Wêne biguherîne|تغيير الصورة
+Fotoğrafı sil|Delete photo|Wêne jê bibe|حذف الصورة
+Fotoğraf için Google ile gir|Sign in with Google to add a photo|Ji bo wêne bi Google têkeve|سجّل الدخول عبر Google لإضافة صورة
+Fotoğrafını masadakiler ve rekor tablosuna bakanlar görür. Uygunsuz fotoğraflar kaldırılır.|People at your table and anyone viewing the leaderboard can see your photo. Inappropriate photos are removed.|Kesên li maseyê û yên li tabloya rekoran dinêrin wêneyê te dibînin. Wêneyên neguncav tên rakirin.|يرى صورتك من على الطاولة ومن يشاهد لوحة الأرقام. تُزال الصور غير اللائقة.
+Ya da avatar seç|Or pick an avatar|An jî avatarekê hilbijêre|أو اختر صورة رمزية
+Fotoğrafını yerleştir|Position your photo|Wêneyê xwe bi cih bike|ضع صورتك في مكانها
+Fotoğrafı sürükleyerek yerleştir|Drag the photo to position it|Wêne bikişîne û bi cih bike|اسحب الصورة لضبط موضعها
+Yakınlaştır|Zoom|Nêzîk bike|تكبير
+Yalnızca resim dosyası seçebilirsin|You can only choose an image file|Tu tenê dikarî pelê wêneyê hilbijêrî|يمكنك اختيار ملف صورة فقط
+Bu fotoğraf çok büyük|This photo is too large|Ev wêne pir mezin e|هذه الصورة كبيرة جدًا
+Bu fotoğraf çok küçük|This photo is too small|Ev wêne pir biçûk e|هذه الصورة صغيرة جدًا
+Bu dosya açılamadı, başka bir fotoğraf seç|This file could not be opened, choose another photo|Ev pel venebû, wêneyeke din hilbijêre|تعذّر فتح هذا الملف، اختر صورة أخرى
+Fotoğrafın kaydedildi|Your photo was saved|Wêneyê te hat tomarkirin|تم حفظ صورتك
+Fotoğraf için Google ile girmelisin|You need to sign in with Google to add a photo|Ji bo wêne divê tu bi Google têkevî|عليك تسجيل الدخول عبر Google لإضافة صورة
+Bu hesap fotoğraf yükleyemiyor|This account cannot upload photos|Ev hesab nikare wêne bar bike|لا يمكن لهذا الحساب رفع الصور
+Önceki fotoğrafın kaldırıldığı için şimdilik yeni fotoğraf yükleyemezsin|Your last photo was removed, so you cannot upload a new one for now|Ji ber ku wêneyê te yê berê hat rakirin, niha tu nikarî wêneyeke nû bar bikî|أُزيلت صورتك السابقة، لذا لا يمكنك رفع صورة جديدة حاليًا
+Bugünlük fotoğraf değiştirme hakkın bitti, yarın yeniden dene|You have used up today's photo changes, try again tomorrow|Mafê te yê îro yê guhertina wêne qediya, sibê dîsa biceribîne|انتهت محاولات تغيير الصورة لهذا اليوم، حاول غدًا
+Fotoğraf yüklenemedi, yeniden dene|The photo could not be uploaded, try again|Wêne nehat barkirin, dîsa biceribîne|تعذّر رفع الصورة، حاول مجددًا
+Fotoğraf silinemedi, yeniden dene|The photo could not be deleted, try again|Wêne nehat jêbirin, dîsa biceribîne|تعذّر حذف الصورة، حاول مجددًا
+Fotoğrafı bildir|Report photo|Wêne ragihîne|الإبلاغ عن الصورة
+Fotoğrafı aç|Open photo|Wêne veke|فتح الصورة
+Uygunsuz fotoğrafı bildir|Report inappropriate photo|Wêneyê neguncav ragihîne|الإبلاغ عن صورة غير لائقة
+Fotoğraf yöneticiye bildirildi|The photo was reported to the admin|Wêne ji rêveber re hat ragihandin|تم الإبلاغ عن الصورة للمشرف
+Bu senin fotoğrafın|This is your own photo|Ev wêneyê te ye|هذه صورتك أنت
+Bildirilemedi, sonra yeniden dene|Could not report it, try again later|Nehat ragihandin, paşê dîsa biceribîne|تعذّر الإبلاغ، حاول لاحقًا
+Eşya at|Throw item|Tişt bavêje|ارمِ غرضًا
+Ne atacaksın?|What will you throw?|Tu yê çi bavêjî?|ماذا سترمي؟
+Kime?|At whom?|Li kê?|على مَن؟
+Kes|Cut|Bibire|اقطع
+Keseceğin kabloya dokun|Touch the wire you want to cut|Destê xwe bide têla ku tu yê bibirî|المس السلك الذي ستقطعه
+Son kablo|Last wire|Têla dawî|السلك الأخير
+son kabloda|is on the last wire|li ser têla dawî ye|عند السلك الأخير
+Sarı kabloyu seçtin|You picked the yellow wire|Te têla zer hilbijart|اخترت السلك الأصفر
+Mavi kabloyu seçtin|You picked the blue wire|Te têla şîn hilbijart|اخترت السلك الأزرق
+Yeşil kabloyu seçtin|You picked the green wire|Te têla kesk hilbijart|اخترت السلك الأخضر
+Altının maç bitince verilir. Erken kalkarsan altın kazanamazsın.|You get your gold when the match ends. Leave early and you earn none.|Zêrê te dema maç biqede tê dayîn. Ger zû rabî, zêr qezenc nakî.|تحصل على ذهبك عند انتهاء المباراة. إذا غادرت مبكرًا فلن تكسب ذهبًا.
+Oyun sürüyor. Çıkarsan yerine bot oynar ve altın kazanamazsın.|The game is still on. If you leave, a bot takes over and you earn no gold.|Lîstik didome. Ger derkevî, bot li şûna te dilîze û zêr qezenc nakî.|اللعبة مستمرة. إذا خرجت سيلعب روبوت مكانك ولن تكسب ذهبًا.
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
@@ -1961,6 +2005,7 @@ Oyunlarda giriş yapmadan oynarsan tarayıcında rastgele bir anahtar oluşturul
     ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
     ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],
     ["{n} Yıldız attı", "played {n} Star(s)", "{n} Stêrk avêt", "لعب {n} نجمة"], ["{n} Yıldız attın", "You played {n} Star(s)", "Te {n} Stêrk avêt", "لعبت {n} نجمة"],
+    ["{n} altını al", "Collect {n} gold", "{n} zêr bistîne", "خذ {n} ذهبًا"], ["Bugünkü ödülünü aldın. Yarın {n} altın seni bekliyor.", "You collected today's reward. {n} gold is waiting tomorrow.", "Te xelata îro stand. Sibê {n} zêr li benda te ne.", "أخذت مكافأة اليوم. غدًا ينتظرك {n} ذهبًا."],
     ["{n} kartı at", "Play {n} card(s)", "{n} kartan bavêje", "العب {n} ورقة"], ["Toplam puanın: {b}", "Your total: {b}", "Puana te ya giştî: {b}", "مجموع نقاطك: {b}"]
   ]
 };

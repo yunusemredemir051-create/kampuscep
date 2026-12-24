@@ -14,6 +14,10 @@
   const BOS_AV = '<span class="av-bos" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>';
   const gecerliAv = a => AVATARLAR.includes(a) ? a : "";
   const avatarHtml = a => String(a).startsWith("img:") ? `<img src="/gorseller/avatar/${String(a).slice(4)}.webp" alt="" loading="lazy">` : a;
+  /* Yalancılar Kahvesi'nde yüklenen profil fotoğrafı burada da görünür; sunucudan kaldırılmışsa avatara dönülür */
+  const FOTO_SUNUCU = "https://kc-oyun.yunusemredemir051.workers.dev/foto/";
+  const yuzHtml = (av, bos) => { const f = localStorage.getItem("kc-foto") || ""; return /^[0-9a-f]{24}$/.test(f) ? `<img src="${FOTO_SUNUCU + f}" alt="" onerror="localStorage.removeItem('kc-foto');window.kcYuzYenile&&kcYuzYenile()">` : av ? avatarHtml(av) : bos; };
+  window.kcYuzYenile = () => { kartGuncelle(); profilPanel(); };
   const DIL_ADLARI = { tr: "Türkçe", en: "English", ku: "Kurdî", ar: "العربية" };
   const GORUNUMLER = { profil: "Profil", gorunum: "Görünüm", dil: "Dil", sss: "Sıkça Sorulan Sorular", iletisim: "Bize ulaş" };
 
@@ -41,7 +45,7 @@
     if (yurtDeger && yurtSel) { const o = [...yurtSel.options].find(x => x.value === yurtDeger); yurtAd = o ? o.textContent : ""; }
     const parca = [yurtAd, bolum].filter(Boolean).join(" · ");
     const kAv = document.getElementById("ayar-kart-avatar"), kAd = document.getElementById("ayar-kart-ad"), kAlt = document.getElementById("ayar-kart-alt");
-    if (kAv) kAv.innerHTML = av ? avatarHtml(av) : (ad ? `<span class="av-harf">${ad.trim().charAt(0).toLocaleUpperCase("tr")}</span>` : BOS_AV);
+    if (kAv) kAv.innerHTML = yuzHtml(av, ad ? `<span class="av-harf">${ad.trim().charAt(0).toLocaleUpperCase("tr")}</span>` : BOS_AV);
     if (kAd) kAd.textContent = ad || "Profilini oluştur";
     if (kAlt) kAlt.textContent = ad ? (yurtAd || "Adını ve avatarını değiştir") : "Adını ve avatarını seç";
     satirYaz();
@@ -59,7 +63,7 @@
     const ad = (localStorage.getItem("kc-ad") || "").trim();
     const av = gecerliAv(localStorage.getItem("kc-avatar") || "");
     const bolum = localStorage.getItem("kc-birim") || "", sinif = localStorage.getItem("kc-sinif") || "";
-    const ic = av ? avatarHtml(av) : ad ? `<span class="av-harf">${esc(ad.charAt(0).toLocaleUpperCase("tr"))}</span>` : BOS_AV;
+    const ic = yuzHtml(av, ad ? `<span class="av-harf">${esc(ad.charAt(0).toLocaleUpperCase("tr"))}</span>` : BOS_AV);
     const baslik = ad ? ad + (bolum ? " · " + bolum + (sinif ? " " + sinif + ". sınıf" : "") : "") + " — profili düzenle" : "Profilini oluştur";
     ds.forEach(d => {
       d.innerHTML = ic; d.title = baslik; d.setAttribute("aria-label", baslik);
