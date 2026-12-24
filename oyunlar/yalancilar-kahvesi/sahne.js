@@ -1,13 +1,13 @@
 /* Yalancılar Kahvesi sahnesi: oyuncu masaya kendi gözünden bakar. Motorun olayları (kural.js) burada sırayla canlandırılır. Koltuklar bana göre: 0 ben, 1 solum, 2 karşım, 3 sağım.
    Mekânın ışığı önceden hesaplanıp kaplamaya işlenmiştir; telefonda yalnızca karakterler, kartlar ve bombalar ışıklandırılır. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/uc/three.js?v=20434";
-import { karakterYukle, kurkAyar } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/karakter.js?v=40434";
-import { firlat, iz } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/esya.js?v=10434";
-import { Patlama, Mekan, mekanMal } from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/etki.js?v=10434";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-109/oyunlar/uc/three.js?v=20434";
+import { karakterYukle, kurkAyar } from "/yunusemredemir051-create/kampuscep/onizleme-109/oyunlar/yalancilar-kahvesi/karakter.js?v=40434";
+import { firlat, iz } from "/yunusemredemir051-create/kampuscep/onizleme-109/oyunlar/yalancilar-kahvesi/esya.js?v=10434";
+import { Patlama, Mekan, mekanMal } from "/yunusemredemir051-create/kampuscep/onizleme-109/oyunlar/yalancilar-kahvesi/etki.js?v=10434";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), YAK = x => 1 - Math.pow(1 - x, 3), IKI = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, GERI = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), bekle = ms => new Promise(r => setTimeout(r, ms)), ra = (a, b) => a + Math.random() * (b - a);
 /* AgX'e hafif kontrast ve doygunluk: gölgeler derinleşir */
 T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace("color = agxDefaultContrastApprox( color );", "color = agxDefaultContrastApprox( color );\ncolor = pow( color, vec3( 1.16 ) ); color = mix( vec3( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ) ), color, 1.04 );");
-const M = "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/yalancilar-kahvesi/m/", KE = .092, KB = .1288, MY = .7425, SA = 1.17, BS = 1.28, ACI = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // KE×KB kart, MY masa yüzü, SA koltuk uzaklığı, BS bomba ölçeği
+const M = "/yunusemredemir051-create/kampuscep/onizleme-109/oyunlar/yalancilar-kahvesi/m/", KE = .092, KB = .1288, MY = .7425, SA = 1.17, BS = 1.28, ACI = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // KE×KB kart, MY masa yüzü, SA koltuk uzaklığı, BS bomba ölçeği
 const BOMBA_EV = V(-.36, MY, .64), PENSE_EV = V(-.49, MY + .012, .60);
 /* kabloların tutulup kesildiği nokta (bomba uzayı); esya.py'deki eğrinin ortası */
 const KABLO = [[-1, [-.034, .075, .054], [-.062, .090, .052], [-.056, .128, .012], [-.021, .112, -.008]], [0, [.010, .082, .060], [.020, .106, .078], [.012, .134, .060], [.004, .113, .024]], [1, [.034, .075, .054], [.062, .090, .052], [.056, .128, .012], [.022, .112, -.008]]].map(([, a, b, c, d]) => V(...[0, 1, 2].map(i => (a[i] + 3 * b[i] + 3 * c[i] + d[i]) / 8)));

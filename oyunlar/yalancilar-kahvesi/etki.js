@@ -1,5 +1,5 @@
 /* Yalancılar Kahvesi: patlama ve yaşayan mekân (sallanan lambalar, kar, çaydanlık buharı, tabela, minik kedi). Hazır görüntü yoktur; alev ve duman kodla çizilir. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/uc/three.js?v=20434";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-109/oyunlar/uc/three.js?v=20434";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), k01 = x => Math.max(0, Math.min(1, x)), MY = .7425;
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color(), _z = V(0, 0, 1), _v = V();
 const GUR = "float eh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float en(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(eh(i), eh(i + vec2(1, 0)), f.x), mix(eh(i + vec2(0, 1)), eh(i + vec2(1, 1)), f.x), f.y); } float eb(vec2 p) { return en(p) * 0.52 + en(p * 2.1 + 3.7) * 0.28 + en(p * 4.3 + 9.1) * 0.20; }\n";

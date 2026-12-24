@@ -1,5 +1,5 @@
 /* Masadakine domates, yumurta ya da gül atma: eşya elde belirir, savrulur, yüze çarpar; izi karakterin yüzünde ve kıyafetinde maç bitene kadar kalır. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-108/oyunlar/uc/three.js?v=20434";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-109/oyunlar/uc/three.js?v=20434";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), bekle = ms => new Promise(r => setTimeout(r, ms));
 const M = (c, r, x = {}) => new T.MeshStandardMaterial({ color: c, roughness: r, envMapIntensity: .9, ...x });
 let kalip = null;

@@ -2,8 +2,8 @@
 (function () {
   "use strict";
   var K = KC_OYUN, Y = KC_KURAL.yilan, SU = Y.SU, D, kayit, cv, cx, dpr, h, SA, yil, kuyruk, yon, sira, yem, ozel, skor, sayac, adim, birik, once, id = 0, olu, sevi, renk = {};
-  var YEM = ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba"].map(function (a) { var i = new Image(); i.src = "/yunusemredemir051-create/kampuscep/onizleme-108/gorseller/yemek/k/" + a + ".webp"; return i; });
-  var BAK = new Image(); BAK.src = "/yunusemredemir051-create/kampuscep/onizleme-108/gorseller/yemek/k/unievi-baklava.webp";
+  var YEM = ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba"].map(function (a) { var i = new Image(); i.src = "/yunusemredemir051-create/kampuscep/onizleme-109/gorseller/yemek/k/" + a + ".webp"; return i; });
+  var BAK = new Image(); BAK.src = "/yunusemredemir051-create/kampuscep/onizleme-109/gorseller/yemek/k/unievi-baklava.webp";
   var oyun = K.kur({
     id: "yilan", ad: "Yılan",
     anlat: ["Kaydırarak ya da tuşlarla yön ver.", "Yemekleri topla; her lokmada hızlanırsın.", "Baklava kısa süre kalır, beş kat puan verir."],
