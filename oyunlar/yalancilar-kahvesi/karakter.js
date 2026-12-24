@@ -71,6 +71,8 @@ export const EL = { kenar: [.42, -.06, -.06, -.04, 0], rahat: [.25, .28, .34, .4
 
 export async function karakterYukle(ad, taban) { const [g, m] = await Promise.all([yukle.loadAsync(taban + ad + ".glb?v=" + (DOKULU[ad] ? 3 : 1)), DOKULU[ad] ? dokuluMalzeme(ad, taban) : null]); return new Karakter(ad, g.scene, m); }
 export async function hafifYukle(ad, taban, ton) { const [g, m] = await Promise.all([yukle.loadAsync(taban + "arka/" + ad + ".glb?v=1"), hafifMalzeme(ad, taban + "arka/", ton)]); return new Karakter(ad, g.scene, m); }
+/* yalnızca kendisinin olan biçim, iskelet ve dokuları ekran kartının belleğinden çıkarır; ortak malzemelere dokunmaz */
+export function bellektenSil(kok) { const D = new Set(); kok.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.skeleton) { o.skeleton.dispose(); for (const m of [].concat(o.material || [])) for (const n of ["map", "emissiveMap", "roughnessMap", "bumpMap"]) if (m[n]) D.add(m[n]); } }); D.forEach(x => x.dispose()); }
 const BASU = [["Thumb3", "Thumb2", .010], ["Index3", "Index2", .009], ["Middle3", "Middle2", .009], ["Ring3", "Ring2", .009], ["Pinky3", "Pinky2", .008], ["Index2", "", .012], ["Middle2", "", .012], ["Pinky2", "", .011], ["Index1", "", .018], ["Middle1", "", .020], ["Pinky1", "", .017], ["Thumb2", "", .013]];
 const MASA_Y = .7425, MASA_R = .81, UCLAR = ["Thumb3", "Index3", "Middle3", "Ring3", "Pinky3", "Index1", "Pinky1", "Index2", "Ring2"], TENE = { aslan: "#a9773f", kedi: "#7d7a78", tilki: "#c2682c", ayi: "#5a3823", kurt: "#6c7078", panda: "#e4e0d8" };
 export class Karakter {

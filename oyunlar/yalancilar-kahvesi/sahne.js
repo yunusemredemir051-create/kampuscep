@@ -2,7 +2,7 @@
    Mekânın ışığı önceden hesaplanıp kaplamaya işlenmiştir; telefonda yalnızca karakterler, kartlar ve bombalar ışıklandırılır. */
 import * as T from "/oyunlar/uc/three.js?v=2";
 import { karakterYukle, kurkAyar } from "/oyunlar/yalancilar-kahvesi/karakter.js?v=6";
-import { firlat, iz, esyaResmi, kabukOrnek } from "/oyunlar/yalancilar-kahvesi/esya.js?v=3";
+import { firlat, iz, esyaResmi, kabukOrnek, kirSil } from "/oyunlar/yalancilar-kahvesi/esya.js?v=3";
 import { Patlama } from "/oyunlar/yalancilar-kahvesi/etki.js?v=3";
 import { Mekan, mekanMal } from "/oyunlar/yalancilar-kahvesi/mekan.js?v=2";
 import { MasaYuzu, cayBardagi, cayDalga, cayAdim } from "/oyunlar/yalancilar-kahvesi/masa.js?v=2";
@@ -111,13 +111,13 @@ export class Sahne {
   /* ---- masa kurulumu ---- */
   otur(kisi, ben) {
     this.ben = ben; this.temizSil(); if (this.masa) this.masa.temizle(); this.yigin.forEach(x => this.s.remove(x)); this.yigin = []; this.elTemizle(); this.par = []; this.gerilim = 0; this.zaman = 1; if (this.pat) this.pat.temizle(); this.kis = kisi.map((p, i) => {
-      const y = (i - ben + kisi.length) % kisi.length, kr = this.kar[p.kar], a = ACI[y]; kr.kok.position.set(Math.sin(a) * SA, 0, Math.cos(a) * SA); kr.kok.rotation.y = a + Math.PI; kr.kok.updateMatrixWorld(true); const bev = kr.kok.localToWorld(BOMBA_EV.clone()), cev = kr.kok.localToWorld(CAY_EV.clone()), pev = kr.kok.localToWorld(PENSE_EV.clone()); if (y === 1) { bev.copy(kr.kok.localToWorld(V(-.19, MY, .70))); pev.copy(kr.kok.localToWorld(V(-.38, MY + .012, .72))); } if (!y) { bev.set(.50, MY, .17); pev.set(.60, MY + .012, .34); cev.set(-.40, MY, .40); kr.kok.position.z += .07; kr.kok.updateMatrixWorld(true); }
+      const y = (i - ben + kisi.length) % kisi.length, kr = this.kar[p.kar], a = ACI[y]; kr.kok.position.set(Math.sin(a) * SA, 0, Math.cos(a) * SA); kr.kok.rotation.y = a + Math.PI; kr.kok.updateMatrixWorld(true); const bev = kr.kok.localToWorld(BOMBA_EV.clone()), cev = kr.kok.localToWorld(CAY_EV.clone()), pev = kr.kok.localToWorld(PENSE_EV.clone()); if (y === 1) { bev.copy(kr.kok.localToWorld(V(-.19, MY, .70))); pev.copy(kr.kok.localToWorld(V(-.38, MY + .012, .72))); } if (!y) { bev.set(.50, MY, .17); pev.set(.40, MY + .012, .34); cev.set(-.30, MY, .28); kr.kok.position.z += .07; kr.kok.updateMatrixWorld(true); }
       this.s.add(kr.kok); kr.kok.visible = true; kr.canli = true; kr.ifade("sakin"); kr.mal.userData.u.kurum.value = 0; kr.savH = 0; kr.y.egil.s = .28; kr.y.bp.s = .17; for (const n in kr.y) kr.y[n].h = 0; kr.y.egil.h = .05; kr.mesgul = false; kr.ben = !y; kr.dinlen(); if (kr.disBak) kr.disBak(null); if (kr.temizle) kr.temizle(); kr.basAg.forEach(o => { o.visible = y !== 0; }); if (kr.yakaDoldur) kr.yakaDoldur(!y); kr.L.din = kr.R.din = true; kr.L.kal = kr.R.kal = 0; kr.sav = 0;
       const cy = cayBardagi(); cy.position.copy(cev); cy.scale.setScalar(1.18); cy.rotation.y = kr.kok.rotation.y + Math.PI + ra(-.15, .15); this.s.add(cy); if (this.mk) this.mk.buhar[2 + i] = [cev.x, MY + .09, cev.z, .42, .20]; const b = this.bombaYap(), o = { kr, y, p, b, bev, pev, cy, kart: [], adet: 0 }; b.g.position.copy(bev); b.g.rotation.y = b.y0 = Math.atan2(0 - bev.x, 1.36 - bev.z); b.p.position.copy(pev); b.p.rotation.set(0, kr.kok.rotation.y + .5, 0); this.bombaKur(b, p.kablo || [0, 0, 0]); if (p.var === false) { b.g.visible = b.p.visible = false; this.elendi(o, true); } return o;
     }); this.kis.forEach(x => this.bakS(x, null));
   }
   /* önceki maçın bomba, pense ve bardakları; ışık malzemeleri bellekten silinir */
-  temizSil() { if (this.kir) this.kir.forEach(o => this.s.remove(o)); this.kir = []; this.kis.forEach(x => { this.s.remove(x.kr.kok, x.b.g, x.b.p); if (x.cy) this.s.remove(x.cy); x.b.at.forEach(m => m.dispose()); if (x.kr.yakaDoldur) x.kr.yakaDoldur(false); x.kr.basAg.forEach(o => { o.visible = true; }); }); this.kis = []; }
+  temizSil() { if (this.kir) this.kir.forEach(o => kirSil(this, o)); this.kir = []; this.kis.forEach(x => { this.s.remove(x.kr.kok, x.b.g, x.b.p); if (x.cy) this.s.remove(x.cy); x.b.at.forEach(m => m.dispose()); if (x.kr.yakaDoldur) x.kr.yakaDoldur(false); x.kr.basAg.forEach(o => { o.visible = true; }); }); this.kis = []; }
   basK(i) { const x = this.kis[i]; return x.y === 0 ? this.c.position.clone().add(V(0, -.05, 0)) : x.kr.basYeri().add(V(0, .15, 0)); }
   bakS(x, w, s) { const h = w || V(0, .82, 0); x.kr.bakis(x.kr.kok.worldToLocal(h.clone()), s); }
   /* sırası gelecek, hâlâ masada olan oyuncu */

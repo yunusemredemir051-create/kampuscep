@@ -155,15 +155,15 @@ async function oynat(m, n) {
     siram = null; dugmeler(); sureDur(); kisi[m.kim].adet = m.kalan; bilgi(m.adet + " " + Y.KART[m.masa] + " attı", null, m.kim); sozQ = []; zincir(sohbet.at(m), r, 420, 1500, 2);    await sahne.at(m.kim, m.adet, m.idx, m.el); etiketler();
   }
   if (m.t === "itiraz") {
-    siram = null; dugmeler(); sureDur(); sozSil(); sozKapali = true; await sozBitsin(1700); if (!canli()) return; bilgi(m.oto ? "Son kartlar açılıyor" : "{ad} şüphelendi", m.kim); let no = yalN[m.kim]; if (!(no >= 0)) no = sohbet.sec(m.kim, "yalanci", {}, r, false); if (no < 0) no = r % 5 === 1 ? 0 : r % 5; ses.onHazir(kisi[m.kim].kar, "yalanci", no);
-    await sahne.itiraz(m.kim, m.kime, ses.ilkHece(kisi[m.kim].kar, "yalanci", no) * 1000 + 25, () => soyle(m.kim, "yalanci", no, r, m.kime, true)); await sozBitsin(1500);
+    siram = null; dugmeler(); sureDur(); sozSil(); sozKapali = true; await sozBitsin(1700); if (!canli()) return; bilgi(m.oto ? "Son kartlar açılıyor" : "{ad} şüphelendi", m.kim); let no = yalN[m.kim]; if (!(no >= 0)) no = sohbet.sec(m.kim, "yalanci", {}, r, false); if (no >= 0) ses.onHazir(kisi[m.kim].kar, "yalanci", no); // sözleri bittiyse aynısını tekrarlamaz, sessizce şüphelenir
+    await sahne.itiraz(m.kim, m.kime, no < 0 ? 180 : ses.ilkHece(kisi[m.kim].kar, "yalanci", no) * 1000 + 25, () => { if (no >= 0) soyle(m.kim, "yalanci", no, r, m.kime, true); }); await sozBitsin(1500);
   }
   if (m.t === "ac") {
     const L = sohbet.ac(m); sonra(1550 + m.kart.length * 620, () => { sozKapali = false; zincir(L, r, 0, 1500, 1); }); await sahne.acKart(m.kart, m.masa, m.yalan, m.kim, m.eden);
   }
   if (m.t === "sec") {
     const b = m.kim === ben, son = !!m.son; $("yk-buyuk").classList.remove("ac"); $("yk-masa").innerHTML = ""; sahne.sec(m.kim, b, m.kablo, son, m.niyet); if (son) { sureDur(); sozQ = []; bilgi(b ? "Son kablo" : "{ad} son kabloda", b ? null : m.kim); K.titret([40, 700, 40, 800, 40]); } else sure(m.kim, m.sn - (performance.now() - m.z) / 1000);
-    if (b && !son) { siram = { sec: true, kablo: m.kablo }; bilgi("Keseceğin kabloya dokun"); K.titret(30); } else if (!son) bilgi("{ad} kablo seçiyor", m.kim); etiketler(m.kim); dugmeler(); ses.onHazir(kisi[m.kim].kar, "ciglik", 0); zincir(sohbet.kablo(m), r, son ? 500 : 1200, son ? 900 : 3200, son ? 3 : 0);
+    if (b && !son) { siram = { sec: true, kablo: m.kablo }; bilgi("Keseceğin kabloya dokun"); K.titret(30); } else if (!son) bilgi("{ad} kablo seçiyor", m.kim); etiketler(m.kim); dugmeler(); ses.onHazir(kisi[m.kim].kar, "ciglik", 0); zincir(sohbet.kablo(m), r, son ? 500 : 1200, son ? 2100 : 3200, son ? 3 : 0);
   }
   if (m.t === "kesti") {
     siram = null; dugmeler(); sureDur(); sozQ = []; sozKapali = true; if (!m.son) bilgi("{ad} kabloyu kesiyor", m.kim); await sozBitsin(m.son ? 700 : 1500); if (!canli()) return;
