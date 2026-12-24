@@ -412,3 +412,69 @@ panda|laf|[innocent] Kulağın kızardı. Yalan kulaktan çıkar derler.
 panda|suphe|[curious] Parmakla saydım, tutmadı. Ayakla da saydım!
 panda|yalanci|[shouting] Yalancı! Göbeğim bile inanmadı buna!
 panda|bekle|[playful] Bir bambu yedim, iki bambu yedim, orman bitti.
+aslan|esya|[gasps] Yeleme mi attın sen onu?
+aslan|esya|[furious] Krala sebze atılmaz!
+aslan|gulgel|[proudly] Gül mü? Yakışır bana.
+aslan|cokat|[suspicious] Oo, desteyi mi boşalttın?
+aslan|cokat|[mocking] O kadar kartı nereden buldun?
+aslan|cevap|[confident] Kralın sözü sorgulanmaz.
+aslan|cevap|[laughs] Çok konuşma, kartını oyna.
+aslan|korktu|[gasps] Yelem tutuştu sandım!
+aslan|korktu|[trembling voice] Kulağım çınlıyor be!
+aslan|pisman|[embarrassed] Kral da yanılır bazen.
+aslan|ciglik|[screams] Aaaaah!
+kedi|esya|[gasps] Ay! Tüylerim battı!
+kedi|esya|[furious] Bunu temizlemesi üç saat!
+kedi|gulgel|[flirty] Ay, bana mı? Çok şeker.
+kedi|cokat|[suspicious] Hepsi birden mi? Yok artık canım.
+kedi|cokat|[teasing] Aceleci pati, yalancı pati.
+kedi|cevap|[innocent] Bana mı dedin? Ayıp ettin.
+kedi|cevap|[playful] Kıskanma tatlım, çalış senin de olur.
+kedi|korktu|[gasps] Yüreğim ağzıma geldi!
+kedi|korktu|[trembling voice] Ay kuyruğum kabardı!
+kedi|pisman|[pouting] Tüh. Bıyığım yanılttı beni.
+kedi|ciglik|[screams] Miyaaaav!
+tilki|esya|[gasps] Kürkümün iadesi yok bunun!
+tilki|esya|[furious] Bunun faturası sana kesilir!
+tilki|gulgel|[smooth] Gül ha? Karşılığında ne istiyorsun?
+tilki|cokat|[suspicious] Toptan satış mı bu dostum?
+tilki|cokat|[slyly] Bu kadar bolluk hayra alamet değil.
+tilki|cevap|[smooth] İspatla dostum, konuşmak bedava.
+tilki|cevap|[laughs] Laf ucuz, kart pahalı.
+tilki|korktu|[gasps] Bu dükkân sigortalı mıydı?
+tilki|korktu|[trembling voice] Kuyruğum yerinde mi?
+tilki|pisman|[embarrassed] Kötü yatırım yaptım.
+tilki|ciglik|[screams] Aaaaay!
+ayi|esya|[gasps] Bu ne be, yapış yapış!
+ayi|esya|[furious] Bari bal ataydın!
+ayi|gulgel|[warmly] Çiçek mi? Yenir mi bu?
+ayi|cokat|[suspicious] Dur dur. O kaç karttı öyle?
+ayi|cokat|[slowly] Çok attın sen. Çok.
+ayi|cevap|[grumbling] Lafı bırak, oyununa bak.
+ayi|cevap|[slowly] Duydum. Umursamadım.
+ayi|korktu|[gasps] Kış uykum kaçtı yahu!
+ayi|korktu|[deep voice] Yer mi oynadı, ben mi?
+ayi|pisman|[embarrassed] Hımm. Yanlış koku almışım.
+ayi|ciglik|[screams] Oooooh!
+kurt|esya|[growls] Bunu unutmam, bilesin.
+kurt|esya|[furious] Kurda bu yapılmaz!
+kurt|gulgel|[raspy] Gül. Dikeni nerede bunun?
+kurt|cokat|[suspicious] Sürüyle geldiler ha? Şüpheli.
+kurt|cokat|[raspy] Çok kart, çok ter.
+kurt|cevap|[raspy] Havlayan ısırmaz derler.
+kurt|cevap|[serious] Gözüme bak da öyle söyle.
+kurt|korktu|[gasps] Kulaklarım! Hiçbir şey duymuyorum!
+kurt|korktu|[whispers] Bir eksildik.
+kurt|pisman|[grumbling] Burnum beni yanılttı.
+kurt|ciglik|[screams] Aaauuuu!
+panda|esya|[crying] Ama ben beyazdım!
+panda|esya|[gasps] Hiii! Yüzüme geldi!
+panda|gulgel|[giggles] Aaa çiçek! Yiyebilir miyim?
+panda|cokat|[curious] Aaa, ne çok kart attın!
+panda|cokat|[suspicious] Parmaklarım yetmedi saymaya.
+panda|cevap|[innocent] Ben sadece bambu yiyorum ya.
+panda|cevap|[giggles] Sensin o! Hi hi!
+panda|korktu|[crying] Çok ses çıktı, korktum!
+panda|korktu|[gasps] Bambularım yandı mı?
+panda|pisman|[embarrassed] Ay pardon, yanlış saydım.
+panda|ciglik|[screams] Aaaaaay!
