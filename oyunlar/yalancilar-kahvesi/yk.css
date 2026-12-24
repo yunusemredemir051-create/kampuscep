@@ -48,3 +48,4 @@
 @media (max-height: 400px) { .yk-kap h2 { font-size: 22px; } .yk-y i { width: 50px; height: 50px; } }
 @media (min-width: 1000px) and (min-height: 560px) { .yk-katman > .yk-kap { width: 500px; padding-inline: 32px; } #yk-yuk { padding-inline-end: 500px; } #yk-bilgi { font-size: 14px; } .yk-e b, .yk-e small { font-size: 13.5px; } }
 @media (prefers-reduced-motion: reduce) { .yk-kap, #yk-bilgi.yeni, #yk-sure.az { animation: none !important; } }
+#yk.cevrik.yazi .yk-ust { display: none; }

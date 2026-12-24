@@ -118,8 +118,8 @@ async function isle() { calisiyor = true; const n = nesil, g = sahneG, bu = () =
    Aynı karakter bir sözü maçta ikinci kez söylemez (sayı söyleme dışında), uygun söz kalmadıysa susar. Elenen konuşmaz. */
 let soylendi = {}, sozBit = 0, sozQ = [], sozKapali = false; const ERKEK = { aslan: 1, tilki: 1, ayi: 1, kurt: 1, panda: 1 };
 const sozSil = () => { sozQ = []; sozKapali = false; };
-/* kart açılmadan "yakaladım" denmez; adı masada olmayan birine seslenen söz kullanılmaz */
-const uygun = (d, l) => !(d === "yalanci" && /yakala/i.test(l)) && !/bilo/i.test(l);
+/* kart açılmadan "yakaladım" denmez */
+const uygun = (d, l) => !(d === "yalanci" && /yakala/i.test(l));
 function sozSec(i, d, r) { const x = kisi[i], l = x && SOZLER[x.kar][d]; if (!l) return -1; const k = soylendi[x.kar] || (soylendi[x.kar] = {}), bas = (r == null ? Math.floor(Math.random() * 1e6) : r) % l.length; for (let a = 0; a < l.length; a++) { const n = (bas + a) % l.length; if (!k[d + n] && uygun(d, l[n])) return n; } return -1; }
 function soyle(i, d, r, hedef = -1, no = null, zorla) {
   const x = kisi[i], z = performance.now(); if (!x || !sahne || (!x.var && !zorla) || !zorla && (z < sozBit || ses.konusuyor())) return 0; const n = no == null ? sozSec(i, d, r) : no; if (n < 0) return 0; const l = SOZLER[x.kar][d]; (soylendi[x.kar] || (soylendi[x.kar] = {}))[d + n] = 1;
