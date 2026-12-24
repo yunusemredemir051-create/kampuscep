@@ -122,7 +122,7 @@ export class Mekan {
   /* darbe: hız verir, sarkaç gerisini kendi ağırlığıyla yapar */
   salla(p, g) { this.sal.forEach((l, i) => { const [x, z] = LAMBA[i], dx = x - p.x, dz = z - p.z, d = Math.max(.35, Math.hypot(dx, dz)), k = g * .30 / (.7 + d * .5); l.vx += dx / d * k + ra(-.05, .05) * g; l.vy += dz / d * k + ra(-.05, .05) * g; }); }
   /* masadaki ışık ampulün olduğu yerden gelir */
-  lambaYeri(l) { const q = this.sal[0], th = Math.hypot(q.x, q.y), s = th ? Math.sin(th) / th : 1, h = ASMA - 2.02; l.position.set(q.x * s * h, ASMA - Math.cos(th) * h, q.y * s * h); l.target.position.set(q.x * s * (h + 1.5), .5, q.y * s * (h + 1.5)); }
+  lambaYeri(l) { const q = this.sal[0], th = Math.hypot(q.x, q.y), s = th ? Math.sin(th) / th : 1, h = ASMA - 2.02; l.position.set(q.x * s * h, ASMA - Math.cos(th) * h, q.y * s * h); l.target.position.set(q.x * s * (h + 1.5), .5, q.y * s * (h + 1.5)); const b = this.ampul || (this.ampul = this.ek(new T.SphereGeometry(1, 28, 20), new T.MeshBasicMaterial({ color: "#fff1d2", toneMapped: false }), 0, 0, 0)), y = ASMA - 1.768; b.scale.set(.050, .064, .050); b.position.set(q.x * s * y, ASMA - Math.cos(th) * y, q.y * s * y); b.material.color.set("#fff1d2").multiplyScalar(1 - this.los * .72); }
   urk(p, g) { return this.kedi ? this.kedi.duy(p, g) : null; }
   adim(dt, c, pat) {
     const t = this.t += dt, u = this.m.userData.u; if (this.kedi) this.kedi.u.los.value = u.los.value; this.pen.z.value = t % 1000; this.los = u.los.value;
