@@ -6,7 +6,7 @@
   "use strict";
   var DESTE = "GGGGGGAAAAAAYYYYYYJJ".split(""), SURE = 30, KABLO = 3;
   /* olaylardan sonra animasyonlar bitsin diye beklenen süre (ms) */
-  var BEKLE = { basla: 2600, dagit: 6200, at: 2500, itiraz: 2300, ac: 4900, kesti: 7200, patladi: 9900 };
+  var BEKLE = { basla: 2600, dagit: 6200, at: 2500, itiraz: 2300, ac: 5700, kesti: 7200, patladi: 9900, son: 4000, soz: 2700 };   // son: son kablo sahnesi · soz: karşılıklı atışma olacaksa eklenen süre
   /* botun huyu. kusku: şüphe eşiğine ek (küçük: daha kuşkucu) · durust: elinde doğru kart varken doğru oynama yüzdesi · cok: birden fazla kart atma isteği (yüzde) */
   var KISI = { aslan: { kusku: .02, durust: 60, cok: 58 }, kedi: { kusku: .01, durust: 66, cok: 40 }, tilki: { kusku: -.03, durust: 48, cok: 50 }, ayi: { kusku: .08, durust: 82, cok: 24 }, kurt: { kusku: -.10, durust: 70, cok: 34 }, panda: { kusku: .05, durust: 74, cok: 44 } };
   function rnd(n) { if (G.crypto && G.crypto.getRandomValues) { var a = new Uint32Array(1), s = Math.floor(4294967296 / n) * n; do G.crypto.getRandomValues(a); while (a[0] >= s); return a[0] % n; } return Math.floor(Math.random() * n); }
@@ -41,28 +41,31 @@
   P.at = function (i, idx) {                                    // idx: eldeki kart sıra numaraları
     var T = this, k = T.k[i]; if (T.evre !== "oyna" || T.kim !== i || T.zorunlu() || !Array.isArray(idx) || idx.length < 1 || idx.length > 3) return false;
     idx = idx.filter(function (x, n) { return typeof x === "number" && x >= 0 && x < k.el.length && Math.floor(x) === x && idx.indexOf(x) === n; }); if (!idx.length) return false;
-    var kart = idx.map(function (x) { return k.el[x]; }); k.att = k.att.concat(kart); T.atilan.push({ kim: i, adet: kart.length }); k.el = k.el.filter(function (_, n) { return idx.indexOf(n) < 0; }); T.son = { kim: i, kart: kart }; T.evre = "at"; T.bitis = 0;
-    var rs = rnd(1e6); T.k.forEach(function (x, j) { T.o.gonder(j, { t: "at", r: rs, kim: i, adet: kart.length, kalan: k.el.length, masa: T.masa, idx: j === i ? idx : undefined, el: j === i ? k.el : undefined }); });
-    T.bekle(BEKLE.at + kart.length * 120, function () { if (T.zorunlu()) T.otoItiraz(); else T.sirayaGec(T.sonraki(i, true)); }); return true;
+    var kart = idx.map(function (x) { return k.el[x]; }), uz = kart.length < k.el.length && rnd(100) < (kart.length === 3 ? 60 : 30); k.att = k.att.concat(kart); T.atilan.push({ kim: i, adet: kart.length }); k.el = k.el.filter(function (_, n) { return idx.indexOf(n) < 0; }); T.son = { kim: i, kart: kart }; T.evre = "at"; T.bitis = 0;
+    var rs = rnd(1e6); T.k.forEach(function (x, j) { T.o.gonder(j, { t: "at", r: rs, uz: uz, kim: i, adet: kart.length, kalan: k.el.length, zorunlu: T.zorunlu(), masa: T.masa, idx: j === i ? idx : undefined, el: j === i ? k.el : undefined }); });
+    T.bekle(BEKLE.at + kart.length * 120 + (!k.el.length ? 1900 : uz && !T.zorunlu() ? BEKLE.soz : 0), function () { if (T.zorunlu()) T.otoItiraz(); else T.sirayaGec(T.sonraki(i, true)); }); return true;
   };
   P.itiraz = function (i, oto) {
     var T = this; if (!T.son || !(oto ? T.evre === "at" : T.evre === "oyna" && T.kim === i)) return false; T.evre = "ac"; T.bitis = 0; var s = T.son, yalan = s.kart.some(function (c) { return c !== T.masa && c !== "J"; }), ceza = yalan ? s.kim : i;
     T.herkese({ t: "itiraz", kim: i, kime: s.kim, oto: !!oto });
-    T.bekle(BEKLE.itiraz, function () { T.herkese({ t: "ac", kim: s.kim, eden: i, kart: s.kart, masa: T.masa, yalan: yalan, ceza: ceza }); T.bekle(BEKLE.ac, function () { T.cezaya(ceza); }); }); return true;
+    T.bekle(BEKLE.itiraz, function () { T.herkese({ t: "ac", kim: s.kim, eden: i, kart: s.kart, masa: T.masa, yalan: yalan, ceza: ceza }); T.bekle(BEKLE.ac + s.kart.length * 620, function () { T.cezaya(ceza); }); }); return true;
   };
+  P.acikKablo = function (i) { var b = []; this.k[i].kablo.forEach(function (x, n) { if (!x) b.push(n); }); return b; };
+  /* Son kabloda seçim yoktur, kesin patlar: kısa veda sahnesinden sonra kendiliğinden kesilir. Botun keseceği kablo baştan belli olur (niyet) ki sözü yaptığı işle tutsun; patlatan kablo yine söylenmez. */
   P.cezaya = function (i) {
-    var T = this; T.kim = i; T.evre = "sec"; T.bitis = Date.now() + 15000; T.herkese({ t: "sec", kim: i, sn: 15, kablo: T.k[i].kablo });
-    var sec = function () { var b = []; T.k[i].kablo.forEach(function (x, n) { if (!x) b.push(n); }); T.kes(i, b[rnd(b.length)]); }; T.bekle(T.k[i].bot ? 5200 + rnd(2200) : 15600, sec);
+    var T = this, b = T.acikKablo(i), son = b.length === 1, sn = son ? 4 : 15; T.kim = i; T.niyet = b[rnd(b.length)]; T.evre = son ? "son" : "sec"; T.bitis = Date.now() + sn * 1000;
+    T.herkese({ t: "sec", kim: i, sn: sn, son: son, kablo: T.k[i].kablo, niyet: T.k[i].bot || son ? T.niyet : undefined });
+    if (son) T.bekle(BEKLE.son, function () { T.kes(i, T.niyet, true); }); else T.bekle(T.k[i].bot ? 6200 + rnd(1800) : 15600, function () { T.kes(i, T.niyet); });
   };
-  P.kes = function (i, n) {
-    var T = this, k = T.k[i]; if (T.evre !== "sec" || T.kim !== i || !(n >= 0 && n < KABLO) || Math.floor(n) !== n || k.kablo[n]) return false; k.kablo[n] = 1; T.evre = "kes"; T.bitis = 0; var patladi = n === k.patlar; if (patladi) k.var = false;
-    T.herkese({ t: "kesti", kim: i, kablo: n, patladi: patladi }); if (patladi) T.sirali.unshift(i); T.ilk = patladi ? T.sonraki(i) : i;
-    T.bekle(patladi ? BEKLE.patladi : BEKLE.kesti, function () { var v = []; T.k.forEach(function (x, j) { if (x.var) v.push(j); }); if (v.length > 1) return T.dagit(); T.sirali.unshift(v[0]); T.evre = "bitti"; T.herkese({ t: "bitti", kazanan: v[0], sira: T.sirali.slice() }); if (T.o.bitti) T.o.bitti(T.sirali.slice()); }); return true;
+  P.kes = function (i, n, sonu) {
+    var T = this, k = T.k[i]; if (T.evre !== (sonu === true ? "son" : "sec") || T.kim !== i || !(n >= 0 && n < KABLO) || Math.floor(n) !== n || k.kablo[n]) return false; k.kablo[n] = 1; T.evre = "kes"; T.bitis = 0; var patladi = n === k.patlar, uz = !patladi && rnd(100) < 45; if (patladi) k.var = false;
+    T.herkese({ t: "kesti", kim: i, kablo: n, patladi: patladi, son: sonu === true, uz: uz }); if (patladi) T.sirali.unshift(i); T.ilk = patladi ? T.sonraki(i) : i;
+    T.bekle((patladi ? BEKLE.patladi : BEKLE.kesti) + (uz ? BEKLE.soz : 0), function () { var v = []; T.k.forEach(function (x, j) { if (x.var) v.push(j); }); if (v.length > 1) return T.dagit(); T.sirali.unshift(v[0]); T.evre = "bitti"; T.herkese({ t: "bitti", kazanan: v[0], sira: T.sirali.slice() }); if (T.o.bitti) T.o.bitti(T.sirali.slice()); }); return true;
   };
   P.hamle = function (i, m) { if (!m || !this.k[i]) return false; return m.t === "at" ? this.at(i, m.k) : m.t === "itiraz" ? this.itiraz(i, false) : m.t === "kes" ? this.kes(i, m.n) : false; };
   /* bağlantısı kopanın yerine bot oynar; dönünce koltuk geri verilir */
   P.botYap = function (i, bot) {
-    var T = this, k = T.k[i], kal = function () { return Math.max(1500, (T.bitis || 0) - Date.now()); }, kes = function () { var b = []; k.kablo.forEach(function (x, n) { if (!x) b.push(n); }); T.kes(i, b[rnd(b.length)]); };
+    var T = this, k = T.k[i], kal = function () { return Math.max(1500, (T.bitis || 0) - Date.now()); }, kes = function () { T.kes(i, T.niyet); };
     if (k.bot === bot) return; k.bot = bot; T.herkese({ t: "bot", kim: i, bot: bot }); if (T.kim !== i) return;
     if (T.evre === "oyna") { if (bot) T.botDusun(i); else T.bekle(kal(), function () { T.sureDoldu(i); }); } if (T.evre === "sec") T.bekle(bot ? 2500 : kal(), kes);
   };

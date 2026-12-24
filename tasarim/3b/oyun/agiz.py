@@ -13,7 +13,7 @@ def harf(w):                                    # ğ ünlüyü uzatır; art arda
 L={};say={}
 for l in open(B+'/replikler.txt',encoding='utf-8'):
     if '|' in l and l[0]!='#':
-        k,d,s=l.strip().split('|',2);say[(k,d)]=say.get((k,d),0)+1;L['%s-%s-%d'%(k,d,say[(k,d)])]=re.sub(r'\[[^\]]*\]','',s)
+        k,d,s=l.strip().split('|')[:3];say[(k,d)]=say.get((k,d),0)+1;L['%s-%s-%d'%(k,d,say[(k,d)])]=re.sub(r'\[[^\]]*\]','',s)
 b36=lambda n:'0123456789abcdefghijklmnopqrstuvwxyz'[n//36]+'0123456789abcdefghijklmnopqrstuvwxyz'[n%36]
 
 # Kendi kayıtlarımızla eğitilen küçük hizalayıcı: her harf 2 durumlu, tek Gauss; başlangıç eşit bölme, sonra Viterbi ile tekrar tekrar düzeltme.

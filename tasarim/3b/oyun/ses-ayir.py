@@ -1,16 +1,18 @@
 # durum dosyaları → tek tek replik mp3. Kesim yeri: iki repliğin zaman damgaları arasındaki en sessiz an.
 import json,glob,re,subprocess,os,sys,numpy as np
-REP='/home/claude/kampuscep/tasarim/3b/oyun/replikler.txt';CIK='/home/claude/kampuscep/oyunlar/yalancilar-kahvesi/ses/';SR=44100
-VO={'DsbR47WNEv8o9x37ib9X':'aslan','gyxPK6bLXQAkBSCeAKvk':'kedi','xtPlXcRNvdlUVw2QsITM':'tilki','MbiwVON41USRcducQWYe':'kurt','DUnzBkwtjRWXPr6wRbmL':'panda'};VO.update({v:'ayi' for v in sys.argv[1:]})
+B=os.path.dirname(os.path.abspath(__file__));REP=B+'/replikler.txt';CIK=B+'/../../../oyunlar/yalancilar-kahvesi/ses/';SR=44100
+VO={'DsbR47WNEv8o9x37ib9X':'aslan','gyxPK6bLXQAkBSCeAKvk':'kedi','xtPlXcRNvdlUVw2QsITM':'tilki','MbiwVON41USRcducQWYe':'kurt','DUnzBkwtjRWXPr6wRbmL':'panda'};VO.update({'XmFgs2aylXbnDgtLS1E3':'ayi','yMOyFeqyzAfjY7SYkSxO':'patron','nhdKQlPtAiGaPMemdVVb':'garson'})   # kullanım: python3 ses-ayir.py sonuc1.txt sonuc2.txt …  (creative_get_flow_run_status çıktıları; ham/ klasörü çalışma yerinde)
+os.makedirs('ham',exist_ok=True)
 nor=lambda s:re.sub(r'\s+',' ',re.sub(r'\[[^\]]*\]','',s)).strip()
 L={};say={}
 for l in open(REP,encoding='utf-8'):
     if '|' not in l or l[0]=='#':continue
-    k,d,s=l.strip().split('|',2);say[(k,d)]=say.get((k,d),0)+1;L[(k,nor(s))]='%s-%s-%d'%(k,d,say[(k,d)])
+    k,d,s=l.strip().split('|')[:3];say[(k,d)]=say.get((k,d),0)+1;L[(k,nor(s))]='%s-%s-%d'%(k,d,say[(k,d)])
 rapor=[]
-for f in sorted(glob.glob('/tmp/claude-tool-results/*/*.txt')):
+for f in sys.argv[1:]:
     try:J=json.load(open(f))
     except Exception:continue
+    YE={g['generation_id']:g.get('fallback_download_url') for g in (J.get('generation_links') or [])} if isinstance(J,dict) else {}
     for m in (J.get('media') or [] if isinstance(J,dict) else []):
         if m.get('kind')!='audio' or not m.get('words'):continue
         k=VO.get(m['voice']['voice_id'])
@@ -21,7 +23,7 @@ for f in sorted(glob.glob('/tmp/claude-tool-results/*/*.txt')):
             continue
         h='ham/'+m['generation_id']+'.mp3'
         if not os.path.exists(h):
-            for u in(m.get('master_url'),m.get('url')):
+            for u in(YE.get(m['generation_id']),m.get('master_url'),m.get('url')):
                 if u and subprocess.run(['curl','-sSf','-o',h,u]).returncode==0:break
         x=np.frombuffer(subprocess.run(['ffmpeg','-v','0','-i',h,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32)
         W=[];ic=0

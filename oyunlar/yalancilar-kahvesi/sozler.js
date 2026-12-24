@@ -1,5 +1,5 @@
 /* Karakterlerin sözleri (tasarim/3b/oyun/replikler.txt dosyasından üretilir: python3 tasarim/3b/oyun/sozler.py).
-   Ses dosyaları aynı sırayla adlandırılır: ses/<karakter>-<durum>-<sıra>.mp3, sıra 1’den başlar. */
+   Ses dosyaları aynı sırayla adlandırılır: ses/<karakter>-<durum>-<sıra>.mp3, sıra 1’den başlar. SART: sözün söylenebilmesi için tutması gereken şart (anlamları konus.js’te). */
 export const SOZLER = {
   aslan: {
     gunes: ["Güneş attım. Benim gibi parlak!"],
@@ -26,7 +26,24 @@ export const SOZLER = {
     cevap: ["Kralın sözü sorgulanmaz.", "Çok konuşma, kartını oyna."],
     korktu: ["Yelem tutuştu sandım!", "Kulağım çınlıyor be!"],
     pisman: ["Kral da yanılır bazen."],
-    ciglik: ["Aaaaah!"]
+    ciglik: ["Aaaaah!"],
+    dkedi: ["Sen blöf yapma Nazlı, bıyığın ihbar ediyor."],
+    dtilki: ["Bu yalanla bakkaldan ekmek alamazsın."],
+    dayi: ["Kocaoğlan, kart seçiyorsun, gelin değil."],
+    dkurt: ["Dolunay mı çarptı Boran? Kartlar tertemizdi."],
+    dpanda: ["Bombayı da mı tatlılığınla kandırdın?"],
+    ykedi: ["Miyavlayarak itiraz edince de olmuyor."],
+    ytilki: ["Alsan ne olur? Kuyruğun sığmaz."],
+    yayi: ["Sen uyurken ben en azından deniyorum!"],
+    ykurt: ["Kapatmadım. Halkımı selamladım.", "Sen önce kendi suratına bak."],
+    ypanda: ["Kral düşünür, halk bekler."],
+    uccevap: ["Gözlüğünü tak, yanma.", "Evet, kahvaltı da dahil."],
+    iftira: ["Şüphe değil bu, iftira!"],
+    alay: ["Dedektif Bey yine yanlış eve baskın yaptı.", "Bu şüpheyle saraya bekçi bile olamazsın."],
+    sinir: ["Allah belanızı versin pislikler, beni bu hâle siz getirdiniz!", "Hepinizi saraydan attıracağım, hepinizi!"],
+    sinirc: ["Amin! Ama önce kabloyu kes."],
+    sonkart: ["Eli boşaldı, şimdi sıra yüreğinde.", "Kart bitti, bakalım cesaret de bitti mi?"],
+    veda: ["Kral ayakta ölür. Oturuyorum ama olsun.", "Yelemi müzeye verin. Fönlü olsun.", "Tahtı da alın, tacı da! Beni bırakın!"]
   },
   kedi: {
     gunes: ["Güneş canım. İçin ısınsın."],
@@ -52,7 +69,26 @@ export const SOZLER = {
     cevap: ["Bana mı dedin? Ayıp ettin.", "Kıskanma tatlım, çalış senin de olur."],
     korktu: ["Yüreğim ağzıma geldi!", "Ay kuyruğum kabardı!"],
     pisman: ["Tüh. Bıyığım yanılttı beni."],
-    ciglik: ["Miyaaaav!"]
+    ciglik: ["Miyaaaav!"],
+    yaslan: ["Sen önce yelene bak, kuş yuva yapmış."],
+    daslan: ["Kükreyerek söyleyince doğru olmuyor canım."],
+    dtilki: ["Sen doğru söyleyince saatimi kontrol ediyorum."],
+    dayi: ["Yalanı da bal gibi eline yüzüne bulaştırdın!"],
+    dkurt: ["Uluma öyle, altı üstü bir kablo kestin."],
+    dpanda: ["Üç kart mı? Uykusuz gözle yanlış saymışsın."],
+    ytilki: ["Evet, senin aklının yanına gitti."],
+    yayi: ["Sana ikisi de fazla gelir tatlım."],
+    ykurt: ["Kuyruğuma bakma, terbiyesiz."],
+    ypanda: ["Sana can değil, diyet lazım tatlım."],
+    uc: ["Üç Yıldız mı? Otel misin sen canım?"],
+    uccevap: ["Gözlüğünü tak, yanma."],
+    kessesini: ["Kes sesini be!", "Kes sesini be, önüne bak!", "Sus be, başım şişti!"],
+    iftira: ["Ay, benim gibi bir hanıma iftira! Yazık!"],
+    alay: ["Ay kıyamam, yanlış kapıyı çalmış.", "Şüphelenmek sana yakışmıyor tatlım, bırak."],
+    sinir: ["Allah sizi bildiği gibi yapsın, ellerim titriyor!", "Yüzünüze bir daha bakarsam ne olayım!"],
+    sinirc: ["Ay, sinirlenince de çok tatlı oluyor!"],
+    sonkart: ["Son kartını da attı, ay çok heyecanlı!", "Kartı bitti, artık duası kaldı tatlım."],
+    veda: ["Dokuzuncu canımmış. Güzel yaşadım.", "Cenazeme gelen süslensin, rezil etmeyin beni.", "Ne olur biri patimi tutsun!"]
   },
   tilki: {
     gunes: ["Güneş. Balçıkla sıvamadım, söz."],
@@ -79,7 +115,25 @@ export const SOZLER = {
     cevap: ["İspatla dostum, konuşmak bedava.", "Laf ucuz, kart pahalı."],
     korktu: ["Bu dükkân sigortalı mıydı?", "Kuyruğum yerinde mi?"],
     pisman: ["Kötü yatırım yaptım."],
-    ciglik: ["Aaaaay!"]
+    ciglik: ["Aaaaay!"],
+    yaslan: ["Sana veresiye bile vermezler."],
+    ykedi: ["Et, vaktin zaten az kaldı."],
+    daslan: ["Tahtı bana sat, bu yalanla zaten ineceksin."],
+    dkedi: ["Altıncı hissin tatilde galiba."],
+    dayi: ["Yalan yüzünden okunuyor, hem de büyük harflerle."],
+    dkurt: ["Düşün Boran düşün, dükkân kapanıyor."],
+    dpanda: ["Bu şansı şişele, yarı yarıya satarız!"],
+    yayi: ["Sana da ayırdım, kış boyu yersin."],
+    ykurt: ["Sana da bir tavuk ayırırım, sus."],
+    ypanda: ["Promosyondu o, ilk kazık bedava."],
+    uc: ["Üç Güneş mi? Yanına krem de satayım."],
+    uccevap: ["Gözlüğünü tak, yanma.", "Evet, kahvaltı da dahil."],
+    iftira: ["Dürüst esnafa iftira atılır mı yahu?"],
+    alay: ["Bu şüpheyi iade edelim, kusurlu çıktı.", "Sana gözlük satayım, ikinci camı bedava."],
+    sinir: ["Boyunuz devrilsin! Ben buraya çay içmeye gelmiştim!", "Batın inşallah, hepiniz birden iflas edin!"],
+    sinirc: ["Bedduanı paket yapalım, evde edersin!"],
+    sonkart: ["Son ürün raftan indi. Garantisi var mı?", "Stok bitti, dükkân bomboş!"],
+    veda: ["Çayımın parasını ödemedim, hakkınızı helal edin.", "Son fiyat ne? Canıma pazarlık yapalım!", "Veresiye defterini yakın. Beni iyi anın."]
   },
   ayi: {
     gunes: ["Güneş. Bal gibi sarı."],
@@ -106,7 +160,25 @@ export const SOZLER = {
     cevap: ["Lafı bırak, oyununa bak.", "Duydum. Umursamadım."],
     korktu: ["Kış uykum kaçtı yahu!", "Yer mi oynadı, ben mi?"],
     pisman: ["Hımm. Yanlış koku almışım."],
-    ciglik: ["Oooooh!"]
+    ciglik: ["Oooooh!"],
+    yaslan: ["Acele eden aslan, sirkte çalışır."],
+    ykedi: ["Olsun. Ben parmağımı yalar geçerim."],
+    ytilki: ["İyi. Demek okumayı söktün."],
+    daslan: ["Kükredin kükredin, boşa gürledin."],
+    dkedi: ["Nazlı, kart mı seçiyorsun, oje mi?"],
+    dtilki: ["Sen yalanı toptan alıyorsun, belli."],
+    dkurt: ["Kartı atarken kulağın oynadı, gördüm."],
+    dpanda: ["Yalan söylerken bile yuvarlanıyorsun!"],
+    ykurt: ["Seni üç sokaktan alıyor ama."],
+    ypanda: ["Evet. Sana da blöf turşusu kurdum."],
+    uc: ["Üç Güneş mi? Antalya'da bile bu kadar güneş yok."],
+    uccevap: ["Gözlüğünü tak, yanma.", "Evet, kahvaltı da dahil."],
+    iftira: ["Ayıp ettin. Ayı dediğin dürüst olur."],
+    alay: ["Ben uyurken bile daha iyi şüpheleniyorum.", "Boşa bağırdın. Boğazın acıdı mı?"],
+    sinir: ["Evinize ayı girsin inşallah!", "Yazıklar olsun size. Üstelik karnım da aç!"],
+    sinirc: ["Bağırma, bomba uyanacak."],
+    sonkart: ["Eli boş kaldı. Tıpkı midem gibi.", "Sonuncuyu hızlı attın. Çok hızlı."],
+    veda: ["Uzun bir kış uykusu olacak bu.", "Balım size emanet. Bitirmeyin ama.", "Hepinizin yüzünden aç gidiyorum!"]
   },
   kurt: {
     gunes: ["Güneş. Sevmem ama attım."],
@@ -133,7 +205,25 @@ export const SOZLER = {
     cevap: ["Havlayan ısırmaz derler.", "Gözüme bak da öyle söyle."],
     korktu: ["Kulaklarım! Hiçbir şey duymuyorum!", "Bir eksildik."],
     pisman: ["Burnum beni yanılttı."],
-    ciglik: ["Aaauuuu!"]
+    ciglik: ["Aaauuuu!"],
+    yaslan: ["Sen yele taradın, ben risk aldım."],
+    ykedi: ["Sen kessen dokuz canın birden kaçardı."],
+    ytilki: ["Kapat. Zaten müşterin yok."],
+    yayi: ["Uyanık mıydın sen? Şaşırdım."],
+    daslan: ["Kral dediğin kablo keserken gözünü kapatmaz.", "Sen blöf yapma, suratın ihbar ediyor."],
+    dkedi: ["Yalanı patinle örttün, kuyruğu dışarıda kaldı."],
+    dtilki: ["Üç kart birden. Kümesi mi boşalttın?"],
+    dayi: ["Sen bu burunla kovanı bile bulamazsın."],
+    dpanda: ["Kartı uzatırken elin titredi, Bambu."],
+    ypanda: ["O masalın sonunu sen bilmiyorsun."],
+    uc: ["Üç Ay birden. Uluyacak nefes kalmadı."],
+    uccevap: ["Gözlüğünü tak, yanma."],
+    iftira: ["Kurda iftira atan rahat uyumaz."],
+    alay: ["Yanlış iz. Eve dön.", "Sen iz değil, gölge kovalıyorsun."],
+    sinir: ["Buradan kalkarsam hepinizi tek tek ısıracağım!", "Allah cezanızı versin, gecemi zehir ettiniz!"],
+    sinirc: ["Söylen söylen. Tik tak durmuyor."],
+    sonkart: ["Son kart. En büyük yalan sona kalır.", "Eli boş, gözü kaçık. İlginç."],
+    veda: ["Yalnız geldim, yalnız gidiyorum.", "Beni dolunayda anın. Ulumadan.", "Hiçbirinizi affetmiyorum. Bilin."]
   },
   panda: {
     gunes: ["Güneş! Sıcacık, mis gibi!"],
@@ -160,6 +250,30 @@ export const SOZLER = {
     cevap: ["Ben sadece bambu yiyorum ya.", "Sensin o! Hi hi!"],
     korktu: ["Çok ses çıktı, korktum!", "Bambularım yandı mı?"],
     pisman: ["Ay pardon, yanlış saydım."],
-    ciglik: ["Aaaaaay!"]
+    ciglik: ["Aaaaaay!"],
+    yaslan: ["Evet! Sen deneme, sende patlar!"],
+    ykedi: ["Uykusuz değilim, tasarımım böyle!"],
+    ytilki: ["Olmaz! Sen kapağını bile çalarsın!"],
+    yayi: ["Sen yürürken bile yuvarlanıyorsun!"],
+    ykurt: ["Elim değil, göbeğim titredi!"],
+    daslan: ["Kral uyudu mu? Üstünü örtelim mi?"],
+    dkedi: ["Kaç canın kaldı? Birini bana versene!"],
+    dtilki: ["Rıfkı Abi bu kez kendine kazık attı!"],
+    dayi: ["Üç kart birden! Kış için mi biriktirdin?"],
+    dkurt: ["Kötü kurt, kötü yalan! Masalda da böyleydi!"],
+    uccevap: ["Gözlüğünü tak, yanma.", "Evet, kahvaltı da dahil."],
+    iftira: ["İftira! Bambum şahit, sorun ona!"],
+    alay: ["Büyük dedektif, küçük isabet!", "Yanıldı, yanıldı! Bombayı kazandı!"],
+    sinir: ["Hepinizi anneme söyleyeceğim, hepinizi!", "Allah cezanızı versin, ben daha çok gencim!"],
+    sinirc: ["Hi hi! Kızınca kulakları oynuyor!"],
+    sonkart: ["Kart bitti! Alkışlayalım mı, korkalım mı?", "Aaa, elinde hiç kalmadı! Yedin mi?"],
+    veda: ["Kesmesem olmaz mı? Lütfen! Lütfen!", "Bambularımı kardeşime verin. Yemeyin ama.", "Siyah beyaz yaşadım, rengârenk gidiyorum."]
+  },
+  patron: {
+    soz: ["Üçüncü masaya iki tavşan kanı!", "Evladım, şu boşları topla!", "Çaylar müesseseden, yalanlar sizden!", "Hesabı yazdım, kaçmak yok!", "Tavlada hile yok ha, görüyorum!", "Sobaya bir odun atıver, üşümesinler!"]
+  },
+  garson: {
+    soz: ["Geliyor usta, geliyor!", "Afiyet olsun abim!", "Tazeleyeyim mi abla?"]
   }
 };
+export const SART = {"aslan-at-2":"cok2","aslan-at-4":"cok2","aslan-suphe-2":"hedef=kedi/hedef=tilki","aslan-hakli-2":"dogru","aslan-hakli-3":"dogru","aslan-kablo-2":"kesmez=0","aslan-kablo-3":"keser=12","aslan-laf-1":"ceza","aslan-laf-2":"hedef=kedi ceza","aslan-laf-3":"kurtul","aslan-laf-4":"yalan","aslan-tepki-1":"kizgin","aslan-tepki-2":"gulunc","aslan-tepki-3":"kizgin","aslan-tepki-4":"patladi","kedi-suphe-3":"atti","kedi-yalanci-2":"asla","kedi-hakli-2":"dogru","kedi-kablo-3":"keser=01","kedi-laf-1":"yalan","kedi-laf-2":"ceza","kedi-laf-3":"ceza","kedi-laf-4":"yalan","kedi-tepki-1":"asla","kedi-tepki-2":"gulunc","kedi-tepki-3":"kizgin","kedi-tepki-4":"patladi","tilki-yalanci-2":"asla","tilki-hakli-2":"dogru","tilki-hakli-3":"dogru","tilki-kablo-2":"kesmez=1","tilki-laf-1":"yalan","tilki-laf-2":"yalan","tilki-laf-3":"yanlis","tilki-laf-4":"yalan/atti","tilki-tepki-1":"gulunc","tilki-tepki-2":"cok3","tilki-tepki-3":"patladi","tilki-tepki-4":"kizgin","ayi-at-4":"cok2","ayi-hakli-1":"dogru","ayi-kablo-2":"kesmez=0","ayi-laf-1":"ceza","ayi-laf-2":"yalan","ayi-laf-3":"yanlis","ayi-laf-4":"kizgin","ayi-tepki-1":"kizgin","ayi-tepki-2":"gulunc","ayi-tepki-3":"asla","ayi-tepki-4":"patladi","kurt-hakli-1":"yalan","kurt-kablo-3":"kesmez=12","kurt-laf-1":"kizgin","kurt-laf-2":"ceza","kurt-laf-3":"ceza","kurt-laf-4":"atti","kurt-tepki-1":"asla","kurt-tepki-2":"kizgin","kurt-tepki-3":"gulunc","kurt-tepki-4":"patladi","panda-at-2":"cok2","panda-at-3":"cok2","panda-hakli-2":"dogru","panda-kablo-1":"kesmez=2","panda-laf-1":"yalan","panda-laf-2":"ceza","panda-laf-3":"ceza","panda-laf-4":"ceza/yanlis","panda-tepki-1":"gulunc","panda-tepki-2":"asla","panda-tepki-3":"patladi","panda-tepki-4":"kizgin","aslan-laf-5":"yalan","aslan-laf-6":"yalan","kedi-laf-5":"yalan/atti","kedi-laf-6":"yalan","kedi-laf-7":"ceza","kedi-hakli-4":"dogru","tilki-laf-5":"yalan","tilki-laf-6":"yalan","ayi-laf-5":"yalan","ayi-laf-6":"yalan","kurt-laf-5":"yalan","kurt-laf-6":"yalan","panda-laf-5":"yalan","panda-laf-6":"yalan/atti","aslan-esya-2":"domates","aslan-cokat-1":"cok3","aslan-cokat-2":"cok3","aslan-cevap-1":"suphe","aslan-cevap-2":"suphe","kedi-cokat-1":"cok3","kedi-cevap-2":"kurtul","tilki-cokat-1":"cok3","tilki-cokat-2":"cok3","tilki-cevap-1":"suphe","ayi-cokat-2":"cok3","kurt-cokat-1":"cok3","kurt-cevap-2":"suphe","panda-cokat-1":"cok3","panda-cokat-2":"cok3","aslan-dkedi-1":"atti","aslan-dtilki-1":"yalan","aslan-dayi-1":"agir","aslan-dkurt-1":"yanlis","aslan-dpanda-1":"kurtul","kedi-daslan-1":"atti","kedi-dtilki-1":"atti","kedi-dayi-1":"yalan","kedi-dkurt-1":"kurtul","kedi-dpanda-1":"cok3","tilki-daslan-1":"yalan","tilki-dkedi-1":"yanlis","tilki-dayi-1":"atti","tilki-dkurt-1":"agir","tilki-dpanda-1":"kurtul","ayi-daslan-1":"yanlis","ayi-dkedi-1":"agir","ayi-dtilki-1":"yalan","ayi-dkurt-1":"atti","ayi-dpanda-1":"yalan","kurt-daslan-1":"kurtul","kurt-dkedi-1":"yalan","kurt-dtilki-1":"cok3","kurt-dayi-1":"yanlis","kurt-dpanda-1":"atti","panda-daslan-1":"agir","panda-dkedi-1":"kurtul","panda-dtilki-1":"yanlis","panda-dayi-1":"cok3","panda-dkurt-1":"yalan","kurt-daslan-2":"atti","ayi-uc-1":"cok3 G","tilki-uc-1":"cok3 G","kedi-uc-1":"cok3 Y","kurt-uc-1":"cok3 A","aslan-uccevap-1":"G","kedi-uccevap-1":"G","tilki-uccevap-1":"G","ayi-uccevap-1":"G","kurt-uccevap-1":"G","panda-uccevap-1":"G","aslan-uccevap-2":"Y","tilki-uccevap-2":"Y","ayi-uccevap-2":"Y","panda-uccevap-2":"Y","aslan-alay-1":"erkek yine"};
