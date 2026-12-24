@@ -58,7 +58,7 @@ export class Sohbet {
     const { kim, eden, yalan, r, kart } = m, ek = { adet: kart.length, masa: m.masa }, z = this.z(r, 7), kay = yalan ? kim : eden, haz = yalan ? eden : kim; if (!yalan) this.yanlisN[eden]++; const an = yalan ? ["yalan", "ceza", "gulunc"] : ["yanlis", "ceza", "gulunc"], T = f => { const l = f().filter(Boolean); return l.length ? l : null; };
     const cift = () => this.atisma(kay, an, ek, r, haz) || [], uclu = () => { const a = this.laf(kay, an, ek, r); return a ? [a, this.karsilik(kay, r, a.i)] : []; };
     const L = yalan ? [cift, () => [this.adim(kay, "yakalan", this.c(haz, []), r, haz, 0), this.adim(haz, "hakli", this.c(kay, ["yalan"]), r, kay)], uclu] : [cift, () => { const a = this.adim(haz, "iftira", this.c(kay, []), r, kay, 0); return a ? [a, this.adim(kay, "pisman", this.c(haz, []), r, haz)] : []; }, () => { for (const i of this.digerleri(r, kay, haz)) { const a = this.adim(i, "alay", this.c(kay, an), r, kay, 0); if (a) return [a, KADIN[this.k[kay].kar] || z < .5 ? this.karsilik(kay, r, i) : this.adim(kay, "pisman", this.c(i, []), r, i)]; } return []; }, () => { const a = this.adim(haz, "hakli", this.c(kay, ["dogru"]), r, kay, 0); return a ? [a, this.adim(kay, "pisman", this.c(haz, []), r, haz)] : []; }, uclu];
-    const b = z < .42 ? 0 : 1 + Math.floor((z - .42) / .58 * (L.length - 1)); for (let n = 0; n < L.length; n++) { const s = T(L[(b + n) % L.length]); if (s) return s; } return null;
+    const b = z < .62 ? 0 : 1 + Math.floor((z - .62) / .38 * (L.length - 1)); for (let n = 0; n < L.length; n++) { const s = T(L[(b + n) % L.length]); if (s) return s; } return null;
   }
   /* niyet: botun keseceği kablo (gerçek oyuncu serbest seçer, ona renkli söz söyletilmez) */
   kablo(m) {

@@ -6,7 +6,7 @@
   "use strict";
   var DESTE = "GGGGGGAAAAAAYYYYYYJJ".split(""), SURE = 30, KABLO = 3;
   /* olaylardan sonra animasyonlar bitsin diye beklenen süre (ms) */
-  var BEKLE = { basla: 2600, dagit: 6200, at: 2500, itiraz: 2300, ac: 5700, kesti: 7200, patladi: 9900, son: 4000, soz: 2700 };   // son: son kablo sahnesi · soz: karşılıklı atışma olacaksa eklenen süre
+  var BEKLE = { basla: 2600, dagit: 6200, at: 2500, itiraz: 2300, ac: 5700, kesti: 7200, patladi: 9900, son: 4000, soz: 3700 };   // son: son kablo sahnesi · soz: karşılıklı atışma olacaksa eklenen süre
   /* botun huyu. kusku: şüphe eşiğine ek (küçük: daha kuşkucu) · durust: elinde doğru kart varken doğru oynama yüzdesi · cok: birden fazla kart atma isteği (yüzde) */
   var KISI = { aslan: { kusku: .02, durust: 60, cok: 58 }, kedi: { kusku: .01, durust: 66, cok: 40 }, tilki: { kusku: -.03, durust: 48, cok: 50 }, ayi: { kusku: .08, durust: 82, cok: 24 }, kurt: { kusku: -.10, durust: 70, cok: 34 }, panda: { kusku: .05, durust: 74, cok: 44 } };
   function rnd(n) { if (G.crypto && G.crypto.getRandomValues) { var a = new Uint32Array(1), s = Math.floor(4294967296 / n) * n; do G.crypto.getRandomValues(a); while (a[0] >= s); return a[0] % n; } return Math.floor(Math.random() * n); }
@@ -41,7 +41,7 @@
   P.at = function (i, idx) {                                    // idx: eldeki kart sıra numaraları
     var T = this, k = T.k[i]; if (T.evre !== "oyna" || T.kim !== i || T.zorunlu() || !Array.isArray(idx) || idx.length < 1 || idx.length > 3) return false;
     idx = idx.filter(function (x, n) { return typeof x === "number" && x >= 0 && x < k.el.length && Math.floor(x) === x && idx.indexOf(x) === n; }); if (!idx.length) return false;
-    var kart = idx.map(function (x) { return k.el[x]; }), uz = kart.length < k.el.length && rnd(100) < (kart.length === 3 ? 60 : 30); k.att = k.att.concat(kart); T.atilan.push({ kim: i, adet: kart.length }); k.el = k.el.filter(function (_, n) { return idx.indexOf(n) < 0; }); T.son = { kim: i, kart: kart }; T.evre = "at"; T.bitis = 0;
+    var kart = idx.map(function (x) { return k.el[x]; }), uz = kart.length < k.el.length && rnd(100) < (kart.length === 3 ? 80 : 55); k.att = k.att.concat(kart); T.atilan.push({ kim: i, adet: kart.length }); k.el = k.el.filter(function (_, n) { return idx.indexOf(n) < 0; }); T.son = { kim: i, kart: kart }; T.evre = "at"; T.bitis = 0;
     var rs = rnd(1e6); T.k.forEach(function (x, j) { T.o.gonder(j, { t: "at", r: rs, uz: uz, kim: i, adet: kart.length, kalan: k.el.length, zorunlu: T.zorunlu(), masa: T.masa, idx: j === i ? idx : undefined, el: j === i ? k.el : undefined }); });
     T.bekle(BEKLE.at + kart.length * 120 + (!k.el.length ? 1900 : uz && !T.zorunlu() ? BEKLE.soz : 0), function () { if (T.zorunlu()) T.otoItiraz(); else T.sirayaGec(T.sonraki(i, true)); }); return true;
   };
@@ -58,7 +58,7 @@
     if (son) T.bekle(BEKLE.son, function () { T.kes(i, T.niyet, true); }); else T.bekle(T.k[i].bot ? 6200 + rnd(1800) : 15600, function () { T.kes(i, T.niyet); });
   };
   P.kes = function (i, n, sonu) {
-    var T = this, k = T.k[i]; if (T.evre !== (sonu === true ? "son" : "sec") || T.kim !== i || !(n >= 0 && n < KABLO) || Math.floor(n) !== n || k.kablo[n]) return false; k.kablo[n] = 1; T.evre = "kes"; T.bitis = 0; var patladi = n === k.patlar, uz = !patladi && rnd(100) < 45; if (patladi) k.var = false;
+    var T = this, k = T.k[i]; if (T.evre !== (sonu === true ? "son" : "sec") || T.kim !== i || !(n >= 0 && n < KABLO) || Math.floor(n) !== n || k.kablo[n]) return false; k.kablo[n] = 1; T.evre = "kes"; T.bitis = 0; var patladi = n === k.patlar, uz = !patladi && rnd(100) < 65; if (patladi) k.var = false;
     T.herkese({ t: "kesti", kim: i, kablo: n, patladi: patladi, son: sonu === true, uz: uz }); if (patladi) T.sirali.unshift(i); T.ilk = patladi ? T.sonraki(i) : i;
     T.bekle((patladi ? BEKLE.patladi : BEKLE.kesti) + (uz ? BEKLE.soz : 0), function () { var v = []; T.k.forEach(function (x, j) { if (x.var) v.push(j); }); if (v.length > 1) return T.dagit(); T.sirali.unshift(v[0]); T.evre = "bitti"; T.herkese({ t: "bitti", kazanan: v[0], sira: T.sirali.slice() }); if (T.o.bitti) T.o.bitti(T.sirali.slice()); }); return true;
   };
