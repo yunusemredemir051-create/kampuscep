@@ -239,7 +239,7 @@ export class Sahne {
     if (benMi && x.sz === no) O.penseHedef(x, 1, .085, .25);
   }
   /* son kabloda masadakiler geri çekilir, kulaklarını kapatır, gözlerini kısar */
-  cekil(z, x) { const kr = z.kr; if (!z.y || kr.mesgul) return; z.mim = null; z.tut = false; kr.ifade("korku"); kr.y.egil.h = -.27; kr.y.omuz.h = .45; const d = kr.kok.worldToLocal(x.kr.basYeri()); kr.y.don.h = Math.max(-.22, Math.min(.22, -d.x * .25)); kr.y.bp.h = .10; this.kulakKapa(kr, .22, 0); setTimeout(() => { if (this.sonK && z.p.var !== false) { this.kulakKapa(kr, .12); kr.ifade("siper", .75); } }, 620); }
+  cekil(z, x) { const kr = z.kr; if (!z.y || kr.mesgul) return; z.mim = null; z.tut = false; kr.korun = kr.t + 6.5; kr.ifade("korku"); kr.y.egil.h = -.27; kr.y.omuz.h = .45; const d = kr.kok.worldToLocal(x.kr.basYeri()); kr.y.don.h = Math.max(-.22, Math.min(.22, -d.x * .25)); kr.y.bp.h = .10; this.kulakKapa(kr, .22, 0); setTimeout(() => { if (this.sonK && z.p.var !== false) { this.kulakKapa(kr, .12); kr.ifade("siper", .75); } }, 620); }
   /* seçilen kablo hafifçe parlar (yalnızca benim bombamda) */
   kabloParla(n) { this.parK = n; }
   /* oyuncu kabloya dokundu: pense ona yaklaşır; kesmek için ayrıca "Kes" düğmesine basılır */
