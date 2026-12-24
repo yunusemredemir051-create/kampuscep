@@ -299,3 +299,116 @@ panda|tepki|[giggles] Hi hi hi hi!
 panda|tepki|[yawns] Aaaahh.
 panda|tepki|[gasps] Aaa!
 panda|tepki|[crying] Ühü ühü.
+aslan|say|[booming] Bir Güneş!
+aslan|say|[booming] Bir Ay!
+aslan|say|[booming] Bir Yıldız!
+aslan|say|[booming] İki Güneş!
+aslan|say|[booming] İki Ay!
+aslan|say|[booming] İki Yıldız!
+aslan|say|[booming] Üç Güneş!
+aslan|say|[booming] Üç Ay!
+aslan|say|[booming] Üç Yıldız!
+aslan|yut|[furious] Ulan senin ben... [exhales] Neyse. Ortam güzel, bozmayayım.
+aslan|yut|[growls] Bak şimdi ağzımı... [clears throat] Çay içer misin?
+aslan|yut|[furious] Senin o yelesiz kafanı... [sighs] Kralım ben, yakışmaz.
+aslan|kazan|[booming] İşte benim! Bu masanın kralı kim, bir daha söyleyin!
+aslan|kazan|[laughs loudly] Heykelimi dikin! Yelemi rüzgârlı yapın ama!
+aslan|laf|[mocking] Yalan parayla olsa çoktan batardın sen.
+aslan|laf|[teasing] Bu yalanı söylerken yüzün bile kızarmadı, helal olsun.
+aslan|suphe|[suspicious] Aynen aynen. Ben de padişahın torunuyum zaten.
+aslan|yalanci|[shouting] Yalanını sevsinler senin! Aç şunu!
+aslan|bekle|[bored] Ben tahta çıkana kadar sen kart seçemedin.
+kedi|say|[flirty] Bir Güneş!
+kedi|say|[flirty] Bir Ay!
+kedi|say|[flirty] Bir Yıldız!
+kedi|say|[flirty] İki Güneş!
+kedi|say|[flirty] İki Ay!
+kedi|say|[flirty] İki Yıldız!
+kedi|say|[flirty] Üç Güneş!
+kedi|say|[flirty] Üç Ay!
+kedi|say|[flirty] Üç Yıldız!
+kedi|laf|[teasing] Senin bu kartlara annen bile inanmaz tatlım.
+kedi|laf|[giggles] Yalancı Bilo bile karşında saygıyla eğilir vallahi.
+kedi|laf|[mocking] O nasıl bakış öyle? Kedi görmüş fare gibi.
+kedi|suphe|[suspicious] Canım, burnun mu uzadı senin, ışıktan mı?
+kedi|yalanci|[dramatically] Ay inanmıyorum! Gözümün içine baka baka yalan!
+kedi|kazan|[excited] Kim kazandı? Ben! Kim güzel? O da ben!
+kedi|kazan|[purring] İmza sırasına girin, itişmeyin tatlılarım.
+kedi|bekle|[bored] Tırnağım uzadı, kestim, yine uzadı.
+kedi|hakli|[smug] Özür dilerken çiçek de getir canım.
+tilki|say|[slyly] Bir Güneş!
+tilki|say|[slyly] Bir Ay!
+tilki|say|[slyly] Bir Yıldız!
+tilki|say|[slyly] İki Güneş!
+tilki|say|[slyly] İki Ay!
+tilki|say|[slyly] İki Yıldız!
+tilki|say|[slyly] Üç Güneş!
+tilki|say|[slyly] Üç Ay!
+tilki|say|[slyly] Üç Yıldız!
+tilki|yut|[furious] Bana bak, senin var ya... [chuckles] Müşteri velinimettir. Sustum.
+tilki|yut|[whispers] Dilimin ucunda bir laf var... [sighs] Yuttum. Acıymış.
+tilki|yut|[furious] Seni gidi seni, sana bir... [slyly] indirim yaparım ancak.
+tilki|kazan|[excited] Kurnazlığın kitabını ben yazdım, siz fotokopisini aldınız!
+tilki|kazan|[laughs] Alkışa gerek yok, nakit alırım!
+tilki|laf|[slyly] Bu blöfü ikinci elden mi aldın dostum?
+tilki|laf|[mocking] Senin yalanın bacağı kısa değil, bacağı yok.
+tilki|suphe|[suspicious] Anlat anlat, ağzın yalan yaptıkça ballanıyor.
+tilki|yalanci|[shouting] Yalancı! Bu malı ben sana satmıştım!
+tilki|bekle|[bored] Bu hızla kuyruğuma ikinci kuyruk çıkar.
+ayi|say|[deep voice] Bir Güneş!
+ayi|say|[deep voice] Bir Ay!
+ayi|say|[deep voice] Bir Yıldız!
+ayi|say|[deep voice] İki Güneş!
+ayi|say|[deep voice] İki Ay!
+ayi|say|[deep voice] İki Yıldız!
+ayi|say|[deep voice] Üç Güneş!
+ayi|say|[deep voice] Üç Ay!
+ayi|say|[deep voice] Üç Yıldız!
+ayi|yut|[furious] Ulan ben seni var ya... [exhales] Bal. Bal düşün. Sakin.
+ayi|yut|[growls] Şimdi bir kalkarım, senin o... [sighs] Üşendim. Otur.
+ayi|yut|[deep voice] Ağzımı bozdurma, bozarsam... [warmly] toplayamam sonra.
+ayi|kazan|[laughs] Kim demiş ayılar oyun bilmez? Gelsin de görsün!
+ayi|kazan|[booming] Bu göbek boşuna büyümedi! İçi zekâ dolu!
+ayi|laf|[slowly] Öyle bir yalan attın ki kış uykum kaçtı.
+ayi|laf|[warmly] Sen yalan söyleme evladım, eline yüzüne bulaşıyor.
+ayi|suphe|[suspicious] Ben yavaşım ama saf değilim. Kaç kart attın?
+ayi|yalanci|[shouting] Yalancı! Bu masa üstüme küçük geliyor artık!
+ayi|bekle|[bored] Sen seçene kadar ben bir kış geçirdim.
+kurt|say|[raspy] Bir Güneş!
+kurt|say|[raspy] Bir Ay!
+kurt|say|[raspy] Bir Yıldız!
+kurt|say|[raspy] İki Güneş!
+kurt|say|[raspy] İki Ay!
+kurt|say|[raspy] İki Yıldız!
+kurt|say|[raspy] Üç Güneş!
+kurt|say|[raspy] Üç Ay!
+kurt|say|[raspy] Üç Yıldız!
+kurt|yut|[growls] Senin ben taa... [exhales] Kurt susar. Ama unutmaz.
+kurt|yut|[furious] Bir laf ederim ki... [raspy] dolunay bile kızarır. Geçelim.
+kurt|yut|[growls] Ulan var ya... Hrrr. [sighs] Mekân sahibine saygımdan.
+kurt|kazan|[howls] Auuuu! Duydunuz mu? Bu ses şampiyonun sesi!
+kurt|kazan|[deep voice] Eğilin. Yok yok, biraz daha eğilin.
+kurt|laf|[mocking] Bu blöfle seni sürüye çaycı bile almazlar.
+kurt|laf|[raspy] Yalanın topallıyor. Baston verelim mi?
+kurt|suphe|[suspicious] Gözün sola kaydı. Sol yalanın yönüdür.
+kurt|yalanci|[shouting] Yalancı! Ben bu masalı kuzuya anlatırdım!
+kurt|bekle|[impatient] Dolunay oldu, hilal oldu, sen hâlâ aynı kart.
+panda|say|[cheerful] Bir Güneş!
+panda|say|[cheerful] Bir Ay!
+panda|say|[cheerful] Bir Yıldız!
+panda|say|[cheerful] İki Güneş!
+panda|say|[cheerful] İki Ay!
+panda|say|[cheerful] İki Yıldız!
+panda|say|[cheerful] Üç Güneş!
+panda|say|[cheerful] Üç Ay!
+panda|say|[cheerful] Üç Yıldız!
+panda|yut|[shouting] Seni var ya seni... [giggles] Annem kızar, söylemem!
+panda|yut|[frustrated] Sana öyle bir şey derim ki... [cheerful] İyi akşamlar derim!
+panda|yut|[growls] Hay ben senin bambunu... [sighs] Bambuya küfredilmez. Günah.
+panda|kazan|[excited] Şampiyon benim! Tombul, tatlı ve yenilmez!
+panda|kazan|[laughs] Beni omuzlara alın! Kaldırabilirseniz!
+panda|laf|[teasing] Yalanın o kadar tatlı ki az kalsın yiyordum.
+panda|laf|[innocent] Kulağın kızardı. Yalan kulaktan çıkar derler.
+panda|suphe|[curious] Parmakla saydım, tutmadı. Ayakla da saydım!
+panda|yalanci|[shouting] Yalancı! Göbeğim bile inanmadı buna!
+panda|bekle|[playful] Bir bambu yedim, iki bambu yedim, orman bitti.

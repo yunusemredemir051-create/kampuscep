@@ -19,17 +19,34 @@ def govde():
     # ön panel (-y): üç ışık yuvası + küçük saat
     kutu(PR_,(0,-.0515,.066),(.066,.016,.030),(8,0,0),.004,3);kutu(KO,(0,-.0600,.0655),(.059,.004,.0235),(8,0,0),.002)
     torna(PR_,[(0,.0),(.0135,.0),(.0145,.0015),(.0145,.0040),(.012,.0052),(0,.0052)],(0,-.0525,.0345),(104,0,0));torna('#f6ecd6',[(0,.0050),(.0112,.0050),(.0112,.0056),(0,.0056)],(0,-.0528,.0345),(104,0,0));kutu(KZ,(.0016,-.0588,.0365),(.0014,.0010,.0080),(14,-28,0),0);kutu(KO,(-.0022,-.0587,.0335),(.0052,.0010,.0014),(14,20,0),0)
+    # kaba parçalar: kuşak perçinleri, panel vidaları, ışık çerçeveleri, başlık cıvataları, kaynak dikişi
+    for q in range(22):
+        a=q*2*math.pi/22+.14
+        if math.sin(a)<-.72:continue
+        torna(PR_,[(.0021,0),(.0021,.0005),(.0016,.0013),(0,.0016)],((r+.0019)*math.cos(a),(r+.0019)*math.sin(a),r),(0,90,math.degrees(a)),9)
+    for x in(-.0288,.0288):
+        for z in(.0560,.0765):
+            y=-.0607-(z-.066)*.14;torna('#b9b4ac',[(0,.0012),(.0025,.0012),(.0027,.0004),(.0027,-.001)],(x,y,z),(98,0,0),12);kutu(KO,(x,y-.0012,z),(.0040,.0004,.0008),(8,(x*z*9e4)%90,0),0)
+    for x in(-1,0,1):torna('#a9a49c',[(.0072,-.001),(.0088,-.001),(.0088,.0016),(.0080,.0024),(.0072,.0016)],(x*.019,-.0617,.066),(98,0,0),20)
+    for q in range(6):
+        a=q*math.pi/3;torna('#8f8a84',[(0,.0026),(.0026,.0026),(.0029,.0020),(.0029,0)],(.0195*math.cos(a),.0195*math.sin(a),.1185),(0,0,q*17),6)
+    for q in range(40):
+        a=q*2*math.pi/40;torna(SY,[(.0019,-.0006),(.0014,.0008),(0,.0013)],(.0262*math.cos(a),.0262*math.sin(a),.1052),(0,18,math.degrees(a)),6)
+    for q in range(9):
+        a=math.radians(-130+q*32.5);kutu(KO,(math.sin(a)*.0092,-.0588+.0092*math.cos(a)*.25,.0345+math.cos(a)*.0090),(.0007,.0006,.0021),(14,math.degrees(a),0),0)
 def isik(i):torna('#ffffff',[(.0070*math.cos(t),.0060*math.sin(t)) for t in np.linspace(0,math.pi/2,7)],(0,0,0),(98,0,0),18)
 def yol(i):                                             # kablolar: panelden çıkıp gövdeyi dolanır, başlığa girer
     x=(-1,0,1)[i];a={-1:(-.034,-.054,.075),0:(.010,-.060,.082),1:(.034,-.054,.075)}[x];b={-1:(-.021,.008,.112),0:(.004,-.024,.113),1:(.022,.008,.112)}[x]
     m1={-1:(-.062,-.052,.090),0:(.020,-.078,.106),1:(.062,-.052,.090)}[x];m2={-1:(-.056,-.012,.128),0:(.012,-.060,.134),1:(.056,-.012,.128)}[x];a,b,m1,m2=[np.array(q) for q in(a,b,m1,m2)];return [Vector((1-t)**3*a+3*(1-t)**2*t*m1*1.0+3*(1-t)*t*t*m2+t**3*b) for t in np.linspace(0,1,17)]
 RK=['#f2b41c','#2f7fe0','#2fae52']
-def kablo(i):tel(RK[i],yol(i),.0033)
+def uclar(i,y):                                         # iki uçta metal rakor
+    for p,q in((y[0],y[1]),(y[-1],y[-2])):v=(q-p).normalized();tel('#b9b4ac',[p-v*.001,p+v*.0035,p+v*.0070],.0044,10);tel(KO,[p+v*.0065,p+v*.0100],.0038,8)
+def kablo(i):tel(RK[i],yol(i),.0033,12);uclar(i,yol(i))
 def kesik(i):
-    y=yol(i);d=(-1,0,1)[i];o1=y[:7];o2=y[10:];o1=[p+Vector((d*.006*(k/6)**2,-.010*(k/6)**2,.004*(k/6)**2)) for k,p in enumerate(o1)];o2=[p+Vector((d*.004*(1-k/6)**2,-.004*(1-k/6)**2,.009*(1-k/6)**2)) for k,p in enumerate(o2)];tel(RK[i],o1,.0033);tel(RK[i],o2,.0033)
+    y=yol(i);uclar(i,y);d=(-1,0,1)[i];o1=y[:7];o2=y[10:];o1=[p+Vector((d*.006*(k/6)**2,-.010*(k/6)**2,.004*(k/6)**2)) for k,p in enumerate(o1)];o2=[p+Vector((d*.004*(1-k/6)**2,-.004*(1-k/6)**2,.009*(1-k/6)**2)) for k,p in enumerate(o2)];tel(RK[i],o1,.0033);tel(RK[i],o2,.0033)
     for u,v in((o1[-1],o1[-1]-o1[-2]),(o2[0],o2[0]-o2[1])):
         v=v.normalized()
-        for q in range(3):w=Vector((math.cos(q*2.1),math.sin(q*2.1),.3))*.0022;tel('#d98b4a',[u-v*.001,u+v*.004+w*.5,u+v*.007+w],.0008,5)
+        for q in range(7):w=Vector((math.cos(q*2.1),math.sin(q*2.1),.3))*(.0012+.0005*(q%4));tel('#e09552',[u-v*.001,u+v*.004+w*.5,u+v*(.007+.001*(q%3))+w],.00055,5)
 def pense(s):
     # mafsal başlangıçta; çene −y, sap +y
     sx=s;tel('#aab3bf',[Vector((0,0,s*.0022)),Vector((sx*.0062,-.012,0)),Vector((sx*.0052,-.024,0)),Vector((sx*.0018,-.036,0))],.0046,8);torna('#8b95a3',[(0,-.0050),(.0085,-.0050),(.0092,-.0035),(.0092,.0035),(.0085,.0050),(0,.0050)],n=20)
