@@ -34,5 +34,5 @@
 | 13 | 7 günlük ödül, Türkiye günü, gün atlama, telefon saati işe yaramıyor | ✅ | Sunucu testi |
 | 14 | Galeriden fotoğraf, kırpma, değiştirme, silme; konum bilgisi siliniyor | ✅ | Sunucu testi, tarayıcı |
 | 14 | Fotoğraf oyunda, profilde, rekor tablosunda; bildirme ve yöneticinin kaldırması | ✅ | İki tarayıcı, sunucu testi |
-| – | Art arda 10 maç: donma ve kararma yok | @ON@ | Bellek her maçta büyüyordu, bulundu ve düzeltildi |
+| – | Art arda 10 maç: donma ve kararma yok | ✅ | Bellek her maçta büyüyordu, bulundu ve düzeltildi |
 | – | Telefonda akıcılık | ⚠️ | Ölçülemedi. Kalite telefonda kendiliğinden düşer |

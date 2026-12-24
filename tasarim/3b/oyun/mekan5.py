@@ -279,8 +279,57 @@ for z,h in((.435,.24),(.745,.22),(1.045,.28),(1.395,.25),(1.715,.24)):
         kutu(random.choice(['kitap1','kitap2','kitap3','kitap4','lac','kir','kag']),(x+w/2,-YB+.22,z+hh/2),(w*.94,.18,hh),(0,random.choice([0,0,0,4]),0),.002);x+=w
 radyo(Vector((bx,-YB+.20,2.045)),180)
 AX=-.45;k('lamx',AX,1.78,.90,.10,.04,-.03,.01);[boru('pirinc',[(AX+a*.24,-YB+.06,1.77),(AX+a*.24,-YB+.13,1.76),(AX+a*.24,-YB+.14,1.80)],.010,8) for a in(-1.3,-.4,.4,1.3)]
-def palto(x,m,g):torna(m,(x,-YB+.16,.86),[(.0,.02),(g,.0),(g*.96,.25),(g*.80,.55),(g*.86,.74),(g*.55,.84),(g*.18,.88),(.0,.88)],20,olc=(1,.42,1))
-palto(AX-.31,'yun',.23);palto(AX+.31,'kadife',.21);boru('kir',[(AX,-YB+.16,1.76),(AX+.04,-YB+.20,1.6),(AX+.03,-YB+.19,1.2),(AX+.05,-YB+.19,1.0)],.035,10);torna('koyu',(AX-.10,-YB+.17,1.80),[(.0,.10),(.07,.10),(.085,.07),(.08,.015),(.14,.01),(.145,0),(.0,0)],22,(14,0,0))
+def yuz(m,P,F):
+    me=bpy.data.meshes.new('p');me.from_pydata(P,[],F);o=ekle(me,m,(0,0,0),(0,0,0),(1,1,1),True);o.modifiers.new('k','SOLIDIFY').thickness=.008;return o
+def ara(z,T):return tuple(np.interp(z,[t[0] for t in T],[t[i] for t in T]) for i in range(1,len(T[0])))
+def palto(x,m,g,faz,dgm):                                              # kancaya yakasından asılı palto: dökümlü kıvrımlar, kollar, yaka, düğmeler, cep
+    y0=-YB+.15;T=[(.72,g*1.02,.105,.10),(.95,g*.96,.10,.085),(1.20,g*.86,.095,.05),(1.42,g*.84,.10,.022),(1.56,g*.80,.095,.01),(1.64,g*.60,.075,0),(1.69,g*.34,.06,0),(1.74,g*.26,.055,0)];N=72;Z=np.linspace(.72,1.74,34);P=[];F=[]
+    def ust(z,t,e=0):
+        w,d,k=ara(z,T);c=math.cos(t);u=math.sin(t);r=1+k*(math.sin(7*t+faz+z*1.3)+.45*math.sin(12*t-faz*2+z*2))+e;return (x+w*c*r,y0+d*u*r+.012*math.sin(z*5+faz),z+(.012*math.sin(3*t+faz) if z<.76 else 0))
+    for z in Z:
+        for i in range(N):P.append(ust(z,2*math.pi*i/N))
+    for j in range(len(Z)-1):
+        for i in range(N):F.append((j*N+i,j*N+(i+1)%N,(j+1)*N+(i+1)%N,(j+1)*N+i))
+    yuz(m,P,F)
+    for s in(-1,1):                                                    # kollar: omuzdan düşer, dirsekte hafif kırılır, manşetle biter
+        Y=[(x+s*g*.50,y0+.010,1.60),(x+s*g*.86,y0+.03,1.50),(x+s*g*1.00,y0+.045,1.32),(x+s*g*1.03,y0+.065,1.12),(x+s*g*.99,y0+.090,.98)];R=[.040,.060,.056,.050,.048];P=[];F=[];n=18;L=26
+        for j in range(L):
+            q=j/(L-1)*4;i0=min(3,int(q));f=q-i0;f2=f*f*(3-2*f);c=[Y[i0][k2]*(1-f)+Y[i0+1][k2]*f for k2 in range(3)];r=R[i0]*(1-f2)+R[i0+1]*f2;r*=1+.05*math.sin(j*1.9+faz)*(j>4)
+            for i in range(n):t=2*math.pi*i/n;P.append((c[0]+r*math.cos(t),c[1]+r*.8*math.sin(t),c[2]+s*.25*r*math.cos(t)))
+        for j in range(L-1):
+            for i in range(n):F.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
+        yuz(m,P,F);boru('koyu',[(Y[4][0]+.050*math.cos(2*math.pi*i/16),Y[4][1]+.040*math.sin(2*math.pi*i/16),Y[4][2]+.035) for i in range(17)],.004,5)
+        P=[];F=[];n=14                                                 # yaka: gövdenin yüzeyini izleyen şerit
+        for q in range(n):
+            f=q/(n-1);z=1.725-.345*f;dis=float(np.interp(f,[0,.28,.36,1],[1.05,1.10,.86,.05]))
+            for w in range(6):P.append(ust(z,math.pi/2-s*(.02+(dis-.02)*w/5),.09+.05*math.sin(w/5*3.1)))
+        for q in range(n-1):
+            for w in range(5):F.append((q*6+w,q*6+w+1,(q+1)*6+w+1,(q+1)*6+w)[::s])
+        yuz('koyu',P,F)   # yaka
+    boru('koyu',[ust(z,math.pi/2,.02) for z in np.linspace(.74,1.38,14)],.0035,5)
+    for z in(1.32,1.16,1.00):p=ust(z,math.pi/2-.16,.03);torna(dgm,p,[(.0,.006),(.012,.005),(.014,0),(.0,0)],14,(-90,0,0))
+    for s in(-1,1):boru('koyu',[ust(1.06+.01*q,math.pi/2-s*(.55+q*.10),.03) for q in range(6)],.006,6)
+    boru('koyu',[(x-.012,y0-.01,1.735),(x-.008,y0,1.785),(x+.008,y0,1.785),(x+.012,y0-.01,1.735)],.004,5)
+palto(AX-.31,'yun',.20,.4,'pirinc');palto(AX+.31,'kadife',.19,2.1,'koyu')
+def atki(X,Y,m,z0,z1):                                                 # örgü atkı: iki kat sarkar, ucu püsküllü
+    P=[];F=[];n=30
+    for j in range(n):
+        z=z0+(z1-z0)*j/(n-1);w=.050+.008*math.sin(j*.5);e=.010*math.sin(j*.35)
+        for q in range(9):u=q/8*2-1;P.append((X+e+w*u,Y+.016*math.cos(u*4.5+j*.12)+.006*math.sin(j*.4),z))
+    for j in range(n-1):
+        for q in range(8):F.append((j*9+q,j*9+q+1,(j+1)*9+q+1,(j+1)*9+q))
+    yuz(m,P,F)
+    for q in range(9):u=q/8*2-1;boru(m,[(X+.050*u,Y+.008,z1),(X+.053*u,Y+.012,z1-.03),(X+.050*u+.004*math.sin(q*3),Y+.012,z1-.06)],.004,4)
+atki(AX-.075,-YB+.150,'kir',1.79,1.08);atki(AX-.040,-YB+.185,'kir',1.79,1.24)
+def sapka(X,Y,Z,m,ku):                                                 # fötr: içe basık tepe, kurdele, dalgalı kenar; kancaya yaslı durur
+    P=[];F=[];n=40;pr=[(.0,.112),(.030,.110),(.062,.122),(.078,.112),(.086,.075),(.090,.030),(.094,.006),(.118,.004),(.142,.008),(.150,.014)]
+    for r,z in pr:
+        for i in range(n):t=2*math.pi*i/n;c=math.cos(t);u=math.sin(t);z2=z-(.030*max(0,1-abs(u)*2.6)*(r<.07))+(.016*abs(c)**3-.012*max(0,-u)**2)*(r>.10);P.append((r*c*.92,r*u*1.12,z2))
+    for j in range(len(pr)-1):
+        for i in range(n):F.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
+    G=Matrix.Translation((X,Y,Z))@Matrix.Rotation(math.radians(-52),4,'X')@Matrix.Rotation(math.radians(9),4,'Y');yuz(m,[tuple(G@Vector(p)) for p in P],F)
+    boru(ku,[tuple(G@Vector((.0935*math.cos(2*math.pi*i/28)*.92,.0935*math.sin(2*math.pi*i/28)*1.12,.020))) for i in range(29)],.009,6)
+sapka(AX+.075,-YB+.150,1.80,'lamx','kir')
 GX=-1.55;kutu('masa',(GX,-YB+.32,.42),(.95,.50,.84),pah=.02);[kutu('koyu',(GX+a*.22,-YB+.575,.45),(.38,.02,.62),pah=.01) for a in(-1,1)];kutu('lamx',(GX+.05,-YB+.32,.92),(.42,.42,.16),pah=.02);torna('koyu',(GX+.05,-YB+.32,1.0),[(.0,.0),(.165,0),(.165,.012),(.05,.014),(.0,.016)],36);torna('kir',(GX+.05,-YB+.32,1.014),[(.0,.003),(.05,.003),(.05,0)],20);torna('pirinc',(GX-.10,-YB+.20,1.10),[(.012,0),(.016,.10),(.03,.20),(.07,.30),(.14,.38),(.21,.42),(.205,.425),(.13,.385),(.06,.305),(.02,.20),(.0,.10)],28,(-30,-22,0));boru('pirinc',[(GX-.10,-YB+.20,1.11),(GX-.13,-YB+.19,1.04),(GX,-YB+.26,1.03)],.012,8);[kutu(('kir','lac','bej','hardal','yesil')[i%5],(GX+.33+i*.012,-YB+.32,.84+.13),(.010,.26,.26),(0,6,0),0) for i in range(8)]
 # çerçeveler: fotoğrafların kendisi oyunda çizilir (mekan.js FOTO), burada yalnız kenarlığı
 CER=[]
