@@ -81,6 +81,9 @@ Arayüz işinde aşağıdakiler **değiştirilmez**. Gerekirse PR'da gerekçesiy
 - **Görsellerde yalnızca iki şey kesin dokunulmazdır (site sahibinin kararı, 11 Aralık 2026):**
   1. **Logo:** KampüsCepte logosu ve uygulama ikonu (`ikonlar/`, `favicon.svg`, `_uygulama/assets/` içindeki logo/ikon dosyaları,
      sitedeki logo görselleri). Değiştirilmez, yeniden çizilmez, rengi/biçimi değiştirilmez.
+     24 Aralık 2026'da site sahibinin isteğiyle logo 3 boyutlu sürüme geçti; bundan sonra dokunulmaz olan bu sürümdür.
+     Boyutlar elle değil `python3 tasarim/logo/uret.py` ile üretilir. Android uyarlanır ikonunun arka planına `inset`
+     verilmez (`npx capacitor-assets generate` bunu geri ekler, çalıştırılmaz): daire kesiminde siyah/beyaz kenar çıkar.
   2. **Yemek görselleri** (aşağıdaki madde).
   Bunların dışındaki görseller — arayüz ikonları, avatarlar, illüstrasyonlar, afişler, özel gün görselleri, arka planlar —
   tasarımın gerektirdiği ölçüde yenilenebilir ya da değiştirilebilir. Kurallar: yeni ikonlar tek tutarlı bir set olarak elle

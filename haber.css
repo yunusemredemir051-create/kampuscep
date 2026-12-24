@@ -132,7 +132,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .hb-makale > header .hb-spot { font-family: var(--hb-sans); font-size: 21px; line-height: 1.5; color: var(--hb-metin-2); }
 .hb-kunye { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 24px 0 0; padding: 14px 0; border-top: 1px solid var(--hb-cizgi); border-bottom: 1px solid var(--hb-cizgi); }
 .hb-yazar { display: flex; align-items: center; gap: 10px; }
-.hb-yazar img { width: 36px; height: 36px; border-radius: 50%; background: var(--hb-lacivert); padding: 6px; }
+.hb-yazar img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
 .hb-yazar b { display: block; font-size: 14px; }
 .hb-yazar span { display: block; font-size: 13px; color: var(--hb-metin-3); }
 .hb-paylas { margin-left: auto; display: flex; gap: 8px; }
