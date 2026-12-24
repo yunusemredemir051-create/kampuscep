@@ -1,7 +1,7 @@
 /* Oturan karakterin hareketi. Hazır animasyon yoktur: el hedefleri, baş, bakış ve yüz ifadeleri yumuşak yaylarla hedefe gider;
    kollar iki kemikli ters kinematikle çözülür. Çene, kulak, kaş ve göz kapakları ayrı kemiktir; konuşurken ağız sesin şiddetini izler. Bu yüzden hareketler birbirine karışır ve hiçbir geçiş zıplamaz.
    Karakter uzayı: +z öne (masaya) bakar, y yukarı, +x karakterin soluna düşer. */
-import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, Vector4, MeshStandardMaterial, MeshLambertMaterial, SphereGeometry, Mesh, Group, MathUtils, TextureLoader, SRGBColorSpace, RepeatWrapping } from "/yunusemredemir051-create/kampuscep/onizleme-111/oyunlar/uc/three.js?v=22247";
+import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, Vector4, MeshStandardMaterial, MeshLambertMaterial, SphereGeometry, Mesh, Group, MathUtils, TextureLoader, SRGBColorSpace, RepeatWrapping } from "/yunusemredemir051-create/kampuscep/onizleme-111/oyunlar/uc/three.js?v=22350";
 const V = (x, y, z) => new Vector3(x, y, z), Q = () => new Quaternion(), k = MathUtils.clamp, YUK = V(0, 1, 0);
 const yukle = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), PARMAK = ["Thumb", "Index", "Middle", "Ring", "Pinky"];
 /* Pürüzlülük köşe renginin saydamlık kanalındadır (kürk .80, tüy .72, kumaş .88): tek malzeme, tek çizim. Kürkte kenar parlaması, patlayınca kurum. */
@@ -70,7 +70,7 @@ const BICIM = { _: {}, a: { ag: .95, yay: .12 }, e: { ag: .58, yay: .60 }, i: { 
 export const EL = { kenar: [.42, -.06, -.06, -.04, 0], rahat: [.25, .28, .34, .40, .46], masa: [.05, .10, .12, .16, .20], kiskac: [.45, .34, .30, .46, .60], iki: [.75, .02, .04, 1, 1], yelpaze: [.30, .05, .04, .05, .08], kart: [.55, .50, .62, .70, .78], cene: [.30, .30, .80, .95, 1], kulak: [.06, .05, .05, .06, .10], tut: [.62, .52, .72, .88, .98], yumruk: [.75, 1, 1, 1, 1], isaret: [.7, .02, .95, 1, 1], acik: [-.1, -.05, -.05, -.02, 0], bomba: [.10, .32, .34, .36, .42], pense: [.55, .66, .70, .74, .80], pense2: [.70, .82, .88, .92, .96] };
 
 export async function karakterYukle(ad, taban) { const [g, m] = await Promise.all([yukle.loadAsync(taban + ad + ".glb?v=" + (DOKULU[ad] ? 3 : 1)), DOKULU[ad] ? dokuluMalzeme(ad, taban) : null]); return new Karakter(ad, g.scene, m); }
-export async function hafifYukle(ad, taban, ton) { const [g, m] = await Promise.all([yukle.loadAsync(taban + "arka/" + ad + ".glb?v=12247"), hafifMalzeme(ad, taban + "arka/", ton)]); return new Karakter(ad, g.scene, m); }
+export async function hafifYukle(ad, taban, ton) { const [g, m] = await Promise.all([yukle.loadAsync(taban + "arka/" + ad + ".glb?v=12350"), hafifMalzeme(ad, taban + "arka/", ton)]); return new Karakter(ad, g.scene, m); }
 /* yalnızca kendisinin olan biçim, iskelet ve dokuları ekran kartının belleğinden çıkarır; ortak malzemelere dokunmaz */
 export function bellektenSil(kok) { const D = new Set(); kok.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.skeleton) { o.skeleton.dispose(); for (const m of [].concat(o.material || [])) for (const n of ["map", "emissiveMap", "roughnessMap", "bumpMap"]) if (m[n]) D.add(m[n]); } }); D.forEach(x => x.dispose()); }
 const BASU = [["Thumb3", "Thumb2", .010], ["Index3", "Index2", .009], ["Middle3", "Middle2", .009], ["Ring3", "Ring2", .009], ["Pinky3", "Pinky2", .008], ["Index2", "", .012], ["Middle2", "", .012], ["Pinky2", "", .011], ["Index1", "", .018], ["Middle1", "", .020], ["Pinky1", "", .017], ["Thumb2", "", .013]];
@@ -141,7 +141,7 @@ export class Karakter {
   yonelt(ad, d0, d1, bur) { const q = Q().setFromUnitVectors(d0, d1).multiply(this.d[ad].q); if (bur) q.premultiply(Q().setFromAxisAngle(d1, bur)); this.kur(ad, q); }
   elGit(s, p, o = {}) { const e = s === "L" ? this.L : this.R; e.z = this.t; e.din = !!o.din; e.yat = !!o.yat; e.p.hedef(p, o.s); if (o.f) e.f.hedef(o.f, o.s && o.s * .8); if (o.n) e.n.hedef(o.n, o.s && o.s * .8); if (o.k) (Array.isArray(o.k) ? o.k : EL[o.k]).forEach((x, i) => { e.k[i].h = x; }); if (o.dir != null) e.dir.h = o.dir; }
   /* iş yarıda kesilse de el havada kalmaz: bir süredir komut almayan ve dinlenmeyen el masaya, doğal duruşuna döner */
-  bekci() { if (!this.canli || this.ayakta) return; if (this.mesgul && this.t - Math.max(this.L.z, this.R.z) > 6) this.mesgul = false; if (this.mesgul) return; for (const [s, E] of [["L", this.L], ["R", this.R]]) if (!E.din && this.t - E.z > 1.5) { this.dinlen(s); this.y.omuz.h = 0; if (Math.abs(this.y.egil.h) > .16) this.y.egil.h = .05; } }
+  bekci() { if (!this.canli || this.ayakta) return; if (this.mesgul && this.t - Math.max(this.L.z, this.R.z) > 6) this.mesgul = false; if (this.mesgul || this.t < (this.korun || 0)) return; for (const [s, E] of [["L", this.L], ["R", this.R]]) if (!E.din && this.t - E.z > 1.5) { this.dinlen(s); this.y.omuz.h = 0; if (Math.abs(this.y.egil.h) > .16) this.y.egil.h = .05; } }
   dinlen(s) {                                                   // eller masada, hafifçe değişen duruş
     if (s !== "R") this.elGit("L", V(.17 + Math.random() * .05, .772, .40 + Math.random() * .04), { f: V(-.55, -.02, .9), n: V(0, -1, .05), k: "masa", dir: .35, s: .2, din: 1, yat: 1 }); if (s !== "L") this.elGit("R", this.ben ? V(-.31, .775, .60) : V(-.10 - Math.random() * .05, .772, .40 + Math.random() * .04), { f: V(.55, -.02, .9), n: V(0, -1, .05), k: "masa", dir: .35, s: .2, din: 1, yat: 1 });
   }
