@@ -9,9 +9,9 @@ function topakMal() {
     s.vertexShader = "varying vec2 vU; varying float vYk;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvU = uv;").replace("#include <project_vertex>", "#include <project_vertex>\nvYk = -mvPosition.z;");
     s.fragmentShader = "varying vec2 vU; varying float vYk;\n" + GUR + s.fragmentShader.replace("#include <color_fragment>", `float u = vColor.r, sd = vColor.g * 91.7, tur = vColor.b; vec2 q = vU * 2.0 - 1.0; float r = length(q); float n = eb(q * 1.7 + sd + vec2(0.0, -u * 1.6)); float n2 = eb(q * 3.4 - sd + u);
       float yog = smoothstep(1.0, 0.30, r + (0.55 - n) * 1.25) ; float isi = clamp((1.0 - u * 1.35) * 1.25 - r * 0.55 + (n2 - 0.5) * 1.1, 0.0, 1.0) * (1.0 - tur);
-      vec3 al = mix(vec3(0.55, 0.05, 0.01), vec3(1.0, 0.34, 0.04), smoothstep(0.05, 0.40, isi)); al = mix(al, vec3(1.0, 0.86, 0.46), smoothstep(0.42, 0.85, isi)); float gl = smoothstep(0.02, 0.45, isi);
+      vec3 al = mix(vec3(0.55, 0.05, 0.01), vec3(1.0, 0.34, 0.04), smoothstep(0.05, 0.40, isi)); al = mix(al, vec3(1.0, 0.70, 0.26), smoothstep(0.42, 0.85, isi)); float gl = smoothstep(0.02, 0.45, isi);
       vec3 dm = mix(vec3(0.012, 0.010, 0.010), vec3(0.16, 0.13, 0.115), n2 * (0.45 + 0.55 * (vU.y))) * (1.0 + tur * 0.9); float sn = 1.0 - smoothstep(0.55, 1.0, u); float a = yog * sn * mix(0.95, 0.62, tur);
-      vec3 renk = dm * a * (1.0 - gl) + al * gl * yog * (0.40 + 0.42 * smoothstep(0.45, 1.0, isi)) * sn;`).replace("#include <opaque_fragment>", "float yk = smoothstep(0.35, 1.05, vYk); gl_FragColor = vec4(min(renk, vec3(1.15)), a) * yk;").replace("#include <premultiplied_alpha_fragment>", "");
+      vec3 renk = dm * a * (1.0 - gl) + al * gl * yog * (0.40 + 0.42 * smoothstep(0.45, 1.0, isi)) * sn;`).replace("#include <opaque_fragment>", "float yk = smoothstep(0.35, 1.05, vYk); gl_FragColor = vec4(min(renk, vec3(0.95)), a) * yk;").replace("#include <premultiplied_alpha_fragment>", "");
   }; return m;
 }
 /* düzensiz köşeli kıymık: her örnek ölçüyle değişir */
