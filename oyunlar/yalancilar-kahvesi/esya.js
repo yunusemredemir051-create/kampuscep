@@ -13,6 +13,7 @@ function kalipla() {
   K.kabuk = new T.SphereGeometry(.020, 10, 6, 0, 2.2, .3, 1.1); K.kabukM = M("#f0dcc2", .55, { side: T.DoubleSide }); return K;
 }
 export function esyaResmi(s, e) { return kalipla()[e].clone(); }
+export function kabukOrnek() { const K = kalipla(); return new T.Mesh(K.kabuk, K.kabukM); }
 /* s sahne · kim atan koltuk · kime hedef koltuk · sd ortak rastgele sayı (herkeste aynı iz) */
 export async function firlat(s, kim, kime, e, sd) {
   const a = s.kis[kim], h = s.kis[kime]; if (!a || !h) return; const K = kalipla(), o = K[e].clone(), kr = a.kr, hk = h.kr, ben = !a.y, hb = !h.y, u = (sd % 997) / 997, sp = V(ra(-.02, .02), -.02, 0), hedef = () => hb ? s.c.localToWorld(V(sp.x, sp.y, -.16)) : hk.basYeri().add(V(0, hk.gy + (e === "yumurta" ? .075 : e === "gul" ? .05 : 0), 0)).add(V(e === "gul" ? .05 : 0, 0, hk.goz.z - hk.d.Head.p.z + (e === "yumurta" ? .0 : .03)).applyQuaternion(hk.b.Head.getWorldQuaternion(new T.Quaternion()).multiply(hk.d.Head.q.clone().invert()))); s.s.add(o);

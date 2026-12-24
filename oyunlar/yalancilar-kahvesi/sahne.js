@@ -2,7 +2,7 @@
    Mekânın ışığı önceden hesaplanıp kaplamaya işlenmiştir; telefonda yalnızca karakterler, kartlar ve bombalar ışıklandırılır. */
 import * as T from "/oyunlar/uc/three.js?v=2";
 import { karakterYukle, kurkAyar } from "/oyunlar/yalancilar-kahvesi/karakter.js?v=5";
-import { firlat, iz } from "/oyunlar/yalancilar-kahvesi/esya.js?v=2";
+import { firlat, iz, esyaResmi, kabukOrnek } from "/oyunlar/yalancilar-kahvesi/esya.js?v=2";
 import { Patlama } from "/oyunlar/yalancilar-kahvesi/etki.js?v=2";
 import { Mekan, mekanMal } from "/oyunlar/yalancilar-kahvesi/mekan.js?v=1";
 import { MasaYuzu, cayBardagi, cayDalga, cayAdim } from "/oyunlar/yalancilar-kahvesi/masa.js?v=1";
@@ -92,10 +92,10 @@ export class Sahne {
   }
   /* Maçtan önce ısınma: patlama, duman, konfeti, masa hasarı ve bütün malzemeler bir kez gerçekten çizilir; doku, gölgelendirici ve geometri o an yüklenir. Oyun içinde ilk kullanımda takılma kalmaz. */
   async isin() {
-    const g = [], a = o => { if (!o.visible) { o.visible = true; g.push(o); } }, sy = []; if (!this._isindi) { this.masa.yak(V(.4, 0, 0), 0); }
+    const g = [], a = o => { if (!o.visible) { o.visible = true; g.push(o); } }, sy = []; if (!this._isindi) { this.masa.yak(V(.4, 0, 0), 0); const G = this.isg = new T.Group(); this.masa.parca.forEach(o => G.add(new T.Mesh(o.geometry.clone(), o.material.clone()))); for (const e of ["domates", "yumurta", "gul"]) G.add(esyaResmi(this, e)); G.add(kabukOrnek()); G.scale.setScalar(.001); G.position.set(0, .9, 0); this.s.add(G); }
     this.s.traverse(o => { if (o.isInstancedMesh && !o.count) { sy.push(o); o.count = 1; const m = new T.Matrix4().makeScale(.0001, .0001, .0001).setPosition(0, .9, 0); o.setMatrixAt(0, m); o.instanceMatrix.needsUpdate = true; } }); this.s.traverse(a);
     try { if (this.R.compileAsync) await Promise.race([this.R.compileAsync(this.s, this.c), bekle(9000)]); else this.R.compile(this.s, this.c); } catch (e) { }
-    const T_ = new Set(); this.s.traverse(o => { for (const m of [].concat(o.material || [])) for (const k of ["map", "emissiveMap", "roughnessMap", "bumpMap"]) if (m[k] && m[k].image) T_.add(m[k]); }); for (const x of T_) try { this.R.initTexture(x); } catch (e) { } const c = this.c, p = c.position.clone(), q = c.quaternion.clone(), f = c.fov; c.fov = 140; c.position.set(0, 1.6, 2.6); c.lookAt(0, 1, -1); c.updateProjectionMatrix(); try { this.R.render(this.s, c); } catch (e) { } c.position.copy(p); c.quaternion.copy(q); c.fov = f; c.updateProjectionMatrix(); g.forEach(o => { o.visible = false; }); sy.forEach(o => { o.count = 0; }); if (!this._isindi) { this._isindi = 1; this.masa.temizle(); }
+    const T_ = new Set(); this.s.traverse(o => { for (const m of [].concat(o.material || [])) for (const k of ["map", "emissiveMap", "roughnessMap", "bumpMap"]) if (m[k] && m[k].image) T_.add(m[k]); }); for (const x of T_) try { this.R.initTexture(x); } catch (e) { } const c = this.c, p = c.position.clone(), q = c.quaternion.clone(), f = c.fov; c.fov = 140; c.position.set(0, 1.6, 2.6); c.lookAt(0, 1, -1); c.updateProjectionMatrix(); try { this.R.render(this.s, c); } catch (e) { } c.position.copy(p); c.quaternion.copy(q); c.fov = f; c.updateProjectionMatrix(); g.forEach(o => { o.visible = false; }); if (this.isg) this.isg.visible = false; sy.forEach(o => { o.count = 0; }); if (!this._isindi) { this._isindi = 1; this.masa.temizle(); }
   }
   /* bu maçta olmayan karakterlerin modeli ve dokuları bellekten çıkarılır */
   bosalt(kalan) { for (const a in this.kar) if (!kalan.includes(a) && this.kar[a].kok) { const k = this.kar[a]; delete this.kar[a]; this.s.remove(k.kok); const T_ = new Set(); k.kok.traverse(o => { if (o.geometry) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { for (const n of ["map", "roughnessMap", "bumpMap"]) if (m[n]) T_.add(m[n]); m.dispose(); } if (o.skeleton) o.skeleton.dispose(); }); if (k.mal.userData.u.maske) T_.add(k.mal.userData.u.maske); T_.forEach(x => x.dispose()); } }
