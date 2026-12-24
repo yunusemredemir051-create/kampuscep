@@ -1,7 +1,7 @@
 /* Yalancılar Kahvesi: yaşayan mekân. Işığı kaplamaya işlenmiş salon (tasarim/3b/oyun/mekan5.py), sallanan lambalar, soba yalımı, camların ardında ağır ağır yağan kar, tabela, menü tahtası, fotoğraflar,
    duvar saati, tüplü televizyon, oyun otomatları ve yumuşak yanıp sönen ışıklar. Hazır görüntü yoktur; duvardaki siyah beyaz fotoğraflar oyunun kendi karakterlerinden üretilir. */
-import * as T from "/oyunlar/uc/three.js?v=2";
-import { Kedi } from "/oyunlar/yalancilar-kahvesi/kedi.js?v=1";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-111/oyunlar/uc/three.js?v=22247";
+import { Kedi } from "/yunusemredemir051-create/kampuscep/onizleme-111/oyunlar/yalancilar-kahvesi/kedi.js?v=12247";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), PI = Math.PI;
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color();
 /* mekan5.py ile aynı yerler: x, z, yarıçap · pencere: x, z, dönüş, en, alt, boy */
@@ -78,7 +78,7 @@ export class Mekan {
   fotolar() {
     const AT = 4, B = 640, c = tuval(AT * B, AT * B), x = c.getContext("2d"), P = [], U = [], I = [], yer = { sag: [d => V(4.4 - .062, 0, -d), -PI / 2], on: [d => V(d, 0, 3.1 - .062), PI], sol: [d => V(-4.4 + .062, 0, d), PI / 2] }; const cizim = {}; this.foto = c;
     FOTO.forEach(([d, u, y, w, h, ad], n) => { const [f, a] = yer[d], o = f(u), sx = Math.cos(a), sz = -Math.sin(a), k = B / Math.max(w, h), pw = w * k, ph = h * k, X = (n % AT) * B, Y = Math.floor(n / AT) * B; cizim[n] = [ad, X, Y, pw, ph]; const s = P.length / 3; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(o.x + sx * w / 2 * i, y + h / 2 * j, o.z + sz * w / 2 * i); U.push((X + (i + 1) / 2 * pw) / (AT * B), 1 - (Y + (1 - j) / 2 * ph) / (AT * B)); } I.push(s, s + 1, s + 2, s, s + 2, s + 3); });
-    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2)); g.setIndex(I); const m = this.yazili(c, .78, { side: T.DoubleSide }); this.s.add(new T.Mesh(g, m)); const R = {}; const ciz = () => { for (const n in cizim) { const [ad, X, Y, w, h] = cizim[n]; x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); (CIZ[ad] || CIZ.portre)(x, w, h, R, ad); x.restore(); } m.map.needsUpdate = true; }; ciz(); this.fotoHazir = Promise.all(["aslan", "kedi", "tilki", "ayi", "kurt", "panda"].map(async k => { try { const i = new Image(); i.src = "/oyunlar/yalancilar-kahvesi/m/" + k + ".webp?v=2"; await i.decode(); R[k] = i; } catch (e) { } })).then(ciz);
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2)); g.setIndex(I); const m = this.yazili(c, .78, { side: T.DoubleSide }); this.s.add(new T.Mesh(g, m)); const R = {}; const ciz = () => { for (const n in cizim) { const [ad, X, Y, w, h] = cizim[n]; x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); (CIZ[ad] || CIZ.portre)(x, w, h, R, ad); x.restore(); } m.map.needsUpdate = true; }; ciz(); this.fotoHazir = Promise.all(["aslan", "kedi", "tilki", "ayi", "kurt", "panda"].map(async k => { try { const i = new Image(); i.src = "/yunusemredemir051-create/kampuscep/onizleme-111/oyunlar/yalancilar-kahvesi/m/" + k + ".webp?v=22247"; await i.decode(); R[k] = i; } catch (e) { } })).then(ciz);
   }
   /* duvar saati gerçek saati (Türkiye) gösterir, sarkacı saniyede bir vurur */
   saat() {
