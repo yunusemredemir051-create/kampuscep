@@ -6,7 +6,7 @@
   "use strict";
   var DESTE = "GGGGGGAAAAAAYYYYYYJJ".split(""), SURE = 30, KABLO = 3;
   /* olaylardan sonra animasyonlar bitsin diye beklenen süre (ms) */
-  var BEKLE = { basla: 2600, dagit: 6200, at: 2500, itiraz: 2300, ac: 5700, kesti: 7200, patladi: 9900, son: 4000, soz: 3700 };   // son: son kablo sahnesi · soz: karşılıklı atışma olacaksa eklenen süre
+  var BEKLE = { basla: 2200, dagit: 3000, at: 920, kart: 125, itiraz: 1450, ac: 2250, acKart: 200, kesti: 2700, patladi: 7600, son: 3900 };   // kart, acKart: her ek kart için eklenen süre · son: son kablo sahnesi. Konuşma ve jestler beklenmez; oyun sürerken oynar
   /* botun huyu. kusku: şüphe eşiğine ek (küçük: daha kuşkucu) · durust: elinde doğru kart varken doğru oynama yüzdesi · cok: birden fazla kart atma isteği (yüzde) */
   var KISI = { aslan: { kusku: .02, durust: 60, cok: 58 }, kedi: { kusku: .01, durust: 66, cok: 40 }, tilki: { kusku: -.03, durust: 48, cok: 50 }, ayi: { kusku: .08, durust: 82, cok: 24 }, kurt: { kusku: -.10, durust: 70, cok: 34 }, panda: { kusku: .05, durust: 74, cok: 44 } };
   function rnd(n) { if (G.crypto && G.crypto.getRandomValues) { var a = new Uint32Array(1), s = Math.floor(4294967296 / n) * n; do G.crypto.getRandomValues(a); while (a[0] >= s); return a[0] % n; } return Math.floor(Math.random() * n); }
@@ -15,15 +15,15 @@
   /* o: { koltuk: [{ ad, kar, bot }×4], gonder(koltuk, olay), sonra(ms, fn), bitti(sira) } */
   function Oyun(o) {
     var T = this; T.o = o; T.k = o.koltuk.map(function (x) { return { ad: x.ad, kar: x.kar, bot: !!x.bot, el: [], kablo: [0, 0, 0], patlar: rnd(KABLO), var: true }; });
-    T.sirali = []; T.son = null; T.masa = null; T.evre = "bekle"; T.no = 0; T.ilk = rnd(T.k.length); T.iptal = false; T.gec = 0; T.atilan = [];
+    T.sirali = []; T.son = null; T.masa = null; T.evre = "bekle"; T.no = 0; T.ilk = rnd(T.k.length); T.iptal = false; T.gec = 0; T.atilan = []; T.yon = o.yon >= 0 ? o.yon : rnd(4);   // yon: masanın salondaki duruşu; koltuk numarasıyla birlikte kimin hangi manzaraya baktığını belirler
   }
   var P = Oyun.prototype;
   P.herkese = function (e) { e.r = rnd(1e6); for (var i = 0; i < this.k.length; i++) this.o.gonder(i, e); };
   P.bekle = function (ms, f) { var T = this, n = ++T.gec; T.o.sonra(ms, function () { if (!T.iptal && n === T.gec) f.call(T); }); };
   P.kisiler = function () { return this.k.map(function (x) { return { ad: x.ad, kar: x.kar, bot: x.bot, kablo: x.kablo, var: x.var, adet: x.el.length }; }); };
-  P.basla = function () { this.herkese({ t: "basla", kisi: this.kisiler() }); this.bekle(BEKLE.basla, this.dagit); };
+  P.basla = function () { this.herkese({ t: "basla", yon: this.yon, kisi: this.kisiler() }); this.bekle(BEKLE.basla, this.dagit); };
   /* yeniden bağlanan oyuncuya masanın o anki hâli */
-  P.durum = function (i) { return { t: "durum", kisi: this.kisiler(), masa: this.masa, el: this.k[i].el, evre: this.evre, kim: this.kim, son: this.son && { kim: this.son.kim, adet: this.son.kart.length }, zorunlu: this.zorunlu(), sn: this.bitis ? Math.max(1, Math.round((this.bitis - Date.now()) / 1000)) : 0 }; };
+  P.durum = function (i) { return { t: "durum", yon: this.yon, kisi: this.kisiler(), masa: this.masa, el: this.k[i].el, evre: this.evre, kim: this.kim, son: this.son && { kim: this.son.kim, adet: this.son.kart.length }, zorunlu: this.zorunlu(), sn: this.bitis ? Math.max(1, Math.round((this.bitis - Date.now()) / 1000)) : 0 }; };
   P.sonraki = function (i, kartli) { for (var n = 1; n <= this.k.length; n++) { var j = (i + n) % this.k.length; if (this.k[j].var && (!kartli || this.k[j].el.length)) return j; } return i; };
   P.dagit = function () {
     var d = karistir(DESTE), T = this; T.no++; T.masa = "GAY"[rnd(3)]; T.son = null; T.atilan = []; T.evre = "dagit"; T.bitis = 0; T.k.forEach(function (x) { x.el = x.var ? d.splice(0, 5) : []; x.att = []; });
@@ -41,26 +41,26 @@
   P.at = function (i, idx) {                                    // idx: eldeki kart sıra numaraları
     var T = this, k = T.k[i]; if (T.evre !== "oyna" || T.kim !== i || T.zorunlu() || !Array.isArray(idx) || idx.length < 1 || idx.length > 3) return false;
     idx = idx.filter(function (x, n) { return typeof x === "number" && x >= 0 && x < k.el.length && Math.floor(x) === x && idx.indexOf(x) === n; }); if (!idx.length) return false;
-    var kart = idx.map(function (x) { return k.el[x]; }), uz = kart.length < k.el.length && rnd(100) < (kart.length === 3 ? 80 : 55); k.att = k.att.concat(kart); T.atilan.push({ kim: i, adet: kart.length }); k.el = k.el.filter(function (_, n) { return idx.indexOf(n) < 0; }); T.son = { kim: i, kart: kart }; T.evre = "at"; T.bitis = 0;
+    var kart = idx.map(function (x) { return k.el[x]; }), uz = rnd(100) < (kart.length === 3 ? 85 : 62); k.att = k.att.concat(kart); T.atilan.push({ kim: i, adet: kart.length }); k.el = k.el.filter(function (_, n) { return idx.indexOf(n) < 0; }); T.son = { kim: i, kart: kart }; T.evre = "at"; T.bitis = 0;
     var rs = rnd(1e6); T.k.forEach(function (x, j) { T.o.gonder(j, { t: "at", r: rs, uz: uz, kim: i, adet: kart.length, kalan: k.el.length, zorunlu: T.zorunlu(), masa: T.masa, idx: j === i ? idx : undefined, el: j === i ? k.el : undefined }); });
-    T.bekle(BEKLE.at + kart.length * 120 + (!k.el.length ? 1900 : uz && !T.zorunlu() ? BEKLE.soz : 0), function () { if (T.zorunlu()) T.otoItiraz(); else T.sirayaGec(T.sonraki(i, true)); }); return true;
+    T.bekle(BEKLE.at + (kart.length - 1) * BEKLE.kart, function () { if (T.zorunlu()) T.otoItiraz(); else T.sirayaGec(T.sonraki(i, true)); }); return true;
   };
   P.itiraz = function (i, oto) {
     var T = this; if (!T.son || !(oto ? T.evre === "at" : T.evre === "oyna" && T.kim === i)) return false; T.evre = "ac"; T.bitis = 0; var s = T.son, yalan = s.kart.some(function (c) { return c !== T.masa && c !== "J"; }), ceza = yalan ? s.kim : i;
     T.herkese({ t: "itiraz", kim: i, kime: s.kim, oto: !!oto });
-    T.bekle(BEKLE.itiraz, function () { T.herkese({ t: "ac", kim: s.kim, eden: i, kart: s.kart, masa: T.masa, yalan: yalan, ceza: ceza }); T.bekle(BEKLE.ac + s.kart.length * 620, function () { T.cezaya(ceza); }); }); return true;
+    T.bekle(BEKLE.itiraz, function () { T.herkese({ t: "ac", kim: s.kim, eden: i, kart: s.kart, masa: T.masa, yalan: yalan, ceza: ceza }); T.bekle(BEKLE.ac + (s.kart.length - 1) * BEKLE.acKart, function () { T.cezaya(ceza); }); }); return true;
   };
   P.acikKablo = function (i) { var b = []; this.k[i].kablo.forEach(function (x, n) { if (!x) b.push(n); }); return b; };
   /* Son kabloda seçim yoktur, kesin patlar: kısa veda sahnesinden sonra kendiliğinden kesilir. Botun keseceği kablo baştan belli olur (niyet) ki sözü yaptığı işle tutsun; patlatan kablo yine söylenmez. */
   P.cezaya = function (i) {
     var T = this, b = T.acikKablo(i), son = b.length === 1, sn = son ? 4 : 15; T.kim = i; T.niyet = b[rnd(b.length)]; T.evre = son ? "son" : "sec"; T.bitis = Date.now() + sn * 1000;
     T.herkese({ t: "sec", kim: i, sn: sn, son: son, kablo: T.k[i].kablo, niyet: T.k[i].bot || son ? T.niyet : undefined });
-    if (son) T.bekle(BEKLE.son, function () { T.kes(i, T.niyet, true); }); else T.bekle(T.k[i].bot ? 6200 + rnd(1800) : 15600, function () { T.kes(i, T.niyet); });
+    if (son) T.bekle(BEKLE.son, function () { T.kes(i, T.niyet, true); }); else T.bekle(T.k[i].bot ? 2500 + rnd(1300) : 15600, function () { T.kes(i, T.niyet); });
   };
   P.kes = function (i, n, sonu) {
     var T = this, k = T.k[i]; if (T.evre !== (sonu === true ? "son" : "sec") || T.kim !== i || !(n >= 0 && n < KABLO) || Math.floor(n) !== n || k.kablo[n]) return false; k.kablo[n] = 1; T.evre = "kes"; T.bitis = 0; var patladi = n === k.patlar, uz = !patladi && rnd(100) < 65; if (patladi) k.var = false;
     T.herkese({ t: "kesti", kim: i, kablo: n, patladi: patladi, son: sonu === true, uz: uz }); if (patladi) T.sirali.unshift(i); T.ilk = patladi ? T.sonraki(i) : i;
-    T.bekle((patladi ? BEKLE.patladi : BEKLE.kesti) + (uz ? BEKLE.soz : 0), function () { var v = []; T.k.forEach(function (x, j) { if (x.var) v.push(j); }); if (v.length > 1) return T.dagit(); T.sirali.unshift(v[0]); T.evre = "bitti"; T.herkese({ t: "bitti", kazanan: v[0], sira: T.sirali.slice() }); if (T.o.bitti) T.o.bitti(T.sirali.slice()); }); return true;
+    T.bekle(patladi ? BEKLE.patladi : BEKLE.kesti, function () { var v = []; T.k.forEach(function (x, j) { if (x.var) v.push(j); }); if (v.length > 1) return T.dagit(); T.sirali.unshift(v[0]); T.evre = "bitti"; T.herkese({ t: "bitti", kazanan: v[0], sira: T.sirali.slice() }); if (T.o.bitti) T.o.bitti(T.sirali.slice()); }); return true;
   };
   P.hamle = function (i, m) { if (!m || !this.k[i]) return false; return m.t === "at" ? this.at(i, m.k) : m.t === "itiraz" ? this.itiraz(i, false) : m.t === "kes" ? this.kes(i, m.n) : false; };
   /* bağlantısı kopanın yerine bot oynar; dönünce koltuk geri verilir */
@@ -76,7 +76,7 @@
     var T = this, k = T.k[i]; return { kar: k.kar, masa: T.masa, el: k.el.slice(), att: k.att.slice(), can: KABLO - k.kablo.reduce(function (t, x) { return t + x; }, 0), son: T.son && { kim: T.son.kim, adet: T.son.kart.length }, atilan: T.atilan.map(function (x) { return { kim: x.kim, adet: x.adet }; }), ben: i,
       kisi: T.k.map(function (x) { return { var: x.var, adet: x.el.length, can: KABLO - x.kablo.reduce(function (t, y) { return t + y; }, 0) }; }) };
   };
-  P.botDusun = function (i) { var T = this, k = botKarar(T.botGozu(i)); T.bekle(1500 + rnd(1900) + Math.round(k.zor * 1600) + (k.zor > .8 ? rnd(900) : 0), function () { if (k.itiraz && T.itiraz(i, false)) return; T.at(i, k.at.length ? k.at : [0]); }); };
+  P.botDusun = function (i) { var T = this, k = botKarar(T.botGozu(i)); T.bekle(k.zor < .45 ? 1000 + rnd(950) : 1500 + rnd(500) + Math.round((k.zor - .45) * 2600), function () { if (k.itiraz && T.itiraz(i, false)) return; T.at(i, k.at.length ? k.at : [0]); }); };
   function kombi(n, k) { var s = 1; if (k < 0 || k > n) return 0; for (var i = 1; i <= k; i++) s = s * (n - k + i) / i; return s; }
   /* U görülmemiş kartın D tanesi doğruyken 5 kartlık elde en az a doğru bulunma olasılığı */
   function eldeVar(U, D, a) { var t = 0, i; if (a > 5) return 0; for (i = a; i <= 5; i++) t += kombi(D, i) * kombi(U - D, 5 - i); return t / kombi(U, 5); }

@@ -4,6 +4,7 @@
      atti son kartı hedef attı · yalan hedefin yalanı ortaya çıktı · yanlis hedef boşuna şüphelendi · dogru konuşan doğru söylediği hâlde suçlandı · ceza hedef ceza aldı · kurtul hedefin kablosu boş çıktı
      agir hedef uzun süredir düşünüyor · suphe konuşandan şüphelenildi · kizgin ortada kızacak bir neden var · gulunc gülünecek bir şey oldu · patladi bomba patladı
      cok2 / cok3 en az iki / üç kart atıldı · G A Y turun kartı · domates atılan eşya · erkek hedef erkek · yine hedef en az ikinci kez yanıldı · hedef=<karakter> · asla hiç söylenmez
+     (cevaplar burada seçilmez: her lafın cevabı DIYALOG listesinde kendisine bağlıdır)
      kesmez=12 bu kabloların hepsi duruyor ve hiçbiri kesilmeyecek · keser=12 hepsi duruyor ve biri kesilecek (0 sarı, 1 mavi, 2 yeşil) */
 export const KADIN = { kedi: 1 };
 const KARTD = { G: "gunes", A: "ay", Y: "yildiz" };
@@ -16,9 +17,9 @@ export function tutar(sart, c) {
   }; return sart.split(" ").every(p => p.split("/").some(bir));
 }
 export class Sohbet {
-  constructor(SOZLER, SART) { this.S = SOZLER; this.SART = SART; this.sifir([]); }
+  constructor(SOZLER, SART, DIYALOG = []) { this.S = SOZLER; this.SART = SART; this.D = DIYALOG.map(([an, ak, ad, no, bk, bd, bn]) => ({ an: an.split(" "), ak, ad, a: no, bk, bd, b: bn })); this.sifir([]); }
   /* kisi: [{kar, var, bot}] · ben: bota karşı oyunda oyuncunun koltuğu; onun karakteri yalnızca kendi başına gelene tepki verir, durup dururken laf atmaz */
-  sifir(kisi, ben = -1) { this.k = kisi; this.ben = ben; this.dedi = {}; this.kac = kisi.map(() => 0); this.yanlisN = kisi.map(() => 0); this.son = null; this.sonKonusan = -1; this.dN = {}; this.lafZ = 0; }
+  sifir(kisi, ben = -1) { this.k = kisi; this.ben = ben; this.dedi = {}; this.kac = kisi.map(() => 0); this.yanlisN = kisi.map(() => 0); this.son = null; this.sonKonusan = -1; }
   z(r, n) { return ((((r + 1) * 7919 + n * 104729) % 1000003) / 1000003 * 9973) % 1; }                      // olayın ortak sayısından her cihazda aynı çıkan sayı (0…1)
   /* d durumundan şartı tutan ve bu maçta söylenmemiş bir söz; yoksa -1. isaretle: söylenmiş sayılır */
   sec(i, d, c, r, isaretle = true) {
@@ -26,51 +27,53 @@ export class Sohbet {
     if (!u.length) return -1; const n = u[Math.floor(this.z(r, 31 + d.length) * u.length) % u.length]; if (isaretle) this.isaret(i, d, n); return n;
   }
   isaret(i, d, n) { this.dedi[this.k[i].kar + "-" + d + "-" + (n + 1)] = 1; }
+  yeri(kar) { return this.k.findIndex(x => x.kar === kar && x.var); }
   /* konuşabilecek diğerleri: en az konuşan önce, böylece hep aynı kişi öne çıkmaz */
   digerleri(r, ...h) { return this.k.map((_, i) => i).filter(i => i !== this.ben && this.k[i].var && !h.includes(i)).sort((a, b) => (this.kac[a] + (a === this.sonKonusan ? 1.5 : 0) + this.z(r, a + 3) * 1.4) - (this.kac[b] + (b === this.sonKonusan ? 1.5 : 0) + this.z(r, b + 3) * 1.4)); }
   c(hedef, an, ek) { const h = this.k[hedef]; return { an, hedefKar: h && h.kar, yanlisN: this.yanlisN[hedef] || 0, ...ek }; }
-  adim(i, d, c, r, hedef = -1, gec = 180) { if (i < 0 || !this.k[i] || !this.k[i].var) return null; const n = this.sec(i, d, c, r); if (n < 0) return null; if (d !== "say") { this.kac[i]++; this.sonKonusan = i; } return { i, d, n, hedef, gec, soz: this.S[this.k[i].kar][d][n], sart: this.SART[this.k[i].kar + "-" + d + "-" + (n + 1)] || "" }; }
-  /* karşılıklı atışma: biri hedefe d<hedef> der, hedef y<atan> ile altta kalmaz. once: önce bu kişi denenir */
-  atisma(hedef, an, ek, r, once = -1) {
-    const hk = this.k[hedef].kar, l = this.digerleri(r, hedef); if (once >= 0 && l.includes(once)) { l.splice(l.indexOf(once), 1); l.unshift(once); }
-    for (const i of l) { const a = this.adim(i, "d" + hk, this.c(hedef, an, ek), r, hedef); if (!a) continue; const kk = this.k[i].kar, y = this.S[hk]["y" + kk]; if (y) { let n = Math.min(a.n, y.length - 1); if (!this.dedi[hk + "-y" + kk + "-" + (n + 1)]) { this.isaret(hedef, "y" + kk, n); this.kac[hedef]++; this.sonKonusan = hedef; return [a, { i: hedef, d: "y" + kk, n, hedef: i, gec: 160, soz: y[n], sart: "" }]; } } return [a]; } return null;
+  soz(i, d, n, hedef, gec) { this.isaret(i, d, n); if (d !== "say") { this.kac[i]++; this.sonKonusan = i; } const k = this.k[i].kar; return { i, d, n, hedef, gec, soz: this.S[k][d][n], sart: this.SART[k + "-" + d + "-" + (n + 1)] || "" }; }
+  adim(i, d, c, r, hedef = -1, gec = 180) { if (i < 0 || !this.k[i] || !this.k[i].var) return null; const n = this.sec(i, d, c, r); return n < 0 ? null : this.soz(i, d, n, hedef, gec); }
+  /* Karşılıklı diyalog: laf ile cevabı listede birlikte yazılıdır, ikisi de bu anda masada olan ve bu maçta söylemedikleri bir çift seçilir.
+     an: şu an doğru olan durumlar (hepsi tutmalı) · a, b: laf atan ve cevap veren (−1 = kim olursa) · once: laf atmada öne alınan kişi */
+  cift(an, a, b, r, once = -1, gec = 180) {
+    let en = null, ep = 1e9; this.D.forEach((x, n) => {
+      if (!x.an.every(t => an.includes(t))) return; const i = this.yeri(x.ak), j = this.yeri(x.bk); if (i < 0 || j < 0 || a >= 0 && i !== a || b >= 0 && j !== b || a < 0 && i === this.ben || b < 0 && j === this.ben) return;
+      if (this.dedi[x.ak + "-" + x.ad + "-" + (x.a + 1)] || this.dedi[x.bk + "-" + x.bd + "-" + (x.b + 1)]) return;
+      const p = this.z(r, n + 11) * 2 + (a < 0 ? this.kac[i] * .7 + (i === this.sonKonusan ? 1 : 0) : 0) - (i === once ? 1.2 : 0) - x.an.length * .3 - (x.an[0] !== "atti" && x.an[0] !== "esya" ? .8 : 0); if (p < ep) { ep = p; en = { x, i, j }; }
+    }); if (!en) return null; const { x, i, j } = en; return [this.soz(i, x.ad, x.a, j, gec), this.soz(j, x.bd, x.b, i, 150)];
   }
-  /* laf yiyenin karşılığı: kadın karakter bazen "Kes sesini be!" diye çıkışır, erkek küfrünü yutar ya da homurdanır */
-  karsilik(i, r, hedef, c) { const x = this.k[i]; if (!x || !x.var) return null; const l = KADIN[x.kar] ? ["kessesini", "cevap"] : this.z(r, 71) < .55 ? ["yut", "tepki"] : ["cevap", "tepki"]; for (const d of l) { const a = this.adim(i, d, c || this.c(hedef, ["kizgin"]), r, hedef); if (a) return a; } return null; }
-  laf(hedef, an, ek, r, haric = []) { for (const i of this.digerleri(r, hedef, ...haric)) { const a = this.adim(i, "laf", this.c(hedef, an, ek), r, hedef); if (a) return a; } return null; }
-  /* ---- olaylar: her biri bir söz zinciri ya da null döner ---- */
-  at(m) {
-    const { kim, adet, masa, kalan, r } = m, ek = { adet, masa }, no = (adet - 1) * 3 + "GAY".indexOf(masa), say = { i: kim, d: "say", n: no, hedef: -1, gec: 0, soz: this.S[this.k[kim].kar].say[no], sart: "" }, z = this.z(r, 1), an = ["atti"]; this.son = { kim, adet, masa }; const L = [say], ekle = (...l) => { L.push(...l.filter(Boolean)); return L; };
-    if (kalan === 0) { if (z < .72) for (const i of this.digerleri(r, kim)) { const a = this.adim(i, "sonkart", this.c(kim, an, ek), r, kim, 650); if (a) return ekle(a); } return L; }
-    if (m.uz) {
-      if (adet === 3 && z < .7) for (const i of this.digerleri(r, kim)) { const a = this.adim(i, "uc", this.c(kim, an, ek), r, kim, 260); if (a) return ekle(a, this.adim(kim, "uccevap", this.c(i, ["suphe"], ek), r, i, 160)); }
-      const p = this.atisma(kim, an, ek, r); if (p) return ekle(...p); const b = this.digerleri(r, kim)[0];
-      if (adet > 1 && b != null) { const a = this.adim(b, "cokat", this.c(kim, an, ek), r, kim, 260); if (a) return ekle(a, this.adim(kim, "cevap", this.c(b, ["suphe"]), r, b, 160)); }
-      const a = this.laf(kim, an, ek, r); if (a) return ekle(a, this.adim(kim, "cevap", this.c(a.i, ["suphe"]), r, a.i, 160));
-    }
-    if (z < .34) return ekle(this.adim(kim, z < .12 ? KARTD[masa] : z < .24 ? "at" : "blof", this.c(-1, [], ek), r, -1, 220)); if (adet === 3 && z > .8) for (const i of this.digerleri(r, kim)) { const a = this.adim(i, "tepki", { adet, an: [] }, r, kim, 200); if (a) return ekle(a); }
+  /* cevap beklemeyen tek laf. Listede cevabı olan sözler tek başına da söylenebilir; ama soru olanlar cevapsız bırakılmaz */
+  tek(d, hedef, an, ek, r, haric = []) { for (const i of this.digerleri(r, hedef, ...haric)) { const c = this.c(hedef, an, ek), l = this.S[this.k[i].kar][d] || [], k = this.k[i].kar, u = l.map((_, n) => n).filter(n => !this.dedi[k + "-" + d + "-" + (n + 1)] && !/\?$/.test(l[n]) && tutar(this.SART[k + "-" + d + "-" + (n + 1)], c)); if (u.length) return this.soz(i, d, u[Math.floor(this.z(r, 41 + d.length) * u.length) % u.length], hedef, 200); } return null; }
+  /* ---- olaylar: her biri bir söz zinciri ya da null döner. mesgul: masada süren bir konuşma var, yenisi açılmaz ---- */
+  at(m, mesgul) {
+    const { kim, adet, masa, kalan, r } = m, ek = { adet, masa }, no = (adet - 1) * 3 + "GAY".indexOf(masa), say = { i: kim, d: "say", n: no, hedef: -1, gec: 0, soz: this.S[this.k[kim].kar].say[no], sart: "" }, z = this.z(r, 1); this.son = { kim, adet, masa }; const L = [say], ekle = (...l) => { L.push(...l.filter(Boolean)); return L; }; if (mesgul) return L;
+    if (kalan === 0) { if (z < .72) for (const i of this.digerleri(r, kim)) { const a = this.adim(i, "sonkart", this.c(kim, ["atti"], ek), r, kim, 400); if (a) return ekle(a); } return L; }
+    if (m.uz) { const p = this.cift(["atti", masa, ...(adet === 3 ? ["cok3"] : [])], -1, kim, r, -1, 220); if (p) return ekle(...p); if (adet > 1) { const a = this.tek("cokat", kim, ["atti"], ek, r); if (a) return ekle(a); } }
+    if (z < .34) return ekle(this.adim(kim, z < .12 ? KARTD[masa] : z < .24 ? "at" : "blof", this.c(-1, [], ek), r, -1, 200)); if (adet === 3 && z > .8) for (const i of this.digerleri(r, kim)) { const a = this.adim(i, "tepki", { adet, an: [] }, r, kim, 200); if (a) return ekle(a); }
     return L;
   }
-  sira(m) { if (!m.itiraz || !this.son || this.son.kim === m.kim || this.z(m.r, 2) > .30) return null; const a = this.adim(m.kim, "suphe", this.c(this.son.kim, ["atti"], this.son), m.r, this.son.kim, 0); return a && [a]; }
+  sira(m) { if (!m.itiraz || !this.son || this.son.kim === m.kim || m.kim === this.ben || this.z(m.r, 2) > .34) return null; const h = this.son.kim, p = this.k[h].var && this.cift(["atti"], m.kim, h, m.r, -1, 0); if (p) return p; const n = this.sec(m.kim, "suphe", this.c(h, ["atti"], this.son), m.r, false); return n < 0 || /\?$/.test(this.S[this.k[m.kim].kar].suphe[n]) ? null : [this.soz(m.kim, "suphe", n, h, 0)]; }
   /* n: kaçıncı bekleyiş; ilki 10 saniye düşününce */
-  agir(kim, n, r) { if (n === 0 && this.z(r, 5) < .7) { const p = this.atisma(kim, ["agir"], {}, r); if (p) return p; } for (const i of this.digerleri(r + n, kim)) { const a = this.adim(i, "bekle", this.c(kim, ["agir"]), r + n, kim, 0); if (a) return [a]; } return null; }
+  agir(kim, n, r) { if (n === 0) { const p = this.cift(["agir"], -1, kim, r); if (p) return p; } const a = this.tek("bekle", kim, ["agir"], {}, r + n); return a && [a]; }
   ac(m) {
-    const { kim, eden, yalan, r, kart } = m, ek = { adet: kart.length, masa: m.masa }, z = this.z(r, 7), kay = yalan ? kim : eden, haz = yalan ? eden : kim; if (!yalan) this.yanlisN[eden]++; const an = yalan ? ["yalan", "ceza", "gulunc"] : ["yanlis", "ceza", "gulunc"], T = f => { const l = f().filter(Boolean); return l.length ? l : null; };
-    const cift = () => this.atisma(kay, an, ek, r, haz) || [], uclu = () => { const a = this.laf(kay, an, ek, r); return a ? [a, this.karsilik(kay, r, a.i)] : []; };
-    const L = yalan ? [cift, () => [this.adim(kay, "yakalan", this.c(haz, []), r, haz, 0), this.adim(haz, "hakli", this.c(kay, ["yalan"]), r, kay)], uclu] : [cift, () => { const a = this.adim(haz, "iftira", this.c(kay, []), r, kay, 0); return a ? [a, this.adim(kay, "pisman", this.c(haz, []), r, haz)] : []; }, () => { for (const i of this.digerleri(r, kay, haz)) { const a = this.adim(i, "alay", this.c(kay, an), r, kay, 0); if (a) return [a, KADIN[this.k[kay].kar] || z < .5 ? this.karsilik(kay, r, i) : this.adim(kay, "pisman", this.c(i, []), r, i)]; } return []; }, () => { const a = this.adim(haz, "hakli", this.c(kay, ["dogru"]), r, kay, 0); return a ? [a, this.adim(kay, "pisman", this.c(haz, []), r, haz)] : []; }, uclu];
-    const b = z < .62 ? 0 : 1 + Math.floor((z - .62) / .38 * (L.length - 1)); for (let n = 0; n < L.length; n++) { const s = T(L[(b + n) % L.length]); if (s) return s; } return null;
+    const { kim, eden, yalan, r } = m, z = this.z(r, 7); if (!yalan) this.yanlisN[eden]++;
+    const L = yalan ? [() => this.cift(["yalan", "ceza"], -1, kim, r, eden), () => this.cift(["yakalan"], kim, eden, r)] : [() => this.cift(["yanlis", "ceza"], -1, eden, r, kim), () => this.cift(["dogru"], kim, eden, r)]; if (z > .5) L.reverse();
+    L.push(yalan ? () => [this.adim(kim, "yakalan", this.c(eden, []), r, eden, 0)] : () => [this.tek("alay", eden, ["yanlis"], {}, r, [kim]) || this.adim(kim, "hakli", this.c(eden, ["dogru"]), r, eden, 0)]);
+    for (const f of L) { const s = (f() || []).filter(Boolean); if (s.length) return s; } return null;
   }
   /* niyet: botun keseceği kablo (gerçek oyuncu serbest seçer, ona renkli söz söyletilmez) */
   kablo(m) {
-    const { kim, r } = m, z = this.z(r, 11), c = { an: [], kablo: m.kablo, niyet: m.niyet }; if (m.son) { const a = this.adim(kim, "veda", c, r, -1, 0); return a && [a]; }
-    if (m.kablo.some(Boolean) && z < .55) { const a = this.adim(kim, "sinir", c, r, -1, 0); if (a) { const L = [a]; if (z < .38) { const i = this.digerleri(r, kim)[0]; if (i != null) L.push(this.adim(i, "sinirc", c, r, kim, 200) || this.adim(i, "tepki", { an: ["gulunc"] }, r, kim, 200)); } return L.filter(Boolean); } }
+    const { kim, r } = m, c = { an: [], kablo: m.kablo, niyet: m.niyet }; if (m.son) { const a = this.adim(kim, "veda", c, r, -1, 0); return a && [a]; }
+    if (m.kablo.some(Boolean) && this.z(r, 11) < .6) { const p = this.cift(["sinir"], kim, -1, r, -1, 0); if (p) return p; const a = this.adim(kim, "sinir", c, r, -1, 0); if (a) return [a]; }
     const a = this.adim(kim, "kablo", c, r, -1, 0); return a && [a];
   }
-  kurtul(m) { const { kim, r } = m, L = [this.adim(kim, "kurtul", { an: [] }, r, -1, 0)]; if (m.uz) { const p = this.atisma(kim, ["kurtul"], {}, r); if (p) L.push(...p); else { const a = this.laf(kim, ["kurtul"], {}, r); if (a) L.push(a, this.adim(kim, "cevap", this.c(a.i, ["kurtul"]), r, a.i)); } } const s = L.filter(Boolean); return s.length ? s : null; }
-  patladi(m) { const l = this.digerleri(m.r, m.kim), L = []; if (l[0] != null) L.push(this.adim(l[0], this.z(m.r, 13) < .3 ? "tepki" : "korktu", { an: ["patladi"] }, m.r, -1, 0)); if (l[1] != null && this.z(m.r, 14) < .6) L.push(this.adim(l[1], "korktu", { an: ["patladi"] }, m.r + 1, -1, 350)); const s = L.filter(Boolean); return s.length ? s : null; }
+  kurtul(m) { const { kim, r } = m; if (this.z(r, 12) < .45) { const p = this.cift(["kurtuldu"], kim, -1, r, -1, 0); if (p) return p; } const s = [this.adim(kim, "kurtul", { an: [] }, r, -1, 0), ...(m.uz ? this.cift(["kurtul"], -1, kim, r) || [] : [])].filter(Boolean); return s.length ? s : null; }
+  /* patlayanın son sözü: yığıldıktan sonra kısık sesle söyler, sonra maç boyunca susar */
+  sonSoz(m) { const d = this.z(m.r, 23) < .5 ? ["sonsoz", "patla"] : ["patla", "sonsoz"]; for (const x of d) { const n = this.sec(m.kim, x, { an: [] }, m.r); if (n >= 0) return { i: m.kim, d: x, n, soz: this.S[this.k[m.kim].kar][x][n] }; } return null; }
+  patladi(m) { const l = this.digerleri(m.r, m.kim), L = []; if (l[0] != null) L.push(this.adim(l[0], this.z(m.r, 13) < .3 ? "tepki" : "korktu", { an: ["patladi"] }, m.r, -1, 0)); if (l[1] != null && this.z(m.r, 14) < .5) L.push(this.adim(l[1], "korktu", { an: ["patladi"] }, m.r + 1, -1, 350)); const s = L.filter(Boolean); return s.length ? s : null; }
   kazan(m) { const a = this.adim(m.kazanan, "kazan", { an: [] }, m.r, -1, 0), b = this.adim(m.kazanan, "kazan", { an: [] }, m.r + 1, -1, 300), s = [a, b].filter(Boolean); return s.length ? s : null; }
   esya(kim, kime, e, r) {
-    const g = e === "gul", c = this.c(kim, ["kizgin"], { esya: e }), a = this.adim(kime, g ? "gulgel" : KADIN[this.k[kime].kar] && this.z(r, 17) < .3 ? "kessesini" : "esya", c, r, kim, 0) || (g ? null : this.karsilik(kime, r, kim, c)); if (!a) return null; if (g || kim === this.ben || this.z(r, 18) < .5) return [a];
-    const b = this.adim(kim, "laf", this.c(kime, ["kizgin"]), r, kime) || this.adim(kim, "tepki", { an: ["gulunc"] }, r, kime); return b ? [a, b] : [a];
+    const g = e === "gul", p = kim !== this.ben && this.cift(g ? ["gul"] : ["esya", e], kime, kim, r, -1, 0); if (p) return p;
+    const a = this.adim(kime, g ? "gulgel" : KADIN[this.k[kime].kar] && this.z(r, 17) < .4 ? "kessesini" : "esya", this.c(kim, ["kizgin"], { esya: e }), r, kim, 0) || (g ? null : this.adim(kime, "yut", this.c(kim, ["kizgin"]), r, kim, 0)); return a && [a];
   }
 }
