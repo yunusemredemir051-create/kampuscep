@@ -5,6 +5,13 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Pazartesi|Monday|Duşem|الاثنين
+Salı|Tuesday|Sêşem|الثلاثاء
+Çarşamba|Wednesday|Çarşem|الأربعاء
+Perşembe|Thursday|Pêncşem|الخميس
+Cuma|Friday|În|الجمعة
+Cumartesi|Saturday|Şemî|السبت
+Pazar|Sunday|Yekşem|الأحد
 Peynirli omlet|Cheese omelette|Omleta bi penîr|أومليت بالجبن
 Sade omlet|Plain omelette|Omleta sade|أومليت سادة
 Kaşarlı omlet|Omelette with kashar cheese|Omleta bi qaşer|أومليت بجبن القشقوان

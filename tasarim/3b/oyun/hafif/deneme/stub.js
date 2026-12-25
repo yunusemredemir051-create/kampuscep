@@ -1,0 +1,4 @@
+export const varMi=()=>true;
+export function kur({yolla,degisti}){const acik=new Set();let ben=false,v=1;const sim=()=>window.__sim?__sim():-99;const M=window.__M;
+const cal=async()=>{const C=window.__ses||(window.__ses=new AudioContext());const b=await C.decodeAudioData(Uint8Array.from(atob(M.wav),c=>c.charCodeAt(0)).buffer);const s=C.createBufferSource();s.buffer=b;s.connect(C.destination);s.start(0,Math.max(0,sim()-M.mik))};
+return{acik:()=>ben,acikMi:y=>acik.has(y),async ac(){ben=true;return"ok"},kapa(){const x=ben;ben=false;return x},bitir(){const x=ben;ben=false;acik.clear();return x},gel(m){if(m.t==="mik"){m.v?acik.add(m.kim):acik.delete(m.kim);if(m.v&&M.wav)cal();degisti()}},sesDuzey(x){v=x},yenile(){degisti()},seviye(y){if(!acik.has(y))return 0;const t=sim();let e=0;for(const q of M.S){if(q[0]>t)break;if(q[1]===y)e=q[2]}return e},async olcum(){return{}}}}
