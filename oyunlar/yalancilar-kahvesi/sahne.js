@@ -324,7 +324,7 @@ export class Sahne {
   /* söze eşlik eden yüz, el ve kol oyunu. d: sözün durumu · sn: süresi · r: hangi çeşitleme · hedef: kime söylüyor. Yeni bir hareket ya da masadaki iş gelince yarıda bırakılır.
      Yüze giden eller kr.yuzey ile o karakterin kendi yüzünden ölçülür; yüzeye değince karakter.js eli orada durdurur. */
   mimik(i, d, sn = 1.8, r = 0, hedef = -1) {
-    const O_ = this, x = this.kis[i]; if (!x || !x.y || x.p.var === false) return; const kr = x.kr; if (/^d[a-z]/.test(d) && d !== "dogru") d = "laf"; else if (d === "soru") d = "laf"; else if (d === "yanit") d = "cevap"; else if (/^y(aslan|kedi|tilki|ayi|kurt|panda)$/.test(d)) d = "cevap";
+    const O_ = this, x = this.kis[i]; if (!x || !x.y || x.p.var === false) return; const kr = x.kr; if (/^d[a-z]/.test(d) && d !== "dogru") d = "laf"; else if (d === "soru") d = "laf"; else if (d === "yanit") d = "cevap"; else if (/^y(aslan|kedi|tilki|ayi|kurt|panda)$/.test(d)) d = "cevap"; else if (d === "bekle2") d = "bekle"; else if (d === "esyalaf" || d === "cezalaf") d = "alay"; else if (/^e(domates|yumurta|terlik|pasta|simit|yogurt|cay)$/.test(d)) d = "esya";
     if (kr.mesgul) {                                               // elleri dolu: yalnızca yüz ve baş
       const F = { kablo: "korku", sinir: "kizgin", veda: ["uzgun", "ferah", "korku"][r % 3] }[d]; if (F && x.b.elde) { kr.ifade(F); const Y = kr.y; Y.br.h = ra(-.12, .12); if (d === "sinir") { Y.egil.h = .16; kr.titre = sn * .5; } setTimeout(() => { if (x.b.elde && x.p.var !== false) kr.ifade("korku"); }, sn * 1000); } return;
     }
