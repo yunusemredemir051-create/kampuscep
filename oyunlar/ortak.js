@@ -3,7 +3,7 @@
    Kişisel rekorlar bu cihazda durur (localStorage "kc-oyunlar"); herkese açık "En iyi 10" tablosu tablo.js'dedir.
    Rastgelelik oyun.rnd() ile üretilir, bitir({ kayit }) hamleleri taşır: sunucu oyunu baştan oynatıp puanı kendisi hesaplar (kurallar.js).
      kur({ id, ad, anlat:[…], seviyeler:[[id, ad], …], ters: true (düşük olan iyi), birim, yaz(p),
-           basla(seviye, devam), dur(), surdur(), devamVar() })
+           basla(seviye, devam), dur(), surdur(), devamVar(), giris() })
      → { alan, alt, cubuk([[ad, değer], …]), bitir({ puan, baslik, satirlar, kaydetme }), seviye() } */
 (function () {
   "use strict";
@@ -36,7 +36,7 @@
       refleks: '<div class="kp-r"><i></i><b>214<small>ms</small></b></div>',
       bilgi: '<div class="kp-b"><b>?</b><i></i><i class="d"></i><i></i><i></i></div>'
     }[id];
-    return '<div class="kp kp-' + id + '" data-ceviri-yok dir="ltr" aria-hidden="true">' + ic + "</div>";
+    return '<div class="kp kp-' + id + '" data-ceviri-yok dir="ltr" aria-hidden="true">' + (ic || "") + "</div>";
   }
 
   function ses(ad) { if (window.KC_SES) KC_SES.cal(ad); }
@@ -59,7 +59,7 @@
       return !o.seviyeler ? "" : '<div class="ks oy-sev' + (o.seviyeler.length > 4 ? " cok" : "") + '" role="group" data-baglam="oyun" aria-label="Seviye">' + o.seviyeler.map(function (x) { return '<button type="button" data-sev="' + x[0] + '" aria-pressed="' + (x[0] === sev) + '" class="' + (x[0] === sev ? "aktif" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>";
     }
     function giris() {
-      durum = "giris"; gor(false); var k = kayit(o.id), r = k.r[sev], d = o.devamVar && o.devamVar();
+      durum = "giris"; gor(false); if (o.giris) o.giris(); var k = kayit(o.id), r = k.r[sev], d = o.devamVar && o.devamVar();
       ekran.className = "oy-ekran oy-giris";
       ekran.innerHTML = kapak(o.id) + '<ul class="oy-anlat">' + o.anlat.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + sevSec() +
         '<dl class="oy-ozet"><div><dt>Rekorun</dt><dd data-ceviri-yok>' + (r == null ? "–" : yaz(r)) + "</dd></div><div><dt>Oynadığın</dt><dd data-ceviri-yok>" + k.n + "</dd></div></dl>" +
