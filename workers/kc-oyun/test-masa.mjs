@@ -7,7 +7,7 @@ const N = globalThis.WebSocket; class Oyuncu {
   gir(kod) { return new Promise((r, h) => { this.ws = new N("ws://" + S + "/masa/" + kod, { headers: { Origin: O } }); this.ws.onopen = () => this.ws.send(JSON.stringify({ t: "gir", kim: this.kim, kar: this.kar, jeton: this.jeton, cihaz: this.cihaz })); this.ws.onerror = h; this.ws.onmessage = e => { const m = JSON.parse(e.data); this.olay.push(m); this.al(m); if (["liste", "masa", "hata"].includes(m.t)) r(m); }; }); }
   de(m) { this.ws.send(JSON.stringify(m)); }
   al(m) {
-    if (m.t === "masa") this.yer = m.yer; if (m.t === "dagit" || m.t === "durum") { this.el = m.el; this.masa = m.masa; } if (m.t === "at" && m.kim === this.yer) this.el = m.el;
+    if (m.t === "basla") this.ws.send('{"t":"acildi"}'); if (m.t === "masa") this.yer = m.yer; if (m.t === "dagit" || m.t === "durum") { this.el = m.el; this.masa = m.masa; } if (m.t === "at" && m.kim === this.yer) this.el = m.el;
     if (this.pasif) return;
     if (m.t === "sira" && m.kim === this.yer) setTimeout(() => { if (m.itiraz && Math.random() < 0.55) this.de({ t: "itiraz" }); else this.de({ t: "at", k: [Math.floor(Math.random() * this.el.length)] }); }, 50);
     if (m.t === "kesti" && m.patladi && m.kim === this.yer) { this.elendi = true; setTimeout(() => this.de({ t: "esya", kime: (this.yer + 1) % 4, e: "domates" }), 900); }

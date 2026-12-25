@@ -9,7 +9,7 @@ export class Oyuncu {
   de(m) { const w = this.ws, f = () => { if (w.readyState === 1) w.send(JSON.stringify(m)); }; this.gec ? setTimeout(f, Math.random() * this.gec) : f(); }
   son(t) { return this.olay.filter(m => m.t === t).at(-1); }
   al(m) {
-    if (m.t === "masa") this.yer = m.yer; if (m.t === "dagit" || m.t === "durum") { this.el = m.el; this.masa = m.masa; } if (m.t === "at" && m.kim === this.yer) this.el = m.el; if (this.pasif) return;
+    if (m.t === "basla" && !this.agir) this.de({ t: "acildi" }); if (m.t === "masa") this.yer = m.yer; if (m.t === "dagit" || m.t === "durum") { this.el = m.el; this.masa = m.masa; } if (m.t === "at" && m.kim === this.yer) this.el = m.el; if (this.pasif) return;
     if ((m.t === "sira" || m.t === "durum" && m.evre === "oyna") && m.kim === this.yer) setTimeout(() => { if ((m.itiraz || m.son) && Math.random() < .55) this.de({ t: "itiraz" }); else this.de({ t: "at", k: [Math.floor(Math.random() * this.el.length)] }); }, 60);
     if ((m.t === "sec" || m.t === "durum" && m.evre === "sec") && m.kim === this.yer) setTimeout(() => { for (let n = 0; n < 3; n++) this.de({ t: "kes", n }); }, 60);
   }
