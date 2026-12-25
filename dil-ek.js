@@ -1789,6 +1789,12 @@ Oyun sürüyor. Çıkarsan yerine bot oynar.|The game is still on. If you leave,
 Konuşmalar|Voices|Axaftin|الأصوات
 Efektler|Effects|Efekt|المؤثرات
 Müzik|Music|Muzîk|الموسيقى
+Ortam sesi|Ambience|Dengê derdorê|صوت المكان
+Oyuncu mikrofonları|Player microphones|Mîkrofonên lîstikvanan|ميكروفونات اللاعبين
+Grafik|Graphics|Grafîk|الرسومات
+Otomatik|Automatic|Otomatîk|تلقائي
+Düşük|Low|Nizm|منخفض
+Yüksek|High|Bilind|عالٍ
 Hazır sözler|Quick phrases|Gotinên amade|عبارات جاهزة
 Bence yalan!|I think it's a lie!|Bi ya min derew e!|أظنها كذبة!
 Vallahi doğru|I swear it's true|Bi Xwedê rast e|والله صحيح

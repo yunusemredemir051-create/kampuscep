@@ -1,7 +1,9 @@
 /* Masadakine domates, yumurta ya da gül atma: eşya elde belirir, savrulur, yüze çarpar; izi karakterin yüzünde ve kıyafetinde maç bitene kadar kalır. */
-import * as T from "/oyunlar/uc/three.js?v=2";
+import * as T from "/oyunlar/uc/three.js?v=3";
+import { ucuz, tp, birlestir } from "/oyunlar/yalancilar-kahvesi/hafif.js?v=1";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), bekle = ms => new Promise(r => setTimeout(r, ms));
-const M = (c, r, x = {}) => new T.MeshStandardMaterial({ color: c, roughness: r, envMapIntensity: .9, ...x });
+let HF = false; export const esyaHafif = a => { if (HF !== a) { HF = a; kalip = dokM = null; } };
+const M = (c, r, x = {}) => { const m = new T.MeshStandardMaterial({ color: c, roughness: r, envMapIntensity: .9, ...x }); return HF ? ucuz(m, 1) : m; };
 let kalip = null;
 /* Gül: 26 ayrı taç yaprağı altın açıyla dizilir. İçtekiler dik ve birbirine sarılı, dıştakiler açık ve kenarı geriye kıvrıktır; dibi koyu, kenarı daha açık kırmızıdır. Çapı yaklaşık 4 cm */
 function gulBicim() {
@@ -26,8 +28,8 @@ function kalipla() {
   if (kalip) return kalip; const K = kalip = {}, ek = (g, geo, m, p, d, s) => { const o = new T.Mesh(geo, m); if (p) o.position.set(...p); if (d) o.rotation.set(...d); if (s) o.scale.set(...(s.length ? s : [s, s, s])); o.castShadow = true; g.add(o); return o; };
   const d = K.domates = new T.Group(), dg = new T.SphereGeometry(.034, 26, 18), p = dg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = 1 + .05 * Math.cos(a * 5) * Math.max(0, y / .034); p.setXYZ(i, x * r, y * .84 - .008 * Math.exp(-(x * x + z * z) / .00012) * (y > 0 ? 1 : 0), z * r); } dg.computeVertexNormals(); ek(d, dg, M("#6e0a03", .26)); const yp = M("#3f7a2a", .7); for (let i = 0; i < 5; i++) ek(d, new T.CapsuleGeometry(.0028, .016, 3, 6), yp, [Math.cos(i * 1.257) * .010, .0255, Math.sin(i * 1.257) * .010], [Math.sin(i * 1.257) * 1.35, 0, -Math.cos(i * 1.257) * 1.35], [1, 1, .5]); ek(d, new T.CylinderGeometry(.002, .003, .014, 7), yp, [0, .031, 0]);
   const y = K.yumurta = new T.Group(), yb = new T.SphereGeometry(.026, 24, 18), yq = yb.attributes.position; for (let i = 0; i < yq.count; i++) { const h = yq.getY(i) / .026; yq.setXYZ(i, yq.getX(i) * (1 - .13 * h), yq.getY(i) * 1.28, yq.getZ(i) * (1 - .13 * h)); } yb.computeVertexNormals(); ek(y, yb, M("#eed9bd", .52));
-  const g = K.gul = new T.Group(), kr = new T.MeshStandardMaterial({ vertexColors: true, roughness: .62, side: T.DoubleSide, envMapIntensity: .45 }); ek(g, gulBicim(), kr); ek(g, gulSap(), new T.MeshStandardMaterial({ vertexColors: true, roughness: .7, side: T.DoubleSide, envMapIntensity: .5 }));
-  K.kabuk = new T.SphereGeometry(.020, 10, 6, 0, 2.2, .3, 1.1); K.kabukM = M("#f0dcc2", .55, { side: T.DoubleSide }); return K;
+  const g = K.gul = new T.Group(), kr = M("#ffffff", .7, { vertexColors: true, roughness: .62, side: T.DoubleSide, envMapIntensity: .45 }); ek(g, gulBicim(), kr); ek(g, gulSap(), M("#ffffff", .7, { vertexColors: true, roughness: .7, side: T.DoubleSide, envMapIntensity: .5 }));
+  K.kabuk = new T.SphereGeometry(.020, 10, 6, 0, 2.2, .3, 1.1); K.kabukM = M("#f0dcc2", .55, { side: T.DoubleSide }); if (HF) { tp(K.kabukM); for (const n of ["domates", "yumurta", "gul"]) K[n].traverse(o => { if (o.material) tp(o.material); }); } return K;
 }
 export function esyaResmi(s, e) { return kalipla()[e].clone(); }
 export function kabukOrnek() { const K = kalipla(); return new T.Mesh(K.kabuk, K.kabukM); }
@@ -50,7 +52,7 @@ export async function firlat(s, kim, kime, e, sd) {
 /* ortak sayıdan türeyen rastgelelik: iz herkeste aynı yerde ve biçimde */
 const zar = u => { let n = 0; return (a = 0, b = 1) => { const v = Math.sin(u * 91.7 + ++n * 17.31) * 43758.5; return a + (v - Math.floor(v)) * (b - a); }; };
 const birikinti = (r, z, kal) => { const n = 22, p = [0, kal, 0], I = [], k = []; for (let i = 0; i < n; i++) k.push(r * (z() < .3 ? z(1.05, 1.45) : z(.7, 1))); for (const [q, y] of [[.72, kal * .9], [1, 0]]) for (let i = 0; i < n; i++) { const a = i / n * 6.283, s = (k[i] * 2 + k[(i + 1) % n] + k[(i + n - 1) % n]) / 4 * q; p.push(Math.cos(a) * s, y, Math.sin(a) * s); } for (let i = 0; i < n; i++) { const j = (i + 1) % n; I.push(0, 1 + j, 1 + i, 1 + i, 1 + j, 1 + n + i, 1 + j, 1 + n + j, 1 + n + i); } const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
-let dokM = null; const dokMal = () => dokM || (dokM = { su: M("#a01a08", .10, { envMapIntensity: 1.4 }), et: M("#c23012", .22), cek: M("#e2b35a", .5), ak: new T.MeshStandardMaterial({ color: "#f3efd8", roughness: .06, transparent: true, opacity: .55, envMapIntensity: 2, depthWrite: false }), sari: M("#f09a12", .12, { envMapIntensity: 1.5 }), yap: M("#7d0a1c", .6, { side: T.DoubleSide }) });
+let dokM = null; const dokMal = () => dokM || (dokM = { su: M("#a01a08", .10, { envMapIntensity: 1.4 }), et: M("#c23012", .22), cek: M("#e2b35a", .5), ak: M("#f3efd8", .06, { transparent: true, opacity: .55, envMapIntensity: 2, depthWrite: false }), sari: M("#f09a12", .12, { envMapIntensity: 1.5 }), yap: M("#7d0a1c", .6, { side: T.DoubleSide }) });
 /* dökülen parçayı kaldırır; kendi biçimleri bellekten de silinir, ortak kabuk ve gül kalır */
 export function kirSil(s, o) { s.s.remove(o); if (o.userData.kendi) o.traverse(q => { if (q.geometry && q.geometry !== kalipla().kabuk) q.geometry.dispose(); }); }
 /* masaya ve kucağa dökülenler: kişi başına en çok 14 parça, eskisi yerini yenisine bırakır */
@@ -59,7 +61,7 @@ function dok(s, h, e, z) {
   if (e === "domates") { if (!kucak) ek(birikinti(z(.018, .034), z, .0022), D.su, 0, .0006, 0); for (let i = 0; i < 3; i++) { const o = ek(new T.SphereGeometry(z(.008, .015), 9, 7, 0, z(2.4, 5), 0, z(1.2, 2)), D.et, z(-.05, .05), .004, z(-.04, .04)); o.scale.y = .55; o.rotation.set(z(-.6, .6), z(0, 6), z(-.6, .6)); o.castShadow = true; } for (let i = 0; i < 5; i++) ek(new T.SphereGeometry(.0016, 6, 5), D.cek, z(-.03, .03), .0024, z(-.03, .03)).scale.set(1.5, .6, 1); }
   else if (e === "yumurta") { if (!kucak) { ek(birikinti(z(.026, .042), z, .0016), D.ak, 0, .0006, 0); if (z() < .6) ek(new T.SphereGeometry(z(.009, .012), 14, 8, 0, 6.3, 0, 1.57), D.sari, z(-.008, .008), .0012, z(-.008, .008)).scale.y = .45; } for (let i = 0; i < 4; i++) { const o = ek(K.kabuk, K.kabukM, z(-.05, .05), .006, z(-.05, .05), z(.35, .8)); o.rotation.set(z(0, 6), z(0, 6), z(0, 6)); o.castShadow = true; } }
   else for (let i = 0; i < 5; i++) { const o = ek(new T.SphereGeometry(.012, 8, 5, 0, 1.7, .6, 1.1), D.yap, z(-.08, .08), .004, z(-.06, .06), z(.7, 1.15)); o.rotation.set(z(-.5, .5), z(0, 6), z(-.4, .4)); o.castShadow = true; }
-  g.userData.kim = kr; g.userData.kendi = 1; if (kucak) { const p = V(X * .45, .60, Z); kr.kok.localToWorld(p); g.position.copy(p); } else g.position.copy(kr.kok.localToWorld(V(X, .7432, Z))); g.rotation.y = z(0, 6.28); s.s.add(g); s.kir = s.kir || []; s.kir.push(g); const bu = s.kir.filter(o => o.userData.kim === kr); if (bu.length > 14) { kirSil(s, bu[0]); s.kir.splice(s.kir.indexOf(bu[0]), 1); }
+  if (HF) birlestir(g); g.userData.kim = kr; g.userData.kendi = 1; if (kucak) { const p = V(X * .45, .60, Z); kr.kok.localToWorld(p); g.position.copy(p); } else g.position.copy(kr.kok.localToWorld(V(X, .7432, Z))); g.rotation.y = z(0, 6.28); s.s.add(g); s.kir = s.kir || []; s.kir.push(g); const bu = s.kir.filter(o => o.userData.kim === kr); if (bu.length > 14) { kirSil(s, bu[0]); s.kir.splice(s.kir.indexOf(bu[0]), 1); }
 }
 /* gülün takılacağı yerler: saç, kulak arkası, yaka, cep. Aralarındaki uzaklık gülün çapından büyüktür, iç içe geçmez */
 const GUL_YER = [["bas", .80, .60, .06, 1], ["yaka", -.085, .035, 0, .5], ["bas", -.80, .60, .06, 1], ["yaka", .092, .02, 0, -.55], ["bas", .30, .92, .34, 1], ["cep", .10, -.105, 0, -.2], ["bas", .97, .14, .02, 1], ["bas", -.97, .14, .02, 1]];

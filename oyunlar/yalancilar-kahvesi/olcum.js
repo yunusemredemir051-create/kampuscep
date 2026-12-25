@@ -1,0 +1,34 @@
+/* Telefonda ölçüm ekranı. Yalnızca adrese ?olcum=1 eklenince yüklenir; normal oyuncu görmez, hiçbir yere veri göndermez.
+   Köşede: kare hızı, en düşük kare hızı, çizim çağrısı, üçgen, kaplama belleği, çizim oranı, düzey, cihaz. Maç bitince özet ve en uzun beş takılma; "Kopyala" ile metin alınır. */
+const ADL = ["Düşük", "Orta", "Yüksek"];
+export class Olcum {
+  constructor(kok) {
+    this.k = kok; this.mb = 0; this.dokuIzle(); this.olay = "açılış"; this.e = document.createElement("pre"); this.e.id = "yk-olcum"; this.e.setAttribute("data-ceviri-yok", ""); this.e.style.cssText = "position:absolute;left:calc(env(safe-area-inset-left) + 8px);top:62px;z-index:60;margin:0;padding:6px 9px;border-radius:8px;background:rgba(0,0,0,.55);color:#d8ffd0;font:600 11px/1.35 ui-monospace,monospace;pointer-events:none;white-space:pre"; kok.appendChild(this.e); this.sifirla();
+  }
+  /* ekran kartına gönderilen kaplamaların boyutu: sıkıştırılmışlarda gerçek bayt, ötekilerde nokta başına 4 bayt (kademeleriyle) */
+  dokuIzle() {
+    const P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype; if (!P || P.__olc) return; P.__olc = 1; const B = new WeakMap(), me = this; let bag = null, top = 0;
+    const ek = n => { if (!bag) return; B.set(bag, (B.get(bag) || 0) + n); top += n; me.mb = top; }, sar = (ad, f) => { const a = P[ad]; P[ad] = function (...x) { f(x, this); return a.apply(this, x); }; };
+    sar("bindTexture", x => { bag = x[1]; }); sar("deleteTexture", x => { const n = x[0] && B.get(x[0]); if (n) { top -= n; me.mb = top; B.delete(x[0]); } });
+    sar("texStorage2D", x => ek(x[3] * x[4] * (x[1] > 1 ? 1.333 : 1) * (x[2] >= 0x9270 && x[2] <= 0x9279 ? (x[2] === 0x9274 || x[2] === 0x9276 ? .5 : 1) : x[2] === 0x8229 ? 1 : x[2] === 0x881A ? 8 : 4)));
+    sar("texImage2D", x => { if (x.length > 6 && typeof x[3] === "number" && x[1] === 0) ek(x[3] * x[4] * 4); else if (x[5] && x[5].width && x[1] === 0) ek(x[5].width * x[5].height * 4); }); sar("compressedTexImage2D", x => { if (x[6] && x[6].byteLength) ek(x[6].byteLength); });
+    sar("renderbufferStorageMultisample", () => { });
+  }
+  not(a) { this.olay = a; this.olayZ = performance.now(); }
+  sifirla() { this.t0 = performance.now(); this.n = 0; this.ms = 0; this.min = 999; this.js = 0; this.gp = 0; this.tak = []; this.kova = new Uint32Array(200); this.sn = { n: 0, t: 0, js: 0 }; this.ucM = this.cgM = 0; this.uzun = 0; }
+  kare(ms, js, gp, s) {
+    if (ms > 2000) return; /* arka plandan dönüş sayılmaz */ const din = (s.dinS || 0) > 40; this.n++; this.ms += ms; this.js += js; this.gp += gp; this.kova[Math.min(199, ms | 0)]++; const r = s.R.info.render; if (r.triangles > this.ucM) this.ucM = r.triangles; if (r.calls > this.cgM) this.cgM = r.calls;
+    if (ms > 50) { this.uzun++; const t = this.tak; if (t.length < 5 || ms > t[t.length - 1].ms) { t.push({ ms, js, gp, z: (performance.now() - this.t0) / 1000, o: this.olay }); t.sort((a, b) => b.ms - a.ms); if (t.length > 5) t.pop(); } }
+    const q = this.sn; q.n++; q.t += ms; q.js += js; if (q.t < 1000) return; const f = q.n * 1000 / q.t; if (!din && f < this.min && this.n > 60) this.min = f; this.f = f;
+    this.e.textContent = f.toFixed(0) + " kare/sn" + (din ? " (dinlenme)" : "") + "   en az " + (this.min > 900 ? "-" : this.min.toFixed(0)) + "\n" + r.calls + " çağrı   " + (r.triangles / 1000).toFixed(0) + " bin üçgen\n" + (this.mb / 1048576).toFixed(0) + " MB kaplama   oran " + s.R.getPixelRatio().toFixed(2) + "\n" + ADL[s.kal] + (s.oto ? " (otomatik)" : "") + "   işlemci " + (q.js / q.n).toFixed(1) + " ms\n" + this.cihaz(s); q.n = q.t = q.js = 0;
+  }
+  cihaz(s) { if (this.cz) return this.cz; const g = s.R.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"), u = navigator.userAgent, m = (u.match(/\((?:Linux; )?([^)]*)\)/) || [])[1] || ""; return this.cz = m.slice(0, 46) + "\n" + String(x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : "").slice(0, 46) + "\n" + (navigator.hardwareConcurrency || "?") + " çekirdek, " + (navigator.deviceMemory || "?") + " GB, " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio; }
+  yuzde(p) { let k = 0; const h = this.n * p; for (let i = 0; i < 200; i++) { k += this.kova[i]; if (k >= h) return i + 1; } return 200; }
+  metin(s) { const b = s.R.info, ek = this.ekler ? this.ekler() : ""; return ["KampüsCepte ölçüm · Yalancılar Kahvesi", this.cihaz(s), "Düzey: " + ADL[s.kal] + (s.oto ? " (otomatik)" : " (elle)") + ", oran " + s.R.getPixelRatio().toFixed(2), "Süre: " + ((performance.now() - this.t0) / 1000).toFixed(0) + " sn, " + this.n + " kare", "Ortalama: " + (this.n * 1000 / this.ms).toFixed(1) + " kare/sn, en düşük saniye: " + (this.min > 900 ? "-" : this.min.toFixed(0)), "Kare süresi: yarısı " + this.yuzde(.5) + " ms altında, %95'i " + this.yuzde(.95) + " ms, %99'u " + this.yuzde(.99) + " ms altında", "İşlemci: kare başına " + (this.js / this.n).toFixed(1) + " ms (çizim hazırlığı " + (this.gp / this.n).toFixed(1) + " ms)", "En çok: " + this.cgM + " çağrı, " + (this.ucM / 1000).toFixed(0) + " bin üçgen", "Bellek: " + (this.mb / 1048576).toFixed(0) + " MB kaplama, " + b.memory.textures + " doku, " + b.memory.geometries + " model, " + b.programs.length + " gölgelendirici" + (performance.memory ? ", JS " + (performance.memory.usedJSHeapSize / 1048576).toFixed(0) + " MB" : ""), ek, "50 ms'den uzun kare: " + this.uzun, "En çok takılan 5 an:", ...(this.tak.length ? this.tak.map((t, i) => (i + 1) + ") " + t.z.toFixed(0) + ". sn, " + t.ms.toFixed(0) + " ms (işlemci " + t.js.toFixed(0) + ", çizim " + t.gp.toFixed(0) + "): " + t.o) : ["yok"])].filter(Boolean).join("\n"); }
+  ozet(s) {
+    this.kapat(); const m = this.metin(s), d = this.o = document.createElement("div"); d.setAttribute("data-ceviri-yok", ""); d.style.cssText = "position:absolute;left:10px;top:10px;bottom:10px;width:min(47%,420px);z-index:61;overflow:auto;padding:12px;border-radius:12px;background:#140c08f2;color:#f3e6d6;font:500 12px/1.45 ui-monospace,monospace"; const p = document.createElement("pre"); p.style.cssText = "white-space:pre-wrap;margin:0 0 10px;font:inherit"; p.textContent = m; d.appendChild(p);
+    const B = (y, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = y; b.style.cssText = "min-height:44px;padding:0 18px;margin-right:8px;border:0;border-radius:10px;background:#e39a3b;color:#241208;font:700 14px sans-serif"; b.onclick = e => { e.stopPropagation(); f(b); }; d.appendChild(b); };
+    B("Kopyala", async b => { try { await navigator.clipboard.writeText(m); } catch (e) { const a = document.createElement("textarea"); a.value = m; d.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (h) { } a.remove(); } b.textContent = "Kopyalandı"; }); B("Kapat", () => this.kapat()); this.k.appendChild(d); this.son = m; this.sifirla();
+  }
+  kapat() { if (this.o) { this.o.remove(); this.o = null; } }
+}
