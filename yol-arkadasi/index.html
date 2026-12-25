@@ -16,7 +16,7 @@
 <meta property="og:locale" content="tr_TR">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/kc.css?v=8">
-<link rel="stylesheet" href="/arayuz.css?v=3">
+<link rel="stylesheet" href="/arayuz.css?v=8">
 <style>
 main { max-width: 640px; margin: 0 auto; padding: 14px 16px 130px; }
 .ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -153,8 +153,8 @@ footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1
 <div class="gizli" id="toast"></div>
 <script src="/bildirim.js?v=4"></script>
 <script src="/secim.js?v=2"></script>
-<script defer src="/dil.js?v=10"></script>
-<script defer src="/yeni.js?v=13"></script>
+<script defer src="/dil.js?v=20"></script>
+<script defer src="/yeni.js?v=18"></script>
 
 <script src="../veri.js?v=38"></script>
 <script src="../firebase-ayar.js?v=2"></script>
@@ -288,6 +288,8 @@ $("hesap-sil").onclick = async () => {
       }
     }
     await deleteDoc(doc(db, "kullanicilar", uid));
+    /* Oyunların rekor tablosundaki ad ve puanlar da silinir; tablo sunucusuna ulaşılamazsa hesap silinmez, yeniden denenir */
+    const ts = await fetch("https://kc-oyun.yunusemredemir051.workers.dev/sil", { method: "POST", headers: { Authorization: "Bearer " + await ben.getIdToken(), "Content-Type": "application/json" }, body: "{}" }); if (!ts.ok) throw new Error("tablo");
     try { await deleteUser(ben); }
     catch (e) {
       if (e.code === "auth/requires-recent-login") { await googleIleGir(); await deleteUser(auth.currentUser); }
