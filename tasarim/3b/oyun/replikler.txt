@@ -642,3 +642,110 @@ patron|soz|[warmly] Sobaya bir odun atıver, üşümesinler!
 garson|soz|[cheerful] Geliyor usta, geliyor!
 garson|soz|[cheerful] Afiyet olsun abim!
 garson|soz|[cheerful] Tazeleyeyim mi abla?
+# ---- 5. tur: cevabı kendisiyle birlikte yazılan diyaloglar. Hangi lafın hangi cevaba bağlı olduğu diyalog.txt’te
+panda|yanit|[smug] Senin inanmadığın yerden.
+tilki|yanit|[slyly] Toptan atınca kargo bedava.
+kedi|yanit|[teasing] Sana da bıraktım canım, kıyamadım.
+kurt|yanit|[raspy] Evet. İade yok, şikâyet hiç yok.
+ayi|yanit|[slowly] Haklısın. Normalde bu kadarını yerim.
+panda|yanit|[giggles] Üç! Sen uyurken saydık!
+kedi|yanit|[sassy] Kıskanma. Herkes senin gibi yalnız gezmiyor.
+ayi|yanit|[warmly] Ayaklarını da kat. Ben öyle yapıyorum.
+tilki|soru|[mocking] Bu yalanı evde mi çalıştın?
+kedi|yanit|[sassy] Yok canım, sana bakınca aklıma geldi.
+kurt|soru|[suspicious] Elin titriyor, hayırdır?
+panda|yanit|[smug] Senin yerine utanıyorum.
+ayi|yanit|[slowly] Açlıktan. Uzak dur, karıştırırım.
+kedi|yanit|[sassy] Göz kalemi o canım, roman değil.
+kurt|yanit|[raspy] Kulağım gri. Gözünü sildir.
+tilki|yanit|[laughs] İnanmaz tabii, beni o yetiştirdi.
+panda|yanit|[excited] Gerçekten mi? Elini öpeyim mi?
+ayi|yanit|[warmly] Memnun oldum. Bayram harçlığı var mı?
+aslan|yanit|[proudly] Kral yutkunmaz, gargara yapar.
+panda|yanit|[indignant] Işıktan! Ben yandan daha zayıfım!
+aslan|yanit|[proudly] Asalet o. Uzaktan öyle görünür.
+tilki|yanit|[slyly] Kaç tane görmek istersin abi?
+aslan|yanit|[proudly] Kral yüreği o. Davul gibi çalar.
+tilki|yanit|[smooth] Yanımda soba var, vicdan değil.
+ayi|yanit|[grumbling] Kış günü kürkle oturuyorum evladım.
+kurt|yanit|[growls] Dokunma. Son dokunan hâlâ sol eliyle yazıyor.
+tilki|yanit|[slyly] Anten onlar, maçı çekiyor.
+aslan|yanit|[booming] Kuzu mu? Onu öğlen yedim ben.
+ayi|yanit|[slowly] Öğlenden kaldı. Cebimde.
+kurt|yanit|[raspy] Parfüm o. Pahalı.
+kedi|yanit|[flirty] Fondöten canım. Sana da lazım.
+panda|yanit|[indignant] Tüy siklet mi? Bir de sandalyeye sor!
+tilki|yanit|[laughs] Battım zaten. Bu üçüncü iflasım.
+ayi|yanit|[grumbling] Senden aldım. Garantisi vardı hani?
+panda|yanit|[cheerful] Yuvarlanıyor işte! Bana çekmiş!
+kurt|yanit|[raspy] Ninni söyleyeyim mi? Ama ulurum.
+aslan|yanit|[proudly] Gülsünler. Halkı eğlendirmek görevim.
+ayi|yanit|[slowly] İyi. Çayı getirene kadar içerim zaten.
+tilki|yanit|[smooth] Kaça? İki tane alırım.
+kedi|yanit|[flirty] Ye canım, kalorisi yok.
+ayi|yanit|[warmly] Yarışmayalım. İkimiz de kaybederiz.
+kurt|yanit|[raspy] Saklanmadım. Dikkatini ölçtüm.
+aslan|yanit|[indignant] Önce geçen sattığın köprü nerede, onu söyle!
+kurt|yanit|[growls] Tatlı deme bana. İtibarım var.
+tilki|yanit|[nervous] Yarın için randevu mu alayım?
+kedi|yanit|[sassy] Olmaz canım. Benden ancak vitrin olur.
+ayi|yanit|[slowly] Olmayayım. Gece uyuyorum zaten.
+kurt|yanit|[raspy] Ceket yakışıyor ya, yeter.
+kedi|yanit|[sassy] Gözüm sağlam. Seni görmek istemiyor sadece.
+panda|yanit|[giggles] Fişim yok ki! Onu da yedim!
+aslan|yanit|[clears throat] Acımadı. Öhö. Ihlamur var mı?
+panda|yanit|[curious] Kendi gölgemmiş. Ne kadar tombul!
+kedi|yanit|[sassy] Topuklu giydim, yürüyemem.
+kurt|yanit|[deep voice] Dosya kapanmadı. Seni de yazdım.
+tilki|yanit|[grumbling] Sevinme. Sıradaki müşteri sensin.
+aslan|yanit|[embarrassed] Özür dilerim. Ama bıyığın kışkırttı.
+kurt|yanit|[raspy] Dürüst esnaf nerede? Göremedim.
+kedi|yanit|[teasing] Ne bileyim canım, cebinden balık kokusu geliyor.
+ayi|yanit|[slowly] Uyurum. Beş ay uyurum.
+tilki|yanit|[amused] Şahidi az önce yedin dostum.
+ayi|yanit|[grumbling] Önceden haber ver. Hazırlanalım.
+panda|yanit|[cheerful] Yazarım! Pastel boyam var!
+tilki|yanit|[smooth] Mevsim kış. Buz versem olur mu?
+kurt|yanit|[raspy] İftira değil. Refleks.
+kedi|yanit|[mocking] Çok güldük canım. Hadi, kabloyu kes.
+aslan|yanit|[amused] İyi. Bombaya doğru kaysın şimdi.
+panda|yanit|[excited] Mamayı ben alabilir miyim?
+ayi|yanit|[slowly] Öğrendim. Şimdi senin sınavın var.
+kurt|yanit|[smug] Müşteri her zaman haklıdır.
+kedi|yanit|[teasing] Elbisem kırışır canım. Kablo kes.
+panda|yanit|[whispers] Anlatmam. Sadece herkese.
+tilki|yanit|[slyly] Kartvizitine yazdırayım mı bunu?
+tilki|soru|[slyly] Nasıl kurtuldun? Sırrını sat bana.
+ayi|yanit|[warmly] Dua ettim. Bir de acıktım.
+ayi|yanit|[slowly] Sen. Mendilim hâlâ sende.
+aslan|yanit|[weakly] Tutamam, ben de bayılıyorum.
+kurt|yanit|[raspy] Uzaktan. El salla, yeter.
+tilki|yanit|[warmly] Benden olsun. Sağ kalana ısmarlarım.
+kedi|yanit|[teasing] Alnın da ıslak canım. Yağmur mu yağdı?
+ayi|yanit|[slowly] Kalınsa olur. Üstüne yatarım.
+panda|yanit|[sadly] Acele ettirme! Kartlarımla vedalaşıyorum!
+kurt|yanit|[raspy] Bir kış daha uyu. Haber veririm.
+aslan|yanit|[proudly] Halk sabırsız. Not ettim.
+tilki|yanit|[smooth] Saç bakımı o. Faturası sonra gelir.
+ayi|yanit|[slowly] Domates meyve. Ben bilirim.
+kurt|yanit|[raspy] İyi. Üç saat sessizlik.
+aslan|yanit|[proudly] Saraya yaz. Ödemiyoruz.
+kedi|yanit|[sassy] Bal pahalı canım, buna şükret.
+panda|yanit|[innocent] Ben unuttum bile! Ne olmuştu?
+tilki|yanit|[slyly] Şimdi renkli baskı oldun, daha pahalı.
+aslan|yanit|[proudly] Dikenlerini tek tek ben ayıkladım.
+panda|yanit|[whispers] Yenir. Ben iki tane yedim.
+kedi|yanit|[flirty] Bir kerecik doğru söyle, yeter.
+# patlayanın son sözleri: yığılmış hâlde, kısık sesle
+aslan|sonsoz|[whispers] Çayım... soğumasın...
+aslan|sonsoz|[weakly] Yelemi... sola tarayın...
+kedi|sonsoz|[weakly] Elbise... kiralıktı...
+kedi|sonsoz|[whispers] Beni... iyi tarafımdan çekin...
+tilki|sonsoz|[weakly] Hesabı... size bırakıyorum...
+tilki|sonsoz|[whispers] Ben... taksitle... ölürüm...
+ayi|sonsoz|[weakly] Baklavamı... kim yiyecek...
+ayi|sonsoz|[whispers] Baharda... uyandırın beni...
+kurt|sonsoz|[whispers] Karizmam... duruyor mu...
+kurt|sonsoz|[weakly] Ağlamıyorum... duman kaçtı...
+panda|sonsoz|[whispers] Son bambuyu... ben yiyecektim...
+panda|sonsoz|[weakly] Beni... yuvarlayarak... taşıyın...

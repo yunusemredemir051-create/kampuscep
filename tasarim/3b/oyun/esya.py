@@ -1,5 +1,5 @@
-"""Bomba (pirinç başlıklı, üç ışıklı, üç kablolu) ve pense. kampus.py'nin parça araçlarını kullanır."""
-import sys;src=open('kampus.py').read();exec(src[:src.index("TUR,SAR,TEA")])
+"""Bomba (5. tur: saatçi işi. İşlemeli pirinç, koyu çelik, yanlarda ve arkada açık çark pencereleri, tepede dönen taç çark) ve pense. kampus.py'nin parça araçlarını kullanır."""
+import sys,os;src=open('kampus.py').read();exec(src[:src.index("TUR,SAR,TEA")])
 from karakter import tup
 def tel(r,yol,kal=.0030,n=8):
     P,F=tup(yol,kal,n);b=bmesh.new();v=[b.verts.new(p) for p in P];[b.faces.new([v[i] for i in f]) for f in F];bmesh.ops.recalc_face_normals(b,faces=b.faces[:]);return koy(b,r,duz=True)
@@ -10,7 +10,7 @@ def torna(r,pr,yer=(0,0,0),don=(0,0,0),n=28):
             f=[H[j][i],H[j][(i+1)%n],H[j+1][(i+1)%n],H[j+1][i]];f=[x for k,x in enumerate(f) if x not in f[:k]]
             if len(f)>2:b.faces.new(f)
     bmesh.ops.recalc_face_normals(b,faces=b.faces[:]);return koy(b,r,yer,don)
-SY,PR_,KZ,KO='#26232c','#c8913a','#b3262e','#17151b';r=.056
+SY,PR_,KZ,KO='#1d2027','#c8913a','#b3262e','#17151b';r=.056
 CE,CK='#b9b4ac','#8f8a84'
 def halka(r_,ya,xb,yer,don=(0,0,0),n=30,m=10):          # simit
     torna(ya,[(r_+xb*math.cos(t),xb*math.sin(t)) for t in np.linspace(0,2*math.pi,m+1)],yer,don,n)
@@ -55,9 +55,43 @@ def govde():
         a=math.radians(-125+(17.5+q*.5)*250/24);x,_,z=G(math.sin(a)*.0119,math.cos(a)*.0119);kutu(KZ,(x,-.0658,z),(.0016,.0003,.0012),(0,math.degrees(a),0),0)
     for q in range(4):
         a=q*math.pi/2+math.pi/4;x,_,z=G(math.sin(a)*.0190,math.cos(a)*.0190);torna(CK,[(0,.0008),(.0010,.0008),(.0010,-.001)],(x,-.0688,z),(90,0,0),6)
-    # yanlardan başlığa çıkan bakır borular ve kelepçeleri
-    for s in(-1,1):
-        y=[Vector((s*(r+.004),.012,.060)),Vector((s*(r+.0075),.016,.070)),Vector((s*(r+.002),.019,.088)),Vector((s*.040,.018,.106)),Vector((s*.026,.012,.1125)),Vector((s*.018,.008,.1125))];tel('#c9713a',pur(y),.0027,12);torna(CE,[(.0,0),(.0050,0),(.0050,.0040),(.0036,.0052),(0,.0052)],(s*(r-.0010),.012,.0575),(0,s*62,0),6);torna(CE,[(.0036,0),(.0044,0),(.0044,.0040),(.0036,.0040)],(s*.0235,.0105,.1125),(0,90 if s<0 else -90,0),14)
+    # çark pencereleri: pirinç çerçeve, koyu yuva, üç çark, yakut yataklar
+    for A_,e_ in((-28,4),(208,4),(90,8)):
+        T_=Matrix.Translation((0,0,r))@Matrix.Rotation(math.radians(A_),4,'Z')@Matrix.Rotation(math.radians(90-e_),4,'Y');k0=len(PR);yy=.0650
+        torna(PR_,[(.0205,yy-.0145),(.0205,yy+.0010),(.0216,yy+.0030),(.0236,yy+.0034),(.0246,yy+.0020),(.0246,yy-.0145)],n=44);torna(KO,[(.0,yy-.0062),(.0207,yy-.0062)],n=30)
+        for q in range(30):a=q*TA/30;torna(PR_,[(0,.0008),(.0010,.0004),(.0010,-.001)],(.0226*math.cos(a),.0226*math.sin(a),yy+.0036),(0,0,0),6)
+        disli(.0108,18,.0016,PR_,(-.0062,.0040,yy-.0042),5);disli(.0072,12,.0016,CE,(.0098,-.0030,yy-.0034),4,.13);disli(.0064,11,.0014,'#c9713a',(-.0030,-.0118,yy-.0030),3,.2)
+        for x,y,z in((-.0062,.0040,yy-.0026),(.0098,-.0030,yy-.0018),(-.0030,-.0118,yy-.0014)):torna(KZ,[(0,.0008),(.0013,.0006),(.0016,-.0004)],(x,y,z),n=10);halka(.0018,CE,.0005,(x,y,z),n=12,m=5)
+        kutu(CE,(.0020,.0125,yy-.0014),(.0230,.0042,.0012),(0,0,-24),.0005,1);[torna(CE,[(0,.0010),(.0013,.0010),(.0013,-.001)],(x,y,yy-.0006),n=6) for x,y in((-.0060,.0160),(.0100,.0090))]
+        for ob,_,_ in PR[k0:]:ob.matrix_world=T_@ob.matrix_world
+    nakis()
+TA=2*math.pi
+def disli(R,n,k,renk,yer,kol=5,faz=0,mil=True):               # dişli çark: diş, çember, kollar, göbek
+    b=bmesh.new();ic=R*.70;T=[]
+    for i in range(n):
+        for u,q in((.06,.90),(.20,1.06),(.44,1.06),(.58,.90)):a=(i+u)*TA/n+faz;T.append((a,R*q))
+    H=[[b.verts.new((q*math.cos(a),q*math.sin(a),z)) for a,q in T] for z in(-k/2,k/2)];I=[[b.verts.new((ic*math.cos(a),ic*math.sin(a),z)) for a,_ in T] for z in(-k/2,k/2)];m=len(T)
+    for i in range(m):
+        j=(i+1)%m;b.faces.new((H[0][i],H[0][j],H[1][j],H[1][i]));b.faces.new((I[0][i],I[1][i],I[1][j],I[0][j]));b.faces.new((H[1][i],H[1][j],I[1][j],I[1][i]));b.faces.new((H[0][i],I[0][i],I[0][j],H[0][j]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces[:]);koy(b,renk,yer)
+    if mil:torna(renk,[(0,k*.8),(R*.20,k*.8),(R*.24,k*.4),(R*.24,-k*.5)],yer,n=14)
+    for i in range(kol):a=(i+.3)*TA/kol+faz;kutu(renk,(yer[0]+math.cos(a)*R*.46,yer[1]+math.sin(a)*R*.46,yer[2]),(R*.52,R*.12,k*.8),(0,0,math.degrees(a)),0)
+def nakis():                                                   # gövdeye oturan kabartma pirinç işleme: üst ve altta sarmal dallar, yapraklar
+    def yz(a,z,h=.0002):t=math.acos(max(-1,min(1,(z-r)/r)));q=r+h;return Vector((q*math.sin(t)*math.cos(a),q*math.sin(t)*math.sin(a),r+q*math.cos(t)))
+    for z0,z1,s in((.0815,.0965,1),(.0185,.0300,-1)):
+        for z in(z0-.0012*1,z1+.0012):tel(PR_,[yz(TA*i/72,z) for i in range(73)],.00055,5)
+        n=10 if s>0 else 9;o=(z0+z1)/2;g=(z1-z0)/2
+        for i in range(n):
+            a0=(i+.5)*TA/n+.0
+            if s<0 and math.sin(a0)<-.72:continue                # göstergenin arkası
+            for y_ in(-1,1):
+                w=TA/n/2;P=[]
+                for k in range(15):u=k/14;R_=(1-u*.80);t=u*4.6;P.append(yz(a0+y_*w*(.50-.46*R_*math.cos(t)),o+g*.80*R_*math.sin(t)*(1 if (i%2)^(y_>0) else -1)))
+                tel(PR_,P,.00062,5);p=P[-1];top(PR_,tuple(p),(.0012,.0012,.0012),0,1)
+            p=yz(a0,o,.0004);d_=(p-Vector((0,0,r))).normalized();b=bmesh.new();bmesh.ops.create_icosphere(b,subdivisions=2,radius=1);M_=Matrix.Translation(p)@d_.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Diagonal((.0016,g*.62,.0009,1));bmesh.ops.transform(b,matrix=M_,verts=b.verts);koy(b,PR_,duz=True)
+def cark():                                                    # tepede ağır ağır dönen taç çark
+    disli(.0372,48,.0024,PR_,(0,0,0),0,0,False);torna(PR_,[(.0265,.0012),(.0275,.0020),(.0288,.0012)],n=48)
+    for q in range(12):a=q*TA/12;torna(CK,[(0,.0022),(.0013,.0020),(.0013,.0008)],(.0320*math.cos(a),.0320*math.sin(a),0),n=8)
 def ibre():
     kutu(KO,(0,0,.0055),(.0013,.0006,.0145),(0,0,0),.0002,1);kutu(KZ,(0,-.0001,.0122),(.0011,.0006,.0036),(0,0,0),.0002,1);torna(PR_,[(0,.0012),(.0018,.0010),(.0024,.0),(0,-.0004)],(0,0,0),(90,0,0),16)
 def isik(i):torna('#ffffff',[(.0050*math.cos(t),.0072*math.sin(t)) for t in np.linspace(0,math.pi/2,9)],(0,0,0),(98,0,0),18)
@@ -93,11 +127,11 @@ def pense(s):
     torna(KZ,[(.0074,0),(.0094,.0012),(.0092,.0032),(.0076,.0044)],(-sx*.0092,.0165,0),(-90,0,0),16)
 OBS={}
 def ekle(ad,f,*a):f(*a);OBS[ad]=bitir(ad,.55,False,.05)
-ekle('govde',govde);ekle('ibre',ibre);ekle('cam',cam)
+ekle('govde',govde);ekle('cark',cark);ekle('ibre',ibre);ekle('cam',cam)
 for i in range(3):ekle('isik%d'%i,isik,i);ekle('tel%d'%i,kablo,i);ekle('kes%d'%i,kesik,i)
 ekle('penseA',pense,1);ekle('penseB',pense,-1)
 if len(sys.argv)>1:
-    import onizle as o;m=bpy.data.materials['v'];m.use_nodes=True;n=m.node_tree;a=n.nodes.new('ShaderNodeVertexColor');a.layer_name='Color';n.links.new(a.outputs[0],n.nodes['Principled BSDF'].inputs['Base Color']);n.nodes['Principled BSDF'].inputs['Roughness'].default_value=.35
+    import onizle as o;m=bpy.data.materials['v'];m.use_nodes=True;m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.9;n=m.node_tree;a=n.nodes.new('ShaderNodeVertexColor');a.layer_name='Color';n.links.new(a.outputs[0],n.nodes['Principled BSDF'].inputs['Base Color']);n.nodes['Principled BSDF'].inputs['Roughness'].default_value=.35
     for i in range(3):OBS['isik%d'%i].location=((i-1)*.019,-.0625,.066);OBS['kes%d'%i].hide_render=i!=2
-    OBS['tel2'].hide_render=True;OBS['ibre'].location=(0,-.0668,.0300);OBS['ibre'].rotation_euler=(0,-1.1,0);OBS['cam'].hide_render=True;OBS['penseA'].location=OBS['penseB'].location=(.13,-.02,.06);OBS['penseA'].rotation_euler=(0,0,.25);OBS['penseB'].rotation_euler=(0,0,-.25);o.cek('/home/claude/gecici/tt/bm.jpg',(.03,0,.065),.50,-14,.16,1100,800,70,24)
-else:bpy.ops.export_scene.gltf(filepath='/home/claude/gecici/model/cikti/esya2.glb',export_format='GLB',export_apply=True,export_animations=False,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_materials='PLACEHOLDER',export_yup=True,export_texcoords=False)
+    OBS['tel2'].hide_render=True;OBS['ibre'].location=(0,-.0668,.0300);OBS['ibre'].rotation_euler=(0,-1.1,0);OBS['cam'].hide_render=True;OBS['penseA'].location=OBS['penseB'].location=(.13,-.02,.06);OBS['penseA'].rotation_euler=(0,0,.25);OBS['penseB'].rotation_euler=(0,0,-.25);OBS['cark'].location=(0,0,.1010);[o.cek(os.environ.get('CIK','/tmp/')+'bm%d.jpg'%i,(.0,0,.065),.42,a,.12,900,800,75,20) for i,a in enumerate((-20,62,175))]
+else:bpy.ops.export_scene.gltf(filepath=os.environ.get('CIK','/tmp/')+'esya5.glb',export_format='GLB',export_apply=True,export_animations=False,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_materials='PLACEHOLDER',export_yup=True,export_texcoords=False)

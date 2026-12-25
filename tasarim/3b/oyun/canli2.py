@@ -6,8 +6,8 @@ import canli as c1
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter,zoom,distance_transform_edt
 from PIL import Image
-R=c1.R;OLC=c1.OLC;WN=c1.WN;BN=c1.BN;EKK=['Cene','Dil','KulakL','KulakR','KasL','KasR','UKL','UKR','AKL','AKR','BurL','BurR'];IF=['gul','uzg','alay','snr','yay','yuv','bas','dud','yan'];CIK='/home/claude/gecici/model/cikti/'
-C_=ctypes.CDLL(os.path.dirname(os.path.abspath(__file__))+'/pis.so')
+R=c1.R;OLC=c1.OLC;WN=c1.WN;BN=c1.BN;EKK=['Cene','Dil','KulakL','KulakR','KasL','KasR','UKL','UKR','AKL','AKR','BurL','BurR'];IF=['gul','uzg','alay','snr','yay','yuv','bas','dud','yan'];CIK=os.environ.get('CIK','/home/claude/gecici/model/cikti/')
+C_=ctypes.CDLL(os.environ.get('PIS',os.path.dirname(os.path.abspath(__file__))+'/pis.so'))
 rgb=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.maximum(c,1e-6)**(1/2.4)-.055)
 def hsh(I):
     q=(I.astype(np.int64)*np.array([73856093,19349663,83492791])).sum(-1)&0xffffffff;q=(q^(q>>13))*1274126177&0xffffffff;return ((q^(q>>16))&0xffff)/65535.
@@ -175,7 +175,7 @@ class K2(Kisi):
     def kabuk(s,ad,kes,ofs,oran,kal=.0045,ince=2,ek=None,m='kumas',ic_=.016):
         """kes(Q)->alan (pozitif = kesilir); ofs(Q)->uzaklık. Kapalı katı − içi; görünmeyen iç yüz atılır."""
         lo,h,n,Q,D=s.A_;m2=(n-1)*2+1;of=ofs(Q) if callable(ofs) else np.full(D.shape,ofs);d=zoom((D-of).astype(np.float32),m2/n,order=1,grid_mode=False)[:m2[0],:m2[1],:m2[2]];I=np.argwhere(np.abs(d)<.022);X=d.copy();q=lo+I*h*.5;X[I[:,0],I[:,1],I[:,2]]=smax(d[I[:,0],I[:,1],I[:,2]],kes(q),.0032);dis_=np.argwhere(d<=-.022);X[d<=-.022]=np.where(kes(lo+dis_*h*.5)>0,.02,-.02);h2=np.full(3,h*.5);v,f,_,_=measure.marching_cubes(X,0,spacing=tuple(h2));v=v+lo;f=f[:,::-1]
-        a,b,c=v[f[:,0]],v[f[:,1]],v[f[:,2]];dx=(v-lo)/h;import scipy.ndimage as nd;dv=nd.map_coordinates(D-of,dx.T,order=1);ic=(D_:=nd.map_coordinates(D,dx.T,order=1))<-.004;f=f[~ic[f].all(1)]
+        a,b,c=v[f[:,0]],v[f[:,1]],v[f[:,2]];dx=(v-lo)/h;import scipy.ndimage as nd;dv=nd.map_coordinates(D-of,dx.T,order=1);ic=(D_:=nd.map_coordinates(D,dx.T,order=1))<getattr(s,'icE',-.004);f=f[~ic[f].all(1)]
         f=parcala(v,f);P,F=sadelestir(v,f,oran);s.koy('beden',ad,P,F,s.agr(P),m=m);s.KES[ad]=kes;return P,F
     def giyin(s):
         r=s.r_;K=s.K;n=A(K['Neck']['bas']);ek=nor(A(K['Head']['bas'])-n+A([0,.012,0]));hz=K['Hips']['bas'][2];sh=A(K['LeftArm']['bas']);dr=nor(A(K['LeftForeArm']['bas'])-sh);lo=A([-.62,-.36,hz-.20]);hi=A([.62,.24,n[2]+.10]);s.A_=s.alan(lo,hi,.0072)

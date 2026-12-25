@@ -1,8 +1,8 @@
 /* Kampüs Koşusu sahnesi: yol, kampüs, engeller ve kamera. Oyun durumu kurallar.js'den gelir; burası yalnızca çizer.
    Her model türü tek çizimle (InstancedMesh) basılır; ufuk hafifçe aşağı ve yana kıvrılır, böylece uzaktaki parçalar belirirken görünmez. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-111/oyunlar/uc/three.js?v=22350";
-import { Kosucu } from "/yunusemredemir051-create/kampuscep/onizleme-111/oyunlar/kampus-kosusu/kosucu.js?v=22350";
-const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), M = "/yunusemredemir051-create/kampuscep/onizleme-111/oyunlar/kampus-kosusu/m/", UZAK = 165, S = 2.1;
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-112/oyunlar/uc/three.js?v=20840";
+import { Kosucu } from "/yunusemredemir051-create/kampuscep/onizleme-112/oyunlar/kampus-kosusu/kosucu.js?v=20840";
+const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), M = "/yunusemredemir051-create/kampuscep/onizleme-112/oyunlar/kampus-kosusu/m/", UZAK = 165, S = 2.1;
 const ADET = { bariyer: 14, saksi: 14, pankart: 12, kitaplar: 18, kulube: 18, otobus: 14, rampa: 4, agac: 26, agac2: 22, cam: 22, cali: 30, cit: 50, lamba: 16, bank: 12, cicek: 14, fakulte: 5, kutuphane: 4, yurt: 5, salon: 4, kemer: 3, yildiz: 90, miknatis: 3, kalkan: 3, iki: 3 };
 const ENGEL = ["bariyer", "saksi", "pankart", "kitaplar", "kulube", "otobus", "rampa"], GOLGE = [...ENGEL, "agac", "agac2", "cam", "lamba", "kemer"];
 /* günün saatleri: koştukça gündüz → akşamüstü → gece → gündüz */
