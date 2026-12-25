@@ -51,6 +51,7 @@ const rt = () => { const r = new T.WebGLRenderTarget(1024, 512, { depthBuffer: f
 export class Iz {
   constructor(g, m) {
     this.R = gl_; const q = this.g = new T.BufferGeometry(); for (const a of ["position", "normal", "uv"]) q.setAttribute(a, g.attributes[a]); q.setIndex(g.index); this.mt = m.clone(); this.son = rt(); this.taban = null; this.t = this.son.texture; this.L = []; this.z = 0; this.ciz([{ tur: "kan", x: 0, y: 99, z: 0, R: .01, sd: 1, uz: 0, yas: 0 }]);
+    const o = izOrtak(); if (!o.isindi) { o.isindi = 1; const e = this.R.getRenderTarget(); o.kop.uniforms.t.value = this.t; this.gec(o.gec, o.kop); this.R.setRenderTarget(e); }   /* kurumuş leke kopyası ilk patlamada derlenip takılmasın */
   }
   ekle(tur, x, y, z, R, sd, uz = 0, hiz = .5, yas = 0) { this.L.push({ tur, x, y, z, R, sd: sd % 61, uz, hiz, yas }); if (this.L.length > 9) this.L[0].yas = 1; this.kirli = 1; this.z = 0; }
   gec(hedef, m, geo) { const o = izOrtak(), R = this.R; o.m.geometry = geo || o.dz; o.m.material = m; R.setRenderTarget(hedef); R.render(o.s, o.c); }
