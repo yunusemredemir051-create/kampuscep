@@ -1,5 +1,5 @@
 rules_version = '2';
-// KampüsCepte — Firestore güvenlik kuralları (v9 · 23 Kasım 2026: haber tıklanma sayacı · v8 · 22 Kasım 2026: Yol Arkadaşı kız/erkek kilidi ve katılma sınırı · v7 · 22 Kasım 2026: Yol Arkadaşı ilan kimliği ve güncelleme denetimi · v6 · 3 Kasım 2026: menü tarih penceresi, oy hız sınırı, tekil şikayet, indirme hız sınırı · Google girişli yorum + hız sınırı + küfür filtresi + hesap başına sabit, benzersiz takma ad)
+// KampüsCepte — Firestore güvenlik kuralları (v10 · 23 Aralık 2026: VİRAL sınıf oyunu · v9 · 23 Kasım 2026: haber tıklanma sayacı · v8 · 22 Kasım 2026: Yol Arkadaşı kız/erkek kilidi ve katılma sınırı · v7 · 22 Kasım 2026: Yol Arkadaşı ilan kimliği ve güncelleme denetimi · v6 · 3 Kasım 2026: menü tarih penceresi, oy hız sınırı, tekil şikayet, indirme hız sınırı · Google girişli yorum + hız sınırı + küfür filtresi + hesap başına sabit, benzersiz takma ad)
 service cloud.firestore {
   match /databases/{db}/documents {
 
@@ -347,6 +347,84 @@ service cloud.firestore {
         && (resource == null || !('zaman' in resource.data) || request.time > resource.data.zaman + duration.value(1, 's'))
         && (!('puan' in request.resource.data) || (request.resource.data.puan is int && request.resource.data.puan >= 1 && request.resource.data.puan <= 5))
         && (!('reaksiyon' in request.resource.data) || request.resource.data.reaksiyon in [-1, 0, 1]);
+    }
+
+    // ---- VİRAL sınıf oyunu (v10 · 23 Aralık 2026) ----
+    // Oyunu yalnızca site yöneticisi kurar. Kurarken büyük ekranın anonim kimliğini (ekran) belirler; oyunu o ekran ilerletir.
+    // Oyuncular yalnızca kendi kanalını, kendi cevabını ve kendi kalp sayısını yazar.
+    match /viralEkran/{es} {
+      allow get: if girisli();
+      allow create: if girisli() && es.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['uid', 'zaman'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.zaman == request.time;
+      allow update: if yonetici() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['oyun']);
+      allow list, delete: if yonetici();
+    }
+    match /oyunlar/{kod} {
+      function oyun() { return get(/databases/$(db)/documents/oyunlar/$(kod)).data; }
+      function ekranMi() { return girisli() && oyun().ekran == request.auth.uid; }
+      function kanalVar() { return exists(/databases/$(db)/documents/oyunlar/$(kod)/oyuncular/$(request.auth.uid)); }
+      function cevapUygun(d) {
+        return (d is int && d >= 0 && d <= 2)
+          || (d is string && d.size() >= 3 && d.size() <= 80 && !kufurlu(d))
+          || (d is map && d.size() <= 8);
+      }
+      allow get: if girisli();
+      allow list: if yonetici();
+      allow create: if yonetici() && kod.matches('^[0-9]{5}$') && request.resource.data.sahip == request.auth.uid;
+      allow update: if (yonetici() || (girisli() && resource.data.ekran == request.auth.uid))
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['kod', 'sahip', 'ekran']);
+      allow delete: if yonetici();
+
+      match /oyuncular/{uid} {
+        allow read: if girisli();
+        // Kanal bir kez açılır; adı sonradan değişmez
+        allow create: if girisli() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['ad', 'av', 'zaman'])
+          && request.resource.data.ad is string && request.resource.data.ad.size() <= 18
+          && request.resource.data.ad.matches('^[\\p{L}0-9][\\p{L}0-9 ._-]*[\\p{L}0-9.]$') && !kufurlu(request.resource.data.ad)
+          && request.resource.data.av is string && request.resource.data.av.matches('^[ab][0-9]{2}$')
+          && request.resource.data.zaman == request.time
+          && oyun().asama != 'podyum' && !(uid in oyun().atilan);
+        allow delete: if yonetici();
+      }
+      // Kimlik = tur_uid: kişi başı tur başına tek cevap, yalnızca o tur açıkken
+      match /cevaplar/{id} {
+        allow get: if girisli() && (id.matches('^[a-z0-9]+_' + request.auth.uid + '$') || yonetici() || ekranMi());
+        allow list: if yonetici() || ekranMi();
+        allow create: if girisli()
+          && request.resource.data.keys().hasOnly(['uid', 'tur', 'deger', 'zaman'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.zaman == request.time
+          && id == request.resource.data.tur + '_' + request.auth.uid
+          && cevapUygun(request.resource.data.deger)
+          && oyun().kabul == true && oyun().tur == request.resource.data.tur
+          && !(request.auth.uid in oyun().atilan) && kanalVar();
+        allow delete: if yonetici();
+      }
+      // Final: saniyede birden sık yazılamaz, her yazımda en çok 30 kalp eklenir
+      match /kalpler/{uid} {
+        function kalpUygun() {
+          return request.resource.data.keys().hasOnly(['uid', 'hedef', 'adet', 'zaman'])
+            && request.resource.data.uid == uid && request.resource.data.zaman == request.time
+            && request.resource.data.adet is int && request.resource.data.adet > 0
+            && oyun().asama == 'kalp' && request.resource.data.hedef in oyun().veri.finalist
+            && !(uid in oyun().veri.finalist) && !(uid in oyun().atilan) && kanalVar();
+        }
+        allow read: if yonetici() || ekranMi();
+        allow create: if girisli() && request.auth.uid == uid && kalpUygun() && request.resource.data.adet <= 30;
+        allow update: if girisli() && request.auth.uid == uid && kalpUygun()
+          && request.resource.data.hedef == resource.data.hedef
+          && request.resource.data.adet > resource.data.adet && request.resource.data.adet <= resource.data.adet + 30
+          && request.time > resource.data.zaman + duration.value(1, 's');
+        allow delete: if yonetici();
+      }
+      // Sunucunun telefonundan büyük ekrana komut
+      match /kontrol/{ad} {
+        allow read: if yonetici() || ekranMi();
+        allow write: if yonetici();
+      }
     }
   }
 }

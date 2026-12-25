@@ -12,7 +12,7 @@
   function betik(u) { return new Promise(function (t, r) { if (window.FIREBASE_AYAR) return t(); var s = document.createElement("script"); s.src = u; s.onload = t; s.onerror = r; document.head.appendChild(s); }); }
   function hesap() {
     if (window.KC_TABLO_DENEME) return Promise.resolve(KC_TABLO_DENEME.hesap);
-    if (!hesapSoz) hesapSoz = betik("/firebase-ayar.js").then(function () { return import("/oyunlar/hesap.js?v=4"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
+    if (!hesapSoz) hesapSoz = betik("/firebase-ayar.js").then(function () { return import("/oyunlar/hesap.js?v=5"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
     return hesapSoz;
   }
   /* Firebase'i boşuna indirmemek için: daha önce giriş yapıldığı bilinmiyorsa hesap yalnızca sonuç ekranında sorulur */
@@ -32,8 +32,18 @@
     var o = { b: b.id, t: b.tohum }; iste("/basla", { oyun: id, bilet: b.id }).then(function (v) { bilet[id] = v.bilet; }).catch(function () { o.b = null; }); return o;
   }
 
+  /* ---- profil fotoğrafı: dokununca büyür, uygunsuzsa bildirilir ---- */
+  function fotoAdres(id) { return (window.KC_MASA_SUNUCU || SUNUCU) + "/foto/" + id; }
+  function cihaz() { try { var a = localStorage.getItem("kc-oyun-cihaz") || ""; if (!/^[a-z0-9-]{40,80}$/.test(a)) { a = Array.from(crypto.getRandomValues(new Uint8Array(30))).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); localStorage.setItem("kc-oyun-cihaz", a); } return a; } catch (e) { return ""; } }
+  function fotoBildir(id) { return jeton().then(function (j) { return iste("/fotosikayet", { foto: id, cihaz: cihaz() }, j); }).then(function () { kcBildirim("Fotoğraf yöneticiye bildirildi", "ok"); }, function (e) { kcBildirim(e.kod === "kendin" ? "Bu senin fotoğrafın" : "Bildirilemedi, sonra yeniden dene", "uyari"); }); }
+  function fotoAc(id, ad) {
+    var d = document.createElement("div"), once = document.activeElement; d.className = "tb-foto"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", ad); d.innerHTML = '<div><img src="' + fotoAdres(id) + '" alt="" width="256" height="256"><b data-ceviri-yok>' + esc(ad) + '</b><button type="button" class="kd ikincil" data-b><span>Uygunsuz fotoğrafı bildir</span></button><button type="button" class="kd"><span>Kapat</span></button></div>';
+    var kapat = function () { d.remove(); removeEventListener("keydown", tus, true); if (once && once.focus) once.focus(); }, tus = function (e) { if (e.key === "Escape") { e.stopPropagation(); kapat(); } }; addEventListener("keydown", tus, true); d.onclick = function (e) { e.stopPropagation(); var b = e.target.closest("button"); if (b && "b" in b.dataset) fotoBildir(id); if (b || e.target === d) kapat(); }; (document.getElementById("yk") || document.body).appendChild(d); d.querySelector(".kd:not(.ikincil)").focus();
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-foto]"); if (b) { e.stopPropagation(); fotoAc(b.dataset.foto, b.dataset.ad); } }, true);
+
   /* ---- tablo görünümü ---- */
-  function avatar(x) { return /^img:[a-z0-9]+$/.test(x.av || "") ? '<span class="tb-av"><img src="/gorseller/avatar/' + x.av.slice(4) + '.webp" alt="" width="96" height="96" loading="lazy" onerror="this.remove()"></span>' : '<span class="tb-av harf" style="--h:' + (Array.from(x.ad).reduce(function (a, c) { return a * 31 + c.codePointAt(0) | 0; }, 7) >>> 0) % 360 + '">' + esc(Array.from(x.ad)[0].toLocaleUpperCase("tr-TR")) + "</span>"; }
+  function avatar(x) { var f = /^foto:([0-9a-f]{24})$/.exec(x.av || ""); if (f) return '<button type="button" class="tb-av" data-foto="' + f[1] + '" data-ad="' + esc(x.ad) + '" aria-label="Fotoğrafı aç"><img src="' + fotoAdres(f[1]) + '" alt="" width="256" height="256" loading="lazy" onerror="this.remove()"></button>'; return /^img:[a-z0-9]+$/.test(x.av || "") ? '<span class="tb-av"><img src="/gorseller/avatar/' + x.av.slice(4) + '.webp" alt="" width="96" height="96" loading="lazy" onerror="this.remove()"></span>' : '<span class="tb-av harf" style="--h:' + (Array.from(x.ad).reduce(function (a, c) { return a * 31 + c.codePointAt(0) | 0; }, 7) >>> 0) % 360 + '">' + esc(Array.from(x.ad)[0].toLocaleUpperCase("tr-TR")) + "</span>"; }
   function sevAdi(o, s) { var x = (o.seviyeler || []).filter(function (y) { return y[0] === s; })[0]; return x ? '<small data-baglam="oyun">' + esc(x[1]) + "</small>" : ""; }
   var TAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-1.7 10.5H4.7z" fill="currentColor"/></svg>';
   function cizTablo(o, v) {
@@ -42,7 +52,10 @@
     return '<ol class="tb-kursu">' + k(1) + k(0) + k(2) + "</ol>" + (l.length > 3 ? '<ol class="tb-l" start="4">' + l.slice(3).map(function (x) { return "<li" + (x.ben ? ' class="ben"' : "") + '><i class="tb-n">' + x.sira + "</i>" + avatar(x) + "<span><b data-ceviri-yok>" + esc(x.ad) + "</b>" + sevAdi(o, x.sev) + "</span><strong data-ceviri-yok>" + o.yaz(x.puan) + "</strong></li>"; }).join("") + "</ol>" : "");
   }
   function kalanYazi(o, n) { return n == null ? "" : "<span>İlk 10’a " + (o.ters ? n + " ms kaldı" : KC_OYUN.sayi(n) + " puan kaldı") + "</span>"; }
-  function benim(o, v) {
+  /* oyun altını: yalnızca Yalancılar Kahvesi'nde kazanılır ve orada harcanır */
+  function altin(v) { return v.ben && v.ben.altin > 0 ? '<p class="tb-altin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f6b52c"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="#a8670c" stroke-width="1.6"/></svg><span>Altının</span><b data-ceviri-yok>' + v.ben.altin + "</b></p>" : ""; }
+  function benim(o, v) { return benimSira(o, v) + altin(v); }
+  function benimSira(o, v) {
     var b = v.ben; if (!b) return '<button type="button" class="kd ikincil tb-gir" data-tb="giris"><span>Tabloya girmek için giriş yap</span></button>';
     if (!b.sira) return '<p class="tb-ben yok"><span>Bu oyunda henüz tabloda değilsin</span></p>';
     return '<div class="tb-ben"><span class="tb-sira"><small>Sıran</small><b data-ceviri-yok>' + b.sira + "</b></span><span><small>Puanın</small><b data-ceviri-yok>" + o.yaz(b.puan) + "</b></span>" + (b.sira > 10 ? '<em>' + kalanYazi(o, b.kalan) + "</em>" : b.sira === 1 ? "<em>Zirvedesin</em>" : "<em>İlk 10’dasın</em>") + "</div>";
@@ -54,7 +67,7 @@
       if (!cevrim()) return yok("Tablo internet gelince görünür.");
       jeton().then(function (j) { return (j ? bekleyenler(j) : Promise.resolve()).then(function () { return iste("/tablo?oyun=" + o.id, null, j).then(function (v) {
         if (el.__s !== sayac) return; son = v; if (v.ben && v.ben.ad && avatarim() && avatarim() !== v.ben.av) iste("/ad", { ad: v.ben.ad, av: avatarim() }, j).catch(function () {});
-        ic.innerHTML = cizTablo(o, v) + benim(o, v) + (o.yonet && v.ben && v.ben.ad ? '<button type="button" class="tb-sil" data-tb="sil">Adımı ve puanlarımı tablodan sil</button>' : "") + (o.yonet && v.yonetici ? '<button type="button" class="tb-sil" data-tb="cikar">Yönetici: birini tablodan çıkar</button>' : ""); }); }); })
+        ic.innerHTML = cizTablo(o, v) + benim(o, v) + (o.yonet && v.ben && v.ben.ad ? '<button type="button" class="tb-sil" data-tb="sil">Adımı ve puanlarımı tablodan sil</button>' : "") + (o.yonet && v.yonetici ? '<button type="button" class="tb-sil" data-tb="cikar">Yönetici: birini tablodan çıkar</button><button type="button" class="tb-sil" data-tb="sikayet">Yönetici: şikâyetler</button><button type="button" class="tb-sil" data-tb="hatalar">Yönetici: oyun hataları</button>' : ""); }); }); })
         .catch(function () { yok("Tabloya şu an ulaşılamıyor.", true); });
     }
     el.onclick = function (e) {
@@ -62,13 +75,15 @@
       if (is === "yenile") getir();
       else if (is === "giris") { b.disabled = true; girisYap().then(function (ok) { b.disabled = false; if (ok) getir(); }); }
       else if (is === "sil") { if (b.dataset.emin) jeton().then(function (j) { return iste("/sil", {}, j); }).then(function () { kcBildirim("Tablodan silindin", "ok"); getir(); }).catch(function () { kcBildirim("Tabloya şu an ulaşılamıyor.", "hata"); }); else { b.dataset.emin = 1; b.classList.add("emin"); b.textContent = "Emin misin? Silmek için yeniden dokun"; } }
+      else if (is === "sikayet") { var sk = document.createElement("div"); sk.className = "tb-sk"; sk.setAttribute("data-ceviri-yok", ""); b.replaceWith(sk); var AD = { kufur: "Küfür ve hakaret", taciz: "Taciz ya da tehdit", spam: "Rahatsız edici mesaj", hile: "Hile", foto: "Uygunsuz fotoğraf", diger: "Başka bir neden" }, yaz = function (sil) { jeton().then(function (j) { return iste("/sikayetler", sil ? { sil: sil } : {}, j); }).then(function (c) { sk.textContent = c.l.length ? "" : "Şikâyet yok"; c.l.forEach(function (s) { var d = document.createElement("article"), h = document.createElement("b"), p = document.createElement("small"), k = document.createElement("button"); h.textContent = s.kimAd + ": " + (AD[s.neden] || s.neden); p.textContent = "Şikâyet eden: " + s.edenAd + ", " + new Date(s.zaman).toLocaleString("tr-TR") + ", masa " + s.masa; d.append(h, p); if (/^[0-9a-f]{24}$/.test(s.foto || "")) { var fr = document.createElement("img"), fk = document.createElement("button"); fr.src = fotoAdres(s.foto); fr.alt = ""; fr.width = fr.height = 128; fr.onerror = function () { fr.remove(); fk.remove(); }; fk.type = "button"; fk.className = "tb-sil"; fk.textContent = "Fotoğrafı kaldır"; fk.onclick = function () { jeton().then(function (j) { return iste("/fotokaldir", { foto: s.foto }, j); }).then(function () { kcBildirim("Fotoğraf kaldırıldı", "ok"); yaz(s.id); }, function () { kcBildirim("Kaldırılamadı", "uyari"); }); }; d.append(fr, fk); } (s.mesajlar || []).forEach(function (m) { var q = document.createElement("p"); q.textContent = m.ad + ": " + m.m; d.append(q); }); k.type = "button"; k.className = "tb-sil"; k.textContent = "Kaydı sil"; k.onclick = function () { yaz(s.id); }; d.append(k); sk.append(d); }); }, function () { kcBildirim("Şikâyetler alınamadı", "uyari"); }); }; yaz(); }
+      else if (is === "hatalar") { var hk = document.createElement("div"); hk.className = "tb-sk"; hk.setAttribute("data-ceviri-yok", ""); b.replaceWith(hk); var hy = function (sil) { jeton().then(function (j) { return iste("/hatalar", sil ? { sil: true } : {}, j); }).then(function (c) { hk.textContent = c.l.length ? "" : "Hata kaydı yok"; c.l.forEach(function (x) { var d = document.createElement("article"), h = document.createElement("b"), p = document.createElement("small"), q = document.createElement("p"); h.textContent = x.n + " kez · " + x.yer; p.textContent = x.cihaz + " · sürüm " + (x.surum || "-") + " · son " + new Date(x.son).toLocaleString("tr-TR"); q.textContent = x.m; d.append(h, p, q); hk.append(d); }); if (c.l.length) { var t = document.createElement("button"); t.type = "button"; t.className = "tb-sil"; t.textContent = "Kayıtları temizle"; t.onclick = function () { hy(true); }; hk.append(t); } }, function () { hk.textContent = "Şu an ulaşılamıyor"; }); }; hy(); }
       else if (is === "cikar") { var f = document.createElement("form"); f.className = "tb-form"; f.innerHTML = '<input class="ka-g" aria-label="Oyuncu adı" placeholder="Oyuncu adı" maxlength="24"><button class="kd"><span>Çıkar</span></button>'; b.replaceWith(f); f.onsubmit = function (x) { x.preventDefault(); jeton().then(function (j) { return iste("/cikar", { ad: f.firstChild.value }, j); }).then(getir, function () { kcBildirim("Bu adda oyuncu yok", "uyari"); }); }; }
     };
     if (oku(GIR, 0) !== 1 && !window.KC_TABLO_DENEME) setTimeout(function () { if (el.isConnected && cevrim()) hesap().catch(function () {}); }, 2500);   // düğmeye basınca pencere gecikmesin (tarayıcı engellemesin)
     getir();
   }
   function girisYap() {
-    return hesap().then(function (h) { return h.giris(); }).then(function (s) { if (s === true) { sakla(GIR, 1); return true; } if (s === "tarayici") kcBildirim("Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de aç.", "uyari"); else if (s) kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; }, function () { kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; });
+    return hesap().then(function (h) { return h.giris(); }).then(function (s) { if (s === true) { sakla(GIR, 1); try { dispatchEvent(new Event("kc-oyun-giris")); } catch (e) {} return true; } if (s === "tarayici") kcBildirim("Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de aç.", "uyari"); else if (s) kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; }, function () { kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; });
   }
 
   /* ---- sonuç: gönderilemeyen skor (giriş yok, bağlantı koptu) saklanır, ilk fırsatta gönderilir ---- */
@@ -118,5 +133,5 @@
     for (var i = 0; i < 90; i++) { var s = i % 2 ? 1 : -1, a = -Math.PI / 2 - s * (0.15 + Math.random() * 0.55), h = 520 + Math.random() * 620; P.push({ x: s > 0 ? g + 8 : -8, y: y * 0.62, vx: Math.cos(a) * h * (s > 0 ? 1 : 1), vy: Math.sin(a) * h, r: Math.random() * 6, w: (Math.random() - 0.5) * 12, e: 6 + Math.random() * 6, k: R[i % 5] }); }
     requestAnimationFrame(function f(z) { var dt = Math.min(0.04, (z - once) / 1000), t = (z - t0) / 1000; once = z; x.clearRect(0, 0, g, y); P.forEach(function (p) { p.vy += 1150 * dt; p.vx *= 1 - 0.9 * dt; p.vy *= 1 - 0.5 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.w * dt; x.save(); x.globalAlpha = Math.max(0, Math.min(1, (2.6 - t) * 2)); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.r * 1.7)); x.fillStyle = p.k; x.fillRect(-p.e / 2, -p.e / 3, p.e, p.e / 1.5); x.restore(); }); if (t < 2.6) requestAnimationFrame(f); else c.remove(); });
   }
-  window.KC_TABLO = { hazirla: hazirla, al: al, tablo: tablo, sonuc: sonuc, jeton: jeton };
+  window.KC_TABLO = { hazirla: hazirla, al: al, tablo: tablo, sonuc: sonuc, jeton: jeton, giris: girisYap, fotoAc: fotoAc, fotoBildir: fotoBildir };
 })();

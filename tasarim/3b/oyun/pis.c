@@ -1,0 +1,4 @@
+// UV üçgenlerini doku karesine basar: her piksele üçgen no ve ağırlık merkezi koordinatı
+#include <math.h>
+void ras(int n,const float*uv,int T,int*id,float*b){for(int t=0;t<n;t++){const float*u=uv+t*6;float x0=u[0]*T,y0=u[1]*T,x1=u[2]*T,y1=u[3]*T,x2=u[4]*T,y2=u[5]*T,d=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(fabsf(d)<1e-9f)continue;int ax=floorf(fminf(x0,fminf(x1,x2))-1),bx=ceilf(fmaxf(x0,fmaxf(x1,x2))+1),ay=floorf(fminf(y0,fminf(y1,y2))-1),by=ceilf(fmaxf(y0,fmaxf(y1,y2))+1);if(ax<0)ax=0;if(ay<0)ay=0;if(bx>T)bx=T;if(by>T)by=T;
+for(int y=ay;y<by;y++)for(int x=ax;x<bx;x++){float px=x+.5f-x0,py=y+.5f-y0,v=(px*(y2-y0)-(x2-x0)*py)/d,w=((x1-x0)*py-px*(y1-y0))/d,q=1-v-w,m=fminf(q,fminf(v,w));int k=y*T+x;if(m<-.02f&&(m<-.9f||id[k]>=0))continue;if(m<0){float L=sqrtf(fabsf(d));if(m*L<-1.3f)continue;if(id[k]>=0)continue;}id[k]=t;b[k*3]=q;b[k*3+1]=v;b[k*3+2]=w;}}}

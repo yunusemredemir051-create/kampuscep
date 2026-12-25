@@ -1,0 +1,184 @@
+# Karşılıklı diyaloglar: an | laf atan: laf | cevap veren: cevap      (metinler replikler.txt ile aynı olmalı; sozler.py buradan eşler)
+# Bir lafın cevabı yalnızca burada kendisine yazılmış olandır; oyun başka cevap seçmez.
+# an: atti hedef kart attı · cok3 üç kart attı · G/A/Y turun kartı · agir hedef uzun düşünüyor · yalan hedefin yalanı çıktı · yanlis hedef boşuna şüphelendi · ceza ikisi de olur
+#     dogru boşuna suçlanan konuşur, suçlayan cevaplar · yakalan yakalanan konuşur, yakalayan cevaplar · kurtul hedef kurtuldu · kurtuldu kurtulan konuşur · sinir kabloyu keserken söylenir · esya/domates/gul eşya yiyen konuşur, atan cevaplar
+atti|Paşa: Sen blöf yapma Nazlı, bıyığın ihbar ediyor.|Nazlı: Sen önce yelene bak, kuş yuva yapmış.
+yalan|Paşa: Bu yalanla bakkaldan ekmek alamazsın.|Rıfkı: Sana veresiye bile vermezler.
+agir|Paşa: Kocaoğlan, kart seçiyorsun, gelin değil.|Kocaoğlan: Acele eden aslan, sirkte çalışır.
+yanlis|Paşa: Dolunay mı çarptı Boran? Kartlar tertemizdi.|Boran: Sen yele taradın, ben risk aldım.
+kurtul|Paşa: Bombayı da mı tatlılığınla kandırdın?|Bambu: Evet! Sen deneme, sende patlar!
+atti|Nazlı: Kükreyerek söyleyince doğru olmuyor canım.|Paşa: Miyavlayarak itiraz edince de olmuyor.
+atti|Nazlı: Sen doğru söyleyince saatimi kontrol ediyorum.|Rıfkı: Et, vaktin zaten az kaldı.
+yalan|Nazlı: Yalanı da bal gibi eline yüzüne bulaştırdın!|Kocaoğlan: Olsun. Ben parmağımı yalar geçerim.
+kurtul|Nazlı: Uluma öyle, altı üstü bir kablo kestin.|Boran: Sen kessen dokuz canın birden kaçardı.
+cok3|Nazlı: Üç kart mı? Uykusuz gözle yanlış saymışsın.|Bambu: Uykusuz değilim, tasarımım böyle!
+yalan|Rıfkı: Tahtı bana sat, bu yalanla zaten ineceksin.|Paşa: Alsan ne olur? Kuyruğun sığmaz.
+yanlis|Rıfkı: Altıncı hissin tatilde galiba.|Nazlı: Evet, senin aklının yanına gitti.
+atti|Rıfkı: Yalan yüzünden okunuyor, hem de büyük harflerle.|Kocaoğlan: İyi. Demek okumayı söktün.
+agir|Rıfkı: Düşün Boran düşün, dükkân kapanıyor.|Boran: Kapat. Zaten müşterin yok.
+kurtul|Rıfkı: Bu şansı şişele, yarı yarıya satarız!|Bambu: Olmaz! Sen kapağını bile çalarsın!
+yanlis|Kocaoğlan: Kükredin kükredin, boşa gürledin.|Paşa: Sen uyurken ben en azından deniyorum!
+agir|Kocaoğlan: Nazlı, kart mı seçiyorsun, oje mi?|Nazlı: Sana ikisi de fazla gelir tatlım.
+yalan|Kocaoğlan: Sen yalanı toptan alıyorsun, belli.|Rıfkı: Sana da ayırdım, kış boyu yersin.
+atti|Kocaoğlan: Kartı atarken kulağın oynadı, gördüm.|Boran: Uyanık mıydın sen? Şaşırdım.
+yalan|Kocaoğlan: Yalan söylerken bile yuvarlanıyorsun!|Bambu: Sen yürürken bile yuvarlanıyorsun!
+kurtul|Boran: Kral dediğin kablo keserken gözünü kapatmaz.|Paşa: Kapatmadım. Halkımı selamladım.
+atti|Boran: Sen blöf yapma, suratın ihbar ediyor.|Paşa: Sen önce kendi suratına bak.
+yalan|Boran: Yalanı patinle örttün, kuyruğu dışarıda kaldı.|Nazlı: Kuyruğuma bakma, terbiyesiz.
+cok3|Boran: Üç kart birden. Kümesi mi boşalttın?|Rıfkı: Sana da bir tavuk ayırırım, sus.
+yanlis|Boran: Sen bu burunla kovanı bile bulamazsın.|Kocaoğlan: Seni üç sokaktan alıyor ama.
+atti|Boran: Kartı uzatırken elin titredi, Bambu.|Bambu: Elim değil, göbeğim titredi!
+agir|Bambu: Kral uyudu mu? Üstünü örtelim mi?|Paşa: Kral düşünür, halk bekler.
+kurtul|Bambu: Kaç canın kaldı? Birini bana versene!|Nazlı: Sana can değil, diyet lazım tatlım.
+yanlis|Bambu: Rıfkı Abi bu kez kendine kazık attı!|Rıfkı: Promosyondu o, ilk kazık bedava.
+cok3|Bambu: Üç kart birden! Kış için mi biriktirdin?|Kocaoğlan: Evet. Sana da blöf turşusu kurdum.
+yalan|Bambu: Kötü kurt, kötü yalan! Masalda da böyleydi!|Boran: O masalın sonunu sen bilmiyorsun.
+cok3|Paşa: O kadar kartı nereden buldun?|Bambu: Senin inanmadığın yerden.
+cok3|Paşa: Oo, desteyi mi boşalttın?|Rıfkı: Toptan atınca kargo bedava.
+cok3|Paşa: Oo, desteyi mi boşalttın?|Nazlı: Sana da bıraktım canım, kıyamadım.
+cok3|Rıfkı: Toptan satış mı bu dostum?|Boran: Evet. İade yok, şikâyet hiç yok.
+cok3|Rıfkı: Bu kadar bolluk hayra alamet değil.|Kocaoğlan: Haklısın. Normalde bu kadarını yerim.
+cok3|Kocaoğlan: Dur dur. O kaç karttı öyle?|Bambu: Üç! Sen uyurken saydık!
+cok3|Boran: Sürüyle geldiler ha? Şüpheli.|Nazlı: Kıskanma. Herkes senin gibi yalnız gezmiyor.
+cok3|Bambu: Parmaklarım yetmedi saymaya.|Kocaoğlan: Ayaklarını da kat. Ben öyle yapıyorum.
+cok3 G|Kocaoğlan: Üç Güneş mi? Antalya'da bile bu kadar güneş yok.|Paşa: Gözlüğünü tak, yanma.
+cok3 G|Kocaoğlan: Üç Güneş mi? Antalya'da bile bu kadar güneş yok.|Nazlı: Gözlüğünü tak, yanma.
+cok3 G|Kocaoğlan: Üç Güneş mi? Antalya'da bile bu kadar güneş yok.|Rıfkı: Gözlüğünü tak, yanma.
+cok3 G|Kocaoğlan: Üç Güneş mi? Antalya'da bile bu kadar güneş yok.|Boran: Gözlüğünü tak, yanma.
+cok3 G|Kocaoğlan: Üç Güneş mi? Antalya'da bile bu kadar güneş yok.|Bambu: Gözlüğünü tak, yanma.
+cok3 Y|Nazlı: Üç Yıldız mı? Otel misin sen canım?|Paşa: Evet, kahvaltı da dahil.
+cok3 Y|Nazlı: Üç Yıldız mı? Otel misin sen canım?|Rıfkı: Evet, kahvaltı da dahil.
+cok3 Y|Nazlı: Üç Yıldız mı? Otel misin sen canım?|Kocaoğlan: Evet, kahvaltı da dahil.
+cok3 Y|Nazlı: Üç Yıldız mı? Otel misin sen canım?|Bambu: Evet, kahvaltı da dahil.
+atti|Rıfkı: Bu yalanı evde mi çalıştın?|Nazlı: Yok canım, sana bakınca aklıma geldi.
+atti|Boran: Elin titriyor, hayırdır?|Bambu: Senin yerine utanıyorum.
+atti|Boran: Elin titriyor, hayırdır?|Kocaoğlan: Açlıktan. Uzak dur, karıştırırım.
+atti|Boran: Gözlerin çok şey anlatıyor.|Nazlı: Göz kalemi o canım, roman değil.
+atti|Bambu: Kulağın kızardı. Yalan kulaktan çıkar derler.|Boran: Kulağım gri. Gözünü sildir.
+atti|Nazlı: Senin bu kartlara annen bile inanmaz tatlım.|Rıfkı: İnanmaz tabii, beni o yetiştirdi.
+atti|Paşa: Aynen aynen. Ben de padişahın torunuyum zaten.|Bambu: Gerçekten mi? Elini öpeyim mi?
+atti|Paşa: Aynen aynen. Ben de padişahın torunuyum zaten.|Kocaoğlan: Memnun oldum. Bayram harçlığı var mı?
+atti|Rıfkı: Az önce bir yutkundun sanki?|Paşa: Kral yutkunmaz, gargara yapar.
+atti|Nazlı: Canım, burnun mu uzadı senin, ışıktan mı?|Bambu: Işıktan! Ben yandan daha zayıfım!
+atti|Nazlı: Canım, burnun mu uzadı senin, ışıktan mı?|Paşa: Asalet o. Uzaktan öyle görünür.
+atti|Kocaoğlan: Ben yavaşım ama saf değilim. Kaç kart attın?|Rıfkı: Kaç tane görmek istersin abi?
+atti|Boran: Kalbin hızlı atıyor. Duyuyorum.|Paşa: Kral yüreği o. Davul gibi çalar.
+atti|Bambu: Aaa, sen niye terledin?|Rıfkı: Yanımda soba var, vicdan değil.
+atti|Bambu: Aaa, sen niye terledin?|Kocaoğlan: Kış günü kürkle oturuyorum evladım.
+atti|Rıfkı: Kuyruğun açıkta kalmış dostum.|Boran: Dokunma. Son dokunan hâlâ sol eliyle yazıyor.
+atti|Paşa: Bıyıkların titriyor, hayırdır?|Rıfkı: Anten onlar, maçı çekiyor.
+atti|Boran: Kuzu postuna mı girdin sen?|Paşa: Kuzu mu? Onu öğlen yedim ben.
+atti|Nazlı: Hmm, burnuma balık kokuyor.|Kocaoğlan: Öğlenden kaldı. Cebimde.
+atti|Paşa: Hmm. Kokunu aldım senin.|Boran: Parfüm o. Pahalı.
+yalan|Paşa: Bu yalanı söylerken yüzün bile kızarmadı, helal olsun.|Nazlı: Fondöten canım. Sana da lazım.
+yalan|Paşa: Blöfün de senin gibi, tüy siklet.|Bambu: Tüy siklet mi? Bir de sandalyeye sor!
+yalan|Paşa: Yalan parayla olsa çoktan batardın sen.|Rıfkı: Battım zaten. Bu üçüncü iflasım.
+yalan|Rıfkı: Bu blöfü ikinci elden mi aldın dostum?|Kocaoğlan: Senden aldım. Garantisi vardı hani?
+yalan|Rıfkı: Senin yalanın bacağı kısa değil, bacağı yok.|Bambu: Yuvarlanıyor işte! Bana çekmiş!
+yalan|Kocaoğlan: Öyle bir yalan attın ki kış uykum kaçtı.|Boran: Ninni söyleyeyim mi? Ama ulurum.
+yalan|Kocaoğlan: O blöfe arılar bile güler.|Paşa: Gülsünler. Halkı eğlendirmek görevim.
+yalan|Boran: Bu blöfle seni sürüye çaycı bile almazlar.|Kocaoğlan: İyi. Çayı getirene kadar içerim zaten.
+yalan|Boran: Yalanın topallıyor. Baston verelim mi?|Rıfkı: Kaça? İki tane alırım.
+yalan|Bambu: Yalanın o kadar tatlı ki az kalsın yiyordum.|Nazlı: Ye canım, kalorisi yok.
+yalan|Bambu: Blöfün göbeğimden büyük.|Kocaoğlan: Yarışmayalım. İkimiz de kaybederiz.
+yalan|Nazlı: Fare bile senden iyi saklanır.|Boran: Saklanmadım. Dikkatini ölçtüm.
+yanlis|Rıfkı: Sana bir köprü satayım mı?|Paşa: Önce geçen sattığın köprü nerede, onu söyle!
+ceza|Bambu: Kötü oynuyorsun ama tatlısın.|Boran: Tatlı deme bana. İtibarım var.
+ceza|Boran: Titreme, ısırmam. Bugün.|Rıfkı: Yarın için randevu mu alayım?
+ceza|Boran: Senden atkı bile olmaz.|Nazlı: Olmaz canım. Benden ancak vitrin olur.
+yanlis|Paşa: Bu şüpheyle saraya bekçi bile olamazsın.|Kocaoğlan: Olmayayım. Gece uyuyorum zaten.
+yanlis|Nazlı: Şüphelenmek sana yakışmıyor tatlım, bırak.|Boran: Ceket yakışıyor ya, yeter.
+yanlis|Rıfkı: Sana gözlük satayım, ikinci camı bedava.|Nazlı: Gözüm sağlam. Seni görmek istemiyor sadece.
+yanlis|Rıfkı: Bu şüpheyi iade edelim, kusurlu çıktı.|Bambu: Fişim yok ki! Onu da yedim!
+yanlis|Kocaoğlan: Boşa bağırdın. Boğazın acıdı mı?|Paşa: Acımadı. Öhö. Ihlamur var mı?
+yanlis|Boran: Sen iz değil, gölge kovalıyorsun.|Bambu: Kendi gölgemmiş. Ne kadar tombul!
+yanlis|Boran: Yanlış iz. Eve dön.|Nazlı: Topuklu giydim, yürüyemem.
+yanlis|Bambu: Büyük dedektif, küçük isabet!|Boran: Dosya kapanmadı. Seni de yazdım.
+yanlis|Bambu: Yanıldı, yanıldı! Bombayı kazandı!|Rıfkı: Sevinme. Sıradaki müşteri sensin.
+dogru|Nazlı: Ay, benim gibi bir hanıma iftira! Yazık!|Paşa: Özür dilerim. Ama bıyığın kışkırttı.
+dogru|Rıfkı: Dürüst esnafa iftira atılır mı yahu?|Boran: Dürüst esnaf nerede? Göremedim.
+dogru|Kocaoğlan: Ayıp ettin. Ayı dediğin dürüst olur.|Nazlı: Ne bileyim canım, cebinden balık kokusu geliyor.
+dogru|Boran: Kurda iftira atan rahat uyumaz.|Kocaoğlan: Uyurum. Beş ay uyurum.
+dogru|Bambu: İftira! Bambum şahit, sorun ona!|Rıfkı: Şahidi az önce yedin dostum.
+dogru|Rıfkı: Bir kere doğru söyledim, inanmadın!|Kocaoğlan: Önceden haber ver. Hazırlanalım.
+dogru|Paşa: Ha ha! Özür dilekçeni bekliyorum.|Bambu: Yazarım! Pastel boyam var!
+dogru|Nazlı: Özür dilerken çiçek de getir canım.|Rıfkı: Mevsim kış. Buz versem olur mu?
+dogru|Paşa: Şüphe değil bu, iftira!|Boran: İftira değil. Refleks.
+yakalan|Paşa: Şey... Kral şakası yaptım.|Nazlı: Çok güldük canım. Hadi, kabloyu kes.
+yakalan|Nazlı: Patim kaydı canım, vallahi.|Paşa: İyi. Bombaya doğru kaysın şimdi.
+yakalan|Nazlı: Küstüm. Mama da istemem.|Bambu: Mamayı ben alabilir miyim?
+yakalan|Rıfkı: He he. Eğitim amaçlıydı.|Kocaoğlan: Öğrendim. Şimdi senin sınavın var.
+yakalan|Rıfkı: Kahretmesin, müşteri uyanık çıktı.|Boran: Müşteri her zaman haklıdır.
+yakalan|Kocaoğlan: Yakalandım. Sarılsak geçer mi?|Nazlı: Elbisem kırışır canım. Kablo kes.
+yakalan|Boran: Kimseye anlatma bunu.|Bambu: Anlatmam. Sadece herkese.
+yakalan|Boran: Yalnız kurt, yalnız yakalandı.|Rıfkı: Kartvizitine yazdırayım mı bunu?
+kurtul|Rıfkı: Nasıl kurtuldun? Sırrını sat bana.|Nazlı: Kıskanma tatlım, çalış senin de olur.
+kurtul|Rıfkı: Nasıl kurtuldun? Sırrını sat bana.|Kocaoğlan: Dua ettim. Bir de acıktım.
+kurtuldu|Paşa: Korkmadım ki! Kim ağladı?|Kocaoğlan: Sen. Mendilim hâlâ sende.
+kurtuldu|Nazlı: Ay bayılıyordum, tutun beni!|Paşa: Tutamam, ben de bayılıyorum.
+kurtuldu|Kocaoğlan: Gel bir sarılayım, korktum be.|Boran: Uzaktan. El salla, yeter.
+kurtuldu|Boran: Bir çay. Demli olsun.|Rıfkı: Benden olsun. Sağ kalana ısmarlarım.
+kurtuldu|Boran: Hiç korkmadım. Pençem ıslak sadece.|Nazlı: Alnın da ıslak canım. Yağmur mu yağdı?
+agir|Rıfkı: Bu arada halı lazım mı?|Kocaoğlan: Kalınsa olur. Üstüne yatarım.
+agir|Boran: Dolunay oldu, hilal oldu, sen hâlâ aynı kart.|Bambu: Acele ettirme! Kartlarımla vedalaşıyorum!
+agir|Kocaoğlan: Sen seçene kadar ben bir kış geçirdim.|Boran: Bir kış daha uyu. Haber veririm.
+agir|Bambu: Hadi hadi hadi hadi!|Paşa: Halk sabırsız. Not ettim.
+sinir|Paşa: Allah belanızı versin pislikler, beni bu hâle siz getirdiniz!|Nazlı: Ay, sinirlenince de çok tatlı oluyor!
+sinir|Paşa: Allah belanızı versin pislikler, beni bu hâle siz getirdiniz!|Rıfkı: Bedduanı paket yapalım, evde edersin!
+sinir|Paşa: Hepinizi saraydan attıracağım, hepinizi!|Bambu: Hi hi! Kızınca kulakları oynuyor!
+sinir|Paşa: Hepinizi saraydan attıracağım, hepinizi!|Boran: Söylen söylen. Tik tak durmuyor.
+sinir|Nazlı: Allah sizi bildiği gibi yapsın, ellerim titriyor!|Paşa: Amin! Ama önce kabloyu kes.
+sinir|Nazlı: Yüzünüze bir daha bakarsam ne olayım!|Kocaoğlan: Bağırma, bomba uyanacak.
+sinir|Rıfkı: Batın inşallah, hepiniz birden iflas edin!|Paşa: Amin! Ama önce kabloyu kes.
+sinir|Rıfkı: Boyunuz devrilsin! Ben buraya çay içmeye gelmiştim!|Kocaoğlan: Bağırma, bomba uyanacak.
+sinir|Kocaoğlan: Evinize ayı girsin inşallah!|Rıfkı: Bedduanı paket yapalım, evde edersin!
+sinir|Kocaoğlan: Yazıklar olsun size. Üstelik karnım da aç!|Boran: Söylen söylen. Tik tak durmuyor.
+sinir|Boran: Buradan kalkarsam hepinizi tek tek ısıracağım!|Bambu: Hi hi! Kızınca kulakları oynuyor!
+sinir|Boran: Buradan kalkarsam hepinizi tek tek ısıracağım!|Nazlı: Ay, sinirlenince de çok tatlı oluyor!
+sinir|Bambu: Hepinizi anneme söyleyeceğim, hepinizi!|Nazlı: Ay, sinirlenince de çok tatlı oluyor!
+sinir|Bambu: Allah cezanızı versin, ben daha çok gencim!|Paşa: Amin! Ama önce kabloyu kes.
+esya|Paşa: Yeleme mi attın sen onu?|Rıfkı: Saç bakımı o. Faturası sonra gelir.
+domates|Paşa: Krala sebze atılmaz!|Kocaoğlan: Domates meyve. Ben bilirim.
+esya|Nazlı: Bunu temizlemesi üç saat!|Boran: İyi. Üç saat sessizlik.
+esya|Rıfkı: Bunun faturası sana kesilir!|Paşa: Saraya yaz. Ödemiyoruz.
+esya|Kocaoğlan: Bari bal ataydın!|Nazlı: Bal pahalı canım, buna şükret.
+esya|Boran: Bunu unutmam, bilesin.|Bambu: Ben unuttum bile! Ne olmuştu?
+esya|Bambu: Ama ben beyazdım!|Rıfkı: Şimdi renkli baskı oldun, daha pahalı.
+gul|Nazlı: Ay, bana mı? Çok şeker.|Paşa: Dikenlerini tek tek ben ayıkladım.
+gul|Kocaoğlan: Çiçek mi? Yenir mi bu?|Bambu: Yenir. Ben iki tane yedim.
+gul|Rıfkı: Gül ha? Karşılığında ne istiyorsun?|Nazlı: Bir kerecik doğru söyle, yeter.
+ceza|Paşa: Kedi misin, minder mi?|Nazlı: Kes sesini be, önüne bak!
+ceza|Bambu: Suratın bambu gibi uzadı.|Nazlı: Sus be, başım şişti!
+ceza|Boran: Titreme, ısırmam. Bugün.|Nazlı: Kes sesini be!
+ceza|Kocaoğlan: Sen bir lokmalıksın be.|Rıfkı: Bana bak, senin var ya... Müşteri velinimettir. Sustum.
+ceza|Nazlı: Ay o surat ne öyle?|Boran: Ulan var ya... Hrrr. Mekân sahibine saygımdan.
+ceza|Paşa: Sen bu masaya fazla küçüksün.|Bambu: Seni var ya seni... Annem kızar, söylemem!
+yalan|Rıfkı: Bu yüzle poker oynama sakın.|Kocaoğlan: Ulan ben seni var ya... Bal. Bal düşün. Sakin.
+ceza|Bambu: Suratın bambu gibi uzadı.|Paşa: Bak şimdi ağzımı... Çay içer misin?
+ceza|Nazlı: Gömleğin güzel, oyunun değil.|Paşa: Senin o yelesiz kafanı... Kralım ben, yakışmaz.
+ceza|Boran: Senden atkı bile olmaz.|Kocaoğlan: Duydum. Umursamadım.
+atti|Rıfkı: Hmm. Tezgâh kokusu alıyorum.|Boran: Gözüme bak da öyle söyle.
+atti|Nazlı: Yüzün kızardı tatlım.|Paşa: Kralın sözü sorgulanmaz.
+atti|Bambu: Hmm hmm hmm. Hmm!|Paşa: Çok konuşma, kartını oyna.
+atti|Boran: Bu koku. Yalan kokusu.|Rıfkı: İspatla dostum, konuşmak bedava.
+atti|Paşa: Gözüme bak. İkisine birden!|Rıfkı: Laf ucuz, kart pahalı.
+atti|Nazlı: Emin misin canım? Çok mu emin?|Kocaoğlan: Lafı bırak, oyununa bak.
+atti|Rıfkı: Bu numarayı ben icat ettim.|Bambu: Ben sadece bambu yiyorum ya.
+atti|Kocaoğlan: Hımm. Burnum bir şey diyor.|Nazlı: Bana mı dedin? Ayıp ettin.
+kurtul|Paşa: Yelen yok, havan var.|Nazlı: Kıskanma tatlım, çalış senin de olur.
+dogru|Paşa: Doğruydu! Şimdi diz çök.|Rıfkı: Kötü yatırım yaptım.
+dogru|Kocaoğlan: Ho ho! Ayı doğru söylemiş!|Paşa: Kral da yanılır bazen.
+dogru|Nazlı: Hi hi! Özür balığı isterim.|Kocaoğlan: Hımm. Yanlış koku almışım.
+dogru|Bambu: Ben dürüst bir pandayım.|Boran: Burnum beni yanılttı.
+dogru|Rıfkı: Dürüstlük en iyi tuzakmış.|Nazlı: Tüh. Bıyığım yanılttı beni.
+dogru|Boran: Hah. Bombayı al bakalım.|Bambu: Ay pardon, yanlış saydım.
+dogru|Paşa: Şüphe değil bu, iftira!|Bambu: Ay pardon, yanlış saydım.
+yakalan|Paşa: Beni mi? Beni mi yakaladın?|Rıfkı: Faturasını da keseyim mi?
+yakalan|Kocaoğlan: Yalan ağır geldi zaten.|Bambu: Oldu mu şimdi? Kes kes!
+yakalan|Bambu: Hi hi, saklandım ama bulundum.|Boran: Kurt izini şaşırmaz.
+yakalan|Bambu: Bir kerecik yaptım, bir!|Kocaoğlan: Olsun, üzülme. Ama kes kabloyu.
+yakalan|Nazlı: Ay, fare gibi yakalandım.|Boran: Hah. Bombayı al bakalım.
+yakalan|Boran: Hrrr. Bu gece uğursuz.|Paşa: Gördün mü? Kral haklıymış!
+yakalan|Bambu: Ayy. Gözlerim zaten mordu.|Nazlı: Demiştim tatlım. Miyav.
+yakalan|Kocaoğlan: Eee, patim yanlış saydı.|Paşa: Gördün mü? Kral haklıymış!
+yakalan|Rıfkı: Sen de tilkiymişsin, helal.|Bambu: Yaşasın! Panda haklı, panda haklı!

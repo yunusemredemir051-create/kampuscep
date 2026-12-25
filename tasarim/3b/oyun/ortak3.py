@@ -39,6 +39,7 @@ def pantolon(k,renk):
 def gomlek_yaka(k,Q,F,renk,yuk=.03,dus=.042,ac=.16):
     y=k.halka(F,Q);c=Q[y].mean(0);y=sorted(y,key=lambda i:math.atan2(Q[i][0]-c[0],Q[i][1]-c[1]));Y=Q[y];n=36;a=np.linspace(-math.pi,math.pi,n,endpoint=False)
     an=np.array([math.atan2(q[0]-c[0],q[1]-c[1]) for q in Y]);X=np.stack([np.interp(a,an,Y[:,j],period=2*math.pi) for j in range(3)],1)
+    Xm=X[(-np.arange(n))%n]*np.array([-1,1,1]);X=(X+Xm)/2                                # simetrik yaka
     # ön (y negatif) = açı ±pi
     def ks(i,t):
         on=max(0,1-abs(abs(a[i])-math.pi)/.55);return [(.000,-.012),(-.002,yuk*.6),(.002,yuk),(.009,yuk*.95),(.016+.012*on,yuk*.2),(.020+.02*on,-dus*.45-.022*on)]

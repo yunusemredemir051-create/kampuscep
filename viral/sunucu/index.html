@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFC21A">
+<title>VİRAL — sunucu</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../viral.css?v=1">
+<style>html, body { margin: 0; height: 100%; background: #FFC21A; overscroll-behavior: none; } #oyun { height: 100vh; height: 100dvh; }</style>
+</head>
+<body>
+<div id="oyun" class="vr" data-renk="sari"></div>
+<noscript>Oyunu açmak için tarayıcında JavaScript açık olmalı.</noscript>
+<script src="../../firebase-ayar.js"></script>
+<script type="module">
+/* Sunucunun telefonu: site yöneticisinin Google hesabıyla açılır (yetkiyi güvenlik kuralları denetler) */
+import { googleVar, googleGiris, arkaUc, oyunKur, oyunVar } from "../arka-firebase.js";
+import { yeniOyun } from "../oyun.js";
+import { sunucuKur } from "../sunucu.js";
+import { e, LOGO } from "../ortak.js";
+const kok = document.getElementById("oyun"), q = new URLSearchParams(location.search), emu = q.has("emu") ? "&emu=1" : "", oku = () => { try { return localStorage.getItem("viralOyun"); } catch { return null; } }, yaz = v => { try { v ? localStorage.setItem("viralOyun", v) : localStorage.removeItem("viralOyun"); } catch {} };
+let bagli; const ac = (kod, uid) => { yaz(kod); kok.className = "vr"; kok.innerHTML = ""; bagli = sunucuKur(kok, arkaUc(kod, uid), { kapat: () => { bagli.bitir(); yaz(""); history.replaceState(null, "", location.pathname + (emu ? "?emu=1" : "")); form(); } }); };
+function form(hata = "") {
+  kok.className = "vr vr-tel"; kok.dataset.renk = "sari";
+  kok.innerHTML = `<form class="giris"><h1>${LOGO}</h1><label><span>Tahtadaki ekran kodu</span><input name="es" maxlength="6" autocapitalize="characters" required value="${e((q.get("e") || "").toUpperCase().slice(0, 6))}"></label><p class="ipucu">Bilgisayarda ${e(location.host)}/viral/ekran sayfasını aç, oradaki kodu yaz.</p><p class="hata" role="alert">${e(hata)}</p><button class="ana">Oyunu kur</button></form>`;
+  const f = kok.querySelector("form"), h = kok.querySelector(".hata"), b = kok.querySelector(".ana");
+  f.onsubmit = async ev => { ev.preventDefault(); b.disabled = true; h.textContent = "";
+    try { const u = await googleGiris(); ac(await oyunKur(f.es.value.trim().toUpperCase(), yeniOyun), u.uid); }
+    catch (x) { console.warn(x); b.disabled = false; h.textContent = x.message === "ekran-yok" ? "Bu kodla açık bir ekran yok. Tahtadaki kodu kontrol et." : x.code === "permission-denied" ? "Bu Google hesabı oyun kuramaz. Site yöneticisi hesabıyla gir." : /popup/.test(x.code || "") ? "Giriş penceresi kapandı. Tekrar dene." : "Bağlanamadık. Tekrar dene."; } };
+}
+const u = await googleVar(), eski = oku();
+if (u && eski && !q.get("e") && await oyunVar(eski).catch(() => false)) ac(eski, u.uid); else form();
+</script>
+</body>
+</html>
