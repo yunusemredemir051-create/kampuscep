@@ -22,7 +22,8 @@
     ["diferansiyel-denklemler", "Diferansiyel Denklemler", "10 ünite · 13 çıkmış sınav", "MAT 201 MAT 223 MAT 224 MAT 271 MAT 272 MAT 213 Mühendislik Matematiği Doç. Dr. Mustafa İnç"],
     ["fizik-1", "Fizik I", "9 ünite · 6 çıkmış sınav", "FİZ 101 FİZ 111 FIZ101 Fizik 1 Genel Fizik mekanik"],
     ["fizik-2", "Fizik II", "10 ünite · 2 çıkmış sınav", "FİZ 102 FIZ102 Fizik 2 Genel Fizik elektrik manyetizma"],
-    ["genel-kimya", "Genel Kimya", "10 ünite · 3 çıkmış sınav", "KİM 101 Kimya Genel Kimya 1"]
+    ["genel-kimya", "Genel Kimya", "10 ünite · 3 çıkmış sınav", "KİM 101 Kimya Genel Kimya 1"],
+    ["termodinamik", "Termodinamik", "10 ünite · 8 çıkmış sınav", "MAK 201 MMT 207 MMT 210 EST 206 MKT 211 Termodinamik 1 Termodinamik 2 Isı Transferi Prof. Dr. Hakan F. Öztop"]
   ].map(function (x) { return { ad: x[1], alt: x[2], ara: x[3], link: "ders.html?d=muhendislik/" + x[0] }; });
   var e = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   /* Aramada büyük/küçük harf ve Türkçe karakter farkı gözetilmez: "istatıstık", "Istatistik" ve "istatistik" aynı sonucu verir */
