@@ -21,7 +21,10 @@
   P.herkese = function (e) { e.r = rnd(1e6); for (var i = 0; i < this.k.length; i++) this.o.gonder(i, e); };
   P.bekle = function (ms, f) { var T = this, n = ++T.gec; T.o.sonra(ms, function () { if (!T.iptal && n === T.gec) f.call(T); }); };
   P.kisiler = function () { return this.k.map(function (x) { return { ad: x.ad, kar: x.kar, bot: x.bot, kablo: x.kablo, var: x.var, adet: x.el.length }; }); };
-  P.basla = function () { this.herkese({ t: "basla", yon: this.yon, kisi: this.kisiler() }); this.bekle(BEKLE.basla, this.dagit); };
+  P.basla = function () { this.herkese({ t: "basla", yon: this.yon, kisi: this.kisiler() }); this.acik = {}; this.kapiN = this.o.kapi ? 32 : 0; this.bekle(BEKLE.basla, this.kapi); };
+  /* çevrim içinde kart, herkesin sahnesi açılınca dağıtılır; yavaş telefon en çok 8 saniye beklenir. Yoksa o oyuncu ilk eli geriden izler */
+  P.kapi = function () { var T = this; if (T.kapiN-- > 0 && T.k.some(function (x, i) { return !x.bot && !T.acik[i]; })) return T.bekle(250, T.kapi); T.dagit(); };
+  P.acildi = function (i) { if (this.acik) this.acik[i] = 1; };
   /* yeniden bağlanan oyuncuya masanın o anki hâli */
   P.durum = function (i) { return { t: "durum", yon: this.yon, kisi: this.kisiler(), masa: this.masa, el: this.k[i].el, evre: this.evre, kim: this.kim, son: this.son && { kim: this.son.kim, adet: this.son.kart.length }, zorunlu: this.zorunlu(), sn: this.bitis ? Math.max(1, Math.round((this.bitis - Date.now()) / 1000)) : 0 }; };
   P.sonraki = function (i, kartli) { for (var n = 1; n <= this.k.length; n++) { var j = (i + n) % this.k.length; if (this.k[j].var && (!kartli || this.k[j].el.length)) return j; } return i; };

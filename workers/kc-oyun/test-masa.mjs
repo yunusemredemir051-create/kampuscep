@@ -4,10 +4,10 @@ const S = "127.0.0.1:8787", O = "http://localhost:8900", J = u => execFileSync("
 const iste = async (y, g, j) => { const r = await fetch("http://" + S + y, { method: g ? "POST" : "GET", headers: { Origin: O, ...(j ? { Authorization: "Bearer " + j } : {}) }, body: g && JSON.stringify(g) }); return r.json(); }, bekle = ms => new Promise(r => setTimeout(r, ms));
 const N = globalThis.WebSocket; class Oyuncu {
   constructor(ad, kar, jeton) { Object.assign(this, { ad, kar, jeton, kim: crypto.randomUUID(), el: [], olay: [], bekleyen: [] }); }
-  gir(kod) { return new Promise((r, h) => { this.ws = new N("ws://" + S + "/masa/" + kod, { headers: { Origin: O } }); this.ws.onopen = () => this.ws.send(JSON.stringify({ t: "gir", kim: this.kim, kar: this.kar, jeton: this.jeton, cihaz: this.cihaz })); this.ws.onerror = h; this.ws.onmessage = e => { const m = JSON.parse(e.data); this.olay.push(m); this.al(m); if (["liste", "masa", "hata"].includes(m.t)) r(m); }; }); }
+  gir(kod) { return new Promise((r, h) => { this.ws = new N("ws://" + S + "/masa/" + kod, { headers: { Origin: O } }); this.ws.onopen = () => { const w = this.ws; w.send(JSON.stringify({ t: "gir", kim: this.kim, kar: this.kar, jeton: this.jeton, cihaz: this.cihaz })); /* gerçek sayfa gibi: buradayım sinyali */ const v = setInterval(() => { if (w.readyState === 1) w.send('{"t":"yasa"}'); else clearInterval(v); }, 5000); }; this.ws.onerror = h; this.ws.onmessage = e => { const m = JSON.parse(e.data); this.olay.push(m); this.al(m); if (["liste", "masa", "hata"].includes(m.t)) r(m); }; }); }
   de(m) { this.ws.send(JSON.stringify(m)); }
   al(m) {
-    if (m.t === "masa") this.yer = m.yer; if (m.t === "dagit" || m.t === "durum") { this.el = m.el; this.masa = m.masa; } if (m.t === "at" && m.kim === this.yer) this.el = m.el;
+    if (m.t === "basla") this.ws.send('{"t":"acildi"}'); if (m.t === "masa") this.yer = m.yer; if (m.t === "dagit" || m.t === "durum") { this.el = m.el; this.masa = m.masa; } if (m.t === "at" && m.kim === this.yer) this.el = m.el;
     if (this.pasif) return;
     if (m.t === "sira" && m.kim === this.yer) setTimeout(() => { if (m.itiraz && Math.random() < 0.55) this.de({ t: "itiraz" }); else this.de({ t: "at", k: [Math.floor(Math.random() * this.el.length)] }); }, 50);
     if (m.t === "kesti" && m.patladi && m.kim === this.yer) { this.elendi = true; setTimeout(() => this.de({ t: "esya", kime: (this.yer + 1) % 4, e: "domates" }), 900); }

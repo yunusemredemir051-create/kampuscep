@@ -1,8 +1,8 @@
 /* Yalancılar Kahvesi: kahvenin insanları (hepsi hayvan). Kasada işletmeci, salonda garson, sahnede üç müzisyen ve her maçta değişen müşteriler: tavla oynayan, gazete okuyan, sigara içen, uyuklayan, otomatta oynayan…
    Az yüzeyli modeller kullanılır; görüş dışındakiler çizilmez ve hesaplanmaz, görünenler sırayla hesaplanır. Yerler mekan5.py ile aynıdır. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/uc/three.js?v=21115";
-import { hafifYukle, bellektenSil } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/karakter.js?v=81115";
-import { cayBardagi } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/masa.js?v=31115";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/uc/three.js?v=21231";
+import { hafifYukle, bellektenSil } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/karakter.js?v=81231";
+import { cayBardagi } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/masa.js?v=31231";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), M = "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/m/", MY = .727, Q = new T.Quaternion(), _y = V(0, 1, 0), PI = Math.PI, sec = l => l[Math.floor(Math.random() * l.length)], kar = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 /* oturulan yerler. m: masa ortası, a: açı · y: taban yüksekliği · tur: yer türü · yon: elle verilen bakış */
 const kol = (m, a, u = .74) => { const r = a * PI / 180, x = m[0] + Math.cos(r) * u, z = m[1] - Math.sin(r) * u; return { m, x, z, yon: Math.atan2(m[0] - x, m[1] - z) }; };

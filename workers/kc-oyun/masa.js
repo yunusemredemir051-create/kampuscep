@@ -62,6 +62,7 @@ export class Masa extends DurableObject {
       if (!ben) { if (m.t !== "gir" || ben === false) return; ben = false; const kim = await this.env.kimdir(m.jeton, m.cihaz); if (kim) kim.kn = await ozet(kim.uid); if (!this.tur) return hata("yok"); const g = this.gir(b, m, kim); if (typeof g === "string") return hata(g); ben = g; clearTimeout(kapali); return; }
       if (ben.ws !== b) return; if (m.t === "yasa") return b.send('{"t":"yasa"}'); if (m.t === "cik") { this.cik(ben, true); return b.close(1000, "cik"); }
       if (m.t === "arka") { ben.arka = m.v ? z : 0; if (!m.v && this.oyun) { this.oyun.botYap(ben.yer, false); this.halGonder(ben); } return; }
+      if (m.t === "acildi") { if (this.oyun && ben.yer != null) this.oyun.acildi(ben.yer); return; }   /* sahnesi açıldı: herkes açınca kart dağıtılır */
       if (m.t === "esitle") { if (z - (ben.es || 0) < 1500) return; ben.es = z; return this.oyun ? this.halGonder(ben) : this.liste(); }
       if (!this.oyun) return this.odada(ben, m); if (ben.yer != null) return await this.ozel(ben, m, z);
     } catch (h) { this.kaza("ileti", h); } });
@@ -111,7 +112,7 @@ export class Masa extends DurableObject {
     if (!this.oyun) { if (tam) this.k = this.k.filter(y => y !== x); if (!this.k.length) return this.kapat(); if (tam) this.kuranBak(); return this.liste(); }
     x.cikti = tam; this.oyun.botYap(x.yer, true); if (!this.k.some(y => y.ws)) { clearTimeout(this.bosta); this.bosta = setTimeout(() => { if (!this.k.some(y => y.ws)) this.kapat(); }, 9e4); }
   }
-  motor(kt) { return new Y.Oyun({ koltuk: kt, gonder: (i, e) => { const x = this.k.find(y => y.yer === i); if (x) this.ver(x, e); if (i === 3 && (e.t === "sira" || e.t === "sec" || e.t === "dagit" || e.t === "kesti")) this.sakla(); }, sonra: (ms, f) => setTimeout(() => { try { f(); } catch (e) { this.kaza("motor", e); } }, ms), bitti: s => this.bitti(s).catch(e => this.kaza("bitti", e)) }); }
+  motor(kt) { return new Y.Oyun({ kapi: true, koltuk: kt, gonder: (i, e) => { const x = this.k.find(y => y.yer === i); if (x) this.ver(x, e); if (i === 3 && (e.t === "sira" || e.t === "sec" || e.t === "dagit" || e.t === "kesti")) this.sakla(); }, sonra: (ms, f) => setTimeout(() => { try { f(); } catch (e) { this.kaza("motor", e); } }, ms), bitti: s => this.bitti(s).catch(e => this.kaza("bitti", e)) }); }
   baslat() {
     clearTimeout(this.zaman); this.zaman = null; this.dolum = 0; if (this.oyun || !this.k.length) return; this.mac = crypto.randomUUID(); this.sohbet = []; this.izler = []; this.sureKur(45 * 6e4);
     const kt = this.k.map(x => ({ ad: x.ad, kar: x.kar, bot: !x.ws, x })); while (kt.length + this.botlar.length < 4) { const b = this.bosKar(); this.botlar.push(b[crypto.getRandomValues(new Uint8Array(1))[0] % b.length]); } this.botlar.slice(0, 4 - this.k.length).forEach(kar => kt.push({ ad: Y.AD[kar], kar, bot: true }));
