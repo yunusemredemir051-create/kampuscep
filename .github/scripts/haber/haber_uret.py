@@ -72,7 +72,7 @@ def mast(aktif=''):
 <nav class="hb-kat" aria-label="Haber kategorileri"><div class="hb-ic"><a href="/haberler/"{" class=\"aktif\"" if aktif == "Tümü" else ""}>Tümü</a>{kat}</div></nav>'''
 
 ALT = '''<footer class="hb-altbilgi"><div class="hb-ic"><b>KampüsCepte Haberler</b><a href="/">Uygulamaya dön</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/iletisim.html">Haber ihbarı ve iletişim</a><a href="/gizlilik.html">Gizlilik</a><a href="/kullanim-kosullari.html">Kullanım koşulları</a></div></footer>'''
-SON = f'<script src="/haberler/veri.js?v={JS_V}"></script>\n<script src="/haber.js?v={JS_V}"></script>\n<script defer src="/geri.js?v=2"></script>\n<script defer src="/dil.js?v=21"></script>\n</body>\n</html>\n'
+SON = f'<script src="/haberler/veri.js?v={JS_V}"></script>\n<script src="/haber.js?v={JS_V}"></script>\n<script defer src="/geri.js?v=2"></script>\n<script defer src="/dil.js?v=17"></script>\n</body>\n</html>\n'
 
 def okuma(n): return max(1, round(len(re.sub(r'<[^>]+>', ' ', ' '.join(n['govde'])).split()) / 200))
 def zaman(n): return f'<time class="hb-zaman" datetime="{n["iso"]}"{(' data-saat="' + n["saat"] + '"') if n.get("saat") else ""}>{n["tarih"]}{(", " + n["saat"]) if n.get("saat") else ""}</time>'
@@ -212,7 +212,7 @@ for n in TUM:
   <div class="hb-alt-paylas"><span class="hb-zaman">{n["rehber"] if rb else n["kategori"]} · {n["tarih"]}<span class="hb-okunma" id="hb-okunma" data-haber="{n["slug"]}" data-onceki="{int(n.get("onceki_okunma", 0))}" hidden> · <b></b> görüntülenme</span></span>{pay}</div>
 </article>
 <script src="/firebase-ayar.js?v=2"></script>
-<script type="module" src="/haber-sayac.js?v=3"></script>
+<script type="module" src="/haber-sayac.js?v=2"></script>
 <section class="hb-ilgili" aria-labelledby="ilgili-b"><div class="hb-bolum-b"><h2 id="ilgili-b">{"Diğer rehber yazıları" if rb else "İlgili haberler"}</h2></div><div class="hb-ikinci">{"".join(kart(x) for x in ilgili[:3])}</div></section>
 </div></main>'''
     open(R + f'haberler/{n["slug"]}.html', 'w', encoding='utf-8').write(sayfa(n["baslik"] + ' – KampüsCepte Haberler', n["ozet"], f'/haberler/{n["slug"]}.html', body, og))
