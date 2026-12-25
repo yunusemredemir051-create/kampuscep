@@ -1,0 +1,21 @@
+# Oyunlar rekor tablosu sunucusu. Yayınlama: Cloudflare → Workers & Pages → depoya bağlı (Root directory: workers/kc-oyun).
+# Yönetici e-postası buraya yazılmaz: panelde "YONETICI" adlı gizli değişken (Secret) olarak eklenir.
+name = "kc-oyun"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "TABLO"
+class_name = "Tablo"
+
+[[durable_objects.bindings]]
+name = "MASA"
+class_name = "Masa"
+
+[[durable_objects.bindings]]
+name = "SALON"
+class_name = "Salon"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Tablo", "Masa", "Salon"]
