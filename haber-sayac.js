@@ -18,6 +18,7 @@ if (slug && window.FIREBASE_AYAR) {
     let n = 0;
     try { const s = await getDoc(ref); n = (s.exists() && s.data().okunma) || 0; } catch (e) {}
     try {
+      await auth.authStateReady(); // kayıtlı oturum beklenmezse misafir oturumu Google girişinin üstüne yazılır
       if (!auth.currentUser) await signInAnonymously(auth);
       const b = writeBatch(db);
       b.set(ref, { okunma: increment(1) }, { merge: true });

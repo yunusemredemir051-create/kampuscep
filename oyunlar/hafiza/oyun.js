@@ -12,7 +12,7 @@
   });
   function basla(sev) {
     s = SEV[sev]; sevi = sev; kayit = []; kart = KC_KURAL.hafiza.kur(oyun.rnd, sev).map(function (i) { return Y[i]; }); acik = []; hamle = 0; bulunan = 0; kilit = false; saat = K.saat(); saat.git();
-    oyun.alan.innerHTML = '<div class="hf" dir="ltr" data-ceviri-yok style="--s:' + s[0] + ";--r:" + s[1] + '">' + kart.map(function (k, i) { return '<button type="button" data-i="' + i + '" aria-label="Kapalı kart ' + (i + 1) + '" style="--g:' + i * 18 + 'ms"><span><i></i><em><img src="/yunusemredemir051-create/kampuscep/onizleme-113/gorseller/yemek/k/' + k[0] + '.webp" alt="" draggable="false"></em></span></button>'; }).join("") + "</div>";
+    oyun.alan.innerHTML = '<div class="hf" dir="ltr" data-ceviri-yok style="--s:' + s[0] + ";--r:" + s[1] + '">' + kart.map(function (k, i) { return '<button type="button" data-i="' + i + '" aria-label="Kapalı kart ' + (i + 1) + '" style="--g:' + i * 18 + 'ms"><span><i></i><em><img src="/yunusemredemir051-create/kampuscep/onizleme-114/gorseller/yemek/k/' + k[0] + '.webp" alt="" draggable="false"></em></span></button>'; }).join("") + "</div>";
     oyun.alt.innerHTML = '<p class="hf-ad" aria-live="polite">&nbsp;</p>'; clearInterval(tik); tik = setInterval(yaz, 500); yaz();
   }
   function yaz() { if (oyun.oynuyor()) oyun.cubuk([["Süre", K.sure(saat.sn())], ["Hamle", hamle], ["Eş", bulunan + "/" + kart.length / 2]]); }

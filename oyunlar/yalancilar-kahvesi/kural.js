@@ -70,7 +70,7 @@
     if (son) T.bekle(BEKLE.son, function () { T.kes(i, T.niyet, true); }); else T.bekle(T.k[i].bot ? 2500 + rnd(1300) : 15600, function () { T.kes(i, T.niyet); });
   };
   P.kes = function (i, n, sonu) {
-    var T = this, k = T.k[i]; if (T.evre !== (sonu === true ? "son" : "sec") || T.kim !== i || !(n >= 0 && n < KABLO) || Math.floor(n) !== n || k.kablo[n]) return false; k.kablo[n] = 1; T.evre = "kes"; T.bitis = 0; var patladi = n === k.patlar, uz = !patladi && rnd(100) < 65, ayaz = patladi && k.kar === "kurt" ? rnd(3) : -1; if (patladi) k.var = false;
+    var T = this, k = T.k[i]; if (T.evre !== (sonu === true ? "son" : "sec") || T.kim !== i || !(n >= 0 && n < KABLO) || Math.floor(n) !== n || k.kablo[n]) return false; k.kablo[n] = 1; T.evre = "kes"; T.bitis = 0; var patladi = n === k.patlar, uz = !patladi && rnd(100) < 65, ayaz = patladi && k.kar === "kurt" && !T.o.ayazYok && rnd(100) < 20 ? rnd(3) : -1;   /* Boran maçların yarısında masada elenir; uzun son sözü böylece yaklaşık 10 maçta bir gelir */ if (patladi) k.var = false;
     T.herkese({ t: "kesti", kim: i, kablo: n, patladi: patladi, son: sonu === true, uz: uz, ayaz: ayaz < 0 ? undefined : ayaz }); if (patladi) T.sirali.unshift(i); T.ilk = patladi ? T.sonraki(i) : i;
     T.bekle(patladi ? BEKLE.patladi + (ayaz < 0 ? 0 : AYAZ[ayaz]) : BEKLE.kesti,   /* Boran'ın son sözü uzundur; bitmeden el değişmez */ function () { T.elSonu(); }); return true;
   };

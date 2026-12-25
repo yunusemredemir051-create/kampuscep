@@ -89,6 +89,8 @@ function yorumHavuzId(menuId) {
 /* Bağlantı hatası: ilk denemede kopan istek kısa bir bekleme ile bir kez daha denenir; yine olmazsa "Tekrar dene" düğmeli bildirim çıkar.
    sessiz: kullanıcının başlatmadığı işlerde (görüntülenme sayımı) bildirim gösterilmez. */
 async function kimlik(tekrar, sessiz) {
+  /* Önce telefonda kayıtlı oturum beklenir. Beklenmezse misafir oturumu, daha önce yapılmış Google girişinin üstüne yazılır. */
+  await auth.authStateReady();
   if (auth.currentUser) return true;
   for (let i = 0; i < 2; i++) {
     try { await signInAnonymously(auth); return true; }
@@ -328,7 +330,7 @@ function benimAvatar() {
   try { const a = localStorage.getItem("kc-avatar") || ""; return /^img:[a-z0-9]+$/.test(a) ? a : ""; } catch (e) { return ""; }
 }
 function avatar(ad, av) {
-  if (av && /^img:[a-z0-9]+$/.test(av)) return `<span class="dg-av dg-av-img"><img src="/yunusemredemir051-create/kampuscep/onizleme-113/gorseller/avatar/${av.slice(4)}.webp" alt="" loading="lazy"></span>`;
+  if (av && /^img:[a-z0-9]+$/.test(av)) return `<span class="dg-av dg-av-img"><img src="/yunusemredemir051-create/kampuscep/onizleme-114/gorseller/avatar/${av.slice(4)}.webp" alt="" loading="lazy"></span>`;
   const t = String(ad || "Anonim").trim() || "Anonim";
   let h = 0; for (const c of t) h = (h * 31 + c.codePointAt(0)) % 360;
   const bas = [...t][0] || "A";

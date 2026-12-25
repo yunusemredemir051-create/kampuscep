@@ -10,7 +10,7 @@
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/yalancilar-kahvesi/kural.js";
 const Y = globalThis.KC_YALANCI, HARF = "ABCDEFGHJKLMNPRSTUVYZ23456789", ACIK_BEKLE = 15000;
-export const ESYA = { domates: 10, yumurta: 10, gul: 10 }, ODUL = [20, 15, 10, 5], NEDEN = ["kufur", "taciz", "spam", "hile", "diger"], YAZ_ARA = 5000;
+export const ESYA = { domates: 5, yumurta: 5, gul: 5, terlik: 5, pasta: 5, simit: 5, yogurt: 5, cay: 5 }, ODUL = [20, 15, 10, 5], NEDEN = ["kufur", "taciz", "spam", "hile", "diger"], YAZ_ARA = 5000;
 /* mesaj düz metindir: denetim karakterleri ve bağlantılar ayıklanır; sayfa da textContent ile basar */
 export const duzMetin = s => String(s == null ? "" : s).normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+/gu, " ").replace(/(?:https?:\/\/|www\.)\S*/giu, "").replace(/\b[\p{L}\d-]+(?:\.[\p{L}\d-]+)*\.(?:com|net|org|io|me|co|tr|gg|ly|xyz|info|app|dev|link|site|online)\b\S*/giu, "").replace(/\s+/g, " ").trim().slice(0, 120);
 const AD_RE = /^[\p{L}0-9][\p{L}0-9 ._-]{0,18}[\p{L}0-9.]$/u, misafirAd = a => { a = String(a || "").normalize("NFC").replace(/\s+/g, " ").trim(); return AD_RE.test(a) && !/admin|y[oö]netici|moderat|kampüscepte|kampuscepte/i.test(a) ? a : ""; };
@@ -44,7 +44,7 @@ export class Masa extends DurableObject {
   sakla() { if (!this.oyun || !this.mac) return; try { this.ctx.storage.put("masa", { z: Date.now(), kod: this.kod, tur: this.tur, kuran: this.kuran, botlar: this.botlar, mac: this.mac, izler: this.izler, k: this.k.map(({ ws, ...x }) => x), oyun: this.oyun.yedek() }).catch(e => this.kaza("sakla", e)); } catch (e) { this.kaza("sakla", e); } }
   async geriYukle() {
     const y = await this.ctx.storage.get("masa"); if (!y || this.tur) return; if (Date.now() - y.z > 18e4) { await this.ctx.storage.deleteAll(); return; }
-    Object.assign(this, { kod: y.kod, tur: y.tur, kuran: y.kuran, botlar: y.botlar, mac: y.mac, izler: y.izler, k: y.k.map(x => ({ ...x, ws: null, atiyor: false, kopuk: Date.now() })) }); this.oyun = this.motor(y.oyun.k.map(x => ({ ad: x.ad, kar: x.kar, bot: x.bot }))); this.oyun.yukle(y.oyun); this.k.forEach(x => { if (x.yer != null) this.oyun.k[x.yer].bot = true; }); this.sureKur(45 * 6e4); this.nabizKur(); this.oyun.devam();
+    Object.assign(this, { kod: y.kod, tur: y.tur, kuran: y.kuran, botlar: y.botlar, mac: y.mac, izler: y.izler, k: y.k.map(x => ({ ...x, ws: null, mik: false, atiyor: false, kopuk: Date.now() })) }); this.oyun = this.motor(y.oyun.k.map(x => ({ ad: x.ad, kar: x.kar, bot: x.bot }))); this.oyun.yukle(y.oyun); this.k.forEach(x => { if (x.yer != null) this.oyun.k[x.yer].bot = true; }); this.sureKur(45 * 6e4); this.nabizKur(); this.oyun.devam();
   }
   /* nabzı kesilen bağlantı kapanmış sayılır; bekleme odasında kopan 45 saniye yerini korur; kuran koparsa ya da çıkarsa masa sıradaki oyuncuya geçer */
   yokla() {
@@ -58,10 +58,10 @@ export class Masa extends DurableObject {
     if (!this.tur) await this.ctx.blockConcurrencyWhile(() => this.geriYukle().catch(e => this.kaza("geri", e))); if (!this.tur) { hata("yok"); return cevap; } let ben = null, son = 0, say = 0;
     const kapali = setTimeout(() => { if (!ben) hata("sure"); }, 9000);
     b.addEventListener("message", async e => { try {
-      if (typeof e.data !== "string" || e.data.length > 4000) return; const z = Date.now(); if (ben && ben.ws === b) ben.gz = z; if (z - son > 1000) { son = z; say = 0; } if (++say > 24) return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (!m || typeof m !== "object") return;
+      if (typeof e.data !== "string" || e.data.length > 9000) return; const z = Date.now(); if (ben && ben.ws === b) ben.gz = z; if (z - son > 1000) { son = z; say = 0; } if (++say > 24) return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (!m || typeof m !== "object") return;
       if (!ben) { if (m.t !== "gir" || ben === false) return; ben = false; const kim = await this.env.kimdir(m.jeton, m.cihaz); if (kim) kim.kn = await ozet(kim.uid); if (!this.tur) return hata("yok"); const g = this.gir(b, m, kim); if (typeof g === "string") return hata(g); ben = g; clearTimeout(kapali); return; }
       if (ben.ws !== b) return; if (m.t === "yasa") return b.send('{"t":"yasa"}'); if (m.t === "cik") { this.cik(ben, true); return b.close(1000, "cik"); }
-      if (m.t === "arka") { ben.arka = m.v ? z : 0; if (!m.v && this.oyun) { this.oyun.botYap(ben.yer, false); this.halGonder(ben); } return; }
+      if (m.t === "arka") { ben.arka = m.v ? z : 0; if (m.v) this.mikKapa(ben); if (!m.v && this.oyun) { this.oyun.botYap(ben.yer, false); this.halGonder(ben); this.dinleyen(ben); } return; }
       if (m.t === "acildi") { if (this.oyun && ben.yer != null) this.oyun.acildi(ben.yer); return; }   /* sahnesi açıldı: herkes açınca kart dağıtılır */
       if (m.t === "esitle") { if (z - (ben.es || 0) < 1500) return; ben.es = z; return this.oyun ? this.halGonder(ben) : this.liste(); }
       if (!this.oyun) return this.odada(ben, m); if (ben.yer != null) return await this.ozel(ben, m, z);
@@ -83,6 +83,7 @@ export class Masa extends DurableObject {
   async ozel(x, m, z) {
     if (m.t === "bak") { if (z - (x.bz || 0) < 90) return; x.bz = z; const s = (v, a) => typeof v === "number" && isFinite(v) ? Math.round(Math.max(-a, Math.min(a, v)) * 100) / 100 : 0, e = { t: "bak", kim: x.yer, y: s(m.y, 2.5), p: s(m.p, 1), g: m.g ? 1 : 0 }; this.k.forEach(o => { if (o !== x) this.ver(o, e); }); return; }
     if (m.t === "yaz") { if (!x.uye) return this.ver(x, { t: "yazHata", m: "giris" }); const kal = YAZ_ARA - (z - (x.yz || 0)); if (kal > 0) return this.ver(x, { t: "yazHata", m: "bekle", ms: kal }); const y = duzMetin(m.m); if (!y) return; x.yz = z; this.sohbet.push({ z, ad: x.ad, uid: x.uid, m: y }); if (this.sohbet.length > 40) this.sohbet.shift(); return this.yay({ t: "yaz", kim: x.yer, kn: x.kn, m: y }); }
+    if (m.t === "mik" || m.t === "dinle" || m.t === "rtc") return this.sesli(x, m, z);
     if (m.t === "altin") { if (x.uid) this.ver(x, { t: "altin", bakiye: await this.env.altinBak(x.uid) }); return; }
     if (m.t === "esya") {
       const f = Object.prototype.hasOwnProperty.call(ESYA, m.e) ? ESYA[m.e] : 0; if (!f || !Number.isInteger(m.kime) || m.kime < 0 || m.kime > 3 || m.kime === x.yer) return; if (!x.uid) return this.ver(x, { t: "esyaHata", m: "giris" }); const var_ = i => { const k = this.oyun.k[i]; return !!(k && k.var); }; if (!var_(x.yer) || !var_(m.kime)) return this.ver(x, { t: "esyaHata", m: "elendi" }); if (x.atiyor || z - (x.ez || 0) < 1500) return; x.atiyor = true;
@@ -91,10 +92,10 @@ export class Masa extends DurableObject {
     if (m.t === "sikayet") { const o = this.k.find(y => y.yer === m.kim); if (!x.uid || !o || o === x || !NEDEN.includes(m.neden) || (x.sk || 0) >= 5) return; x.sk = (x.sk || 0) + 1; await this.env.sikayetYaz({ eden: x.uid, edenAd: x.ad, kim: o.uid || "", kimAd: o.ad, neden: m.neden, mac: this.mac, masa: this.kod, mesajlar: this.sohbet.slice(-20).map(s => ({ z: s.z, ad: s.ad, m: s.m })) }); return this.ver(x, { t: "sikayetTamam" }); }
     this.oyun.hamle(x.yer, m);
   }
-  halGonder(x) { if (!this.oyun || x.yer == null) return; this.ver(x, { t: "masa", yer: x.yer, kod: this.kod, tur: this.tur }); this.ver(x, { ...this.oyun.durum(x.yer), izler: this.izler }); this.ver(x, this.kimlik()); }
+  halGonder(x) { if (!this.oyun || x.yer == null) return; this.ver(x, { t: "masa", yer: x.yer, kod: this.kod, tur: this.tur }); this.ver(x, { ...this.oyun.durum(x.yer), izler: this.izler }); this.ver(x, this.kimlik()); this.k.forEach(o => { if (o !== x && o.mik) this.ver(x, { t: "mik", kim: o.yer, v: true }); }); }
   gir(ws, m, kim) {
     const an = String(m.kim || "").slice(0, 60), z = Date.now(); if (an.length < 16) return "sure"; let x = this.k.find(y => y.an === an) || kim && this.k.find(y => y.uid === kim.uid);   // uygulaması kapanan oyuncu aynı hesapla ya da aynı cihazla koltuğuna döner
-    if (x) { if (this.kuran === x.an) this.kuran = an; x.an = an; if (x.ws) { this.ver(x, { t: "hata", m: "yeni" }); try { x.ws.close(1000, "yeni"); } catch (e) {} } x.ws = ws; x.gz = z; x.arka = 0; x.kopuk = 0; x.cikti = false; if (this.oyun) { clearTimeout(this.bosta); this.oyun.botYap(x.yer, false); this.halGonder(x); this.kimlikler(); } else this.liste(); return x; }
+    if (x) { if (this.kuran === x.an) this.kuran = an; x.an = an; if (x.ws) { this.ver(x, { t: "hata", m: "yeni" }); try { x.ws.close(1000, "yeni"); } catch (e) {} } x.ws = ws; x.gz = z; x.arka = 0; x.kopuk = 0; x.cikti = false; if (this.oyun) { clearTimeout(this.bosta); this.oyun.botYap(x.yer, false); this.halGonder(x); this.kimlikler(); this.dinleyen(x); } else this.liste(); return x; }
     if (this.oyun) return "basladi"; if (this.k.length >= 4) return "dolu"; if (this.k.length + this.botlar.length >= 4) this.botlar.pop();   // gerçek oyuncu gelince bot yerini verir
     const bos = this.bosKar(), kar = Y.KAR.includes(m.kar) ? m.kar : Y.KAR[0]; x = { an, ws, gz: z, arka: 0, kopuk: 0, hazir: false, uid: kim && kim.uid, uye: !!(kim && kim.uye), kn: kim && kim.kn, ad: kim && kim.ad || misafirAd(m.ad) || "Misafir " + (100 + crypto.getRandomValues(new Uint16Array(1))[0] % 900), av: kim && kim.av || "", kar: bos.includes(kar) ? kar : bos[0] };
     this.k.push(x); if (!this.kuran || !this.k.some(y => y.an === this.kuran)) this.kuran = an;
@@ -107,7 +108,19 @@ export class Masa extends DurableObject {
   kimlik() { return { t: "kimlik", k: this.k.map(x => ({ yer: x.yer, kn: x.kn || "", uye: !!x.uye, cuz: !!x.uid, av: x.av || "" })) }; }
   kimlikler() { this.yay(this.kimlik()); }
   liste() { this.k.forEach((x, i) => this.ver(x, { t: "liste", kod: this.kod, tur: this.tur, ben: i, kuran: x.an === this.kuran, sn: this.dolum ? Math.max(0, Math.ceil((this.dolum - Date.now()) / 1000)) : 0, kisi: this.k.map(y => ({ ad: y.ad, av: y.av, kar: y.kar, hazir: y.an === this.kuran || !!y.hazir, kuran: y.an === this.kuran, kopuk: !y.ws })), bot: this.botlar })); }
+  /* ---- sesli konuşma ---- Ses sunucudan geçmez; masa yalnızca kimin mikrofonunun açık olduğunu bildirir ve iki telefonun bağlantı bilgisini taşır.
+     Arkadaş masasında herkes dinler. Rastgele masada bağlantı, yalnızca kendi mikrofonunu açan ya da "Sesini dinle" diyen oyuncuyla kurulur: tanımadığı birine internet adresini istemeden göstermesin */
+  dinler(o) { return !!o.ws && !o.arka && o.yer != null && (this.tur === "ozel" || !!o.dinle); }
+  mikKapa(x) { if (!x.mik) return; x.mik = false; this.yay({ t: "mik", kim: x.yer, v: false }); }
+  dinleyen(x) { if (this.dinler(x)) this.k.forEach(o => { if (o !== x && o.mik) this.ver(o, { t: "dinle", kim: x.yer }); }); }
+  sesli(x, m, z) {
+    if (m.t === "mik") { if (!m.v) return this.mikKapa(x); if (!x.uye) return this.ver(x, { t: "mikHata", m: "giris" }); if (x.arka || x.mik || z - (x.mz || 0) < 600) return; x.mz = z; const yeni = !this.dinler(x); x.mik = x.dinle = true; this.yay({ t: "mik", kim: x.yer, v: true }); if (yeni) this.dinleyen(x); return this.ver(x, { t: "mikTamam", d: this.k.filter(o => o !== x && this.dinler(o)).map(o => o.yer) }); }
+    if (m.t === "dinle") { if (x.dinle || this.tur === "ozel") return; x.dinle = true; return this.dinleyen(x); }
+    const o = this.k.find(y => y.yer === m.kime), d = m.d; if (!o || o === x || !d || typeof d !== "object" || !Number.isInteger(d.n)) return; if (z - (x.rz || 0) > 1e4) { x.rz = z; x.rn = 0; } if (++x.rn > 24) return;
+    const s = a => typeof a === "string" && a.length < 7000 && a.startsWith("v=0") && !/m=(video|application)/.test(a); if (s(d.o) && x.mik && this.dinler(o)) this.ver(o, { t: "rtc", kim: x.yer, d: { o: d.o, n: d.n } }); else if (s(d.c) && o.mik && this.dinler(x)) this.ver(o, { t: "rtc", kim: x.yer, d: { c: d.c, n: d.n } });
+  }
   cik(x, tam) {
+    this.mikKapa(x);
     x.ws = null; x.kopuk = Date.now(); x.arka = 0;
     if (!this.oyun) { if (tam) this.k = this.k.filter(y => y !== x); if (!this.k.length) return this.kapat(); if (tam) this.kuranBak(); return this.liste(); }
     x.cikti = tam; this.oyun.botYap(x.yer, true); if (!this.k.some(y => y.ws)) { clearTimeout(this.bosta); this.bosta = setTimeout(() => { if (!this.k.some(y => y.ws)) this.kapat(); }, 9e4); }
@@ -131,6 +144,6 @@ export class Masa extends DurableObject {
     if (this.mac !== mac) return; this.mac = ""; try { await this.ctx.storage.deleteAll(); } catch (e) { this.kaza("sil", e); }
     if (this.tur !== "ozel") { this.kapan2 = setTimeout(() => this.kapat(), 4000); return; }
     /* arkadaş masası dağılmaz: oyuncular bekleme odasına döner, isterlerse aynı kodla yeniden oynarlar */
-    this.oyun = null; this.k = this.k.filter(x => x.ws); if (!this.k.length) return this.kapat(); this.k.forEach(x => { x.yer = null; x.hazir = false; }); this.botlar = this.botlar.slice(0, 4 - this.k.length); this.kuranBak(); this.sureKur(6e5); this.liste();
+    this.oyun = null; this.k = this.k.filter(x => x.ws); if (!this.k.length) return this.kapat(); this.k.forEach(x => { x.yer = null; x.hazir = false; x.mik = false; }); this.botlar = this.botlar.slice(0, 4 - this.k.length); this.kuranBak(); this.sureKur(6e5); this.liste();
   }
 }

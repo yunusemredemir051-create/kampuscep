@@ -1,0 +1,1 @@
+const D={laf:6,cevap:4,suphe:3,yut:1,hakli:3,yakalan:3,blof:3,tepki:2,kurtul:1,uc:2,kessesini:2,iftira:3,gulgel:1,korktu:1,bekle:3};for(const d in D)for(let r=0;r<D[d];r++)await tk(d+r,async()=>{for(const i of[1,2,3])s.mimik(i,d,1.8,r,(i+1+r%2)%4===i?0:(i+1+r%2)%4);await yur(3.4);for(const i of[1,2,3])if(!s.kis[i].kr.R.din||!s.kis[i].kr.L.din)kay(s.kis[i].kr.ad,"takılı kol",1)});

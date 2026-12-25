@@ -13,7 +13,7 @@
     if(/^\/tablo/.test(yol)){var l=hepsi(o),b=l.filter(function(x){return x.ben})[0];return {ilk:l.slice(0,10),ben:j?{ad:d.ad,av:d.av,sira:b&&b.sira,puan:b&&b.puan,kalan:kalan(o,l,b)}:undefined}}
     if(yol==="/ad"){if(!/^[\p{L}0-9][\p{L}0-9 ._-]{0,22}[\p{L}0-9.]$/u.test(g.ad.trim())||/^(admin|yönetici)$/i.test(g.ad))throw {kod:"ad"};if(AD.some(function(a){return a[0].toLowerCase()===g.ad.toLowerCase()}))throw {kod:"alinmis"};d.ad=g.ad.trim();d.av=g.av;yaz(d);return {}}
     if(yol==="/altin")return {bakiye:d.altin==null?100:d.altin,misafir:!d.g,foto:d.foto?d.fotoId:""};
-    if(yol==="/gunluk"){var b=Math.floor((Date.now()+108e5)/864e5),O=[20,25,30,40,45,50,60],q=d.gun||{},al=q.son===b,n=al?q.seri:q.son===b-1?q.seri%7+1:1,k=0;if(d.altin==null)d.altin=100;if(g&&g.al&&!al){k=O[n-1];d.altin+=k;d.gun={son:b,seri:n};al=true;yaz(d)}return {gun:n,alindi:al,oduller:O,bakiye:d.altin,kazanc:k||undefined,misafir:!d.g}}
+    if(yol==="/gunluk"){var b=Math.floor((Date.now()+108e5)/864e5),O=[20,25,30,40,45,50,60],q=d.gun||{},al=q.son===b,n=al?q.seri:q.son===b-1?q.seri%7+1:1,k=0;if(d.altin==null)d.altin=100;if(g&&g.al&&!al){k=O[n-1];d.altin+=k;d.gun={son:b,seri:n};al=true;yaz(d)}var hf=Math.floor((b+3)/7),hal=d.hafta===hf;if(g&&g.hafta&&!hal){k=100;d.altin+=100;d.hafta=hf;hal=true;yaz(d)}return {gun:n,alindi:al,oduller:O,bakiye:d.altin,kazanc:k||undefined,misafir:!d.g,haftalik:{n:100,alindi:hal,kalan:7-(b+3)%7}}}
     if(yol==="/foto"){if(!d.g)throw {kod:"giris"};if(g.sil){d.foto="";yaz(d);return {foto:""}}d.foto=g.resim;d.fotoId=(Date.now().toString(16)+"000000000000000000000000").slice(0,24);d.av="foto:"+d.fotoId;yaz(d);return {foto:d.fotoId}}
     if(yol==="/fotosikayet")return {};
     if(yol==="/sil"){yaz({s:{},g:d.g});return {}}
