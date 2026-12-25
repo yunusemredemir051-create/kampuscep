@@ -6,8 +6,8 @@ import canli as c1
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter,zoom,distance_transform_edt
 from PIL import Image
-R=c1.R;OLC=c1.OLC;WN=c1.WN;BN=c1.BN;EKK=['Cene','Dil','KulakL','KulakR','KasL','KasR','UKL','UKR','AKL','AKR','BurL','BurR'];IF=['gul','uzg','alay','snr','yay','yuv','bas','dud','yan'];CIK='/home/claude/gecici/model/cikti/'
-C_=ctypes.CDLL(os.path.dirname(os.path.abspath(__file__))+'/pis.so')
+R=c1.R;OLC=c1.OLC;WN=c1.WN;BN=c1.BN;EKK=['Cene','Dil','KulakL','KulakR','KasL','KasR','UKL','UKR','AKL','AKR','BurL','BurR'];IF=['gul','uzg','alay','snr','yay','yuv','bas','dud','yan'];CIK=os.environ.get('CIK','/home/claude/gecici/model/cikti/')
+C_=ctypes.CDLL(os.environ.get('PIS',os.path.dirname(os.path.abspath(__file__))+'/pis.so'))
 rgb=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.maximum(c,1e-6)**(1/2.4)-.055)
 def hsh(I):
     q=(I.astype(np.int64)*np.array([73856093,19349663,83492791])).sum(-1)&0xffffffff;q=(q^(q>>13))*1274126177&0xffffffff;return ((q^(q>>16))&0xffff)/65535.
@@ -22,7 +22,7 @@ def tel(P,Y,b=.00055,uz=.011,n=14):                   # akış boyunca süzülm�
 class K2(Kisi):
     def __init__(s,tur,coz=.0017):
         r=s.r_=R[tur];Kisi.__init__(s,tur,r['cins'],{'young':1.},'average',{'minweight':'min','averageweight':'average','maxweight':'max'}[r['kilo']],{},'#cccccc','#333333',kafa=1.,el=1.17,gozk=.1)
-        s.tur=tur;s.ol=OLC[tur];s.par=[];s.ko=A(s.K['Neck']['bas'])+A([0,-.012,.022]);b=s.b=Bas2(tur,coz);s.bag+=EKK;s.Wt=np.concatenate([s.Wt,np.zeros((len(s.Wt),len(EKK)))],1);t=b.t
+        s.tur=tur;s.ol=OLC[tur];s.par=[];s.ko=A(s.K['Neck']['bas'])+A([0,-.012,.034 if tur=='kedi' else .022]);b=s.b=Bas2(tur,coz);s.bag+=EKK;s.Wt=np.concatenate([s.Wt,np.zeros((len(s.Wt),len(EKK)))],1);t=b.t
         s.K['Head']=dict(bas=s.ols([0,.01,.0]),son=s.ols([0,.01,.20]),ata='Neck',roll=0)
         if 'HeadTop_End' in s.K:s.K['HeadTop_End']=dict(bas=s.ols([0,.01,.20]),son=s.ols([0,.01,.26]),ata='Head',roll=0)
         K=lambda a,p,d,ata='Head':s.K.__setitem__(a,dict(bas=s.ols(p),son=s.ols(p+A(d)),ata=ata,roll=0));K('Cene',b.piv.astype(float),(0,-.05,0));K('Dil',A([0,b.kosY+.012,b.agz-.012]),(0,-.04,0),'Cene');gx,gz,gr=t['gz'];gy=t['gzy']
@@ -84,11 +84,11 @@ class K2(Kisi):
     def kapak(s):
         t=s.b.t;gx,gz,Rg=t['gz'];gy=t['gzy'];Lk=[(1.012,1.5),(1.018,0),(1.040,-.6),(1.056,1.0),(1.058,6),(1.056,20),(1.052,45),(1.046,75),(1.04,104)];U=np.linspace(-1,1,25);m=len(U)
         for y,x in(('L',1),('R',-1)):
-            c=A([x*gx,gy,gz])
-            for ad,t0,yn in(('UK',34,1),('AK',-38,-1)):
+            c=A([x*gx,gy,gz]);ku_,ka_=s.b.t['kpk'];ce,se=math.cos(s.b.eg),math.sin(s.b.eg)*x
+            for ad,t0,yn in(('UK',ku_,1),('AK',ka_,-1)):
                 P=[]
                 for ra,dr in Lk:
-                    for u in U:th=math.radians(t0+yn*dr);la=u*1.52;ra_=ra if ad=='UK' or dr<10 else {20:1.036,45:1.012,75:.99,104:.98}[dr];P.append(c+Rg*(ra_-(ra_-.985)*abs(u)**7)*A([math.sin(la),-math.cos(la)*math.cos(th),math.cos(la)*math.sin(th)]))
+                    for u in U:th=math.radians(t0+yn*dr);la=u*1.52;ra_=ra if ad=='UK' or dr<10 else {20:1.036,45:1.012,75:.99,104:.98}[dr];v_=A([math.sin(la),-math.cos(la)*math.cos(th),math.cos(la)*math.sin(th)]);P.append(c+Rg*(ra_-(ra_-.985)*abs(u)**7)*A([v_[0]*ce-v_[2]*se,v_[1],v_[2]*ce+v_[0]*se]))
                 F=[[i*m+q,(i+1)*m+q,(i+1)*m+q+1,i*m+q+1] for i in range(len(Lk)-1) for q in range(m-1)];F=F if yn<0 else [f[::-1] for f in F];s.koyB('yuz','kapak',P,F,bone=ad+y,m=ad)
     def goz(s):
         t=s.b.t;gx,gz,Rg=t['gz'];gy=t['gzy'];n=32;H=np.concatenate([np.linspace(0,1.0,12),np.linspace(1.12,2.0,6)])
@@ -101,7 +101,7 @@ class K2(Kisi):
     def boyna(s,P):                                    # başın boynu aşağı indikçe bedenin boyun kalınlığına iner
         n=A(s.K['Neck']['bas']);ek=nor(A(s.K['Head']['bas'])-n+A([0,.012,0]));h=(P-n)@ek;w=sm(-.030,-.058,s.bP[:,2]);Q=P.copy()
         for i in np.where(w>0)[0]:
-            c=n+ek*max(h[i],-.03);d=P[i]-c-ek*((P[i]-c)@ek);L=np.linalg.norm(d);d/=max(L,1e-6);q=s.bbv.ray_cast(Vector(c),Vector(d));R_=min(.075,(A(q[0])-c)@d) if q[0] else L;Q[i]=P[i]+d*(min(L,R_+.0015)-L)*w[i]
+            c=n+ek*max(h[i],-.03);d=P[i]-c-ek*((P[i]-c)@ek);L=np.linalg.norm(d);d/=max(L,1e-6);q=s.bbv.ray_cast(Vector(c),Vector(d));R_=min(s.b.t['boyR'],(A(q[0])-c)@d) if q[0] else L;Q[i]=P[i]+d*(min(L,R_+.0015)-L)*w[i]
         s.hbv=BVHTree.FromPolygons([Vector(p) for p in Q],s.bF.tolist());return Q
     def agiz(s):
         b=s.b;t=b.t;r1=t['brn'][1];m=t['agz'];dis=lin('#f6efdd');et=lin('#a8434d')
@@ -109,7 +109,7 @@ class K2(Kisi):
         def yay_(a,z):
             d=A([math.sin(a),-math.cos(a)]);r=np.linspace(0,.16,240);c=A([0,b.kosY+.006]);Q=np.stack([c[0]+d[0]*r,c[1]+d[1]*r,np.full(240,z)],1).astype(np.float32);v=b.govde(Q);i=np.argmax(v>-.0128);return A([*(c+d*r[i]),z]),A([d[0],d[1],0])
         def disk(a,z,gen,yuk,kal,siv,bone):          # yuvarlatılmış diş
-            p,d=yay_(a,z);T=nor(np.cross(d,[0,0,1]));P=[];n=10;yn=-1 if bone=='Head' else 1
+            p,d=yay_(a,z);T=nor(np.cross(d,[0,0,1]));P=[];n=10;gen=max(gen,(.46 if siv<.3 else .30)*(.205 if bone=='Head' else .180)*np.linalg.norm(p[:2]-A([0,b.kosY+.006])));yn=-1 if bone=='Head' else 1
             for q in np.linspace(0,1,7):
                 k=(1-siv*q**1.4)*math.sqrt(max(0,1-max(0,(q-.62)/.38)**2*.93))
                 for j in range(n):a_=2*math.pi*j/n;cx,sx=math.cos(a_),math.sin(a_);P.append(p+T*gen*k*math.copysign(abs(cx)**.7,cx)+d*(kal*k*math.copysign(abs(sx)**.7,sx)-.0022*q*q*0)+A([0,0,yn*yuk*q]))
@@ -119,6 +119,14 @@ class K2(Kisi):
             for i in range(3):disk(x*(.105+.205*i),b.agz+.0072,.0046*fk,.0078*fk,.0026,.10,'Head');disk(x*(.090+.180*i),b.agz-.0072,.0040*fk,.0066*fk,.0024,.10,'Cene')
             disk(x*.66,b.agz+.0112,.0056*fk,.0165*fk,.0046,.62,'Head');disk(x*.600,b.agz-.0082,.0048*fk,.0125*fk,.0040,.62,'Cene')
             for i in range(2):i or disk(x*.88,b.agz+.0105,.0060*fk,.0072*fk,.0040,.35,'Head');disk(x*(.90+.24*i),b.agz-.0080,.0056*fk,.0064*fk,.0036,.35,'Cene')
+        if s.tur=='kurt':
+            for x in(1,-1):
+                for a_,uz in((.40,.0290),(.78,.0170)):
+                    dd=A([math.sin(a_*x),-math.cos(a_*x)]);r_=np.linspace(0,.20,300);z0=float(b.zl(A([m*.62*(a_/.6)]),A([b.by*.8]))[0])+.0015;Q=np.stack([dd[0]*r_,b.kosY+.006+dd[1]*r_,np.full(300,z0)],1).astype(np.float32);v=b.govde(Q);i=np.argmax(v>.0004);p=A(Q[i],float);T=nor(np.cross(A([*dd,0]),[0,0,1]));P=[]
+                    for q in np.linspace(0,1,8):
+                        k=(1-.80*q**1.3)*math.sqrt(max(0,1-max(0,(q-.75)/.25)**2*.9))
+                        for j in range(10):w_=2*math.pi*j/10;P.append(p+T*.0060*k*math.cos(w_)*(uz/.029)**.5+A([*dd,0])*(.0042*k*math.sin(w_)+.0008-.0030*q*q)+A([0,0,.004-uz*q]))
+                    s.koyB('ic','dis',P,[[i*10+j,(i+1)*10+j,(i+1)*10+(j+1)%10,i*10+(j+1)%10] for i in range(7) for j in range(10)]+[[70+j for j in range(10)][::-1]],kar(np.tile(dis*A([.86,.74,.56]),(80,1)),dis,sm(0,.45,np.repeat(np.linspace(0,1,8),10))),bone='Head')
         for bone,z,yn in(('Head',b.agz+.0118,1),('Cene',b.agz-.0098,-1)):      # diş eti
             P=[];n=8;A_=np.linspace(-1.12,1.12,27)
             for a in A_:
@@ -143,20 +151,21 @@ class K2(Kisi):
     def sac(s):
         r=s.r_;u=s.tur;rg=np.random.default_rng(7);a,b_=lin(r['sac'][0]),lin(r['sac'][1]);t=s.b.t
         if u=='aslan':
-            K=[(.050,.150,.0180,1.05,42),(.024,.142,.0170,.70,42),(.000,.122,.0155,.38,40),(-.020,.092,.0130,.12,36)]
+            K=[(.058,.172,.0200,1.15,46),(.034,.165,.0195,.85,46),(.012,.148,.0180,.56,44),(-.010,.122,.0160,.30,42),(-.030,.088,.0130,.10,36)]
             for kat,(y0,uz,g,geri,n) in enumerate(K):
                 for i in range(n):
                     q=(i+.5*(kat%2))/n*2*math.pi+rg.uniform(-.05,.05);d=A([math.sin(q),0,math.cos(q)]);
                     if d[2]<-.86 and kat>1:continue
                     h=s.bv.find_nearest(Vector(A([0,y0,.108])+d*.135));p=A(h[0])-A(h[1])*.012;uu=uz*rg.uniform(.78,1.18)*(.80 if d[2]>.55 else 1);D=nor(d+A([0,geri*.85,0]));bk=rg.uniform(-1.2,1.2);yn=np.cross(D,[0,1,0]);kr=lin('#8a4a18') if kat==0 else a
-                    f=lambda e,p=p,D=D,uu=uu,d=d,yn=yn,bk=bk:p+D*uu*(e-.10*e*e)+A([0,.050*e*e,-.050*e*e*(1.15 if d[2]>0 else .45)])+yn*bk*.022*e*e+d*.018*math.sin(math.pi*e*.8);k=rg.uniform(.80,1.18);s.demet(p,f,g*rg.uniform(.85,1.12),nor(d+A([0,-1.1,0])),renk=(kr*k,b_*k*A([1,rg.uniform(.85,1.12),1]))+((lin(r['ana']),) if kat==0 else ()),rg=rg)
-            for i in range(16):
-                az=rg.uniform(-46,46);p,nn=s.yuzey(az,rg.uniform(64,84));p=p-nn*.012;D=nor(nn*.55+A([az*.006,.75,.10]));k=rg.uniform(.85,1.15);s.demet(p,lambda e:p+D*.085*e+nn*.016*math.sin(math.pi*e)+A([0,.01,-.022])*e*e,.0135,nn,renk=(a*k,b_*k),rg=rg,n=8)
+                    f=lambda e,p=p,D=D,uu=uu,d=d,yn=yn,bk=bk:p+D*uu*(e-.10*e*e)+A([0,.050*e*e,-.050*e*e*(1.15 if d[2]>0 else .45)])+yn*bk*.022*e*e+d*.018*math.sin(math.pi*e*.8);k=rg.uniform(.80,1.18)*(.62+.11*kat);s.demet(p,f,g*rg.uniform(.85,1.12),nor(d+A([0,-1.1,0])),renk=(kr*k,b_*k*A([1,rg.uniform(.85,1.12),1]))+((lin(r['ana']),) if kat==0 else ()),rg=rg)
+            for i in range(54):
+                az=rg.uniform(-62,62);p,nn=s.yuzey(az,rg.uniform(56,86));p=p-nn*.012;D=nor(nn*.55+A([az*.006,.75,.10]));k=rg.uniform(.85,1.15);s.demet(p,lambda e:p+D*.085*e+nn*.016*math.sin(math.pi*e)+A([0,.01,-.022])*e*e,.0135,nn,renk=(a*k,b_*k),rg=rg,n=8)
             zc=min(q[2] for q in s.bP[(np.abs(s.bP[:,0])<.02)&(s.bP[:,1]<s.b.by*.55)])                       # çene ucu sakalı: alt çeneyle birlikte oynar
             for kat in range(2):
                 for i in range(7-kat):
                     X=(i-(6-kat)/2)*.0085;h=s.bv.ray_cast(Vector((X,s.b.by*(.90-.12*kat)+abs(X)*.5,-.12)),Vector((0,0,1)))
                     if h[0]:p=A(h[0])+A([0,0,.007]);uz=.030-abs(X)*.45;s.demet(p,lambda e,p=p,X=X,uz=uz:p+A([X*.25,-.006+.012*e,-uz])*e,.0080,A([0,-1,0]),renk=(lin('#8a4a18'),b_*.9,lin(r['acik'])*.8),rg=rg,n=7,bone='Cene')
+        s.tutamlar(u,rg)
         w=lin('#f7f3ea') if u!='kurt' else lin('#2a2c33')                                      # bıyık
         if u in('aslan','kedi','tilki','kurt'):
             for x in(1,-1):
@@ -166,6 +175,42 @@ class K2(Kisi):
                         c=p+d*uz*q+A([0,0,-.020*q*q]);g=.00085*(1-q*.88)
                         for j in range(n):a_=j*math.pi/2;P.append(c+A([0,math.cos(a_),math.sin(a_)])*g)
                     s.koyB('sac','biyik',P,[[i_*n+j,i_*n+(j+1)%n,(i_+1)*n+(j+1)%n,(i_+1)*n+j] for i_ in range(m_-1) for j in range(n)],w,UV=np.tile([[.5,.985]],(len(P),1)))
+    def tutamlar(s,u,rg):                               # yanak püskülü, ense yelesi, kulak tüyü: her türün kendi biçimi
+        r=s.r_;L=lambda h:lin(h);t=s.b.t
+        def kok(c,yon,ic=.010):                         # c: yüzeye yakın nokta
+            h=s.bv.find_nearest(Vector(c));p=A(h[0]);n=A(h[1]);n=n if n@(p-A([0,.012,.12]))>0 else -n;return p-n*ic,n
+        def at(c,D,uz,g,renk,kiv=.018,cok=.030,n=8,bone='Head',kal=.34):
+            p,nn=kok(A(c),D);D=nor(D);bk=rg.uniform(-1,1);yn=np.cross(D,nn);k=rg.uniform(.86,1.14);s.demet(p,lambda e:p+D*uz*(e-.08*e*e)+nn*kiv*math.sin(math.pi*min(1,e*.85))+A([0,.0,-cok*e*e])+yn*bk*.012*e*e,g,nn,renk=tuple(A(q)*k for q in renk),rg=rg,n=n,bone=bone,kal=kal)
+        if u=='kurt':
+            ko,an,ac=L('#23262e'),L('#59606d'),L('#c2c6cc')
+            for kat,(y0,uz,g,geri,m) in enumerate([(.052,.118,.0165,1.25,34),(.022,.104,.0155,.95,34),(-.006,.082,.0135,.62,30),(-.030,.058,.0110,.36,26)]):
+                for i in range(m):
+                    q=(i+.5*(kat%2))/m*2*math.pi+rg.uniform(-.06,.06);d=A([math.sin(q),0,math.cos(q)])
+                    if d[2]>.52 and kat>0 or d[2]<-.80 and kat>1:continue
+                    yan=sm(.35,.95,abs(d[0]))*sm(.45,-.35,d[2]);c1_=kar(kar(ko,an,.35+.5*rg.random()),ac*.8,.55*yan*(kat>0));c2_=kar(an*1.05,ac,.25+.7*yan);at(A([0,y0,.112])+d*.135,d*(1.05 if d[2]<.3 else .75)+A([0,geri,-.22 if d[2]<.4 else .15]),uz*rg.uniform(.80,1.2)*(1.12 if abs(d[0])>.6 else 1),g*rg.uniform(.85,1.15),(c1_,c2_,L('#59606d')),kiv=.012,cok=.034)
+            for i in range(9):X=rg.uniform(-.030,.030);at((X,.0-.012*i+.03,.24),A([X*4,.95,.62]),.062*rg.uniform(.8,1.15),.0105,(ko,an,ko),kiv=.004,cok=.010)          # tepe yelesi
+        if u=='tilki':
+            tu,bz,ko=L('#c9571a'),L('#f7ecdc'),L('#7a2c0c')
+            for x in(1,-1):
+                for i in range(15):
+                    e=i/14;c=A([x*(.112-.012*abs(e-.5)),-.020+.030*rg.random(),.128-.100*e]);ak=sm(.25,.50,e);at(c,A([x*(1.05-.35*e),.52,-.30-.75*e]),(.052+.030*math.sin(math.pi*min(1,.25+e*.8)))*rg.uniform(.85,1.12),.0120,(kar(tu,bz*.92,ak),kar(tu*1.15,bz,ak),kar(tu,bz,ak)),kiv=.006,cok=.012)
+            for i in range(7):X=(i-3)*.010;at((X,-.020,.24),A([X*7,.75,.75]),.046*rg.uniform(.8,1.2),.0085,(ko,tu*1.1,tu),kiv=.010,cok=.006)
+        if u=='ayi':
+            an,ko,ac=L(r['ana']),L(r['koyu']),L('#8a5a34')
+            for kat,(y0,uz) in enumerate([(.050,.056),(.028,.054),(.006,.048),(-.016,.042)]):
+                for i in range(64):
+                    q=(i+.5*(kat%2))/64*2*math.pi+rg.uniform(-.05,.05);d=A([math.sin(q),0,math.cos(q)])
+                    if d[2]>.70 or d[2]<-.93 and kat>0:continue
+                    at(A([0,y0,.105])+d*.165,d*.95+A([0,.70+.3*rg.random(),-.55 if d[2]<.4 else -.15]),uz*rg.uniform(.75,1.25),.0072*rg.uniform(.8,1.2),(kar(ko,an,.3+.6*rg.random()),kar(an,ac,.1+.45*rg.random()),an),kiv=.004,cok=.014,n=6,kal=.55)
+        if u=='panda':
+            be,sy=L('#f6f3ec'),L('#1f1d22');kx,kz=t['kls'][1],t['kls'][2];R0=t['kls'][0]
+            for x in(1,-1):
+                for i in range(26):                      # pofuduk kulak
+                    q=-1.9+3.5*i/25;M=A([kx-.004,.018,kz+.014]);v=A([math.sin(q+.35),rg.uniform(-.30,.30),math.cos(q+.35)]);c=(M+v*R0*.98)*A([x,1,1]);at(c,v*A([x,1,1])+A([0,.12,0]),.021*rg.uniform(.8,1.25),.0085,(sy,sy*2.6,sy),kiv=.002,cok=.002,n=6,bone='Kulak'+('L' if x>0 else 'R'),kal=.5)
+        if u=='kedi':
+            be=L('#fbf4ea');kx,kz,h=t['kls'][1],t['kls'][2],t['kls'][3]
+            for x in(1,-1):
+                for i in range(5):at((x*(kx-.016+.004*i),.000,kz+.020+.010*i),A([x*(.10+.10*i),-.42,1]),.050*rg.uniform(.85,1.1),.0050,(be*.92,be,be),kiv=.002,cok=.0,n=6,bone='Kulak'+('L' if x>0 else 'R'))
     # ---- giysi: bedene uzaklık alanından kabuk
     def alan(s,lo,hi,h):
         n=np.ceil((hi-lo)/h).astype(int)+1;G_=[lo[i]+np.arange(n[i])*h for i in range(3)];Q=np.stack(np.meshgrid(*G_,indexing='ij'),-1).reshape(-1,3);d0,_=s.bk.query(Q,1,workers=2);D=np.where(d0<.07,0,d0).astype(np.float32);I=np.where(d0<.07)[0];fn=s.bbv.find_nearest
@@ -175,7 +220,7 @@ class K2(Kisi):
     def kabuk(s,ad,kes,ofs,oran,kal=.0045,ince=2,ek=None,m='kumas',ic_=.016):
         """kes(Q)->alan (pozitif = kesilir); ofs(Q)->uzaklık. Kapalı katı − içi; görünmeyen iç yüz atılır."""
         lo,h,n,Q,D=s.A_;m2=(n-1)*2+1;of=ofs(Q) if callable(ofs) else np.full(D.shape,ofs);d=zoom((D-of).astype(np.float32),m2/n,order=1,grid_mode=False)[:m2[0],:m2[1],:m2[2]];I=np.argwhere(np.abs(d)<.022);X=d.copy();q=lo+I*h*.5;X[I[:,0],I[:,1],I[:,2]]=smax(d[I[:,0],I[:,1],I[:,2]],kes(q),.0032);dis_=np.argwhere(d<=-.022);X[d<=-.022]=np.where(kes(lo+dis_*h*.5)>0,.02,-.02);h2=np.full(3,h*.5);v,f,_,_=measure.marching_cubes(X,0,spacing=tuple(h2));v=v+lo;f=f[:,::-1]
-        a,b,c=v[f[:,0]],v[f[:,1]],v[f[:,2]];dx=(v-lo)/h;import scipy.ndimage as nd;dv=nd.map_coordinates(D-of,dx.T,order=1);ic=(D_:=nd.map_coordinates(D,dx.T,order=1))<-.004;f=f[~ic[f].all(1)]
+        a,b,c=v[f[:,0]],v[f[:,1]],v[f[:,2]];dx=(v-lo)/h;import scipy.ndimage as nd;dv=nd.map_coordinates(D-of,dx.T,order=1);ic=(D_:=nd.map_coordinates(D,dx.T,order=1))<getattr(s,'icE',-.004);f=f[~ic[f].all(1)]
         f=parcala(v,f);P,F=sadelestir(v,f,oran);s.koy('beden',ad,P,F,s.agr(P),m=m);s.KES[ad]=kes;return P,F
     def giyin(s):
         r=s.r_;K=s.K;n=A(K['Neck']['bas']);ek=nor(A(K['Head']['bas'])-n+A([0,.012,0]));hz=K['Hips']['bas'][2];sh=A(K['LeftArm']['bas']);dr=nor(A(K['LeftForeArm']['bas'])-sh);lo=A([-.62,-.36,hz-.20]);hi=A([.62,.24,n[2]+.10]);s.A_=s.alan(lo,hi,.0072)
@@ -341,7 +386,7 @@ def boya(k,p,X,N,C):
 def yuz_boya(k,ad,par,P,N):
     r=k.r_;b=k.b;t=b.t;x,y,z=P.T;ax=np.abs(x);n=len(P);gx,gz,gr=t['gz'];gy=t['gzy'];Q=P.copy();Q[:,0]=ax
     if ad=='kapak':
-        q=Q-A([gx,gy,gz]);th=np.degrees(np.arctan2(q[:,2],-q[:,1]));rd=np.linalg.norm(q,axis=1)/gr;u=(th-34) if par=='UK' else (-38-th);c=np.tile(lin(r['kapak']),(n,1));m=np.maximum(sm(4.5,1.0,u),sm(1.036,1.022,rd));T_=tel(P,np.tile([0,0,1.],(n,1)));c=c*(.88+.24*T_)[:,None];c=kar(c,lin('#120a0a'),m*.96);cz=np.exp(-((u-24)/2.2)**2)*(par=='UK');return c*(1-.35*cz)[:,None],.5+.22*(T_-.5)*(1-m)-.2*cz,.78-.40*m,.7*(1-m)
+        q=Q-A([gx,gy,gz]);ce,se=math.cos(b.eg),math.sin(b.eg);q=np.stack([q[:,0]*ce+q[:,2]*se,q[:,1],q[:,2]*ce-q[:,0]*se],1);th=np.degrees(np.arctan2(q[:,2],-q[:,1]));rd=np.linalg.norm(q,axis=1)/gr;u=(th-t['kpk'][0]) if par=='UK' else (t['kpk'][1]-th);c=np.tile(lin(r['kapak']),(n,1));m=np.maximum(sm(4.5,1.0,u),sm(1.036,1.022,rd));T_=tel(P,np.tile([0,0,1.],(n,1)));c=c*(.88+.24*T_)[:,None];c=kar(c,lin('#120a0a'),m*.96);cz=np.exp(-((u-24)/2.2)**2)*(par=='UK');return c*(1-.35*cz)[:,None],.5+.22*(T_-.5)*(1-m)-.2*cz,.78-.40*m,.7*(1-m)
     class S_:pass
     s=S_();s.r_=r;s.b=b;s.tur=k.tur;C=c1.Canli.boya(s,P+(gur(P,.012)[:,None]-.5)*.006,N)
     C=kar(C,lin(r['ana']),sm(-.010,-.035,y)*sm(gz+gr*.9,gz+gr*1.5,z)*(k.tur!='panda')*(k.tur!='kedi'))
@@ -350,17 +395,24 @@ def yuz_boya(k,ad,par,P,N):
     kd,u=b.kasU(Q.astype(np.float32));ky=np.stack([.95+0*x,.05+0*x,.45-.9*u],1)*np.stack([np.sign(x),0*x+1,0*x+1],1);ky=ky-(ky*N).sum(1)[:,None]*N;ky/=np.maximum(np.linalg.norm(ky,axis=1),1e-6)[:,None];Tk=tel(P,ky,.0007,.012,12);m=sm(1.38,.78,kd/b.kasr+.75*(Tk-.5))*(N[:,1]<.35);C=kar(C,lin(r['kas'])*(1.0)+.0,m[:]*.95)*(1+m*.9*(Tk-.55))[:,None];h=h*(1-m)+m*(.35+.6*Tk)
     e=Q-A([gx,gy,gz]);gd=np.linalg.norm(e,axis=1)/gr;m=sm(1.30,1.17,gd+.10*(gur(P,.004)-.5));C=kar(C,lin(r['koyu'])*.35,m*.80);m=sm(1.165,1.125,gd);C=kar(C,lin('#140b0a'),m);ru=ru-.35*m;ku=ku*(1-m)
     r1=t['brn'][1];bm=A([0,-t['brn'][2]+r1*.10-.002,t['brn'][3]+r1*.62]);ba,bb,bc=t['burun'];U=Q-bm;bn=bir(elip(U,(ba*.42,.002,bc*.18),(ba*.62,bb,bc*.72)),elip(U,(0,0,-bc*.30),(ba*.42,bb*.95,bc*.75)),bc*.45);m=sm(.0026,.0008,bn);gd_=gur(P,.0016);dl=np.exp(-(((ax-ba*.55)/(ba*.33))**2+((U[:,2]+bc*.22)/(bc*.36))**2+((U[:,1]+bb*.7)/(bb*.9))**2));bc_=np.tile(lin(r['burun']),(n,1))*(.82+.36*gd_)[:,None]*(1-.92*dl)[:,None];C=kar(C,bc_,m);h=h*(1-m)+m*(.35+.35*gd_);ru=ru*(1-m)+m*(.46+.4*np.clip(dl,0,1));ku=ku*(1-m)
-    zl=b.zl(x,y);dz=z-zl;ic=b.bolge(x,y);S=b.govde(P.astype(np.float32));dud=sm(.0085,.0045,np.abs(dz)+.0014*(gur(P,.003)-.5))*sm(-.007,.004,ic);icr=sm(-.0030,-.0065,S)*(gd>1.3)*(np.abs(dz)<.024)*(ic>-.012);du=lin(r['burun'])*.25+lin('#c07a6c')*.75;C=kar(C,du,dud*.80);h=h*(1-dud)+dud*(.5+.04*np.sin(ax*2600));ru=ru*(1-dud)+.46*dud;ku=ku*(1-dud);ici=sm(-.0062,-.0085,S)*(gd>1.35)*(z<t['brn'][3]);icr=np.maximum(icr,ici);dr=sm(-.006,-.016,S);C=kar(C,kar(np.tile(lin('#7e2f36'),(n,1)),lin('#3a1216'),dr),icr);ru=ru*(1-icr)+.92*icr;h=h*(1-icr)+.5*icr;ku=ku*(1-icr)
+    zl=b.zl(x,y);dz=z-zl;ic=b.bolge(x,y);S=b.govde(P.astype(np.float32));dud=sm(.0085,.0045,np.abs(dz)+.0014*(gur(P,.003)-.5))*sm(-.007,.004,ic);icr=sm(-.0030,-.0065,S)*(gd>1.3)*(np.abs(dz)<.024)*(ic>-.012);du={'kedi':lin('#c8747a'),'panda':lin('#5a3a3c')}.get(k.tur,lin(r['burun'])*.5+lin('#4a2a26')*.5);C=kar(C,du,dud*.80);h=h*(1-dud)+dud*(.5+.04*np.sin(ax*2600));ru=ru*(1-dud)+.46*dud;ku=ku*(1-dud);ici=sm(-.0062,-.0085,S)*(gd>1.35)*(z<t['brn'][3]);icr=np.maximum(icr,ici)*sm(-.030,-.018,z);dr=sm(-.006,-.016,S);C=kar(C,kar(np.tile(lin('#7e2f36'),(n,1)),lin('#3a1216'),dr),icr);ru=ru*(1-icr)+.92*icr;h=h*(1-icr)+.5*icr;ku=ku*(1-icr)
     fl=np.exp(-(ax/.0011)**2)*(y<b.by*.80)*(z<t['brn'][3]+r1*.30)*(z>zl);C=C*(1-.55*fl)[:,None]
     if k.tur in('aslan','kedi','tilki','kurt'):                                                         # bıyık dipleri
         for i in range(4):
             for j in range(3):p0=A([r1*(.52+.17*j),0,t['brn'][3]-r1*(-.05+.17*i)-.03*r1*j]);d=np.hypot(ax-p0[0],z-p0[2]);m=np.exp(-(d/.00145)**2)*(y<b.by*.55);C=C*(1-.72*m)[:,None];h=h-.25*m
+    if k.tur=='kurt':
+        Y_=A([[.020,gz+.078],[.034,gz+.040],[.047,gz+.004],[.060,gz-.034],[.079,gz-.070]]);m=np.full(n,9.);
+        for a_,b_ in zip(Y_[:-1],Y_[1:]):e_=b_-a_;w_=np.stack([x-a_[0],z-a_[1]],1);hh=np.clip((w_@e_)/(e_@e_),0,1);m=np.minimum(m,np.linalg.norm(w_-hh[:,None]*e_,axis=1))
+        for (p_,q_) in (((.006,b.t['brn'][3]+.030),(-.021,b.t['brn'][3]+.012)),):e_=A(q_)-A(p_);w_=np.stack([x-p_[0],z-p_[1]],1);hh=np.clip((w_@e_)/(e_@e_),0,1);m=np.minimum(m,np.where((y<-.13)&(y>-.20),np.linalg.norm(w_-hh[:,None]*e_,axis=1)*1.5,9.))
+        on_=(y<-.03);w_=.0030*(.75+.5*gur(P,.006));iz=sm(1.5,.75,m/w_)*on_;kn=sm(3.0,1.4,m/w_)*on_*(1-iz);C=kar(C,lin('#a8716b'),iz*.92);C=C*(1-.42*kn)[:,None];h=h*(1-iz)+iz*(.10+.18*np.sin(z*2400)**2);h=h+.18*kn;ru=ru*(1-iz)+.50*iz;ku=ku*(1-iz)
+    if k.tur=='kedi':
+        w_=np.stack([ax-gx,z-gz],1);ce,se=math.cos(b.eg),math.sin(b.eg);u_=w_[:,0]*ce+w_[:,1]*se;v_=w_[:,1]*ce-w_[:,0]*se;kr_=sm(0,1,(u_-gr*.86)/(gr*.62));c_=np.exp(-((v_-gr*(.10+.34*kr_))/(gr*.075*(1.05-kr_)+1e-5))**2)*(u_>gr*.80)*(u_<gr*1.50)*(y<.0);C=kar(C,lin('#1b0f12'),.94*np.clip(c_,0,1));al_=np.exp(-((ax-t['yn'][0]*1.12)**2+(z-.082)**2)/.00034)*(y<-.02);C=kar(C,lin('#eaa79d'),.34*al_)
     return np.clip(C,0,1),np.clip(h,0,1),ru,ku
 def iris(renk,ad,T=512,yarik=1.):
     g=(np.arange(T)+.5)/T*2-1;X,Y=np.meshgrid(g,-g);rr=np.hypot(X,Y)*2.0;a=np.arctan2(Y,X);ir=lin(renk);n1=0
     rg=np.random.default_rng(3)
     for i in range(9):f=int(rg.integers(9,70));n1=n1+np.sin(a*f+rg.uniform(0,6)+rr*rg.uniform(-5,5))/9
-    R_=.60;q=rr/R_;pr=np.hypot(X/yarik,Y/1.05)*2.0;C=np.tile(lin('#efe8df'),(T,T,1));C=kar(C,lin('#d9a79a'),.42*sm(1.0,1.75,rr)*(0.6+.4*gaussian_filter(rg.uniform(0,1,(T,T)),5)*1));I=ir*(.55+.95*sm(.25,.85,q))[...,None]*(1+1.5*n1*sm(.3,.6,q)*sm(1.05,.8,q))[...,None];I=kar(I,np.minimum(ir*2.6+.05,1),.55*np.exp(-((q-.52-.05*n1*3)/.10)**2));I=I*(1-.50*sm(.05,.9,Y*2/R_*1.0))[...,None]*(1+.75*sm(.0,.9,-Y*2/R_))[...,None];I=kar(I,ir*.10,sm(.80,.99,q));C=kar(C,I,sm(1.035,.985,q));C=kar(C,lin('#040304'),sm(.262,.243,pr));Image.fromarray((np.clip(rgb(np.clip(C,0,1)),0,1)*255).astype(np.uint8)).save(CIK+ad+'-goz.webp',quality=90,method=6)
+    R_,PB,AK_={'kedi':(.80,.262,'#e9e2d8'),'kurt':(.70,.150,'#b9a690'),'ayi':(.78,.30,'#cbb8a6'),'panda':(.84,.40,'#f3ece4'),'tilki':(.76,.240,'#dccdb8'),'aslan':(.70,.200,'#e0d2be')}[ad];q=rr/R_;pr=np.hypot(X/yarik,Y/1.05)*2.0*.262/PB;C=np.tile(lin(AK_),(T,T,1));C=kar(C,lin('#d9a79a'),.42*sm(1.0,1.75,rr)*(0.6+.4*gaussian_filter(rg.uniform(0,1,(T,T)),5)*1));I=ir*(.55+.95*sm(.25,.85,q))[...,None]*(1+1.5*n1*sm(.3,.6,q)*sm(1.05,.8,q))[...,None];I=kar(I,np.minimum(ir*2.6+.05,1),.55*np.exp(-((q-.52-.05*n1*3)/.10)**2));I=I*(1-.50*sm(.05,.9,Y*2/R_*1.0))[...,None]*(1+.75*sm(.0,.9,-Y*2/R_))[...,None];I=kar(I,ir*.10,sm(.80,.99,q));C=kar(C,I,sm(1.035,.985,q));C=kar(C,lin('#040304'),sm(.262,.243,pr));Image.fromarray((np.clip(rgb(np.clip(C,0,1)),0,1)*255).astype(np.uint8)).save(CIK+ad+'-goz.webp',quality=90,method=6)
 def tel_doku(T=256):                                      # saç demeti: boyuna teller
     rg=np.random.default_rng(1);g=rg.uniform(0,1,(T*2,T));g=.65*gaussian_filter(g,(26,.8),mode='wrap')+.35*gaussian_filter(rg.uniform(0,1,(T*2,T)),(40,2.4),mode='wrap');g=(g-g.mean())/g.std();g=np.clip(.62+.15*g,0,1);Image.fromarray((np.stack([g]*3,-1)*255).astype(np.uint8)).save(CIK+'tel.webp',quality=88)
 def cikar(k,Ty=1024,Tb=1024):
