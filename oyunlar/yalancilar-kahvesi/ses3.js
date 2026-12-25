@@ -1,6 +1,6 @@
 /* Yalancılar Kahvesi sesleri. Müzik, efekt, kahvehane uğultusu ve konuşmalar ses/ klasöründeki dosyalardır; dosyası olmayan küçük tıklamalar tarayıcıda üretilir.
    Ağız hareketi ses/agiz.json'daki harf zamanlarından gelir (tasarim/3b/oyun/agiz.py). Konuşma, efekt ve müzik ayrı ayrı kapatılabilir. */
-const A = "kc-yalanci-ses", YOL = "/oyunlar/yalancilar-kahvesi/ses/"; let ayar = { konus: 1, efekt: 1, muzik: 1, ortam: 1, mik: 1 }; try { ayar = { ...ayar, ...JSON.parse(localStorage.getItem(A) || "{}") }; } catch (e) { }
+const A = "kc-yalanci-ses", YOL = "/yunusemredemir051-create/kampuscep/onizleme-foto-1/oyunlar/yalancilar-kahvesi/ses/"; let ayar = { konus: 1, efekt: 1, muzik: 1, ortam: 1, mik: 1 }; try { ayar = { ...ayar, ...JSON.parse(localStorage.getItem(A) || "{}") }; } catch (e) { }
 let c = null, ana, suzgec, ef, mz, kn, om, ort, mk, gur, kesB = 0, gerG = 0, tkZ = 0, tkN = 0, susturB = 0; const muz = {};
 export const sesAyar = () => ({ ...ayar }); /* k: konus, efekt, muzik, ortam, mik · v: 0…1 */
 const ORT = .40; let mikOlay = null; export const mikDuzey = f => { mikOlay = f; };

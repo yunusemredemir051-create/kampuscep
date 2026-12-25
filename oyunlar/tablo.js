@@ -12,7 +12,7 @@
   function betik(u) { return new Promise(function (t, r) { if (window.FIREBASE_AYAR) return t(); var s = document.createElement("script"); s.src = u; s.onload = t; s.onerror = r; document.head.appendChild(s); }); }
   function hesap() {
     if (window.KC_TABLO_DENEME) return Promise.resolve(KC_TABLO_DENEME.hesap);
-    if (!hesapSoz) hesapSoz = betik("/firebase-ayar.js").then(function () { return import("/oyunlar/hesap.js?v=6"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
+    if (!hesapSoz) hesapSoz = betik("/yunusemredemir051-create/kampuscep/onizleme-foto-1/firebase-ayar.js").then(function () { return import("/yunusemredemir051-create/kampuscep/onizleme-foto-1/oyunlar/hesap.js?v=6"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
     return hesapSoz;
   }
   /* Sitenin neresinden girilmiş olursa olsun (yorum, Yol Arkadaşı, oyun) aynı oturum kullanılır. Firebase'i boşuna indirmemek için önce telefonda kayıtlı bir
@@ -55,7 +55,7 @@
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-foto]"); if (b) { e.stopPropagation(); fotoAc(b.dataset.foto, b.dataset.ad); } }, true);
 
   /* ---- tablo görünümü ---- */
-  function avatar(x) { var f = /^foto:([0-9a-f]{24})$/.exec(x.av || ""); if (f) return '<button type="button" class="tb-av" data-foto="' + f[1] + '" data-ad="' + esc(x.ad) + '" aria-label="Fotoğrafı aç"><img src="' + fotoAdres(f[1]) + '" alt="" width="256" height="256" loading="lazy" onerror="this.remove()"></button>'; return /^img:[a-z0-9]+$/.test(x.av || "") ? '<span class="tb-av"><img src="/gorseller/avatar/' + x.av.slice(4) + '.webp" alt="" width="96" height="96" loading="lazy" onerror="this.remove()"></span>' : '<span class="tb-av harf" style="--h:' + (Array.from(x.ad).reduce(function (a, c) { return a * 31 + c.codePointAt(0) | 0; }, 7) >>> 0) % 360 + '">' + esc(Array.from(x.ad)[0].toLocaleUpperCase("tr-TR")) + "</span>"; }
+  function avatar(x) { var f = /^foto:([0-9a-f]{24})$/.exec(x.av || ""); if (f) return '<button type="button" class="tb-av" data-foto="' + f[1] + '" data-ad="' + esc(x.ad) + '" aria-label="Fotoğrafı aç"><img src="' + fotoAdres(f[1]) + '" alt="" width="256" height="256" loading="lazy" onerror="this.remove()"></button>'; return /^img:[a-z0-9]+$/.test(x.av || "") ? '<span class="tb-av"><img src="/yunusemredemir051-create/kampuscep/onizleme-foto-1/gorseller/avatar/' + x.av.slice(4) + '.webp" alt="" width="96" height="96" loading="lazy" onerror="this.remove()"></span>' : '<span class="tb-av harf" style="--h:' + (Array.from(x.ad).reduce(function (a, c) { return a * 31 + c.codePointAt(0) | 0; }, 7) >>> 0) % 360 + '">' + esc(Array.from(x.ad)[0].toLocaleUpperCase("tr-TR")) + "</span>"; }
   function sevAdi(o, s) { var x = (o.seviyeler || []).filter(function (y) { return y[0] === s; })[0]; return x ? '<small data-baglam="oyun">' + esc(x[1]) + "</small>" : ""; }
   var TAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-1.7 10.5H4.7z" fill="currentColor"/></svg>';
   function cizTablo(o, v) {

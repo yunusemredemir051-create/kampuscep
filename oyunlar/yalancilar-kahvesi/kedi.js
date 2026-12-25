@@ -1,6 +1,6 @@
 /* Yalancılar Kahvesi: kahvenin kedisi (Sarman). Gövde, bacaklar ve kuyruk her karede omurga eğrisinden örülür; tüyler ince katmanlarla çizilir.
    Yürür, koşar, oturur, yalanır, esner, sobanın önünde kıvrılıp uyur. Gürültüde masaya yakınsa irkilir ya da kaçar (bazen bağırır), uzaktaysa yalnızca kulağını oynatıp bakar. */
-import * as T from "/oyunlar/uc/three.js?v=3";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-foto-1/oyunlar/uc/three.js?v=3";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), k01 = x => Math.max(0, Math.min(1, x)), PI = Math.PI, sm = x => (x = k01(x), x * x * (3 - 2 * x));
 /* salonda gezdiği yer: salonun ortası, oyun köşesinin basamağı, masanın çevresi (n), soba başı ve koltuk önü (u) */
 const YER = [[1.16, 3.62, "u"], [1.065, 2.5, "n"], [1.25, 1.18, "n"], [1.42, .55], [.4, .2], [.45, 1.9], [.3, 3.5], [-.35, 4.2], [-1.3, 3.6], [-2.3, 3.2, "u"], [-1.1, 2.2], [-.9, .7], [-1.3, -.9], [.2, -1.6], [1.9, -.2], [3.78, 1.22, "n"], [2.6, .985, "n"]], MASA = [2.6, 2.5];
