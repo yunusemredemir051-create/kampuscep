@@ -14,6 +14,16 @@ await t("gün Türkiye saatiyle gece yarısı değişir", T => { saat = Date.UTC
 await t("telefonun gönderdiği tarih ya da gün işe yaramaz", T => { al(T, kim("a")); assert.equal(T.gunluk({ al: true, gun: 7, tarih: "2030-01-01", zaman: saat + 9 * GUN }, kim("a"), "").kazanc, 0); assert.equal(T.gunluk({ al: "evet" }, kim("b"), "").kazanc, 0); });
 await t("cihazdaki ödül ve sıra hesabın ilk girişinde bir kez taşınır", T => { al(T, null, "m:1"); saat += GUN; al(T, null, "m:1"); const v = T.profil(kim("a"), "m:1"); assert.equal(v.bakiye, 100 + 45 + 100); const g = T.gunluk({ al: true }, kim("a"), ""); assert.deepEqual([g.gun, g.kazanc], [2, 0]); assert.equal(T.profil(kim("a"), "m:1").bakiye, 245); });
 await t("yeni cihazlar açıp ödülü hesaba toplamak işe yaramaz", T => { T.profil(kim("a"), ""); for (let i = 0; i < 20; i++) { al(T, null, "m:x" + i); T.profil(kim("a"), "m:x" + i); } assert.equal(T.altinBak("a"), 200); });
+await t("haftalık 100 altın: haftada bir kez, pazartesi 00.00'da yenilenir, günlük sıradan bağımsız", T => {
+  const h = (k, m = "") => T.gunluk({ hafta: true }, k, m), a = kim("a"); saat = Date.UTC(2026, 11, 27, 20, 59, 0);            // pazar 23.59 (Türkiye)
+  let v = h(a); assert.deepEqual([v.kazanc, v.haftalik], [100, { n: 100, alindi: true, kalan: 1 }]); assert.equal(v.alindi, false, "günlük ödül ayrı durur"); for (let i = 0; i < 5; i++) assert.equal(h(a).kazanc, 0); assert.equal(T.altinBak("a"), 300);
+  saat = Date.UTC(2026, 11, 27, 21, 0, 1); v = T.gunluk({}, a, ""); assert.deepEqual(v.haftalik, { n: 100, alindi: false, kalan: 7 }); assert.equal(h(a).kazanc, 100); saat += 3 * GUN; assert.equal(h(a).kazanc, 0); assert.equal(T.gunluk({}, a, "").haftalik.kalan, 4);
+  saat += 11 * GUN; v = h(a); assert.deepEqual([v.kazanc, v.gun], [100, 1], "günlük sıra bozulsa da haftalık verilir"); assert.equal(T.altinBak("a"), 500); assert.equal(T.gunluk({ hafta: true, tarih: "2031-01-01", kalan: 0 }, a, "").kazanc, 0); assert.equal(T.gunluk({ hafta: "evet" }, kim("b"), "").kazanc, 0);
+});
+await t("haftalık altın cihazdan yeni hesaba bir kez taşınır, eski hesaba toplanamaz", T => {
+  T.gunluk({ hafta: true }, null, "m:1"); assert.equal(T.profil(kim("a"), "m:1").bakiye, 100 + 100 + 100); assert.equal(T.gunluk({ hafta: true }, kim("a"), "").kazanc, 0); assert.equal(T.profil(kim("a"), "m:1").bakiye, 300);
+  T.profil(kim("b"), ""); for (let i = 0; i < 20; i++) { T.gunluk({ hafta: true, al: true }, null, "m:x" + i); T.profil(kim("b"), "m:x" + i); } assert.equal(T.altinBak("b"), 200);
+});
 // 256×256 sayılan küçük JPEG iskeleti
 const parca = (m, v) => [0xff, m, v.length + 2 >> 8, v.length + 2 & 255, ...v], yazi = s => [...Buffer.from(s)], jpg = ({ en = 256, ek = [], son = [] } = {}) => Uint8Array.from([0xff, 0xd8, ...parca(0xe0, yazi("JFIF\0\x01\x01\0\0\x01\0\x01\0\0")), ...ek, ...parca(0xdb, Array(65).fill(1)), ...parca(0xc0, [8, en >> 8, en & 255, 1, 0, 1, 1, 0x11, 0]), ...parca(0xc4, Array(60).fill(2)), ...parca(0xda, [1, 1, 0, 0, 63, 0]), ...Array(90).fill(0x55), 0xff, 0, 0xff, 0xd0, 7, 0xff, 0xd9, ...son]), b64 = b => Buffer.from(b).toString("base64");
 const EXIF = [...parca(0xe1, yazi("Exif\0\0GPS 38.67 39.22")), ...parca(0xfe, yazi("telefonum")), ...parca(0xed, yazi("Photoshop"))];

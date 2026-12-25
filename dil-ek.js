@@ -5,6 +5,13 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Pazartesi|Monday|Duşem|الاثنين
+Salı|Tuesday|Sêşem|الثلاثاء
+Çarşamba|Wednesday|Çarşem|الأربعاء
+Perşembe|Thursday|Pêncşem|الخميس
+Cuma|Friday|În|الجمعة
+Cumartesi|Saturday|Şemî|السبت
+Pazar|Sunday|Yekşem|الأحد
 Peynirli omlet|Cheese omelette|Omleta bi penîr|أومليت بالجبن
 Sade omlet|Plain omelette|Omleta sade|أومليت سادة
 Kaşarlı omlet|Omelette with kashar cheese|Omleta bi qaşer|أومليت بجبن القشقوان
@@ -1789,6 +1796,12 @@ Oyun sürüyor. Çıkarsan yerine bot oynar.|The game is still on. If you leave,
 Konuşmalar|Voices|Axaftin|الأصوات
 Efektler|Effects|Efekt|المؤثرات
 Müzik|Music|Muzîk|الموسيقى
+Ortam sesi|Ambience|Dengê derdorê|صوت المكان
+Oyuncu mikrofonları|Player microphones|Mîkrofonên lîstikvanan|ميكروفونات اللاعبين
+Grafik|Graphics|Grafîk|الرسومات
+Otomatik|Automatic|Otomatîk|تلقائي
+Düşük|Low|Nizm|منخفض
+Yüksek|High|Bilind|عالٍ
 Hazır sözler|Quick phrases|Gotinên amade|عبارات جاهزة
 Bence yalan!|I think it's a lie!|Bi ya min derew e!|أظنها كذبة!
 Vallahi doğru|I swear it's true|Bi Xwedê rast e|والله صحيح
@@ -1846,6 +1859,16 @@ Kart oyna|Play card|Kartê bilîze|العب ورقة
 Domates|Tomato|Bacansor|طماطم
 Yumurta|Egg|Hêk|بيضة
 Gül|Rose|Gul|وردة
+Terlik|Slipper|Terlik|شبشب
+Yaş pasta|Cream cake|Pasteya bi krêma|كعكة بالكريمة
+Hesaptan çıkış yap|Sign out of your account|Ji hesabê derkeve|تسجيل الخروج من الحساب
+Emin misin? Sitenin her yerinden çıkılır|Are you sure? You'll be signed out across the whole site|Tu bawer î? Ji hemû malperê tê derketin|هل أنت متأكد؟ سيتم خروجك من الموقع كله
+Çıkış yaptın|You signed out|Tu derketî|تم تسجيل خروجك
+Çıkış yapılamadı, yeniden dene.|Could not sign out, try again.|Derketin çênebû, dîsa biceribîne.|تعذّر تسجيل الخروج، حاول مجددًا.
+Hesabına ulaşılamadı. İnternetini kontrol edip yeniden dene.|We couldn't reach your account. Check your internet and try again.|Nehat gihîştin hesabê te. Înternetê kontrol bike û dîsa biceribîne.|تعذّر الوصول إلى حسابك. تحقق من الإنترنت وحاول مجددًا.
+Haftalık altın|Weekly gold|Zêrê heftane|ذهب أسبوعي
+Bu haftanın altını hazır|This week's gold is ready|Zêrê vê hefteyê amade ye|ذهب هذا الأسبوع جاهز
+Yeni altının yarın hazır|Your next gold is ready tomorrow|Zêrê te yê nû sibê amade ye|ذهبك التالي جاهز غدًا
 Mesaj yazmak için giriş yapmalısın|Sign in to write a message|Ji bo nivîsandina peyamê divê tu têkevî|سجّل الدخول لكتابة رسالة
 Mesaj yazmak için giriş yapmalısın.|Sign in to write a message.|Ji bo nivîsandina peyamê divê tu têkevî.|سجّل الدخول لكتابة رسالة.
 Eşya atmak için giriş yapmalısın|Sign in to throw things|Ji bo avêtina tiştan divê tu têkevî|سجّل الدخول لترمي الأشياء
@@ -1860,6 +1883,21 @@ Rahatsız edici mesaj|Annoying messages|Peyama bêzarker|رسائل مزعجة
 Hile|Cheating|Hîle|غش
 Başka bir neden|Another reason|Sedemeke din|سبب آخر
 Sessize al|Mute|Bêdeng bike|اكتم
+Mikrofonu aç|Turn microphone on|Mîkrofonê veke|شغّل الميكروفون
+Mikrofonu kapat|Turn microphone off|Mîkrofonê bigire|أوقف الميكروفون
+Mikrofonu açık|Microphone on|Mîkrofona wî vekirî ye|الميكروفون مفتوح
+Mikrofon kapandı|Microphone turned off|Mîkrofon hat girtin|أُغلق الميكروفون
+Konuşmak için giriş yapmalısın|Sign in to talk|Ji bo axaftinê divê tu têkevî|سجّل الدخول للتحدث
+Telefonun yavaşladığı için mikrofon bu maçta kapalı|The microphone is off for this match because your phone slowed down|Ji ber ku telefona te hêdî bû, mîkrofon di vê maçê de girtî ye|الميكروفون مغلق في هذه المباراة لأن هاتفك تباطأ
+Telefonun yavaşladığı için mikrofon kapatıldı|The microphone was turned off because your phone slowed down|Ji ber ku telefona te hêdî bû, mîkrofon hat girtin|أُغلق الميكروفون لأن هاتفك تباطأ
+Bu tarayıcı sesli konuşmayı desteklemiyor|This browser does not support voice chat|Ev gerok axaftina bi deng piştgirî nake|هذا المتصفح لا يدعم المحادثة الصوتية
+Mikrofonun açık, masadakiler seni duyuyor|Your microphone is on, the table can hear you|Mîkrofona te vekirî ye, yên li ser maseyê te dibihîzin|ميكروفونك مفتوح، ومن على الطاولة يسمعونك
+Mikrofon izni verilmedi. Oyuna böyle de devam edebilirsin|Microphone permission was not given. You can keep playing without it|Destûra mîkrofonê nehat dayîn. Tu dikarî bêyî wê jî bilîzî|لم يُمنح إذن الميكروفون. يمكنك متابعة اللعب بدونه
+Mikrofon açılamadı. Oyuna böyle de devam edebilirsin|The microphone could not be opened. You can keep playing without it|Mîkrofon venebû. Tu dikarî bêyî wê jî bilîzî|تعذّر فتح الميكروفون. يمكنك متابعة اللعب بدونه
+Sesini dinle|Listen to them|Dengê wî guhdarî bike|استمع إليه
+Mesajları ve sesi kapatıldı|Their messages and voice are off|Peyam û dengê wî hatin girtin|أُغلقت رسائله وصوته
+Mesajları ve sesi yeniden açıldı|Their messages and voice are back on|Peyam û dengê wî ji nû ve vebûn|أُعيد تشغيل رسائله وصوته
+Engellendi. Sonraki maçlarda da mesajlarını görmez, sesini duymazsın|Blocked. You won't see their messages or hear them in later matches either|Hat astengkirin. Di maçên din de jî tu peyamên wî nabînî û dengê wî nabihîzî|تم الحظر. لن ترى رسائله ولن تسمع صوته في المباريات القادمة أيضًا
 Sesini aç|Unmute|Dengê wî veke|ألغِ الكتم
 Engelle|Block|Asteng bike|احظر
 Engeli kaldır|Unblock|Astengiyê rake|ألغِ الحظر
@@ -1869,6 +1907,9 @@ Mesajları artık görünmeyecek|Their messages will no longer appear|Peyamên w
 Mesajları yeniden görünecek|Their messages will appear again|Peyamên wî dîsa xuya bibin|ستظهر رسائله مجددًا
 Mesaj|Message|Peyam|رسالة
 Mesajını yaz|Write your message|Peyama xwe binivîse|اكتب رسالتك
+Menü tahtası|Menu board|Texteya menuyê|لوحة القائمة
+Kafenin menüsü|The café menu|Menuya qehwexaneyê|قائمة المقهى
+Duvardaki menü tahtasına dokunursan tahta büyür.|Tap the menu board on the wall to enlarge it.|Ger tu li texteya menuyê ya li dîwêr bitikînî, texte mezin dibe.|إذا لمست لوحة القائمة على الحائط تكبر.
 Mesaj yaz|Write a message|Peyamekê binivîse|اكتب رسالة
 hak|lives|maf|فرص
 kazandı!|won!|bi ser xist!|فاز!
@@ -1887,6 +1928,7 @@ Son kartlar açılıyor|Revealing the last cards|Kartên dawî vedibin|يجري 
 Eşya şu an atılamıyor|You can't throw items right now|Niha tişt nayên avêtin|لا يمكن رمي الأغراض الآن
 Bedava|Free|Belaş|مجانًا
 Oyunlarda giriş yapmadan oynarsan tarayıcında rastgele bir anahtar oluşturulur. Altının, adın, karakterin ve puanın bu anahtarın özetiyle oyun sunucusunda tutulur; e-posta ya da telefon numarası istenmez. Google ile girersen kazandıkların hesabına taşınır.|If you play games without signing in, a random key is created in your browser. Your gold, name, character and points are kept on the game server under a hash of this key; no email or phone number is asked for. If you sign in with Google, what you earned moves to your account.|Heke tu bê têketin bilîzî, di geroka te de mifteyeke rasthatî tê çêkirin. Zêr, nav, karakter û xalên te bi kurteya vê mifteyê li ser pêşkêşkara lîstikê tên parastin; e-name an hejmara telefonê nayê xwestin. Heke tu bi Google têkevî, tiştên ku te qezenc kirine derbasî hesabê te dibin.|إذا لعبت دون تسجيل الدخول يُنشأ مفتاح عشوائي في متصفحك. يُحفظ ذهبك واسمك وشخصيتك ونقاطك على خادم اللعبة بملخّص هذا المفتاح، ولا يُطلب بريد إلكتروني أو رقم هاتف. إذا سجّلت الدخول عبر Google ينتقل ما كسبته إلى حسابك.
+Yalancılar Kahvesi’nde istersen masadaki oyuncularla sesli konuşabilirsin. Mikrofon hep kapalı başlar ve yalnızca düğmesine bastığında açılır. Ses mümkünse telefondan telefona doğrudan gider. İnternet ağları buna izin vermezse Cloudflare’in aktarma sunucusundan şifreli olarak geçer. Oyun sunucumuzdan geçmez ve hiçbir yerde kaydedilmez. Doğrudan bağlantı kurulurken internet adresin (IP) sesli konuşulan oyuncunun cihazına iletilir; bu adresi bulmak için de Cloudflare’in bağlantı sunucusu kullanılır.|In Liars' Coffeehouse you can talk with the players at your table if you like. The microphone always starts off and turns on only when you press its button. When possible the sound goes directly from phone to phone. If your networks do not allow that, it passes encrypted through Cloudflare's relay server. It does not pass through our game server and is not recorded anywhere. While a direct connection is being set up, your internet address (IP) is sent to the device of the player you are talking with; Cloudflare's connection server is also used to find this address.|Di Qehwexaneya Derewînan de, ger bixwazî, tu dikarî bi lîstikvanên ser maseyê re bi deng biaxivî. Mîkrofon her tim girtî dest pê dike û tenê dema tu bişkojka wê bitikînî vedibe. Ger mimkun be deng rasterast ji telefonê diçe telefonê. Ger torên înternetê rê nedin, ew bi şîfrekirî di pêşkêşkara veguhastinê ya Cloudflare re derbas dibe. Di pêşkêşkara lîstika me re derbas nabe û li tu derê nayê tomarkirin. Dema girêdana rasterast tê sazkirin, navnîşana te ya înternetê (IP) ji cîhaza lîstikvanê ku pê re diaxivî re tê şandin; ji bo dîtina vê navnîşanê jî pêşkêşkara girêdanê ya Cloudflare tê bikaranîn.|في مقهى الكذّابين يمكنك التحدث صوتيًا مع لاعبي طاولتك إن أردت. يبدأ الميكروفون مغلقًا دائمًا ولا يُفتح إلا عندما تضغط زره. ينتقل الصوت مباشرة من هاتف إلى هاتف كلما أمكن. وإذا لم تسمح شبكات الإنترنت بذلك يمر مشفَّرًا عبر خادم الترحيل من Cloudflare. ولا يمر عبر خادم لعبتنا ولا يُسجَّل في أي مكان. وعند إنشاء اتصال مباشر يُرسل عنوانك على الإنترنت (IP) إلى جهاز اللاعب الذي تتحدث معه، ويُستخدم خادم اتصال Cloudflare أيضًا لإيجاد هذا العنوان.
 Yalancılar Kahvesi’nde istersen bir profil fotoğrafı yükleyebilirsin; bunun için Google ile giriş yapman gerekir. Fotoğraf telefonunda kırpılıp küçültülür, konum ve cihaz bilgisi silinir; oyun sunucusunda tutulur ve masadaki oyunculara, rekor tablosuna bakan herkese görünür. İstediğin zaman değiştirebilir ya da silebilirsin; hesabını sildiğinde o da silinir. Uygunsuz fotoğraflar bildirilebilir ve yönetici tarafından kaldırılır.|In Liars' Coffeehouse you can add a profile photo if you like; you need to sign in with Google for this. The photo is cropped and made smaller on your phone and its location and device information is removed; it is kept on the game server and is visible to the players at your table and to anyone viewing the leaderboard. You can change or delete it at any time; it is also deleted when you delete your account. Inappropriate photos can be reported and are removed by the admin.|Di Qehwexaneya Derewînan de, ger bixwazî, tu dikarî wêneyekî profîlê bar bikî; ji bo vê divê tu bi Google têkevî. Wêne li ser telefona te tê birîn û biçûkkirin, agahiyên cih û cîhazê tên jêbirin; li ser pêşkêşkara lîstikê tê parastin û lîstikvanên li ser maseyê û her kesê ku li tabloya rekoran dinêre wê dibînin. Tu dikarî her gav biguherînî an jê bibî; dema tu hesabê xwe jê bibî ew jî tê jêbirin. Wêneyên neguncav dikarin bên ragihandin û ji aliyê rêveber ve tên rakirin.|في مقهى الكذّابين يمكنك إضافة صورة للملف الشخصي إن أردت، ويلزم لذلك تسجيل الدخول عبر Google. تُقصّ الصورة وتُصغّر على هاتفك وتُحذف منها معلومات الموقع والجهاز، ثم تُحفظ على خادم اللعبة ويراها لاعبو طاولتك وكل من يشاهد لوحة الأرقام. يمكنك تغييرها أو حذفها في أي وقت، وتُحذف أيضًا عند حذف حسابك. يمكن الإبلاغ عن الصور غير اللائقة ويزيلها المشرف.
 Günlük ödül|Daily reward|Xelata rojane|المكافأة اليومية
 Her gün gir, ödülün büyüsün. Bir gün atlarsan baştan başlar.|Come back every day and the reward grows. Miss a day and it starts over.|Her roj were, xelata te mezin dibe. Ger rojekê neyê, ji nû ve dest pê dike.|ادخل كل يوم لتكبر مكافأتك. إذا فوّتّ يومًا تبدأ من جديد.
@@ -2044,6 +2086,8 @@ Oyun sürüyor. Çıkarsan yerine bot oynar ve altın kazanamazsın.|The game is
     ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
     ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],
     ["{n} Yıldız attı", "played {n} Star(s)", "{n} Stêrk avêt", "لعب {n} نجمة"], ["{n} Yıldız attın", "You played {n} Star(s)", "Te {n} Stêrk avêt", "لعبت {n} نجمة"],
+    ["Yeni altınına {n} gün kaldı", "{n} days until your next gold", "Ji bo zêrê te yê nû {n} roj man", "بقي {n} أيام على ذهبك التالي"],
+    ["Sesin {ad} adlı oyuncuya ulaşmıyor: internet ağınız sesli bağlantıya izin vermiyor", "Your voice can't reach {ad}: your networks don't allow a voice connection", "Dengê te nagihîje {ad}: torên we rê nadin girêdana dengî", "صوتك لا يصل إلى {ad}: شبكتاكما لا تسمحان باتصال صوتي"],
     ["{n} altını al", "Collect {n} gold", "{n} zêr bistîne", "خذ {n} ذهبًا"], ["Bugünkü ödülünü aldın. Yarın {n} altın seni bekliyor.", "You collected today's reward. {n} gold is waiting tomorrow.", "Te xelata îro stand. Sibê {n} zêr li benda te ne.", "أخذت مكافأة اليوم. غدًا ينتظرك {n} ذهبًا."],
     ["{n} kartı at", "Play {n} card(s)", "{n} kartan bavêje", "العب {n} ورقة"], ["Toplam puanın: {b}", "Your total: {b}", "Puana te ya giştî: {b}", "مجموع نقاطك: {b}"]
   ]

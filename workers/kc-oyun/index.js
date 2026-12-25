@@ -9,6 +9,7 @@
 //   POST /sil                            → oyuncunun bütün kayıtlarını siler
 //   POST /altin  { cihaz?, kar? }        → { bakiye, ad, av, kar, puan, misafir, hediye, tasinan }  oyuncunun profili ve altını (yalnızca oyun içinde harcanır; satın alınmaz, paraya çevrilmez)
 //     cihaz: girişsiz oyuncunun tarayıcısında duran gizli anahtar. Sunucu yalnızca özetini saklar. Google ile girilince o cihazın kazancı hesaba taşınır.
+//   POST /gunluk { cihaz?, hafta: true }  → haftalık 100 altın. Haftayı da sunucu belirler: pazartesi 00.00'da (Türkiye) yenilenir, haftada bir kez verilir, günlük sıradan bağımsızdır
 //   POST /gunluk { cihaz?, al? }        → { gun, alindi, oduller, bakiye, kazanc? }  7 günlük giriş ödülü. Günü sunucu Türkiye saatine göre belirler; günde bir kez verilir
 //   POST /foto   { resim | sil }         → { av }  profil fotoğrafı (yalnızca Google ile giren). resim: 256×256 JPEG, base64. Konum ve cihaz bilgisi burada da ayıklanır
 //   GET  /foto/KİMLİK                    → JPEG
@@ -30,7 +31,8 @@ const JWK = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@syst
 const OYUNLAR = { ...globalThis.KC_KURAL.oyunlar, "yalancilar-kahvesi": { dogrula() { throw new Error("masadan"); } } };
 const BILET_GUN = 30, ILK = 10;
 const BASLANGIC = 100, HEDIYE = 100, KAR = ["aslan", "kedi", "tilki", "ayi", "kurt", "panda"], KAHVE = "yalancilar-kahvesi";
-const ODUL = [20, 25, 30, 40, 45, 50, 60], trGun = (z = Date.now()) => Math.floor((z + 3 * 36e5) / 864e5);        // Türkiye bütün yıl UTC+3
+const ODUL = [20, 25, 30, 40, 45, 50, 60], HAFTALIK = 100, trGun = (z = Date.now()) => Math.floor((z + 3 * 36e5) / 864e5), trHafta = g => Math.floor((g + 3) / 7);        // Türkiye bütün yıl UTC+3
+const AKTAR_AY = 7000, AKTAR_GUN = 10;
 const FOTO_BOY = 256, FOTO_EN = 90e3;
 const red = (kod, durum = 400) => Object.assign(new Error(kod), { durum });
 
@@ -91,6 +93,8 @@ export class Tablo extends DurableObject {
       CREATE TABLE IF NOT EXISTS mskor (uid TEXT PRIMARY KEY, puan INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS altinMac (mac TEXT NOT NULL, uid TEXT NOT NULL, gun INTEGER NOT NULL, PRIMARY KEY (mac, uid));
       CREATE TABLE IF NOT EXISTS sikayet (id INTEGER PRIMARY KEY AUTOINCREMENT, zaman INTEGER NOT NULL, eden TEXT NOT NULL, kim TEXT NOT NULL, neden TEXT NOT NULL, veri TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS aktar (ay TEXT NOT NULL, uid TEXT NOT NULL, gun INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (ay, uid, gun));
+      CREATE TABLE IF NOT EXISTS haftalik (uid TEXT PRIMARY KEY, hafta INTEGER NOT NULL, toplam INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS gunluk (uid TEXT PRIMARY KEY, gun INTEGER NOT NULL, seri INTEGER NOT NULL, toplam INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS foto (uid TEXT PRIMARY KEY, id TEXT NOT NULL UNIQUE, veri BLOB NOT NULL, zaman INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS fotoHak (uid TEXT PRIMARY KEY, gun INTEGER NOT NULL, n INTEGER NOT NULL, yasak INTEGER NOT NULL DEFAULT 0);
@@ -141,7 +145,7 @@ export class Tablo extends DurableObject {
     let p = bak(uid), hediye = 0, tasinan = 0; const yeni = !p; if (yeni) { this.sql.exec("INSERT INTO profil (uid, bas, zaman) VALUES (?,?,?)", uid, BASLANGIC, z); cuz(uid, BASLANGIC); }
     if (kim) {
       const m = mis && bak(mis); if (m) {
-        const gm = this.tek("SELECT * FROM gunluk WHERE uid=?", mis), ek = yeni && gm ? gm.toplam : 0, net = this.altinBak(mis) - m.bas + ek; if (gm) { if (yeni) this.sql.exec("INSERT OR IGNORE INTO gunluk (uid, gun, seri, toplam) VALUES (?,?,?,0)", uid, gm.gun, gm.seri); this.sql.exec("UPDATE gunluk SET toplam = 0 WHERE uid=?", mis); } tasinan = Math.max(0, net); if (yeni ? net : tasinan) this.sql.exec("UPDATE altin SET n = MAX(0, n + ?) WHERE uid=?", yeni ? net : tasinan, uid); this.sql.exec("UPDATE altin SET n = 0 WHERE uid=?", mis); this.sql.exec("UPDATE profil SET bas = 0 WHERE uid=?", mis);
+        const gm = this.tek("SELECT * FROM gunluk WHERE uid=?", mis), hm = this.tek("SELECT * FROM haftalik WHERE uid=?", mis), ek = yeni ? (gm ? gm.toplam : 0) + (hm ? hm.toplam : 0) : 0, net = this.altinBak(mis) - m.bas + ek; if (gm) { if (yeni) this.sql.exec("INSERT OR IGNORE INTO gunluk (uid, gun, seri, toplam) VALUES (?,?,?,0)", uid, gm.gun, gm.seri); this.sql.exec("UPDATE gunluk SET toplam = 0 WHERE uid=?", mis); } if (hm) { if (yeni) this.sql.exec("INSERT OR IGNORE INTO haftalik (uid, hafta, toplam) VALUES (?,?,0)", uid, hm.hafta); this.sql.exec("UPDATE haftalik SET toplam = 0 WHERE uid=?", mis); } tasinan = Math.max(0, net); if (yeni ? net : tasinan) this.sql.exec("UPDATE altin SET n = MAX(0, n + ?) WHERE uid=?", yeni ? net : tasinan, uid); this.sql.exec("UPDATE altin SET n = 0 WHERE uid=?", mis); this.sql.exec("UPDATE profil SET bas = 0 WHERE uid=?", mis);
         this.sql.exec("UPDATE profil SET kar = CASE WHEN kar = '' THEN ? ELSE kar END WHERE uid=?", m.kar, uid); const s = this.tek("SELECT puan FROM mskor WHERE uid=?", mis); if (s) { this.sql.exec("INSERT INTO mskor (uid, puan) VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET puan = MAX(puan, excluded.puan)", uid, s.puan); this.sql.exec("DELETE FROM mskor WHERE uid=?", mis); }
         if (m.ad && !this.tek("SELECT 1 FROM kisi WHERE uid=?", uid)) for (let i = 0; i < 30; i++) try { this.ad({ ad: i ? m.ad.slice(0, 20) + " " + (i + 1) : m.ad, av: m.av }, kim); break; } catch (e) { if (e.message !== "alinmis") break; }
       }
@@ -151,16 +155,18 @@ export class Tablo extends DurableObject {
     if (Math.random() < .01) for (const x of this.sql.exec("SELECT uid FROM profil WHERE uid LIKE 'm:%' AND zaman < ? LIMIT 200", z - 400 * 864e5).toArray()) this.unut(x.uid);
     return { bakiye: this.altinBak(uid), ad: k ? k.ad : "", av: k ? k.av : "", foto: this.fotoNo(uid), kar: p.kar, puan: s ? s.puan : 0, misafir: !kim, hediye, tasinan };
   }
-  unut(u) { for (const t of ["altin", "altinMac", "mskor", "profil", "gunluk", "foto"]) this.sql.exec("DELETE FROM " + t + " WHERE uid=?", u); }
+  unut(u) { for (const t of ["altin", "altinMac", "mskor", "profil", "gunluk", "haftalik", "foto"]) this.sql.exec("DELETE FROM " + t + " WHERE uid=?", u); }
   /* ---- günlük giriş ödülü ---- 7. günden sonra ya da gün atlanınca yeniden 1. günden başlar. Girişsiz oyuncunun ödülü "bas"a da yazılır:
      böylece sınırsız yeni cihaz açıp ödülü bir hesaba toplamak işe yaramaz; yalnızca hesabın ilk girişinde, o cihazın ödülü ve sırası bir kez taşınır. */
-  gunluk({ al }, kim, mis) {
+  gunluk({ al, hafta }, kim, mis) {
     if (!kim && !mis) throw red("giris", 401); this.profil(kim, mis); const uid = kim ? kim.uid : mis, gun = trGun(), e = this.tek("SELECT gun, seri FROM gunluk WHERE uid=?", uid), alindi = !!e && e.gun >= gun, seri = !e ? 1 : alindi ? e.seri : e.gun === gun - 1 ? e.seri % 7 + 1 : 1; let kazanc = 0;
     if (al === true && !alindi) {
       const y = this.sql.exec("INSERT INTO gunluk (uid, gun, seri, toplam) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET gun = excluded.gun, seri = excluded.seri, toplam = toplam + excluded.toplam WHERE gun < excluded.gun RETURNING uid", uid, gun, seri, ODUL[seri - 1]).toArray().length;
       if (y) { kazanc = ODUL[seri - 1]; this.sql.exec("INSERT INTO altin (uid, n) VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET n = n + excluded.n", uid, kazanc); if (!kim) this.sql.exec("UPDATE profil SET bas = bas + ? WHERE uid=?", kazanc, uid); }
     }
-    return { gun: seri, alindi: alindi || kazanc > 0, oduller: ODUL, bakiye: this.altinBak(uid), kazanc };
+    const gunAl = alindi || kazanc > 0, hf = trHafta(gun), he = this.tek("SELECT hafta FROM haftalik WHERE uid=?", uid); let ha = !!he && he.hafta >= hf;
+    if (hafta === true && !ha && this.sql.exec("INSERT INTO haftalik (uid, hafta, toplam) VALUES (?,?,?) ON CONFLICT(uid) DO UPDATE SET hafta = excluded.hafta, toplam = toplam + excluded.toplam WHERE hafta < excluded.hafta RETURNING uid", uid, hf, HAFTALIK).toArray().length) { ha = true; kazanc += HAFTALIK; this.sql.exec("INSERT INTO altin (uid, n) VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET n = n + excluded.n", uid, HAFTALIK); if (!kim) this.sql.exec("UPDATE profil SET bas = bas + ? WHERE uid=?", HAFTALIK, uid); }
+    return { gun: seri, alindi: gunAl, oduller: ODUL, bakiye: this.altinBak(uid), kazanc, haftalik: { n: HAFTALIK, alindi: ha, kalan: 7 - (gun + 3) % 7 } };
   }
   /* ---- profil fotoğrafı ---- */
   fotoNo(uid) { const f = this.tek("SELECT id FROM foto WHERE uid=?", uid); return f ? f.id : ""; }
@@ -229,6 +235,11 @@ export class Tablo extends DurableObject {
     return { l: this.sql.exec("SELECT id, zaman, neden, veri FROM sikayet ORDER BY id DESC LIMIT 100").toArray().map(x => ({ id: x.id, zaman: x.zaman, neden: x.neden, ...JSON.parse(x.veri) })) };
   }
   /* ---- oyun hata kaydı ---- Ad, hesap, cihaz anahtarı, internet adresi, masa kodu tutulmaz. Aynı hata tek satırda sayılır; en çok 300 satır, 30 gün. */
+  /* ses aracısı için ay ve kişi sınırı. Bir anahtar bir saat geçerlidir; üç kişiye giden ses o sürede yaklaşık 65 MB, iki taraf da aracıdaysa 130 MB tutar (hesap). Ayda 7 bin anahtar olağan kullanımda ücretsiz 1000 GB'ın altında kalır. Sınır dolunca ay sonuna kadar yalnızca doğrudan bağlantı denenir */
+  aktarHak(uid) {
+    const g = trGun(), ay = new Date(Date.now()).toISOString().slice(0, 7); this.sql.exec("DELETE FROM aktar WHERE ay<>?", ay); const t = this.tek("SELECT COALESCE(SUM(n),0) t FROM aktar").t, k = this.tek("SELECT n FROM aktar WHERE ay=? AND uid=? AND gun=?", ay, uid, g);
+    if (t >= AKTAR_AY || k && k.n >= AKTAR_GUN) return false; this.sql.exec("INSERT INTO aktar (ay, uid, gun, n) VALUES (?,?,?,1) ON CONFLICT(ay, uid, gun) DO UPDATE SET n=n+1", ay, uid, g); return true;
+  }
   hataYaz(h) {
     const z = Date.now(), t = (x, n) => String(x == null ? "" : x).replace(/[\p{Cc}\p{Cf}]+/gu, " ").replace(/[\w.+-]+@[\w.-]+/g, "(e-posta)").replace(/[?#][^\s)]*/g, "").replace(/\/masa\/\w+/g, "/masa").replace(/[A-Za-z0-9_-]{28,}/g, "(gizli)").slice(0, n), yer = t(h.yer, 40), m = t(h.m, 200), iz = t(h.iz, 160), surum = t(h.surum, 12), cihaz = ["android", "iphone", "bilgisayar", "sunucu"].includes(h.cihaz) ? h.cihaz : "diger"; if (!m) return { tamam: true };
     this.sql.exec("INSERT INTO hata (iz, yer, m, surum, cihaz, ilk, son, n) VALUES (?,?,?,?,?,?,?,1) ON CONFLICT(iz) DO UPDATE SET son = excluded.son, n = n + 1", [yer, m, iz, surum, cihaz].join("|"), yer, m + (iz ? " · " + iz : ""), surum, cihaz, z, z);
@@ -246,9 +257,16 @@ export class Tablo extends DurableObject {
 
 const tabloN = env => env.TABLO.get(env.TABLO.idFromName("tablo"));
 export { Salon };
+/* Cloudflare ses aracısı (TURN). Anahtarlar yalnızca Cloudflare gizli değişkenlerinde durur: TURN_ID, TURN_ANAHTAR. İkisi yoksa özellik kapalıdır, sesli konuşma doğrudan bağlantıyla çalışır */
+async function aktarici(env, uid) {
+  if (!env.TURN_ID || !env.TURN_ANAHTAR || !uid || !(await tabloN(env).aktarHak(uid))) return null;
+  const r = await fetch((env.TURN_ADRES || "https://rtc.live.cloudflare.com") + "/v1/turn/keys/" + encodeURIComponent(env.TURN_ID) + "/credentials/generate-ice-servers", { method: "POST", headers: { Authorization: "Bearer " + env.TURN_ANAHTAR, "Content-Type": "application/json" }, body: JSON.stringify({ ttl: 3600 }), signal: AbortSignal.timeout(3000) });
+  if (!r.ok) throw new Error("aktarici " + r.status); const l = (await r.json()).iceServers;
+  return [].concat(l || []).map(s => ({ urls: [].concat(s.urls).filter(u => typeof u === "string" && /^(stun|turns?):/.test(u) && !/:53(\?|$)/.test(u)), ...(s.username ? { username: s.username, credential: s.credential } : {}) })).filter(s => s.urls.length);
+}
 export class Masa extends MasaTemel {
   constructor(ctx, env) {
-    super(ctx, { ...env, kimdir: async (j, c) => { const [k, m] = await Promise.all([jetonCoz(j, env), cihazCoz(c)]); return k || m ? tabloN(env).masaKisi(k, m) : null; }, puanYaz: (uid, puan, rakip) => tabloN(env).macPuan(uid, puan, rakip), altinVer: (...a) => tabloN(env).altinVer(...a), altinHarca: (uid, f) => tabloN(env).altinHarca(uid, f), altinBak: uid => tabloN(env).altinBak(uid), sikayetYaz: s => tabloN(env).sikayetYaz(s), hataYaz: h => tabloN(env).hataYaz(h) });
+    super(ctx, { ...env, kimdir: async (j, c) => { const [k, m] = await Promise.all([jetonCoz(j, env), cihazCoz(c)]); return k || m ? tabloN(env).masaKisi(k, m) : null; }, puanYaz: (uid, puan, rakip) => tabloN(env).macPuan(uid, puan, rakip), altinVer: (...a) => tabloN(env).altinVer(...a), altinHarca: (uid, f) => tabloN(env).altinHarca(uid, f), altinBak: uid => tabloN(env).altinBak(uid), sikayetYaz: s => tabloN(env).sikayetYaz(s), hataYaz: h => tabloN(env).hataYaz(h), aktarici: uid => aktarici(env, uid) });
   }
 }
 

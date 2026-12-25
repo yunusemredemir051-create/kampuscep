@@ -4,7 +4,7 @@
    - Sürüm numaralı (?v=) JS ve CSS: önbellekten anında, arkada yenisi iner. Dosyayı değiştirince ?v= numarasını artır.
    - Sürüm numarasız JS: önce internetten, olmazsa önbellekten.
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten. */
-const SURUM = "kc-v375";
+const SURUM = "kc-v376";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
                "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "araclar.js", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html"];
 /* Oyunlar internetsiz de açılsın: hepsi (≈0,5 MB) ilk ziyarette arkadan iner; biri inmezse kurulum yine tamamlanır */

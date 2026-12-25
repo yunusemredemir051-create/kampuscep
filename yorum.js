@@ -89,6 +89,8 @@ function yorumHavuzId(menuId) {
 /* Bağlantı hatası: ilk denemede kopan istek kısa bir bekleme ile bir kez daha denenir; yine olmazsa "Tekrar dene" düğmeli bildirim çıkar.
    sessiz: kullanıcının başlatmadığı işlerde (görüntülenme sayımı) bildirim gösterilmez. */
 async function kimlik(tekrar, sessiz) {
+  /* Önce telefonda kayıtlı oturum beklenir. Beklenmezse misafir oturumu, daha önce yapılmış Google girişinin üstüne yazılır. */
+  await auth.authStateReady();
   if (auth.currentUser) return true;
   for (let i = 0; i < 2; i++) {
     try { await signInAnonymously(auth); return true; }

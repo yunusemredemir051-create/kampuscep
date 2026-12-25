@@ -161,7 +161,7 @@ ayi|blof|[mumbling] Bakma bana, bal yedim ondan.
 ayi|blof|[nervous] Doğru canım. Çok doğru. Offf.
 ayi|suphe|[suspicious] Hımm. Burnum bir şey diyor.
 ayi|suphe|[slowly] Dur. Düşünüyorum. Zor oluyor.
-ayi|suphe|[grumbling] Bana ayı muamelesi yapma.
+ayi|suphe|[grumbling] Bana ayı muamelesi yapma.|cok2
 ayi|suphe|[suspicious] Sen o kartı saydın mı?
 ayi|yalanci|[shouting] Yalancı! Kış uykumdan uyandım!
 ayi|yalanci|[shouting] Yalancı! Masayı deviririm ha!
@@ -754,3 +754,96 @@ kurt|ayaz|[dying, deadly serious, struggling to breathe] Yanınıza... kar kalı
 kurt|ayaz|[dying, menacing, struggling to breathe] Kurt... kışı... geçirir... ama yediği... [coughs] ayvayı... yok... ayranı... unutmaz... [gasping] Ku-kurt... ayazda... ayran içmez... üşür... [wheezing] Bunu... bir yere... yazın... ben... yazmayı... [coughs weakly] neyse... [whispers, fading] montumu... kim aldı...
 kurt|ayaz|[dying, deadly serious, struggling to breathe] Kış... kurdu... yer... hayır... [coughs] kurt... kışı yer... a-ama... ayaz... [gasping] Ayaz... bizim Ayaz mıydı... o beni... unuttu... ben onu... u-unutmadım... [wheezing] Hepiniz... bunun hesabını... kaç liraydı... [coughs weakly] Çok... ciddiyim... [whispers, fading] niye... gülüyorsunuz...
 tilki|nedi|[confused] Ne dedi bu şimdi?
+# 9. tur (25 Aralık 2026): eşyalara özel tepkiler (e<eşya>), 20. saniye takılmaları (bekle2), eşya atılınca kenardan laf (esyalaf), ceza alana laf (cezalaf)
+aslan|bekle|[impatient] Kartı atacaksın, tapu devretmiyorsun.
+aslan|bekle2|[bored] Üç padişah değişti, sen hâlâ düşünüyorsun.
+aslan|edomates|[gasps] Yelem salça oldu, makarna nerede?
+aslan|eyumurta|[indignant] Kral kahvaltısını tabakta yapar, yüzünde değil!
+aslan|eterlik|[gasps] Annem mi geldi? Bu atışı tanıyorum!
+aslan|epasta|[booming] Doğum günüm değil ama teşekkürler!
+aslan|esimit|[disappointed] Taç istedim, simit geldi.
+aslan|eyogurt|[furious] Yelem iskender oldu!
+aslan|ecay|[yelps] Yandım! Bardağı inceydi, acısı kalın!
+aslan|esyalaf|[laughs] Salatası da gelsin bari!|domates
+aslan|esyalaf|[proudly] Yanına peynir de at, kahvaltı olsun.|simit
+aslan|laf|[mocking] Bu yalanı duyan duvar bile öksürdü.|yalan
+aslan|cezalaf|[deep voice] Kral affeder, bomba affetmez.|ceza
+aslan|yakalan|[embarrassed] Ferman yanlış yazılmış, kâtibi kovdum.
+aslan|alay|[laughs] Boş yere kükredin, sesine yazık.
+aslan|kablo|[panicking] Vezir! Hangisini keseyim, vezir!
+aslan|sonsoz|[weakly] Tahtımı... kiraya... vermeyin...
+kedi|bekle|[bored] Hadi, bugün atarsın inşallah.
+kedi|bekle2|[sighs] Rimelim kurudu, sen hâlâ karar veremedin.
+kedi|edomates|[disgusted] Bu ton bana hiç gitmiyor canım!
+kedi|eyumurta|[sassy] Saç maskesi yapacaktım, sağ ol canım!
+kedi|eterlik|[gasps] Topuklu at bari, terlik nedir!
+kedi|epasta|[furious] Diyetteydim, vicdansız!
+kedi|esimit|[sassy] Küpe sevdiğimi biliyordun demek.
+kedi|eyogurt|[flirty] Cilde iyi gelir derler, devam et.
+kedi|ecay|[screaming] Kaynarmış! Makyajım akıyor, şemsiye!
+kedi|esyalaf|[giggles] Naneyi unuttun, cacık olmadı.|yogurt
+kedi|esyalaf|[flirty] Bu blöfse çok romantik blöf.|gul
+kedi|laf|[teasing] O yalanı bana değil, aynaya anlat.|yalan
+kedi|cezalaf|[sassy] Hadi tatlım, manikürün bozulmadan kes.|ceza
+kedi|yakalan|[innocent] Blöf değildi canım, sürprizdi.
+kedi|alay|[teasing] Boşuna bağırdın tatlım, kimse kaçmadı.
+kedi|kablo|[nervous] Elbiseme uymayanı kessem olur mu?
+kedi|sonsoz|[weakly] Ojem... daha... kurumamıştı...
+tilki|bekle|[impatient] Faiz işliyor dostum, at artık.
+tilki|bekle2|[slyly] Sen düşünürken dükkânı devrettim.
+tilki|edomates|[slyly] Kilosu kaça bunun? Toptan alırım.
+tilki|eyumurta|[indignant] Yumurta kesmez beni, tavuk nerede?
+tilki|eterlik|[gasps] Öbür tekini de at, takım satayım!
+tilki|epasta|[slyly] Mumu üfleyen parasını öder.
+tilki|esimit|[proudly] Bu kolye kaç ayar dostum?
+tilki|eyogurt|[furious] Kaymağı bana, faturası sana!
+tilki|ecay|[yelps] Çayı içecektik, giymeyecektik!
+tilki|esyalaf|[amused] Anne terliği bu, menzili uzundur.|terlik
+tilki|esyalaf|[slyly] Dilimi beş altın, kreması bizden.|pasta
+tilki|laf|[mocking] Bu yalanın garantisi dolmuş dostum.|yalan
+tilki|cezalaf|[slyly] Bombanın iadesi yok, dikkatli kes.|ceza
+tilki|yakalan|[nervous laugh] İndirimli gerçekti o, yalan değil.
+tilki|alay|[slyly] Yanlış şüphede para iadesi yok, üzgünüm.
+tilki|kablo|[nervous] Kesmesek de hurdacıya satsak?
+tilki|sonsoz|[whispers] Cebimde... fişi var... iade edin...
+ayi|bekle|[slowly] Çay soğudu, ben yaşlandım, sen hâlâ düşünüyorsun.
+ayi|bekle2|[yawns] Uyudum. Rüyamda bile sıra sendeydi.
+ayi|edomates|[slowly] Domates tamam. Menemenin gerisi nerede?
+ayi|eyumurta|[grumbling] Çiğ bu. Rafadan yok muydu?
+ayi|eterlik|[confused] Otuz sekiz numara bu. Bana olmaz.
+ayi|epasta|[delighted] Nişan mı aldın, ikram mı ettin?
+ayi|esimit|[warmly] Eğilemiyorum, biri ucundan ısırsın.
+ayi|eyogurt|[slowly] Bal da ekle, tatlı olsun.
+ayi|ecay|[grumbling] Sıcakmış. Şekerini de at bari.
+ayi|esyalaf|[laughs] Sucuğu unuttun!|yumurta
+ayi|esyalaf|[slowly] Bardağı geri ver, depozitolu o.|cay
+ayi|laf|[slowly] Yalanın çiğ kalmış, biraz daha pişir.|yalan
+ayi|cezalaf|[warmly] Sen kes, ben kulağımı kapatırım.|ceza
+ayi|yakalan|[mumbling] Kartları baklava sandım, ondan.
+ayi|alay|[laughs] Yanlış şüphenin cezası bir tepsi baklava.
+ayi|kablo|[nervous] Patim kalın, üçünü birden kesersem?|hepsi
+ayi|sonsoz|[weakly] Ocakta... çorbam... vardı...
+kurt|bekle|[growls] At şunu, dişlerim dökülecek.
+kurt|bekle2|[raspy] Sürüyü topladım, dağıttım. Hâlâ düşünüyorsun.
+kurt|edomates|[raspy] Kan değil bu, domates. Dağılın.
+kurt|eyumurta|[growls] Beni kümesle mi karıştırdın?
+kurt|eterlik|[growls] Otuz yıllık karizma, bir terliğe gitti.
+kurt|epasta|[raspy] Kremayı gören, görmedim desin.
+kurt|esimit|[raspy] Bu yüzükse, ben evlenmem.
+kurt|eyogurt|[growls] Bozkurttum, ak kurt oldum.
+kurt|ecay|[furious] Ceket tavşan kanı oldu, sağ ol!
+kurt|esyalaf|[raspy] Bu masada terlikten kaçabilen yok.|terlik
+kurt|esyalaf|[deep voice] Kan döktün sandım, salça çıktı.|domates
+kurt|laf|[raspy] Yalanını kokladım, bayat.|yalan
+kurt|cezalaf|[deep voice] Elin titremesin. Bomba korkuyu sever.|ceza
+kurt|yakalan|[grumbling] Kurt kaçtı, kuyruğu kapıda kaldı.
+kurt|alay|[mocking] Havaya uludun. Ay bile duymadı.
+kurt|kablo|[nervous] Sarı, mavi, yeşil... Ben renk seçemem ki.|hepsi
+kurt|sonsoz|[weakly] Kurt ölmez... mola... verir...
+kurt|sonsoz|[whispers] Uluyacaktım... yarım... kaldı...
+panda|bekle|[cheerful] Final sorusu değil bu, at gitsin.
+panda|eterlik|[excited] Öbür teki nerede? Ayağım üşüyor!
+panda|epasta|[excited] Yaşasın, pasta! Bir daha at!
+panda|esimit|[cheerful] Bakın, can simidim oldu!
+panda|eyogurt|[giggles] Kutup ayısıyım artık!
+panda|ecay|[yelps] Üf üf üf! Üfleyip de atsaydın!
