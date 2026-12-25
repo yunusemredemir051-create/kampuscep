@@ -1,8 +1,8 @@
 /* Oturan karakterin hareketi. Hazır animasyon yoktur: el hedefleri, baş, bakış ve yüz ifadeleri yumuşak yaylarla hedefe gider;
    kollar iki kemikli ters kinematikle çözülür. Çene, kulak, kaş ve göz kapakları ayrı kemiktir; konuşurken ağız sesin şiddetini izler. Bu yüzden hareketler birbirine karışır ve hiçbir geçiş zıplamaz.
    Karakter uzayı: +z öne (masaya) bakar, y yukarı, +x karakterin soluna düşer. */
-import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, Vector4, MeshStandardMaterial, MeshLambertMaterial, SphereGeometry, Mesh, Group, MathUtils, TextureLoader, SRGBColorSpace, RepeatWrapping } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/uc/three.js?v=31820";
-import { etcDoku, Iz, karakterMal, uzakMal, uzakDoku } from "./hafif.js?v=11820";
+import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, Vector4, MeshStandardMaterial, MeshLambertMaterial, SphereGeometry, Mesh, Group, MathUtils, TextureLoader, SRGBColorSpace, RepeatWrapping } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/uc/three.js?v=31822";
+import { etcDoku, Iz, karakterMal, uzakMal, uzakDoku } from "./hafif.js?v=11822";
 /* Kare içindeki geçici yön ve dönüşler havuzdan gelir, her karede yeni nesne doğmaz (telefonda çöp toplama takılması olmaz).
    Havuz yalnızca guncelle() sürerken açıktır; kareden kareye saklanacak değer KV / KQ ile alınır. */
 class GV extends Vector3 { clone() { return V(this.x, this.y, this.z); } }
@@ -73,7 +73,7 @@ async function hafifMalzeme(ad, t, ton) {
   return { u: HASARU(), hafif: true, yuz: M(y, k), beden: M(b, e), goz: M(g, "#ffffff"), ic: v("#ffffff"), sac: v(k), alt: v(e) };
 }
 async function dokuluMalzeme(ad, t) {
-  const [y, ym, b, bm, g, tl] = await Promise.all([doku(t + ad + "-yuz.webp?v=31820", 1), doku(t + ad + "-yuz-m.webp?v=31820"), doku(t + ad + "-beden.webp?v=31820", 1), doku(t + ad + "-beden-m.webp?v=31820"), doku(t + ad + "-goz.webp?v=31820", 1), doku(t + "tel.webp", 0, 1)]), u = HASARU();
+  const [y, ym, b, bm, g, tl] = await Promise.all([doku(t + ad + "-yuz.webp?v=31822", 1), doku(t + ad + "-yuz-m.webp?v=31822"), doku(t + ad + "-beden.webp?v=31822", 1), doku(t + ad + "-beden-m.webp?v=31822"), doku(t + ad + "-goz.webp?v=31822", 1), doku(t + "tel.webp", 0, 1)]), u = HASARU();
   return { u, ym, y, yuz: dokulu(u, { map: y, roughnessMap: ym, bumpMap: ym, bumpScale: 2.2 }, 1), beden: dokulu(u, { map: b, roughnessMap: bm, bumpMap: bm, bumpScale: 2.6 }, 0), goz: dokulu(u, { map: g, roughness: 1, envMapIntensity: .2 }, 3, 0), ic: dokulu(u, { vertexColors: true, roughness: .34, envMapIntensity: .5 }, 4, 0), sac: dokulu(u, { vertexColors: true, map: tl, roughness: .86, bumpMap: tl, bumpScale: 2 }, 2), alt: dokulu(u, { vertexColors: true, roughness: .88 }, 0) };
 }
 /* bilek en çok bu kadar bükülür (radyan); istenen yön daha dikse ön kola yaklaştırılır */
@@ -91,10 +91,10 @@ export const EL = { kenar: [.42, -.06, -.06, -.04, 0], rahat: [.25, .28, .34, .4
 
 export async function karakterYukle(ad, taban) { const [g, m] = await Promise.all([yukle.loadAsync(taban + ad + ".glb?v=" + (DOKULU[ad] ? 5 : 1)), DOKULU[ad] ? dokuluMalzeme(ad, taban) : null]); return new Karakter(ad, g.scene, m); }
 /* oyuncuların telefon modeli: tek ağ, tek atlas. kal 0: 8 bin, 1: 15 bin üçgen */
-export async function karakterHafif(ad, taban, kal) { const [g, a] = await Promise.all([yukle.loadAsync(taban + "h/" + ad + "-h.glb?v=11820"), etcDoku(taban + "h/" + ad + "-h", 0, { v: "?v=11820", an: 2 })]); return new Karakter(ad, g.scene, { tek: 1, kal, map: a, u: HASARU() }); }
+export async function karakterHafif(ad, taban, kal) { const [g, a] = await Promise.all([yukle.loadAsync(taban + "h/" + ad + "-h.glb?v=11822"), etcDoku(taban + "h/" + ad + "-h", 0, { v: "?v=11822", an: 2 })]); return new Karakter(ad, g.scene, { tek: 1, kal, map: a, u: HASARU() }); }
 /* salondaki insan, telefon modeli */
-export async function uzakYukle(ad, taban, ton) { const [g, a] = await Promise.all([yukle.loadAsync(taban + "h/" + ad + "-u.glb?v=11820"), uzakDoku(ad, taban)]); g.scene.userData.govde = g.scene.userData.govde || [0, 0]; return new Karakter(ad, g.scene, { tek: 1, kal: 1, map: a, uzak: ton || ["#ffffff", "#ffffff"], u: HASARU() }); }
-export async function hafifYukle(ad, taban, ton) { const [g, m] = await Promise.all([yukle.loadAsync(taban + "arka/" + ad + ".glb?v=11820"), hafifMalzeme(ad, taban + "arka/", ton)]); return new Karakter(ad, g.scene, m); }
+export async function uzakYukle(ad, taban, ton) { const [g, a] = await Promise.all([yukle.loadAsync(taban + "h/" + ad + "-u.glb?v=11822"), uzakDoku(ad, taban)]); g.scene.userData.govde = g.scene.userData.govde || [0, 0]; return new Karakter(ad, g.scene, { tek: 1, kal: 1, map: a, uzak: ton || ["#ffffff", "#ffffff"], u: HASARU() }); }
+export async function hafifYukle(ad, taban, ton) { const [g, m] = await Promise.all([yukle.loadAsync(taban + "arka/" + ad + ".glb?v=11822"), hafifMalzeme(ad, taban + "arka/", ton)]); return new Karakter(ad, g.scene, m); }
 /* yalnızca kendisinin olan biçim, iskelet ve dokuları ekran kartının belleğinden çıkarır; ortak malzemelere dokunmaz */
 export function bellektenSil(kok) { const D = new Set(); kok.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.skeleton) { o.skeleton.dispose(); for (const m of [].concat(o.material || [])) for (const n of ["map", "emissiveMap", "roughnessMap", "bumpMap"]) if (m[n]) D.add(m[n]); } }); D.forEach(x => x.dispose()); }
 const BASU = [["Thumb3", "Thumb2", .010], ["Index3", "Index2", .009], ["Middle3", "Middle2", .009], ["Ring3", "Ring2", .009], ["Pinky3", "Pinky2", .008], ["Index2", "", .012], ["Middle2", "", .012], ["Pinky2", "", .011], ["Index1", "", .018], ["Middle1", "", .020], ["Pinky1", "", .017], ["Thumb2", "", .013]];
