@@ -664,6 +664,18 @@
     "yer": "unievi",
     "yerAdi": "Üniversite Evi",
     "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Patlıcan oturtma",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Cacık",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
   }
 ];
 
@@ -673,7 +685,7 @@
       "makarna": "unievi-makarna",
       "domates çorbası": "unievi-domates-corbasi",
       "fırında tavuk": "unievi-firinda-tavuk",
-      "bulgur pilavı": "unievi-bulgur-pilavi",
+      "bulgur pilavı": "unievi-bulgur-pilavi-2",
       "mercimek çorbası": "unievi-mercimek-corbasi",
       "mercimek çorba": "unievi-mercimek-corbasi",
       "yoğurt": "unievi-yogurt",
@@ -692,6 +704,8 @@
       "barbunya": "unievi-zeytinyagli-barbunya",
       "ankara tava": "unievi-ankara-tava",
       "misket köfte": "unievi-misket-kofte",
+      "patlıcan oturtma": "unievi-patlican-oturtma",
+      "cacık": "unievi-cacik",
       "tas kebabı": "unievi-tas-kebabi",
       "tas kebap": "unievi-tas-kebabi",
       "yayla çorbası": "unievi-yayla-corbasi",
