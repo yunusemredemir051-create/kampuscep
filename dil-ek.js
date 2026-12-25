@@ -1659,6 +1659,278 @@ Tabloya girdin|You're on the board|Tu ketî tabloyê|دخلت اللوحة
 Bu liste yalnızca bu cihazdaki oyunlarını gösterir.|This list shows only your games on this device.|Ev lîste tenê lîstikên te yên di vê cîhazê de nîşan dide.|تعرض هذه القائمة ألعابك على هذا الجهاز فقط.
 Oyunların rekor tablosundaki adın ve puanların|Your name and scores on the games leaderboard|Nav û puanên te yên di tabloya rekorên lîstikan de|اسمك ونقاطك في لوحة الألعاب
 Oyunların rekor tablosuna girmek için Google ile giriş yapman gerekir. Tabloda yalnızca seçtiğin ad, avatarın ve en iyi puanın herkese açık görünür; e-posta adresin gösterilmez. Oyunlar sayfasındaki “Adımı ve puanlarımı tablodan sil” ile kaydını istediğin zaman silebilirsin.|To join the games leaderboard you need to sign in with Google. Only the name you choose, your avatar and your best score are public; your e-mail address is not shown. You can delete your entry at any time with “Remove my name and scores from the board” on the Games page.|Ji bo ketina tabloya rekorên lîstikan divê tu bi Google têkevî. Di tabloyê de tenê navê ku te hilbijartî, avatara te û puana te ya herî baş ji her kesî re xuya dibe; e-nameya te nayê nîşandan. Tu dikarî her gav bi “Nav û puanên min ji tabloyê jê bibe” ya di rûpela Lîstikan de tomara xwe jê bibî.|لدخول لوحة الألعاب عليك تسجيل الدخول عبر Google. يظهر للجميع الاسم الذي تختاره وصورتك الرمزية وأفضل نتيجة لك فقط، ولا يُعرض بريدك الإلكتروني. يمكنك حذف سجلك في أي وقت عبر “احذف اسمي ونقاطي من اللوحة” في صفحة الألعاب.
+8 oyun, çoğu internetin yokken de çalışır|8 games, most of them work offline too|8 lîstik, piraniya wan bê înternet jî dixebitin|8 ألعاب، معظمها يعمل دون إنترنت
+Kolaydan uzmana dört seviye.|Four levels, from easy to expert.|Çar ast, ji hêsan heta pispor.|أربعة مستويات من السهل إلى الخبير.
+Uzman|Expert|Pispor|خبير
+Her satır, sütun ve kutuda 1’den 9’a her rakam bir kez.|Every row, column and box holds each digit from 1 to 9 once.|Di her rêz, stûn û qutiyê de her hejmar ji 1 heta 9 carekê ye.|في كل صف وعمود ومربع يظهر كل رقم من 1 إلى 9 مرة واحدة.
+Emin değilsen not al, takılırsan ipucu iste.|Not sure? Take notes. Stuck? Ask for a hint.|Ne piştrast î? Not bigire. Asê mayî? Serişteyê bixwaze.|لست متأكدًا؟ دوّن ملاحظة. علقت؟ اطلب تلميحًا.
+Az hata, az ipucu ve kısa süre daha çok puan getirir.|Fewer mistakes, fewer hints and less time earn more points.|Kêm xeletî, kêm serişte û dema kurt bêtir puan tîne.|أخطاء أقل وتلميحات أقل ووقت أقصر تعني نقاطًا أكثر.
+Hata|Mistakes|Xeletî|الأخطاء
+Hatalar|Mistakes|Xeletî|الأخطاء
+Tahta doldu ama bir yerde hata var|The board is full but there's a mistake somewhere|Tablo tije bû lê li derekê xeletiyek heye|امتلأت اللوحة لكن يوجد خطأ في مكان ما
+Bulmacayı çözdün|You solved the puzzle|Te bulmaca çareser kir|حللت اللغز
+Önce bir kutu seç|Pick a cell first|Pêşî qutiyekê hilbijêre|اختر خانة أولًا
+Yalancılar Kahvesi|Liars' Coffeehouse|Qehwexaneya Derewînan|مقهى الكذّابين
+4 kişilik|4 players|4 kesî|4 لاعبين
+Kampüs Koşusu|Campus Run|Beza Kampusê|سباق الحرم
+Zıpla, kay, servisin üstüne çık. Üç şeritte bitmeyen koşu.|Jump, slide, get on top of the shuttle. An endless three-lane run.|Bazde, bişemite, derkeve ser servîsê. Beza bêdawî li sê rêyan.|اقفز وانزلق واصعد فوق الحافلة. جري لا ينتهي في ثلاثة مسارات.
+Kampüs açılıyor|Opening the campus|Kampus vedibe|يُفتح الحرم
+Kaydır: sola, sağa, yukarı zıpla, aşağı kay.|Swipe left or right, up to jump, down to slide.|Bişemitîne: çep, rast, jor bazde, jêr bişemite.|اسحب يسارًا أو يمينًا، للأعلى للقفز وللأسفل للانزلاق.
+Yıldızları topla, rampadan servisin üstüne çık.|Collect stars and take the ramp onto the shuttle.|Stêrkan bicivîne, ji rampayê derkeve ser servîsê.|اجمع النجوم واصعد عبر المنحدر فوق الحافلة.
+Yandan bir kez çarpabilirsin; ikincisinde koşu biter.|You can bump the side once; the second time ends the run.|Tu dikarî carekê ji alî ve lê bikevî; cara duyem bez diqede.|يمكنك الاصطدام جانبيًا مرة واحدة، وفي الثانية ينتهي السباق.
+Şerit değiştirmek için sola ya da sağa kaydır|Swipe left or right to change lanes|Ji bo guhertina rêyê çep an rast bişemitîne|اسحب يسارًا أو يمينًا لتغيير المسار
+Alçak engelde yukarı kaydır|Swipe up at low obstacles|Li astengiya nizm ber bi jor bişemitîne|اسحب للأعلى عند الحاجز المنخفض
+Asılı pankartta aşağı kaydır|Swipe down under banners|Li binê pankartê ber bi jêr bişemitîne|اسحب للأسفل تحت اللافتة
+Mıknatıs|Magnet|Miknatîs|مغناطيس
+2 kat puan|Double points|Puana ducarî|نقاط مضاعفة
+Kalkan|Shield|Mertal|درع
+Yıldız|Stars|Stêrk|النجوم
+Mesafe|Distance|Mesafe|المسافة
+Koşu bitti|Run over|Bez qediya|انتهى السباق
+3 boyutlu sahne açılamadı. Bağlantını kontrol edip yeniden dene.|The 3D scene couldn't open. Check your connection and try again.|Dîmena 3D venebû. Girêdana xwe kontrol bike û dîsa biceribîne.|تعذر فتح المشهد ثلاثي الأبعاد. تحقق من اتصالك وحاول مجددًا.
+Sahne açılamadı. Bağlantını kontrol edip sayfayı yenile.|The scene couldn't open. Check your connection and refresh the page.|Dîmen venebû. Girêdana xwe kontrol bike û rûpelê nû bike.|تعذر فتح المشهد. تحقق من اتصالك وحدّث الصفحة.
+Karakterini seç|Choose your character|Karakterê xwe hilbijêre|اختر شخصيتك
+Bota karşı oyna|Play against bots|Li dijî botan bilîze|العب ضد الروبوتات
+Arkadaşlarınla|With friends|Bi hevalan re|مع أصدقائك
+Rastgele eşleş|Random match|Hevrikê rasthatî|مباراة عشوائية
+Nasıl oynanır?|How to play|Çawa tê lîstin?|كيف تُلعب؟
+Kartını at|Play your cards|Kartê xwe bavêje|العب ورقتك
+Yalancı!|Liar!|Derewîn!|كذّاب!
+Ceza|Penalty|Ceza|العقوبة
+Joker|Joker|Joker|الجوكر
+Arkadaşlarınla oyna|Play with friends|Bi hevalan re bilîze|العب مع أصدقائك
+1 yumurta|1 egg|1 hêk|بيضة واحدة
+GSB Elazığ 2026–2027 listesine göre, seçimine göre değişir|Based on the GSB Elazığ 2026–2027 list, varies with your choice|Li gorî lîsteya GSB Elazığê ya 2026–2027, li gorî hilbijartina te diguhere|بحسب قائمة GSB إلازيغ 2026–2027، ويتغير حسب اختيارك
+Puan için masada en az iki gerçek oyuncu olmalı.|A table needs at least two real players to earn points.|Ji bo pûanan divê li maseyê herî kêm du lîstikvanên rastîn hebin.|يلزم وجود لاعبين حقيقيين اثنين على الأقل لكسب النقاط.
+puanın saklandı. Google ile giriş yapınca tabloya yazılır.|points saved. Sign in with Google to add them to the leaderboard.|pûanên te hatin parastin. Dema bi Google têkevî li tabloyê tên nivîsandin.|نقطة محفوظة. سجّل الدخول عبر Google لإضافتها إلى الجدول.
+Yeni masa kur|Set up a new table|Maseyeke nû deyne|أنشئ طاولة جديدة
+Bu kodla açık bir masa yok. Kodu kontrol et.|There is no open table with this code. Check the code.|Bi vê kodê maseyeke vekirî tune. Kodê kontrol bike.|لا توجد طاولة مفتوحة بهذا الرمز. تحقق من الرمز.
+Bu masa dolu. Başka bir masa kur ya da kod iste.|This table is full. Set up another one or ask for a different code.|Ev mase tije ye. Maseyeke din deyne an kodekê bixwaze.|هذه الطاولة ممتلئة. أنشئ طاولة أخرى أو اطلب رمزًا.
+Bu masada oyun başlamış. Bitince yeniden dene.|The game at this table has already started. Try again when it ends.|Li vê maseyê lîstik dest pê kiriye. Dema qediya dîsa biceribîne.|بدأت اللعبة على هذه الطاولة. حاول مجددًا بعد انتهائها.
+Bu masaya başka bir yerden girdin, burası kapandı.|You joined this table from another device, so it closed here.|Tu ji cihekî din ketî vê maseyê, ev der hat girtin.|دخلت هذه الطاولة من مكان آخر، فأُغلقت هنا.
+Masayı kuran seni masadan çıkardı.|The host removed you from the table.|Xwediyê maseyê tu ji maseyê derxistî.|أخرجك صاحب الطاولة منها.
+İnternet bağlantın yok. Bağlanınca yeniden dene.|You are offline. Try again once you are connected.|Girêdana te ya înternetê tune. Dema girêdayî bûyî dîsa biceribîne.|لا يوجد اتصال بالإنترنت. حاول مجددًا عند الاتصال.
+Masaya bağlanılamadı. İnternetini kontrol edip yeniden dene.|Could not connect to the table. Check your internet and try again.|Bi maseyê ve girêdan çênebû. Înterneta xwe kontrol bike û dîsa biceribîne.|تعذر الاتصال بالطاولة. تحقق من الإنترنت وحاول مجددًا.
+Masa kapanmış.|The table has closed.|Mase hatiye girtin.|أُغلقت الطاولة.
+Çok sık masa açıldı. Bir dakika sonra yeniden dene.|Too many tables opened. Try again in a minute.|Gelek mase hatin vekirin. Piştî deqeyekê dîsa biceribîne.|فُتحت طاولات كثيرة. حاول بعد دقيقة.
+Bot ekle|Add a bot|Botekê lê zêde bike|أضف روبوتًا
+Bot|Bot|Bot|روبوت
+Masa sahibi|Host|Xwediyê maseyê|صاحب الطاولة
+Hazır|Ready|Amade|جاهز
+Hazır değil|Not ready|Ne amade|غير جاهز
+Hazırım|I'm ready|Ez amade me|أنا جاهز
+Hazır değilim|I'm not ready|Ez ne amade me|لست جاهزًا
+Geldi|Joined|Hat|وصل
+Bağlantısı koptu|Disconnected|Girêdana wî qut bû|انقطع اتصاله
+Masadasın|You are at the table|Tu li maseyê yî|أنت على الطاولة
+Oyuncuyu çıkar|Remove player|Lîstikvan derxe|إخراج اللاعب
+Botu çıkar|Remove bot|Botê derxe|إزالة الروبوت
+Arkadaşını çağır ya da boş yere bot ekle.|Invite a friend or add a bot to an empty seat.|Hevalê xwe vexwîne an botekê li cihê vala zêde bike.|ادعُ صديقًا أو أضف روبوتًا إلى مقعد فارغ.
+Boş yerlere bot ekle ya da arkadaşını bekle|Fill the empty seats with bots or wait for a friend|Botan li cihên vala zêde bike an li benda hevalê xwe be|أضف روبوتات إلى المقاعد الفارغة أو انتظر صديقك
+Herkes hazır olunca başlatabilirsin.|You can start once everyone is ready.|Dema her kes amade bû tu dikarî dest pê bikî.|يمكنك البدء عندما يصبح الجميع جاهزين.
+Herkes hazır olunca başlatabilirsin|You can start once everyone is ready|Dema her kes amade bû tu dikarî dest pê bikî|يمكنك البدء عندما يصبح الجميع جاهزين
+Masa tamam, başlatabilirsin.|The table is full, you can start.|Mase temam e, tu dikarî dest pê bikî.|اكتملت الطاولة، يمكنك البدء.
+Masa sahibinin başlatması bekleniyor.|Waiting for the host to start.|Li benda xwediyê maseyê ye ku dest pê bike.|بانتظار أن يبدأ صاحب الطاولة.
+Hazır olunca dokun.|Tap when you are ready.|Dema amade bûyî bitikîne.|اضغط عندما تكون جاهزًا.
+Arkadaşın seni masaya çağırdı|Your friend invited you to the table|Hevalê te tu vexwendî maseyê|دعاك صديقك إلى الطاولة
+Masaya otur|Take a seat|Li maseyê rûne|اجلس إلى الطاولة
+Yeniden bağlan|Reconnect|Dîsa girê bide|أعد الاتصال
+Masa kapandı|The table closed|Mase hat girtin|أُغلقت الطاولة
+İnternetin gitti, gelince masana döneceksin|You went offline. You will return to your table when you are back|Înterneta te çû, dema hat tê vegerî maseya xwe|انقطع الإنترنت، ستعود إلى طاولتك عند رجوعه
+Masanın sahibi artık sensin|You are the host now|Êdî tu xwediyê maseyê yî|أنت صاحب الطاولة الآن
+Sen yokken maç bitti|The match ended while you were away|Dema tu tune bûyî maç qediya|انتهت المباراة أثناء غيابك
+ya da kodla katıl|or join with a code|an bi kodê tev bibe|أو انضم برمز
+Masa kodu|Table code|Koda maseyê|رمز الطاولة
+Geri dön|Go back|Vegere|رجوع
+Rakip aranıyor|Looking for opponents|Li hevrikan digere|جارٍ البحث عن منافسين
+Masa hazırlanıyor|Setting the table|Mase tê amadekirin|يتم تجهيز الطاولة
+Masana dönüyorsun|Returning to your table|Tu vedigerî maseya xwe|تعود إلى طاولتك
+Oyun sunucusuna ulaşılamıyor. Bota karşı oynayabilirsin.|Can't reach the game server. You can play against bots.|Servera lîstikê nayê gihîştin. Tu dikarî li dijî botan bilîzî.|تعذر الوصول إلى خادم اللعبة. يمكنك اللعب ضد الروبوتات.
+Kod 5 karakter olmalı.|The code must be 5 characters.|Divê kod 5 tîp be.|يجب أن يكون الرمز من 5 أحرف.
+Masa bulunamadı ya da bağlantı koptu.|The table wasn't found or the connection dropped.|Mase nehat dîtin an girêdan qut bû.|لم يُعثر على الطاولة أو انقطع الاتصال.
+Bu masa dolu.|This table is full.|Ev mase tije ye.|هذه الطاولة ممتلئة.
+Bu masada oyun başlamış.|The game has already started at this table.|Li vê maseyê lîstik dest pê kiriye.|بدأت اللعبة على هذه الطاولة.
+Bağlantı kurulamadı.|Couldn't connect.|Girêdan çênebû.|تعذر الاتصال.
+Bağlantı koptu|Connection lost|Girêdan qut bû|انقطع الاتصال
+Bağlantı koptu, yeniden bağlanılıyor|Connection lost, reconnecting|Girêdan qut bû, dîsa tê girêdan|انقطع الاتصال، تتم إعادة الاتصال
+Yerine bot oynamaya devam ediyor.|A bot keeps playing for you.|Li şûna te bot dilîze.|يواصل روبوت اللعب مكانك.
+Menüye dön|Back to menu|Vegere menuyê|العودة إلى القائمة
+Masan hazır|Your table is ready|Maseya te amade ye|طاولتك جاهزة
+Masa doluyor|The table is filling up|Mase tije dibe|الطاولة تمتلئ
+Masa kodunu paylaş|Share the table code|Koda maseyê parve bike|شارك رمز الطاولة
+Oyun birazdan başlıyor|The game starts soon|Lîstik hindik maye dest pê bike|تبدأ اللعبة قريبًا
+Masayı kuran|Host|Yê ku mase daniye|منشئ الطاولة
+Boş yerlere bot koyup başlat|Fill with bots and start|Cihên vala bi botan tije bike û dest pê bike|املأ الأماكن بالروبوتات وابدأ
+Masayı kuran oyunu başlatınca oyun açılır.|The game opens when the host starts it.|Dema yê ku mase daniye dest pê bike, lîstik vedibe.|تبدأ اللعبة عندما يبدأها منشئ الطاولة.
+Masadan kalk|Leave the table|Ji maseyê rabe|غادر الطاولة
+Masaya hoş geldin|Welcome to the table|Bi xêr hatî maseyê|أهلًا بك إلى الطاولة
+As|Ace|As|آس
+Kız@kart|Queen|Keç|ملكة
+Sıra sende, 1–3 kart seç|Your turn, pick 1–3 cards|Dora te ye, 1–3 kartan hilbijêre|دورك، اختر من 1 إلى 3 أوراق
+Kart seç|Pick cards|Kart hilbijêre|اختر ورقة
+düşünüyor|is thinking|difikire|يفكّر
+kurtuldu|is safe|xilas bû|نجا
+elendi|is out|derket|خرج
+ayrıldı, yerine bot geçti|left, a bot took over|derket, bot ket şûnê|غادر وحلّ مكانه روبوت
+geri döndü|is back|vegeriya|عاد
+Kurtuldun|You're safe|Tu xilas bûyî|نجوت
+Yalan!|A lie!|Derew!|كذب!
+Doğruymuş!|It was true!|Rast bû!|كانت صحيحة!
+Elendi|Out|Derket|خرج
+bot|bot|bot|روبوت
+Elendin. Masanın sonunu izleyebilirsin.|You're out. You can watch the rest of the table.|Tu derketî. Tu dikarî dawiya maseyê temaşe bikî.|لقد خرجت. يمكنك مشاهدة نهاية الطاولة.
+İzle|Watch|Temaşe bike|شاهد
+Kazandın|You won|Te bi ser xist|فزت
+Bota karşı maçlar tabloya yazılmaz.|Matches against bots don't count for the board.|Maçên li dijî botan li tabloyê nayên nivîsîn.|المباريات ضد الروبوتات لا تُسجَّل في اللوحة.
+Tabloya puan yazılması için en az iki oyuncunun giriş yapmış olması gerekir.|At least two players must be signed in for points to count.|Ji bo ku puan li tabloyê were nivîsîn divê herî kêm du lîstikvan têketibin.|لتسجيل النقاط يجب أن يكون لاعبان على الأقل قد سجّلا الدخول.
+Bugünkü puan sınırına ulaştın, bu maç tabloya yazılmadı.|You've reached today's point limit, so this match wasn't counted.|Tu gihîştî sînorê puanên îro, ev maç li tabloyê nehat nivîsîn.|بلغت حد النقاط اليوم، فلم تُسجَّل هذه المباراة.
+Bu maçtan puan çıkmadı.|No points from this match.|Ji vê maçê puan derneket.|لا نقاط من هذه المباراة.
+Oyun sürüyor. Çıkarsan yerine bot oynar.|The game is still on. If you leave, a bot takes over.|Lîstik berdewam e. Heke derkevî bot li şûna te dilîze.|اللعبة مستمرة. إن خرجت لعب روبوت مكانك.
+Konuşmalar|Voices|Axaftin|الأصوات
+Efektler|Effects|Efekt|المؤثرات
+Müzik|Music|Muzîk|الموسيقى
+Hazır sözler|Quick phrases|Gotinên amade|عبارات جاهزة
+Bence yalan!|I think it's a lie!|Bi ya min derew e!|أظنها كذبة!
+Vallahi doğru|I swear it's true|Bi Xwedê rast e|والله صحيح
+Güldürme beni|Don't make me laugh|Min nekenîne|لا تضحكني
+Çok bekledim|I've waited ages|Min pir li bendê ma|انتظرت طويلًا
+İyi oynadın|Well played|Te baş lîst|أحسنت اللعب
+Helal olsun|Hats off to you|Helal be|تستحقها
+Tüh be!|Oh no!|Wey li min!|يا للأسف!
+Bulmacalar yüklenemedi. İnternete bir kez bağlanıp yeniden dene.|Puzzles couldn't load. Connect to the internet once and try again.|Bulmace nehatin barkirin. Carekê bi înternetê ve girê bide û dîsa biceribîne.|تعذر تحميل الألغاز. اتصل بالإنترنت مرة وحاول مجددًا.
+Sen|You|Tu|أنت
+Sudoku|Sudoku|Sudoku|سودوكو
+Kartını kapalı at, blöfünü yap. Yakalanan bombadan bir kablo keser.|Play face down and bluff. Get caught and you cut a wire on the bomb.|Kartê xwe girtî bavêje û blofê bike. Yê tê girtin têlekê ji bombeyê dibire.|ارمِ ورقتك مقلوبة واخدع. من يُكشف يقطع سلكًا من القنبلة.
+Hayvanların masasında blöf yap, yakalanırsan bombadan kablo kes.|Bluff at the animals' table; get caught and cut a wire on the bomb.|Li ser maseya heywanan blofê bike; heke bêyî girtin têlekê ji bombeyê bibire.|اخدع على طاولة الحيوانات، وإن كُشفت فاقطع سلكًا من القنبلة.
+Turun kartı|Round card|Karta dorê|بطاقة الجولة
+Bomba|Bomb|Bombe|القنبلة
+Desteden bir kart açılır: Güneş, Ay ya da Yıldız. Herkese 5 kart dağıtılır.|A card is turned over: Sun, Moon or Star. Everyone gets 5 cards.|Ji destê kartek vedibe: Roj, Heyv an Stêrk. Ji her kesî re 5 kart tên dayîn.|تُكشف بطاقة: شمس أو قمر أو نجمة. ولكل لاعب 5 أوراق.
+Sıran gelince 1–3 kartı kapalı atarsın. Hepsi turun kartı sayılır; blöf yapabilirsin.|On your turn, play 1–3 cards face down. They all count as the round card, so you can bluff.|Dema dora te tê 1–3 kartan girtî davêjî. Hemû wek karta dorê tên hesibandin; dikarî blofê bikî.|في دورك ترمي 1–3 أوراق مقلوبة. تُحسب كلها بطاقة الجولة، فيمكنك الخداع.
+Üç kablodan biri patlatır. Patlayan elenir, masada son kalan kazanır.|One of the three wires sets it off. If it blows you're out; the last one at the table wins.|Yek ji sê têlan diteqîne. Yê ku diteqe derdikeve, yê herî dawî dimîne bi ser dikeve.|أحد الأسلاك الثلاثة يفجّرها. من تنفجر عنده يخرج، والأخير على الطاولة يفوز.
+Her kartın yerine geçer. Destede 6 Güneş, 6 Ay, 6 Yıldız, 2 Joker var.|Stands in for any card. The deck has 6 Suns, 6 Moons, 6 Stars and 2 Jokers.|Dikeve şûna her kartê. Di destê de 6 Roj, 6 Heyv, 6 Stêrk û 2 Joker hene.|يحل محل أي بطاقة. في الرزمة 6 شموس و6 أقمار و6 نجوم وجوكران.
+Bu turda oynadığın tüm kartlar Güneş sayılır.|Every card you play this round counts as a Sun.|Di vê dorê de hemû kartên ku tu davêjî Roj tên hesibandin.|كل أوراقك في هذه الجولة تُحسب شمسًا.
+Bu turda oynadığın tüm kartlar Ay sayılır.|Every card you play this round counts as a Moon.|Di vê dorê de hemû kartên ku tu davêjî Heyv tên hesibandin.|كل أوراقك في هذه الجولة تُحسب قمرًا.
+Bu turda oynadığın tüm kartlar Yıldız sayılır.|Every card you play this round counts as a Star.|Di vê dorê de hemû kartên ku tu davêjî Stêrk tên hesibandin.|كل أوراقك في هذه الجولة تُحسب نجمة.
+Bu turda|This round|Di vê dorê de|هذه الجولة
+Güneş@kart|Sun|Roj|شمس
+Ay@kart|Moon|Heyv|قمر
+Yıldız@kart|Star|Stêrk|نجمة
+Bir kablo seç, biri patlatır|Pick a wire, one sets it off|Têlekê hilbijêre, yek diteqîne|اختر سلكًا، أحدها يفجّر
+kablo seçiyor|is picking a wire|têlekê hildibijêre|يختار سلكًا
+kabloyu kesiyor|is cutting the wire|têlê dibire|يقطع السلك
+Kabloyu kesiyorsun|You're cutting the wire|Tu têlê dibirî|أنت تقطع السلك
+Kurtuldun!|You're safe!|Tu filitî!|نجوت!
+Bomba patladı!|The bomb went off!|Bombe teqiya!|انفجرت القنبلة!
+Bomba patladı, elendin|The bomb went off, you're out|Bombe teqiya, tu derketî|انفجرت القنبلة، خرجت
+Bomba sende patladı|Your bomb went off|Bombeya te teqiya|انفجرت قنبلتك
+Masada son kalan sensin!|You're the last one standing!|Yê herî dawî tu mayî!|أنت آخر من بقي!
+Sarı|Yellow|Zer|أصفر
+Mavi|Blue|Şîn|أزرق
+Yeşil|Green|Kesk|أخضر
+Elim titriyor|My hand is shaking|Destê min dilerize|يدي ترتجف
+2. oldun|You came 2nd|Tu bûyî yê 2yemîn|حللت ثانيًا
+3. oldun|You came 3rd|Tu bûyî yê 3yemîn|حللت ثالثًا
+4. oldun|You came 4th|Tu bûyî yê 4emîn|حللت رابعًا
+Masadaki adın|Your name at the table|Navê te li ser maseyê|اسمك على الطاولة
+Adını yaz|Enter your name|Navê xwe binivîse|اكتب اسمك
+Ad 2–20 karakter olmalı, harf ve rakam içermeli.|The name must be 2–20 characters, letters and numbers only.|Divê nav 2–20 tîp be, tenê tîp û hejmar.|يجب أن يكون الاسم من 2 إلى 20 حرفًا، أحرف وأرقام فقط.
+Şüphelen|Doubt it|Guman bike|اشكك
+Önündeki oyuncuya inanmıyorsan kart atmak yerine şüphelen, kartlar açılır.|If you don't believe the player before you, doubt them instead of playing; the cards are revealed.|Heke tu ji lîstikvanê beriya xwe bawer nakî, li şûna avêtina kartê guman bike; kart vedibin.|إن لم تصدّق اللاعب الذي قبلك فاشكك بدل أن تلعب ورقة، فتُكشف الأوراق.
+Yalan çıkarsa kartı atan, doğruysa şüphelenen bombasını eline alır ve bir kablo keser.|If it was a lie, the one who played picks up their bomb and cuts a wire; if it was true, the one who doubted does.|Heke derew be yê ku kart avêtî, heke rast be yê ku guman kirî bombeya xwe digire destê xwe û têlekê dibire.|إن كانت كذبة يمسك من لعب الورقة قنبلته ويقطع سلكًا، وإن كانت صحيحة يفعل ذلك من شكّك.
+şüphelendi|has doubts|guman kir|شكّك
+Şüphelendin|You doubted it|Te guman kir|لقد شكّكت
+Kart at ya da şüphelen|Play cards or doubt|Kart bavêje an guman bike|العب ورقة أو اشكك
+Kartı kalan tek kişisin, şüphelenmelisin|You're the only one with cards left, you must doubt|Tenê kartên te mane, divê tu guman bikî|أنت الوحيد الذي بقيت معه أوراق، عليك أن تشكك
+Kartları gör|See cards|Kartan bibîne|انظر إلى الأوراق
+Kart oyna|Play card|Kartê bilîze|العب ورقة
+Domates|Tomato|Bacansor|طماطم
+Yumurta|Egg|Hêk|بيضة
+Gül|Rose|Gul|وردة
+Mesaj yazmak için giriş yapmalısın|Sign in to write a message|Ji bo nivîsandina peyamê divê tu têkevî|سجّل الدخول لكتابة رسالة
+Mesaj yazmak için giriş yapmalısın.|Sign in to write a message.|Ji bo nivîsandina peyamê divê tu têkevî.|سجّل الدخول لكتابة رسالة.
+Eşya atmak için giriş yapmalısın|Sign in to throw things|Ji bo avêtina tiştan divê tu têkevî|سجّل الدخول لترمي الأشياء
+Şikâyet etmek için giriş yapmalısın|Sign in to report|Ji bo gilîkirinê divê tu têkevî|سجّل الدخول للإبلاغ
+Altının yetmiyor|You don't have enough gold|Zêrê te têrê nake|ذهبك لا يكفي
+altın kazandın|gold earned|zêr te qezenc kir|ذهبًا ربحت
+Şikâyetin yöneticiye iletildi|Your report was sent to the admin|Giliya te ji rêveber re hat şandin|أُرسل بلاغك إلى المشرف
+Şikâyet nedeni|Reason for the report|Sedema giliyê|سبب البلاغ
+Küfür ve hakaret|Swearing and insults|Çêr û heqaret|شتائم وإهانات
+Taciz ya da tehdit|Harassment or threats|Tacîz an gef|تحرش أو تهديد
+Rahatsız edici mesaj|Annoying messages|Peyama bêzarker|رسائل مزعجة
+Hile|Cheating|Hîle|غش
+Başka bir neden|Another reason|Sedemeke din|سبب آخر
+Sessize al|Mute|Bêdeng bike|اكتم
+Sesini aç|Unmute|Dengê wî veke|ألغِ الكتم
+Engelle|Block|Asteng bike|احظر
+Engeli kaldır|Unblock|Astengiyê rake|ألغِ الحظر
+Engellendi. Sonraki maçlarda da mesajlarını görmezsin|Blocked. You won't see their messages in later matches either|Hat astengkirin. Di maçên din de jî tu peyamên wî nabînî|تم الحظر. لن ترى رسائله في المباريات القادمة أيضًا
+Engel kaldırıldı|Unblocked|Astengî hat rakirin|أُلغي الحظر
+Mesajları artık görünmeyecek|Their messages will no longer appear|Peyamên wî êdî xuya nabin|لن تظهر رسائله بعد الآن
+Mesajları yeniden görünecek|Their messages will appear again|Peyamên wî dîsa xuya bibin|ستظهر رسائله مجددًا
+Mesaj|Message|Peyam|رسالة
+Mesajını yaz|Write your message|Peyama xwe binivîse|اكتب رسالتك
+Mesaj yaz|Write a message|Peyamekê binivîse|اكتب رسالة
+hak|lives|maf|فرص
+kazandı!|won!|bi ser xist!|فاز!
+Kazandın!|You won!|Te bi ser xist!|فزت!
+Altının|Your gold|Zêrê te|ذهبك
+Yönetici: şikâyetler|Admin: reports|Rêveber: gilî|المشرف: البلاغات
+Şikâyetler alınamadı|Couldn't load reports|Gilî nehatin wergirtin|تعذّر تحميل البلاغات
+Yalancılar Kahvesi’nde seçtiğin adı ve yazdığın mesajları masadaki oyuncular görür. Mesaj yazmak için giriş yapman gerekir; mesajlar masa kapanınca silinir. Biri seni şikâyet ederse masadaki son 20 mesaj, adlar ve maç bilgisi yöneticiye iletilir ve 90 gün sonra silinir. Oyundaki altın yalnızca oyun içinde kullanılır; satın alınamaz, paraya çevrilemez.|In Liars' Coffeehouse, players at your table see the name you choose and the messages you write. You need to sign in to write messages; they are deleted when the table closes. If someone reports you, the last 20 messages at the table, the names and match details are sent to the admin and deleted after 90 days. Gold is only used inside the game; it can't be bought or turned into money.|Di Qehwexaneya Derewînan de lîstikvanên li ser maseyê navê ku tu hildibijêrî û peyamên ku tu dinivîsî dibînin. Ji bo nivîsandina peyamê divê tu têkevî; dema ku mase tê girtin peyam tên jêbirin. Heke kesek te gilî bike, 20 peyamên dawî yên maseyê, nav û agahiyên maçê ji rêveber re tên şandin û piştî 90 rojan tên jêbirin. Zêrê lîstikê tenê di nav lîstikê de tê bikaranîn; nayê kirîn û nabe pere.|في مقهى الكذّابين يرى اللاعبون على طاولتك الاسم الذي تختاره والرسائل التي تكتبها. عليك تسجيل الدخول لكتابة الرسائل، وتُحذف عند إغلاق الطاولة. إذا أبلغ عنك أحد تُرسل آخر 20 رسالة على الطاولة والأسماء ومعلومات المباراة إلى المشرف وتُحذف بعد 90 يومًا. يُستخدم الذهب داخل اللعبة فقط، ولا يمكن شراؤه أو تحويله إلى مال.
+Önce menüden masadaki adını yaz|First enter your table name in the menu|Pêşî ji menuyê navê xwe yê li ser maseyê binivîse|اكتب أولًا اسمك على الطاولة من القائمة
+Görüntü toparlanıyor|Restoring the picture|Dîmen tê vegerandin|تتم استعادة الصورة
+Google ile ilk girişin: 100 altın hediye|Your first Google sign-in: 100 gold as a gift|Yekem têketina te ya bi Google: 100 zêr diyarî|أول دخول لك عبر Google: هدية 100 قطعة ذهب
+Google ile gir, 100 altın kazan|Sign in with Google, get 100 gold|Bi Google têkeve, 100 zêr qezenc bike|سجّل الدخول عبر Google واربح 100 قطعة ذهب
+Son kartlar|Last cards|Kartên dawî|البطاقات الأخيرة
+Elinde kart kalan tek kişi varsa son atılan kartlar kendiliğinden açılır.|When only one player has cards left, the last cards played are revealed automatically.|Dema ku tenê di destê yek lîstikvanî de kart bimînin, kartên dawî yên hatine avêtin bixweber vedibin.|عندما تبقى البطاقات بيد لاعب واحد فقط، تُكشف آخر البطاقات الملعوبة تلقائيًا.
+Son kartlar açılıyor|Revealing the last cards|Kartên dawî vedibin|يجري كشف البطاقات الأخيرة
+Eşya şu an atılamıyor|You can't throw items right now|Niha tişt nayên avêtin|لا يمكن رمي الأغراض الآن
+Bedava|Free|Belaş|مجانًا
+Oyunlarda giriş yapmadan oynarsan tarayıcında rastgele bir anahtar oluşturulur. Altının, adın, karakterin ve puanın bu anahtarın özetiyle oyun sunucusunda tutulur; e-posta ya da telefon numarası istenmez. Google ile girersen kazandıkların hesabına taşınır.|If you play games without signing in, a random key is created in your browser. Your gold, name, character and points are kept on the game server under a hash of this key; no email or phone number is asked for. If you sign in with Google, what you earned moves to your account.|Heke tu bê têketin bilîzî, di geroka te de mifteyeke rasthatî tê çêkirin. Zêr, nav, karakter û xalên te bi kurteya vê mifteyê li ser pêşkêşkara lîstikê tên parastin; e-name an hejmara telefonê nayê xwestin. Heke tu bi Google têkevî, tiştên ku te qezenc kirine derbasî hesabê te dibin.|إذا لعبت دون تسجيل الدخول يُنشأ مفتاح عشوائي في متصفحك. يُحفظ ذهبك واسمك وشخصيتك ونقاطك على خادم اللعبة بملخّص هذا المفتاح، ولا يُطلب بريد إلكتروني أو رقم هاتف. إذا سجّلت الدخول عبر Google ينتقل ما كسبته إلى حسابك.
+Yalancılar Kahvesi’nde istersen bir profil fotoğrafı yükleyebilirsin; bunun için Google ile giriş yapman gerekir. Fotoğraf telefonunda kırpılıp küçültülür, konum ve cihaz bilgisi silinir; oyun sunucusunda tutulur ve masadaki oyunculara, rekor tablosuna bakan herkese görünür. İstediğin zaman değiştirebilir ya da silebilirsin; hesabını sildiğinde o da silinir. Uygunsuz fotoğraflar bildirilebilir ve yönetici tarafından kaldırılır.|In Liars' Coffeehouse you can add a profile photo if you like; you need to sign in with Google for this. The photo is cropped and made smaller on your phone and its location and device information is removed; it is kept on the game server and is visible to the players at your table and to anyone viewing the leaderboard. You can change or delete it at any time; it is also deleted when you delete your account. Inappropriate photos can be reported and are removed by the admin.|Di Qehwexaneya Derewînan de, ger bixwazî, tu dikarî wêneyekî profîlê bar bikî; ji bo vê divê tu bi Google têkevî. Wêne li ser telefona te tê birîn û biçûkkirin, agahiyên cih û cîhazê tên jêbirin; li ser pêşkêşkara lîstikê tê parastin û lîstikvanên li ser maseyê û her kesê ku li tabloya rekoran dinêre wê dibînin. Tu dikarî her gav biguherînî an jê bibî; dema tu hesabê xwe jê bibî ew jî tê jêbirin. Wêneyên neguncav dikarin bên ragihandin û ji aliyê rêveber ve tên rakirin.|في مقهى الكذّابين يمكنك إضافة صورة للملف الشخصي إن أردت، ويلزم لذلك تسجيل الدخول عبر Google. تُقصّ الصورة وتُصغّر على هاتفك وتُحذف منها معلومات الموقع والجهاز، ثم تُحفظ على خادم اللعبة ويراها لاعبو طاولتك وكل من يشاهد لوحة الأرقام. يمكنك تغييرها أو حذفها في أي وقت، وتُحذف أيضًا عند حذف حسابك. يمكن الإبلاغ عن الصور غير اللائقة ويزيلها المشرف.
+Günlük ödül|Daily reward|Xelata rojane|المكافأة اليومية
+Her gün gir, ödülün büyüsün. Bir gün atlarsan baştan başlar.|Come back every day and the reward grows. Miss a day and it starts over.|Her roj were, xelata te mezin dibe. Ger rojekê neyê, ji nû ve dest pê dike.|ادخل كل يوم لتكبر مكافأتك. إذا فوّتّ يومًا تبدأ من جديد.
+Sonra|Later|Paşê|لاحقًا
+Ödül alınamadı, yeniden dene|Could not collect the reward, try again|Xelat nehat standin, dîsa biceribîne|تعذّر أخذ المكافأة، حاول مجددًا
+Profil fotoğrafı|Profile photo|Wêneyê profîlê|صورة الملف الشخصي
+Galeriden fotoğraf seç|Choose a photo from your gallery|Ji galeriyê wêneyek hilbijêre|اختر صورة من المعرض
+Fotoğrafı değiştir|Change photo|Wêne biguherîne|تغيير الصورة
+Fotoğrafı sil|Delete photo|Wêne jê bibe|حذف الصورة
+Fotoğraf için Google ile gir|Sign in with Google to add a photo|Ji bo wêne bi Google têkeve|سجّل الدخول عبر Google لإضافة صورة
+Fotoğrafını masadakiler ve rekor tablosuna bakanlar görür. Uygunsuz fotoğraflar kaldırılır.|People at your table and anyone viewing the leaderboard can see your photo. Inappropriate photos are removed.|Kesên li maseyê û yên li tabloya rekoran dinêrin wêneyê te dibînin. Wêneyên neguncav tên rakirin.|يرى صورتك من على الطاولة ومن يشاهد لوحة الأرقام. تُزال الصور غير اللائقة.
+Ya da avatar seç|Or pick an avatar|An jî avatarekê hilbijêre|أو اختر صورة رمزية
+Fotoğrafını yerleştir|Position your photo|Wêneyê xwe bi cih bike|ضع صورتك في مكانها
+Fotoğrafı sürükleyerek yerleştir|Drag the photo to position it|Wêne bikişîne û bi cih bike|اسحب الصورة لضبط موضعها
+Yakınlaştır|Zoom|Nêzîk bike|تكبير
+Yalnızca resim dosyası seçebilirsin|You can only choose an image file|Tu tenê dikarî pelê wêneyê hilbijêrî|يمكنك اختيار ملف صورة فقط
+Bu fotoğraf çok büyük|This photo is too large|Ev wêne pir mezin e|هذه الصورة كبيرة جدًا
+Bu fotoğraf çok küçük|This photo is too small|Ev wêne pir biçûk e|هذه الصورة صغيرة جدًا
+Bu dosya açılamadı, başka bir fotoğraf seç|This file could not be opened, choose another photo|Ev pel venebû, wêneyeke din hilbijêre|تعذّر فتح هذا الملف، اختر صورة أخرى
+Fotoğrafın kaydedildi|Your photo was saved|Wêneyê te hat tomarkirin|تم حفظ صورتك
+Fotoğraf için Google ile girmelisin|You need to sign in with Google to add a photo|Ji bo wêne divê tu bi Google têkevî|عليك تسجيل الدخول عبر Google لإضافة صورة
+Bu hesap fotoğraf yükleyemiyor|This account cannot upload photos|Ev hesab nikare wêne bar bike|لا يمكن لهذا الحساب رفع الصور
+Önceki fotoğrafın kaldırıldığı için şimdilik yeni fotoğraf yükleyemezsin|Your last photo was removed, so you cannot upload a new one for now|Ji ber ku wêneyê te yê berê hat rakirin, niha tu nikarî wêneyeke nû bar bikî|أُزيلت صورتك السابقة، لذا لا يمكنك رفع صورة جديدة حاليًا
+Bugünlük fotoğraf değiştirme hakkın bitti, yarın yeniden dene|You have used up today's photo changes, try again tomorrow|Mafê te yê îro yê guhertina wêne qediya, sibê dîsa biceribîne|انتهت محاولات تغيير الصورة لهذا اليوم، حاول غدًا
+Fotoğraf yüklenemedi, yeniden dene|The photo could not be uploaded, try again|Wêne nehat barkirin, dîsa biceribîne|تعذّر رفع الصورة، حاول مجددًا
+Fotoğraf silinemedi, yeniden dene|The photo could not be deleted, try again|Wêne nehat jêbirin, dîsa biceribîne|تعذّر حذف الصورة، حاول مجددًا
+Fotoğrafı bildir|Report photo|Wêne ragihîne|الإبلاغ عن الصورة
+Fotoğrafı aç|Open photo|Wêne veke|فتح الصورة
+Uygunsuz fotoğrafı bildir|Report inappropriate photo|Wêneyê neguncav ragihîne|الإبلاغ عن صورة غير لائقة
+Fotoğraf yöneticiye bildirildi|The photo was reported to the admin|Wêne ji rêveber re hat ragihandin|تم الإبلاغ عن الصورة للمشرف
+Bu senin fotoğrafın|This is your own photo|Ev wêneyê te ye|هذه صورتك أنت
+Bildirilemedi, sonra yeniden dene|Could not report it, try again later|Nehat ragihandin, paşê dîsa biceribîne|تعذّر الإبلاغ، حاول لاحقًا
+Eşya at|Throw item|Tişt bavêje|ارمِ غرضًا
+Ne atacaksın?|What will you throw?|Tu yê çi bavêjî?|ماذا سترمي؟
+Kime?|At whom?|Li kê?|على مَن؟
+Kes|Cut|Bibire|اقطع
+Keseceğin kabloya dokun|Touch the wire you want to cut|Destê xwe bide têla ku tu yê bibirî|المس السلك الذي ستقطعه
+Son kablo|Last wire|Têla dawî|السلك الأخير
+son kabloda|is on the last wire|li ser têla dawî ye|عند السلك الأخير
+Sarı kabloyu seçtin|You picked the yellow wire|Te têla zer hilbijart|اخترت السلك الأصفر
+Mavi kabloyu seçtin|You picked the blue wire|Te têla şîn hilbijart|اخترت السلك الأزرق
+Yeşil kabloyu seçtin|You picked the green wire|Te têla kesk hilbijart|اخترت السلك الأخضر
+Altının maç bitince verilir. Erken kalkarsan altın kazanamazsın.|You get your gold when the match ends. Leave early and you earn none.|Zêrê te dema maç biqede tê dayîn. Ger zû rabî, zêr qezenc nakî.|تحصل على ذهبك عند انتهاء المباراة. إذا غادرت مبكرًا فلن تكسب ذهبًا.
+Oyun sürüyor. Çıkarsan yerine bot oynar ve altın kazanamazsın.|The game is still on. If you leave, a bot takes over and you earn no gold.|Lîstik didome. Ger derkevî, bot li şûna te dilîze û zêr qezenc nakî.|اللعبة مستمرة. إذا خرجت سيلعب روبوت مكانك ولن تكسب ذهبًا.
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
@@ -1768,6 +2040,11 @@ Oyunların rekor tablosuna girmek için Google ile giriş yapman gerekir. Tablod
     ["{b} KYK Kız Öğrenci Yurdu", "{b} KYK Women's Dorm", "Wargeha Keçan a KYK ya {b}", "سكن {b} للطالبات (KYK)"],
     ["Geri: {a}", "Back: {a}", "Paş: {a}", "رجوع: {a}"],
     ["{n} yıldız", "{n} stars", "{n} stêrk", "{n} نجوم"],
-    ["{n} gram", "{n} g", "{n} g", "{n} غ"]
+    ["{n} gram", "{n} g", "{n} g", "{n} غ"],
+    ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
+    ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],
+    ["{n} Yıldız attı", "played {n} Star(s)", "{n} Stêrk avêt", "لعب {n} نجمة"], ["{n} Yıldız attın", "You played {n} Star(s)", "Te {n} Stêrk avêt", "لعبت {n} نجمة"],
+    ["{n} altını al", "Collect {n} gold", "{n} zêr bistîne", "خذ {n} ذهبًا"], ["Bugünkü ödülünü aldın. Yarın {n} altın seni bekliyor.", "You collected today's reward. {n} gold is waiting tomorrow.", "Te xelata îro stand. Sibê {n} zêr li benda te ne.", "أخذت مكافأة اليوم. غدًا ينتظرك {n} ذهبًا."],
+    ["{n} kartı at", "Play {n} card(s)", "{n} kartan bavêje", "العب {n} ورقة"], ["Toplam puanın: {b}", "Your total: {b}", "Puana te ya giştî: {b}", "مجموع نقاطك: {b}"]
   ]
 };

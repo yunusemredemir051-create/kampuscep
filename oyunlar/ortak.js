@@ -3,7 +3,7 @@
    Kişisel rekorlar bu cihazda durur (localStorage "kc-oyunlar"); herkese açık "En iyi 10" tablosu tablo.js'dedir.
    Rastgelelik oyun.rnd() ile üretilir, bitir({ kayit }) hamleleri taşır: sunucu oyunu baştan oynatıp puanı kendisi hesaplar (kurallar.js).
      kur({ id, ad, anlat:[…], seviyeler:[[id, ad], …], ters: true (düşük olan iyi), birim, yaz(p),
-           basla(seviye, devam), dur(), surdur(), devamVar() })
+           basla(seviye, devam), dur(), surdur(), devamVar(), giris() })
      → { alan, alt, cubuk([[ad, değer], …]), bitir({ puan, baslik, satirlar, kaydetme }), seviye() } */
 (function () {
   "use strict";
@@ -32,10 +32,11 @@
       yilan: '<svg viewBox="0 0 200 150" class="kp-y"><path d="M-10 122H62a18 18 0 0 0 18-18V62a18 18 0 0 1 18-18h26" fill="none" stroke="#36d399" stroke-width="24" stroke-linecap="round"/><path d="M-10 118H60a16 16 0 0 0 16-16V62a22 22 0 0 1 22-22h24" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/><circle cx="124" cy="38" r="4.500" fill="#fff"/><circle cx="124" cy="50" r="4.500" fill="#fff"/><circle cx="125.500" cy="38" r="2.200" fill="#06281d"/><circle cx="125.500" cy="50" r="2.200" fill="#06281d"/></svg><img class="kp-ye" src="' + Y + 'yurt-simit.webp" alt="">',
       hafiza: '<div class="kp-h"><i></i><i class="on"><img src="' + Y + 'unievi-baklava.webp" alt=""></i><i></i><i class="on"><img src="' + Y + 'unievi-baklava.webp" alt=""></i><i></i><i class="on"><img src="' + Y + 'yurt-cay.webp" alt=""></i></div>',
       "kelime-avi": '<div class="kp-k"><span></span>' + "KAREÇOYUNÜLİMSBTAPGKŞERİ".slice(0, 20).split("").map(function (h) { return "<i>" + h + "</i>"; }).join("") + "</div>",
+      sudoku: '<div class="kp-s">' + "5 7 3  9  ".slice(0, 9).split("").map(function (h, i) { return "<i" + (i === 4 ? ' class="s"' : i === 5 || i === 6 ? ' class="y"' : "") + ">" + ("5·7·3·49·"[i] === "·" ? "" : "5·7·3·49·"[i]) + "</i>"; }).join("") + "</div>",
       refleks: '<div class="kp-r"><i></i><b>214<small>ms</small></b></div>',
       bilgi: '<div class="kp-b"><b>?</b><i></i><i class="d"></i><i></i><i></i></div>'
     }[id];
-    return '<div class="kp kp-' + id + '" data-ceviri-yok dir="ltr" aria-hidden="true">' + ic + "</div>";
+    return '<div class="kp kp-' + id + '" data-ceviri-yok dir="ltr" aria-hidden="true">' + (ic || "") + "</div>";
   }
 
   function ses(ad) { if (window.KC_SES) KC_SES.cal(ad); }
@@ -58,7 +59,7 @@
       return !o.seviyeler ? "" : '<div class="ks oy-sev' + (o.seviyeler.length > 4 ? " cok" : "") + '" role="group" data-baglam="oyun" aria-label="Seviye">' + o.seviyeler.map(function (x) { return '<button type="button" data-sev="' + x[0] + '" aria-pressed="' + (x[0] === sev) + '" class="' + (x[0] === sev ? "aktif" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>";
     }
     function giris() {
-      durum = "giris"; gor(false); var k = kayit(o.id), r = k.r[sev], d = o.devamVar && o.devamVar();
+      durum = "giris"; gor(false); if (o.giris) o.giris(); var k = kayit(o.id), r = k.r[sev], d = o.devamVar && o.devamVar();
       ekran.className = "oy-ekran oy-giris";
       ekran.innerHTML = kapak(o.id) + '<ul class="oy-anlat">' + o.anlat.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + sevSec() +
         '<dl class="oy-ozet"><div><dt>Rekorun</dt><dd data-ceviri-yok>' + (r == null ? "–" : yaz(r)) + "</dd></div><div><dt>Oynadığın</dt><dd data-ceviri-yok>" + k.n + "</dd></div></dl>" +
@@ -120,6 +121,7 @@
         if (cub.dataset.ad !== ad) { cub.dataset.ad = ad; cub.innerHTML = l.map(function (x) { return "<div><small>" + x[0] + "</small><b data-ceviri-yok></b></div>"; }).join(""); }
         var b = cub.querySelectorAll("b"); l.forEach(function (x, i) { x = String(x[1]); if (b[i].textContent !== x) b[i].textContent = x; });
       },
+      seviye: function (x) { sev = x; },                       // kaydedilmiş oyun başka seviyedeyse
       otur: function (x) { don.oturum = x || { b: null, t: (Math.random() * 4294967296) | 0 }; don.rnd = KC_KURAL.rastgele(don.oturum.t); } };
     giris(); return don;
   }

@@ -6,6 +6,7 @@ geri döndürülebilir. **Bu dallar asla silinmez, üzerine yazılmaz, `push --f
 | Dal | Tarih | Ne zamanki hâl |
 |---|---|---|
 | `yedek/codex-oncesi` | 11 Aralık 2026, 10:18 (commit `e02d961`) | Codex ile büyük geliştirme (ILERLEME.md 3. maddeden sonrası) başlamadan önceki tam site |
+| `yedek/oyunlar-oncesi` | 25 Aralık 2026 (commit `e65a1c98`) | Oyunlar yayına girmeden önceki tam site |
 | `yedek/tasarim-2-oncesi` | 23 Aralık 2026 (commit `c135e2d`) | "Sahne" tasarım dilinden (koyu zemin, 3D nesneler) önceki, mor temalı site |
 
 Firestore güvenlik kurallarının o günkü hâli de bu dalda: `firebase/firestore.rules`. Kullanıcı verileri (yorumlar, puanlar,
@@ -33,6 +34,20 @@ de geri dönülebilir.
 VS Code'da **Source Control** panelinde görünen ama commit edilmemiş değişiklikler GitHub'da değildir. Vazgeçmek için dosyanın
 yanındaki **Discard Changes** (↶) ya da Codex'e "Gönderilmemiş bütün değişiklikleri at" denir. Commit edilmiş ama `push`
 edilmemişse: "Son yerel commit'leri geri al, main'i GitHub'daki hâline eşitle."
+
+## Oyunlar yayına girdikten sonra sorun çıkarsa
+
+Oyunlar tek birleştirmeyle `main`'e girer; bu yüzden tek hareketle geri alınır. En hızlıdan en kapsamlıya:
+
+1. **Yalnızca çevrim içi masalar bozuksa (yaklaşık 1 dakika):** Cloudflare → Workers & Pages → `kc-oyun` → **Deployments** →
+   çalışan son sürümün yanındaki **⋯ → Rollback**. Site aynı kalır, bota karşı oyun etkilenmez.
+2. **Oyunun kendisi bozuksa (yaklaşık 5 dakika):** GitHub'da oyunları `main`'e alan PR'ın sayfasında **Revert** → açılan PR'ı
+   birleştir. Site, oyunlardan önceki hâline döner; menü, not ve haberler etkilenmez. Telefonlar sonraki açılışta eski
+   sürümü alır (`sw.js` değiştiği için kendiliğinden yenilenir).
+3. **Yalnızca son tur beğenilmezse:** Claude'a "Yalancılar Kahvesi'ni 5. tur hâline (commit `0de6fd0`) döndür, PR aç" denir.
+
+Altın, rekor ve profil kayıtları sunucuda durur; bu üç yolun hiçbiri onları silmez. Birleştirmeden hemen önce `main`'in o anki
+hâlinden `yedek/oyunlar-oncesi` dalı açılır ve yukarıdaki tabloya yazılır.
 
 ## Yeni geri dönüş noktası eklemek
 
