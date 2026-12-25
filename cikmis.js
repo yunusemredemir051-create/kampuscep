@@ -10,7 +10,8 @@ const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_AYAR
 /* App Check: istekler yalnızca sitenin kendisinden (reCAPTCHA doğrulamalı gerçek tarayıcıdan) kabul edilir. */
 if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); } }
 const auth = getAuth(app), db = getFirestore(app);
-const giris = async () => { if (!auth.currentUser) await signInAnonymously(auth); return auth.currentUser.uid; };
+/* kayıtlı oturum beklenmeden misafir oturumu açılmaz: Google girişinin üstüne yazılırdı */
+const giris = async () => { await auth.authStateReady(); if (!auth.currentUser) await signInAnonymously(auth); return auth.currentUser.uid; };
 const dinleyiciler = [];
 
 async function puanOku(id) {

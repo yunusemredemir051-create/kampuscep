@@ -2,7 +2,7 @@
    girişin kendisi yorum.js'deki googleGiris ile aynı yolu izler. App Check yalnızca giriş anında başlatılır (günlük doğrulama sınırı harcanmasın). */
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCredential, linkWithPopup, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCredential, signOut, linkWithPopup, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_AYAR), auth = getAuth(app); auth.languageCode = "tr";
 const yerel = () => { const C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication); };
@@ -26,3 +26,5 @@ export async function giris() {
     if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent || "") || /popup-blocked|operation-not-supported/.test(kod)) return "tarayici"; console.error(e); return "hata";
   }
 }
+/* sitenin her yerinden çıkılır: oturum ortaktır */
+export async function cikis() { try { if (yerel()) await window.Capacitor.Plugins.FirebaseAuthentication.signOut(); } catch (e) { console.warn(e); } await signOut(auth); }

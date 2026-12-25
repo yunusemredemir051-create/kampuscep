@@ -12,11 +12,23 @@
   function betik(u) { return new Promise(function (t, r) { if (window.FIREBASE_AYAR) return t(); var s = document.createElement("script"); s.src = u; s.onload = t; s.onerror = r; document.head.appendChild(s); }); }
   function hesap() {
     if (window.KC_TABLO_DENEME) return Promise.resolve(KC_TABLO_DENEME.hesap);
-    if (!hesapSoz) hesapSoz = betik("/firebase-ayar.js").then(function () { return import("/oyunlar/hesap.js?v=5"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
+    if (!hesapSoz) hesapSoz = betik("/firebase-ayar.js").then(function () { return import("/oyunlar/hesap.js?v=6"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
     return hesapSoz;
   }
-  /* Firebase'i boşuna indirmemek için: daha önce giriş yapıldığı bilinmiyorsa hesap yalnızca sonuç ekranında sorulur */
-  function jeton(zorla) { return !zorla && !window.KC_TABLO_DENEME && oku(GIR, 0) !== 1 ? Promise.resolve("") : hesap().then(function (h) { return h.jeton(); }).catch(function () { return ""; }); }
+  /* Sitenin neresinden girilmiş olursa olsun (yorum, Yol Arkadaşı, oyun) aynı oturum kullanılır. Firebase'i boşuna indirmemek için önce telefonda kayıtlı bir
+     Google oturumu var mı diye bakılır; misafir oturumu sayılmaz. Emin olunamazsa Firebase yüklenip ona sorulur. */
+  function izli(v) { try { if (typeof v === "string") v = JSON.parse(v); } catch (e) { return false; } return !!(v && v.uid && !v.isAnonymous); }
+  function oturumVar() {
+    if (window.KC_TABLO_DENEME || oku(GIR, 0) === 1) return Promise.resolve(true);
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^firebase:authUser:/.test(k) && izli(localStorage.getItem(k))) return Promise.resolve(true); } } catch (e) {}
+    return new Promise(function (t) {
+      var z = setTimeout(function () { t(true); }, 1500), son = function (v) { clearTimeout(z); t(v); }, r, yeni = false; try { r = indexedDB.open("firebaseLocalStorageDb"); } catch (e) { return son(true); }
+      r.onupgradeneeded = function () { yeni = true; r.transaction.abort(); }; r.onerror = function (e) { if (e && e.preventDefault) e.preventDefault(); son(!yeni); }; r.onblocked = function () { son(true); };   // hiç kurulmamışsa boş veritabanı bırakılmaz
+      r.onsuccess = function () { var d = r.result; try { var q = d.transaction("firebaseLocalStorage", "readonly").objectStore("firebaseLocalStorage").getAll(); q.onsuccess = function () { d.close(); son((q.result || []).some(function (x) { return /^firebase:authUser:/.test(x.fbase_key) && izli(x.value); })); }; q.onerror = function () { d.close(); son(true); }; } catch (e) { d.close(); son(e && e.name === "NotFoundError" ? false : true); } };
+    });
+  }
+  function jeton(zorla) { return zorla ? jetonAl() : oturumVar().then(function (v) { return v ? jetonAl() : ""; }); }
+  function jetonAl() { return hesap().then(function (h) { return h.jeton(); }).catch(function () { return ""; }); }
 
   function iste(yol, g, j) {
     if (window.KC_TABLO_DENEME) return KC_TABLO_DENEME.iste(yol, g, j);
@@ -82,6 +94,7 @@
     if (oku(GIR, 0) !== 1 && !window.KC_TABLO_DENEME) setTimeout(function () { if (el.isConnected && cevrim()) hesap().catch(function () {}); }, 2500);   // düğmeye basınca pencere gecikmesin (tarayıcı engellemesin)
     getir();
   }
+  function cikisYap() { return hesap().then(function (h) { return h.cikis(); }).then(function () { sakla(GIR, 0); try { dispatchEvent(new Event("kc-oyun-giris")); } catch (e) {} return true; }, function () { kcBildirim("Çıkış yapılamadı, yeniden dene.", "hata"); return false; }); }
   function girisYap() {
     return hesap().then(function (h) { return h.giris(); }).then(function (s) { if (s === true) { sakla(GIR, 1); try { dispatchEvent(new Event("kc-oyun-giris")); } catch (e) {} return true; } if (s === "tarayici") kcBildirim("Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de aç.", "uyari"); else if (s) kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; }, function () { kcBildirim("Giriş yapılamadı, yeniden dene.", "hata"); return false; });
   }
@@ -133,5 +146,5 @@
     for (var i = 0; i < 90; i++) { var s = i % 2 ? 1 : -1, a = -Math.PI / 2 - s * (0.15 + Math.random() * 0.55), h = 520 + Math.random() * 620; P.push({ x: s > 0 ? g + 8 : -8, y: y * 0.62, vx: Math.cos(a) * h * (s > 0 ? 1 : 1), vy: Math.sin(a) * h, r: Math.random() * 6, w: (Math.random() - 0.5) * 12, e: 6 + Math.random() * 6, k: R[i % 5] }); }
     requestAnimationFrame(function f(z) { var dt = Math.min(0.04, (z - once) / 1000), t = (z - t0) / 1000; once = z; x.clearRect(0, 0, g, y); P.forEach(function (p) { p.vy += 1150 * dt; p.vx *= 1 - 0.9 * dt; p.vy *= 1 - 0.5 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.w * dt; x.save(); x.globalAlpha = Math.max(0, Math.min(1, (2.6 - t) * 2)); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.r * 1.7)); x.fillStyle = p.k; x.fillRect(-p.e / 2, -p.e / 3, p.e, p.e / 1.5); x.restore(); }); if (t < 2.6) requestAnimationFrame(f); else c.remove(); });
   }
-  window.KC_TABLO = { hazirla: hazirla, al: al, tablo: tablo, sonuc: sonuc, jeton: jeton, giris: girisYap, fotoAc: fotoAc, fotoBildir: fotoBildir };
+  window.KC_TABLO = { hazirla: hazirla, al: al, tablo: tablo, sonuc: sonuc, jeton: jeton, oturumVar: oturumVar, giris: girisYap, cikis: cikisYap, fotoAc: fotoAc, fotoBildir: fotoBildir };
 })();
