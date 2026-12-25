@@ -3,7 +3,7 @@
   "use strict";
   var f = document.querySelector("footer.alt-bilgi");
   if (!f) return;
-  var Y = function (h, t) { return '<a href="/' + h + '">' + t + "</a>"; };
+  var Y = function (h, t) { return '<a href="/yunusemredemir051-create/kampuscep/onizleme-113/index.html' + h + '">' + t + "</a>"; };
   var yil = new Date().getFullYear();
   var css = document.createElement("style");
   css.textContent =
@@ -30,7 +30,7 @@
   f.className = "kc-alt";
   f.innerHTML =
     '<div class="ka-izgara">' +
-      '<div class="ka-marka"><a class="ka-logo" href="/index.html"><img src="/ikonlar/logo-128.png" alt="">KampüsCepte</a>' +
+      '<div class="ka-marka"><a class="ka-logo" href="/yunusemredemir051-create/kampuscep/onizleme-113/index.html"><img src="/yunusemredemir051-create/kampuscep/onizleme-113/ikonlar/logo-128.png" alt="">KampüsCepte</a>' +
         '<div class="ka-slogan">Kampüs hayatın cebinde.</div>' +
         '<p>Elazığ\'daki üniversite öğrencileri için yurt yemek menüleri, ders notları, testler, vize provaları, akademik takvim ve yol arkadaşı tek yerde.</p>' +
         "</div>" +

@@ -25,7 +25,7 @@
   var sayi = function (n) { return Math.round(n).toLocaleString("tr-TR"); };
 
   /* ---- kapaklar: oyunun kendi parçalarından kurulan küçük sahneler ---- */
-  var Y = "/gorseller/yemek/k/";
+  var Y = "/yunusemredemir051-create/kampuscep/onizleme-113/gorseller/yemek/k/";
   function kapak(id) {
     var ic = {
       "2048": '<div class="kp-t">' + [["2", 2], ["16", 16], ["128", 128], ["4", 4], ["64", 64], ["2048", 2048], ["8", 8], ["32", 32], ["512", 512]].map(function (x) { return '<i class="t' + x[1] + '">' + x[0] + "</i>"; }).join("") + "</div>",
@@ -93,11 +93,11 @@
         perde.hidden = false; kutu.scrollTop = 0; if (window.KC_TABLO) KC_TABLO.sonuc(document.getElementById("oy-ts"), { id: o.id, sev: sev, puan: s.puan, kayit: s.kayit, oturum: don.oturum, ters: !!o.ters, yaz: yaz, seviyeler: o.seviyeler });
       }, s.bekle == null ? 650 : s.bekle);
     }
-    function cik() { if (geldi) history.go(tuzak ? -2 : -1); else location.replace("../"); }
+    function cik() { if (geldi) history.go(tuzak ? -2 : -1); else location.replace("../index.html"); }
     function geri() {                                         // üstteki ok, telefonun geri tuşu ve Android geri olayı
       if (durum === "oyun") duraklat(true); else cik();
     }
-    addEventListener("popstate", function () { if (!tuzak) return; if (durum === "oyun") { try { history.pushState({ oy: 1 }, ""); } catch (e) {} duraklat(true); } else { tuzak = false; if (geldi) history.back(); else location.replace("../"); } });
+    addEventListener("popstate", function () { if (!tuzak) return; if (durum === "oyun") { try { history.pushState({ oy: 1 }, ""); } catch (e) {} duraklat(true); } else { tuzak = false; if (geldi) history.back(); else location.replace("../index.html"); } });
     try { var C = window.Capacitor, P = C && C.Plugins && C.Plugins.App; if (P && P.addListener) P.addListener("backButton", geri); } catch (e) {}
     document.addEventListener("visibilitychange", function () { if (document.hidden) duraklat(); });
     addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "p" && durum === "oyun") { if (durum === "oyun") duraklat(); else if (durum === "dur") surdur(); } });

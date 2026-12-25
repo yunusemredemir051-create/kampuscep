@@ -1,18 +1,18 @@
 /* Yalancılar Kahvesi sahnesi: oyuncu masaya kendi gözünden bakar. Motorun olayları (kural.js) burada sırayla canlandırılır. Koltuklar bana göre: 0 ben, 1 solum, 2 karşım, 3 sağım.
    Mekânın ışığı önceden hesaplanıp kaplamaya işlenmiştir; telefonda yalnızca karakterler, kartlar ve bombalar ışıklandırılır. */
-import * as T from "/oyunlar/uc/three.js?v=2";
-import { karakterYukle, kurkAyar, dokuBoyu } from "/oyunlar/yalancilar-kahvesi/karakter.js?v=8";
-import { firlat, iz, esyaResmi, kabukOrnek, kirSil } from "/oyunlar/yalancilar-kahvesi/esya.js?v=4";
-import { Patlama } from "/oyunlar/yalancilar-kahvesi/etki.js?v=4";
-import { Mekan, mekanMal, MASA as MASAY, SOBA } from "/oyunlar/yalancilar-kahvesi/mekan.js?v=4";
-import { MasaYuzu, Mobilya, RENK, cayBardagi, cayDalga, cayAdim } from "/oyunlar/yalancilar-kahvesi/masa.js?v=3";
-import { Arka } from "/oyunlar/yalancilar-kahvesi/arka.js?v=4";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/uc/three.js?v=21115";
+import { karakterYukle, kurkAyar, dokuBoyu } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/karakter.js?v=81115";
+import { firlat, iz, esyaResmi, kabukOrnek, kirSil } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/esya.js?v=41115";
+import { Patlama } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/etki.js?v=41115";
+import { Mekan, mekanMal, MASA as MASAY, SOBA } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/mekan.js?v=41115";
+import { MasaYuzu, Mobilya, RENK, cayBardagi, cayDalga, cayAdim } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/masa.js?v=31115";
+import { Arka } from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/arka.js?v=41115";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), YAK = x => 1 - Math.pow(1 - x, 3), IKI = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, GERI = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), bekle = ms => new Promise(r => setTimeout(r, ms)), ra = (a, b) => a + Math.random() * (b - a);
 /* AgX'e hafif kontrast ve doygunluk: gölgeler derinleşir */
 T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace("color = agxDefaultContrastApprox( color );", "color = agxDefaultContrastApprox( color );\ncolor = pow( color, vec3( 1.16 ) ); color = mix( vec3( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ) ), color, 1.04 );");
 /* kendi sandalyem biraz geride durur; başımı en çok bu kadar çevirebilirim (radyan) */
 const GERI_BEN = .07, YAN = 2.05;
-const M = "/oyunlar/yalancilar-kahvesi/m/", KE = .092, KB = .1288, MY = .7425, SA = 1.17, BS = 1.28, ACI = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // KE×KB kart, MY masa yüzü, SA koltuk uzaklığı, BS bomba ölçeği
+const M = "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/m/", KE = .092, KB = .1288, MY = .7425, SA = 1.17, BS = 1.28, ACI = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // KE×KB kart, MY masa yüzü, SA koltuk uzaklığı, BS bomba ölçeği
 /* her oyuncunun önü aynıdır (kendi uzayında, +x solu): ortada kartları, solunda bombası, onun önünde pensesi, sağında çayı */
 const BOMBA_EV = V(.300, MY, .620), PENSE_EV = V(.172, MY + .012, .735), CAY_EV = V(-.300, MY, .610);
 /* kabloların tutulup kesildiği nokta (bomba uzayı); esya.py'deki eğrinin ortası */
@@ -22,7 +22,7 @@ const KABLO = [[-1, [-.034, .075, .054], [-.062, .090, .052], [-.056, .128, .012
 /* ---- kartlar: resimler m/kart-<ad>.webp dosyalarından gelir; dosya yoksa düz renk ve ad basılır ---- */
 export const KART_RENK = { G: "#c9771b", A: "#1f5fa8", Y: "#1f7a4a", J: "#6a3d96" }, KART_DOSYA = { G: "gunes", A: "ay", Y: "yildiz", J: "joker", arka: "arka" }, KART_AD = { G: "Güneş", A: "Ay", Y: "Yıldız", J: "Joker" };
 const resim = {};
-export async function kartResimleri() { await Promise.all(Object.keys(KART_DOSYA).map(async t => { try { const r = await fetch(M + "kart-" + KART_DOSYA[t] + ".webp?v=1"); if (!r.ok) return; const i = new Image(); i.src = URL.createObjectURL(await r.blob()); await i.decode(); resim[t] = i; } catch (e) { } })); }
+export async function kartResimleri() { await Promise.all(Object.keys(KART_DOSYA).map(async t => { try { const r = await fetch(M + "kart-" + KART_DOSYA[t] + ".webp?v=11115"); if (!r.ok) return; const i = new Image(); i.src = URL.createObjectURL(await r.blob()); await i.decode(); resim[t] = i; } catch (e) { } })); }
 export function kartCiz(c, tip, w, h, yalan) {
   const s = w / 200; c.save(); c.clearRect(0, 0, w, h); c.beginPath(); c.roundRect(0, 0, w, h, 12 * s); c.clip(); c.fillStyle = tip === "arka" ? "#141014" : "#f3e7cc"; c.fillRect(0, 0, w, h);
   if (resim[tip]) { const i = resim[tip], p = tip === "arka" ? 0 : 5 * s, o = Math.max((w - 2 * p) / i.width, (h - 2 * p) / i.height); c.beginPath(); c.roundRect(p, p, w - 2 * p, h - 2 * p, 9 * s); c.clip(); c.drawImage(i, (w - i.width * o) / 2, (h - i.height * o) / 2, i.width * o, i.height * o); }
@@ -91,7 +91,7 @@ export class Sahne {
     const g = this.kg = new T.ShapeGeometry(sekil, 4), p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / KE + .5; uv[i * 2 + 1] = p.getY(i) / KB + .5; } g.setAttribute("uv", new T.BufferAttribute(uv, 2));
     const ml = (m, x = {}) => new T.MeshStandardMaterial({ map: m, color: x.emissive ? "#ffffff" : "#a8a29a", roughness: .62, envMapIntensity: .35, ...x }), tx = KART.map(t => kap(t)); this.km = tx.map(m => ml(m)); this.kmE = tx.map(m => ml(m, { emissive: "#ffffff", emissiveMap: m, emissiveIntensity: .24 })); this.kmD = tx.map(m => ml(m, { color: "#8a8a8a", emissive: "#8dffac", emissiveMap: m, emissiveIntensity: .85 })); this.kmA = tx.map(m => ml(m, { color: "#8a8a8a", emissive: "#ffffff", emissiveMap: m, emissiveIntensity: .62 })); this.kmY = ["G", "A", "Y"].map(t => (m => ml(m, { color: "#8a8a8a", emissive: "#ff8a8a", emissiveMap: m, emissiveIntensity: .75 }))(kap(t, true)));   // kmE: elimdeki ve açılan kartlar gölgede de okunur · kmY: yalan çıkan kart kırmızı
     const kucuk = matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) <= 4, G = this.gl = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder), TX = new T.TextureLoader(); let n = 0; const top = 4 + ilk.length, bir = async s => { const x = await s; ilerle(++n / top); return x; };
-    const [mek, mt, ms, es] = await Promise.all([bir(G.loadAsync(M + "mekan.glb?v=7")), bir(TX.loadAsync(M + (kucuk ? "mekan-k" : "mekan") + ".webp?v=7")), bir(G.loadAsync(M + "masa.glb?v=4")), bir(G.loadAsync(M + "esya.glb?v=5")), ...ilk.map(a => bir(this.getir([a])))]);
+    const [mek, mt, ms, es] = await Promise.all([bir(G.loadAsync(M + "mekan.glb?v=71115")), bir(TX.loadAsync(M + (kucuk ? "mekan-k" : "mekan") + ".webp?v=71115")), bir(G.loadAsync(M + "masa.glb?v=41115")), bir(G.loadAsync(M + "esya.glb?v=51115")), ...ilk.map(a => bir(this.getir([a])))]);
     mt.colorSpace = T.SRGBColorSpace; mt.flipY = false; mt.anisotropy = 4; { const m = mekanMal(mt, .78); m.userData.u.dty.value = this.kal; this.mms = [m]; mek.scene.traverse(x => { if (x.isMesh) { x.material = m; x.matrixAutoUpdate = false; x.updateMatrix(); } }); this.kafe.add(mek.scene); }
     this.mob = new Mobilya(this.s, ms.scene, SA); this.masa = new MasaYuzu(this.s);
     this.esyaG = {}; es.scene.updateMatrixWorld(true); es.scene.traverse(o => { if (o.isMesh) { const ad = /^(govde|ibre|cark|cam|isik\d|tel\d|kes\d|pense[AB])$/.test(o.name) ? o.name : o.parent.name, g = o.geometry.clone(); for (const n of ["position", "normal"]) { const a = g.attributes[n], f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) f.set([a.getX(i), a.getY(i), a.getZ(i)], i * 3); g.setAttribute(n, new T.BufferAttribute(f, 3)); } g.applyMatrix4(o.matrixWorld); this.esyaG[ad] = g; } }); this.em = bombaMal(true); this.telM = bombaMal(false); this.pmT = bombaMal(true); this.camM = new T.MeshStandardMaterial({ color: "#eaf6ff", roughness: .04, transparent: true, opacity: .24, envMapIntensity: 3.2, depthWrite: false }); this.ibM = new T.MeshStandardMaterial({ vertexColors: true, roughness: .4 }); this.ibCam = new T.CircleGeometry(.0170, 26); { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), h = x.createRadialGradient(32, 32, 0, 32, 32, 32); h.addColorStop(0, "rgba(255,255,255,1)"); h.addColorStop(.22, "rgba(255,255,255,.42)"); h.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = h; x.fillRect(0, 0, 64, 64); this.parT = new T.CanvasTexture(c); }

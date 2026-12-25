@@ -1,5 +1,5 @@
 /* Yalancılar Kahvesi: patlama. Ateş, kendi gaz benzetimimizin film şerididir (tasarim/3b/oyun/ates.py: ısı, duman aydınlığı, yoğunluk); renk ve ışık burada verilir. Duman, saç parçası, köz ve kıvılcım kodla çizilir. */
-import * as T from "/oyunlar/uc/three.js?v=2";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/uc/three.js?v=21115";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), k01 = x => Math.max(0, Math.min(1, x)), MY = .7425;
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color(), _z = V(0, 0, 1), _v = V();
 const GUR = "float eh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float en(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(eh(i), eh(i + vec2(1, 0)), f.x), mix(eh(i + vec2(0, 1)), eh(i + vec2(1, 1)), f.x), f.y); } float eb(vec2 p) { return en(p) * 0.52 + en(p * 2.1 + 3.7) * 0.28 + en(p * 4.3 + 9.1) * 0.20; }\n";
@@ -24,7 +24,7 @@ function atesMal(t, sut, sat, dongu) {
       vec3 dm = vec3(0.115, 0.098, 0.088) * a.g * (0.70 + 0.6 * in_); float sn = vColor.b; vec3 renk = (dm + al) * sn; float ay = clamp(a.b, 0.0, 1.0) * sn * ${dongu ? "0.75" : "0.97"};`).replace("#include <opaque_fragment>", "float yk = smoothstep(0.22, 0.75, vYk); gl_FragColor = vec4(renk, ay) * yk;").replace("#include <premultiplied_alpha_fragment>", "");
   }; return m;
 }
-const TX = new T.TextureLoader(), YOL = "/oyunlar/yalancilar-kahvesi/m/";
+const TX = new T.TextureLoader(), YOL = "/yunusemredemir051-create/kampuscep/onizleme-113/oyunlar/yalancilar-kahvesi/m/";
 /* düzensiz köşeli kıymık: her örnek ölçüyle değişir */
 function kiymikGeo() { const kg = new T.BoxGeometry(1, 1, 1).toNonIndexed(), kp = kg.attributes.position, kx = {}; for (let i = 0; i < kp.count; i++) { const k = [0, 1, 2].map(j => kp.array[i * 3 + j] > 0 ? 1 : 0).join(""), o = kx[k] || (kx[k] = [ra(.25, 1), ra(.3, 1), ra(.35, 1)]); for (let j = 0; j < 3; j++) kp.array[i * 3 + j] *= o[j]; } kg.computeVertexNormals(); return kg; }
 /* bombanın gövdesinden kopan kavisli saç parçası */
@@ -34,7 +34,7 @@ export class Patlama {
   constructor(s, kartGeo, kartMal) {
     this.s = s; this.kat = 2; const ek = (g, m, n) => { const x = new T.InstancedMesh(g, m, n); x.frustumCulled = false; x.count = 0; x.renderOrder = 9; s.add(x); return x; };
     this.top = ek(new T.PlaneGeometry(1, 1), topakMal(), TOP); this.top.setColorAt(0, _c); this.kiv = ek(new T.BoxGeometry(.0035, .0035, 1), new T.MeshBasicMaterial({ toneMapped: false, transparent: true, blending: T.AdditiveBlending, depthWrite: false }), KIV); this.kiv.setColorAt(0, _c);
-    { const dk = ad => { const t = TX.load(YOL + ad + ".webp?v=1"); t.colorSpace = T.NoColorSpace || ""; t.generateMipmaps = false; t.minFilter = t.magFilter; return t; }; this.ats = ek(new T.PlaneGeometry(1, 1), atesMal(this.dA = dk("ates"), 8, 8, 0), ATS); this.alv = ek(new T.PlaneGeometry(1, 1), atesMal(this.dB = dk("alev"), 8, 4, 1), ALV); this.ats.setColorAt(0, _c); this.alv.setColorAt(0, _c); this.alv.renderOrder = 10; this.A = []; this.L = []; }
+    { const dk = ad => { const t = TX.load(YOL + ad + ".webp?v=11115"); t.colorSpace = T.NoColorSpace || ""; t.generateMipmaps = false; t.minFilter = t.magFilter; return t; }; this.ats = ek(new T.PlaneGeometry(1, 1), atesMal(this.dA = dk("ates"), 8, 8, 0), ATS); this.alv = ek(new T.PlaneGeometry(1, 1), atesMal(this.dB = dk("alev"), 8, 4, 1), ALV); this.ats.setColorAt(0, _c); this.alv.setColorAt(0, _c); this.alv.renderOrder = 10; this.A = []; this.L = []; }
     this.moloz = ek(kiymikGeo(), new T.MeshStandardMaterial({ roughness: .8 }), MOL); this.moloz.setColorAt(0, _c); this.sac = ek(sacGeo(), new T.MeshStandardMaterial({ roughness: .32, metalness: .9, side: T.DoubleSide, envMapIntensity: 1.6 }), SAC); this.sac.setColorAt(0, _c); this.kart = ek(kartGeo, kartMal.clone(), 18); this.kart.material.side = T.DoubleSide; this.moloz.castShadow = this.sac.castShadow = true;
     const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.18, "rgba(255,236,200,.8)"); g.addColorStop(.5, "rgba(255,170,80,.22)"); g.addColorStop(1, "rgba(255,120,30,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const pt = new T.CanvasTexture(c);
     this.kor = ek(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: pt, toneMapped: false, transparent: true, blending: T.AdditiveBlending, depthWrite: false }), KOR); this.kor.setColorAt(0, _c); this.par = new T.Sprite(new T.SpriteMaterial({ map: pt, toneMapped: false, transparent: true, blending: T.AdditiveBlending, depthWrite: false, depthTest: false })); this.par.renderOrder = 10; this.par.visible = false; s.add(this.par);
