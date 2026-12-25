@@ -1,7 +1,7 @@
 /* KampüsCepte — hava durumuna bağlı kar efekti.
-   Elazığ'da kar yağıyorsa ya da son 6 saatte kar yağmışsa ana sayfada hafif kar taneleri düşer.
-   Kar kodu gelmese de yağış varken sıcaklık 1 °C ve altındaysa kar sayılır (modelin kodu hafif karı
-   "bulutlu" diye verebiliyor). Hava bilgisi Open-Meteo'dan (anahtarsız) alınır, tarayıcıda 20 dakika saklanır.
+   Yalnızca Elazığ'da ŞU AN kar yağıyorsa kar taneleri düşer: içinde bulunulan saatte üç hava modelinden en az ikisi
+   kar göstermeli. Son 6 saatte yağıp durduysa tane düşmez, afişte yalnızca "Elazığ karlı" yazar.
+   Hava bilgisi Open-Meteo'dan (anahtarsız) alınır, tarayıcıda 20 dakika saklanır.
    ÖNİZLEME: ?kar=1 ile kar her durumda görünür, ?kar=0 ile o sekmede kapanır (?kar=kapat önizlemeyi bitirir).
    Hareketi azalt (prefers-reduced-motion) açık olan cihazlarda ve yılbaşı teması zaten kar yağdırırken çalışmaz. */
 (function () {
@@ -959,14 +959,14 @@
     try { if (navigator.getBattery) navigator.getBattery().then(function (b) { var bak = function () { durdur(hareketsiz || (!b.charging && b.level <= 0.15)); }; bak(); b.addEventListener("levelchange", bak); b.addEventListener("chargingchange", bak); }); } catch (e) {}
   }
 
-  function yagdir(not) {
+  function yagdir(not, dusmesin) {
     if (document.querySelector(".ozel-sayfa-kar, .hava-kar")) return;   // yılbaşı karı varsa ikinci kat ekleme
     var css = document.createElement("style");
     css.textContent =
       ".hava-kar{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:40}" +
       ".hava-not{display:block;margin-top:2px;font-weight:600;color:inherit;opacity:.9}";
     document.head.appendChild(css);
-    if (KAR_YAGISI && !hareketsiz && !document.documentElement.classList.contains("ozel-karsiz")) karYagisi();
+    if (KAR_YAGISI && !dusmesin && !hareketsiz && !document.documentElement.classList.contains("ozel-karsiz")) karYagisi();
     /* afişte tarihin altına kısa not: şu an yağıyorsa "Elazığ'da kar yağıyor", son saatlerde yağdıysa "Elazığ karlı" */
     var t = document.getElementById("tarih");
     if (t && !t.querySelector(".hava-not")) {
@@ -975,24 +975,24 @@
     }
   }
 
-  function karMi(h) {
-    if (!h) return false;
-    return simdiMi(h) || h.son6 > 0;
+  /* Tek modelin bir saatteki verisi kar mı? Çisenti ve yağmur kodları (51–67, 80–82) soğukta da olsa kar sayılmaz;
+     "bulutlu" kodunda ise ölçülebilir yağış (en az 0,1 mm) ve 1 °C altı aranır. 3 °C'nin üstünde kar sayılmaz. */
+  function saatKarli(kod, kar, yagis, sicaklik) {
+    if (sicaklik == null || sicaklik > 3) return false;
+    if (KAR_KODLARI.indexOf(kod) !== -1 || kar > 0) return true;
+    return !(kod >= 51) && yagis >= 0.1 && sicaklik <= 1;
   }
-  function simdiMi(h) {
-    return KAR_KODLARI.indexOf(h.kod) !== -1 || h.kar > 0 || (h.yagis > 0 && h.sicaklik <= 1);
-  }
-  function notu(h) { return simdiMi(h) ? "Elazığ'da kar yağıyor" : "Elazığ karlı"; }
+  function goster(h) { if (h.yagiyor) yagdir("Elazığ'da kar yağıyor"); else if (h.son6 > 0) yagdir("Elazığ karlı", true); }
 
   function basla() {
     if (onizleme === "1") return yagdir();
     if (onizleme === "0") return;
     var h = null;
     try { h = JSON.parse(localStorage.getItem(SAKLA)); } catch (e) {}
-    if (h && h.s === 2 && Date.now() - h.t < SURE) { if (karMi(h)) yagdir(notu(h)); return; }   // s:2 = çoklu model sonucu (eski önbellek yok sayılır)
+    if (h && h.s === 3 && Date.now() - h.t < SURE) { goster(h); return; }   // s:3 = en az iki model kuralı (eski önbellek yok sayılır)
     /* Hafif karı tek bir hava modeli çoğu zaman "bulutlu" diye gösteriyor (11 Aralık sabahı: Elazığ'da kar yağarken
-       varsayılan model kapalı/yağışsız dedi; ECMWF ve JMA kar gösterdi). Bu yüzden üç model birlikte sorulur ve
-       herhangi biri son 2 saatte kar gösteriyorsa "kar yağıyor" sayılır. */
+       varsayılan model kapalı/yağışsız dedi; ECMWF ve JMA kar gösterdi). Bu yüzden üç model birlikte sorulur.
+       25 Aralık 2026: tek modelin işareti yetince 5 °C'de 0,03 mm çisenti "kar" sayılmıştı; artık en az iki model gerekir. */
     var MODELLER = ["best_match", "ecmwf_ifs025", "jma_seamless"];
     var url = "https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
       "&current=weather_code,snowfall,precipitation,temperature_2m&hourly=snowfall,weather_code,precipitation,temperature_2m" +
@@ -1000,22 +1000,20 @@
     fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.current) return;
       var c = j.current, s = j.hourly || {};
-      var yeni = { s: 2, t: Date.now(), kod: c.weather_code, kar: c.snowfall || 0, son6: 0,
-        yagis: c.precipitation || 0, sicaklik: c.temperature_2m == null ? 99 : c.temperature_2m };
+      var oy = 0, toplam = [];
       MODELLER.forEach(function (m) {
-        var kar = s["snowfall_" + m] || [], kod = s["weather_code_" + m] || [], yag = s["precipitation_" + m] || [], sic = s["temperature_2m_" + m] || [];
-        yeni.son6 = Math.max(yeni.son6, kar.reduce(function (a, x) { return a + (x || 0); }, 0));
-        for (var i = Math.max(0, kod.length - 2); i < kod.length; i++) {   // son 2 saat (içinde bulunulan saat dahil)
-          var karKodu = KAR_KODLARI.indexOf(kod[i]) !== -1, soguktaYagis = (yag[i] || 0) > 0 && sic[i] != null && sic[i] <= 1;
-          if (karKodu || (kar[i] || 0) > 0 || soguktaYagis) {
-            if (KAR_KODLARI.indexOf(yeni.kod) === -1) yeni.kod = karKodu ? kod[i] : 71;
-            yeni.kar = Math.max(yeni.kar, kar[i] || 0);
-          }
-        }
+        var kar = s["snowfall_" + m] || [], kod = s["weather_code_" + m] || [], yag = s["precipitation_" + m] || [], sic = s["temperature_2m_" + m] || [], i = kod.length - 1;
+        if (i >= 0 && saatKarli(kod[i], kar[i] || 0, yag[i] || 0, sic[i])) oy++;
+        toplam.push(kar.reduce(function (a, x) { return a + (x || 0); }, 0));
       });
+      var yagiyor = oy >= 2 && !(c.temperature_2m > 3);
+      toplam.sort(function (a, b) { return b - a; });
+      /* kod, kar, yagis, son6: tema.js de okur (karda koyu tema); kar yoksa orada da kar sayılmayacak değerler yazılır */
+      var yeni = { s: 3, t: Date.now(), yagiyor: yagiyor, kod: yagiyor ? 71 : KAR_KODLARI.indexOf(c.weather_code) !== -1 ? 3 : c.weather_code,
+        kar: 0, yagis: 0, son6: toplam[1] || 0, sicaklik: c.temperature_2m == null ? 99 : c.temperature_2m };
       try { localStorage.setItem(SAKLA, JSON.stringify(yeni)); } catch (e) {}
       try { dispatchEvent(new CustomEvent("kc-hava", { detail: yeni })); } catch (e) {}   // tema.js: karda koyu tema
-      if (karMi(yeni)) yagdir(notu(yeni));
+      goster(yeni);
     }).catch(function () {});
   }
 
