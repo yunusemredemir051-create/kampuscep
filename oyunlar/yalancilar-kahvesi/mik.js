@@ -1,0 +1,57 @@
+/* Yalancılar Kahvesi: çevrim içi masada sesli konuşma. Bu dosya ancak masada biri mikrofonunu açınca iner; kimse kullanmazsa hiçbir yük getirmez.
+   Ses telefondan telefona doğrudan gider (WebRTC, yalnızca ses, tek kanal, en çok 24 kbit/sn); sunucu yalnızca iki tarafı tanıştırır, sesi görmez ve kaydetmez.
+   Konuşan her dinleyene ayrı tek yönlü bağlantı açar; dinleyen mikrofon izni vermez. */
+const ICE = [{ urls: "stun:stun.cloudflare.com:3478" }], BIT = 24000;
+export const varMi = () => !!(window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+/* yalnızca opus, sessizlikte veri göndermez */
+const kisalt = s => s.replace(/(a=fmtp:(\d+) [^\r\n]*useinbandfec=1)[^\r\n]*/g, "$1;stereo=0;sprop-stereo=0;usedtx=1;maxaveragebitrate=" + BIT);
+const opus = t => { try { const l = RTCRtpReceiver.getCapabilities("audio").codecs.filter(c => /opus/i.test(c.mimeType)); if (l.length && t.setCodecPreferences) t.setCodecPreferences(l); } catch (e) { } };
+/* adresler toplanınca tek ileti gider: sunucuya az yük */
+const topla = pc => new Promise(r => { if (pc.iceGatheringState === "complete") return r(); const z = setTimeout(r, 1800); pc.addEventListener("icegatheringstatechange", () => { if (pc.iceGatheringState === "complete") { clearTimeout(z); r(); } }); });
+
+export function kur({ yolla, degisti, engelMi, kapandi, kurulamadi }) {
+  let akis = null, seviyeSes = 1, isteniyor = false, no = Math.floor(Math.random() * 1e6), kapNo = 0; const giden = new Map(), gelen = new Map(), acik = new Set(), kopan = new Map();
+  const kapat1 = (m, y) => { const p = m.get(y); if (!p) return; m.delete(y); try { p.pc.onconnectionstatechange = p.pc.ontrack = null; p.pc.close(); } catch (e) { } if (p.el) { p.el.pause(); p.el.srcObject = null; } };
+  async function sun(y) {
+    if (!akis || engelMi(y)) return; kapat1(giden, y); const pc = new RTCPeerConnection({ iceServers: ICE, bundlePolicy: "max-bundle" }), p = { pc, n: ++no }; giden.set(y, p);
+    try {
+      const t = pc.addTransceiver(akis.getAudioTracks()[0], { direction: "sendonly", streams: [akis] }); opus(t);
+      pc.onconnectionstatechange = () => { if (giden.get(y) !== p) return; if (pc.connectionState === "connected") { kopan.delete(y); const a = t.sender.getParameters(); if (a.encodings && a.encodings[0]) { a.encodings[0].maxBitrate = BIT; t.sender.setParameters(a).catch(() => { }); } } else if (pc.connectionState === "failed") { kapat1(giden, y); const k = (kopan.get(y) || 0) + 1; kopan.set(y, k); if (k < 3) setTimeout(() => sun(y), 1500 * k); else kurulamadi(y); } };
+      await pc.setLocalDescription(await pc.createOffer()); await topla(pc); if (giden.get(y) === p) yolla({ t: "rtc", kime: y, d: { o: kisalt(pc.localDescription.sdp), n: p.n } });
+    } catch (e) { if (giden.get(y) === p) kapat1(giden, y); }
+  }
+  async function al(y, d) {
+    kapat1(gelen, y); if (engelMi(y)) return; const pc = new RTCPeerConnection({ iceServers: ICE, bundlePolicy: "max-bundle" }), p = { pc, el: null, rx: null, ts: 0, z: 0, v: 0 }; gelen.set(y, p);
+    pc.ontrack = e => { if (e.track.kind !== "audio" || p.el) return; p.rx = e.receiver; const a = p.el = new Audio(); a.autoplay = true; a.srcObject = new MediaStream([e.track]); duzey(p, y); a.play().catch(() => { }); };
+    pc.onconnectionstatechange = () => { if (gelen.get(y) === p && pc.connectionState === "failed") kapat1(gelen, y); };
+    try { await pc.setRemoteDescription({ type: "offer", sdp: d.o }); await pc.setLocalDescription(await pc.createAnswer()); await topla(pc); if (gelen.get(y) === p) yolla({ t: "rtc", kime: y, d: { c: kisalt(pc.localDescription.sdp), n: d.n } }); } catch (e) { if (gelen.get(y) === p) kapat1(gelen, y); }
+  }
+  const duzey = (p, y) => { if (!p.el) return; const k = engelMi(y); p.el.muted = k || seviyeSes < .02; try { p.el.volume = seviyeSes; } catch (e) { } };
+  function birak() { kapNo++; if (akis) { akis.getTracks().forEach(t => { t.onended = null; t.stop(); }); akis = null; } [...giden.keys()].forEach(y => kapat1(giden, y)); kopan.clear(); }
+  return {
+    acik: () => !!akis, acikMi: y => acik.has(y),
+    /* düğmeye basınca: izin yalnızca burada istenir */
+    async ac() {
+      if (akis || isteniyor) return "bekle"; isteniyor = true; const k = kapNo; let a = null;
+      try { a = await navigator.mediaDevices.getUserMedia({ video: false, audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }); } catch (e) { return e && (e.name === "NotFoundError" || e.name === "NotReadableError") ? "yok" : "izin"; } finally { isteniyor = false; }
+      if (k !== kapNo || document.hidden) { a.getTracks().forEach(t => t.stop()); return "bekle"; }   // izin penceresi açıkken oyundan çıkıldı
+      akis = a; const t = a.getAudioTracks()[0]; try { t.contentHint = "speech"; } catch (e) { } t.onended = () => { birak(); yolla({ t: "mik", v: false }); kapandi(); }; yolla({ t: "mik", v: true }); return "ok";
+    },
+    kapa() { const v = !!akis; birak(); if (v) yolla({ t: "mik", v: false }); return v; },
+    /* maçtan çıkış, arka plan, bağlantı kopması: her şey kapanır */
+    bitir() { const v = !!akis; birak(); if (v) yolla({ t: "mik", v: false }); [...gelen.keys()].forEach(y => kapat1(gelen, y)); acik.clear(); return v; },
+    gel(m) {
+      if (m.t === "mik") { m.v ? acik.add(m.kim) : acik.delete(m.kim); if (!m.v) kapat1(gelen, m.kim); degisti(); }
+      else if (m.t === "mikTamam") { if (akis) m.d.forEach(sun); }
+      else if (m.t === "dinle") { kopan.delete(m.kim); sun(m.kim); }
+      else if (m.t === "rtc" && m.d) { if (typeof m.d.o === "string") al(m.kim, m.d); else if (typeof m.d.c === "string") { const p = giden.get(m.kim); if (p && p.n === m.d.n && p.pc.signalingState === "have-local-offer") p.pc.setRemoteDescription({ type: "answer", sdp: m.d.c }).catch(() => kapat1(giden, m.kim)); } }
+    },
+    sesDuzey(v) { seviyeSes = v; gelen.forEach(duzey); },
+    /* engel ya da sessize alma değişti */
+    yenile() { gelen.forEach(duzey); giden.forEach((p, y) => { if (engelMi(y)) kapat1(giden, y); }); degisti(); },
+    /* konuşanın o anki ses düzeyi 0…1; saniyede en çok 20 kez okunur */
+    seviye(y) { const p = gelen.get(y); if (!p || !p.rx || engelMi(y)) return 0; const z = performance.now(); if (z - p.z > 48) { p.z = z; const s = p.rx.getSynchronizationSources()[0]; if (s && s.timestamp !== p.ts) { p.ts = s.timestamp; p.sz = z; const h = Math.min(1, Math.max(0, (s.audioLevel || 0) - .008) * 5.5); p.v += (h - p.v) * (h > p.v ? .75 : .4); } else if (z - (p.sz || 0) > 220) p.v = 0; } return p.v; },
+    /* ölçüm: bağlantı sayısı, durum, giden ve gelen bayt */
+    async olcum() { const L = { giden: giden.size, gelen: gelen.size, bagli: 0, tx: 0, rx: 0 }; for (const m of [giden, gelen]) for (const p of m.values()) { if (p.pc.connectionState === "connected") L.bagli++; (await p.pc.getStats()).forEach(s => { if (s.type === "transport") { L.tx += s.bytesSent || 0; L.rx += s.bytesReceived || 0; } }); } return L; }
+  };
+}
