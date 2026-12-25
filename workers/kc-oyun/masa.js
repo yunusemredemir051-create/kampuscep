@@ -10,7 +10,7 @@
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/yalancilar-kahvesi/kural.js";
 const Y = globalThis.KC_YALANCI, HARF = "ABCDEFGHJKLMNPRSTUVYZ23456789", ACIK_BEKLE = 15000;
-export const ESYA = { domates: 10, yumurta: 10, gul: 10 }, ODUL = [20, 15, 10, 5], NEDEN = ["kufur", "taciz", "spam", "hile", "diger"], YAZ_ARA = 5000;
+export const ESYA = { domates: 5, yumurta: 5, gul: 5, terlik: 5, pasta: 5, simit: 5, yogurt: 5, cay: 5 }, ODUL = [20, 15, 10, 5], NEDEN = ["kufur", "taciz", "spam", "hile", "diger"], YAZ_ARA = 5000;
 /* mesaj düz metindir: denetim karakterleri ve bağlantılar ayıklanır; sayfa da textContent ile basar */
 export const duzMetin = s => String(s == null ? "" : s).normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+/gu, " ").replace(/(?:https?:\/\/|www\.)\S*/giu, "").replace(/\b[\p{L}\d-]+(?:\.[\p{L}\d-]+)*\.(?:com|net|org|io|me|co|tr|gg|ly|xyz|info|app|dev|link|site|online)\b\S*/giu, "").replace(/\s+/g, " ").trim().slice(0, 120);
 const AD_RE = /^[\p{L}0-9][\p{L}0-9 ._-]{0,18}[\p{L}0-9.]$/u, misafirAd = a => { a = String(a || "").normalize("NFC").replace(/\s+/g, " ").trim(); return AD_RE.test(a) && !/admin|y[oö]netici|moderat|kampüscepte|kampuscepte/i.test(a) ? a : ""; };

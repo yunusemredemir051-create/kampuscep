@@ -1852,6 +1852,16 @@ Kart oyna|Play card|Kartê bilîze|العب ورقة
 Domates|Tomato|Bacansor|طماطم
 Yumurta|Egg|Hêk|بيضة
 Gül|Rose|Gul|وردة
+Terlik|Slipper|Terlik|شبشب
+Yaş pasta|Cream cake|Pasteya bi krêma|كعكة بالكريمة
+Hesaptan çıkış yap|Sign out of your account|Ji hesabê derkeve|تسجيل الخروج من الحساب
+Emin misin? Sitenin her yerinden çıkılır|Are you sure? You'll be signed out across the whole site|Tu bawer î? Ji hemû malperê tê derketin|هل أنت متأكد؟ سيتم خروجك من الموقع كله
+Çıkış yaptın|You signed out|Tu derketî|تم تسجيل خروجك
+Çıkış yapılamadı, yeniden dene.|Could not sign out, try again.|Derketin çênebû, dîsa biceribîne.|تعذّر تسجيل الخروج، حاول مجددًا.
+Hesabına ulaşılamadı. İnternetini kontrol edip yeniden dene.|We couldn't reach your account. Check your internet and try again.|Nehat gihîştin hesabê te. Înternetê kontrol bike û dîsa biceribîne.|تعذّر الوصول إلى حسابك. تحقق من الإنترنت وحاول مجددًا.
+Haftalık altın|Weekly gold|Zêrê heftane|ذهب أسبوعي
+Bu haftanın altını hazır|This week's gold is ready|Zêrê vê hefteyê amade ye|ذهب هذا الأسبوع جاهز
+Yeni altının yarın hazır|Your next gold is ready tomorrow|Zêrê te yê nû sibê amade ye|ذهبك التالي جاهز غدًا
 Mesaj yazmak için giriş yapmalısın|Sign in to write a message|Ji bo nivîsandina peyamê divê tu têkevî|سجّل الدخول لكتابة رسالة
 Mesaj yazmak için giriş yapmalısın.|Sign in to write a message.|Ji bo nivîsandina peyamê divê tu têkevî.|سجّل الدخول لكتابة رسالة.
 Eşya atmak için giriş yapmalısın|Sign in to throw things|Ji bo avêtina tiştan divê tu têkevî|سجّل الدخول لترمي الأشياء
@@ -2050,6 +2060,7 @@ Oyun sürüyor. Çıkarsan yerine bot oynar ve altın kazanamazsın.|The game is
     ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
     ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],
     ["{n} Yıldız attı", "played {n} Star(s)", "{n} Stêrk avêt", "لعب {n} نجمة"], ["{n} Yıldız attın", "You played {n} Star(s)", "Te {n} Stêrk avêt", "لعبت {n} نجمة"],
+    ["Yeni altınına {n} gün kaldı", "{n} days until your next gold", "Ji bo zêrê te yê nû {n} roj man", "بقي {n} أيام على ذهبك التالي"],
     ["{n} altını al", "Collect {n} gold", "{n} zêr bistîne", "خذ {n} ذهبًا"], ["Bugünkü ödülünü aldın. Yarın {n} altın seni bekliyor.", "You collected today's reward. {n} gold is waiting tomorrow.", "Te xelata îro stand. Sibê {n} zêr li benda te ne.", "أخذت مكافأة اليوم. غدًا ينتظرك {n} ذهبًا."],
     ["{n} kartı at", "Play {n} card(s)", "{n} kartan bavêje", "العب {n} ورقة"], ["Toplam puanın: {b}", "Your total: {b}", "Puana te ya giştî: {b}", "مجموع نقاطك: {b}"]
   ]
