@@ -15,12 +15,12 @@
 - **Soğuk çay dökülünce:** Yandım! Bardağı inceydi, acısı kalın!
 - **Başkasına eşya atılınca:** Salatası da gelsin bari!
 - **Başkasına eşya atılınca:** Yanına peynir de at, kahvaltı olsun.
-- **laf:** Bu yalanı duyan duvar bile öksürdü.
+- **Masaya laf:** Bu yalanı duyan duvar bile öksürdü.
 - **Biri ceza alınca:** Kral affeder, bomba affetmez.
-- **yakalan:** Ferman yanlış yazılmış, kâtibi kovdum.
-- **alay:** Boş yere kükredin, sesine yazık.
-- **kablo:** Vezir! Hangisini keseyim, vezir!
-- **sonsoz:** Tahtımı... kiraya... vermeyin...
+- **Yalanı yakalanınca:** Ferman yanlış yazılmış, kâtibi kovdum.
+- **Dalga geçerken:** Boş yere kükredin, sesine yazık.
+- **Kablo keserken:** Vezir! Hangisini keseyim, vezir!
+- **Son söz:** Tahtımı... kiraya... vermeyin...
 
 ## Nazlı (kedi)
 
@@ -35,12 +35,12 @@
 - **Soğuk çay dökülünce:** Kaynarmış! Makyajım akıyor, şemsiye!
 - **Başkasına eşya atılınca:** Naneyi unuttun, cacık olmadı.
 - **Başkasına eşya atılınca:** Bu blöfse çok romantik blöf.
-- **laf:** O yalanı bana değil, aynaya anlat.
+- **Masaya laf:** O yalanı bana değil, aynaya anlat.
 - **Biri ceza alınca:** Hadi tatlım, manikürün bozulmadan kes.
-- **yakalan:** Blöf değildi canım, sürprizdi.
-- **alay:** Boşuna bağırdın tatlım, kimse kaçmadı.
-- **kablo:** Elbiseme uymayanı kessem olur mu?
-- **sonsoz:** Ojem... daha... kurumamıştı...
+- **Yalanı yakalanınca:** Blöf değildi canım, sürprizdi.
+- **Dalga geçerken:** Boşuna bağırdın tatlım, kimse kaçmadı.
+- **Kablo keserken:** Elbiseme uymayanı kessem olur mu?
+- **Son söz:** Ojem... daha... kurumamıştı...
 
 ## Rıfkı (tilki)
 
@@ -55,12 +55,12 @@
 - **Soğuk çay dökülünce:** Çayı içecektik, giymeyecektik!
 - **Başkasına eşya atılınca:** Anne terliği bu, menzili uzundur.
 - **Başkasına eşya atılınca:** Dilimi beş altın, kreması bizden.
-- **laf:** Bu yalanın garantisi dolmuş dostum.
+- **Masaya laf:** Bu yalanın garantisi dolmuş dostum.
 - **Biri ceza alınca:** Bombanın iadesi yok, dikkatli kes.
-- **yakalan:** İndirimli gerçekti o, yalan değil.
-- **alay:** Yanlış şüphede para iadesi yok, üzgünüm.
-- **kablo:** Kesmesek de hurdacıya satsak?
-- **sonsoz:** Cebimde... fişi var... iade edin...
+- **Yalanı yakalanınca:** İndirimli gerçekti o, yalan değil.
+- **Dalga geçerken:** Yanlış şüphede para iadesi yok, üzgünüm.
+- **Kablo keserken:** Kesmesek de hurdacıya satsak?
+- **Son söz:** Cebimde... fişi var... iade edin...
 
 ## Kocaoğlan (ayı)
 
@@ -75,12 +75,12 @@
 - **Soğuk çay dökülünce:** Sıcakmış. Şekerini de at bari.
 - **Başkasına eşya atılınca:** Sucuğu unuttun!
 - **Başkasına eşya atılınca:** Bardağı geri ver, depozitolu o.
-- **laf:** Yalanın çiğ kalmış, biraz daha pişir.
+- **Masaya laf:** Yalanın çiğ kalmış, biraz daha pişir.
 - **Biri ceza alınca:** Sen kes, ben kulağımı kapatırım.
-- **yakalan:** Kartları baklava sandım, ondan.
-- **alay:** Yanlış şüphenin cezası bir tepsi baklava.
-- **kablo:** Patim kalın, üçünü birden kesersem?
-- **sonsoz:** Ocakta... çorbam... vardı...
+- **Yalanı yakalanınca:** Kartları baklava sandım, ondan.
+- **Dalga geçerken:** Yanlış şüphenin cezası bir tepsi baklava.
+- **Kablo keserken:** Patim kalın, üçünü birden kesersem?
+- **Son söz:** Ocakta... çorbam... vardı...
 
 ## Boran (kurt)
 
@@ -95,13 +95,13 @@
 - **Soğuk çay dökülünce:** Ceket tavşan kanı oldu, sağ ol!
 - **Başkasına eşya atılınca:** Bu masada terlikten kaçabilen yok.
 - **Başkasına eşya atılınca:** Kan döktün sandım, salça çıktı.
-- **laf:** Yalanını kokladım, bayat.
+- **Masaya laf:** Yalanını kokladım, bayat.
 - **Biri ceza alınca:** Elin titremesin. Bomba korkuyu sever.
-- **yakalan:** Kurt kaçtı, kuyruğu kapıda kaldı.
-- **alay:** Havaya uludun. Ay bile duymadı.
-- **kablo:** Sarı, mavi, yeşil... Ben renk seçemem ki.
-- **sonsoz:** Kurt ölmez... mola... verir...
-- **sonsoz:** Uluyacaktım... yarım... kaldı...
+- **Yalanı yakalanınca:** Kurt kaçtı, kuyruğu kapıda kaldı.
+- **Dalga geçerken:** Havaya uludun. Ay bile duymadı.
+- **Kablo keserken:** Sarı, mavi, yeşil... Ben renk seçemem ki.
+- **Son söz:** Kurt ölmez... mola... verir...
+- **Son söz:** Uluyacaktım... yarım... kaldı...
 
 ## Bambu (panda)
 
