@@ -50,7 +50,7 @@
 ## Test sonuçları
 | Test | Sonuç |
 |---|---|
-| Bot maçı, baştan sona | 21 maç, hepsi bitti; donma, sayfa hatası, fazladan bomba yok |
+| Bot maçı, baştan sona | 25 maç (son 4 tanesi son kodla), hepsi bitti; donma, sayfa hatası, fazladan bomba yok |
 | Çevrim içi maç, her oyuncu ayrı tarayıcı sayfasında | 10 maç (4 tane 2 kişilik, 3 tane 3 kişilik, 3 tane 4 kişilik), hepsi bitti; sonuç farkı yok |
 | Yavaş internet (bir oyuncuya gelen her mesaj 0,25-1,25 saniye geç) | Yukarıdaki 10 maçın 7'si |
 | Maç ortasında 14 saniye kopup dönme | Yukarıdaki 10 maçın 3'ü; dönen oyuncu aynı sonucu gördü |
