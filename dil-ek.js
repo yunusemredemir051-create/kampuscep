@@ -1900,6 +1900,9 @@ Mesajları artık görünmeyecek|Their messages will no longer appear|Peyamên w
 Mesajları yeniden görünecek|Their messages will appear again|Peyamên wî dîsa xuya bibin|ستظهر رسائله مجددًا
 Mesaj|Message|Peyam|رسالة
 Mesajını yaz|Write your message|Peyama xwe binivîse|اكتب رسالتك
+Menü tahtası|Menu board|Texteya menuyê|لوحة القائمة
+Kafenin menüsü|The café menu|Menuya qehwexaneyê|قائمة المقهى
+Duvardaki menü tahtasına dokunursan tahta büyür.|Tap the menu board on the wall to enlarge it.|Ger tu li texteya menuyê ya li dîwêr bitikînî, texte mezin dibe.|إذا لمست لوحة القائمة على الحائط تكبر.
 Mesaj yaz|Write a message|Peyamekê binivîse|اكتب رسالة
 hak|lives|maf|فرص
 kazandı!|won!|bi ser xist!|فاز!

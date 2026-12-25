@@ -39,6 +39,14 @@ function levhaMal(t, x = {}) { const m = new T.MeshBasicMaterial({ map: t, toneM
 function levhalar(l, W, H) { const g = l.map(([x, y, z, ry, rx, w, h, a, b, c, d]) => { const p = new T.PlaneGeometry(w, h), u = p.attributes.uv; for (let i = 0; i < 4; i++) u.setXY(i, (u.getX(i) ? c : a) / W, 1 - (u.getY(i) ? b : d) / H); p.applyMatrix4(_m.compose(_p.set(x, y, z), _q.setFromEuler(new T.Euler(rx, ry, 0, "YXZ")), _s.set(1, 1, 1))); return p; }), m = T.mergeGeometries(g); g.forEach(x => x.dispose()); return m; }
 
 /* Masanın lambası: bakır abajur, pirinç duy, içi görünen ampul. Işığı köşe rengine işlenmiştir; hepsi tek ağ, tek malzeme */
+/* zayıf telefonda uzaktaki küçük parçalar: birbirine h metreden yakın, aynı yöne bakan noktalar birleşir; ezilen üçgenler atılır */
+export function kabalas(g, h) {
+  const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, c = g.attributes.color, N = p.count, es = new Uint32Array(N), M = new Map(), I = [];
+  for (let i = 0; i < N; i++) { const a = [p.getX(i), p.getY(i), p.getZ(i)].map(v => Math.round(v / h)); if (n) a.push(Math.round(n.getX(i) * .55), Math.round(n.getY(i) * .55), Math.round(n.getZ(i) * .55)); if (u) a.push(Math.floor(u.getX(i) * 4), Math.floor(u.getY(i) * 4)); if (c) a.push(Math.round(c.getX(i) * 4), Math.round(c.getY(i) * 4), Math.round(c.getZ(i) * 4)); const k = a.join(); if (!M.has(k)) M.set(k, i); es[i] = M.get(k); }
+  const ix = g.index, T_ = ix ? ix.count : N, al = i => es[ix ? ix.getX(i) : i]; for (let i = 0; i < T_; i += 3) { const a = al(i), b = al(i + 1), d = al(i + 2); if (a !== b && b !== d && a !== d) I.push(a, b, d); } g.userData.ince = ix || null; const k = new T.BufferGeometry(); k.setIndex(I); g.userData.kaba = k.index; return g;
+}
+/* düzey değişince aynı parça sık ya da seyrek üçgenle çizilir; yeni dosya inmez */
+export const incelik = (g, kaba) => { const u = g.userData; if (u.kaba) g.setIndex(kaba ? u.kaba : u.ince); };
 function lambaBicim() {
   const egri = (p, n) => new T.CatmullRomCurve3(p.map(q => V(q[0], q[1], 0))).getPoints(n).map(q => new T.Vector2(Math.max(0, q.x), q.y)), r = .30, y = -1.08, h = .25, ar = .050, AY = y - ar * .10, L = [], ek = (g, f) => { const p = g.attributes.position, n = g.attributes.normal, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) c.set(f(p.getX(i), p.getY(i), p.getZ(i), n.getX(i), n.getY(i), n.getZ(i)), i * 3); g.setAttribute("color", new T.BufferAttribute(c, 3)); g.deleteAttribute("uv"); L.push(g.index ? g.toNonIndexed() : g); };
   const pd = egri([[r, 0], [r * .985, h * .10], [r * .86, h * .30], [r * .60, h * .52], [r * .34, h * .72], [r * .20, h * .88], [r * .175, h]], 18), bak = (a, b) => (x, Y, z, nx, ny, nz) => { const an = Math.atan2(nz, nx), bant = .5 + .5 * Math.sin(an * 2 + 1.1), p = Math.pow(bant, 5), k = .20 + .34 * Math.max(0, ny) + .16 * Math.max(0, -ny) + .55 * p * (.4 + .6 * ny * ny); return [a[0] * k + b * p * .5, a[1] * k + b * p * .36, a[2] * k + b * p * .2]; };
@@ -54,7 +62,7 @@ export class Mekan {
     const c = tuval(64, 64), x = c.getContext("2d"), h = x.createRadialGradient(32, 32, 1, 32, 32, 32); h.addColorStop(0, "rgba(255,240,225,.55)"); h.addColorStop(1, "rgba(255,240,225,0)"); x.fillStyle = h; x.fillRect(0, 0, 64, 64); this.BU = [18, 36, 80][kal]; this.bu = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false, blending: T.AdditiveBlending }), 80); this.bu.frustumCulled = false; this.bu.setColorAt(0, _c); this.bu.renderOrder = 4; s.add(this.bu); this.buhar = [[1.78, 1.05, 4.07, 1, .56], [-3.0, 1.72, .85, .8, .5]];
     /* soba yalımı ve lambanın halesi: tek çizim */
     this.hale = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: this.nokta, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false }), 3); this.hale.frustumCulled = false; this.hale.renderOrder = 4; this.hale.setColorAt(0, _c); s.add(this.hale); this.hy = V();
-    const [lg, AY] = lambaBicim(); this.AY = AY; this.lmM = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: T.DoubleSide }); this.lamb = new T.Mesh(lg, this.lmM); this.lamb.position.set(LAMBA[0][0], ASMA, LAMBA[0][1]); s.add(this.lamb);
+    const [lg, AY] = lambaBicim(); kabalas(lg, .045); incelik(lg, !kal); this.AY = AY; this.lmM = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: T.DoubleSide }); this.lamb = new T.Mesh(lg, this.lmM); this.lamb.position.set(LAMBA[0][0], ASMA, LAMBA[0][1]); s.add(this.lamb);
     this.duvar(); this.kar(); this.ekranlar(); this.oto = this.oto || [{ oynayan: 0 }, { oynayan: 0 }]; if (kal) this.tozKur(); this.saatZ = -1;
   }
   tozKur() {
