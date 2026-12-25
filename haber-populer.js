@@ -25,8 +25,8 @@ if (kutu && H.length && window.FIREBASE_AYAR) {
       .filter(x => x.t > 0).sort((a, b) => b.t - a.t).slice(0, 5);
     if (liste.length < 3) return;
     kutu.querySelector("ol").innerHTML = liste.map(({ n }) =>
-      '<li><div><a class="hb-etiket" href="/haberler/?kategori=' + esc(n.kod) + '">' + esc(n.kategori) + '</a>' +
-      '<h3 class="hb-baslik"><a href="/haberler/' + esc(n.slug) + '.html">' + esc(n.baslik) + "</a></h3></div></li>").join("");
+      '<li><div><a class="hb-etiket" href="/yunusemredemir051-create/kampuscep/onizleme-kar-1/haberler/index.html?kategori=' + esc(n.kod) + '">' + esc(n.kategori) + '</a>' +
+      '<h3 class="hb-baslik"><a href="/yunusemredemir051-create/kampuscep/onizleme-kar-1/haberler/' + esc(n.slug) + '.html">' + esc(n.baslik) + "</a></h3></div></li>").join("");
     kutu.hidden = false;
   })();
 }
