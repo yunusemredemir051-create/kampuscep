@@ -15,6 +15,15 @@
   var SECMELI = [["cevre-sorunlari", "Çevre Sorunları", "5 ünite · vize provası"], ["tarih-felsefesi", "Tarih Felsefesi", "1 çıkmış sınav"]].map(function (x) { return { ad: x[1], alt: x[2], link: "ders.html?d=secmeli/" + x[0] }; });
   /* YBS dışındaki bölümlerin dersleri. "ara" alanı yalnızca aramada kullanılır, ekranda gösterilmez (hoca adı, eski ders adları) */
   var IIBF = [["genel-muhasebe", "Genel Muhasebe", "11 ünite · 4 çıkmış sınav", "Doç. Dr. Gamze Ayça Kaya Muhasebe I II"]].map(function (x) { return { ad: x[1], alt: x[2], ara: x[3], link: "ders.html?d=iibf/" + x[0] }; });
+  var MUH = [
+    ["matematik-1", "Matematik I", "9 ünite · 9 çıkmış sınav", "Matematik 1 Genel Matematik Analiz limit türev integral"],
+    ["matematik-2", "Matematik II", "10 ünite · 9 çıkmış sınav", "Matematik 2 Genel Matematik Analiz seri kısmi türev katlı integral"],
+    ["lineer-cebir", "Lineer Cebir", "7 ünite · 4 çıkmış sınav", "MAT 202 Doğrusal Cebir matris determinant"],
+    ["diferansiyel-denklemler", "Diferansiyel Denklemler", "10 ünite · 13 çıkmış sınav", "MAT 201 MAT 223 MAT 224 MAT 271 MAT 272 MAT 213 Mühendislik Matematiği Doç. Dr. Mustafa İnç"],
+    ["fizik-1", "Fizik I", "9 ünite · 6 çıkmış sınav", "FİZ 101 FİZ 111 FIZ101 Fizik 1 Genel Fizik mekanik"],
+    ["fizik-2", "Fizik II", "10 ünite · 2 çıkmış sınav", "FİZ 102 FIZ102 Fizik 2 Genel Fizik elektrik manyetizma"],
+    ["genel-kimya", "Genel Kimya", "10 ünite · 3 çıkmış sınav", "KİM 101 Kimya Genel Kimya 1"]
+  ].map(function (x) { return { ad: x[1], alt: x[2], ara: x[3], link: "ders.html?d=muhendislik/" + x[0] }; });
   var e = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   /* Aramada büyük/küçük harf ve Türkçe karakter farkı gözetilmez: "istatıstık", "Istatistik" ve "istatistik" aynı sonucu verir */
   var sade = function (s) { return String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
@@ -39,14 +48,14 @@
     var l = (ybsDersleri[sinif] || []).filter(function (d) { return String(d.donem || 1) === donem && !ortakMi(d); });
     l = l.filter(function (d) { return d.link; }).concat(l.filter(function (d) { return !d.link; }));
     var sinifH = l.length ? grup(sinif + ". sınıf dersleri", "Yönetim Bilişim Sistemleri", l) : '<div class="kb"><h3>' + sinif + '. sınıf dersleri</h3><p>Bu dönemin dersleri yakında eklenecek.</p></div>';
-    var ortakH = '<div id="nt-ortak">' + grup("Ortak dersler", "Bütün bölümler", ORTAK) + '</div><div id="nt-secmeli">' + grup("Seçmeli dersler", "Bütün bölümler", SECMELI) + '</div><div id="nt-iibf">' + grup("İktisadi ve İdari Bilimler Fakültesi", "", IIBF) + "</div>";
+    var ortakH = '<div id="nt-ortak">' + grup("Ortak dersler", "Bütün bölümler", ORTAK) + '</div><div id="nt-secmeli">' + grup("Seçmeli dersler", "Bütün bölümler", SECMELI) + '</div><div id="nt-iibf">' + grup("İktisadi ve İdari Bilimler Fakültesi", "", IIBF) + '</div><div id="nt-muhendislik">' + grup("Mühendislik Fakültesi", "", MUH) + "</div>";
     /* Bölümü YBS olmayan öğrenciye önce kendi işine yarayan ortak dersler gösterilir */
     var once = prof.bolum !== "ybs" && localStorage.getItem("kc-birim");
     return (once ? ortakH + sinifH : sinifH + ortakH) + '<a class="kd ikincil" href="dersler.html">Bütün konu özetleri</a>';
   }
   function sonuc(q) {
     var k = sade(q).split(/\s+/).filter(Boolean), uyar = function (m) { m = sade(m); return k.every(function (x) { return m.indexOf(x) >= 0; }); }, d = [], gor = {};
-    ORTAK.forEach(function (x) { d.push([x, "Ortak ders"]); }); SECMELI.forEach(function (x) { d.push([x, "Seçmeli ders"]); }); IIBF.forEach(function (x) { d.push([x, "İktisadi ve İdari Bilimler Fakültesi"]); });
+    ORTAK.forEach(function (x) { d.push([x, "Ortak ders"]); }); SECMELI.forEach(function (x) { d.push([x, "Seçmeli ders"]); }); IIBF.forEach(function (x) { d.push([x, "İktisadi ve İdari Bilimler Fakültesi"]); }); MUH.forEach(function (x) { d.push([x, "Mühendislik Fakültesi"]); });
     [1, 2, 3, 4].forEach(function (s) { (ybsDersleri[s] || []).forEach(function (x) { d.push([x, "YBS · " + s + ". sınıf"]); }); });
     d = d.filter(function (x) { if (!uyar(x[0].ad + " " + (x[0].kod || "") + " " + (x[0].hoca || "") + " " + (x[0].ara || "")) || (x[0].link && gor[x[0].link])) return false; if (x[0].link) gor[x[0].link] = 1; return true; });
     var u = (unite || []).filter(function (x) { return uyar(x.ad); }).slice(0, 25);
@@ -79,7 +88,9 @@
   /* Adres çubuğundaki #ortak, #secmeli ve #ybs-2 bağlantıları (ana.js adresiAc) */
   window.kcNotlar = function (k, s) {
     if (s) { sinif = String(s); sSinif.value = sinif; hafizaYaz("secilenSinif", sinif); } ara.value = ""; govde();
-    var h = document.getElementById("nt-" + k); if (h) setTimeout(function () { h.scrollIntoView({ block: "start" }); }, 60);
+    /* Başlık üst çubuğun altında kalmasın; sayfa hâlâ yükleniyorsa yükleme bitince bir kez daha gidilir */
+    var git = function () { var h = document.getElementById("nt-" + k); if (h) { h.style.scrollMarginTop = "84px"; h.scrollIntoView({ block: "start" }); } };
+    setTimeout(git, 60); if (document.readyState !== "complete") window.addEventListener("load", function () { setTimeout(git, 60); }, { once: true });
   };
   govde();
   if (typeof notIstek !== "undefined" && notIstek) kcNotlar(notIstek[0], notIstek[1]);
