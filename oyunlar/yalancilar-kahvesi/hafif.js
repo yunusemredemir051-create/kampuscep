@@ -3,7 +3,7 @@
    · Iz: yüzdeki ve kıyafetteki kan ile yiyecek lekeleri tek dokuya yazılır; gölgelendiricide hesap yapılmaz
    · hafifKarakter: altı parça yerine tek ağ, tek atlas (15 bin ya da 8 bin üçgen)
    · ucuz: ağır malzemeyi hafifine çevirir · Toplu: aynı parçaları tek çizimde toplar · Golge: yumuşak sahte gölge · uzakMal, birlestir: salondaki insanlar */
-import * as T from "/oyunlar/uc/three.js?v=3";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/uc/three.js?v=3";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = (a, b, x) => { x = k01((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 let gl_ = null, etcVar = false;
 export function hafifKur(R) { gl_ = R; etcVar = !!R.getContext().getExtension("WEBGL_compressed_texture_etc") && "DecompressionStream" in window; }

@@ -1,20 +1,20 @@
 /* Yalancılar Kahvesi sahnesi: oyuncu masaya kendi gözünden bakar. Motorun olayları (kural.js) burada sırayla canlandırılır. Koltuklar bana göre: 0 ben, 1 solum, 2 karşım, 3 sağım.
    Salon önceden çizilmiş bir görüntüdür (mekan.js); yalnızca masadakiler gerçek 3 boyutludur.
    Kalite (kal): 0 düşük · 1 orta · 2 yüksek. 0 ve 1 "hafif" yoldur (hf): az yüzeyli karakter, gerçek gölge yerine yumuşak leke, tek lamba; aralarında geçiş anlıktır. 2'ye geçiş sahneyi yeniden kurar. */
-import * as T from "/oyunlar/uc/three.js?v=3";
-import { karakterYukle, karakterHafif, kurkAyar, dokuBoyu } from "/oyunlar/yalancilar-kahvesi/karakter.js?v=9";
-import { hafifKur, Toplu, Golge, ucuz, tp, uzakBosalt, izBosalt } from "/oyunlar/yalancilar-kahvesi/hafif.js?v=1";
-import { ESYALAR, firlat, iz, esyaResmi, kabukOrnek, kirSil, esyaHafif } from "/oyunlar/yalancilar-kahvesi/esya.js?v=5";
-import { Patlama } from "/oyunlar/yalancilar-kahvesi/etki.js?v=5";
-import { kabalas, incelik, Mekan, MASA as MASAY, SOBA } from "/oyunlar/yalancilar-kahvesi/mekan.js?v=5";
-import { MasaYuzu, Mobilya, masaHafif, RENK, cayBardagi, cayDalga, cayAdim } from "/oyunlar/yalancilar-kahvesi/masa.js?v=4";
-import { Arka } from "/oyunlar/yalancilar-kahvesi/arka.js?v=5";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/uc/three.js?v=3";
+import { karakterYukle, karakterHafif, kurkAyar, dokuBoyu } from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/yalancilar-kahvesi/karakter.js?v=9";
+import { hafifKur, Toplu, Golge, ucuz, tp, uzakBosalt, izBosalt } from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/yalancilar-kahvesi/hafif.js?v=1";
+import { ESYALAR, firlat, iz, esyaResmi, kabukOrnek, kirSil, esyaHafif } from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/yalancilar-kahvesi/esya.js?v=5";
+import { Patlama } from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/yalancilar-kahvesi/etki.js?v=5";
+import { kabalas, incelik, Mekan, MASA as MASAY, SOBA } from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/yalancilar-kahvesi/mekan.js?v=5";
+import { MasaYuzu, Mobilya, masaHafif, RENK, cayBardagi, cayDalga, cayAdim } from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/yalancilar-kahvesi/masa.js?v=4";
+import { Arka } from "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/yalancilar-kahvesi/arka.js?v=5";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), YAK = x => 1 - Math.pow(1 - x, 3), IKI = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, GERI = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), bekle = ms => new Promise(r => setTimeout(r, ms)), ra = (a, b) => a + Math.random() * (b - a);
 /* AgX'e hafif kontrast ve doygunluk: gölgeler derinleşir */
 T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace("color = agxDefaultContrastApprox( color );", "color = agxDefaultContrastApprox( color );\ncolor = pow( color, vec3( 1.16 ) ); color = mix( vec3( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ) ), color, 1.04 );");
 /* kendi sandalyem biraz geride durur; başımı en çok bu kadar çevirebilirim (radyan) */
 const GERI_BEN = .07, YAN = 2.05;
-const M = "/oyunlar/yalancilar-kahvesi/m/", KE = .092, KB = .1288, MY = .7425, SA = 1.17, BS = 1.28, ACI = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // KE×KB kart, MY masa yüzü, SA koltuk uzaklığı, BS bomba ölçeği
+const M = "/yunusemredemir051-create/kampuscep/onizleme-menu-1/oyunlar/yalancilar-kahvesi/m/", KE = .092, KB = .1288, MY = .7425, SA = 1.17, BS = 1.28, ACI = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // KE×KB kart, MY masa yüzü, SA koltuk uzaklığı, BS bomba ölçeği
 /* her oyuncunun önü aynıdır (kendi uzayında, +x solu): ortada kartları, solunda bombası, onun önünde pensesi, sağında çayı */
 const BOMBA_EV = V(.300, MY, .620), PENSE_EV = V(.172, MY + .012, .735), CAY_EV = V(-.300, MY, .610);
 /* kabloların tutulup kesildiği nokta (bomba uzayı); esya.py'deki eğrinin ortası */
