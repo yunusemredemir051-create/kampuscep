@@ -8,13 +8,13 @@ def BN(*a):return sum(WN[:,i] for i,k in enumerate(BON) if any(k==x or(x[-1]=='*
 def hashn(P,f=60.):q=np.sin(P@A([127.1,311.7,74.7])*f*.013)*43758.5453;return q-np.floor(q)
 A=np.array
 R=dict(
- aslan=dict(ana='#dd8f35',acik='#f5dfb4',koyu='#a85a1c',kic='#c98672',burun='#6b332a',goz='#7a4a14',kas='#7a3410',kapak='#c97d2c',sac=('#8c3a10','#d9742a'),yele=1,gomlek='#f4efe6',yelek='#7a1626',eld='#2a2326',pan='#2b2730',kravat='#d9a93a',cins='male',kilo='averageweight'),
- kedi=dict(ana='#f3e9dc',acik='#fbf6ee',koyu='#d98d4a',kic='#e9a79c',burun='#d8707a',goz='#3fae6a',kas='#6a4a3a',kapak='#e7cbb4',sac=('#e9dccb','#fbf4ea'),gomlek='#f6d9df',yelek='#2f2a45',eld='#f2ece6',pan='#2a2636',kravat='#d6456b',cins='female',kilo='averageweight'),
+ aslan=dict(ana='#dd8f35',acik='#f5dfb4',koyu='#a85a1c',kic='#c98672',burun='#6b332a',goz='#b8741a',kas='#7a3410',kapak='#c97d2c',sac=('#94480f','#dd9238'),yele=1,gomlek='#f4efe6',yelek='#7a1626',eld='#3b3034',pan='#2b2730',kravat='#d9a93a',cins='male',kilo='averageweight'),
+ kedi=dict(ana='#f3e9dc',acik='#fbf6ee',koyu='#d98d4a',kic='#e9a79c',burun='#d8707a',goz='#3fae6a',kas='#5a3a2c',kapak='#e2b9a4',sac=('#e9dccb','#fbf4ea'),gomlek='#f6d9df',yelek='#2f2a45',eld='#f2ece6',pan='#2a2636',kravat='#d6456b',cins='female',kilo='averageweight'),
  tilki=dict(ana='#dc661f',acik='#faf1e4',koyu='#2c1c1a',kic='#3a2723',burun='#1c1416',goz='#d99a1c',kas='#5a2410',kapak='#c4561a',sac=('#b84a12','#f08a3a'),gomlek='#e9e4d6',yelek='#3f5a3a',eld='#4a2f22',pan='#3a3226',kravat='#8c2f2a',cins='male',kilo='minweight'),
- ayi=dict(ana='#6f4528',acik='#c4915f',koyu='#4a2c18',kic='#a87650',burun='#1b1210',goz='#3a2112',kas='#3a2112',kapak='#5f3a20',sac=('#54321b','#8a5a36'),gomlek='#c9d6c4',yelek='#8c5a22',eld='#3a2a20',pan='#33302b',kravat='#c23a2a',cins='male',kilo='maxweight'),
- kurt=dict(ana='#717987',acik='#dcdfe2',koyu='#3c424d',kic='#8f8388',burun='#17161a',goz='#e3b53a',kas='#2a2e36',kapak='#5c636f',sac=('#4a515d','#a9b0ba'),gomlek='#2c313c',yelek='#54382a',eld='#1d1b1e',pan='#23262d',kravat='#8a1f2a',cins='male',kilo='averageweight'),
- panda=dict(ana='#f4f2ec',acik='#ffffff',koyu='#1f1d22',kic='#3a363d',burun='#1a171b',goz='#4a2f1c',kas='#1f1d22',kapak='#26232a',sac=('#e9e6de','#ffffff'),gomlek='#dfe9f2',yelek='#2f6f73',eld='#1f1d22',pan='#2a2c36',kravat='#e08a2c',cins='male',kilo='maxweight'))
-OLC=dict(aslan=1.30,kedi=1.42,tilki=1.32,ayi=1.30,kurt=1.32,panda=1.30)
+ ayi=dict(ana='#64391f',acik='#b98455',koyu='#3a2012',kic='#a87650',burun='#1b1210',goz='#3a2112',kas='#2c170c',kapak='#4e2c17',sac=('#54321b','#8a5a36'),gomlek='#c9d6c4',yelek='#8c5a22',eld='#3a2a20',pan='#33302b',kravat='#c23a2a',cins='male',kilo='maxweight'),
+ kurt=dict(ana='#5f6672',acik='#c9ccd1',koyu='#262a33',kic='#6f6468',burun='#17161a',goz='#ffc21a',kas='#16181e',kapak='#3a3f4a',sac=('#4a515d','#a9b0ba'),gomlek='#2c313c',yelek='#54382a',eld='#1d1b1e',pan='#23262d',kravat='#8a1f2a',cins='male',kilo='averageweight'),
+ panda=dict(ana='#f4f2ec',acik='#ffffff',koyu='#1f1d22',kic='#3a363d',burun='#1a171b',goz='#38200f',kas='#cbc6bb',kapak='#26232a',sac=('#e9e6de','#ffffff'),gomlek='#dfe9f2',yelek='#2f6f73',eld='#1f1d22',pan='#2a2c36',kravat='#e08a2c',cins='male',kilo='maxweight'))
+OLC=dict(aslan=1.30,kedi=1.38,tilki=1.32,ayi=1.34,kurt=1.32,panda=1.30)
 class Canli(Kisi):
     def __init__(s,tur,coz=.0026):
         r=s.r_=R[tur];Kisi.__init__(s,tur,r['cins'],{'young':1.},'averagemuscle'[:-6],{'minweight':'min','averageweight':'average','maxweight':'max'}[r['kilo']],{},'#cccccc','#333333',kafa=1.,el=1.24,gozk=.1)
@@ -46,7 +46,7 @@ class Canli(Kisi):
         ei=np.exp(-((ax-t['yn'][0])**2+(z-.075)**2)/.0018)*sm(.0,-.05,y);alt=sm(bz+.030,bz-.004,z)
         kz=t['kls'][2];kx=t['kls'][1]
         if u=='aslan':C=kar(C,ac,np.maximum(bur*sm(.030,-.004,z-bz-t['brn'][1]*.55),sm(.05,.02,z)*sm(0,-.05,y)*.9));C=kar(C,ac,.75*np.exp(-((ax-gx)**2+(z-gz+gr*1.5)**2)/.0006)*(y<-.04));C=kar(C,ko,.45*np.exp(-(ax/.022)**2)*sm(gz,gz+.05,z)*(y<0))
-        if u=='kedi':C=kar(C,ko,sm(.006,-.006,((x-.075)/.075)**2+((z-.185)/.085)**2-1+.25*np.sin(z*60+x*40))*sm(.10,.05,y));C=kar(C,lin('#6a564c'),sm(.006,-.006,((x+.085)/.055)**2+((z-.215)/.075)**2-1+.2*np.sin(z*70)));C=kar(C,ac,bur*alt)
+        if u=='kedi':C=kar(C,ko,sm(.02,-.02,((x-.078)/.075)**2+((z-.190)/.100)**2+((y-.0)/.150)**2-1+.22*np.sin(z*60+x*40)+.26*np.sin(y*75+z*38+1.)+.12*np.sin(y*170-z*90)));C=kar(C,lin('#6a564c'),sm(.006,-.006,((x+.085)/.055)**2+((z-.215)/.075)**2-1+.2*np.sin(z*70)));C=kar(C,ac,bur*alt)
         if u=='tilki':m=np.maximum(bur*sm(.012,-.010,z-bz-.004),sm(.022,-.012,z-.088-.35*(ax-.05)-.12*(y+.05))*sm(.055,-.02,y));C=kar(C,ac,m);C=kar(C,ko,sm(kz+t['kls'][3]*.42,kz+t['kls'][3]*.62,z));C=kar(C,ac,.6*np.exp(-((ax-gx*.72)**2+(z-gz-gr*1.55)**2)/.00022)*(y<-.04))
         if u=='ayi':C=kar(C,ac,bur*sm(.030,-.004,z-bz-t['brn'][1]*.50));C=kar(C,ko,.5*sm(.16,.24,z))
         if u=='kurt':m=np.maximum(bur*sm(.016,-.012,z-bz-.012),sm(.030,-.014,z-.095-.45*(ax-.05))*sm(.05,-.02,y));C=kar(C,ko,.85*sm(gz+.01,gz+.055,z)*np.exp(-(ax/.045)**2)+.5*sm(.20,.24,z));C=kar(C,ac,m);C=kar(C,ac,.8*np.exp(-((ax-gx*.80)**2+(z-gz-gr*1.7)**2)/.00022)*(y<-.03));C=kar(C,ko,.55*np.exp(-(ax/.012)**2)*sm(-.10,-.13,y)*sm(bz+.01,bz+.03,z))

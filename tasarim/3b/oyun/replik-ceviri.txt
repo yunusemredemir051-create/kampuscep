@@ -50,6 +50,25 @@ Your bluff is a featherweight, like you.|Blofa te jî wek te sivik e.|خدعتك
 =
 =
 =
+One Sun!|Yek Roj!|شمس واحدة!
+One Moon!|Yek Heyv!|قمر واحد!
+One Star!|Yek Stêrk!|نجمة واحدة!
+Two Suns!|Du Roj!|شمسان!
+Two Moons!|Du Heyv!|قمران!
+Two Stars!|Du Stêrk!|نجمتان!
+Three Suns!|Sê Roj!|ثلاث شموس!
+Three Moons!|Sê Heyv!|ثلاثة أقمار!
+Three Stars!|Sê Stêrk!|ثلاث نجوم!
+Why, I'll have your... Never mind. Nice crowd, I won't spoil it.|Ulan ez ê te... Neyse. Civat xweş e, xera nekim.|يا هذا، والله لأ... لا بأس. الجلسة حلوة، لن أفسدها.
+Now you'll make me say... Would you like some tea?|Binêre niha devê min... Çayê vedixwî?|انظر، ستجعلني أقول... هل تشرب الشاي؟
+That maneless head of yours, I'll... I'm a king. Beneath me.|Serê te yê bê bisk ez ê... Padîşah im, li min nayê.|رأسك الأصلع هذا، سوف... أنا ملك، لا يليق بي.
+That's me! Who's the king of this table? Say it again!|Ez im ev! Padîşahê vê maseyê kî ye, carek din bêjin!|هذا أنا! من ملك هذه الطاولة؟ قولوها مرة أخرى!
+Build my statue! And make the mane windswept!|Peykerê min çêkin! Lê biska min bi ba be!|انصبوا تمثالي! واجعلوا لبدتي تتطاير في الريح!
+If lies cost money, you'd be bankrupt by now.|Ger derew bi pere bûya, tu zû de îflas dibûyî.|لو كان الكذب بالمال لأفلست منذ زمن.
+You told that lie without even blushing. Bravo.|Te ev derew got û rûyê te sor jî nebû, helal be.|قلت هذه الكذبة ولم يحمرّ وجهك، أحسنت.
+Sure, sure. And I'm the sultan's grandson.|Erê erê. Ez jî neviyê siltan im jixwe.|طبعًا طبعًا. وأنا حفيد السلطان أصلًا.
+Bless your little lies! Show them!|Qurbana derewên te! Veke wan!|يا لحلاوة كذبك! اكشفها!
+I took the throne before you picked a card.|Ez derketim ser text, te hê kart hilnebijart.|اعتليت العرش وأنت لم تختر ورقة بعد.
 @kedi
 Sun, darling. Keep warm.|Roj canê. Bila dilê te germ bibe.|شمس يا روحي. لتدفأ.
 Like moonlight, just like me.|Wek ronahiya heyvê, mîna min.|كضوء القمر، مثلي تمامًا.
@@ -101,6 +120,24 @@ Even a mouse hides better than you.|Mişk jî ji te çêtir xwe vedişêre.|حت
 =
 =
 =
+One Sun!|Yek Roj!|شمس واحدة!
+One Moon!|Yek Heyv!|قمر واحد!
+One Star!|Yek Stêrk!|نجمة واحدة!
+Two Suns!|Du Roj!|شمسان!
+Two Moons!|Du Heyv!|قمران!
+Two Stars!|Du Stêrk!|نجمتان!
+Three Suns!|Sê Roj!|ثلاث شموس!
+Three Moons!|Sê Heyv!|ثلاثة أقمار!
+Three Stars!|Sê Stêrk!|ثلاث نجوم!
+Even your mother wouldn't believe those cards, sweetie.|Diya te jî ji van kartan bawer nake delalê.|حتى أمك لن تصدّق أوراقك هذه يا حلو.
+Even Bilo the Liar would bow to you, I swear.|Bilo yê derewîn jî li hember te serê xwe ditewîne welle.|حتى بيلو الكذّاب سينحني لك احترامًا والله.
+What a look! Like a mouse that met a cat.|Ew çi nihêrîn e? Wek mişkê ku pisîk dîtiye.|ما هذه النظرة؟ كفأر رأى قطة.
+Darling, is your nose growing or is it the light?|Canê, pozê te dirêj bû an ji ronahiyê ye?|عزيزي، هل طال أنفك أم هو الضوء؟
+I can't believe it! Lying right to my face!|Ay bawer nakim! Li nav çavên min derew!|لا أصدّق! يكذب وعينه في عيني!
+Who won? Me! Who's gorgeous? Also me!|Kî bi ser ket? Ez! Kî bedew e? Ew jî ez!|من فاز؟ أنا! من الجميلة؟ أنا أيضًا!
+Line up for autographs. No pushing, sweeties.|Ji bo îmzeyê bikevin rêzê, dehf nedin delalno.|اصطفّوا للتوقيع، بلا تدافع يا أحبّائي.
+My nails grew, I trimmed them, they grew again.|Neynûkên min dirêj bûn, min birrîn, dîsa dirêj bûn.|طالت أظافري، قصصتها، وطالت ثانية.
+Bring flowers with that apology, dear.|Dema lêborînê kulîlkan jî bîne canê.|حين تعتذر أحضر وردًا يا عزيزي.
 @tilki
 Sun. Not covered up, I promise.|Roj. Min venaşart, soz.|شمس. لم أغطّها بغربال، وعد.
 Moon played. Keep half, if you like.|Min Heyv avêt. Nîvê wê ya te be.|رميت قمرًا. ولك نصفه.
@@ -152,6 +189,25 @@ Even a chicken hides it better.|Mirîşk jî çêtir vedişêre.|حتى الدج
 =
 =
 =
+One Sun!|Yek Roj!|شمس واحدة!
+One Moon!|Yek Heyv!|قمر واحد!
+One Star!|Yek Stêrk!|نجمة واحدة!
+Two Suns!|Du Roj!|شمسان!
+Two Moons!|Du Heyv!|قمران!
+Two Stars!|Du Stêrk!|نجمتان!
+Three Suns!|Sê Roj!|ثلاث شموس!
+Three Moons!|Sê Heyv!|ثلاثة أقمار!
+Three Stars!|Sê Stêrk!|ثلاث نجوم!
+Listen, you little... The customer is always right. I'll hush.|Li min binêre, tu heye ya... Miştêrî her mafdar e. Min bêdeng kir.|اسمع، أنت يا... الزبون دائمًا على حق. سكتّ.
+I had a word on the tip of my tongue... Swallowed it. Bitter.|Gotinek li ser serê zimanê min e... Min daqurtand. Tal bû.|على طرف لساني كلمة... ابتلعتها. كانت مرّة.
+Why you, I'll give you a... discount, that's what.|Tu yê malneketî, ez ê bidim te... erzaniyekê tenê.|يا لك من... سأعطيك... خصمًا فقط.
+I wrote the book on cunning. You got the photocopy!|Pirtûka fêlbaziyê min nivîsand, we fotokopiya wê stand!|أنا ألّفت كتاب الدهاء، وأنتم أخذتم النسخة!
+No applause needed, I take cash!|Çepik ne hewce ne, ez nexd distînim!|لا داعي للتصفيق، أقبل النقد!
+Did you buy that bluff second-hand, my friend?|Te ev blof ji destê duyem kirî heval?|هل اشتريت هذه الخدعة مستعملة يا صديقي؟
+Your lies don't have short legs. They've got none.|Lingê derewa te ne kurt e, qet tune ye.|كذبتك ليست قصيرة الساق، بل بلا ساق.
+Go on, your lies are getting sweeter.|Bêje bêje, derewên te her ku diçe şîrîn dibin.|احكِ احكِ، كذبك يزداد حلاوة.
+Liar! I'm the one who sold you that trick!|Derewîn! Ev mal min firotibû te!|كذّاب! أنا من باعك هذه البضاعة!
+At this pace I'll grow a second tail.|Bi vê lezê dê dûvê duyem ji min derkeve.|بهذه السرعة سينبت لي ذيل ثانٍ.
 @ayi
 Sun. Yellow like honey.|Roj. Zer wek hingiv.|شمس. صفراء كالعسل.
 That's a Moon. Round, like a cookie.|Ev Heyv e. Gilover, wek kurabiyê.|هذا قمر. مدوّر كالكعك.
@@ -203,6 +259,25 @@ Don't be cross, I'll pinch your cheek.|Neheyire, ez ê rûyê te biguvêşim.|ل
 =
 =
 =
+One Sun!|Yek Roj!|شمس واحدة!
+One Moon!|Yek Heyv!|قمر واحد!
+One Star!|Yek Stêrk!|نجمة واحدة!
+Two Suns!|Du Roj!|شمسان!
+Two Moons!|Du Heyv!|قمران!
+Two Stars!|Du Stêrk!|نجمتان!
+Three Suns!|Sê Roj!|ثلاث شموس!
+Three Moons!|Sê Heyv!|ثلاثة أقمار!
+Three Stars!|Sê Stêrk!|ثلاث نجوم!
+Why, I'll have you... Honey. Think of honey. Calm.|Ulan ez te heye ya... Hingiv. Li hingiv bifikire. Aram.|والله أنا سوف... عسل. فكّر في العسل. اهدأ.
+I'll get up and take your... Too lazy. Sit.|Niha ez rabim, ez ê wê te... Min teral kir. Rûne.|سأقوم الآن وسوف... كسلت. اجلس.
+Don't make me curse. If I start... I can't clean it up.|Devê min xera neke, ger xera bibe... paşê nayê civandin.|لا تجعلني أشتم، إن بدأت... لن أستطيع التنظيف بعدها.
+Who said bears can't play? Come and see!|Kê got hirç lîstikê nizanin? Bila bê û bibîne!|من قال إن الدببة لا تلعب؟ فليأتِ ويرَ!
+This belly didn't grow for nothing! It's full of brains!|Ev zik ne belasebeb mezin bû! Tijî aqil e!|هذا الكرش لم يكبر عبثًا! إنه مليء بالذكاء!
+Your lie was so big it ruined my hibernation.|Te derewek wisa got ku xewa min a zivistanê revî.|كذبت كذبة طيّرت سباتي الشتوي.
+Don't lie, kid. You get it all over yourself.|Tu derewan neke zaroyê min, li dest û rûyê te dikeve.|لا تكذب يا بني، يلطّخ يديك ووجهك.
+I'm slow, not stupid. How many cards was that?|Ez hêdî me lê ne ehmeq im. Te çend kart avêt?|أنا بطيء لا ساذج. كم ورقة رميت؟
+Liar! This table's getting too small for me!|Derewîn! Ev mase êdî li min teng dibe!|كذّاب! هذه الطاولة ضاقت بي!
+I spent a whole winter while you were choosing.|Heta te hilbijart min zivistanek derbas kir.|قضيت شتاءً كاملًا وأنت تختار.
 @kurt
 Sun. Don't like it, played it anyway.|Roj. Jê hez nakim lê min avêt.|شمس. لا أحبها، لكن رميتها.
 Moon! Makes me want to howl!|Heyv! Zûrîna min hat!|قمر! أريد أن أعوي!
@@ -254,6 +329,25 @@ Your eyes say a lot.|Çavên te pir tiştan dibêjin.|عيناك تقولان ا
 =
 =
 =
+One Sun!|Yek Roj!|شمس واحدة!
+One Moon!|Yek Heyv!|قمر واحد!
+One Star!|Yek Stêrk!|نجمة واحدة!
+Two Suns!|Du Roj!|شمسان!
+Two Moons!|Du Heyv!|قمران!
+Two Stars!|Du Stêrk!|نجمتان!
+Three Suns!|Sê Roj!|ثلاث شموس!
+Three Moons!|Sê Heyv!|ثلاثة أقمار!
+Three Stars!|Sê Stêrk!|ثلاث نجوم!
+I'll take you and... A wolf stays silent. But never forgets.|Ez te heta... Gur bêdeng dimîne. Lê ji bîr nake.|سوف أ... الذئب يصمت. لكنه لا ينسى.
+I could say a word that'd... make the full moon blush. Moving on.|Ez gotinekê bêjim ku... heyva tijî jî sor bibe. Derbas bin.|لو قلت كلمة... لاحمرّ البدر نفسه. لنتجاوز.
+Man, I swear... Out of respect for the owner.|Ulan heye ya... Hrrr. Ji bo rêza xwediyê cihê.|والله لو... هررر. احترامًا لصاحب المكان فقط.
+Awooo! Hear that? That's the champion's voice!|Auuuu! We bihîst? Ev dengê şampiyon e!|عووو! سمعتم؟ هذا صوت البطل!
+Bow. No, no, a bit lower.|Serê xwe daxin. Na na, hinekî din.|انحنوا. لا لا، أكثر قليلًا.
+With that bluff the pack wouldn't hire you to make tea.|Bi vê blofê te wek çayvan jî nagirin nav kerî.|بهذه الخدعة لن يقبلوك في القطيع حتى لتقديم الشاي.
+Your lie is limping. Shall we get it a cane?|Derewa te dikule. Em gopalekî bidinê?|كذبتك تعرج. هل نعطيها عكّازًا؟
+Your eyes went left. Left is where lies live.|Çavê te çû çepê. Çep aliyê derewê ye.|انزلقت عينك يسارًا. واليسار جهة الكذب.
+Liar! I used to tell that story to lambs!|Derewîn! Min ev çîrok ji berxan re digot!|كذّاب! كنت أحكي هذه الحكاية للخراف!
+Full moon, crescent moon, and you're on the same card.|Heyv tijî bû, bû hîv, tu hê li ser heman kartê yî.|صار بدرًا ثم هلالًا وأنت عند الورقة نفسها.
 @panda
 Sun! Warm and lovely!|Roj! Germ û xweş!|شمس! دافئة ولطيفة!
 Played a Moon. Now I'm sleepy.|Min Heyv avêt. Xewa min hat.|رميت قمرًا. نعست.
@@ -305,3 +399,22 @@ You play badly but you're sweet.|Tu xirab dilîzî lê şîrîn î.|لعبك س�
 =
 =
 =
+One Sun!|Yek Roj!|شمس واحدة!
+One Moon!|Yek Heyv!|قمر واحد!
+One Star!|Yek Stêrk!|نجمة واحدة!
+Two Suns!|Du Roj!|شمسان!
+Two Moons!|Du Heyv!|قمران!
+Two Stars!|Du Stêrk!|نجمتان!
+Three Suns!|Sê Roj!|ثلاث شموس!
+Three Moons!|Sê Heyv!|ثلاثة أقمار!
+Three Stars!|Sê Stêrk!|ثلاث نجوم!
+You, you big... Mum would be cross, I won't say it!|Te heye ya te... Dayika min hêrs dibe, nabêjim!|أنت، أنت يا... أمي ستغضب، لن أقولها!
+I'll tell you something that'll... I'll say good evening!|Ez ê tiştekî wisa bêjim te ku... Êvar baş, ez dibêjim!|سأقول لك شيئًا... سأقول مساء الخير!
+Curse your bam... You can't curse bamboo. It's a sin.|Ez bambuya te... Ji bambuyê re xeber nayên dayîn. Guneh e.|أنا في خيزرانك... الخيزران لا يُشتم. حرام.
+I'm the champion! Chubby, cute and undefeated!|Şampiyon ez im! Qelew, şîrîn û bêhemta!|أنا البطل! سمين ولطيف ولا يُهزم!
+Carry me on your shoulders! If you can lift me!|Min hildin ser milan! Ger hûn karibin!|احملوني على الأكتاف! إن استطعتم!
+Your lie was so sweet I almost ate it.|Derewa te ewqas şîrîn bû ku min hindik mabû bixwara.|كذبتك حلوة لدرجة أني كدت آكلها.
+Your ear turned red. They say lies leak from the ears.|Guhê te sor bû. Dibêjin derew ji guh derdikeve.|احمرّت أذنك. يقولون إن الكذب يخرج من الأذن.
+I counted on my fingers, no luck. Tried my toes too!|Min bi tiliyan jimart, negirt. Bi lingan jî jimart!|عددت بأصابعي ولم يطابق. عددت بقدمي أيضًا!
+Liar! Even my belly didn't believe that!|Derewîn! Zikê min jî ji vê bawer nekir!|كذّاب! حتى بطني لم يصدّق هذا!
+I ate one bamboo, two bamboos, now the forest's gone.|Min bambuyek xwar, du bambu xwar, daristan qediya.|أكلت خيزرانة، ثم ثانية، وانتهت الغابة.

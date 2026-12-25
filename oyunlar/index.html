@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <script>(function(){var u=false;try{u=/[?&]kaynak=uygulama/.test(location.search)||!!window.Capacitor;if(u)sessionStorage.setItem("kc-uyg","1");else u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}document.documentElement.classList.add(u?"uyg":"web")})()</script>
 <title>Oyunlar – KampüsCepte</title>
-<meta name="description" content="Yalancılar Kahvesi, Kampüs Koşusu, 2048, Yılan, Hafıza Kartları, Kelime Avı, Refleks Testi, Bilgi Yarışması ve Sudoku. İnternetsiz de çalışır, reklam yok.">
+<meta name="description" content="Yalancılar Kahvesi, 2048, Yılan, Hafıza Kartları, Kelime Avı, Refleks Testi, Bilgi Yarışması ve Sudoku. İnternetsiz de çalışır, reklam yok.">
 <link rel="canonical" href="https://kampuscepte.com.tr/oyunlar/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/kc.css?v=8">
 <link rel="stylesheet" href="/arayuz.css?v=8">
 <link rel="stylesheet" href="/sayfa.css?v=2">
-<link rel="stylesheet" href="/oyunlar/oyunlar.css?v=10">
+<link rel="stylesheet" href="/oyunlar/oyunlar.css?v=12">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/ikonlar/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta property="og:title" content="Oyunlar – KampüsCepte">
-<meta property="og:description" content="2048, Yılan, Hafıza Kartları, Kelime Avı, Refleks Testi ve Bilgi Yarışması. İnternetsiz de çalışır, reklam yok.">
+<meta property="og:description" content="Yalancılar Kahvesi, 2048, Yılan, Hafıza Kartları, Kelime Avı, Refleks Testi, Bilgi Yarışması ve Sudoku. Reklam yok.">
 <meta property="og:image" content="https://kampuscepte.com.tr/gorseller/paylasim.jpg">
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}</style>
 <script src="/tema.js?v=33"></script>
@@ -29,8 +29,7 @@
 <header class="sy-ust og-ust"><a href="/" id="sy-geri" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Oyunlar</h1></header>
 <p class="og-ozet">Ders arasında birkaç dakikalık mola. İnternetin yokken de oynanır, reklam yok.</p>
 <div class="og-l">
-<a class="og-k og-3" href="/oyunlar/yalancilar-kahvesi/" data-o="yalancilar-kahvesi" data-sabit="1"><img src="/oyunlar/yalancilar-kahvesi/m/kapak.webp" alt="" width="1040" height="560"><b>Yalancılar Kahvesi</b><p>Hayvanların masasında blöf yap, yakalanırsan bombadan kablo kes.</p><span class="og-a"><span class="og-r">4 kişilik</span><span class="og-o">Oyna</span></span></a>
-<a class="og-k og-3" href="/oyunlar/kampus-kosusu/" data-o="kampus-kosusu"><img src="/oyunlar/kampus-kosusu/m/kapak.webp" alt="" width="1040" height="560"><b>Kampüs Koşusu</b><p>Zıpla, kay, servisin üstüne çık. Üç şeritte bitmeyen koşu.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
+<a class="og-k og-3" href="/oyunlar/yalancilar-kahvesi/" data-o="yalancilar-kahvesi" data-sabit="1"><img src="/oyunlar/yalancilar-kahvesi/m/kapak.webp?v=4" alt="" width="1040" height="560"><b>Yalancılar Kahvesi</b><p>Hayvanların masasında blöf yap, yakalanırsan bombadan kablo kes.</p><span class="og-a"><span class="og-r">4 kişilik</span><span class="og-o">Oyna</span></span></a>
 <a class="og-k" href="/oyunlar/2048/" data-o="2048"><span data-kapak></span><b>2048</b><p>Sayıları birleştir, 2048’e ulaş.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
 <a class="og-k" href="/oyunlar/yilan/" data-o="yilan"><span data-kapak></span><b>Yılan</b><p>Kampüs yemeklerini topla, büyü.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
 <a class="og-k" href="/oyunlar/hafiza/" data-o="hafiza"><span data-kapak></span><b>Hafıza Kartları</b><p>Aynı yemekleri eşleştir.</p><span class="og-a"><span class="og-r"></span><span class="og-o">Oyna</span></span></a>
@@ -46,7 +45,7 @@
 <script src="/bildirim.js?v=4"></script>
 <script src="/oyunlar/kurallar.js?v=5"></script>
 <script src="/oyunlar/ortak.js?v=10"></script>
-<script src="/oyunlar/tablo.js?v=5"></script>
+<script src="/oyunlar/tablo.js?v=9"></script>
 <script>
 /* Rekorlar ve oyun geçmişi; oyundan geri dönünce de yenilenir */
 (function(){
@@ -74,6 +73,6 @@
 </script>
 <script>document.getElementById("sy-geri").onclick=function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&!/\/oyunlar\/./.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}}</script>
 <script defer src="/geri.js?v=2"></script>
-<script defer src="/dil.js?v=17"></script>
+<script defer src="/dil.js?v=20"></script>
 </body>
 </html>

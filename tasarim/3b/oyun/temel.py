@@ -1,6 +1,6 @@
 # MakeHuman (CC0) temel ağından stilize karakter üretir: hedefler, iskelet, deri, kıyafet, saç
 import json,gzip,os,math,numpy as np
-D='/home/claude/gecici/model/mpfb/mpfb2-master/src/mpfb/data/'
+D=os.environ.get('MPFB','/home/claude/gecici/model/mpfb/mpfb2-master')+'/src/mpfb/data/'
 def _obj():
     v=[];G={};g=None
     for l in open(D+'3dobjs/base.obj'):
