@@ -1,6 +1,6 @@
 /* KampüsCepte — Ders notları sayfası (index.html #notlar).
    Tek süzgeç: arama, sınıf ve dönem. Bölüm süzgeci yoktur; seçilen sınıfın derslerinin altında ortak ve seçmeli dersler her zaman görünür.
-   YBS dersleri veri.js içindeki ybsDersleri'nden gelir. Ortak ve seçmeli dersler aşağıdaki iki listededir.
+   YBS dersleri veri.js içindeki ybsDersleri'nden gelir. Ortak, seçmeli ve diğer bölüm dersleri aşağıdaki listelerdedir.
    Ünite adları aramada dersler.html'den okunur; ayrı bir dizin tutulmaz. */
 (function () {
   "use strict";
@@ -13,6 +13,8 @@
     ["inkilap-tarihi-1", "Atatürk İlkeleri ve İnkılap Tarihi I", "14 bölüm · vize ve final provaları"], ["inkilap-tarihi-2", "Atatürk İlkeleri ve İnkılap Tarihi II", "4 çıkmış sınav"]
   ].map(function (x) { return { ad: x[1], alt: x[2], link: "ders.html?d=ortak/" + x[0] }; });
   var SECMELI = [["cevre-sorunlari", "Çevre Sorunları", "5 ünite · vize provası"], ["tarih-felsefesi", "Tarih Felsefesi", "1 çıkmış sınav"]].map(function (x) { return { ad: x[1], alt: x[2], link: "ders.html?d=secmeli/" + x[0] }; });
+  /* YBS dışındaki bölümlerin dersleri. "ara" alanı yalnızca aramada kullanılır, ekranda gösterilmez (hoca adı, eski ders adları) */
+  var IIBF = [["genel-muhasebe", "Genel Muhasebe", "11 ünite · 4 çıkmış sınav", "Doç. Dr. Gamze Ayça Kaya Muhasebe I II"]].map(function (x) { return { ad: x[1], alt: x[2], ara: x[3], link: "ders.html?d=iibf/" + x[0] }; });
   var e = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   /* Aramada büyük/küçük harf ve Türkçe karakter farkı gözetilmez: "istatıstık", "Istatistik" ve "istatistik" aynı sonucu verir */
   var sade = function (s) { return String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
@@ -37,16 +39,16 @@
     var l = (ybsDersleri[sinif] || []).filter(function (d) { return String(d.donem || 1) === donem && !ortakMi(d); });
     l = l.filter(function (d) { return d.link; }).concat(l.filter(function (d) { return !d.link; }));
     var sinifH = l.length ? grup(sinif + ". sınıf dersleri", "Yönetim Bilişim Sistemleri", l) : '<div class="kb"><h3>' + sinif + '. sınıf dersleri</h3><p>Bu dönemin dersleri yakında eklenecek.</p></div>';
-    var ortakH = '<div id="nt-ortak">' + grup("Ortak dersler", "Bütün bölümler", ORTAK) + '</div><div id="nt-secmeli">' + grup("Seçmeli dersler", "Bütün bölümler", SECMELI) + "</div>";
+    var ortakH = '<div id="nt-ortak">' + grup("Ortak dersler", "Bütün bölümler", ORTAK) + '</div><div id="nt-secmeli">' + grup("Seçmeli dersler", "Bütün bölümler", SECMELI) + '</div><div id="nt-iibf">' + grup("İktisadi ve İdari Bilimler Fakültesi", "", IIBF) + "</div>";
     /* Bölümü YBS olmayan öğrenciye önce kendi işine yarayan ortak dersler gösterilir */
     var once = prof.bolum !== "ybs" && localStorage.getItem("kc-birim");
     return (once ? ortakH + sinifH : sinifH + ortakH) + '<a class="kd ikincil" href="dersler.html">Bütün konu özetleri</a>';
   }
   function sonuc(q) {
     var k = sade(q).split(/\s+/).filter(Boolean), uyar = function (m) { m = sade(m); return k.every(function (x) { return m.indexOf(x) >= 0; }); }, d = [], gor = {};
-    ORTAK.forEach(function (x) { d.push([x, "Ortak ders"]); }); SECMELI.forEach(function (x) { d.push([x, "Seçmeli ders"]); });
+    ORTAK.forEach(function (x) { d.push([x, "Ortak ders"]); }); SECMELI.forEach(function (x) { d.push([x, "Seçmeli ders"]); }); IIBF.forEach(function (x) { d.push([x, "İktisadi ve İdari Bilimler Fakültesi"]); });
     [1, 2, 3, 4].forEach(function (s) { (ybsDersleri[s] || []).forEach(function (x) { d.push([x, "YBS · " + s + ". sınıf"]); }); });
-    d = d.filter(function (x) { if (!uyar(x[0].ad + " " + (x[0].kod || "") + " " + (x[0].hoca || "")) || (x[0].link && gor[x[0].link])) return false; if (x[0].link) gor[x[0].link] = 1; return true; });
+    d = d.filter(function (x) { if (!uyar(x[0].ad + " " + (x[0].kod || "") + " " + (x[0].hoca || "") + " " + (x[0].ara || "")) || (x[0].link && gor[x[0].link])) return false; if (x[0].link) gor[x[0].link] = 1; return true; });
     var u = (unite || []).filter(function (x) { return uyar(x.ad); }).slice(0, 25);
     var h = (d.length ? '<h2 class="kg">Dersler</h2><div class="kl">' + d.map(function (x) { return satir(x[0], x[1]); }).join("") + "</div>" : "") +
       (u.length ? '<h2 class="kg">Konular</h2><div class="kl">' + u.map(function (x) { return satir(x, x.ders); }).join("") + "</div>" : "");
