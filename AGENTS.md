@@ -43,6 +43,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `koc.html`, `koc/` | Sınav Koçum |
 | `magaza.html`, `sponsorlar.js`, `sponsor/`, `reklam/` | Sponsor mağazaları ve sponsorluk tanıtım sayfaları |
 | `yol-arkadasi/` | Taksi paylaşımı (Firebase girişli) |
+| `viral/` | VİRAL: sınıfta telefonla oynanan canlı oyun (sitede bağlantısı yok, sitemap'te yok). `index.html` oyuncunun telefonu, `ekran/` tahtadaki ekran, `sunucu/` yöneten kişinin telefonu; `oyun.js` kurallar ve puanlama. Kendi `viral.css`'ini kullanır |
 | `ahmet-kabakli/`, `firat/`, `harput/` … | Yurtlara özel kısa menü sayfaları (WhatsApp grupları için) |
 | `notlar/**/unite-N.html` | Ünite özet sayfaları (SEO / AdSense) |
 | `yorum.js` | Yorumlar, menü puanları ve beğeniler (Firestore) |
@@ -85,6 +86,9 @@ Arayüz işinde aşağıdakiler **değiştirilmez**. Gerekirse PR'da gerekçesiy
 - **Görsellerde yalnızca iki şey kesin dokunulmazdır (site sahibinin kararı, 11 Aralık 2026):**
   1. **Logo:** KampüsCepte logosu ve uygulama ikonu (`ikonlar/`, `favicon.svg`, `_uygulama/assets/` içindeki logo/ikon dosyaları,
      sitedeki logo görselleri). Değiştirilmez, yeniden çizilmez, rengi/biçimi değiştirilmez.
+     24 Aralık 2026'da site sahibinin isteğiyle logo 3 boyutlu sürüme geçti; bundan sonra dokunulmaz olan bu sürümdür.
+     Boyutlar elle değil `python3 tasarim/logo/uret.py` ile üretilir. Android uyarlanır ikonunun arka planına `inset`
+     verilmez (`npx capacitor-assets generate` bunu geri ekler, çalıştırılmaz): daire kesiminde siyah/beyaz kenar çıkar.
   2. **Yemek görselleri** (aşağıdaki madde).
   Bunların dışındaki görseller — arayüz ikonları, avatarlar, illüstrasyonlar, afişler, özel gün görselleri, arka planlar —
   tasarımın gerektirdiği ölçüde yenilenebilir ya da değiştirilebilir. Kurallar: yeni ikonlar tek tutarlı bir set olarak elle
