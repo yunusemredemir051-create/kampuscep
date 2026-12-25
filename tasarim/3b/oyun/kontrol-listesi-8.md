@@ -27,7 +27,7 @@
 | C2 | Yeni sesler | ⚠️ | 92 söz. **Eşit dağılmadı:** Bambu 6, ötekiler 17-18. Kredi bitti |
 | C3 | Ortam sesi kısıldı, beş ayrı ses ayarı | ✅ | Dengenin kulakla dinlenmesi gerekiyor |
 | C3 | Müşterilerin "Boş yapma!" tartışmaları | ❌ | Seslendirilemedi, kredi yetmedi |
-| C4 | Mikrofon | ⚠️ | İki tarayıcı arasında çalıştı. Telefonda denenmesi gerekiyor. **Android uygulamasında izin eklenmeden çalışmaz** |
+| C4 | Mikrofon | ⚠️ | İki tarayıcı arasında doğrudan ve yalnızca aracı üzerinden çalıştı. Telefonda denenmesi gerekiyor. Android izni eklendi; uygulamanın yeni sürümü yayınlanınca çalışır. Aracı, Cloudflare gizli değişkenleri girilince açılır |
 | C5 | Eşyalar 5 altın, beş yeni eşya, tepkiler | ✅ | |
 | C6 | Haftalık 100 altın | ✅ | Pazartesi 00.00 Türkiye saati, sunucu verir |
 | C7 | Hareket denetimi | ✅ | Altı karakter, bütün hareketler; garson ve müşteriler |

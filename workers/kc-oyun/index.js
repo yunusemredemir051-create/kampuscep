@@ -32,6 +32,7 @@ const OYUNLAR = { ...globalThis.KC_KURAL.oyunlar, "yalancilar-kahvesi": { dogrul
 const BILET_GUN = 30, ILK = 10;
 const BASLANGIC = 100, HEDIYE = 100, KAR = ["aslan", "kedi", "tilki", "ayi", "kurt", "panda"], KAHVE = "yalancilar-kahvesi";
 const ODUL = [20, 25, 30, 40, 45, 50, 60], HAFTALIK = 100, trGun = (z = Date.now()) => Math.floor((z + 3 * 36e5) / 864e5), trHafta = g => Math.floor((g + 3) / 7);        // Türkiye bütün yıl UTC+3
+const AKTAR_AY = 7000, AKTAR_GUN = 10;
 const FOTO_BOY = 256, FOTO_EN = 90e3;
 const red = (kod, durum = 400) => Object.assign(new Error(kod), { durum });
 
@@ -92,6 +93,7 @@ export class Tablo extends DurableObject {
       CREATE TABLE IF NOT EXISTS mskor (uid TEXT PRIMARY KEY, puan INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS altinMac (mac TEXT NOT NULL, uid TEXT NOT NULL, gun INTEGER NOT NULL, PRIMARY KEY (mac, uid));
       CREATE TABLE IF NOT EXISTS sikayet (id INTEGER PRIMARY KEY AUTOINCREMENT, zaman INTEGER NOT NULL, eden TEXT NOT NULL, kim TEXT NOT NULL, neden TEXT NOT NULL, veri TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS aktar (ay TEXT NOT NULL, uid TEXT NOT NULL, gun INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (ay, uid, gun));
       CREATE TABLE IF NOT EXISTS haftalik (uid TEXT PRIMARY KEY, hafta INTEGER NOT NULL, toplam INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS gunluk (uid TEXT PRIMARY KEY, gun INTEGER NOT NULL, seri INTEGER NOT NULL, toplam INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS foto (uid TEXT PRIMARY KEY, id TEXT NOT NULL UNIQUE, veri BLOB NOT NULL, zaman INTEGER NOT NULL);
@@ -233,6 +235,11 @@ export class Tablo extends DurableObject {
     return { l: this.sql.exec("SELECT id, zaman, neden, veri FROM sikayet ORDER BY id DESC LIMIT 100").toArray().map(x => ({ id: x.id, zaman: x.zaman, neden: x.neden, ...JSON.parse(x.veri) })) };
   }
   /* ---- oyun hata kaydı ---- Ad, hesap, cihaz anahtarı, internet adresi, masa kodu tutulmaz. Aynı hata tek satırda sayılır; en çok 300 satır, 30 gün. */
+  /* ses aracısı için ay ve kişi sınırı. Bir anahtar bir saat geçerlidir; üç kişiye giden ses o sürede yaklaşık 65 MB, iki taraf da aracıdaysa 130 MB tutar (hesap). Ayda 7 bin anahtar olağan kullanımda ücretsiz 1000 GB'ın altında kalır. Sınır dolunca ay sonuna kadar yalnızca doğrudan bağlantı denenir */
+  aktarHak(uid) {
+    const g = trGun(), ay = new Date(Date.now()).toISOString().slice(0, 7); this.sql.exec("DELETE FROM aktar WHERE ay<>?", ay); const t = this.tek("SELECT COALESCE(SUM(n),0) t FROM aktar").t, k = this.tek("SELECT n FROM aktar WHERE ay=? AND uid=? AND gun=?", ay, uid, g);
+    if (t >= AKTAR_AY || k && k.n >= AKTAR_GUN) return false; this.sql.exec("INSERT INTO aktar (ay, uid, gun, n) VALUES (?,?,?,1) ON CONFLICT(ay, uid, gun) DO UPDATE SET n=n+1", ay, uid, g); return true;
+  }
   hataYaz(h) {
     const z = Date.now(), t = (x, n) => String(x == null ? "" : x).replace(/[\p{Cc}\p{Cf}]+/gu, " ").replace(/[\w.+-]+@[\w.-]+/g, "(e-posta)").replace(/[?#][^\s)]*/g, "").replace(/\/masa\/\w+/g, "/masa").replace(/[A-Za-z0-9_-]{28,}/g, "(gizli)").slice(0, n), yer = t(h.yer, 40), m = t(h.m, 200), iz = t(h.iz, 160), surum = t(h.surum, 12), cihaz = ["android", "iphone", "bilgisayar", "sunucu"].includes(h.cihaz) ? h.cihaz : "diger"; if (!m) return { tamam: true };
     this.sql.exec("INSERT INTO hata (iz, yer, m, surum, cihaz, ilk, son, n) VALUES (?,?,?,?,?,?,?,1) ON CONFLICT(iz) DO UPDATE SET son = excluded.son, n = n + 1", [yer, m, iz, surum, cihaz].join("|"), yer, m + (iz ? " · " + iz : ""), surum, cihaz, z, z);
@@ -250,9 +257,16 @@ export class Tablo extends DurableObject {
 
 const tabloN = env => env.TABLO.get(env.TABLO.idFromName("tablo"));
 export { Salon };
+/* Cloudflare ses aracısı (TURN). Anahtarlar yalnızca Cloudflare gizli değişkenlerinde durur: TURN_ID, TURN_ANAHTAR. İkisi yoksa özellik kapalıdır, sesli konuşma doğrudan bağlantıyla çalışır */
+async function aktarici(env, uid) {
+  if (!env.TURN_ID || !env.TURN_ANAHTAR || !uid || !(await tabloN(env).aktarHak(uid))) return null;
+  const r = await fetch((env.TURN_ADRES || "https://rtc.live.cloudflare.com") + "/v1/turn/keys/" + encodeURIComponent(env.TURN_ID) + "/credentials/generate-ice-servers", { method: "POST", headers: { Authorization: "Bearer " + env.TURN_ANAHTAR, "Content-Type": "application/json" }, body: JSON.stringify({ ttl: 3600 }), signal: AbortSignal.timeout(3000) });
+  if (!r.ok) throw new Error("aktarici " + r.status); const l = (await r.json()).iceServers;
+  return [].concat(l || []).map(s => ({ urls: [].concat(s.urls).filter(u => typeof u === "string" && /^(stun|turns?):/.test(u) && !/:53(\?|$)/.test(u)), ...(s.username ? { username: s.username, credential: s.credential } : {}) })).filter(s => s.urls.length);
+}
 export class Masa extends MasaTemel {
   constructor(ctx, env) {
-    super(ctx, { ...env, kimdir: async (j, c) => { const [k, m] = await Promise.all([jetonCoz(j, env), cihazCoz(c)]); return k || m ? tabloN(env).masaKisi(k, m) : null; }, puanYaz: (uid, puan, rakip) => tabloN(env).macPuan(uid, puan, rakip), altinVer: (...a) => tabloN(env).altinVer(...a), altinHarca: (uid, f) => tabloN(env).altinHarca(uid, f), altinBak: uid => tabloN(env).altinBak(uid), sikayetYaz: s => tabloN(env).sikayetYaz(s), hataYaz: h => tabloN(env).hataYaz(h) });
+    super(ctx, { ...env, kimdir: async (j, c) => { const [k, m] = await Promise.all([jetonCoz(j, env), cihazCoz(c)]); return k || m ? tabloN(env).masaKisi(k, m) : null; }, puanYaz: (uid, puan, rakip) => tabloN(env).macPuan(uid, puan, rakip), altinVer: (...a) => tabloN(env).altinVer(...a), altinHarca: (uid, f) => tabloN(env).altinHarca(uid, f), altinBak: uid => tabloN(env).altinBak(uid), sikayetYaz: s => tabloN(env).sikayetYaz(s), hataYaz: h => tabloN(env).hataYaz(h), aktarici: uid => aktarici(env, uid) });
   }
 }
 
