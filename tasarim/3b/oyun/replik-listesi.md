@@ -409,6 +409,14 @@ Her cevap tek bir lafa bağlıdır; oyun cevabı rastgele seçmez.
 180. **Rıfkı:** Sen de tilkiymişsin, helal.  
    **Bambu:** Yaşasın! Panda haklı, panda haklı!
 
+## Boran'ın patladıktan sonraki son sözü (üçünden biri; bitene kadar kimse konuşmaz)
+
+- **Boran:** Yanınıza... kar kalır sanıyorsunuz... ama kış... kurdu geçirir... yok... kurt... ku-kurt kışı atlatır... ama o... soğuk algınlığını... anlatır... Kışın yediği karı... ayazın yurdunu... neydi o... Herkes... yerini bilsin... benimki... neresiydi... · Kurt... kışı... geçirir... ama yediği... ayvayı... yok... ayranı... unutmaz... Ku-kurt... ayazda... ayran içmez... üşür... Bunu... bir yere... yazın... ben... yazmayı... neyse... montumu... kim aldı... · Kış... kurdu... yer... hayır... kurt... kışı yer... a-ama... ayaz... Ayaz... bizim Ayaz mıydı... o beni... unuttu... ben onu... u-unutmadım... Hepiniz... bunun hesabını... kaç liraydı... Çok... ciddiyim... niye... gülüyorsunuz...
+
+## Boran'ın son sözünden hemen sonra, bazen
+
+- **Rıfkı:** Ne dedi bu şimdi?
+
 ## Son söz (patladıktan sonra, kısık sesle; bir kez)
 
 - **Paşa:** Çayım... soğumasın... · Yelemi... sola tarayın...
@@ -735,4 +743,4 @@ Her cevap tek bir lafa bağlıdır; oyun cevabı rastgele seçmez.
 - **İşletmeci:** Üçüncü masaya iki tavşan kanı! · Evladım, şu boşları topla! · Çaylar müesseseden, yalanlar sizden! · Hesabı yazdım, kaçmak yok! · Tavlada hile yok ha, görüyorum! · Sobaya bir odun atıver, üşümesinler!
 - **Garson:** Geliyor usta, geliyor! · Afiyet olsun abim! · Tazeleyeyim mi abla?
 
-Toplam 738 söz, 180 karşılıklı diyalog.
+Toplam 742 söz, 180 karşılıklı diyalog.

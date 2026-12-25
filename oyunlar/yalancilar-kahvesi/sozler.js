@@ -140,7 +140,8 @@ export const SOZLER = {
     veda: ["Çayımın parasını ödemedim, hakkınızı helal edin.", "Son fiyat ne? Canıma pazarlık yapalım!", "Veresiye defterini yakın. Beni iyi anın."],
     yanit: ["Toptan atınca kargo bedava.", "İnanmaz tabii, beni o yetiştirdi.", "Kaç tane görmek istersin abi?", "Yanımda soba var, vicdan değil.", "Anten onlar, maçı çekiyor.", "Battım zaten. Bu üçüncü iflasım.", "Kaça? İki tane alırım.", "Yarın için randevu mu alayım?", "Sevinme. Sıradaki müşteri sensin.", "Şahidi az önce yedin dostum.", "Mevsim kış. Buz versem olur mu?", "Kartvizitine yazdırayım mı bunu?", "Benden olsun. Sağ kalana ısmarlarım.", "Saç bakımı o. Faturası sonra gelir.", "Şimdi renkli baskı oldun, daha pahalı."],
     soru: ["Bu yalanı evde mi çalıştın?", "Nasıl kurtuldun? Sırrını sat bana."],
-    sonsoz: ["Hesabı... size bırakıyorum...", "Ben... taksitle... ölürüm..."]
+    sonsoz: ["Hesabı... size bırakıyorum...", "Ben... taksitle... ölürüm..."],
+    nedi: ["Ne dedi bu şimdi?"]
   },
   ayi: {
     gunes: ["Güneş. Bal gibi sarı."],
@@ -235,7 +236,8 @@ export const SOZLER = {
     veda: ["Yalnız geldim, yalnız gidiyorum.", "Beni dolunayda anın. Ulumadan.", "Hiçbirinizi affetmiyorum. Bilin."],
     yanit: ["Evet. İade yok, şikâyet hiç yok.", "Kulağım gri. Gözünü sildir.", "Dokunma. Son dokunan hâlâ sol eliyle yazıyor.", "Parfüm o. Pahalı.", "Ninni söyleyeyim mi? Ama ulurum.", "Saklanmadım. Dikkatini ölçtüm.", "Tatlı deme bana. İtibarım var.", "Ceket yakışıyor ya, yeter.", "Dosya kapanmadı. Seni de yazdım.", "Dürüst esnaf nerede? Göremedim.", "İftira değil. Refleks.", "Müşteri her zaman haklıdır.", "Uzaktan. El salla, yeter.", "Bir kış daha uyu. Haber veririm.", "İyi. Üç saat sessizlik."],
     soru: ["Elin titriyor, hayırdır?"],
-    sonsoz: ["Karizmam... duruyor mu...", "Ağlamıyorum... duman kaçtı..."]
+    sonsoz: ["Karizmam... duruyor mu...", "Ağlamıyorum... duman kaçtı..."],
+    ayaz: ["Yanınıza... kar kalır sanıyorsunuz... ama kış... kurdu geçirir... yok... kurt... ku-kurt kışı atlatır... ama o... soğuk algınlığını... anlatır... Kışın yediği karı... ayazın yurdunu... neydi o... Herkes... yerini bilsin... benimki... neresiydi...", "Kurt... kışı... geçirir... ama yediği... ayvayı... yok... ayranı... unutmaz... Ku-kurt... ayazda... ayran içmez... üşür... Bunu... bir yere... yazın... ben... yazmayı... neyse... montumu... kim aldı...", "Kış... kurdu... yer... hayır... kurt... kışı yer... a-ama... ayaz... Ayaz... bizim Ayaz mıydı... o beni... unuttu... ben onu... u-unutmadım... Hepiniz... bunun hesabını... kaç liraydı... Çok... ciddiyim... niye... gülüyorsunuz..."]
   },
   panda: {
     gunes: ["Güneş! Sıcacık, mis gibi!"],

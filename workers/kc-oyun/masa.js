@@ -3,7 +3,10 @@
 //   GET  /masa/KOD  (WebSocket)                       ilk ileti: { t:"gir", kim, kar, jeton?, cihaz? } ; kim: gizli koltuk anahtarı, cihaz: girişsiz oyuncunun gizli cihaz anahtarı
 // Ek iletiler: { t:"bak", y, p, g } baş yönü ve kartlarını eline alma (kaydedilmez, yalnızca aktarılır) · { t:"yaz", m } mesaj (yalnızca giriş yapan, 5 sn'de 1)
 //   { t:"esya", kime, e } altınla eşya atma · { t:"sikayet", kim, neden } yöneticiye bildirim · { t:"altin" } bakiyeyi sorar
-// İletiler: { t:"at", k:[…] } · { t:"itiraz" } · { t:"kes", n } · { t:"basla" } (özel masada kuran) · { t:"cik" }
+// Bekleme odası: { t:"hazir", v } · { t:"kar", kar } · yalnızca kuran: { t:"botEkle" } · { t:"botSil", i } · { t:"at-disari", i } · { t:"basla" }
+// Bağlantı: { t:"yasa" } nabız (22 sn gelmezse kopmuş sayılır) · { t:"arka", v } telefon arka plana alındı / geri geldi · { t:"esitle" } masanın o anki hâlini yeniden ister
+// Hata iletileri: yok (böyle bir masa yok) · dolu · basladi · yeni (aynı oyuncu başka yerden girdi) · atildi · sure
+// Oyun iletileri: { t:"at", k:[…] } · { t:"itiraz" } · { t:"kes", n } · { t:"cik" }
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/yalancilar-kahvesi/kural.js";
 const Y = globalThis.KC_YALANCI, HARF = "ABCDEFGHJKLMNPRSTUVYZ23456789", ACIK_BEKLE = 15000;
@@ -25,26 +28,59 @@ export class Salon extends DurableObject {
   }
 }
 
+const NABIZ = 4000, OLU = 22000, ODA_KOPUK = 45000, ARKA_BOT = 6000;
 export class Masa extends DurableObject {
-  tur = null; k = []; oyun = null; zaman = null; kod = ""; sohbet = []; izler = []; mac = "";
-  ac(kod, tur) { if (this.tur) return false; this.tur = tur; this.kod = kod; this.kapan = setTimeout(() => this.kapat(), 6e5); return true; }
-  kapat() { clearTimeout(this.kapan); clearTimeout(this.zaman); if (this.oyun) this.oyun.durdur(); this.k.forEach(x => { try { x.ws && x.ws.close(1000, "bitti"); } catch (e) {} }); this.oyun = null; this.k = []; this.tur = null; }
+  tur = null; k = []; oyun = null; zaman = null; kod = ""; sohbet = []; izler = []; mac = ""; botlar = []; kuran = "";
+  ac(kod, tur) { if (this.tur) return false; this.tur = tur; this.kod = kod; this.sureKur(6e5); this.nabizKur(); return true; }
+  sureKur(ms) { clearTimeout(this.kapan); this.kapan = setTimeout(() => this.kapat(), ms); }
+  nabizKur() { clearInterval(this.nabiz); this.nabiz = setInterval(() => { try { this.yokla(); } catch (e) { this.kaza("yokla", e); } }, NABIZ); }
+  kapat() {
+    clearTimeout(this.kapan); clearTimeout(this.zaman); clearInterval(this.nabiz); this.zaman = null; if (this.oyun) this.oyun.durdur(); this.k.forEach(x => { try { x.ws && x.ws.close(1000, "bitti"); } catch (e) {} });
+    this.oyun = null; this.k = []; this.botlar = []; this.tur = null; this.kuran = ""; try { this.ctx.storage.deleteAll().catch(() => { }); } catch (e) { }
+  }
+  /* oyunda beklenmeyen hata: kişisel bilgi olmadan kaydedilir, maç sürer */
+  kaza(yer, e) { console.error(yer, e); try { this.env.hataYaz && this.env.hataYaz({ yer: "sunucu:" + yer, m: String(e && e.message || e), iz: String(e && e.stack || "").split("\n")[1] || "", cihaz: "sunucu" }).catch(() => { }); } catch (h) { } }
+  /* Sunucu yeniden başlarsa (yeni sürüm yayını, bakım) masa saklanan son hâlinden kurulur; oyuncular kendiliğinden yeniden bağlanır */
+  sakla() { if (!this.oyun || !this.mac) return; try { this.ctx.storage.put("masa", { z: Date.now(), kod: this.kod, tur: this.tur, kuran: this.kuran, botlar: this.botlar, mac: this.mac, izler: this.izler, k: this.k.map(({ ws, ...x }) => x), oyun: this.oyun.yedek() }).catch(e => this.kaza("sakla", e)); } catch (e) { this.kaza("sakla", e); } }
+  async geriYukle() {
+    const y = await this.ctx.storage.get("masa"); if (!y || this.tur) return; if (Date.now() - y.z > 18e4) { await this.ctx.storage.deleteAll(); return; }
+    Object.assign(this, { kod: y.kod, tur: y.tur, kuran: y.kuran, botlar: y.botlar, mac: y.mac, izler: y.izler, k: y.k.map(x => ({ ...x, ws: null, atiyor: false, kopuk: Date.now() })) }); this.oyun = this.motor(y.oyun.k.map(x => ({ ad: x.ad, kar: x.kar, bot: x.bot }))); this.oyun.yukle(y.oyun); this.k.forEach(x => { if (x.yer != null) this.oyun.k[x.yer].bot = true; }); this.sureKur(45 * 6e4); this.nabizKur(); this.oyun.devam();
+  }
+  /* nabzı kesilen bağlantı kapanmış sayılır; bekleme odasında kopan 45 saniye yerini korur; kuran koparsa ya da çıkarsa masa sıradaki oyuncuya geçer */
+  yokla() {
+    const z = Date.now(); for (const x of [...this.k]) if (x.ws && z - x.gz > OLU) { const w = x.ws; this.cik(x, false); try { w.close(1001, "nabiz"); } catch (e) { } }
+    if (this.oyun) { for (const x of this.k) if (x.ws && x.arka && z - x.arka > ARKA_BOT) this.oyun.botYap(x.yer, true); return; }
+    const n = this.k.length; this.k = this.k.filter(x => x.ws || z - x.kopuk < ODA_KOPUK); if (this.tur && !this.k.length && n) return this.kapat(); if (this.k.length !== n || this.kuranBak()) this.liste();
+  }
+  kuranBak() { const x = this.k.find(y => y.an === this.kuran), z = Date.now(); if (x && (x.ws || z - x.kopuk < 8000)) return false; const s = this.k.find(y => y.ws); if (!s || s === x) return false; this.kuran = s.an; return true; }
   async fetch(req) {
-    if (!this.tur) return new Response("yok", { status: 404 }); const [a, b] = Object.values(new WebSocketPair()); b.accept(); let ben = null, son = 0, say = 0;
-    const kapali = setTimeout(() => { if (!ben) b.close(1008, "sure"); }, 9000), hata = m => { try { b.send(JSON.stringify({ t: "hata", m })); b.close(1008, m); } catch (e) {} };
-    b.addEventListener("message", async e => {
-      if (typeof e.data !== "string" || e.data.length > 4000) return; const z = Date.now(); if (z - son > 1000) { son = z; say = 0; } if (++say > 24) return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (!m || typeof m !== "object") return;
-      if (!ben) { if (m.t !== "gir" || ben === false) return; ben = false; const kim = await this.env.kimdir(m.jeton, m.cihaz); if (kim) kim.kn = await ozet(kim.uid); ben = this.gir(b, m, kim); if (!ben) return hata(this.oyun ? "basladi" : "dolu"); clearTimeout(kapali); return; }
+    const [a, b] = Object.values(new WebSocketPair()); b.accept(); const cevap = new Response(null, { status: 101, webSocket: a }), hata = m => { try { b.send(JSON.stringify({ t: "hata", m })); b.close(1008, m); } catch (e) {} };
+    if (!this.tur) await this.ctx.blockConcurrencyWhile(() => this.geriYukle().catch(e => this.kaza("geri", e))); if (!this.tur) { hata("yok"); return cevap; } let ben = null, son = 0, say = 0;
+    const kapali = setTimeout(() => { if (!ben) hata("sure"); }, 9000);
+    b.addEventListener("message", async e => { try {
+      if (typeof e.data !== "string" || e.data.length > 4000) return; const z = Date.now(); if (ben && ben.ws === b) ben.gz = z; if (z - son > 1000) { son = z; say = 0; } if (++say > 24) return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (!m || typeof m !== "object") return;
+      if (!ben) { if (m.t !== "gir" || ben === false) return; ben = false; const kim = await this.env.kimdir(m.jeton, m.cihaz); if (kim) kim.kn = await ozet(kim.uid); if (!this.tur) return hata("yok"); const g = this.gir(b, m, kim); if (typeof g === "string") return hata(g); ben = g; clearTimeout(kapali); return; }
       if (ben.ws !== b) return; if (m.t === "yasa") return b.send('{"t":"yasa"}'); if (m.t === "cik") { this.cik(ben, true); return b.close(1000, "cik"); }
-      if (m.t === "kar" && !this.oyun && Y.KAR.includes(m.kar)) { ben.kar = m.kar; return this.liste(); }
-      if (m.t === "basla" && this.tur === "ozel" && this.k[0] === ben && !this.oyun) return this.baslat();
-      if (this.oyun && ben.yer != null) return this.ozel(ben, m, z);
-    });
+      if (m.t === "arka") { ben.arka = m.v ? z : 0; if (!m.v && this.oyun) { this.oyun.botYap(ben.yer, false); this.halGonder(ben); } return; }
+      if (m.t === "esitle") { if (z - (ben.es || 0) < 1500) return; ben.es = z; return this.oyun ? this.halGonder(ben) : this.liste(); }
+      if (!this.oyun) return this.odada(ben, m); if (ben.yer != null) return await this.ozel(ben, m, z);
+    } catch (h) { this.kaza("ileti", h); } });
     const git = () => { clearTimeout(kapali); if (ben && ben.ws === b) this.cik(ben, false); }; b.addEventListener("close", git); b.addEventListener("error", git);
-    return new Response(null, { status: 101, webSocket: a });
+    return cevap;
+  }
+  /* bekleme odası */
+  bosKar(haric) { const d = new Set([...this.k.filter(y => y !== haric).map(y => y.kar), ...this.botlar]); return Y.KAR.filter(k => !d.has(k)); }
+  odada(x, m) {
+    const kr = this.kuran === x.an && this.tur === "ozel";
+    if (m.t === "hazir") { x.hazir = !!m.v; return this.liste(); }
+    if (m.t === "kar" && Y.KAR.includes(m.kar) && !this.k.some(y => y !== x && y.kar === m.kar)) { const eski = x.kar, i = this.botlar.indexOf(m.kar); x.kar = m.kar; if (i >= 0) this.botlar[i] = eski; return this.liste(); }
+    if (!kr) return; if (m.t === "botEkle" && this.k.length + this.botlar.length < 4) { const b = this.bosKar(); this.botlar.push(b[crypto.getRandomValues(new Uint8Array(1))[0] % b.length]); return this.liste(); }
+    if (m.t === "botSil" && this.botlar[m.i]) { this.botlar.splice(m.i, 1); return this.liste(); }
+    if (m.t === "at-disari") { const y = this.k[m.i]; if (!y || y === x) return; this.k = this.k.filter(q => q !== y); this.ver(y, { t: "hata", m: "atildi" }); try { y.ws && y.ws.close(1000, "atildi"); } catch (e) { } y.ws = null; return this.liste(); }
+    if (m.t === "basla") { if (!m.v) return this.baslat(); /* eski sayfa: boş yerler kendiliğinden bot */ if (this.k.length + this.botlar.length < 4) return this.ver(x, { t: "baslaHata", m: "eksik" }); if (this.k.some(y => y !== x && (!y.hazir || !y.ws))) return this.ver(x, { t: "baslaHata", m: "hazir" }); return this.baslat(); }
   }
   async ozel(x, m, z) {
-    if (m.t === "bak") { if (z - (x.bz || 0) < 60) return; x.bz = z; const s = (v, a) => typeof v === "number" && isFinite(v) ? Math.round(Math.max(-a, Math.min(a, v)) * 100) / 100 : 0, e = { t: "bak", kim: x.yer, y: s(m.y, 2.5), p: s(m.p, 1), g: m.g ? 1 : 0 }; this.k.forEach(o => { if (o !== x) this.ver(o, e); }); return; }
+    if (m.t === "bak") { if (z - (x.bz || 0) < 90) return; x.bz = z; const s = (v, a) => typeof v === "number" && isFinite(v) ? Math.round(Math.max(-a, Math.min(a, v)) * 100) / 100 : 0, e = { t: "bak", kim: x.yer, y: s(m.y, 2.5), p: s(m.p, 1), g: m.g ? 1 : 0 }; this.k.forEach(o => { if (o !== x) this.ver(o, e); }); return; }
     if (m.t === "yaz") { if (!x.uye) return this.ver(x, { t: "yazHata", m: "giris" }); const kal = YAZ_ARA - (z - (x.yz || 0)); if (kal > 0) return this.ver(x, { t: "yazHata", m: "bekle", ms: kal }); const y = duzMetin(m.m); if (!y) return; x.yz = z; this.sohbet.push({ z, ad: x.ad, uid: x.uid, m: y }); if (this.sohbet.length > 40) this.sohbet.shift(); return this.yay({ t: "yaz", kim: x.yer, kn: x.kn, m: y }); }
     if (m.t === "altin") { if (x.uid) this.ver(x, { t: "altin", bakiye: await this.env.altinBak(x.uid) }); return; }
     if (m.t === "esya") {
@@ -54,39 +90,46 @@ export class Masa extends DurableObject {
     if (m.t === "sikayet") { const o = this.k.find(y => y.yer === m.kim); if (!x.uid || !o || o === x || !NEDEN.includes(m.neden) || (x.sk || 0) >= 5) return; x.sk = (x.sk || 0) + 1; await this.env.sikayetYaz({ eden: x.uid, edenAd: x.ad, kim: o.uid || "", kimAd: o.ad, neden: m.neden, mac: this.mac, masa: this.kod, mesajlar: this.sohbet.slice(-20).map(s => ({ z: s.z, ad: s.ad, m: s.m })) }); return this.ver(x, { t: "sikayetTamam" }); }
     this.oyun.hamle(x.yer, m);
   }
+  halGonder(x) { if (!this.oyun || x.yer == null) return; this.ver(x, { t: "masa", yer: x.yer, kod: this.kod, tur: this.tur }); this.ver(x, { ...this.oyun.durum(x.yer), izler: this.izler }); this.ver(x, this.kimlik()); }
   gir(ws, m, kim) {
-    const an = String(m.kim || "").slice(0, 60); if (an.length < 16) return null; let x = this.k.find(y => y.an === an) || kim && this.k.find(y => y.uid === kim.uid && !y.ws && y.an !== "-"); if (x) x.an = an;   // sekmesi kapanan oyuncu aynı hesapla koltuğuna döner
-    if (x) { try { x.ws && x.ws.close(1000, "yeni"); } catch (e) {} x.ws = ws; if (this.oyun) { this.oyun.botYap(x.yer, false); this.ver(x, { t: "masa", yer: x.yer, kod: this.kod, tur: this.tur }); this.ver(x, { ...this.oyun.durum(x.yer), izler: this.izler }); this.kimlikler(); } else this.liste(); return x; }
-    if (this.oyun || this.k.length >= 4) return null; if (kim && this.k.some(y => y.uid === kim.uid)) return null;     // bir hesap masaya bir kez oturur
-    x = { an, ws, uid: kim && kim.uid, uye: !!(kim && kim.uye), kn: kim && kim.kn, ad: kim && kim.ad || misafirAd(m.ad) || "Misafir " + (100 + crypto.getRandomValues(new Uint16Array(1))[0] % 900), av: kim && kim.av || "", kar: Y.KAR.includes(m.kar) ? m.kar : Y.KAR[0] }; this.k.push(x);
-    if (this.tur === "acik") { if (this.k.length === 4) { clearTimeout(this.zaman); this.zaman = setTimeout(() => this.baslat(), 1500); } else if (!this.zaman) { this.dolum = Date.now() + ACIK_BEKLE; this.zaman = setTimeout(() => this.baslat(), ACIK_BEKLE); } }
+    const an = String(m.kim || "").slice(0, 60), z = Date.now(); if (an.length < 16) return "sure"; let x = this.k.find(y => y.an === an) || kim && this.k.find(y => y.uid === kim.uid);   // uygulaması kapanan oyuncu aynı hesapla ya da aynı cihazla koltuğuna döner
+    if (x) { if (this.kuran === x.an) this.kuran = an; x.an = an; if (x.ws) { this.ver(x, { t: "hata", m: "yeni" }); try { x.ws.close(1000, "yeni"); } catch (e) {} } x.ws = ws; x.gz = z; x.arka = 0; x.kopuk = 0; x.cikti = false; if (this.oyun) { clearTimeout(this.bosta); this.oyun.botYap(x.yer, false); this.halGonder(x); this.kimlikler(); } else this.liste(); return x; }
+    if (this.oyun) return "basladi"; if (this.k.length >= 4) return "dolu"; if (this.k.length + this.botlar.length >= 4) this.botlar.pop();   // gerçek oyuncu gelince bot yerini verir
+    const bos = this.bosKar(), kar = Y.KAR.includes(m.kar) ? m.kar : Y.KAR[0]; x = { an, ws, gz: z, arka: 0, kopuk: 0, hazir: false, uid: kim && kim.uid, uye: !!(kim && kim.uye), kn: kim && kim.kn, ad: kim && kim.ad || misafirAd(m.ad) || "Misafir " + (100 + crypto.getRandomValues(new Uint16Array(1))[0] % 900), av: kim && kim.av || "", kar: bos.includes(kar) ? kar : bos[0] };
+    this.k.push(x); if (!this.kuran || !this.k.some(y => y.an === this.kuran)) this.kuran = an;
+    if (this.tur === "acik") { if (this.k.length === 4) { clearTimeout(this.zaman); this.zaman = setTimeout(() => this.baslat(), 1500); } else if (!this.zaman) { this.dolum = z + ACIK_BEKLE; this.zaman = setTimeout(() => this.baslat(), ACIK_BEKLE); } }
     this.liste(); return x;
   }
   ver(x, e) { try { if (x.ws) x.ws.send(JSON.stringify(e)); } catch (h) {} }
   yay(e) { this.k.forEach(x => this.ver(x, e)); }
   /* koltuktaki gerçek oyuncuların takma kimliği: engelleme bununla hatırlanır, hesaba geri çevrilemez */
-  kimlikler() { this.yay({ t: "kimlik", k: this.k.map(x => ({ yer: x.yer, kn: x.kn || "", uye: !!x.uye, cuz: !!x.uid, av: x.av || "" })) }); }
-  liste() { this.k.forEach((x, i) => this.ver(x, { t: "liste", kod: this.kod, tur: this.tur, ben: i, kuran: i === 0, sn: this.dolum ? Math.max(0, Math.ceil((this.dolum - Date.now()) / 1000)) : 0, kisi: this.k.map(y => ({ ad: y.ad, av: y.av, kar: y.kar })) })); }
+  kimlik() { return { t: "kimlik", k: this.k.map(x => ({ yer: x.yer, kn: x.kn || "", uye: !!x.uye, cuz: !!x.uid, av: x.av || "" })) }; }
+  kimlikler() { this.yay(this.kimlik()); }
+  liste() { this.k.forEach((x, i) => this.ver(x, { t: "liste", kod: this.kod, tur: this.tur, ben: i, kuran: x.an === this.kuran, sn: this.dolum ? Math.max(0, Math.ceil((this.dolum - Date.now()) / 1000)) : 0, kisi: this.k.map(y => ({ ad: y.ad, av: y.av, kar: y.kar, hazir: y.an === this.kuran || !!y.hazir, kuran: y.an === this.kuran, kopuk: !y.ws })), bot: this.botlar })); }
   cik(x, tam) {
-    if (!this.oyun) { this.k = this.k.filter(y => y !== x); if (!this.k.length) return this.kapat(); return this.liste(); }
-    x.ws = null; if (tam) x.an = "-"; this.oyun.botYap(x.yer, true); if (!this.k.some(y => y.ws)) { clearTimeout(this.kapan); this.kapan = setTimeout(() => { if (!this.k.some(y => y.ws)) this.kapat(); }, 45000); }
+    x.ws = null; x.kopuk = Date.now(); x.arka = 0;
+    if (!this.oyun) { if (tam) this.k = this.k.filter(y => y !== x); if (!this.k.length) return this.kapat(); if (tam) this.kuranBak(); return this.liste(); }
+    x.cikti = tam; this.oyun.botYap(x.yer, true); if (!this.k.some(y => y.ws)) { clearTimeout(this.bosta); this.bosta = setTimeout(() => { if (!this.k.some(y => y.ws)) this.kapat(); }, 9e4); }
   }
+  motor(kt) { return new Y.Oyun({ koltuk: kt, gonder: (i, e) => { const x = this.k.find(y => y.yer === i); if (x) this.ver(x, e); if (i === 3 && (e.t === "sira" || e.t === "sec" || e.t === "dagit" || e.t === "kesti")) this.sakla(); }, sonra: (ms, f) => setTimeout(() => { try { f(); } catch (e) { this.kaza("motor", e); } }, ms), bitti: s => this.bitti(s).catch(e => this.kaza("bitti", e)) }); }
   baslat() {
-    clearTimeout(this.zaman); this.zaman = null; if (this.oyun || !this.k.length) return; this.mac = crypto.randomUUID(); this.sohbet = []; this.izler = []; clearTimeout(this.kapan); this.kapan = setTimeout(() => this.kapat(), 45 * 6e4);
-    // aynı karakteri seçenlerden sonrakine boştaki verilir; boş koltuklara bot oturur
-    const bos = new Set(Y.KAR), kt = this.k.map(x => { const kar = bos.has(x.kar) ? x.kar : [...bos][0]; bos.delete(kar); return { ad: x.ad, kar, x }; }); for (const kar of [...bos].sort(() => crypto.getRandomValues(new Int8Array(1))[0])) if (kt.length < 4) kt.push({ ad: Y.AD[kar], kar, bot: true });
+    clearTimeout(this.zaman); this.zaman = null; this.dolum = 0; if (this.oyun || !this.k.length) return; this.mac = crypto.randomUUID(); this.sohbet = []; this.izler = []; this.sureKur(45 * 6e4);
+    const kt = this.k.map(x => ({ ad: x.ad, kar: x.kar, bot: !x.ws, x })); while (kt.length + this.botlar.length < 4) { const b = this.bosKar(); this.botlar.push(b[crypto.getRandomValues(new Uint8Array(1))[0] % b.length]); } this.botlar.slice(0, 4 - this.k.length).forEach(kar => kt.push({ ad: Y.AD[kar], kar, bot: true }));
     for (let i = 3; i > 0; i--) { const j = crypto.getRandomValues(new Uint8Array(1))[0] % (i + 1); [kt[i], kt[j]] = [kt[j], kt[i]]; } kt.forEach((y, i) => { if (y.x) y.x.yer = i; });
-    this.k.forEach(x => this.ver(x, { t: "masa", yer: x.yer, kod: this.kod, tur: this.tur }));
-    this.oyun = new Y.Oyun({ koltuk: kt.map(y => ({ ad: y.ad, kar: y.kar, bot: y.bot })), gonder: (i, e) => { const x = this.k.find(y => y.yer === i); if (x) this.ver(x, e); }, sonra: (ms, f) => setTimeout(f, ms), bitti: s => this.bitti(s) }); this.kimlikler(); this.oyun.basla();
+    this.k.forEach(x => { x.hazir = false; this.ver(x, { t: "masa", yer: x.yer, kod: this.kod, tur: this.tur }); });
+    this.oyun = this.motor(kt.map(y => ({ ad: y.ad, kar: y.kar, bot: y.bot }))); this.kimlikler(); this.oyun.basla();
   }
-  /* altın: sıraya göre 20, 15, 10, 5. Maç bittiğinde masada olmayan (maçı yarıda bırakan) altın almaz. Maç kimliği kaydedildiği için aynı maça ikinci kez verilmez, günde en çok 25 maç sayılır.
-     puan: geçilen her gerçek rakip 25, en az bir gerçek rakip varken birincilik ayrıca 25 */
+  /* altın: sıraya göre 20, 15, 10, 5. Maç bittiğinde masada olmayan altın almaz. Maç kimliği kaydedildiği için aynı maça ikinci kez verilmez, günde en çok 25 maç sayılır.
+     puan: masada en az iki gerçek oyuncu varsa yazılır. Geçilen her gerçek rakip 25, birincilik ayrıca 25 */
   async bitti(sira) {
-    for (const x of this.k) if (x.uid && x.an !== "-") {
-      const yer = sira.indexOf(x.yer); if (x.ws && yer >= 0) try { const a = await this.env.altinVer(x.uid, this.mac, ODUL[yer] || 0, this.k.filter(y => y !== x && y.uid).map(y => y.uid)); this.ver(x, { t: "altin", bakiye: a.bakiye, kazanc: a.kazanc }); } catch (e) { console.error(e); }
-      const rk = this.k.filter(y => y !== x && (x.uye ? y.uye : y.uid)); if (!rk.length) continue; const gec = rk.filter(y => sira.indexOf(y.yer) > yer).length, puan = gec * 25 + (yer === 0 ? 25 : 0);
-      try { const s = await this.env.puanYaz(x.uid, puan, rk.map(y => y.uid)); this.ver(x, { t: "puan", puan, ...s }); } catch (e) { console.error(e); }
+    const mac = this.mac; for (const x of [...this.k]) if (x.uid) {
+      const yer = sira.indexOf(x.yer); if (x.ws && yer >= 0) try { const a = await this.env.altinVer(x.uid, mac, ODUL[yer] || 0, this.k.filter(y => y !== x && y.uid).map(y => y.uid)); this.ver(x, { t: "altin", bakiye: a.bakiye, kazanc: a.kazanc }); } catch (e) { this.kaza("altin", e); }
+      const rk = this.k.filter(y => y !== x && y.uid); if (!rk.length) continue; const gec = rk.filter(y => sira.indexOf(y.yer) > yer).length, puan = gec * 25 + (yer === 0 ? 25 : 0);
+      try { const s = await this.env.puanYaz(x.uid, puan, rk.map(y => y.uid)); this.ver(x, { t: "puan", puan, ...s }); } catch (e) { this.kaza("puan", e); }
     }
-    this.kapan2 = setTimeout(() => this.kapat(), 4000);
+    if (this.mac !== mac) return; this.mac = ""; try { await this.ctx.storage.deleteAll(); } catch (e) { this.kaza("sil", e); }
+    if (this.tur !== "ozel") { this.kapan2 = setTimeout(() => this.kapat(), 4000); return; }
+    /* arkadaş masası dağılmaz: oyuncular bekleme odasına döner, isterlerse aynı kodla yeniden oynarlar */
+    this.oyun = null; this.k = this.k.filter(x => x.ws); if (!this.k.length) return this.kapat(); this.k.forEach(x => { x.yer = null; x.hazir = false; }); this.botlar = this.botlar.slice(0, 4 - this.k.length); this.kuranBak(); this.sureKur(6e5); this.liste();
   }
 }

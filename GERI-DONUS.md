@@ -34,6 +34,20 @@ VS Code'da **Source Control** panelinde görünen ama commit edilmemiş değişi
 yanındaki **Discard Changes** (↶) ya da Codex'e "Gönderilmemiş bütün değişiklikleri at" denir. Commit edilmiş ama `push`
 edilmemişse: "Son yerel commit'leri geri al, main'i GitHub'daki hâline eşitle."
 
+## Oyunlar yayına girdikten sonra sorun çıkarsa
+
+Oyunlar tek birleştirmeyle `main`'e girer; bu yüzden tek hareketle geri alınır. En hızlıdan en kapsamlıya:
+
+1. **Yalnızca çevrim içi masalar bozuksa (yaklaşık 1 dakika):** Cloudflare → Workers & Pages → `kc-oyun` → **Deployments** →
+   çalışan son sürümün yanındaki **⋯ → Rollback**. Site aynı kalır, bota karşı oyun etkilenmez.
+2. **Oyunun kendisi bozuksa (yaklaşık 5 dakika):** GitHub'da oyunları `main`'e alan PR'ın sayfasında **Revert** → açılan PR'ı
+   birleştir. Site, oyunlardan önceki hâline döner; menü, not ve haberler etkilenmez. Telefonlar sonraki açılışta eski
+   sürümü alır (`sw.js` değiştiği için kendiliğinden yenilenir).
+3. **Yalnızca son tur beğenilmezse:** Claude'a "Yalancılar Kahvesi'ni 5. tur hâline (commit `0de6fd0`) döndür, PR aç" denir.
+
+Altın, rekor ve profil kayıtları sunucuda durur; bu üç yolun hiçbiri onları silmez. Birleştirmeden hemen önce `main`'in o anki
+hâlinden `yedek/oyunlar-oncesi` dalı açılır ve yukarıdaki tabloya yazılır.
+
 ## Yeni geri dönüş noktası eklemek
 
 Büyük bir aşamadan önce (örn. tasarım dili, Android mimarisi, yönetici paneli) Codex'e: "`yedek/<kısa-ad>` adıyla main'in şu

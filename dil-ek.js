@@ -1699,7 +1699,46 @@ Yalancı!|Liar!|Derewîn!|كذّاب!
 Ceza|Penalty|Ceza|العقوبة
 Joker|Joker|Joker|الجوكر
 Arkadaşlarınla oyna|Play with friends|Bi hevalan re bilîze|العب مع أصدقائك
+1 yumurta|1 egg|1 hêk|بيضة واحدة
+GSB Elazığ 2026–2027 listesine göre, seçimine göre değişir|Based on the GSB Elazığ 2026–2027 list, varies with your choice|Li gorî lîsteya GSB Elazığê ya 2026–2027, li gorî hilbijartina te diguhere|بحسب قائمة GSB إلازيغ 2026–2027، ويتغير حسب اختيارك
+Puan için masada en az iki gerçek oyuncu olmalı.|A table needs at least two real players to earn points.|Ji bo pûanan divê li maseyê herî kêm du lîstikvanên rastîn hebin.|يلزم وجود لاعبين حقيقيين اثنين على الأقل لكسب النقاط.
+puanın saklandı. Google ile giriş yapınca tabloya yazılır.|points saved. Sign in with Google to add them to the leaderboard.|pûanên te hatin parastin. Dema bi Google têkevî li tabloyê tên nivîsandin.|نقطة محفوظة. سجّل الدخول عبر Google لإضافتها إلى الجدول.
 Yeni masa kur|Set up a new table|Maseyeke nû deyne|أنشئ طاولة جديدة
+Bu kodla açık bir masa yok. Kodu kontrol et.|There is no open table with this code. Check the code.|Bi vê kodê maseyeke vekirî tune. Kodê kontrol bike.|لا توجد طاولة مفتوحة بهذا الرمز. تحقق من الرمز.
+Bu masa dolu. Başka bir masa kur ya da kod iste.|This table is full. Set up another one or ask for a different code.|Ev mase tije ye. Maseyeke din deyne an kodekê bixwaze.|هذه الطاولة ممتلئة. أنشئ طاولة أخرى أو اطلب رمزًا.
+Bu masada oyun başlamış. Bitince yeniden dene.|The game at this table has already started. Try again when it ends.|Li vê maseyê lîstik dest pê kiriye. Dema qediya dîsa biceribîne.|بدأت اللعبة على هذه الطاولة. حاول مجددًا بعد انتهائها.
+Bu masaya başka bir yerden girdin, burası kapandı.|You joined this table from another device, so it closed here.|Tu ji cihekî din ketî vê maseyê, ev der hat girtin.|دخلت هذه الطاولة من مكان آخر، فأُغلقت هنا.
+Masayı kuran seni masadan çıkardı.|The host removed you from the table.|Xwediyê maseyê tu ji maseyê derxistî.|أخرجك صاحب الطاولة منها.
+İnternet bağlantın yok. Bağlanınca yeniden dene.|You are offline. Try again once you are connected.|Girêdana te ya înternetê tune. Dema girêdayî bûyî dîsa biceribîne.|لا يوجد اتصال بالإنترنت. حاول مجددًا عند الاتصال.
+Masaya bağlanılamadı. İnternetini kontrol edip yeniden dene.|Could not connect to the table. Check your internet and try again.|Bi maseyê ve girêdan çênebû. Înterneta xwe kontrol bike û dîsa biceribîne.|تعذر الاتصال بالطاولة. تحقق من الإنترنت وحاول مجددًا.
+Masa kapanmış.|The table has closed.|Mase hatiye girtin.|أُغلقت الطاولة.
+Çok sık masa açıldı. Bir dakika sonra yeniden dene.|Too many tables opened. Try again in a minute.|Gelek mase hatin vekirin. Piştî deqeyekê dîsa biceribîne.|فُتحت طاولات كثيرة. حاول بعد دقيقة.
+Bot ekle|Add a bot|Botekê lê zêde bike|أضف روبوتًا
+Bot|Bot|Bot|روبوت
+Masa sahibi|Host|Xwediyê maseyê|صاحب الطاولة
+Hazır|Ready|Amade|جاهز
+Hazır değil|Not ready|Ne amade|غير جاهز
+Hazırım|I'm ready|Ez amade me|أنا جاهز
+Hazır değilim|I'm not ready|Ez ne amade me|لست جاهزًا
+Geldi|Joined|Hat|وصل
+Bağlantısı koptu|Disconnected|Girêdana wî qut bû|انقطع اتصاله
+Masadasın|You are at the table|Tu li maseyê yî|أنت على الطاولة
+Oyuncuyu çıkar|Remove player|Lîstikvan derxe|إخراج اللاعب
+Botu çıkar|Remove bot|Botê derxe|إزالة الروبوت
+Arkadaşını çağır ya da boş yere bot ekle.|Invite a friend or add a bot to an empty seat.|Hevalê xwe vexwîne an botekê li cihê vala zêde bike.|ادعُ صديقًا أو أضف روبوتًا إلى مقعد فارغ.
+Boş yerlere bot ekle ya da arkadaşını bekle|Fill the empty seats with bots or wait for a friend|Botan li cihên vala zêde bike an li benda hevalê xwe be|أضف روبوتات إلى المقاعد الفارغة أو انتظر صديقك
+Herkes hazır olunca başlatabilirsin.|You can start once everyone is ready.|Dema her kes amade bû tu dikarî dest pê bikî.|يمكنك البدء عندما يصبح الجميع جاهزين.
+Herkes hazır olunca başlatabilirsin|You can start once everyone is ready|Dema her kes amade bû tu dikarî dest pê bikî|يمكنك البدء عندما يصبح الجميع جاهزين
+Masa tamam, başlatabilirsin.|The table is full, you can start.|Mase temam e, tu dikarî dest pê bikî.|اكتملت الطاولة، يمكنك البدء.
+Masa sahibinin başlatması bekleniyor.|Waiting for the host to start.|Li benda xwediyê maseyê ye ku dest pê bike.|بانتظار أن يبدأ صاحب الطاولة.
+Hazır olunca dokun.|Tap when you are ready.|Dema amade bûyî bitikîne.|اضغط عندما تكون جاهزًا.
+Arkadaşın seni masaya çağırdı|Your friend invited you to the table|Hevalê te tu vexwendî maseyê|دعاك صديقك إلى الطاولة
+Masaya otur|Take a seat|Li maseyê rûne|اجلس إلى الطاولة
+Yeniden bağlan|Reconnect|Dîsa girê bide|أعد الاتصال
+Masa kapandı|The table closed|Mase hat girtin|أُغلقت الطاولة
+İnternetin gitti, gelince masana döneceksin|You went offline. You will return to your table when you are back|Înterneta te çû, dema hat tê vegerî maseya xwe|انقطع الإنترنت، ستعود إلى طاولتك عند رجوعه
+Masanın sahibi artık sensin|You are the host now|Êdî tu xwediyê maseyê yî|أنت صاحب الطاولة الآن
+Sen yokken maç bitti|The match ended while you were away|Dema tu tune bûyî maç qediya|انتهت المباراة أثناء غيابك
 ya da kodla katıl|or join with a code|an bi kodê tev bibe|أو انضم برمز
 Masa kodu|Table code|Koda maseyê|رمز الطاولة
 Geri dön|Go back|Vegere|رجوع
