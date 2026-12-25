@@ -462,6 +462,24 @@
     "rozet": "🏠 KYK Yurdu"
   },
   {
+    "ad": "Kısır",
+    "yer": "yurt",
+    "yerAdi": "KYK Yurdu",
+    "rozet": "🏠 KYK Yurdu"
+  },
+  {
+    "ad": "Izgara köfte",
+    "yer": "yurt",
+    "yerAdi": "KYK Yurdu",
+    "rozet": "🏠 KYK Yurdu"
+  },
+  {
+    "ad": "Çiftlik köfte",
+    "yer": "yurt",
+    "yerAdi": "KYK Yurdu",
+    "rozet": "🏠 KYK Yurdu"
+  },
+  {
     "ad": "Tavuk baget kızartma",
     "yer": "yurt",
     "yerAdi": "KYK Yurdu",
@@ -721,7 +739,10 @@
     "unievi_2026-10-21": { "tatlı": "unievi-baklava" },
     "yurt": {
       "makarna salatası": "yurt-makarna-salatasi",
-      "tarhana çorbası": "yurt-tarhana-corbasi",
+      "tarhana çorbası": "yurt-tarhana-corbasi-2",
+      "kısır": "yurt-kisir",
+      "ızgara köfte": "yurt-izgara-kofte",
+      "çiftlik köfte": "yurt-izgara-kofte",
       "kıymalı ıspanak": "yurt-kiymali-ispanak",
       "tavuk tantuni": "yurt-tavuk-tantuni",
       "tantuni": "yurt-tavuk-tantuni",
