@@ -603,10 +603,10 @@ function cikmisHtml() {
   if (!grup.length) return;
   h += `<div class="baslik">${tad} <span style="color:var(--soluk);font-weight:700">· ${grup.length}</span></div><div class="ck-liste">`;
   grup.forEach(c => {
-    const yol = klasor + c.gorsel, dosya = "KampusCepte-" + c.gorsel.split("/").pop().split("?")[0];
+    const yol = klasor + (c.pdf || c.gorsel), dosya = "KampusCepte-" + (c.pdf || c.gorsel).split("/").pop().split("?")[0];
     h += `
       <article class="ck-kart cam" data-ck="${c.id}">
-        <a class="ck-onizle" href="${yol}" target="_blank" rel="noopener"><img src="${yol}" alt="${c.ad}" loading="lazy"></a>
+        <a class="ck-onizle" href="${yol}" target="_blank" rel="noopener"><img src="${klasor + c.gorsel}" alt="${c.ad}" loading="lazy"></a>
         <div>
           <span class="ck-rozet${c.cevapsiz ? " ck-klasik" : ""}"><span>${c.cevapsiz ? "Klasik" : "Cevaplı"}</span> · <span>${c.soru} soru</span></span>
           <h2 data-ceviri-yok>${c.ad}</h2>
@@ -641,6 +641,19 @@ function unitelerHtml() {
   const grup = ders.uniteler.some(u => u.sinav);
   const GA = { vize: "Vize konuları", final: "Final konuları", ek: "Ek · hızlı tekrar" };
   let h = grup ? "" : `<div class="baslik">Üniteler</div><div class="uniteler">`;
+  /* Notun kapaklı tek PDF'i (ders.json "tam"): üniteleri tek tek açmak istemeyenler için */
+  if (ders.tam) h = `<div class="baslik">Ders notları</div><article class="unite cam u2" data-ck="${("not-" + dersYolu.replace(/[^a-z0-9]+/g, "-") + "-tam").slice(0, 60)}">
+        <h2 data-ceviri-yok>${ders.ad}</h2>
+        <div class="u2-meta"><span>${ders.tam.sayfa} sayfa not</span></div>
+        <div class="ck-istat unite-istat">
+          <div>${ikonIndir}<b class="ck-say">…</b> indirme</div>
+          <div><b class="ck-ort">–</b><span class="ck-yildiz">${[1,2,3,4,5].map(n => `<button aria-label="${n} yıldız">${ikonYildiz}</button>`).join("")}</span><span class="ck-oy"></span></div>
+        </div>
+        <div class="u2-butonlar">
+          <a class="btn" href="${klasor + ders.tam.pdf}" target="_blank" rel="noopener">${ikonPdf}Notu aç</a>
+          <a class="btn ck-indir" href="${klasor + ders.tam.pdf}" download="KampusCepte-${ders.ad.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]+/g, "-")}.pdf">${ikonIndir}İndir</a>
+        </div>
+      </article>` + h;
   let sonGrup = null;
   ders.uniteler.forEach((u, i) => {
     if (grup && u.sinav !== sonGrup) {
