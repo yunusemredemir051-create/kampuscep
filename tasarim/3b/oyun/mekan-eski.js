@@ -1,7 +1,7 @@
 /* Yalancılar Kahvesi: yaşayan mekân. Işığı kaplamaya işlenmiş salon (tasarim/3b/oyun/mekan5.py), sallanan lambalar, soba yalımı, camların ardında ağır ağır yağan kar, tabela, menü tahtası, fotoğraflar,
    duvar saati, tüplü televizyon, oyun otomatları ve yumuşak yanıp sönen ışıklar. Hazır görüntü yoktur; duvardaki siyah beyaz fotoğraflar oyunun kendi karakterlerinden üretilir. */
-import * as T from "/oyunlar/uc/three.js?v=31747";
-import { Kedi } from "/oyunlar/yalancilar-kahvesi/kedi.js?v=21747";
+import * as T from "/oyunlar/uc/three.js?v=31820";
+import { Kedi } from "/oyunlar/yalancilar-kahvesi/kedi.js?v=21820";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), PI = Math.PI;
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color();
 /* mekan5.py ile aynı yerler: x, z, yarıçap · pencere: x, z, dönüş, en, alt, boy */
@@ -12,7 +12,7 @@ const N = LAMBA.length;
 /* Pişmiş ışıklı malzeme. Işık ve gölge kaplamadadır; üstüne malzemenin kendi dokusu yakın plandan gelir (uv1.x: malzeme sınıfı, mekan5.py SINIF; uv1.y: parçanın tonu): ahşapta damar, sıvada pürüz, kumaşta dokuma, madende yansıma, vernikte lamba parıltısı.
    dty: 0 yok (zayıf telefon) · 1 doku · 2 doku ve parıltı. Soba yalımı duvarlarda titrer, patlamada mekân aydınlanır, son kabloda masanın çevresi kararır (los). */
 export function mekanMal(t, k = 2) {
-  const dt_ = new T.TextureLoader().load("/oyunlar/yalancilar-kahvesi/m/detay.webp?v=11747"); dt_.wrapS = dt_.wrapT = T.RepeatWrapping; dt_.anisotropy = 8;
+  const dt_ = new T.TextureLoader().load("/oyunlar/yalancilar-kahvesi/m/detay.webp?v=11820"); dt_.wrapS = dt_.wrapT = T.RepeatWrapping; dt_.anisotropy = 8;
   const m = new T.MeshBasicMaterial({ map: t }), u = m.userData.u = { dty: { value: 2 }, dto: { value: dt_ }, lmb: { value: LAMBA.map(([x, z], i) => V(x, i ? 2.0 : 1.9, z)) }, par: { value: 0 }, pyer: { value: V(0, 1, 0) }, ates: { value: 0 }, los: { value: 0 }, syer: { value: SOBA }, kafT: { value: new T.Matrix4() }, kafD: { value: new T.Matrix4() } }; m.color.setScalar(k);
   m.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = "uniform mat4 kafT; attribute vec2 uv1; varying vec3 vDun; varying vec3 vKam; varying vec2 vSn;\n" + s.vertexShader.replace("#include <project_vertex>", "#include <project_vertex>\nvDun = (kafT * modelMatrix * vec4(transformed, 1.0)).xyz; vKam = (kafT * vec4(cameraPosition, 1.0)).xyz; vSn = uv1;"); s.fragmentShader = "uniform float par; uniform vec3 pyer; uniform float ates; uniform float los; uniform vec3 syer; uniform float dty; uniform sampler2D dto; uniform vec3 lmb[" + N + "]; varying vec3 vDun; varying vec3 vKam; varying vec2 vSn;\n" + s.fragmentShader.replace("#include <opaque_fragment>", `
 if (dty > 0.5) {
@@ -148,7 +148,7 @@ export class Mekan {
   fotolar() {
     const AT = 4, B = 640, c = tuval(AT * B, AT * B), x = c.getContext("2d"), P = [], U = [], I = [], yer = { sag: [d => V(4.4 - .062, 0, -d), -PI / 2], on: [d => V(d, 0, 5.0 - .062), PI], sol: [d => V(-4.4 + .062, 0, d), PI / 2] }; const cizim = {}; this.foto = c;
     FOTO.forEach(([d, u, y, w, h, ad], n) => { const [f, a] = yer[d], o = f(u), sx = Math.cos(a), sz = -Math.sin(a), k = B / Math.max(w, h), pw = w * k, ph = h * k, X = (n % AT) * B, Y = Math.floor(n / AT) * B; cizim[n] = [ad, X, Y, pw, ph]; const s = P.length / 3; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(o.x + sx * w / 2 * i, y + h / 2 * j, o.z + sz * w / 2 * i); U.push((X + (i + 1) / 2 * pw) / (AT * B), 1 - (Y + (1 - j) / 2 * ph) / (AT * B)); } I.push(s, s + 1, s + 2, s, s + 2, s + 3); });
-    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2)); g.setIndex(I); const m = this.yazili(c, .78, { side: T.DoubleSide }); this.s.add(new T.Mesh(g, m)); const R = {}; const ciz = () => { for (const n in cizim) { const [ad, X, Y, w, h] = cizim[n]; x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); (CIZ[ad] || CIZ.portre)(x, w, h, R, ad); x.restore(); } m.map.needsUpdate = true; }; ciz(); this.fotoHazir = Promise.all(["aslan", "kedi", "tilki", "ayi", "kurt", "panda"].map(async k => { try { const i = new Image(); i.src = "/oyunlar/yalancilar-kahvesi/m/" + k + ".webp?v=41747"; await i.decode(); R[k] = i; } catch (e) { } })).then(ciz);
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2)); g.setIndex(I); const m = this.yazili(c, .78, { side: T.DoubleSide }); this.s.add(new T.Mesh(g, m)); const R = {}; const ciz = () => { for (const n in cizim) { const [ad, X, Y, w, h] = cizim[n]; x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); (CIZ[ad] || CIZ.portre)(x, w, h, R, ad); x.restore(); } m.map.needsUpdate = true; }; ciz(); this.fotoHazir = Promise.all(["aslan", "kedi", "tilki", "ayi", "kurt", "panda"].map(async k => { try { const i = new Image(); i.src = "/oyunlar/yalancilar-kahvesi/m/" + k + ".webp?v=41820"; await i.decode(); R[k] = i; } catch (e) { } })).then(ciz);
   }
   /* duvar saati gerçek saati (Türkiye) gösterir, sarkacı saniyede bir vurur */
   saat() {

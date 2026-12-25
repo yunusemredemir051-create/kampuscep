@@ -1,6 +1,6 @@
 /* Masadakine domates, yumurta, gül, terlik, yaş pasta, simit, yoğurt ya da çay atma: eşya elde belirir, savrulur, yüze çarpar; izi karakterin yüzünde ve kıyafetinde maç bitene kadar kalır. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/uc/three.js?v=31747";
-import { ucuz, tp, birlestir } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/hafif.js?v=11747";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/uc/three.js?v=31820";
+import { ucuz, tp, birlestir } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/hafif.js?v=11820";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), bekle = ms => new Promise(r => setTimeout(r, ms));
 let HF = false; export const esyaHafif = a => { if (HF !== a) { HF = a; kalip = dokM = null; } };
 const M = (c, r, x = {}) => { const m = new T.MeshStandardMaterial({ color: c, roughness: r, envMapIntensity: .9, ...x }); return HF ? ucuz(m, 1) : m; };

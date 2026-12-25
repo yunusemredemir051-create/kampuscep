@@ -1,9 +1,9 @@
 /* Yalancılar Kahvesi: kahvenin insanları (hepsi hayvan). Kasada işletmeci, salonda garson, sahnede üç müzisyen ve her maçta değişen müşteriler: tavla oynayan, gazete okuyan, sigara içen, uyuklayan, otomatta oynayan…
    Az yüzeyli modeller kullanılır; görüş dışındakiler çizilmez ve hesaplanmaz, görünenler sırayla hesaplanır. Yerler mekan5.py ile aynıdır. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/uc/three.js?v=31747";
-import { hafifYukle, uzakYukle, bellektenSil } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/karakter.js?v=91747";
-import { birlestir } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/hafif.js?v=11747";
-import { cayBardagi } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/masa.js?v=41747";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/uc/three.js?v=31820";
+import { hafifYukle, uzakYukle, bellektenSil } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/karakter.js?v=91820";
+import { birlestir } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/hafif.js?v=11820";
+import { cayBardagi } from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/masa.js?v=41820";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), M = "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/yalancilar-kahvesi/m/", MY = .727, Q = new T.Quaternion(), _y = V(0, 1, 0), PI = Math.PI, sec = l => l[Math.floor(Math.random() * l.length)], kar = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 /* oturulan yerler. m: masa ortası, a: açı · y: taban yüksekliği · tur: yer türü · yon: elle verilen bakış */
 const kol = (m, a, u = .74) => { const r = a * PI / 180, x = m[0] + Math.cos(r) * u, z = m[1] - Math.sin(r) * u; return { m, x, z, yon: Math.atan2(m[0] - x, m[1] - z) }; };
@@ -41,7 +41,7 @@ let KF = null; const _tm = new T.Matrix4(), yl = (k, p) => { k.kok.updateMatrix(
 export class Arka {
   constructor(sahne) { this.sh = sahne; this.s = KF = sahne.kafe; this.l = []; this.n = 0; this.t = 0; this.eski = {}; this.hz = {}; this.tavla(); this.dumanlar = []; this.nesil = 0; }
   tavla() {                                                      // pullar ve zarlar: tek çizim
-    const g = new T.CylinderGeometry(.0125, .0125, .006, 14), m = this.pul = new T.InstancedMesh(g, new T.MeshLambertMaterial({ emissive: "#1a120c" }), 26); m.setColorAt(0, new T.Color()); m.frustumCulled = false; this.pulY = []; this.tvM = new T.Matrix4().makeRotationY(8 * PI / 180).setPosition(1.35, .752, -3); for (let i = 0; i < 26; i++) { const zar = i > 23, b = i % 2, h = [0, 5, 11, 7, 3, 9][i % 6]; this.pulY.push(V(zar ? (i - 24.5) * .03 : -.165 + h * .03, zar ? .005 : .004, zar ? 0 : (b ? -1 : 1) * (.130 - Math.floor(i / 6) * .026))); m.setColorAt(i, new T.Color(zar ? "#fbf6ea" : b ? "#5a1f16" : "#efe0c2")); } this.pulYaz(); this.s.add(m);
+    const g = new T.CylinderGeometry(.0125, .0125, .006, 8), m = this.pul = new T.InstancedMesh(g, new T.MeshLambertMaterial({ emissive: "#1a120c" }), 26); m.setColorAt(0, new T.Color()); m.frustumCulled = false; this.pulY = []; this.tvM = new T.Matrix4().makeRotationY(8 * PI / 180).setPosition(1.35, .752, -3); for (let i = 0; i < 26; i++) { const zar = i > 23, b = i % 2, h = [0, 5, 11, 7, 3, 9][i % 6]; this.pulY.push(V(zar ? (i - 24.5) * .03 : -.165 + h * .03, zar ? .005 : .004, zar ? 0 : (b ? -1 : 1) * (.130 - Math.floor(i / 6) * .026))); m.setColorAt(i, new T.Color(zar ? "#fbf6ea" : b ? "#5a1f16" : "#efe0c2")); } this.pulYaz(); this.s.add(m);
   }
   pulYaz() { const m = new T.Matrix4(), q = new T.Quaternion(); this.pulY.forEach((p, i) => { m.compose(p, i > 23 ? q.setFromAxisAngle(_y, p.x * 60) : q.identity(), V(1, i > 23 ? 1.6 : 1, 1).multiplyScalar(i > 23 ? .75 : 1)); this.pul.setMatrixAt(i, m.premultiply(this.tvM)); }); this.pul.instanceMatrix.needsUpdate = true; }
   /* gölgelendirici sahneye girmeden önce derlenir: maç sürerken takılma olmaz */
