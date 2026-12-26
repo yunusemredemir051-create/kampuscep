@@ -106,5 +106,5 @@
 html::before { display: none; } /* tam ekran oyun: saat çubuğu şeridi burada olmaz */
 /* en küçük yatay telefonlar (640×300'e kadar) */
 @container yk (max-height: 350px) { .yk-katman.perde { padding-block: 6px; } .yk-gun-a { display: none; } #yk .yk-hafta { margin: 0; padding: 7px 12px; } #yk .yk-hafta p { margin: 1px 0 5px; font-size: 13px; } .yk-hf-k { height: 40px; } .yk-tb .tb-l li { min-height: 28px; padding-block: 0; } .yk-tb .tb-l .tb-av { width: 22px; height: 22px; } .yk-kural li { padding: 6px 9px; } .yk-pano > header { min-height: 44px; } }
-@container yk (max-width: 720px) { .yk-kar { gap: 4px; } .yk-kar button { font-size: 11px; border-radius: 12px; } .yk-kar span { letter-spacing: -.045em; } }
+@container yk (max-width: 720px) { .yk-kar { gap: 4px; } .yk-kar button { font-size: 10.5px; border-radius: 12px; border-width: 1.5px; } .yk-kar span { letter-spacing: -.05em; } }
 .yk-y.at span { width: 76px; text-align: center; } @container yk (max-width: 720px) { #yk-dug { gap: 8px; right: var(--sag); } .yk-y.itiraz i, .yk-y.gor i { width: 54px; height: 54px; } }
