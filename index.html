@@ -24,8 +24,9 @@
 <link rel="stylesheet" href="/kc.css?v=8">
 <link rel="stylesheet" href="/ana.css?v=23">
 <link rel="stylesheet" href="/arayuz.css?v=8">
-<link rel="stylesheet" href="/masaustu.css?v=3">
+<link rel="stylesheet" href="/masaustu.css?v=4">
 <link rel="stylesheet" href="/uygulama.css?v=1">
+<link rel="stylesheet" href="/notlar.css?v=1">
 <!-- PWA -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikonlar/apple-touch-icon.png">
@@ -402,7 +403,7 @@
 <script src="/yurtbilgi.js?v=1"></script>
 <script src="/secim.js?v=2"></script>
 <script src="/ana.js?v=13"></script>
-<script src="/notlar.js?v=7"></script>
+<script src="/not-istek.js?v=1"></script><script src="/notlar.js?v=8"></script>
 <script src="/takvim-izgara.js?v=3"></script>
 <script src="/araclar.js?v=1"></script>
 <script src="cerez.js?v=4" defer></script>
@@ -413,7 +414,7 @@
 <script>/* Yorum ve puanlama (Firebase) sayfa açıldıktan sonra yüklenir, açılışı yavaşlatmaz */
 (function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=36";document.body.appendChild(s)}
 if(document.readyState==="complete")f();else{addEventListener("load",f);addEventListener("DOMContentLoaded",function(){setTimeout(f,2000)})}})();</script>
-<script src="/dil.js?v=21"></script>
+<script src="/dil.js?v=22"></script>
 <script src="/ayarlar.js?v=21"></script>
 <script defer src="/skor.js?v=8"></script>
 <script defer src="/yeni.js?v=18"></script>
@@ -464,6 +465,7 @@ if(document.readyState==="complete")f();else{addEventListener("load",f);addEvent
       [function () { return document.querySelector(".yf-modal-perde"); }, function () { document.querySelector(".yf-modal-perde").remove(); }, "Kapat"],
       [function () { var p = document.querySelector(".kc-sheet-perde.acik"); return p && !p.hidden; }, function () { document.querySelector(".kc-sheet-perde.acik").click(); }, "Kapat"],
       [function () { var av = document.getElementById("av-ekran"); return av && !av.hidden; }, function () { document.getElementById("av-kapat").click(); }, "Kapat"],
+      [function () { return window.KC_NOTISTEK && KC_NOTISTEK.acik(); }, function () { KC_NOTISTEK.kapat(); }, "Kapat"],
       [function () { return window.KC_SECIM && KC_SECIM.acik(); }, function () { KC_SECIM.kapat(); }, "Kapat"],
       [function () { var am = document.getElementById("aylik-modal"); return am && am.classList.contains("aktif"); }, function () { aylikMenuKapat(); }, "Kapat"],
       [function () { var aa = document.getElementById("ayar-alt"); return aa && !aa.hidden && aktifId() === "ayarlar"; }, function () { document.getElementById("ayar-geri").click(); }, "Ayarlar"],
