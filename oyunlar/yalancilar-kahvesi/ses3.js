@@ -8,7 +8,7 @@ export function sesAyarla(k, v) { ayar[k] = Math.max(0, Math.min(1, v)); try { l
 export function sesAc() {
   if (c) { if (c.state !== "running" && c.state !== "closed") c.resume().catch(() => { }); muzikBak(); return; } const X = window.AudioContext || window.webkitAudioContext; if (!X) return; c = new X(); const k = c.createDynamicsCompressor(); k.threshold.value = -10; k.knee.value = 8; k.ratio.value = 14; k.attack.value = .002; k.release.value = .18; suzgec = c.createBiquadFilter(); suzgec.type = "lowpass"; suzgec.frequency.value = 20000; ana = c.createGain(); ana.gain.value = .86; ana.connect(suzgec).connect(k).connect(c.destination); [ef, mz, kn, om] = [ayar.efekt, ayar.muzik * .8, ayar.konus, ayar.ortam * ORT].map(v => { const g = c.createGain(); g.gain.value = v; g.connect(ana); return g; }); mk = c.createGain(); mk.connect(mz); ort = c.createGain(); ort.connect(om);
   gur = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = gur.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; for (const a in DOSYA) if (a !== "ortam") coz(YOL + "ef-" + a + ".mp3?v=2").catch(() => { });
-  kayKur(); for (const [a, g] of [["sakin", 1], ["gerilim", 0], ["kazan", 0]]) { const e = new Audio(); e.preload = a === "sakin" ? "auto" : "none"; e.src = YOL + "muz-" + a + ".mp3?v=3"; e.loop = a !== "kazan"; const v = c.createGain(); v.gain.value = g; try { c.createMediaElementSource(e).connect(v); v.connect(a === "sakin" ? kay.muzik.giris : mk); } catch (h) { continue; } muz[a] = { e, v, h: g }; }
+  kayKur(); for (const [a, g] of [["sakin", 1], ["gerilim", 0], ["kazan", 0]]) { const e = new Audio(); e.preload = a === "sakin" ? "auto" : "none"; e.src = YOL + "muz-" + a + ".mp3?v=3"; e.loop = a !== "kazan"; const v = c.createGain(); v.gain.value = g; try { c.createMediaElementSource(e).connect(v); v.connect(a === "sakin" ? kay.muzik.giris : mk); } catch (h) { continue; } muz[a] = { e, v, h: g }; if (a !== "sakin") try { e.load(); } catch (h) { } if (a === "kazan") e.addEventListener("ended", () => { kazBit = true; }); }   /* load: iPhone, dokunuş anında tanınmayan sesi sonradan kendiliğinden çaldırmaz */
    setInterval(saat, 60); setInterval(arkaPlan, 700); muzikBak();
 }
 const suz = (t, f, q = 1) => { const b = c.createBiquadFilter(); b.type = t; b.frequency.value = f; b.Q.value = q; return b; }, R = (a, b) => a + Math.random() * (b - a);
@@ -81,7 +81,7 @@ let agirlik = 0; export const arkaSes = a => { if (!agirlik !== !a) { sohN++; so
 /* masada gerçek bir oyuncu konuşuyor: botların sözü, müzik ve ortam kısılır */
 let mikK = 0, mikE = 0; export function mikKis(a) { a = a ? 1 : 0; if (a !== mikK) { mikK = a; kis(); } }
 /* müzik ve uğultu: konuşurken kısılır, "Yalancı!" anında kesilir, kartlar sessizlikte açılır */
-function kis() { if (!c) return; const z = c.currentTime, k = mikK ? .26 : konusuyor() ? .45 : 1, y = performance.now() < kesB; if (mikK !== mikE) { mikE = mikK; kn.gain.setTargetAtTime(ayar.konus * (mikK ? .34 : 1), z, mikK ? .08 : .4); } mk.gain.setTargetAtTime(y ? 0 : k, z, y ? .015 : k < 1 ? .16 : .7); ort.gain.setTargetAtTime(y ? .12 : mikK ? .28 : k < 1 ? .45 : 1, z, y ? .02 : .15); }
+function kis() { if (!c) return; const z = c.currentTime, kz = mod === "kazan", k = mikK ? kz ? .5 : .26 : konusuyor() ? kz ? .7 : .45 : 1, y = performance.now() < kesB && !kz; if (mikK !== mikE) { mikE = mikK; kn.gain.setTargetAtTime(ayar.konus * (mikK ? .34 : 1), z, mikK ? .08 : .4); } mk.gain.setTargetAtTime(y ? 0 : k, z, y ? .015 : k < 1 ? .16 : .7); ort.gain.setTargetAtTime(y ? .12 : mikK ? .28 : k < 1 ? .45 : 1, z, y ? .02 : .15); }
 export function muzikKes(ms) { kesB = performance.now() + ms; kis(); setTimeout(kis, ms + 30); }
 export function muzikAc() { kesB = 0; kis(); }
 /* sesin hoparlörden çıkmasına kadar geçen süre (ms) */
@@ -91,15 +91,20 @@ export function sessizlik(ms) { if (!c) return; const z = c.currentTime; susturB
 /* patlamadan sonra kulak çınlaması: sesler boğulur, ince bir ton söner. g: kendi elinde 1, uzakta daha az */
 export function cinla(g) { if (!c) return; const z = c.currentTime, s = 1.4 + g * 2.6; suzgec.frequency.cancelScheduledValues(z); suzgec.frequency.setValueAtTime(20000 - g * 19300, z + .28); suzgec.frequency.exponentialRampToValueAtTime(20000, z + .28 + s); if (ayar.efekt) { tin(z + .2, 3900, s, .035 * g + .008); tin(z + .2, 4120, s * .8, .018 * g); } }
 /* 0 sakin · .5 itiraz ve kablo seçimi · 1 kablo kesiliyor · "kazan" bitiş */
-let sonK = 0, sonB = 0, sonZ = 0, sonN = 0; let mod = "sakin"; export function gerilim(g) { gerG = g; if (mod !== "kazan") muzikBak(); }
-export function muzik(m) { mod = m; if (m === "kazan" && muz.kazan) { try { muz.kazan.e.currentTime = 0; } catch (e) { } } muzikBak(); }
+/* Kazanma müziği maç başına bir kez, baştan sona çalar. kazBit: doğal sonuna geldi (ya da hiç başlamadı); yeni bir maç kazanılana dek yeniden başlamaz. Durdurulursa kaldığı yerden sürer */
+let kazBit = true; let sonK = 0, sonB = 0, sonZ = 0, sonN = 0; let mod = "sakin"; export function gerilim(g) { gerG = g; if (mod !== "kazan") muzikBak(); }
+export function muzik(m) { mod = m; if (m === "kazan") { kazBit = false; if (muz.kazan) try { clearTimeout(muz.kazan.t); muz.kazan.e.pause(); muz.kazan.e.currentTime = 0; } catch (e) { } } else kazBit = true; muzikBak(); kis(); }
 function muzikBak() {
   if (!c) return; const z = c.currentTime, h = mod === "kazan" ? { sakin: 0, gerilim: 0, kazan: 1 } : { sakin: sonK || gerG > .45 ? 0 : gerG > .3 ? .8 : 1.05, gerilim: sonK ? 0 : gerG > .8 ? 1.15 : gerG > .45 ? .85 : 0, kazan: 0 };
-  for (const a in muz) { const m = muz[a]; m.v.gain.setTargetAtTime(h[a], z, h[a] ? .35 : .22); clearTimeout(m.t); if (h[a] && ayar.muzik && !document.hidden) { if (m.e.paused) m.e.play().catch(() => { }); } else if (!m.e.paused) m.t = setTimeout(() => m.e.pause(), 1300); }
+  for (const a in muz) {
+    const m = muz[a], kz = a === "kazan"; m.v.gain.setTargetAtTime(h[a], z, h[a] ? kz ? .05 : .35 : kz ? .45 : .22); clearTimeout(m.t);
+    if (h[a] && kz) { if (!kazBit && !m.e.ended && m.e.paused && !document.hidden && (ayar.muzik || m.e.currentTime > 0)) m.e.play().catch(() => { }); continue; }   /* sesi sıfırlamak da müziği durdurmaz: açılınca olduğu yerden duyulur */
+    if (h[a] && ayar.muzik && !document.hidden) { if (m.e.paused) m.e.play().catch(() => { }); } else if (!m.e.paused) m.t = setTimeout(() => m.e.pause(), kz ? 2400 : 1300);
+  }
 }
 document.addEventListener("visibilitychange", () => { if (!c) return; if (document.hidden) { for (const a in muz) muz[a].e.pause(); c.suspend(); } else { c.resume(); muzikBak(); } });
 /* son kablo: müzik susar; kalp atışı hızlanırken saatin tik takı ağırlaşır */
-export function sonSahne(a) { sonK = a ? 1 : 0; if (c) { sonB = c.currentTime; sonZ = c.currentTime + .25; sonN = 0; kalZ = c.currentTime + .1; } muzikBak(); }
+export function sonSahne(a) { sonK = a ? 1 : 0; if (a && muz.kazan) muz.kazan.e.preload = "auto"; if (c) { sonB = c.currentTime; sonZ = c.currentTime + .25; sonN = 0; kalZ = c.currentTime + .1; } muzikBak(); }
 let kalZ = 0; function sonSes() { const z = c.currentTime, u = z - sonB; if (z + .06 > sonZ) { cal("tiktak", 1.5); sonN++; sonZ = Math.max(z, sonZ) + .42 + sonN * .12; } if (z + .06 > kalZ) { const t = Math.max(z, kalZ), g = Math.min(1, .55 + u * .12); tin(t, 62, .17, .85 * g, "sine", 40); tin(t + .20, 54, .20, .62 * g, "sine", 34); kalZ = t + Math.max(.52, .92 - u * .085); } }
 function saat() { if (sonK && c && c.state === "running" && performance.now() >= susturB) return ayar.efekt && sonSes(); if (!c || c.state !== "running" || gerG <= .52 || performance.now() < susturB || performance.now() < kesB) { tkN = 0; tkZ = c ? c.currentTime : 0; return; } const z = c.currentTime, hiz = gerG > .8 ? Math.max(.085, .30 - tkN * .02) : .56; if (z + .06 > tkZ) { tkZ = Math.max(z, tkZ) + hiz; tkN++; cal("tiktak", gerG > .8 ? 1.5 : .9); if (gerG > .8 && tkN % 2) tin(z, 54, .16, .4, "sine", 38); } }
 /* ---- konuşma dosyaları ---- */

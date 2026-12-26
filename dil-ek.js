@@ -1802,6 +1802,29 @@ Masayı kuran|Host|Yê ku mase daniye|منشئ الطاولة
 Boş yerlere bot koyup başlat|Fill with bots and start|Cihên vala bi botan tije bike û dest pê bike|املأ الأماكن بالروبوتات وابدأ
 Masayı kuran oyunu başlatınca oyun açılır.|The game opens when the host starts it.|Dema yê ku mase daniye dest pê bike, lîstik vedibe.|تبدأ اللعبة عندما يبدأها منشئ الطاولة.
 Masadan kalk|Leave the table|Ji maseyê rabe|غادر الطاولة
+Nasıl oynanır|How to play|Çawa tê lîstin|كيف تلعب
+Profilini düzenle|Edit your profile|Profîla xwe sererast bike|عدّل ملفك
+Profilin|Your profile|Profîla te|ملفك
+Kodun varsa|If you have a code|Ger koda te hebe|إذا كان لديك رمز
+Kodun yoksa|If you don't have a code|Ger koda te tune be|إذا لم يكن لديك رمز
+Masa açılınca kodu arkadaşlarına gönderirsin.|Once the table opens, send the code to your friends.|Dema mase vebe tu kodê ji hevalên xwe re dişînî.|عند فتح الطاولة ترسل الرمز إلى أصدقائك.
+Bu maçtan sonra uygulanacak|Will apply after this match|Dê piştî vê maçê were sepandin|سيُطبَّق بعد هذه المباراة
+Oyun sürüyor, sıran gelince oynamayı unutma.|The game is still running, don't miss your turn.|Lîstik didome, dema dora te tê ji bîr neke.|اللعبة مستمرة، لا تنسَ دورك.
+Masadan kalkıyor musun?|Leaving the table?|Tu ji maseyê radibî?|هل ستغادر الطاولة؟
+Yerin boşalır. Yeniden girmek için masa kodunu yazman gerekir.|Your seat opens up. You'll need the table code to come back.|Cihê te vala dibe. Ji bo vegerê divê tu koda maseyê binivîsî.|سيصبح مقعدك شاغرًا. ستحتاج إلى رمز الطاولة للعودة.
+Bu oyun biter, menüye dönersin.|This game ends and you go back to the menu.|Ev lîstik diqede, tu vedigerî menuyê.|تنتهي هذه اللعبة وتعود إلى القائمة.
+Evet, kalk|Yes, leave|Erê, rabe|نعم، غادر
+Kal|Stay|Bimîne|ابقَ
+Önce kart seç|Pick a card first|Pêşî kartekê hilbijêre|اختر ورقة أولًا
+Görüntü geri gelmedi|The picture didn't come back|Dîmen venegeriya|لم تعد الصورة
+Görüntü hazırlanıyor|Preparing the picture|Dîmen tê amadekirin|جارٍ تجهيز الصورة
+Telefonun oyunun görüntüsünü kapattı. Arkadaki uygulamaları kapatıp yeniden dene.|Your phone shut off the game's graphics. Close background apps and try again.|Telefona te dîmena lîstikê girt. Sepanên li paş bigire û dîsa biceribîne.|أوقف هاتفك صورة اللعبة. أغلق التطبيقات في الخلفية وحاول مجددًا.
+Düşük grafikle aç|Open with low graphics|Bi grafîkên nizm veke|افتح برسومات منخفضة
+Ödüllerin geliyor|Loading your rewards|Xelatên te tên|جارٍ تحميل مكافآتك
+Ödüllere şu an ulaşılamıyor. İnternetini kontrol edip yeniden dene.|Rewards can't be reached right now. Check your internet and try again.|Niha xelat nayên gihîştin. Înterneta xwe kontrol bike û dîsa biceribîne.|تعذّر الوصول إلى المكافآت الآن. تحقق من الإنترنت وحاول مجددًا.
+Önceki avatarlar|Previous avatars|Avatarên berê|الصور السابقة
+Sonraki avatarlar|Next avatars|Avatarên din|الصور التالية
+Elendin. Masanın sonunu izleyebilirsin. Altının maç bitince verilir, erken kalkarsan altın kazanamazsın.|You're out. You can watch the rest. Gold is given when the match ends; leave early and you get none.|Tu derketî. Tu dikarî dawiya maseyê temaşe bikî. Zêr di dawiya maçê de tê dayîn, zû rabî zêr nabî.|خرجت من اللعبة. يمكنك مشاهدة النهاية. يُمنح الذهب عند انتهاء المباراة، وإن غادرت مبكرًا فلن تكسب ذهبًا.
 Masaya hoş geldin|Welcome to the table|Bi xêr hatî maseyê|أهلًا بك إلى الطاولة
 As|Ace|As|آس
 Kız@kart|Queen|Keç|ملكة
