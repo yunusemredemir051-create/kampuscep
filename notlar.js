@@ -28,6 +28,10 @@
     ["ayrik-matematik", "Ayrık Matematik", "11 ünite · 7 çıkmış sınav", "BMÜ 241 BMÜ-241 BMÜ241 Ayrık İşlemsel Yapılar mantık küme bağıntı graf ağaç Boole Yrd. Doç. Dr. Mehmet Karaköse Yrd. Doç. Dr. Taner Tuncer"],
     ["olasilik-ve-istatistik", "Olasılık ve İstatistik", "10 ünite · 5 çıkmış sınav", "İST 234 İST234 İST 216 İST216 Mühendislik İstatistiği binom Poisson normal dağılım hipotez Yrd. Doç. Dr. Nurhan Halisdemir"]
   ].map(function (x) { return { ad: x[1], alt: x[2], ara: x[3], link: "ders.html?d=muhendislik/" + x[0] }; });
+  var SAGLIK = [
+    ["fizyoloji", "Fizyoloji", "12 ünite · 7 çıkmış sınav", "Fizyoloji 1 Fizyoloji 2 Fizyoloji I II hücre sinir kas kan kalp EKG dolaşım solunum böbrek sindirim hormon endokrin"],
+    ["tibbi-biyoloji-ve-genetik", "Tıbbi Biyoloji ve Genetik", "10 ünite · 3 çıkmış sınav", "Tıbbi Genetik Biyoloji DNA RNA kromozom karyotip kalıtım mutasyon prenatal tanı"]
+  ].map(function (x) { return { ad: x[1], alt: x[2], ara: x[3], link: "ders.html?d=saglik/" + x[0] }; });
   var e = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   /* Aramada büyük/küçük harf ve Türkçe karakter farkı gözetilmez: "istatıstık", "Istatistik" ve "istatistik" aynı sonucu verir */
   var sade = function (s) { return String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
@@ -52,14 +56,14 @@
     var l = (ybsDersleri[sinif] || []).filter(function (d) { return String(d.donem || 1) === donem && !ortakMi(d); });
     l = l.filter(function (d) { return d.link; }).concat(l.filter(function (d) { return !d.link; }));
     var sinifH = l.length ? grup(sinif + ". sınıf dersleri", "Yönetim Bilişim Sistemleri", l) : '<div class="kb"><h3>' + sinif + '. sınıf dersleri</h3><p>Bu dönemin dersleri yakında eklenecek.</p></div>';
-    var ortakH = '<div id="nt-ortak">' + grup("Ortak dersler", "Bütün bölümler", ORTAK) + '</div><div id="nt-secmeli">' + grup("Seçmeli dersler", "Bütün bölümler", SECMELI) + '</div><div id="nt-iibf">' + grup("İktisadi ve İdari Bilimler Fakültesi", "", IIBF) + '</div><div id="nt-muhendislik">' + grup("Mühendislik Fakültesi", "", MUH) + "</div>";
+    var ortakH = '<div id="nt-ortak">' + grup("Ortak dersler", "Bütün bölümler", ORTAK) + '</div><div id="nt-secmeli">' + grup("Seçmeli dersler", "Bütün bölümler", SECMELI) + '</div><div id="nt-iibf">' + grup("İktisadi ve İdari Bilimler Fakültesi", "", IIBF) + '</div><div id="nt-muhendislik">' + grup("Mühendislik Fakültesi", "", MUH) + '</div><div id="nt-saglik">' + grup("Sağlık Bilimleri Fakültesi", "", SAGLIK) + "</div>";
     /* Bölümü YBS olmayan öğrenciye önce kendi işine yarayan ortak dersler gösterilir */
     var once = prof.bolum !== "ybs" && localStorage.getItem("kc-birim");
     return (once ? ortakH + sinifH : sinifH + ortakH) + '<a class="kd ikincil" href="dersler.html">Bütün konu özetleri</a>';
   }
   function sonuc(q) {
     var k = sade(q).split(/\s+/).filter(Boolean), uyar = function (m) { m = sade(m); return k.every(function (x) { return m.indexOf(x) >= 0; }); }, d = [], gor = {};
-    ORTAK.forEach(function (x) { d.push([x, "Ortak ders"]); }); SECMELI.forEach(function (x) { d.push([x, "Seçmeli ders"]); }); IIBF.forEach(function (x) { d.push([x, "İktisadi ve İdari Bilimler Fakültesi"]); }); MUH.forEach(function (x) { d.push([x, "Mühendislik Fakültesi"]); });
+    ORTAK.forEach(function (x) { d.push([x, "Ortak ders"]); }); SECMELI.forEach(function (x) { d.push([x, "Seçmeli ders"]); }); IIBF.forEach(function (x) { d.push([x, "İktisadi ve İdari Bilimler Fakültesi"]); }); MUH.forEach(function (x) { d.push([x, "Mühendislik Fakültesi"]); }); SAGLIK.forEach(function (x) { d.push([x, "Sağlık Bilimleri Fakültesi"]); });
     [1, 2, 3, 4].forEach(function (s) { (ybsDersleri[s] || []).forEach(function (x) { d.push([x, "YBS · " + s + ". sınıf"]); }); });
     d = d.filter(function (x) { if (!uyar(x[0].ad + " " + (x[0].kod || "") + " " + (x[0].hoca || "") + " " + (x[0].ara || "")) || (x[0].link && gor[x[0].link])) return false; if (x[0].link) gor[x[0].link] = 1; return true; });
     var u = (unite || []).filter(function (x) { return uyar(x.ad); }).slice(0, 25);
