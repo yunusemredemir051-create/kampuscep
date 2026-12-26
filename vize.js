@@ -141,7 +141,7 @@
     var d = durum(v, simdi);
     var cip = d.k === "ileri" ? (v.link ? ["not", "Notlar ›"] : ["", d.y]) : d.k === "bitti" ? ["", "Bitti"] : [d.k, d.y];
     var alt = '<span class="vz-saat">' + v.s + "</span>" + (v.hoca ? " · <span data-ceviri-yok>" + esc(v.hoca) + "</span>" : "") + (v.not ? " · <span" + (/\d/.test(v.not) ? " data-ceviri-yok" : "") + ">" + esc(v.not) + "</span>" : "") +
-      (d.k === "ileri" && v.link ? " · " + d.y : "");
+      (d.k === "ileri" && v.link ? " · <span>" + d.y + "</span>" : "");
     var ic = '<div class="vz-tarih"><b>' + v.bas.getDate() + "</b><small>" + GUN_K[v.bas.getDay()] + "</small></div>" +
       '<div class="vz-orta"><b>' + esc(v.ad) + "</b><small>" + alt + "</small></div>" +
       '<span class="vz-cip ' + cip[0] + '">' + cip[1] + "</span>";
