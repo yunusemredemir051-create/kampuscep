@@ -15,10 +15,8 @@ if (kutu && H.length && window.FIREBASE_AYAR) {
     let sayi = null; try { const k = JSON.parse(localStorage.getItem("kc-hb-pop") || "null"); if (k && Date.now() - k.t < 6 * 36e5) sayi = k.g; } catch (e) {}
     if (!sayi) {
     /* Kitaplık yalnızca burada iner: Google cevap vermezse haber sayfası beklemez */
-    let initializeAppCheck, ReCaptchaEnterpriseProvider, initializeApp, getApps, getFirestore, collection, query, orderBy, limit, getDocs;
-    try { [{ initializeAppCheck, ReCaptchaEnterpriseProvider }, { initializeApp, getApps }, { getFirestore, collection, query, orderBy, limit, getDocs }] = await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]); } catch (e) { return; }
-    const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_AYAR);
-    if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: false }); } catch (e) {} }
+    let app, getFirestore, collection, query, orderBy, limit, getDocs;
+    try { [{ app }, { getFirestore, collection, query, orderBy, limit, getDocs }] = await Promise.all([import("./kc-firebase.js?v=12138"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]); } catch (e) { return; }
     sayi = {};
     try {
       const s = await getDocs(query(collection(getFirestore(app), "haberOkunma"), orderBy("okunma", "desc"), limit(60)));

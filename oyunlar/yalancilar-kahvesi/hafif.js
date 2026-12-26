@@ -3,7 +3,7 @@
    · Iz: yüzdeki ve kıyafetteki kan ile yiyecek lekeleri tek dokuya yazılır; gölgelendiricide hesap yapılmaz
    · hafifKarakter: altı parça yerine tek ağ, tek atlas (15 bin ya da 8 bin üçgen)
    · ucuz: ağır malzemeyi hafifine çevirir · Toplu: aynı parçaları tek çizimde toplar · Golge: yumuşak sahte gölge · uzakMal, birlestir: salondaki insanlar */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=31601";
+import * as T from "/oyunlar/uc/three.js?v=32138";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = (a, b, x) => { x = k01((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 let gl_ = null, etcVar = false;
 export function hafifKur(R) { gl_ = R; etcVar = !!R.getContext().getExtension("WEBGL_compressed_texture_etc") && "DecompressionStream" in window; }
@@ -90,16 +90,16 @@ export function tp(m, renkli) { m.userData.tp = 1; if (renkli) m.userData.renkli
 export class Toplu {
   constructor(s) { this.s = s; this.g = new T.Group(); this.g.matrixAutoUpdate = false; s.add(this.g); this.h = new Map(); this.l = []; }
   havuz(o, m) {
-    let a = this.h.get(m); if (!a) this.h.set(m, a = new Map()); let k = a.get(o.geometry); if (!k) { a.set(o.geometry, k = { geo: o.geometry, m, n: 0, en: 0, i: null, bos: 0 }); this.l.push(k); } return k;
+    let a = this.h.get(m); if (!a) this.h.set(m, a = new Map()); let k = a.get(o.geometry); for (; k && k.g !== o.castShadow; k = k.es); if (!k) { a.set(o.geometry, k = { geo: o.geometry, m, g: o.castShadow, o, es: a.get(o.geometry), n: 0, en: 0, i: null, bos: 0 }); this.l.push(k); } return k;
   }
-  buyut(k) { const e = k.i, en = Math.max(8, k.en * 2), i = new T.InstancedMesh(k.geo, k.m, en); i.frustumCulled = i.matrixAutoUpdate = false; i.userData.toplu = 1; i.instanceMatrix.setUsage(35048); if (k.m.userData.renkli) { i.instanceColor = new T.InstancedBufferAttribute(new Float32Array(en * 3).fill(1), 3); i.instanceColor.setUsage(35048); if (e) i.instanceColor.array.set(e.instanceColor.array); } if (e) { i.instanceMatrix.array.set(e.instanceMatrix.array); this.g.remove(e); e.dispose(); } k.i = i; k.en = en; this.g.add(i); }
+  buyut(k) { const e = k.i, en = Math.max(8, k.en * 2), i = new T.InstancedMesh(k.geo, k.m, en); i.frustumCulled = i.matrixAutoUpdate = false; i.userData.toplu = 1; i.castShadow = k.g; i.receiveShadow = k.o.receiveShadow; if (k.g) { i.onBeforeShadow = k.o.onBeforeShadow; i.onAfterShadow = k.o.onAfterShadow; } i.instanceMatrix.setUsage(35048); if (k.m.userData.renkli) { i.instanceColor = new T.InstancedBufferAttribute(new Float32Array(en * 3).fill(1), 3); i.instanceColor.setUsage(35048); if (e) i.instanceColor.array.set(e.instanceColor.array); } if (e) { i.instanceMatrix.array.set(e.instanceMatrix.array); this.g.remove(e); e.dispose(); } k.i = i; k.en = en; this.g.add(i); }
   topla(c) {
     for (const k of this.l) k.n = 0; let u = 0; YIG[u++] = this.s; while (u) {
       const o = YIG[--u]; if (!o.visible || o === this.g) continue; if (o.isMesh && !o.isInstancedMesh && o.material.userData && o.material.userData.tp) {
         const m = o.material, k = this.havuz(o, m); if (k.n >= k.en) this.buyut(k); o.layers.mask = 2; if (m.userData.pul) { _p.setFromMatrixPosition(o.matrixWorld); _s.setFromMatrixScale(o.matrixWorld); _m.compose(_p, c.quaternion, _s).toArray(k.i.instanceMatrix.array, k.n * 16); } else o.matrixWorld.toArray(k.i.instanceMatrix.array, k.n * 16); if (m.userData.renkli) (o.userData.renk || BEYAZ).toArray(k.i.instanceColor.array, k.n * 3); if (!k.n) k.i.renderOrder = o.renderOrder; k.n++;
       } const h = o.children; for (let i = 0; i < h.length; i++) YIG[u++] = h[i];
     }
-    for (let j = this.l.length - 1; j >= 0; j--) { const k = this.l[j]; if (!k.i) continue; k.i.visible = k.n > 0; k.i.count = k.n; if (k.n) { k.bos = 0; k.i.instanceMatrix.needsUpdate = true; if (k.i.instanceColor) k.i.instanceColor.needsUpdate = true; } else if (++k.bos > 7200) { this.g.remove(k.i); k.i.dispose(); this.h.get(k.m).delete(k.geo); this.l.splice(j, 1); } }
+    for (let j = this.l.length - 1; j >= 0; j--) { const k = this.l[j]; if (!k.i) continue; k.i.visible = k.n > 0; k.i.count = k.n; if (k.n) { k.bos = 0; k.i.instanceMatrix.needsUpdate = true; if (k.i.instanceColor) k.i.instanceColor.needsUpdate = true; } else if (++k.bos > 7200) { this.g.remove(k.i); k.i.dispose(); const a = this.h.get(k.m), b = a.get(k.geo); if (b !== k) { let q = b; while (q.es !== k) q = q.es; q.es = k.es; } else if (k.es) a.set(k.geo, k.es); else a.delete(k.geo); this.l.splice(j, 1); } }
   }
 }
 const BEYAZ = new T.Color("#ffffff");
@@ -120,19 +120,41 @@ const UZ = new Map();
 export function uzakMal(map, ton) {
   const m = new T.MeshLambertMaterial({ map, vertexColors: true }), kr = { value: new T.Color(ton[0]) }, ky = { value: new T.Color(ton[1]) }; m.customProgramCacheKey = () => "uzak"; m.onBeforeCompile = s => { s.uniforms.tKr = kr; s.uniforms.tKy = ky; s.fragmentShader = "uniform vec3 tKr; uniform vec3 tKy;\n" + s.fragmentShader.replace("#include <color_fragment>", "diffuseColor.rgb *= vColor.rgb * (vColor.a > 0.35 && vColor.a < 0.62 ? tKr : vColor.a < 0.2 ? tKy : vec3(1.0));").replace("#include <opaque_fragment>", "outgoingLight += diffuseColor.rgb * vec3(0.95, 0.74, 0.54); diffuseColor.a = 1.0;\n#include <opaque_fragment>"); }; return m;
 }
-export function uzakDoku(ad, taban) { let d = UZ.get(ad); if (!d) UZ.set(ad, d = etcDoku(taban + "h/" + ad + "-u", 0, { v: "?v=11601" }).catch(e => { UZ.delete(ad); throw e; })); return d; }
+export function uzakDoku(ad, taban) { let d = UZ.get(ad); if (!d) UZ.set(ad, d = etcDoku(taban + "h/" + ad + "-u", 0, { v: "?v=12138" }).catch(e => { UZ.delete(ad); throw e; })); return d; }
 export function uzakBosalt() { UZ.forEach(d => d.then(t => t.dispose()).catch(() => { })); UZ.clear(); }
 /* bir kemiğe takılı bütün parçalar (şapka, gözlük, önlük…) tek ağda birleşir; renk köşeye yazılır */
 const BIR = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); BIR.customProgramCacheKey = () => "birles"; BIR.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <opaque_fragment>", "outgoingLight += diffuseColor.rgb * vec3(0.80, 0.62, 0.46);\n#include <opaque_fragment>"); };
-export function birlestir(kok, haric) {
-  const L = [], sil = []; kok.updateWorldMatrix(true, true); const ters = new T.Matrix4().copy(kok.matrixWorld).invert(); for (const c of kok.children) { if (c.isBone || c === haric) continue; let var_ = 0; c.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.material.map || o.material.transparent) return; let g = o.geometry.clone(); g.applyMatrix4(_m.copy(o.matrixWorld).premultiply(ters)); for (const a in g.attributes) if (a !== "position" && a !== "normal") g.deleteAttribute(a); if (g.index) g = g.toNonIndexed(); const n = g.attributes.position.count, k = new Float32Array(n * 3), r = o.material.color; for (let i = 0; i < n; i++) r.toArray(k, i * 3); g.setAttribute("color", new T.BufferAttribute(k, 3)); L.push(g); var_ = 1; }); if (var_) sil.push(c); }
-  if (!L.length) return null; const g = T.mergeGeometries(L); L.forEach(x => x.dispose()); sil.forEach(c => kok.remove(c)); const o = new T.Mesh(g, BIR); kok.add(o); return o;
+/* gerçekçi salondaki kıyafet, şapka ve çalgılar: kendi renginde hafifçe ışıyan mat malzeme; ışıma şiddeti her köşede ayrı durur */
+const BIR2 = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); BIR2.customProgramCacheKey = () => "birles2"; BIR2.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float isi; varying float vIsi;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvIsi = isi;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vIsi;").replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vIsi;"); };
+export function birlestir(kok, haric, tam) {
+  const L = [], sil = []; kok.updateWorldMatrix(true, true); const ters = new T.Matrix4().copy(kok.matrixWorld).invert(); for (const c of kok.children) { if (c.isBone || c === haric) continue; let var_ = 0; c.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.material.map || o.material.transparent) return; let g = o.geometry.clone(); g.applyMatrix4(_m.copy(o.matrixWorld).premultiply(ters)); for (const a in g.attributes) if (a !== "position" && a !== "normal") g.deleteAttribute(a); if (g.index) g = g.toNonIndexed(); const n = g.attributes.position.count, k = new Float32Array(n * 3), r = o.material.color; for (let i = 0; i < n; i++) r.toArray(k, i * 3); g.setAttribute("color", new T.BufferAttribute(k, 3)); if (tam) g.setAttribute("isi", new T.BufferAttribute(new Float32Array(n).fill(o.material.emissiveIntensity || 0), 1)); L.push(g); var_ = 1; }); if (var_) sil.push(c); }
+  if (!L.length) return null; const g = T.mergeGeometries(L); L.forEach(x => x.dispose()); sil.forEach(c => kok.remove(c)); const o = new T.Mesh(g, tam ? BIR2 : BIR); kok.add(o); return o;
 }
 /* Gerçekçi modellerin yanında gelen seyrek üçgen dizinleri (tasarim/3b/oyun/hafif/sade.mjs): aynı köşeler, daha az üçgen. kurk: kürk katmanları · <ad>_g: gölge geçişi · <ad>_u: uzaktaki bomba ve pense. Sahneden çıkarılır, dizinleri ada göre döner */
 export function dizinAl(kok) { const D = {}, S = []; kok.traverse(o => { const m = o.isMesh && /^(kurk|\w+?_[gu])(?:_\d+)?$/.exec(o.name); if (m) { D[m[1]] = o.geometry.index; S.push(o); } }); S.forEach(o => o.removeFromParent()); return D; }
-/* golge: gölge haritası çizilirken, uzak: kamera "sinir" metreden uzaktayken kullanılacak dizin. Biçim ve bellek ortaktır, yalnızca hangi üçgenlerin çizileceği değişir */
+/* aynı köşeleri kullanan, daha az üçgenli ikinci biçim (masanın karşısındaki bomba ile pense) */
+export function uzakBicim(g, uzak) { if (!uzak) return g; const u = new T.BufferGeometry(); for (const n in g.attributes) u.setAttribute(n, g.attributes[n]); u.setIndex(uzak); return u; }
+/* golge: gölge haritası çizilirken, uzak: kamera "sinir" metreden uzaktayken kullanılacak dizin. yakinlik: kamera yakınlaşınca uzaklık da o oranda kısalır, seyrek biçim büyütülüp görülmez. Biçim ve bellek ortaktır, yalnızca hangi üçgenlerin çizileceği değişir */
 const _u = new T.Vector3();
-export function dizinle(m, golge, uzak, sinir = 0) {
+export function dizinle(m, golge, uzak, sinir = 0, yakinlik) {
   if (golge) { let d; m.onBeforeShadow = () => { d = m.geometry.index; m.geometry.index = golge; }; m.onAfterShadow = () => { m.geometry.index = d; }; }
-  if (uzak) { let d; m.onBeforeRender = (r, s, c) => { d = m.geometry.index; if (!sinir || _u.setFromMatrixPosition(m.matrixWorld).distanceTo(c.position) > sinir) m.geometry.index = uzak; }; m.onAfterRender = () => { m.geometry.index = d; }; }
+  if (uzak) { let d; m.onBeforeRender = (r, s, c) => { d = m.geometry.index; if (m.userData.yakin) return; if (!sinir || _u.setFromMatrixPosition(m.matrixWorld).distanceTo(c.position) * (yakinlik ? 1.732 / c.projectionMatrix.elements[5] : 1) > sinir) m.geometry.index = uzak; }; m.onAfterRender = () => { m.geometry.index = d; }; }
+}
+/* Salondaki müşterinin yüzü dışındaki parçaları (beden, göz, ağız içi, saç, alt) tek ağa, üç malzeme tek malzemeye iner: beş çizim yerine bir.
+   Parçaların kemik listesi ve ölçeği ayrıdır; hepsi bedenin bağlanma uzayına taşınır. tur: 0 beden kaplaması, 1 göz kaplaması, 2 düz renk */
+export function parcalariBirlestir(kok, ag, dz, sinir) {
+  const A = ["beden", "goz", "ic", "sac", "alt"].filter(n => ag[n]), S0 = ag.beden.skeleton, kem = S0.bones.slice(), ters = S0.boneInverses.map(m => m.clone()), P = [], N = [], U = [], C = [], I = [], W = [], R = [], ix = [], uz = [], v = new T.Vector3(); let t0 = 0;
+  for (const n of A) {
+    const o = ag[n], g = o.geometry, a = g.attributes, s = o.skeleton, D = new T.Matrix4(); if (n !== "beden") { const k = s.bones.findIndex(b => S0.bones.includes(b)); if (k < 0) return null; D.copy(S0.boneInverses[S0.bones.indexOf(s.bones[k])]).invert().multiply(s.boneInverses[k]); }
+    const Dt = D.clone().invert(), nm = new T.Matrix3().getNormalMatrix(D), es = s.bones.map((b, i) => { let k = kem.indexOf(b); if (k < 0) { k = kem.length; kem.push(b); ters.push(new T.Matrix4().multiplyMatrices(s.boneInverses[i], Dt)); } return k; }), r = o.material.color, tur = n === "beden" ? 0 : n === "goz" ? 1 : 2, u = g.index.array, f = dz[n + "_u"] ? dz[n + "_u"].array : u;
+    for (let i = 0; i < a.position.count; i++) {
+      v.fromBufferAttribute(a.position, i).applyMatrix4(D); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); if (a.uv) U.push(a.uv.getX(i), a.uv.getY(i)); else U.push(0, 0);
+      if (tur < 2) C.push(r.r, r.g, r.b); else C.push(r.r * a.color.getX(i), r.g * a.color.getY(i), r.b * a.color.getZ(i)); I.push(es[a.skinIndex.getX(i)], es[a.skinIndex.getY(i)], es[a.skinIndex.getZ(i)], es[a.skinIndex.getW(i)]); W.push(a.skinWeight.getX(i), a.skinWeight.getY(i), a.skinWeight.getZ(i), a.skinWeight.getW(i)); R.push(tur);
+    }
+    for (const i of u) ix.push(i + t0); for (const i of f) uz.push(i + t0); t0 += a.position.count;
+  }
+  const g = new T.BufferGeometry(), F = (n, d, k) => g.setAttribute(n, new T.BufferAttribute(new Float32Array(d), k)); F("position", P, 3); F("normal", N, 3); F("uv", U, 2); F("color", C, 3); F("skinWeight", W, 4); F("tur", R, 1); g.setAttribute("skinIndex", new T.BufferAttribute(new Uint16Array(I), 4)); g.setIndex(new T.BufferAttribute(new Uint16Array(ix), 1));
+  const gz = ag.goz.material, m = new T.MeshLambertMaterial({ map: ag.beden.material.map, vertexColors: true }), duz = ag.alt.material.emissive; m.gMap = gz.map; m.customProgramCacheKey = () => "musteri"; m.onBeforeCompile = s => { s.uniforms.gMap = { value: m.gMap }; s.uniforms.duzI = { value: duz }; s.vertexShader = "attribute float tur; varying float vTur;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvTur = tur;"); s.fragmentShader = "uniform sampler2D gMap; uniform vec3 duzI; varying float vTur;\n" + s.fragmentShader.replace("#include <map_fragment>", "{ vec4 bd = texture2D(map, vMapUv), gd = texture2D(gMap, vMapUv); if (vTur < 0.5) diffuseColor *= bd; else if (vTur < 1.5) diffuseColor *= gd; }").replace("#include <emissivemap_fragment>", "totalEmissiveRadiance = vTur < 1.5 ? diffuseColor.rgb * 0.34 : duzI;"); };
+  const o = new T.SkinnedMesh(g, m); o.name = "govde"; o.frustumCulled = o.castShadow = o.receiveShadow = false; ag.beden.parent.add(o); o.updateMatrixWorld(true); o.bind(new T.Skeleton(kem, ters), new T.Matrix4()); dizinle(o, null, new T.BufferAttribute(new Uint16Array(uz), 1), sinir, 1);
+  for (const n of A) { ag[n].removeFromParent(); ag[n].geometry.dispose(); if (n !== "beden") delete ag[n]; } ag.beden = o; return o;
 }

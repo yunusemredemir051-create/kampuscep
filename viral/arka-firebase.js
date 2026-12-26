@@ -1,18 +1,14 @@
 /* VİRAL — Firebase bağlantısı. Veri düzeni: oyunlar/{kod} (+ oyuncular, cevaplar, kalpler, kontrol) ve viralEkran/{esKod}.
    Kim neyi yazabilir: firebase/firestore.rules */
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, connectAuthEmulator } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, setDoc, updateDoc, onSnapshot, query, where, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Yalnızca geliştirme: localhost'ta ?emu=1 ile Firebase Emulator'a bağlanır, canlı projeye dokunmaz */
 const emu = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("emu");
-const ayar = emu ? { apiKey: "demo", projectId: "demo-kampuscepte" } : window.FIREBASE_AYAR;
-const app = getApps().length ? getApps()[0] : initializeApp(ayar);
-if (!emu && !window.__kcAppCheck && window.KC_RECAPTCHA) {
-  try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); }
-}
-const auth = getAuth(app), db = getFirestore(app);
+const ayar = { apiKey: "demo", projectId: "demo-kampuscepte" };
+const { app, auth } = emu ? (a => ({ app: a, auth: getAuth(a) }))(getApps().length ? getApps()[0] : initializeApp(ayar)) : await import("../kc-oturum.js?v=12138");
+const db = getFirestore(app);
 if (emu) { connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); connectFirestoreEmulator(db, "127.0.0.1", 8080); }
 const ms = t => t && t.toMillis ? t.toMillis() : Date.now();
 
