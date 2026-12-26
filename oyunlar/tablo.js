@@ -14,7 +14,7 @@
   function hazirla_() { return Promise.all(["app", "app-check", "auth"].map(function (x) { return fetch("https://www.gstatic.com/firebasejs/10.12.2/firebase-" + x + ".js").then(function (r) { if (!r.ok) throw 0; return r.text(); }); })); }
   function hesap() {
     if (window.KC_TABLO_DENEME) return Promise.resolve(KC_TABLO_DENEME.hesap);
-    if (!hesapSoz) hesapSoz = betik("/yunusemredemir051-create/kampuscep/onizleme-116/firebase-ayar.js").then(hazirla_).then(function () { return import("/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/hesap.js?v=72139"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
+    if (!hesapSoz) hesapSoz = betik("/yunusemredemir051-create/kampuscep/onizleme-116/firebase-ayar.js").then(hazirla_).then(function () { return import("/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/hesap.js?v=72153"); }).then(function (h) { sakla(GIR, h.girisli() ? 1 : 0); return h; }); hesapSoz.catch(function () { hesapSoz = null; });
     return hesapSoz;
   }
   /* Sitenin neresinden girilmiş olursa olsun (yorum, Yol Arkadaşı, oyun) aynı oturum kullanılır. Firebase'i boşuna indirmemek için önce telefonda kayıtlı bir

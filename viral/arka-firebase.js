@@ -7,7 +7,7 @@ import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDoc
 /* Yalnızca geliştirme: localhost'ta ?emu=1 ile Firebase Emulator'a bağlanır, canlı projeye dokunmaz */
 const emu = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("emu");
 const ayar = { apiKey: "demo", projectId: "demo-kampuscepte" };
-const { app, auth } = emu ? (a => ({ app: a, auth: getAuth(a) }))(getApps().length ? getApps()[0] : initializeApp(ayar)) : await import("../kc-oturum.js?v=12139");
+const { app, auth } = emu ? (a => ({ app: a, auth: getAuth(a) }))(getApps().length ? getApps()[0] : initializeApp(ayar)) : await import("../kc-oturum.js?v=12153");
 const db = getFirestore(app);
 if (emu) { connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); connectFirestoreEmulator(db, "127.0.0.1", 8080); }
 const ms = t => t && t.toMillis ? t.toMillis() : Date.now();

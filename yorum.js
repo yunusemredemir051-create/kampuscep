@@ -2,7 +2,7 @@
    Puanlama & Yıldızlar: Tüm KYK yurtları için tek ortak havuzda toplanır.
    Yorumlar: Her yurda özel olarak ayrılır.
    Sitede yönetici paneli yoktur; moderasyon Firebase konsolundan yapılır. */
-import { app, auth } from "./kc-oturum.js?v=12139";
+import { app, auth } from "./kc-oturum.js?v=12153";
 import { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithCredential,
          linkWithPopup, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, deleteDoc, addDoc, onSnapshot, query, where,
