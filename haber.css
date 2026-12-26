@@ -26,7 +26,7 @@
   --hb-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif; }
 
 * { box-sizing: border-box; }
-html, body { background: var(--hb-zemin) !important; }
+html, body, html::before { background: var(--hb-zemin) !important; }
 .ozel-arka { display: none !important; } /* okuma için sade zemin; özel gün şeridi yine görünür */
 body { margin: 0; color: var(--hb-metin); font-family: var(--hb-sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
@@ -49,7 +49,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .hb-uygulama:hover { opacity: 1; text-decoration: underline; }
 
 /* ---------- Kategori çubuğu ---------- */
-.hb-kat { background: var(--hb-zemin); border-bottom: 1px solid var(--hb-cizgi); position: sticky; top: 0; z-index: 20; }
+.hb-kat { background: var(--hb-zemin); border-bottom: 1px solid var(--hb-cizgi); position: sticky; top: var(--ust-pay); z-index: 20; }
 .hb-kat .hb-ic { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .hb-kat .hb-ic::-webkit-scrollbar { display: none; }
 .hb-kat a, .hb-kat button { flex: none; font: 700 14px var(--hb-sans); color: var(--hb-metin-2); background: none; border: 0; padding: 15px 10px 13px; border-bottom: 3px solid transparent; text-decoration: none; cursor: pointer; white-space: nowrap; }
@@ -302,7 +302,7 @@ a.hb-gorsel:hover img, .hb-manset-kapak:hover img { transform: scale(1.035); }
 .hb-satir { border-bottom-color: var(--hb-cizgi); }
 
 /* Detay */
-.hb-ilerleme { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+.hb-ilerleme { position: fixed; top: var(--ust-pay); left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
 .hb-ilerleme i { display: block; height: 100%; background: var(--hb-vurgu); transform: scaleX(0); transform-origin: 0 50%; }
 .hb-makale > header h1 { text-wrap: balance; letter-spacing: -.022em; }
 .hb-kunye { border-top: 0; border-bottom: 0; padding: 0; margin-top: 22px; }

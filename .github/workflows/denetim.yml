@@ -87,6 +87,12 @@ jobs:
           - { ad: "çeviri 4", komut: "node testler/ceviri.test.mjs en,ku,ar 4/4" }
           - { ad: "ders ekranları", komut: "node testler/dersler.test.mjs tarayici" }
           - { ad: "dayanıklılık", komut: "node testler/dayaniklilik.test.mjs" }
+          - { ad: "yalancılar: kararma", komut: "node testler/yalancilar-ekran.test.mjs 1" }
+          - { ad: "yalancılar: grafik seçimi", komut: "node testler/yalancilar-ekran.test.mjs 2" }
+          - { ad: "yalancılar: görüntü kaybı", komut: "node testler/yalancilar-ekran.test.mjs 3" }
+          - { ad: "yalancılar: yatay ekran", komut: "node testler/yalancilar-ekran.test.mjs 4" }
+          - { ad: "yalancılar: kazanma müziği", komut: "node testler/yalancilar-ekran.test.mjs 5" }
+          - { ad: "yalancılar: ekranlar sığıyor", komut: "node testler/yalancilar-ekran.test.mjs 6" }
           - { ad: "yabancı kod çalışmıyor", komut: "node testler/kod-test.mjs" }
           - { ad: "tek giriş", komut: "npm pack --silent --pack-destination /tmp firebase@10.12.2 && mkdir /tmp/fb && tar xf /tmp/firebase-10.12.2.tgz -C /tmp/fb && FB=/tmp/fb/package node testler/giris-test.mjs" }
     steps:
