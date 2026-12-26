@@ -42,8 +42,8 @@ body .kap > main .kl-s { color: var(--yazi); }
 
 /* ---------- Site içi okuyucu ---------- */
 html.ok-acik, html.ok-acik body { overflow: hidden; }
-.ok { --ok-zemin: #dfe3ec; position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; background: var(--ok-zemin); color: var(--yazi); }
-.ok[hidden], .ok-durum[hidden], .ok-panel[hidden] { display: none; }
+.ok[role="dialog"] { --ok-zemin: #dfe3ec; position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; background: var(--ok-zemin); color: var(--yazi); }
+.ok[role="dialog"][hidden], .ok-durum[hidden], .ok-panel[hidden] { display: none; }
 .ok-ust, .ok-alt { position: relative; z-index: 2; flex: none; display: flex; align-items: center; gap: 2px; background: var(--kart); }
 .ok-ust { min-height: 58px; padding: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) 6px 0; border-bottom: 1px solid var(--cam-kenar); }
 .ok-alt { min-height: 58px; padding: 0 8px max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)); border-top: 1px solid var(--cam-kenar); }
