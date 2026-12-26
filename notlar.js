@@ -14,7 +14,11 @@
   ].map(function (x) { return { ad: x[1], alt: x[2], link: "ders.html?d=ortak/" + x[0] }; });
   var SECMELI = [["cevre-sorunlari", "Çevre Sorunları", "5 ünite · vize provası"], ["tarih-felsefesi", "Tarih Felsefesi", "1 çıkmış sınav"]].map(function (x) { return { ad: x[1], alt: x[2], link: "ders.html?d=secmeli/" + x[0] }; });
   /* YBS dışındaki bölümlerin dersleri. "ara" alanı yalnızca aramada kullanılır, ekranda gösterilmez (hoca adı, eski ders adları) */
-  var IIBF = [["genel-muhasebe", "Genel Muhasebe", "11 ünite · 4 çıkmış sınav", "Doç. Dr. Gamze Ayça Kaya Muhasebe I II"]].map(function (x) { return { ad: x[1], alt: x[2], ara: x[3], link: "ders.html?d=iibf/" + x[0] }; });
+  var IIBF = [
+    ["genel-muhasebe", "Genel Muhasebe", "11 ünite · 4 çıkmış sınav", "Doç. Dr. Gamze Ayça Kaya Muhasebe I II"],
+    ["hukuka-giris", "Hukuka Giriş", "12 ünite · 3 çıkmış sınav", "Temel Hukuk Hukukun Temel Kavramları medeni borçlar ceza miras anayasa Öğr. Gör. Muhammed Bakan"],
+    ["iktisada-giris", "İktisada Giriş", "14 ünite · 5 çıkmış sınav", "İktisat İktisada Giriş 1 2 I II Maliye mikro makro talep arz enflasyon milli gelir Dr. Öğr. Üyesi Şebnem Taş"]
+  ].map(function (x) { return { ad: x[1], alt: x[2], ara: x[3], link: "ders.html?d=iibf/" + x[0] }; });
   var MUH = [
     ["matematik-1", "Matematik I", "9 ünite · 9 çıkmış sınav", "Matematik 1 Genel Matematik Analiz limit türev integral"],
     ["matematik-2", "Matematik II", "10 ünite · 9 çıkmış sınav", "Matematik 2 Genel Matematik Analiz seri kısmi türev katlı integral"],
