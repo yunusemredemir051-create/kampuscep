@@ -92,7 +92,7 @@
     var u = (unite || []).filter(function (x) { return uyar(x.ad); }).slice(0, 25);
     var h = (d.length ? '<h2 class="kg">Dersler</h2><div class="kl">' + d.map(function (x) { return satir(x[0], x[1]); }).join("") + "</div>" : "") +
       (u.length ? '<h2 class="kg">Konular</h2><div class="kl">' + u.map(function (x) { return satir(x, x.ders); }).join("") + "</div>" : "");
-    return h || '<div class="kb"><img class="kb-g" src="/gorseller/bos-ekran.webp" alt="" loading="lazy"><h3>Sonuç bulunamadı</h3><p>Ders adını, hocayı ya da konuyu farklı yazmayı dene.</p><button type="button" class="kd ikincil" data-ni="istek" data-ders="' + e(q) + '">Not isteği gönder</button></div>';
+    return h || '<div class="kb"><img class="kb-g" src="/yunusemredemir051-create/kampuscep/onizleme-final-2/gorseller/bos-ekran.webp" alt="" loading="lazy"><h3>Sonuç bulunamadı</h3><p>Ders adını, hocayı ya da konuyu farklı yazmayı dene.</p><button type="button" class="kd ikincil" data-ni="istek" data-ders="' + e(q) + '">Not isteği gönder</button></div>';
   }
   function uniteYukle() {
     if (unite || yukleniyor) return; yukleniyor = true;
