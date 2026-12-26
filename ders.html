@@ -556,7 +556,7 @@ function belge(k) {
   const c = (ders.cikmis || []).find(x => "c-" + x.id === k); return c && { url: klasor + (c.pdf || c.gorsel), ad: c.ad, alt: "Çıkmış sorular", sekme: "cikmis" };
 }
 let okuGecmis = false, okuYuk = null;
-const okuYukle = () => okuYuk || (okuYuk = new Promise((ol, olmadi) => { const s = document.createElement("script"); s.src = "/okuyucu.js?v=1"; s.onload = ol; s.onerror = () => { okuYuk = null; olmadi(); }; document.body.appendChild(s); }));
+const okuYukle = () => okuYuk || (okuYuk = new Promise((ol, olmadi) => { const s = document.createElement("script"); s.src = "/okuyucu.js?v=2"; s.onload = ol; s.onerror = () => { okuYuk = null; olmadi(); }; document.body.appendChild(s); }));
 function okuAc(k, b) {
   if (!ICERIK.querySelector(`[data-kart="${k}"]`)) { sekmeSec(b.sekme); listeCiz(); }
   okuYukle().then(() => {

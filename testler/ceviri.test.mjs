@@ -38,7 +38,7 @@ const adim = [
   ...["ortalama", "final", "devam", "sayac", "pomodoro"].map((a) => ["Araç: " + a, "index.html#araclar", new Function(`KC_ARACLAR.ac("${a}")`)]),
   ["Ayarlar", "index.html#ayarlar"], ...["bolum", "sinif", "yurt"].map((a) => ["Seçim: " + a, "index.html#ayarlar", new Function(`document.getElementById("ay-${a}").click()`)]),
   ["Yol Arkadaşı", "yol-arkadasi/"], ["Ders: ortak", "ders.html?d=ortak/inkilap-tarihi-1"], ["Ders: YBS", "ders.html?d=ybs/2/istatistik"], ["Ders: çıkmış", "ders.html?d=ortak/turk-dili-1"],
-  ["Test", "ders.html?d=ybs/2/istatistik", () => [...document.querySelectorAll(".u2-butonlar .btn")][0]?.click()],
+  ["Test", "ders.html?d=ybs/2/istatistik#test-1"], ["Okuyucu", "ders.html?d=ybs/2/istatistik#oku-1"],
   ["Sınav Koçum", "koc.html"], ["Bütün dersler", "dersler.html"], ["Mağaza", "magaza.html"], ["Yurt sayfası", "ahmet-kabakli/"], ["Haberler", "haberler/"], ["Rehber", "rehber/"],
   ["Oyunlar", "oyunlar/", () => { localStorage.setItem("kc-oyunlar", '{"2048":{"n":3,"r":{"tek":900},"s":[{"p":300},{"p":900}]}}'); location.reload(); }],
   ...["2048", "yilan", "hafiza", "kelime-avi", "refleks", "bilgi", "sudoku"].flatMap((o) => [["Oyun: " + o, "oyunlar/" + o + "/"], ["Oynarken: " + o, "oyunlar/" + o + "/", () => document.querySelector("[data-is=basla]").click()], ["Duraklatınca: " + o, "oyunlar/" + o + "/", () => { document.querySelector("[data-is=basla]").click(); document.getElementById("oy-dur").click(); }]]),
