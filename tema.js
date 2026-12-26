@@ -258,7 +258,7 @@
       /* Katman ekranın en büyük yüksekliğinde sabit durur (adres çubuğu açılıp kapanınca oynamaz) ve kendi katmanında çizilir: kaydırırken yeniden boyanmaz. */
       "html body::before{" + sabit + "background:var(--arka)}html body::after{" + sabit + "background:" + tanecik() + "}" +
       /* telefondaki üst çubuk sayfanın arka planıyla aynı ışığı taşır: altında renk basamağı görünmez */
-      "@media (max-width:820px){html body header.mobil-ust.cam{background-color:var(--zemin)!important;background-image:var(--arka)!important;background-size:100vw 100vh!important;background-size:100vw 100lvh!important;background-position:0 0!important;background-repeat:no-repeat!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}}";
+      "@media (max-width:820px){html body header.mobil-ust.cam{background-color:var(--zemin)!important;background-image:var(--arka)!important;background-size:100vw 100vh!important;background-size:100vw 100lvh!important;background-position:0 calc(-1*var(--ust-pay))!important;background-repeat:no-repeat!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}}";
     stil(css);
   })();
   function renkOku() { var r = oku("kc-renk") || ""; return RENKLER.some(function (x) { return x.id === r; }) ? r : ""; }

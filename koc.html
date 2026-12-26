@@ -8,7 +8,7 @@
 <title>Sınav Koçum · Algoritma – KampüsCepte</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Sınav Koçum: seviye tespiti, adım adım konu anlatımı, anında geri bildirimli alıştırmalar, eksik tespiti, aralıklı tekrar ve gerçek sınav simülasyonu.">
-<link rel="stylesheet" href="/kc.css?v=8">
+<link rel="stylesheet" href="/kc.css?v=9">
 <style> 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
@@ -139,7 +139,7 @@ svg { flex: none; }
 .kk-gecmis .iyi { color: var(--yesil); } .kk-gecmis .zayif { color: var(--pembe); }
 
 /* ders */
-.ders-ilerle { position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 5; margin-bottom: 10px; }
+.ders-ilerle { position: sticky; top: calc(8px + var(--ust-pay)); z-index: 5; margin-bottom: 10px; }
 .ders-ilerle .cubuk { height: 6px; background: color-mix(in srgb,var(--yazi) 8%,transparent); }
 .ders { padding: 20px 18px; }
 .d-p { font-size: 16px; line-height: 1.72; margin: 0 0 16px; }
@@ -244,7 +244,7 @@ svg { flex: none; }
 .giris-l { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .giris-l div { text-align: center; padding: 12px 6px; border-radius: var(--r-2); background: var(--mavi-acik); }
 .giris-l b { display: block; font-size: 24px; letter-spacing: -.6px; color: var(--mavi); } .giris-l small { font-size: 12px; font-weight: 700; color: var(--soluk); }
 .giris-kural { margin: 0; padding-left: 20px; color: var(--soluk); font-size: 14px; line-height: 1.7; font-weight: 600; }
-.sv-ust { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 5; margin-bottom: 10px; }
+.sv-ust { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; position: sticky; top: calc(8px + var(--ust-pay)); z-index: 5; margin-bottom: 10px; }
 .sv-ust small { display: block; font-size: 12px; color: var(--soluk); font-weight: 700; } .sv-ust b { font-size: 16px; }
 .sv-sure { display: flex; gap: 6px; align-items: center; font: 700 17px var(--mono); padding: 8px 12px; border-radius: var(--r-2); background: var(--mavi-acik); color: var(--mavi); }
 .sv-sure svg { width: 18px; } .sv-sure.az { background: var(--pembe-acik); color: var(--pembe); }
@@ -324,7 +324,7 @@ html[data-tema="koyu"] .k-alt-l { background: none; }
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}</style>
-<script src="/tema.js?v=33"></script>
+<script src="/tema.js?v=34"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));</script>
 <link rel="stylesheet" href="/masaustu.css?v=4">
 <link rel="stylesheet" href="/uygulama.css?v=1">

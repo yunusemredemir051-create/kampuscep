@@ -8,7 +8,7 @@
 <title>Sponsorlarımız – KampüsCepte</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="KampüsCepte sponsorları: öğrencilere yakın işletmelerin menüleri, fiyatları ve iletişim bilgileri.">
-<link rel="stylesheet" href="/kc.css?v=8">
+<link rel="stylesheet" href="/kc.css?v=9">
 <style> 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
@@ -45,7 +45,7 @@ a { color: inherit; }
   background: var(--kart); border: 1px solid var(--cizgi); color: var(--yazi); transition: transform .12s, filter .15s; }
 .btn:active { transform: scale(.98); } .btn svg { width: 19px; height: 19px; }
 .btn.ana { background: var(--sp1); border-color: var(--sp1); color: #fff; box-shadow: var(--golge); }
-.sekme { display: flex; gap: 8px; overflow-x: auto; margin: 22px 0 12px; padding: 2px; scrollbar-width: none; position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 4; }
+.sekme { display: flex; gap: 8px; overflow-x: auto; margin: 22px 0 12px; padding: 2px; scrollbar-width: none; position: sticky; top: calc(8px + var(--ust-pay)); z-index: 4; }
 .sekme::-webkit-scrollbar { display: none; }
 .sekme a { flex: none; padding: 10px 15px; border-radius: var(--r-2); background: var(--cam); border: 1px solid var(--cam-kenar); font-weight: 700; font-size: 14px; text-decoration: none; }
 .sekme a.aktif { background: var(--yazi); color: #fff; border-color: var(--yazi); }
@@ -98,7 +98,7 @@ html[data-tema="koyu"] .sekme a.aktif { background: #e7eaf6; color: #0a1024; }
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-EN48D4XWNB");</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}</style>
-<script src="/tema.js?v=33"></script>
+<script src="/tema.js?v=34"></script>
 <link rel="stylesheet" href="/uygulama.css?v=1">
 </head>
 <body>
