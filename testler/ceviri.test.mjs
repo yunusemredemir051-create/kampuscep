@@ -1,4 +1,4 @@
-/* Yayından önce çeviri kontrolü.  Çalıştır:  node testler/ceviri.test.mjs   (dil seç: … en,ar)
+/* Yayından önce çeviri kontrolü.  Çalıştır:  node testler/ceviri.test.mjs   (dil seç: … en,ar · parça seç: … en,ku,ar 1/4)
    1) Sözlük: her satırda 4 dil dolu mu, aynı satır iki kez yazılmış mı?
    2) Sayfalar: her dilde 390 px açılır; Türkçe kalan metin, yatay taşma ve sayfa hatası aranır.
    Sorun varsa listeler ve 1 koduyla çıkar. Gerekli: npm i playwright (depoya eklenmez). */
@@ -39,7 +39,7 @@ const adim = [
   ["Ayarlar", "index.html#ayarlar"], ...["bolum", "sinif", "yurt"].map((a) => ["Seçim: " + a, "index.html#ayarlar", new Function(`document.getElementById("ay-${a}").click()`)]),
   ["Yol Arkadaşı", "yol-arkadasi/"], ["Ders: ortak", "ders.html?d=ortak/inkilap-tarihi-1"], ["Ders: YBS", "ders.html?d=ybs/2/istatistik"], ["Ders: çıkmış", "ders.html?d=ortak/turk-dili-1"],
   ["Test", "ders.html?d=ybs/2/istatistik", () => [...document.querySelectorAll(".u2-butonlar .btn")][0]?.click()],
-  ["Sınav Koçum", "koc.html"], ["Mağaza", "magaza.html"], ["Yurt sayfası", "ahmet-kabakli/"], ["Haberler", "haberler/"], ["Rehber", "rehber/"],
+  ["Sınav Koçum", "koc.html"], ["Bütün dersler", "dersler.html"], ["Mağaza", "magaza.html"], ["Yurt sayfası", "ahmet-kabakli/"], ["Haberler", "haberler/"], ["Rehber", "rehber/"],
   ["Oyunlar", "oyunlar/", () => { localStorage.setItem("kc-oyunlar", '{"2048":{"n":3,"r":{"tek":900},"s":[{"p":300},{"p":900}]}}'); location.reload(); }],
   ...["2048", "yilan", "hafiza", "kelime-avi", "refleks", "bilgi", "sudoku"].flatMap((o) => [["Oyun: " + o, "oyunlar/" + o + "/"], ["Oynarken: " + o, "oyunlar/" + o + "/", () => document.querySelector("[data-is=basla]").click()], ["Duraklatınca: " + o, "oyunlar/" + o + "/", () => { document.querySelector("[data-is=basla]").click(); document.getElementById("oy-dur").click(); }]]),
   ["Yalancılar: menü", "oyunlar/yalancilar-kahvesi/"], ["Yalancılar: nasıl", "oyunlar/yalancilar-kahvesi/", () => document.querySelector("[data-y=nasil]").click()], ["Yalancılar: arkadaş", "oyunlar/yalancilar-kahvesi/", () => document.querySelector("[data-y=arkadas]").click()],
@@ -70,6 +70,8 @@ const ac = async (dil, [ad, yol, ...is]) => {
   if (process.env.RESIM) await p.screenshot({ path: `${process.env.RESIM}/${dil}-${ad.replace(/[^\wçğıöşü]+/gi, "_")}.png` });
   await c.close(); return r;
 };
+/* "2/4": ekranların dörtte biri; parçalar yan yana çalıştırılabilir */
+const [pi, pn] = (process.argv[3] || "1/1").split("/").map(Number); adim.splice(0, adim.length, ...adim.filter((x, i) => i % pn === pi - 1 && (!process.env.EKRAN || x[0].includes(process.env.EKRAN))));
 const TR = {}; for (const a of adim) TR[a[0]] = new Set((await ac("tr", a)).m);
 for (const dil of diller) {
   const kalan = new Map(); let once = hata;

@@ -1061,7 +1061,23 @@ KampüsCepte, Elazığ'da okuyan üniversite öğrencilerinin günlük hayatın�
 Sitede neler var?|What's on the site?|Li malperê çi heye?|ماذا يوجد في الموقع؟
 Yemek menüleri|Menus|Menûyên xwarinê|قوائم الطعام
 KYK yurtlarının ve Üniversite Evi'nin günlük kahvaltı ve akşam menüleri, yemek fotoğrafları, menü puanları ve yorumlar.|Daily breakfast and dinner menus for KYK dorms and University House, with food photos, ratings and comments.|Menûyên rojane yên taştê û êvarê yên wargehên KYK û Mala Zanîngehê, wêneyên xwarinan, puan û şîrove.|قوائم الإفطار والعشاء اليومية لسكنات KYK وبيت الجامعة مع صور الأطباق والتقييمات والتعليقات.
-Yönetim Bilişim Sistemleri ve ortak dersler için ünite ünite konu özetleri, indirilebilir PDF notlar, testler, çıkmış sorular ve vize provaları.|Unit summaries, downloadable PDF notes, quizzes, past exam questions and mock exams for Management Information Systems and common courses.|Ji bo Sîstemên Zanyariyê yên Rêveberiyê û dersên hevpar kurteyên unîteyan, nîşeyên PDF, test, pirsên derketî û provayên vîzeyê.|ملخصات الوحدات وملاحظات PDF واختبارات وأسئلة سابقة واختبارات تجريبية لنظم المعلومات الإدارية والمواد المشتركة.
+ortak dersler, mühendislik, sağlık bilimleri, iktisadi ve idari bilimler ile Yönetim Bilişim Sistemleri için ünite ünite konu özetleri, indirilebilir PDF notlar, testler, çıkmış sorular ve vize provaları.|Unit summaries, downloadable PDF notes, quizzes, past exam questions and mock exams for common courses, engineering, health sciences, economics and administrative sciences, and Management Information Systems.|Ji bo dersên hevpar, endezyarî, zanistên tenduristiyê, zanistên aborî û îdarî û Sîstemên Zanyariyê yên Rêveberiyê kurteyên unîteyan, nîşeyên PDF, test, pirsên derketî û provayên vîzeyê.|ملخصات الوحدات وملاحظات PDF واختبارات وأسئلة سابقة واختبارات تجريبية للمواد المشتركة والهندسة والعلوم الصحية والعلوم الاقتصادية والإدارية ونظم المعلومات الإدارية.
+Konum|You are here|Cihê te|موقعك
+Not, test ve çıkmış soru|Notes, quizzes and past exams|Nîşe, test û pirsên derketî|ملاحظات واختبارات وأسئلة سابقة
+Genel Muhasebe|General Accounting|Hesabdariya Giştî|المحاسبة العامة
+Matematik I|Mathematics I|Matematîk I|الرياضيات 1
+Matematik II|Mathematics II|Matematîk II|الرياضيات 2
+Lineer Cebir|Linear Algebra|Cebra Xêzikî|الجبر الخطي
+Diferansiyel Denklemler|Differential Equations|Hevkêşeyên Dîferansiyel|المعادلات التفاضلية
+Fizik I|Physics I|Fîzîk I|الفيزياء 1
+Fizik II|Physics II|Fîzîk II|الفيزياء 2
+Genel Kimya|General Chemistry|Kîmyaya Giştî|الكيمياء العامة
+Termodinamik|Thermodynamics|Termodînamîk|الديناميكا الحرارية
+Algoritma ve Programlama|Algorithms and Programming|Algorîtma û Bernamekirin|الخوارزميات والبرمجة
+Ayrık Matematik|Discrete Mathematics|Matematîka Veqetandî|الرياضيات المتقطعة
+Olasılık ve İstatistik|Probability and Statistics|Îhtîmal û Statîstîk|الاحتمالات والإحصاء
+Fizyoloji|Physiology|Fîzyolojî|علم وظائف الأعضاء
+Tıbbi Biyoloji ve Genetik|Medical Biology and Genetics|Biyolojiya Bijîşkî û Genetîk|الأحياء الطبية وعلم الوراثة
 Seviye tespiti, adım adım konu anlatımı, anında geri bildirimli alıştırmalar ve gerçek sınav simülasyonuyla kişisel sınav koçu.|A personal exam coach with a level check, step-by-step lessons, practice with instant feedback and a realistic exam simulation.|Rahênerê kesane yê azmûnê bi destnîşankirina astê, vegotina gav bi gav, rahênanên bi bersiva tavilê û sîmulasyona azmûnê.|مدرب امتحانات شخصي مع تحديد المستوى وشرح خطوة بخطوة وتمارين بتقييم فوري ومحاكاة لامتحان حقيقي.
 Takvim ve program|Calendar and timetable|Salname û bername|التقويم والجدول
 Akademik takvim, sınav ve tatil sayaçları; bölümüne ve sınıfına göre ders ve vize programı.|Academic calendar, exam and holiday countdowns, and class and midterm timetables for your department and year.|Salnameya akademîk, jimêrokên azmûn û betlaneyan; bernameya ders û vîzeyan li gorî beş û pola te.|التقويم الأكاديمي وعدّادات الامتحانات والعطل، وجداول الدروس والنصفي حسب قسمك وسنتك.
@@ -1411,6 +1427,8 @@ Yer kalmadı|No seats left|Cih nema|لا مقاعد متبقية
 İlan sahibinin numarası yükleniyor…|Loading the owner's number…|Hejmara xwediyê îlanê tê barkirin…|جارٍ تحميل رقم صاحب الإعلان…
 Yalnızca ilan sahibi görür; buluşma yerini konuşmanız için gerekli.|Only the ride owner sees it, so you can agree where to meet.|Tenê xwediyê îlanê dibîne; ji bo ku hûn li ser cihê hevdîtinê biaxivin.|يراه صاحب الإعلان فقط للاتفاق على مكان اللقاء.
 Katılamadın; yer dolmuş olabilir.|Couldn't join. It may be full.|Tu nekarî tev lê bibî; dibe ku cih tije bûbe.|تعذّر الانضمام، ربما امتلأت المقاعد.
+Finallere az kaldı|Finals are almost here|Fînal nêzîk in|اقتربت الاختبارات النهائية
+Sınav yaklaşıyor|Exams coming up|Îmtîhan nêzîk e|الاختبارات تقترب
 Tatildesin|You're on holiday|Tu di betlaneyê de yî|أنت في عطلة
 Menü var|Menu available|Menû heye|القائمة متاحة
 Menü yakında|Menu coming soon|Menû di nêz de|القائمة قريبًا

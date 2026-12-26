@@ -9,7 +9,7 @@ if (BOLUM !== "tarayici") {
   /* 1) dört liste aynı mı */
   const farkli = (ad, l) => { const y = [...new Set(l)].sort(), e = DERS.filter(x => !y.includes(x)), f = y.filter(x => !DERS.includes(x)); bak(!e.length && !f.length, ad + ": eksik " + (e.join(", ") || "yok") + ", fazla " + (f.join(", ") || "yok")); };
   const dh = oku("dersler.html"), ara = (t, r) => [...t.matchAll(r)].map(m => m[1]); farkli("dersler.html", ara(dh, /<h2><a href="ders\.html\?d=([^"&#]+)"/g)); farkli("sitemap.xml", ara(oku("sitemap.xml"), /\/ders\.html\?d=([^<&]+)</g));
-  const nj = oku("notlar.js"), blok = ad => vm.runInNewContext("(" + nj.match(new RegExp("var " + ad + " = (\\[[\\s\\S]*?\\n?\\s*\\])\\.map"))[1] + ")"), NL = [["ORTAK", "ortak"], ["SECMELI", "secmeli"], ["IIBF", "iibf"], ["MUH", "muhendislik"]].flatMap(([a, k]) => blok(a).map(x => ({ d: k + "/" + x[0], ad: x[1], alt: x[2] })));
+  const nj = oku("notlar.js"), NL = [...nj.matchAll(/var \w+ = (\[(?:(?!\n  var )[\s\S])*?\])\.map\(function \(x\) \{ return \{[^}]*?link: "ders\.html\?d=(\w+)\/" \+ x\[0\]/g)].flatMap(m => vm.runInNewContext("(" + m[1] + ")").map(x => ({ d: m[2] + "/" + x[0], ad: x[1], alt: x[2] })));   /* grup eklenince kendiliğinden bulunur */
   const k = {}; vm.runInNewContext(oku("veri.js") + ";K.y=ybsDersleri", { K: k, window: {}, document: { addEventListener() { } }, localStorage: { getItem() { return null; } }, navigator: {}, location: { search: "", hash: "", pathname: "/" } }); const ybs = Object.values(k.y).flat().map(x => (x.link || "").split("?d=")[1]).filter(Boolean);
   farkli("Notlar sekmesi", [...NL.map(x => x.d), ...ybs]);
   /* 2) yazılan sayılar gerçek mi */
