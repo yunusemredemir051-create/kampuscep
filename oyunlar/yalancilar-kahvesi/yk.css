@@ -81,3 +81,4 @@
 /* mikrofon: açıkken dolu ve halkalı, kapalıyken üstü çizili; konuşanın adının yanında da görünür */
 #yk .yk-s.yk-mik { bottom: calc(var(--alt) + 158px); } #yk .yk-mik[hidden] { display: none; } #yk .yk-mik[aria-pressed="true"] { background: #d8352a; color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .85); } #yk .yk-mik[aria-pressed="true"] .cz { display: none; } #yk .yk-mik:disabled { opacity: .6; }
 .yk-e .yk-mi { display: none; flex: none; width: 15px; height: 15px; color: #ffd98a; } .yk-e.mik .yk-mi { display: block; } .yk-e.mik.kisik .yk-mi { color: #ff9d92; opacity: .55; } .yk-e.konusuyor > span { box-shadow: 0 0 0 2px #7fe08f; } .yk-e.konusuyor .yk-mi { color: #7fe08f; }
+html::before { display: none; } /* tam ekran oyun: saat çubuğu şeridi burada olmaz */

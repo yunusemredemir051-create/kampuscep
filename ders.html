@@ -8,7 +8,7 @@
 <title>Ders Notları – KampüsCepte</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Ünite ünite ders notları ve sitede çözülebilen Kendini Test Et soruları.">
-<link rel="stylesheet" href="/kc.css?v=8">
+<link rel="stylesheet" href="/kc.css?v=9">
 <style> 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
@@ -192,7 +192,7 @@ body { overflow-x: hidden; }
 .pv-basla { width: 100%; padding: 15px; font-size: 16px; }
 .pv-gecmis { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; justify-content: center; }
 .pv-gecmis span { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: var(--r-hap); background: var(--kart-2); border: 1px solid var(--cam-kenar); }
-.pv-ust { position: sticky; top: 8px; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 12px; }
+.pv-ust { position: sticky; top: calc(8px + var(--ust-pay)); z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 12px; }
 .pv-sure { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; min-width: 72px; display: flex; gap: 6px; align-items: center; }
 .pv-sure.az { color: var(--pembe); animation: nabiz 1s infinite; }
 @keyframes nabiz { 50% { opacity: .45; } }
@@ -323,7 +323,7 @@ body { overflow-x: hidden; }
 .u2-butonlar .u2-ana { flex: 1 0 100%; padding: 13px 14px; font-size: 15px; box-shadow: none; }
 
 /* Soru çözme ekranı */
-.tu-ust { position: sticky; top: 0; z-index: 6; background: color-mix(in srgb, var(--zemin) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+.tu-ust { position: sticky; top: var(--ust-pay); z-index: 6; background: color-mix(in srgb, var(--zemin) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   margin: -4px -16px 12px; padding: 8px 16px 10px; border-bottom: 1px solid var(--cizgi); }
 .tu-ust-sade { position: static; background: none; backdrop-filter: none; border: 0; margin-bottom: 6px; }
 .tu-satir { display: flex; align-items: center; gap: 10px; }
@@ -463,7 +463,7 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
 <link rel="stylesheet" href="/arayuz.css?v=8">
-<script src="/tema.js?v=33"></script>
+<script src="/tema.js?v=34"></script>
 <script src="/duyuru.js?v=5" defer></script>
 <script defer src="/ozelgun.js?v=17"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));</script>
