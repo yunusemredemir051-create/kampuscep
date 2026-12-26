@@ -5,7 +5,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, collection, query, where, getAggregateFromServer, sum, count, increment, serverTimestamp, writeBatch }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { giris as googleGiris, girisli as googleMu } from "./oyunlar/hesap.js?v=61226";
+import { giris as googleGiris, girisli as googleMu } from "./oyunlar/hesap.js?v=61237";
 
 const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_AYAR);
 /* App Check: istekler yalnızca sitenin kendisinden (reCAPTCHA doğrulamalı gerçek tarayıcıdan) kabul edilir. */

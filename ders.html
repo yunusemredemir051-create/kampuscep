@@ -8,7 +8,7 @@
 <title>Ders Notları – KampüsCepte</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Ünite ünite ders notları ve sitede çözülebilen Kendini Test Et soruları.">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/kc.css?v=81226">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/kc.css?v=81237">
 <style> 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
@@ -462,15 +462,15 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/arayuz.css?v=81226">
-<script src="/yunusemredemir051-create/kampuscep/onizleme-116/tema.js?v=331226"></script>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-116/duyuru.js?v=51226" defer></script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-116/ozelgun.js?v=171226"></script>
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/arayuz.css?v=81237">
+<script src="/yunusemredemir051-create/kampuscep/onizleme-116/tema.js?v=331237"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-116/duyuru.js?v=51237" defer></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-116/ozelgun.js?v=171237"></script>
 
 <!-- /PWA -->
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/masaustu.css?v=41226">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/uygulama.css?v=11226">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/notlar.css?v=11226">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/masaustu.css?v=41237">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/uygulama.css?v=11237">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-116/notlar.css?v=21237">
 </head>
 <body>
 <div class="isik"></div>
@@ -489,8 +489,8 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
   </footer>
 </div>
 
-<script src="kodatolye.js?v=51226"></script>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-116/not-istek.js?v=11226"></script>
+<script src="kodatolye.js?v=51237"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-116/not-istek.js?v=11237"></script>
 <script>
 /* =====================================================================
    Ders sayfası: ders.html?d=ybs/1/bilisim-sistemleri
@@ -556,7 +556,7 @@ function belge(k) {
   const c = (ders.cikmis || []).find(x => "c-" + x.id === k); return c && { url: klasor + (c.pdf || c.gorsel), ad: c.ad, alt: "Çıkmış sorular", sekme: "cikmis" };
 }
 let okuGecmis = false, okuYuk = null;
-const okuYukle = () => okuYuk || (okuYuk = new Promise((ol, olmadi) => { const s = document.createElement("script"); s.src = "/yunusemredemir051-create/kampuscep/onizleme-116/okuyucu.js?v=11226"; s.onload = ol; s.onerror = () => { okuYuk = null; olmadi(); }; document.body.appendChild(s); }));
+const okuYukle = () => okuYuk || (okuYuk = new Promise((ol, olmadi) => { const s = document.createElement("script"); s.src = "/yunusemredemir051-create/kampuscep/onizleme-116/okuyucu.js?v=21237"; s.onload = ol; s.onerror = () => { okuYuk = null; olmadi(); }; document.body.appendChild(s); }));
 function okuAc(k, b) {
   if (!ICERIK.querySelector(`[data-kart="${k}"]`)) { sekmeSec(b.sekme); listeCiz(); }
   okuYukle().then(() => {
@@ -691,8 +691,8 @@ function cikmisBagla() {
   if (window.Cikmis) return Cikmis.bagla(ICERIK);
   document.addEventListener("cikmis-hazir", () => Cikmis.bagla(ICERIK), { once: true });
   if (ckYuklendi) return; ckYuklendi = true;
-  const f = document.createElement("script"); f.src = "firebase-ayar.js?v=21226";
-  f.onload = () => { const m = document.createElement("script"); m.type = "module"; m.src = "cikmis.js?v=61226"; document.body.appendChild(m); };
+  const f = document.createElement("script"); f.src = "firebase-ayar.js?v=21237";
+  f.onload = () => { const m = document.createElement("script"); m.type = "module"; m.src = "cikmis.js?v=61237"; document.body.appendChild(m); };
   document.body.appendChild(f);
 }
 const ikonKalp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z"/></svg>';
@@ -1449,10 +1449,10 @@ function pvSonuc() {
 
 yukle();
 </script>
-<script src="cerez.js?v=41226" defer></script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-116/geri.js?v=21226"></script>
+<script src="cerez.js?v=41237" defer></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-116/geri.js?v=21237"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-116/altbilgi.js?v=81226" defer></script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-116/dil.js?v=261226"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-116/altbilgi.js?v=81237" defer></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-116/dil.js?v=261237"></script>
 </body>
 </html>
