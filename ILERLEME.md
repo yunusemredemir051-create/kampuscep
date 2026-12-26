@@ -40,8 +40,8 @@ Durumlar: `[ ]` bekliyor · `[~]` devam ediyor (PR açık) · `[x]` tamamlandı 
 ## 7. Sayfa sayfa arayüz (her biri mobil öncelikli, Ek 7 3. aşama kurallarıyla; Ek 10 reklam bileşenleri kullanılır; özel gün önizlemeleri kontrol edilir)
 - [ ] 13. **[ChatGPT → Codex]** Adım 2: ana sayfa
 - [ ] 14. **[ChatGPT → Codex]** Adım 3: yurtlar ve yemek menüsü
-- [ ] 15. **[ChatGPT → Codex]** Adım 4: notlar ve ders listesi
-- [ ] 16. **[ChatGPT → Codex]** Adım 5: ders sayfası
+- [x] 15. **[ChatGPT → Codex]** Adım 4: notlar ve ders listesi (Claude, dal `arayuz/notlar-bolumu`, [PR 123](https://github.com/yunusemredemir051-create/kampuscep/pull/123))
+- [x] 16. **[ChatGPT → Codex]** Adım 5: ders sayfası (Claude, dal `arayuz/notlar-bolumu`, [PR 123](https://github.com/yunusemredemir051-create/kampuscep/pull/123))
 - [ ] 17. **[ChatGPT → Codex]** Adım 6: Sınav Koçum
 - [ ] 18. **[ChatGPT → Codex]** Adım 7: takvim
 - [ ] 19. **[ChatGPT → Codex]** Adım 8: araçlar
@@ -115,4 +115,5 @@ Verilen kararlar buraya tarihiyle yazılır (örn. "2026-11-20 · Ek 2: Türkiye
 - 2026-12-26 · Notlar: Site sahibi bütün derslerin aynı düzende eklenmesini istedi. İlk grup sekiz mühendislik dersi (dal `icerik/dersler-2`): Matematik I–II, Lineer Cebir, Diferansiyel Denklemler, Fizik I–II, Genel Kimya, Termodinamik. Diğer derslerin kaynakları indirme sınırı dolduğu için henüz inmedi. Yayında.
 - 2026-12-26 · Notlar: İkinci grup üç mühendislik dersi (dal `icerik/dersler-3`): Algoritma ve Programlama, Ayrık Matematik, Olasılık ve İstatistik. Ders sayfasındaki ünite sayısı artık sınav özetini saymaz. Yayında.
 - 2026-12-26 · Notlar: Sağlık Bilimleri Fakültesi başlığı ve ilk iki dersi (dal `icerik/saglik-dersleri`): Fizyoloji, Tıbbi Biyoloji ve Genetik. Yayında.
-- 2026-12-26 · Notlar: İktisadi ve İdari Bilimler Fakültesi başlığına iki ders (dal `icerik/hukuk-iktisat`): Hukuka Giriş, İktisada Giriş. YBS'deki Mikro İktisat dersine dokunulmadı. Site sahibinin önizleme onayı bekleniyor.
+- 2026-12-26 · Notlar: İktisadi ve İdari Bilimler Fakültesi başlığına iki ders (dal `icerik/hukuk-iktisat`): Hukuka Giriş, İktisada Giriş. YBS'deki Mikro İktisat dersine dokunulmadı. Yayında.
+- 2026-12-26 · Notlar bölümünün yeni tasarımı (dal `arayuz/notlar-bolumu`): kısa ders bulma ekranı, favoriler, ders sayfasında ayrı bölümler, site içi okuyucu, istek ve bildirim düğmeleri. Site sahibi okuyucu için Mozilla pdf.js kitaplığının eklenmesini onayladı. Yayında.
