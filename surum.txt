@@ -1,0 +1,3 @@
+surum_kodu=12
+sonuc=success
+commit=5dedb74f88a9f3e167885a82d29daca729f4dfb7
