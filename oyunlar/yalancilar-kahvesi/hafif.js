@@ -90,16 +90,16 @@ export function tp(m, renkli) { m.userData.tp = 1; if (renkli) m.userData.renkli
 export class Toplu {
   constructor(s) { this.s = s; this.g = new T.Group(); this.g.matrixAutoUpdate = false; s.add(this.g); this.h = new Map(); this.l = []; }
   havuz(o, m) {
-    let a = this.h.get(m); if (!a) this.h.set(m, a = new Map()); let k = a.get(o.geometry); if (!k) { a.set(o.geometry, k = { geo: o.geometry, m, n: 0, en: 0, i: null, bos: 0 }); this.l.push(k); } return k;
+    let a = this.h.get(m); if (!a) this.h.set(m, a = new Map()); let k = a.get(o.geometry); for (; k && k.g !== o.castShadow; k = k.es); if (!k) { a.set(o.geometry, k = { geo: o.geometry, m, g: o.castShadow, o, es: a.get(o.geometry), n: 0, en: 0, i: null, bos: 0 }); this.l.push(k); } return k;
   }
-  buyut(k) { const e = k.i, en = Math.max(8, k.en * 2), i = new T.InstancedMesh(k.geo, k.m, en); i.frustumCulled = i.matrixAutoUpdate = false; i.userData.toplu = 1; i.instanceMatrix.setUsage(35048); if (k.m.userData.renkli) { i.instanceColor = new T.InstancedBufferAttribute(new Float32Array(en * 3).fill(1), 3); i.instanceColor.setUsage(35048); if (e) i.instanceColor.array.set(e.instanceColor.array); } if (e) { i.instanceMatrix.array.set(e.instanceMatrix.array); this.g.remove(e); e.dispose(); } k.i = i; k.en = en; this.g.add(i); }
+  buyut(k) { const e = k.i, en = Math.max(8, k.en * 2), i = new T.InstancedMesh(k.geo, k.m, en); i.frustumCulled = i.matrixAutoUpdate = false; i.userData.toplu = 1; i.castShadow = k.g; i.receiveShadow = k.o.receiveShadow; if (k.g) { i.onBeforeShadow = k.o.onBeforeShadow; i.onAfterShadow = k.o.onAfterShadow; } i.instanceMatrix.setUsage(35048); if (k.m.userData.renkli) { i.instanceColor = new T.InstancedBufferAttribute(new Float32Array(en * 3).fill(1), 3); i.instanceColor.setUsage(35048); if (e) i.instanceColor.array.set(e.instanceColor.array); } if (e) { i.instanceMatrix.array.set(e.instanceMatrix.array); this.g.remove(e); e.dispose(); } k.i = i; k.en = en; this.g.add(i); }
   topla(c) {
     for (const k of this.l) k.n = 0; let u = 0; YIG[u++] = this.s; while (u) {
       const o = YIG[--u]; if (!o.visible || o === this.g) continue; if (o.isMesh && !o.isInstancedMesh && o.material.userData && o.material.userData.tp) {
         const m = o.material, k = this.havuz(o, m); if (k.n >= k.en) this.buyut(k); o.layers.mask = 2; if (m.userData.pul) { _p.setFromMatrixPosition(o.matrixWorld); _s.setFromMatrixScale(o.matrixWorld); _m.compose(_p, c.quaternion, _s).toArray(k.i.instanceMatrix.array, k.n * 16); } else o.matrixWorld.toArray(k.i.instanceMatrix.array, k.n * 16); if (m.userData.renkli) (o.userData.renk || BEYAZ).toArray(k.i.instanceColor.array, k.n * 3); if (!k.n) k.i.renderOrder = o.renderOrder; k.n++;
       } const h = o.children; for (let i = 0; i < h.length; i++) YIG[u++] = h[i];
     }
-    for (let j = this.l.length - 1; j >= 0; j--) { const k = this.l[j]; if (!k.i) continue; k.i.visible = k.n > 0; k.i.count = k.n; if (k.n) { k.bos = 0; k.i.instanceMatrix.needsUpdate = true; if (k.i.instanceColor) k.i.instanceColor.needsUpdate = true; } else if (++k.bos > 7200) { this.g.remove(k.i); k.i.dispose(); this.h.get(k.m).delete(k.geo); this.l.splice(j, 1); } }
+    for (let j = this.l.length - 1; j >= 0; j--) { const k = this.l[j]; if (!k.i) continue; k.i.visible = k.n > 0; k.i.count = k.n; if (k.n) { k.bos = 0; k.i.instanceMatrix.needsUpdate = true; if (k.i.instanceColor) k.i.instanceColor.needsUpdate = true; } else if (++k.bos > 7200) { this.g.remove(k.i); k.i.dispose(); const a = this.h.get(k.m), b = a.get(k.geo); if (b !== k) { let q = b; while (q.es !== k) q = q.es; q.es = k.es; } else if (k.es) a.set(k.geo, k.es); else a.delete(k.geo); this.l.splice(j, 1); } }
   }
 }
 const BEYAZ = new T.Color("#ffffff");
@@ -130,9 +130,11 @@ export function birlestir(kok, haric) {
 }
 /* Gerçekçi modellerin yanında gelen seyrek üçgen dizinleri (tasarim/3b/oyun/hafif/sade.mjs): aynı köşeler, daha az üçgen. kurk: kürk katmanları · <ad>_g: gölge geçişi · <ad>_u: uzaktaki bomba ve pense. Sahneden çıkarılır, dizinleri ada göre döner */
 export function dizinAl(kok) { const D = {}, S = []; kok.traverse(o => { const m = o.isMesh && /^(kurk|\w+?_[gu])(?:_\d+)?$/.exec(o.name); if (m) { D[m[1]] = o.geometry.index; S.push(o); } }); S.forEach(o => o.removeFromParent()); return D; }
+/* aynı köşeleri kullanan, daha az üçgenli ikinci biçim (masanın karşısındaki bomba ile pense) */
+export function uzakBicim(g, uzak) { if (!uzak) return g; const u = new T.BufferGeometry(); for (const n in g.attributes) u.setAttribute(n, g.attributes[n]); u.setIndex(uzak); return u; }
 /* golge: gölge haritası çizilirken, uzak: kamera "sinir" metreden uzaktayken kullanılacak dizin. Biçim ve bellek ortaktır, yalnızca hangi üçgenlerin çizileceği değişir */
 const _u = new T.Vector3();
 export function dizinle(m, golge, uzak, sinir = 0) {
   if (golge) { let d; m.onBeforeShadow = () => { d = m.geometry.index; m.geometry.index = golge; }; m.onAfterShadow = () => { m.geometry.index = d; }; }
-  if (uzak) { let d; m.onBeforeRender = (r, s, c) => { d = m.geometry.index; if (!sinir || _u.setFromMatrixPosition(m.matrixWorld).distanceTo(c.position) > sinir) m.geometry.index = uzak; }; m.onAfterRender = () => { m.geometry.index = d; }; }
+  if (uzak) { let d; m.onBeforeRender = (r, s, c) => { d = m.geometry.index; if (m.userData.yakin) return; if (!sinir || _u.setFromMatrixPosition(m.matrixWorld).distanceTo(c.position) > sinir) m.geometry.index = uzak; }; m.onAfterRender = () => { m.geometry.index = d; }; }
 }

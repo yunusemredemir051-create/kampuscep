@@ -71,13 +71,13 @@ let yenIs = null, bekleyen = false; const grafikNot = () => { const e = $("yk-gr
 function grafik(sc) { yaz("kc-yalanci-grafik", sc); grafikUygula(); }
 function grafikUygula() {
   bekleyen = false; if (!hazir || !sahne || yenIs) return false; const sc = oku("kc-yalanci-grafik", "oto"); if (sc === sahne.grSecim) { grafikNot(); return false; } const oto = !elle(sc), k = Sahne.duzey(sc);
-  if (sahne.hf === k < 1) { Sahne.olcGerek = false; sahne.grSecim = sc; sahne.oto = oto; sahne.hafifIste = false; sahne.tavanB = 0; if (sahne.hf) sahne.tavan = 1; else sahne.kalite(k); grafikNot(); return false; }
+  if (sahne.hf === k < 1) { Sahne.olcGerek = false; sahne.grSecim = sc; sahne.oto = oto; sahne.hafifIste = false; if (sahne.hf) sahne.tavan = 1; else sahne.kalite(k); grafikNot(); return false; }
   if (ekran === "oyun") { Sahne.olcGerek = false; bekleyen = true; grafikNot(); return false; } sahneYenile(k); return true;
 }
 /* maçtan sonra (menüde, bekleme odasında ya da yeni maçtan önce): bekleyen seçim uygulanır; gerçekçi sahne bu telefona ağır geldiyse hafif yola geçilir */
 const hafifle = () => { if (!hazir || !sahne) return false; if (grafikUygula()) return true; if (!sahne.hafifIste) return false; sahne.hafifIste = false; Sahne.yaz(0); sahneYenile(0); return true; };
 /* yüklenirken ölçüm: gerçek sahne bu cihazda kaç milisaniyede çiziliyor. Ayardan sonraki kurulumda (tek) ağır çıkarsa hemen yeniden kurulmaz, sıradaki maçtan önceye bırakılır */
-async function olcSec(tek) { if (!Sahne.olcGerek || !sahne || !sahne.oto || sahne.hf) return; Sahne.olcGerek = false; const k = await sahne.olc(); Sahne.yaz(k); if (olc) olc.secim = sahne.olcum; if (k) return; if (tek) { sahne.hafifIste = true; return; } hazir = false; sahne.bitir(); await sahneKur(DORT(), 0); await tanit(); await sahne.isin(); }
+async function olcSec(tek) { if (!Sahne.olcGerek || !sahne || !sahne.oto || sahne.hf) return; Sahne.olcGerek = false; const k = await sahne.olc(); Sahne.yaz(k); if (olc) olc.secim = sahne.olcum; if (k) return; if (tek) { sahne.hafifIste = true; return; } hazir = false; sahne.bitir(); await sahneKur(DORT().slice(0, 1), 0); await tanit(true); await sahne.isin(); }
 /* Sahneyi yeniden kuran tek yer. Aynı anda tek kurulum olur; maç motorun ya da sunucunun bildirdiği yerden, seçili kartlarla sürer. Bağlantı kapatılmaz */
 let secGeri = null, macSon = null;
 function sahneYenile(k) {
@@ -88,10 +88,15 @@ function sahneYenile(k) {
     if (ekran !== "oyun") await tanit(); else if (sonM) { ekran = "son"; await tanit(); bitisEkrani(sonM); }
   })(); sahneSoz = is; is.then(() => { yenIs = null; if (sahne.kayip) return kayipBak(true); if (ekran !== "oyun") { ortuKapat(); grafikUygula(); return; } ortuZ = setTimeout(ortuKapat, 5000); if (yerel) olay({ ...JSON.parse(JSON.stringify(yerel.durum(0))), izler: yerelIz }); else { esitB = 0; esitle(); } }, e => { console.error(e); hataBildir("sahne", e); yenIs = null; pes(e); }); return is;
 }
-let sahneSoz = (async () => { await sahneKur(DORT()); await tanit(); await sahne.isin(); await olcSec(); Sahne.dene(0); $("yk-yuk").style.setProperty("--p", 1); yatayBak(); $("yk-yuk").classList.add("bitti"); setTimeout(() => $("yk-yuk") && $("yk-yuk").remove(), 500); ses.konusYukle("/oyunlar/yalancilar-kahvesi/ses/"); if (sahne.arka) sahne.arka.yukle(sahne.kal === 0 ? 3 : sahne.kal === 1 ? 5 : 8); setTimeout(grafikUygula); })();
+async function digerleri() { const S_ = sahne, d = DORT(); try { await S_.getir(d); await S_.isitKar(d); if (S_ === sahne && hazir && ekran !== "oyun" && ekran !== "son" && S_.kis.length < 4) await tanit(); } catch (e) { console.error(e); } }
+let sahneSoz = (async () => { await sahneKur(DORT().slice(0, 1)); await tanit(true); await sahne.isin(); await olcSec(); Sahne.dene(0); $("yk-yuk").style.setProperty("--p", 1); yatayBak(); $("yk-yuk").classList.add("bitti"); setTimeout(() => $("yk-yuk") && $("yk-yuk").remove(), 500); digerleri().then(() => { ses.konusYukle("/oyunlar/yalancilar-kahvesi/ses/"); if (sahne.arka) sahne.arka.yukle(sahne.kal === 0 ? 3 : sahne.kal === 1 ? 5 : 8); setTimeout(ucSakla, 15e3); }); setTimeout(grafikUygula); })();
+/* inen model ve sesler service worker kutusuna alınır: sonraki açılış telefondaki kopyadan */
+function ucSakla() { try { const l = performance.getEntriesByType("resource").map(x => x.name).filter(x => /\/yalancilar-kahvesi\/(m|ses)\//.test(x)); if (navigator.serviceWorker && l.length) navigator.serviceWorker.ready.then(k => k.active && k.active.postMessage({ t: "uc", l })).catch(() => { }); } catch (e) { } }
+try { performance.setResourceTimingBufferSize(800); } catch (e) { }
 /* bu cihazda en son oturulan sandalye: bota karşı her maçta başka bir yere oturulur */
 let yer = +oku("kc-yalanci-yer", "0") || 0; const yeniYer = () => { yer = (yer + 1 + Math.floor(Math.random() * 3)) % 4; yaz("kc-yalanci-yer", yer); return yer; };
-async function tanit() { const d = DORT(), n = nesil; await sahne.getir(d); if (n !== nesil || ekran === "oyun") return; sahne.koltuk(yer); sahne.otur([d[1], d[2], d[0], d[3]].map(k => ({ ad: ADK[k], kar: k, kablo: [0, 0, 0], var: true })), 0); sahne.kis[0].kr.kok.visible = sahne.kis[0].b.g.visible = sahne.kis[0].b.p.visible = sahne.kis[0].cy.visible = false; sahne.tanitimX = document.documentElement.dir === "rtl" ? -.6 : .6; sahne.kamera("tanitim", .01); const x = sahne.kis[2]; x.kr.ifade("gulum"); sahne.bakS(x, sahne.c.position.clone()); }
+/* Menü sahnesi. tek: ilk açılışta yalnızca seçili karakter beklenir, öbür üçü menü açıkken arkadan iner ve yerlerine oturur */
+async function tanit(tek) { const d = DORT(), n = nesil, S_ = sahne; await S_.getir(tek ? [d[0]] : d); if (n !== nesil || ekran === "oyun" || S_ !== sahne) return; sahne.koltuk(yer); sahne.otur([d[1], d[2], d[0], d[3]].map(k => ({ ad: ADK[k], kar: k, kablo: [0, 0, 0], var: true, yok: tek && k !== d[0] })), 0, true); { const x = sahne.kis.find(x => !x.y); if (x) x.kr.kok.visible = x.b.g.visible = x.b.p.visible = x.cy.visible = false; } sahne.tanitimX = document.documentElement.dir === "rtl" ? -.6 : .6; sahne.kamera("tanitim", .01); const x = sahne.kis.find(x => x.y === 2); x.kr.ifade("gulum"); sahne.bakS(x, sahne.c.position.clone()); }
 const kutu = $("yk-katman"), ac = (h, c) => { kutu.className = "yk-katman " + (c || ""); kutu.innerHTML = h; kutu.hidden = false; };
 /* Menü dışındaki bütün ekranlar aynı panodur: başlık, sağ üstte kapatma düğmesi, içerik, altta düğmeler. Kaydırma yoktur; ölçüler ekrana göre küçülür (yk.css). Boşluğa dokunmak da kapatır */
 const XIK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';

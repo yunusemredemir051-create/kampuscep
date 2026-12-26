@@ -45,7 +45,7 @@ function kalipla() {
   const y = K.yumurta = new T.Group(), yb = new T.SphereGeometry(.026, 24, 18), yq = yb.attributes.position; for (let i = 0; i < yq.count; i++) { const h = yq.getY(i) / .026; yq.setXYZ(i, yq.getX(i) * (1 - .13 * h), yq.getY(i) * 1.28, yq.getZ(i) * (1 - .13 * h)); } yb.computeVertexNormals(); ek(y, yb, M("#eed9bd", .52));
   const g = K.gul = new T.Group(), kr = M("#ffffff", .7, { vertexColors: true, roughness: .62, side: T.DoubleSide, envMapIntensity: .45 }); ek(g, gulBicim(), kr); ek(g, gulSap(), M("#ffffff", .7, { vertexColors: true, roughness: .7, side: T.DoubleSide, envMapIntensity: .5 }));
   yeniler(K);
-  K.kabuk = new T.SphereGeometry(.020, 10, 6, 0, 2.2, .3, 1.1); K.kabukM = M("#f0dcc2", .55, { side: T.DoubleSide }); if (HF) { tp(K.kabukM); for (const n of ESYALAR) K[n].traverse(o => { if (o.material) tp(o.material); }); } return K;
+  K.kabuk = new T.SphereGeometry(.020, 10, 6, 0, 2.2, .3, 1.1); K.kabukM = M("#f0dcc2", .55, { side: T.DoubleSide }); { tp(K.kabukM); for (const n of ESYALAR) K[n].traverse(o => { if (o.material) tp(o.material); }); } return K;
 }
 export function esyaResmi(s, e) { return kalipla()[e].clone(); }
 export function kabukOrnek() { const K = kalipla(); return new T.Mesh(K.kabuk, K.kabukM); }
