@@ -495,8 +495,23 @@
 
 /* Banlanan hesap: bu cihazda site/uygulama tamamen kapanır.
    Ban, Google hesabı Firestore'daki engelliler listesinde görülünce (yorum.js / yol-arkadasi) "kc-engel" olarak bu cihaza yazılır.
-   Yönetici banı kaldırırsa, kişi giriş yaptığında kayıt kendiliğinden silinir. */
+   Yönetici banı kaldırırsa kayıt kendiliğinden silinir: engel ekranı açılınca yorum.js hemen yüklenir (puan kutusunun
+   görünmesi beklenmez, çünkü ekran kilitliyken sayfa kaydırılamaz) ve hesabın güncel durumu sorulur. */
 (function () {
+  function denetimYukle() {
+    var ayar = window.FIREBASE_AYAR ? Promise.resolve() : new Promise(function (tamam, olmadi) {
+      var s = document.createElement("script"); s.src = "/firebase-ayar.js?v=2"; s.onload = tamam; s.onerror = olmadi; document.head.appendChild(s);
+    });
+    return ayar.then(function () { return import("/yorum.js?v=39"); });
+  }
+  function yenidenBak(b) {
+    var y = document.getElementById("kc-engel-yazi"), son = function (m) { y.textContent = m; b.disabled = false; };
+    b.disabled = true; y.textContent = "Kontrol ediliyor…";
+    denetimYukle().then(function () { return window.kcEngelBak(); }).then(function (d) {
+      if (d === "acik") return;
+      son(d === "engelli" ? "Bu hesabın engeli sürüyor." : d === "giris" ? "Kontrol için Google hesabınla giriş yapmalısın." : "Şu an kontrol edilemedi. İnternetini kontrol edip tekrar dene.");
+    }).catch(function () { son("Şu an kontrol edilemedi. İnternetini kontrol edip tekrar dene."); });
+  }
   function goster() {
     if (document.getElementById("kc-engel")) return;
     var d = document.createElement("div");
@@ -507,10 +522,13 @@
       '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>' +
       '<h2 style="margin:0 0 8px;font-size:22px;letter-spacing:-.4px">Hesabın engellendi</h2>' +
       '<p style="margin:0 0 18px;line-height:1.6;opacity:.75;font-weight:600;font-size:14.5px">Topluluk kurallarına aykırı paylaşımların nedeniyle KampüsCepte\'yi bu cihazda artık kullanamazsın.</p>' +
+      '<button type="button" style="width:100%;min-height:48px;border:0;border-radius:14px;background:#4353ff;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer">Yeniden kontrol et</button>' +
+      '<p id="kc-engel-yazi" role="status" style="margin:10px 0 18px;min-height:20px;font-size:13.5px;font-weight:600"></p>' +
       '<p style="margin:0;font-size:13px;opacity:.6;font-weight:600">Bir hata olduğunu düşünüyorsan:<br><a href="mailto:iletisim@kampuscepte.com.tr?subject=Engel%20itiraz%C4%B1" style="color:inherit">iletisim@kampuscepte.com.tr</a></p></div>';
     d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:28px;" +
       "background:var(--zemin,#eceff6);color:var(--yazi,#111);font-family:var(--font,system-ui,sans-serif)";
     (document.body || document.documentElement).appendChild(d);
+    var b = d.querySelector("button"); b.onclick = function () { yenidenBak(b); };
     try { document.documentElement.style.overflow = "hidden"; } catch (e) {}
   }
   window.kcEngel = function (var_) {
@@ -519,5 +537,6 @@
   };
   var var_ = false; try { var_ = localStorage.getItem("kc-engel") === "1"; } catch (e) {}
   if (!var_) return;
-  if (document.body) goster(); else document.addEventListener("DOMContentLoaded", goster);
+  var ac = function () { goster(); denetimYukle().catch(function () {}); };
+  if (document.readyState !== "loading") ac(); else document.addEventListener("DOMContentLoaded", ac);
 })();
