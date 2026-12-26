@@ -1,0 +1,53 @@
+# Siteyi üretim ve deneme dosyaları olmadan yayınlar. KAPALIDIR: yalnızca depo değişkeni YAYIN = actions iken çalışır.
+# Açmak için: Settings → Pages → Source: "GitHub Actions", sonra Settings → Secrets and variables → Actions → Variables → YAYIN = actions
+# Kapatmak için: Source'u yeniden "Deploy from a branch / main / (root)" yap, YAYIN değişkenini sil. Adresler iki durumda da aynıdır.
+name: Site yayını
+
+on:
+  push:
+    branches: [main]
+  # Menü ve vakit botlarının kaydı "push" olayını tetiklemez; bitince buradan yayınlanır
+  workflow_run:
+    workflows: ["Üniversite Evi menüsü", "Namaz vakitleri"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: yayin
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    if: vars.YAYIN == 'actions'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Paketle
+        run: |
+          grep -v '^#' .github/yayin-disi.txt | sed '/^$/d; s/^/:(exclude)/' > /tmp/haric
+          mapfile -t HARIC < /tmp/haric
+          git ls-files -z -- . "${HARIC[@]}" > /tmp/liste
+          for f in index.html CNAME .nojekyll sw.js .well-known/assetlinks.json ads.txt; do grep -qzxF "$f" /tmp/liste || { echo "Eksik: $f"; exit 1; }; done
+          tar --null -T /tmp/liste -cf "$RUNNER_TEMP/artifact.tar"
+          ls -l "$RUNNER_TEMP/artifact.tar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+      - id: yayin
+        uses: actions/deploy-pages@v4

@@ -6,8 +6,8 @@ from urllib.parse import unquote
 
 kok = pathlib.Path(__file__).resolve().parent
 tarih, gun = {}, ""
-# Dosya başına son değişiklik günü (git geçmişinden, en yeni önce)
-cikti = subprocess.run(["git", "-c", "core.quotepath=false", "log", "--no-merges", "--format=@%cs", "--name-only", "--", "notlar"],
+# Dosya başına son değişiklik günü (git geçmişinden, en yeni önce). Kayıpsız küçültme not güncellemesi sayılmaz
+cikti = subprocess.run(["git", "-c", "core.quotepath=false", "log", "--no-merges", "--invert-grep", "--grep=kayıpsız", "--format=@%cs", "--name-only", "--", "notlar"],
                        cwd=kok.parent, capture_output=True, encoding="utf-8", check=True).stdout
 for s in cikti.splitlines():
     if s.startswith("@"): gun = s[1:]

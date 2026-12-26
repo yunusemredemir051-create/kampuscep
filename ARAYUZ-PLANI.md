@@ -7,7 +7,7 @@ bölümünü ve ilgili adımı** okur ve yalnızca o adımı yapar.
 Sıra önemlidir: Adım 0 ve 1 bütün sitenin tasarım dilini kurar, sonraki adımlar bu dili kullanır.
 Bir adım site sahibi tarafından onaylanıp `main`'e birleştirilmeden sonraki adıma geçilmez.
 
-**Uygulama sırası ve durum:** `ILERLEME.md` ("Sıradaki adımı yap" komutu bu dosyaya göre yürür; AGENTS.md 10. bölüm).
+**Uygulama sırası ve durum:** `AGENTS.md` 13. bölüm.
 
 Arayüz adımlarından bağımsız ek görevler: **Ek 1 (temiz adresler)**, **Ek 2 (Üniversite Evi menüsünün otomatik
 çekilmesi)** **Ek 3 (güvenli yönetici paneli)** **Ek 4 (altyapı sağlamlığı)** **Ek 5 (yalnızca yöneticiye açık RAG asistanı)** **Ek 6 (kod temizliği ve güvenlik denetimi)** **Ek 7 (gerçek Android uygulaması deneyimi)** **Ek 8 (özel günler, Ramazan ve mevsimsel temalar)** **Ek 9 (Sponsorluk ve Reklam Merkezi)**, **Ek 10 (site içi reklam alanları)**, **Ek 11 (arka planlar ve tema atmosferleri)** ve **Ek 12 (Oyun Merkezi)**. Bunlar dosyanın sonundadır ve arayüz adımlarından önce ya da arada yapılabilir.

@@ -3,7 +3,7 @@
 Ne yapar:
   1. Sayfayı indirir: önce doğrudan, tanımlıysa UNIEVI_VEKIL_URL'deki aracı üzerinden.
      Üniversite sitesi yurt dışı IP'lerini engelliyor; bu yüzden betik site sahibinin Türkiye'deki bilgisayarında,
-     GitHub'ın "self-hosted runner" programıyla çalışır (ARAYUZ-PLANI.md Ek 2, ILERLEME.md Kararlar günlüğü).
+     GitHub'ın "self-hosted runner" programıyla çalışır (ARAYUZ-PLANI.md Ek 2, KARARLAR.md).
   2. "Haftalık Menü" bölümündeki her günü okur: yemek adları + kalori, protein, karbonhidrat, yağ.
   3. veri.js'teki iki bloğu günceller:
        uniEviMenuleri  →  "2026-11-17": ["Kuru köfte", "Pirinç pilavı", ...]
