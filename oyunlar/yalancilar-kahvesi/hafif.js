@@ -128,3 +128,11 @@ export function birlestir(kok, haric) {
   const L = [], sil = []; kok.updateWorldMatrix(true, true); const ters = new T.Matrix4().copy(kok.matrixWorld).invert(); for (const c of kok.children) { if (c.isBone || c === haric) continue; let var_ = 0; c.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.material.map || o.material.transparent) return; let g = o.geometry.clone(); g.applyMatrix4(_m.copy(o.matrixWorld).premultiply(ters)); for (const a in g.attributes) if (a !== "position" && a !== "normal") g.deleteAttribute(a); if (g.index) g = g.toNonIndexed(); const n = g.attributes.position.count, k = new Float32Array(n * 3), r = o.material.color; for (let i = 0; i < n; i++) r.toArray(k, i * 3); g.setAttribute("color", new T.BufferAttribute(k, 3)); L.push(g); var_ = 1; }); if (var_) sil.push(c); }
   if (!L.length) return null; const g = T.mergeGeometries(L); L.forEach(x => x.dispose()); sil.forEach(c => kok.remove(c)); const o = new T.Mesh(g, BIR); kok.add(o); return o;
 }
+/* Gerçekçi modellerin yanında gelen seyrek üçgen dizinleri (tasarim/3b/oyun/hafif/sade.mjs): aynı köşeler, daha az üçgen. kurk: kürk katmanları · <ad>_g: gölge geçişi · <ad>_u: uzaktaki bomba ve pense. Sahneden çıkarılır, dizinleri ada göre döner */
+export function dizinAl(kok) { const D = {}, S = []; kok.traverse(o => { const m = o.isMesh && /^(kurk|\w+?_[gu])(?:_\d+)?$/.exec(o.name); if (m) { D[m[1]] = o.geometry.index; S.push(o); } }); S.forEach(o => o.removeFromParent()); return D; }
+/* golge: gölge haritası çizilirken, uzak: kamera "sinir" metreden uzaktayken kullanılacak dizin. Biçim ve bellek ortaktır, yalnızca hangi üçgenlerin çizileceği değişir */
+const _u = new T.Vector3();
+export function dizinle(m, golge, uzak, sinir = 0) {
+  if (golge) { let d; m.onBeforeShadow = () => { d = m.geometry.index; m.geometry.index = golge; }; m.onAfterShadow = () => { m.geometry.index = d; }; }
+  if (uzak) { let d; m.onBeforeRender = (r, s, c) => { d = m.geometry.index; if (!sinir || _u.setFromMatrixPosition(m.matrixWorld).distanceTo(c.position) > sinir) m.geometry.index = uzak; }; m.onAfterRender = () => { m.geometry.index = d; }; }
+}
