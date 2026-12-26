@@ -1,8 +1,8 @@
 /* =====================================================================
-   KampüsCepte · VİZE PROGRAMI (YBS 2026–2027 güz)
-   Kaynak: İİBF YBS Bölümü 2026-2027 Güz Yarıyılı Vize Programı (son hâl)
+   KampüsCepte · SINAV PROGRAMI (şu an: YBS 2026–2027 güz finalleri)
+   Kaynak: İİBF YBS Bölümü 2026-2027 Güz Yarıyılı Final Programı
 
-   Güncellemek için yalnızca VIZE listesini değiştir:
+   Güncellemek için TUR, YIL, DONEM, BITIS ve VIZE listesini değiştir (vize ile final aynı kartı kullanır):
    { t: "GG.AA", s: "SS:DD–SS:DD", kod: "", ad: "", hoca: "", link: "ders.html?d=..." }
    link: o dersin not sayfası varsa yaz, yoksa "" bırak.
 
@@ -11,53 +11,60 @@
    Bölüm/sınıf için program yoksa ana sayfada hiçbir şey görünmez.
    ===================================================================== */
 (function () {
-  var YIL = 2026;
+  var TUR = "final";                           /* "vize" ya da "final": karttaki yazılar buna göre değişir */
+  var YIL = 2027;
+  var DONEM = "Güz 2026–2027";
   var SALON = "Çevre Derslik 3 / Sosyal Hizmetler Amfi 2";
-  var BITIS = "2026-11-26";                    /* bu tarihten sonra kart gizlenir */
+  var BITIS = "2027-01-14";                    /* bu tarihten sonra kart gizlenir */
   var VIZE = {
    ybs: {
     1: [
-      { t: "14.11", s: "10:00–11:00", kod: "YBS1107", ad: "Algoritma ve Programlamaya Giriş", hoca: "Doç. Dr. Mesut Toğaçar", link: "ders.html?d=ybs/1/algoritma" },
-      { t: "15.11", s: "14:15–15:15", kod: "YBS1111", ad: "Muhasebe I", hoca: "Doç. Dr. Meltem Gül", link: "" },
-      { t: "16.11", s: "17:15–18:15", kod: "İKT1101", ad: "Mikro İktisat", hoca: "Doç. Dr. Yunus Gülcü", link: "ders.html?d=ybs/1/mikro-iktisat" },
-      { t: "17.11", s: "12:00–12:30", kod: "YDİ107", ad: "İngilizce I", hoca: "", link: "ders.html?d=ortak/ingilizce-1" },
-      { t: "18.11", s: "16:00–16:30", kod: "YBS1109", ad: "İşletme Matematiği", hoca: "Öğr. Gör. Tuba Şekerci", link: "" },
-      { t: "19.11", s: "16:00–16:45", kod: "YBS1105", ad: "Bilişim Sistemleri ve Teknolojilerine Giriş", hoca: "Dr. Öğr. Üyesi Yeşim Ülgen Sönmez", link: "ders.html?d=ybs/1/bilisim-sistemleri" },
-      { t: "20.11", s: "16:00–17:00", kod: "YBS1103", ad: "İşletme Yönetimi", hoca: "Doç. Dr. Cem Ayden", link: "" },
-      { t: "24.11", s: "12:00–12:30", kod: "TRD109", ad: "Türk Dili I", hoca: "", link: "ders.html?d=ortak/turk-dili-1" }
+      { t: "04.01", s: "10:00–11:00", kod: "YBS1107", ad: "Algoritma ve Programlamaya Giriş", hoca: "Doç. Dr. Mesut Toğaçar", link: "ders.html?d=ybs/1/algoritma" },
+      { t: "05.01", s: "13:00–13:30", kod: "YDİ107", ad: "İngilizce I", hoca: "", link: "ders.html?d=ortak/ingilizce-1" },
+      { t: "05.01", s: "13:40–14:10", kod: "TRD109", ad: "Türk Dili I", hoca: "", link: "ders.html?d=ortak/turk-dili-1", not: "TRD109 / TRD209" },
+      { t: "06.01", s: "13:00–14:00", kod: "YBS1109", ad: "İşletme Matematiği", hoca: "Öğr. Gör. Tuba Şekerci", link: "" },
+      { t: "07.01", s: "13:00–14:00", kod: "YBS1111", ad: "Muhasebe I", hoca: "Doç. Dr. Meltem Gül", link: "" },
+      { t: "08.01", s: "10:00–10:45", kod: "YBS1105", ad: "Bilişim Sistemleri ve Teknolojilerine Giriş", hoca: "Dr. Öğr. Üyesi Yeşim Ülgen Sönmez", link: "ders.html?d=ybs/1/bilisim-sistemleri" },
+      { t: "11.01", s: "10:00–11:00", kod: "İKT1101", ad: "Mikro İktisat", hoca: "Doç. Dr. Yunus Gülcü", link: "ders.html?d=ybs/1/mikro-iktisat" },
+      { t: "13.01", s: "14:00–15:00", kod: "YBS1103", ad: "İşletme Yönetimi", hoca: "Doç. Dr. Cem Ayden", link: "" }
     ],
     2: [
-      { t: "14.11", s: "09:15–09:45", kod: "YBS2111", ad: "Bilgisayar Donanımı ve Sistem Yazılımı", hoca: "Doç. Dr. Mesut Toğaçar", link: "", not: "YBS207 / YBS2111" },
-      { t: "14.11", s: "11:15–12:15", kod: "YBS2105", ad: "Web Tabanlı Uygulama Geliştirme", hoca: "Dr. Öğr. Üyesi Yeşim Ülgen Sönmez", link: "ders.html?d=ybs/2/web-tabanli-uygulamalar" },
-      { t: "15.11", s: "13:00–14:00", kod: "YBS2109", ad: "Nesne Tabanlı Programlama II", hoca: "Doç. Dr. Mesut Toğaçar", link: "ders.html?d=ybs/2/nesne-tabanli-programlama-2" },
-      { t: "17.11", s: "18:15–19:00", kod: "YBS2115", ad: "Grafik Tasarımı ve Animasyon", hoca: "Dr. Öğr. Üyesi Abdullah Şener", link: "ders.html?d=ybs/2/grafik-tasarimi-ve-animasyon" },
-      { t: "18.11", s: "17:00–18:00", kod: "SSD2101", ad: "Fotoğrafçılık", hoca: "Doç. Dr. Cem Ayden", link: "", not: "Seçmeli" },
-      { t: "20.11", s: "17:15–18:15", kod: "YBS2101", ad: "Finansal Yönetim I", hoca: "Dr. Öğr. Üyesi Emre Bulut", link: "ders.html?d=ybs/2/finansal-yonetim" },
-      { t: "23.11", s: "17:00–17:30", kod: "YBS2113", ad: "Sosyal Medya Analizi", hoca: "Doç. Dr. Seda Özer Şanal", link: "ders.html?d=ybs/2/sosyal-medya-analizi" },
-      { t: "24.11", s: "12:40–13:10", kod: "AİT101", ad: "Atatürk İlkeleri ve İnkılap Tarihi I", hoca: "", link: "ders.html?d=ortak/inkilap-tarihi-1" },
-      { t: "25.11", s: "17:00–18:00", kod: "YBS2103", ad: "İstatistik", hoca: "Dr. Öğr. Üyesi Yunus Emre Gür", link: "ders.html?d=ybs/2/istatistik" },
-      { t: "26.11", s: "18:00–18:30", kod: "YBS2107", ad: "Pazarlama İlkeleri", hoca: "Dr. Öğr. Üyesi Yunus Emre Gür", link: "ders.html?d=ybs/2/pazarlama-ilkeleri" }
+      { t: "04.01", s: "11:15–11:45", kod: "YBS2111", ad: "Bilgisayar Donanımı ve Sistem Yazılımı", hoca: "Doç. Dr. Mesut Toğaçar", link: "", not: "YBS207 / YBS2111" },
+      { t: "05.01", s: "14:20–14:50", kod: "AİT101", ad: "Atatürk İlkeleri ve İnkılap Tarihi I", hoca: "", link: "ders.html?d=ortak/inkilap-tarihi-1", not: "AİT101 / AİT209" },
+      { t: "06.01", s: "10:00–11:00", kod: "YBS2103", ad: "İstatistik", hoca: "Dr. Öğr. Üyesi Yunus Emre Gür", link: "ders.html?d=ybs/2/istatistik" },
+      { t: "07.01", s: "10:00–10:30", kod: "YBS2107", ad: "Pazarlama İlkeleri", hoca: "Dr. Öğr. Üyesi Yunus Emre Gür", link: "ders.html?d=ybs/2/pazarlama-ilkeleri" },
+      { t: "08.01", s: "11:00–12:00", kod: "YBS2105", ad: "Web Tabanlı Uygulama Geliştirme", hoca: "Dr. Öğr. Üyesi Yeşim Ülgen Sönmez", link: "ders.html?d=ybs/2/web-tabanli-uygulamalar" },
+      { t: "08.01", s: "15:00–16:00", kod: "SSD2101", ad: "Fotoğrafçılık", hoca: "Doç. Dr. Cem Ayden", link: "", not: "Seçmeli" },
+      { t: "11.01", s: "11:00–12:00", kod: "YBS2101", ad: "Finansal Yönetim I", hoca: "Dr. Öğr. Üyesi Emre Bulut", link: "ders.html?d=ybs/2/finansal-yonetim" },
+      { t: "11.01", s: "14:00–14:30", kod: "YBS2113", ad: "Sosyal Medya Analizi", hoca: "Doç. Dr. Seda Özer Şanal", link: "ders.html?d=ybs/2/sosyal-medya-analizi" },
+      { t: "12.01", s: "10:00–10:45", kod: "YBS2115", ad: "Grafik Tasarımı ve Animasyon", hoca: "Dr. Öğr. Üyesi Abdullah Şener", link: "ders.html?d=ybs/2/grafik-tasarimi-ve-animasyon" },
+      { t: "13.01", s: "11:00–12:00", kod: "YBS2109", ad: "Nesne Tabanlı Programlama II", hoca: "Doç. Dr. Mesut Toğaçar", link: "ders.html?d=ybs/2/nesne-tabanli-programlama-2" }
     ],
     3: [
-      { t: "14.11", s: "13:00–14:00", kod: "YBS309", ad: "Yöneylem Araştırması", hoca: "Doç. Dr. Ahmed İhsan Şimşek", link: "" },
-      { t: "15.11", s: "11:15–12:00", kod: "YBS301", ad: "Sistem Analizi ve Tasarımı", hoca: "Dr. Öğr. Üyesi Abdullah Şener", link: "" },
-      { t: "17.11", s: "16:00–16:45", kod: "YBS307", ad: "Bilişim Hukuku", hoca: "Öğr. Gör. Murat Bal", link: "" },
-      { t: "19.11", s: "17:00–18:00", kod: "YBS305", ad: "Veri Tabanı Sistemleri", hoca: "Dr. Öğr. Üyesi Yeşim Ülgen Sönmez" },
-      { t: "23.11", s: "18:00–19:00", kod: "YBS303", ad: "Veri Madenciliği", hoca: "Dr. Öğr. Üyesi Yunus Emre Gür", link: "" },
-      { t: "26.11", s: "17:00–17:45", kod: "YBS311", ad: "Proje Yönetimi", hoca: "Doç. Dr. Seda Özer Şanal", link: "" }
+      { t: "04.01", s: "14:15–15:15", kod: "YBS309", ad: "Yöneylem Araştırması", hoca: "Dr. Öğr. Üyesi Engin Yalçın", link: "" },
+      { t: "05.01", s: "11:00–11:45", kod: "YBS307", ad: "Bilişim Hukuku", hoca: "Öğr. Gör. Murat Bal", link: "" },
+      { t: "06.01", s: "11:00–12:00", kod: "YBS303", ad: "Veri Madenciliği", hoca: "Dr. Öğr. Üyesi Yunus Emre Gür", link: "" },
+      { t: "07.01", s: "14:15–15:00", kod: "YBS311", ad: "Proje Yönetimi", hoca: "Doç. Dr. Seda Özer Şanal", link: "" },
+      { t: "08.01", s: "13:00–14:00", kod: "YBS305", ad: "Veri Tabanı Sistemleri", hoca: "Dr. Öğr. Üyesi Yeşim Ülgen Sönmez", link: "" },
+      { t: "12.01", s: "11:00–11:45", kod: "YBS301", ad: "Sistem Analizi ve Tasarımı", hoca: "Dr. Öğr. Üyesi Abdullah Şener", link: "" }
     ],
     4: [
-      { t: "14.11", s: "14:30–15:00", kod: "YBS409", ad: "Stratejik Yönetim", hoca: "Doç. Dr. Cem Ayden", link: "" },
-      { t: "15.11", s: "10:00–11:00", kod: "YBS419", ad: "Teknolojik Liderlik ve Motivasyon", hoca: "Dr. Öğr. Üyesi Hatice Gökçe Demirel", link: "" },
-      { t: "16.11", s: "16:00–17:00", kod: "YBS405", ad: "İşletmeler için Karar Destek Sistemleri", hoca: "Doç. Dr. Ahmed İhsan Şimşek", link: "" },
-      { t: "17.11", s: "17:00–18:00", kod: "YBS421", ad: "Yapay Zekâ", hoca: "Dr. Öğr. Üyesi Abdullah Şener", link: "" },
-      { t: "19.11", s: "18:15–19:00", kod: "YBS411", ad: "Girişimcilik", hoca: "Öğr. Gör. Naim Aslanmirza", link: "" },
-      { t: "23.11", s: "17:30–18:00", kod: "YBS417", ad: "Bilişim Toplumu ve E-Devlet", hoca: "Doç. Dr. Seda Özer Şanal", link: "" },
-      { t: "24.11", s: "16:00–17:00", kod: "YBS415", ad: "Bilgi Sistemleri Güvenliği ve Risk Yönetimi", hoca: "Dr. Öğr. Üyesi Yunus Emre Gür", link: "" },
-      { t: "25.11", s: "16:00–17:00", kod: "YBS403", ad: "Müşteri İlişkileri Yönetimi", hoca: "Prof. Dr. Atilla Yücel", link: "" }
+      { t: "04.01", s: "13:00–14:00", kod: "YBS419", ad: "Teknolojik Liderlik ve Motivasyon", hoca: "Dr. Öğr. Üyesi Hatice Gökçe Demirel", link: "" },
+      { t: "05.01", s: "10:00–10:45", kod: "YBS411", ad: "Girişimcilik", hoca: "Öğr. Gör. Naim Aslanmirza", link: "" },
+      { t: "06.01", s: "14:15–15:15", kod: "YBS415", ad: "Bilgi Sistemleri Güvenliği ve Risk Yönetimi", hoca: "Dr. Öğr. Üyesi Yunus Emre Gür", link: "" },
+      { t: "07.01", s: "10:45–11:45", kod: "YBS403", ad: "Müşteri İlişkileri Yönetimi", hoca: "Prof. Dr. Atilla Yücel", link: "" },
+      { t: "11.01", s: "13:00–13:30", kod: "YBS417", ad: "Bilişim Toplumu ve E-Devlet", hoca: "Doç. Dr. Seda Özer Şanal", link: "" },
+      { t: "12.01", s: "13:00–14:00", kod: "YBS421", ad: "Yapay Zekâ", hoca: "Dr. Öğr. Üyesi Abdullah Şener", link: "" },
+      { t: "13.01", s: "10:00–11:00", kod: "YBS405", ad: "İşletmeler için Karar Destek Sistemleri", hoca: "Dr. Öğr. Üyesi Engin Yalçın", link: "" },
+      { t: "13.01", s: "13:00–13:30", kod: "YBS409", ad: "Stratejik Yönetim", hoca: "Doç. Dr. Cem Ayden", link: "" }
     ]
    }
   };
+
+  var YAZI = {
+    vize: { sira: "Sıradaki vize", program: "Vize programı", cogul: "vizeleri", bitti: "Bu sınıfın tüm vizeleri tamamlandı, kolay gelsin" },
+    final: { sira: "Sıradaki final", program: "Final programı", cogul: "finalleri", bitti: "Bu sınıfın tüm finalleri tamamlandı, iyi tatiller" }
+  }[TUR];
 
   var AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
   var AY_UZUN = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -124,7 +131,7 @@
     ".vz-satir.bugun .vz-tarih,.vz-satir.simdi .vz-tarih{background:var(--pembe);color:#fff}" +
     "a.vz-satir:active{transform:scale(.99)}" +
     ".vz-salon{display:flex;gap:9px;align-items:flex-start;margin-top:8px;padding:11px 13px;border-radius:var(--r-2);background:color-mix(in srgb,var(--yazi) 4%,transparent);font-size:12.5px;font-weight:600;color:var(--soluk);line-height:1.45}.vz-salon svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--mavi)}.vz-salon b{color:var(--yazi)}" +
-    "html[data-tema=koyu] .vz-satir{border-color:rgba(255,255,255,.08)}html[data-tema=koyu] .vz-cip{background:rgba(255,255,255,.08)}html[data-tema=koyu] .vz-salon{background:rgba(255,255,255,.06)}html[data-tema=koyu] .vz-satir.bitti .vz-tarih{background:rgba(255,255,255,.07)}";
+    "html[data-tema=koyu] .vz-satir{border-color:rgba(255,255,255,.08)}html[data-tema=koyu] .vz-cip{background:rgba(255,255,255,.08)}html[data-tema=koyu] .vz-cip.not{background:rgba(74,222,160,.14);color:#7ee2b8}html[data-tema=koyu] .vz-sira,html[data-tema=koyu] .vz-cip.bugun,html[data-tema=koyu] .vz-cip.simdi,html[data-tema=koyu] .vz-satir.bugun .vz-tarih,html[data-tema=koyu] .vz-satir.simdi .vz-tarih{background:#b5315a}html[data-tema=koyu] .vz-salon{background:rgba(255,255,255,.06)}html[data-tema=koyu] .vz-satir.bitti .vz-tarih{background:rgba(255,255,255,.07)}";
   document.head.appendChild(st);
 
   var IK_TAKVIM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 14l2 2 4-4"/></svg>';
@@ -148,18 +155,22 @@
     if (sira) {
       var d = durum(sira, simdi), f = gunFarki(simdi, sira.bas);
       var say = d.k === "simdi" ? "<b>●</b><small>Şimdi</small>" : f <= 0 ? ((sira.bas - simdi) < 36e5 ? "<b>" + Math.max(1, Math.round((sira.bas - simdi) / 6e4)) + "</b><small>dk</small>" : "<b>" + Math.round((sira.bas - simdi) / 36e5) + "</b><small>saat</small>") : "<b>" + f + "</b><small>gün</small>";
-      var ic = '<div class="vz-say">' + say + "</div><div><small class=\"u\">" + (d.k === "simdi" ? "Sınav sürüyor" : "Sıradaki vize") + "</small><strong>" + esc(sira.ad) + '</strong><span class="z">' + tarihYazi(sira, true) + " · " + sira.s + "</span></div>";
+      var ic = '<div class="vz-say">' + say + "</div><div><small class=\"u\">" + (d.k === "simdi" ? "Sınav sürüyor" : YAZI.sira) + "</small><strong>" + esc(sira.ad) + '</strong><span class="z">' + tarihYazi(sira, true) + " · " + sira.s + "</span></div>";
       h += sira.link ? '<a class="vz-sira" href="' + sira.link + '">' + ic + "</a>" : '<div class="vz-sira">' + ic + "</div>";
     }
     h += '<div class="vz-liste">' + liste.map(function (v) { return satir(v, simdi); }).join("") + "</div>";
     h += '<div class="vz-salon">' + IK_KONUM + "<div>Tüm sınavlar <b>" + SALON + "</b> salonlarında. Gözetmen ve salon değişikliklerini bölüm panosundan da kontrol et.</div></div>";
     return h;
   }
+  function aralik(l) {
+    var a = l[0].bas, b = l[l.length - 1].bas, ay = AY_UZUN[a.getMonth()];
+    return a.getDate() + (a.getMonth() === b.getMonth() ? "–" : " " + ay + " – ") + b.getDate() + " " + AY_UZUN[b.getMonth()];
+  }
   function baslik(liste, ad) {
     var kalan = liste.filter(function (v) { return new Date() < v.bit; }).length;
-    return '<span class="vz-et">' + IK_TAKVIM + "Güz 2026 · Vize programı</span>" +
-      "<h2>" + ad + " vizeleri</h2>" +
-      '<div class="vz-alt">' + (kalan ? liste.length + " sınav · " + (kalan === liste.length ? liste[0].bas.getDate() + "–" + liste[liste.length - 1].bas.getDate() + " Kasım" : kalan + " sınav kaldı") : "Bu sınıfın tüm vizeleri tamamlandı, kolay gelsin") + "</div>";
+    return '<span class="vz-et">' + IK_TAKVIM + DONEM + " · " + YAZI.program + "</span>" +
+      "<h2>" + ad + " " + YAZI.cogul + "</h2>" +
+      '<div class="vz-alt">' + (kalan ? "<span>" + liste.length + " sınav</span> · <span>" + (kalan === liste.length ? aralik(liste) : kalan + " sınav kaldı") + "</span>" : YAZI.bitti) + "</div>";
   }
 
   /* Bölüm ve sınıfa göre liste; eklenmemişse null */

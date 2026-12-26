@@ -920,6 +920,12 @@ Notlar ›|Notes ›|Nîşe ›|الملاحظات ›
 Sınav sürüyor|Exam in progress|Azmûn berdewam e|الامتحان جارٍ
 Sıradaki vize|Next midterm|Vîzeya paşê|النصفي التالي
 Tüm sınavlar|All exams|Hemû azmûn|كل الامتحانات
+Bitti|Done|Qediya|انتهى
+dk|min|deqe|د
+Sıradaki final|Next final|Fînala paşê|النهائي التالي
+Güz 2026–2027 · Final programı|Fall 2026–2027 · Finals timetable|Payîz 2026–2027 · Bernameya fînalan|خريف 2026–2027 · جدول النهائيات
+Bu sınıfın tüm finalleri tamamlandı, iyi tatiller|All finals for this year are done. Enjoy the break|Hemû fînalên vê polê qediyan, betlaneyeke xweş|انتهت كل امتحانات النهائي لهذه السنة، عطلة سعيدة
+salonlarında. Gözetmen ve salon değişikliklerini bölüm panosundan da kontrol et.|· Check the department board for room and invigilator changes.|· Ji bo guherînên salon û çavdêran li panoya beşê jî binêre.|· راجع لوحة القسم أيضًا لمعرفة تغييرات القاعات والمراقبين.
 Bu sınıfın tüm vizeleri tamamlandı, kolay gelsin|All midterms for this year are done|Hemû vîzeyên vê polê qediyan|انتهت كل امتحانات النصفي لهذه السنة
 Kod Atölyesi|Code Workshop|Atolyeya Kodê|ورشة البرمجة
 Seni tanıyalım|Let's get to know you|Em te nas bikin|لنتعرّف عليك
@@ -2125,6 +2131,10 @@ PDF'yi ayrı aç|Open the PDF separately|PDF'yê cuda veke|افتح PDF منفص
     ["{n}. sınıf", "Year {n}", "Pola {n}", "السنة {n}"],
     ["YBS {n}. sınıf", "MIS, year {n}", "YBS, pola {n}", "نظم المعلومات الإدارية، السنة {n}"],
     ["{n}. sınıf · {a}", "Year {n} · {a}", "Pola {n} · {a}", "السنة {n} · {a}"],
+    ["YBS {n}. sınıf finalleri", "YBS Year {n} finals", "Fînalên YBS pola {n}", "نهائيات YBS السنة {n}"],
+    ["{n} dk sonra", "in {n} min", "piştî {n} deqeyan", "بعد {n} د"], ["Bugün {n}:{m}", "Today {n}:{m}", "Îro {n}:{m}", "اليوم {n}:{m}"], ["Yarın {n}:{m}", "Tomorrow {n}:{m}", "Sibe {n}:{m}", "غدًا {n}:{m}"],
+    ["{n} sınav kaldı", "{n} exams left", "{n} azmûn mane", "بقي {n} امتحانات"],
+    ["{n} sınav", "{n} exams", "{n} azmûn", "{n} امتحانات"],
     ["{n} çıkmış sınav", "{n} past exams", "{n} azmûnên derketî", "{n} امتحانات سابقة"],
     ["{n} çıkmış soru", "{n} past questions", "{n} pirsên derketî", "{n} سؤالًا سابقًا"],
     ["{n} bölüm", "{n} chapters", "{n} beş", "{n} فصلًا"],

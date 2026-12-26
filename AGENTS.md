@@ -261,7 +261,7 @@ Birden fazla görsel gönderilirse hepsini aynı işte yap, `?v=` ve `SURUM`'u y
 
 ### Final ya da vize programı eklemek
 
-`vize.js`'in başındaki açıklamaya göre yalnızca `VIZE` listesi, `BITIS` ve `YIL` değişir. Kart, `BITIS` geçince kendiliğinden gizlenir.
+`vize.js`'in başındaki açıklamaya göre yalnızca `TUR` ("vize" / "final"), `YIL`, `DONEM`, `BITIS` ve `VIZE` listesi değişir; `DONEM` satırının çevirisi `dil-ek.js`'e yazılır. Kart, `BITIS` geçince kendiliğinden gizlenir.
 
 ### Ders eklemek
 
