@@ -1975,6 +1975,51 @@ Mavi kabloyu seçtin|You picked the blue wire|Te têla şîn hilbijart|اختر�
 Yeşil kabloyu seçtin|You picked the green wire|Te têla kesk hilbijart|اخترت السلك الأخضر
 Altının maç bitince verilir. Erken kalkarsan altın kazanamazsın.|You get your gold when the match ends. Leave early and you earn none.|Zêrê te dema maç biqede tê dayîn. Ger zû rabî, zêr qezenc nakî.|تحصل على ذهبك عند انتهاء المباراة. إذا غادرت مبكرًا فلن تكسب ذهبًا.
 Oyun sürüyor. Çıkarsan yerine bot oynar ve altın kazanamazsın.|The game is still on. If you leave, a bot takes over and you earn no gold.|Lîstik didome. Ger derkevî, bot li şûna te dilîze û zêr qezenc nakî.|اللعبة مستمرة. إذا خرجت سيلعب روبوت مكانك ولن تكسب ذهبًا.
+Ortak ve fakülte dersleri|Shared and faculty courses|Dersên hevpar û yên fakulteyan|المقررات المشتركة ومقررات الكليات
+Favorilerin|Your favourites|Bijareyên te|المفضلة لديك
+Favorilere ekle|Add to favourites|Li bijareyan zêde bike|أضف إلى المفضلة
+Favorilerden çıkar|Remove from favourites|Ji bijareyan derxe|أزل من المفضلة
+Eksik ya da yanlış mı var?|Something missing or wrong?|Tiştek kêm an şaş heye?|هل هناك نقص أو خطأ؟
+Not isteği gönder|Request notes|Nîşeyan bixwaze|اطلب ملاحظات
+İçerik kaldırma talebi|Content removal request|Daxwaza rakirina naverokê|طلب إزالة محتوى
+Aradığın ders ya da konu yoksa yaz.|Tell us if a course or topic is missing.|Heke ders an mijara ku tu lê digerî tune be binivîse.|اكتب لنا إن لم تجد المقرر أو الموضوع.
+Notta ya da cevapta gördüğün yanlışı bildir.|Report a mistake in the notes or answers.|Şaşiya ku te di nîşe an bersivê de dît ragihîne.|أبلغ عن خطأ في الملاحظات أو الإجابات.
+Sana ait bir içeriğin kaldırılmasını iste.|Ask us to remove content that belongs to you.|Rakirina naveroka ku ya te ye bixwaze.|اطلب إزالة محتوى يخصك.
+Hangi dersin notu?|Notes for which course?|Nîşeyên kîjan dersê?|ملاحظات أي مقرر؟
+Örneğin: Mukavemet I|For example: Strength of Materials I|Mînak: Mukavemet I|مثال: مقاومة المواد 1
+Ne lazım? (isteğe bağlı)|What do you need? (optional)|Çi pêwîst e? (ne mecbûrî)|ماذا تحتاج؟ (اختياري)
+Bölümün, sınıfın, eksik konu ya da çıkmış sınav|Your department, year, missing topic or past exam|Beşa te, pola te, mijara kêm an azmûna derketî|قسمك وسنتك والموضوع الناقص أو الامتحان السابق
+Hata nerede?|Where is the mistake?|Şaşî li ku ye?|أين الخطأ؟
+Ders, ünite ve sayfa|Course, unit and page|Ders, unîte û rûpel|المقرر والوحدة والصفحة
+Yanlış olan ne?|What is wrong?|Çi şaş e?|ما الخطأ؟
+Doğrusunu biliyorsan onu da yaz|If you know the right answer, add it|Heke tu ya rast dizanî wê jî binivîse|إن كنت تعرف الصواب فاكتبه أيضًا
+Hangi içerik?|Which content?|Kîjan naverok?|أي محتوى؟
+Ders adı ya da sayfanın bağlantısı|Course name or page link|Navê dersê an girêdana rûpelê|اسم المقرر أو رابط الصفحة
+Neden kaldırılmalı?|Why should it be removed?|Çima divê bê rakirin?|لماذا يجب إزالته؟
+İçeriğin sahibiysen bunu belirt, sana dönebilelim|If you own it, say so and we will get back to you|Heke xwediyê naverokê tu yî bibêje, da ku em li te vegerin|إن كنت صاحب المحتوى فاذكر ذلك لنعود إليك
+E-posta uygulaman hazır mesajla açılır, göndermek sana kalır.|Your email app opens with the message ready; you press send.|Sepana te ya e-nameyê bi peyama amade vedibe; şandin li ser te ye.|يُفتح تطبيق البريد برسالة جاهزة، والإرسال عليك.
+E-postayı hazırla|Prepare the email|E-nameyê amade bike|جهّز الرسالة
+Metni kopyala|Copy the text|Nivîsê kopî bike|انسخ النص
+Bütün not|Full notes|Hemû nîşe|الملاحظات كاملة
+Sınav özeti|Exam summary|Kurteya azmûnê|ملخص الامتحان
+Hızlı tekrar|Quick review|Dubarekirina bilez|مراجعة سريعة
+Konu özetleri|Topic summaries|Kurteyên mijaran|ملخصات المواضيع
+Sonuna kadar okudun|You read it to the end|Te heta dawiyê xwend|قرأته حتى النهاية
+Okuyucuyu kapat|Close reader|Xwîner bigire|أغلق القارئ
+Gece okuma|Night reading|Xwendina şevê|القراءة الليلية
+Bu sayfaya yer imi koy|Bookmark this page|Vê rûpelê nîşan bike|ضع إشارة على هذه الصفحة
+Yer imini kaldır|Remove bookmark|Nîşanê rake|أزل الإشارة
+Yer imlerin|Your bookmarks|Nîşankirinên te|إشاراتك المرجعية
+Yukarıdaki şerit simgesine dokununca bulunduğun sayfa buraya eklenir.|Tap the ribbon icon above to add the current page here.|Dema tu li îkona şerîtê ya jorîn bidî, rûpela ku tu lê yî li vir tê zêdekirin.|المس رمز الشريط في الأعلى لإضافة الصفحة الحالية هنا.
+Bu sayfada hata bildir|Report a mistake on this page|Şaşiya li ser vê rûpelê ragihîne|أبلغ عن خطأ في هذه الصفحة
+Sayfaya git|Go to page|Here rûpelê|اذهب إلى الصفحة
+Not sayfaları|Note pages|Rûpelên nîşeyê|صفحات الملاحظات
+Uzaklaştır|Zoom out|Dûr bixe|تصغير
+Not açılıyor…|Opening notes…|Nîşe vedibe…|جارٍ فتح الملاحظات…
+Not açılamadı|Could not open the notes|Nîşe venebû|تعذّر فتح الملاحظات
+İnternetini kontrol edip yeniden dene ya da PDF'yi ayrı aç.|Check your connection and try again, or open the PDF separately.|Înterneta xwe kontrol bike û dîsa biceribîne, an PDF'yê cuda veke.|تحقق من اتصالك وحاول مجددًا أو افتح ملف PDF منفصلًا.
+Bilgisayarındaki indirme programı (örneğin IDM) PDF'yi kendine aldı. Programın ayarlarında bu siteyi hariç tut ya da PDF'yi ayrı aç.|A download manager on your computer (such as IDM) took over the PDF. Exclude this site in its settings or open the PDF separately.|Bernameya daxistinê ya kompûtera te (mînak IDM) PDF girt ser xwe. Di mîhengên wê de vê malperê derxe an PDF'yê cuda veke.|استولى برنامج التنزيل في حاسوبك (مثل IDM) على ملف PDF. استثنِ هذا الموقع من إعداداته أو افتح الملف منفصلًا.
+PDF'yi ayrı aç|Open the PDF separately|PDF'yê cuda veke|افتح PDF منفصلًا
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
@@ -2037,6 +2082,14 @@ Oyun sürüyor. Çıkarsan yerine bot oynar ve altın kazanamazsın.|The game is
     ["{n} vize provası", "{n} midterm mock exams", "{n} provayên vîzeyê", "{n} اختبارات تجريبية للنصفي"],
     ["{n} vize/final provası", "{n} midterm/final mock exams", "{n} provayên vîze/fînalê", "{n} اختبارات تجريبية للنصفي/النهائي"],
     ["vize provası", "midterm mock exam", "provaya vîzeyê", "اختبار تجريبي للنصفي"],
+    ["Güncelleme: {a}", "Updated: {a}", "Nûvekirin: {a}", "آخر تحديث: {a}"],
+    ["Kaldığın sayfa: {n}", "You stopped at page {n}", "Rûpela ku tu lê mayî: {n}", "توقفت عند الصفحة {n}"],
+    ["Sayfa {n}", "Page {n}", "Rûpel {n}", "الصفحة {n}"],
+    ["{n} ders", "{n} courses", "{n} ders", "{n} مقررات"],
+    ["E-posta uygulaman açılmadıysa metni kopyalayıp adresimize gönderebilirsin: {b}", "If your email app did not open, copy the text and send it to: {b}", "Heke sepana e-nameyê venebû, nivîsê kopî bike û ji me re bişîne: {b}", "إن لم يُفتح تطبيق البريد فانسخ النص وأرسله إلى: {b}"],
+    ["Metin kopyalandı. Şu adrese gönder: {b}", "Text copied. Send it to: {b}", "Nivîs hat kopîkirin. Bişîne vê navnîşanê: {b}", "تم نسخ النص. أرسله إلى: {b}"],
+    ["Kopyalanamadı. Bize şu adresten yazabilirsin: {b}", "Could not copy. You can write to us at: {b}", "Nehat kopîkirin. Tu dikarî ji me re binivîsî: {b}", "تعذّر النسخ. يمكنك مراسلتنا على: {b}"],
+    ["Kod atölyesi · {n} soru", "Code lab · {n} questions", "Atolyeya kodê · {n} pirs", "ورشة البرمجة · {n} أسئلة"],
     ["{n} sayfa not", "{n} pages of notes", "{n} rûpel nîşe", "{n} صفحات ملاحظات"],
     ["{n} dk", "{n} min", "{n} deq", "{n} دقيقة"],
     ["{n} dk okuma", "{n} min read", "{n} deq xwendin", "قراءة {n} دقائق"],
