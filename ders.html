@@ -355,6 +355,8 @@ body { overflow-x: hidden; }
 .tu-soru-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .tu-soru-ust .soru-no { margin: 0; font-size: 12.5px; }
 .tu-tur { font-size: 11.5px; font-weight: 700; color: var(--soluk); }
+/* Tek uzun kelimelik ders adı (Termodinamik) telefonda bölünmesin */
+@media (max-width: 480px) { .ds-kh.tek-kelime h1 { font-size: clamp(18px, 5.7vw, 27px); } }
 .tu-soru .soru-metin { font-size: 17px; overflow-wrap: anywhere; }
 .soru-metin img { max-width: 100%; height: auto; border-radius: var(--r-2); display: block; margin: 10px 0; }
 .soru-metin code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; background: color-mix(in srgb,var(--yazi) 6%,transparent); padding: 1px 5px; border-radius: 5px; }
@@ -567,7 +569,7 @@ function listeCiz() {
   const cozulen = ders.uniteler.reduce((t, u) => { const k = oku(anahtar(u.no)); return t + (k ? k.cevap || 0 : 0); }, 0);
   if (!sek.some(x => x[0] === listeSekme) && sek.length) listeSekme = sek[0][0];
   let h = `
-    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/ders-sayfasi.webp" alt="" class="dibe"></header>
+    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : /^\S{12,}$/.test(ders.ad) ? " tek-kelime" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/ders-sayfasi.webp" alt="" class="dibe"></header>
     <p class="ds-ozet">${[ders.uniteler.length ? ders.uniteler.length + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
     ${cozulen ? (() => { const oz = ders.uniteler.filter(u => soruSayisi(u)).map(uniteOzet), dg = oz.reduce((t, o) => t + o.dogru, 0), bt = oz.filter(o => o.kod === "tamam").length; return `<div class="ds-ilerle"><p><b>${bt} / ${oz.length} ünite tamam</b><span>%${Math.round(dg / cozulen * 100)} doğru</span></p><i><u style="width:${Math.round(cozulen / toplam * 100)}%"></u></i></div>`; })() : ""}
     ${ders.koc ? kocKart() : ""}

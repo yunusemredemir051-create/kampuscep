@@ -467,7 +467,7 @@ function adresiAc() {
 
   if (h === "ortak") { sayfaAc("notlar"); ortakAc(); return; }
   if (h === "secmeli") { sayfaAc("notlar"); secmeliAc(); return; }
-  if (h === "iibf") { sayfaAc("notlar"); notAc("iibf"); return; }
+  if (h === "iibf" || h === "muhendislik") { sayfaAc("notlar"); notAc(h); return; }
   const m = h.match(/^ybs-([1-4])$/);
   if (m) {
     sayfaAc("notlar");

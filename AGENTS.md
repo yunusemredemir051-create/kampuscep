@@ -46,6 +46,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `viral/` | VİRAL: sınıfta telefonla oynanan canlı oyun (sitede bağlantısı yok, sitemap'te yok). `index.html` oyuncunun telefonu, `ekran/` tahtadaki ekran, `sunucu/` yöneten kişinin telefonu; `oyun.js` kurallar ve puanlama. Kendi `viral.css`'ini kullanır |
 | `ahmet-kabakli/`, `firat/`, `harput/` … | Yurtlara özel kısa menü sayfaları (WhatsApp grupları için) |
 | `notlar/iibf/` | YBS dışındaki İktisadi ve İdari Bilimler dersleri (ilk ders: `genel-muhasebe`). Liste `notlar.js` içindeki `IIBF` dizisidir; dizideki 4. alan yalnızca aramada kullanılır, ekranda gösterilmez. `ders.json` içinde `tam` notun tek PDF'i, çıkmış sınavda `gorsel` küçük resim, `pdf` sınavın kendisidir. YBS derslerini site sahibi ayrı yönetir |
+| `notlar/muhendislik/` | Mühendislik Fakültesi dersleri (Matematik I–II, Lineer Cebir, Diferansiyel Denklemler, Fizik I–II, Genel Kimya, Termodinamik). Yapısı `notlar/iibf/` ile aynıdır; liste `notlar.js` içindeki `MUH` dizisidir. Çıkmış sınavlarda okunamayan ya da emin olunmayan yerler PDF'in kendisinde "Cevap doğrulanacak" diye yazar |
 | `notlar/**/unite-N.html` | Ünite özet sayfaları (SEO / AdSense) |
 | `yorum.js` | Yorumlar, menü puanları ve beğeniler (Firestore) |
 | `skor.js`, `workers/kc-skor.js` | Ana sayfadaki maç skorları. `skor.js` sayfada gösterir; `workers/kc-skor.js` Cloudflare Worker'ın kopyasıdır (API-Football'dan veri çeker, anahtar Cloudflare gizli değişkeninde). Worker depodan otomatik yüklenmez, Cloudflare panelinden elle yayınlanır |
