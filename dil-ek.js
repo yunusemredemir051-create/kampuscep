@@ -1705,7 +1705,9 @@ Yıldız|Stars|Stêrk|النجوم
 Mesafe|Distance|Mesafe|المسافة
 Koşu bitti|Run over|Bez qediya|انتهى السباق
 3 boyutlu sahne açılamadı. Bağlantını kontrol edip yeniden dene.|The 3D scene couldn't open. Check your connection and try again.|Dîmena 3D venebû. Girêdana xwe kontrol bike û dîsa biceribîne.|تعذر فتح المشهد ثلاثي الأبعاد. تحقق من اتصالك وحاول مجددًا.
-Sahne açılamadı. Bağlantını kontrol edip sayfayı yenile.|The scene couldn't open. Check your connection and refresh the page.|Dîmen venebû. Girêdana xwe kontrol bike û rûpelê nû bike.|تعذر فتح المشهد. تحقق من اتصالك وحدّث الصفحة.
+Bu cihaz 3 boyutlu görüntüyü açamadı. Diğer uygulamaları kapat ya da tarayıcını güncelle, sonra tekrar dene.|This device couldn't start 3D graphics. Close other apps or update your browser, then try again.|Vê cîhazê nekarî dîmena 3D veke. Sepanên din bigire an geroka xwe nû bike, paşê dîsa biceribîne.|تعذر على هذا الجهاز تشغيل الرسوم ثلاثية الأبعاد. أغلق التطبيقات الأخرى أو حدّث المتصفح ثم أعد المحاولة.
+Oyunun dosyaları inemedi. İnternetini kontrol et, sonra tekrar dene.|The game files couldn't download. Check your internet, then try again.|Pelên lîstikê nehatin daxistin. Înternetê xwe kontrol bike, paşê dîsa biceribîne.|تعذر تنزيل ملفات اللعبة. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.
+Sahne kurulurken bir hata oldu. Tekrar dene, düzelmezse Ayarlar'dan grafiği Düşük yap.|Something went wrong while building the scene. Try again; if it keeps happening, set Graphics to Low in Settings.|Dema avakirina dîmenê çewtiyek çêbû. Dîsa biceribîne; ger rast nebe, ji Mîhengan grafîkê bike Nizm.|حدث خطأ أثناء إعداد المشهد. أعد المحاولة، وإن استمر الخطأ فاجعل الرسوم منخفضة من الإعدادات.
 Karakterini seç|Choose your character|Karakterê xwe hilbijêre|اختر شخصيتك
 Bota karşı oyna|Play against bots|Li dijî botan bilîze|العب ضد الروبوتات
 Arkadaşlarınla|With friends|Bi hevalan re|مع أصدقائك
