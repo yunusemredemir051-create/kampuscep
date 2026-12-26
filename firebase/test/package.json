@@ -4,7 +4,7 @@
   "description": "Firestore güvenlik kurallarının emulator testleri. Yalnızca geliştirme içindir; site bunu kullanmaz.",
   "type": "module",
   "scripts": {
-    "test": "firebase emulators:exec --config ../firebase.json --only firestore --project demo-kampuscepte \"node --test\""
+    "test": "firebase emulators:exec --config ../firebase.json --only firestore --project demo-kampuscepte \"node --test --test-concurrency=1\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^3.0.4",

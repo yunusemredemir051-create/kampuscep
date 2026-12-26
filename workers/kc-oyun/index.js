@@ -16,7 +16,7 @@
 //   POST /fotosikayet { foto, cihaz? }   → uygunsuz fotoğraf bildirimi
 //   POST /fotokaldir { foto }            → yalnızca yönetici: fotoğrafı siler, sahibi 30 gün yeni fotoğraf yükleyemez
 //   POST /sikayetler { sil? }            → yalnızca yönetici: masalardan gelen şikâyetler
-//   POST /cikar  { ad }                  → yalnızca yönetici (Cloudflare gizli değişkeni YONETICI): oyuncuyu tablodan çıkarır, yeniden yazmasını engeller
+//   POST /cikar  { ad }                  → yalnızca yönetici (Firebase hesabındaki admin yetki kaydı; bkz. firebase/yonetici/OKU.md): oyuncuyu tablodan çıkarır, yeniden yazmasını engeller
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
 import kelimeler from "../../oyunlar/veri/kelimeler.json";
@@ -52,7 +52,7 @@ async function jetonCoz(j, env) {
     const k = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
     if (!await crypto.subtle.verify("RSASSA-PKCS1-v1_5", k, b64(p[2]), new TextEncoder().encode(p[0] + "." + p[1]))) return null;
     if (!y.firebase || y.firebase.sign_in_provider === "anonymous") return null;        // misafir tabloya yazamaz
-    return { uid: y.sub, yonetici: !!(env.YONETICI && y.email_verified === true && y.email === env.YONETICI) };
+    return { uid: y.sub, yonetici: y.admin === true };
   } catch (e) { if (e.durum) throw e; return null; }
 }
 
@@ -107,6 +107,8 @@ export class Tablo extends DurableObject {
     const d = Math.floor(Date.now() / 60e3); if (this.dk !== d) { this.dk = d; this.hiz.clear(); }
     const n = (this.hiz.get(ip) || 0) + 1; this.hiz.set(ip, n); if (n > 240) throw red("yavas", 429);
   }
+  /* günlük yazma hakkı ücretsiz planda sınırlıdır: tek bağlantı günde en çok 3000 bilet ve 400 yeni misafir kaydı açabilir (yurtların ortak bağlantısına yeter) */
+  gunSinir(ip, ne, enCok) { const g = trGun(); if (this.gunNo !== g) { this.gunNo = g; this.gunSay = new Map(); } const a = ne + ip, n = (this.gunSay.get(a) || 0) + 1; if (n > enCok) throw red("yavas", 429); this.gunSay.set(a, n); }
   sira(oyun, uid) {
     const s = this.tek("SELECT puan, zaman FROM skor WHERE oyun=? AND uid=?", oyun, uid); if (!s) return null;
     const y = OYUNLAR[oyun].ters ? "<" : ">";
@@ -118,7 +120,7 @@ export class Tablo extends DurableObject {
   }
   kalan(oyun, puan, sira, ilk) { if (sira && sira <= ILK || ilk.length < ILK) return 0; const s = ilk[ILK - 1].puan; return puan == null ? null : OYUNLAR[oyun].ters ? puan - s + 1 : s - puan + 1; }
   async istek(yol, g, kim, ip, mis) {
-    try { this.sinir(ip); return { v: await this[yol](g, kim, mis) }; } catch (e) { if (!e.durum) console.error(e); return { h: e.durum ? e.message : "sunucu", d: e.durum || 500 }; }
+    try { this.sinir(ip); if (yol === "basla") this.gunSinir(ip, "b", 3000); if (!kim && mis && ["ad", "altin", "gunluk", "fotosikayet"].includes(yol) && !this.tek("SELECT 1 FROM profil WHERE uid=?", mis)) this.gunSinir(ip, "m", 400); return { v: await this[yol](g, kim, mis) }; } catch (e) { if (!e.durum) console.error(e); return { h: e.durum ? e.message : "sunucu", d: e.durum || 500 }; }
   }
   tablo({ oyun }, kim) {
     const ilk = this.ilk(oyun, kim && kim.uid), c = { ilk, sayi: this.tek("SELECT COUNT(*) n FROM skor WHERE oyun=?", oyun).n };
@@ -229,7 +231,7 @@ export class Tablo extends DurableObject {
   altin(g, kim, mis) { if (!kim && !mis) throw red("giris", 401); return this.profil(kim, mis, g.kar); }
   /* şikâyet kayıtları 90 gün sonra kendiliğinden silinir */
   async alarm() { this.sql.exec("DELETE FROM sikayet WHERE zaman < ?", Date.now() - 90 * 864e5); const e = this.tek("SELECT MIN(zaman) z FROM sikayet"); if (e && e.z) await this.ctx.storage.setAlarm(e.z + 90 * 864e5 + 6e4); }
-  async sikayetYaz(s) { if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 90 * 864e5 + 6e4); this.sql.exec("INSERT INTO sikayet (zaman, eden, kim, neden, veri) VALUES (?,?,?,?,?)", Date.now(), s.eden, s.kim, s.neden, JSON.stringify({ edenAd: s.edenAd, kimAd: s.kimAd, mac: s.mac, masa: s.masa, mesajlar: s.mesajlar, foto: s.foto || "" })); }
+  async sikayetYaz(s) { if (this.tek("SELECT COUNT(*) n FROM sikayet WHERE eden=? AND zaman>?", s.eden, Date.now() - 864e5).n >= 20) return; if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 90 * 864e5 + 6e4); this.sql.exec("INSERT INTO sikayet (zaman, eden, kim, neden, veri) VALUES (?,?,?,?,?)", Date.now(), s.eden, s.kim, s.neden, JSON.stringify({ edenAd: s.edenAd, kimAd: s.kimAd, mac: s.mac, masa: s.masa, mesajlar: s.mesajlar, foto: s.foto || "" })); }
   sikayetler({ sil }, kim) {
     if (!kim || !kim.yonetici) throw red("yetki", 403); if (Number.isInteger(sil)) this.sql.exec("DELETE FROM sikayet WHERE id=?", sil);
     return { l: this.sql.exec("SELECT id, zaman, neden, veri FROM sikayet ORDER BY id DESC LIMIT 100").toArray().map(x => ({ id: x.id, zaman: x.zaman, neden: x.neden, ...JSON.parse(x.veri) })) };
@@ -245,7 +247,7 @@ export class Tablo extends DurableObject {
     this.sql.exec("INSERT INTO hata (iz, yer, m, surum, cihaz, ilk, son, n) VALUES (?,?,?,?,?,?,?,1) ON CONFLICT(iz) DO UPDATE SET son = excluded.son, n = n + 1", [yer, m, iz, surum, cihaz].join("|"), yer, m + (iz ? " · " + iz : ""), surum, cihaz, z, z);
     this.sql.exec("DELETE FROM hata WHERE son < ?", z - 30 * 864e5); if (this.tek("SELECT COUNT(*) n FROM hata").n > 300) this.sql.exec("DELETE FROM hata WHERE iz IN (SELECT iz FROM hata ORDER BY n ASC, son ASC LIMIT 20)"); return { tamam: true };
   }
-  hata(g) { const d = Math.floor(Date.now() / 60e3); if (this.hdk !== d) { this.hdk = d; this.hn = 0; } if (++this.hn > 60) return { tamam: true }; return this.hataYaz({ ...g, cihaz: g.cihazTur }); }
+  hata(g) { const d = Math.floor(Date.now() / 60e3); if (this.hdk !== d) { this.hdk = d; this.hn = 0; } const hg = trGun(); if (this.hgun !== hg) { this.hgun = hg; this.hgn = 0; } if (++this.hn > 60 || ++this.hgn > 3000) return { tamam: true }; return this.hataYaz({ ...g, cihaz: g.cihazTur }); }
   hatalar({ sil }, kim) { if (!kim || !kim.yonetici) throw red("yetki", 403); if (sil === true) this.sql.exec("DELETE FROM hata"); return { l: this.sql.exec("SELECT yer, m, surum, cihaz, ilk, son, n FROM hata ORDER BY son DESC LIMIT 100").toArray() }; }
   /* silinen hesap yeniden girerse hediye ve başlangıç altını bir daha verilmez */
   sil(g, kim, mis) { if (!kim) throw red("giris", 401); if (mis) this.unut(mis); this.unut(kim.uid); this.sql.exec("INSERT INTO profil (uid, bas, hediye, zaman) VALUES (?,0,1,?)", kim.uid, Date.now()); this.sql.exec("DELETE FROM sikayet WHERE eden=?", kim.uid); this.sql.exec("DELETE FROM skor WHERE uid=?", kim.uid); this.sql.exec("DELETE FROM kisi WHERE uid=?", kim.uid); return { tamam: true }; }

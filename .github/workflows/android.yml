@@ -1,6 +1,8 @@
 # KampüsCepte Android uygulamasını derler.
 # Çıktılar "derleme" dalına konur:
-#   kampuscepte-test.apk            → telefona doğrudan kurulup denenebilir (test anahtarıyla imzalı)
+#   kampuscepte-test.apk            → telefona doğrudan kurulup denenebilir
+#     İmzası: depo gizli değişkenleri TEST_ANAHTARI (jks, base64) ve TEST_SIFRE varsa o anahtarla, yoksa her derlemede
+#     yeniden üretilen geçici anahtarla atılır (bu durumda önceki test uygulaması silinip kurulur, Google girişi çalışmaz).
 #   kampuscepte-imzasiz.aab         → yükleme anahtarıyla imzalanıp Google Play'e gönderilir
 name: Android derleme
 
@@ -10,14 +12,17 @@ on:
     branches: [main]
     paths: ["_uygulama/**", ".github/workflows/android.yml"]
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   derle:
+    permissions:
+      contents: write   # yalnızca "derleme" dalı için
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false   # npm ve gradle betikleri yazma anahtarını göremesin
 
       - uses: actions/setup-java@v5
         with:
@@ -35,9 +40,19 @@ jobs:
           mkdir -p /tmp/cikti
           (npm ci && npx cap sync android) 2>&1 | tee /tmp/cikti/bagimlilik.log
 
+      - name: Deneme anahtarını hazırla (varsa)
+        env:
+          TEST_ANAHTARI: ${{ secrets.TEST_ANAHTARI }}
+        run: |
+          if [ -n "$TEST_ANAHTARI" ]; then
+            printf '%s' "$TEST_ANAHTARI" | base64 -d > "$RUNNER_TEMP/test-anahtari.jks"
+            echo "TEST_ANAHTAR_DOSYASI=$RUNNER_TEMP/test-anahtari.jks" >> "$GITHUB_ENV"
+          fi
+
       - name: Derle
         working-directory: _uygulama/android
         env:
+          TEST_SIFRE: ${{ secrets.TEST_SIFRE }}
           SURUM_KODU: ${{ github.run_number }}
           SURUM_ADI: "1.0.${{ github.run_number }}"
         run: |
@@ -47,6 +62,8 @@ jobs:
 
       - name: Çıktıları ve kaydı "derleme" dalına koy
         if: always()
+        env:
+          GH_ANAHTAR: ${{ github.token }}
         run: |
           mkdir -p /tmp/cikti
           cp _uygulama/android/app/build/outputs/apk/debug/app-debug.apk /tmp/cikti/kampuscepte-test.apk || true
@@ -60,4 +77,4 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
           git commit -q -m "Android derleme ${{ github.run_number }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" derleme
+          git push -f "https://x-access-token:${GH_ANAHTAR}@github.com/${{ github.repository }}.git" derleme
