@@ -58,7 +58,9 @@ const B = [
   async () => {   /* 1 */
     const p = await ac(), SEC = ["1", "2", "0", "2", "1", "0", "1", "0", "2", "0"]; await p.bas("[data-y=ayar]"); let fazla = 0, ayni = 0;
     for (let i = 0; i < 20; i++) { const once = await p.kur(), hf = await p.evaluate(() => !!__yk.sahne().hf), y = SEC[i % 10]; await p.bas(`[data-gr="${y}"]`); await p.waitForTimeout(60); await p.bekle(sakin); const f = await p.kur() - once, beklenen = hf === (y === "0") ? 0 : 1; if (f > 1) fazla++; if (f === beklenen) ayni++; }
-    bak(!fazla, "20 grafik değişiminin hiçbirinde sahne birden fazla kurulmadı"); bak(ayni === 20, "Yüksek–Orta geçişi sahneyi hiç yeniden kurmadı, diğerleri bir kez kurdu (" + ayni + "/20)"); const k = await p.kur(); await p.waitForTimeout(30000); bak(await p.kur() === k, "sonraki 30 saniyede kendiliğinden yeniden kurulmadı"); bak(await p.evaluate(sakin), "ekran açık"); bak(!p.hata.length, "sayfa hatası yok " + p.hata);
+    bak(!fazla, "20 grafik değişiminin hiçbirinde sahne birden fazla kurulmadı"); bak(ayni === 20, "Yüksek–Orta geçişi sahneyi hiç yeniden kurmadı, diğerleri bir kez kurdu (" + ayni + "/20)"); const k = await p.kur(); await p.waitForTimeout(30000); bak(await p.kur() === k, "sonraki 30 saniyede kendiliğinden yeniden kurulmadı"); bak(await p.evaluate(sakin), "ekran açık");
+    /* derlenmeyen gölgelendirici sessizce görünmez parça demektir (şapka, çalgı kaybolur) */
+    const bozuk = await p.evaluate(() => __yk.sahne().R.info.programs.filter(x => x.diagnostics && !x.diagnostics.runnable).map(x => x.name + ": " + x.diagnostics.fragmentShader.log.slice(0, 120))); bak(!bozuk.length, "bütün gölgelendiriciler derlendi " + bozuk); bak(!p.hata.length, "sayfa hatası yok " + p.hata);
   },
   async () => {   /* 2 */
     const p = await ac(); await p.bas("[data-y=ayar]"); for (const y of ["1", "0", "2", "0", "1"]) await p.bas(`[data-gr="${y}"]`); await p.waitForTimeout(100); await p.bekle(sakin); await p.waitForTimeout(400); await p.bekle(sakin); bak(await p.evaluate(() => __yk.sahne().kal) === 1 && await p.kur() <= 3, "art arda 5 basışta yalnızca son seçim (Orta) uygulandı, sahne " + (await p.kur() - 1) + " kez kuruldu");
