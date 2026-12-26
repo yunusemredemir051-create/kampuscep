@@ -560,17 +560,19 @@ const soruSayisi = u => u.test ? TURLER.reduce((t, [k]) => t + (u.test[k] || [])
 let listeSekme = "unite";
 function listeCiz() {
   const toplam = ders.uniteler.reduce((t, u) => t + soruSayisi(u), 0);
+  /* Sondaki "Tek sayfada sınav özeti" bir ünite değildir, sayıya katılmaz */
+  const uniteSay = ders.uniteler.filter(u => !/^Tek sayfada sınav özeti/.test(u.ad)).length;
   const pv = (ders.provalar || []).length, dn = (ders.denemeler || []).length;
   try { listeSekme = sessionStorage.getItem("kc-ls:" + dersYolu) || listeSekme; } catch (e) {}
   const at = ders.atolye && window.KodAtolye ? KodAtolye.sayi() : 0;
   const ck = (ders.cikmis || []).length;
   if ((listeSekme === "cikmis" && !ck) || (listeSekme === "prova" && !pv) || (listeSekme === "deneme" && !dn) || (listeSekme === "atolye" && !at)) listeSekme = "unite";
-  const sek = [...(ders.uniteler.length ? [["unite", "Üniteler", ders.uniteler.length]] : []), ...(at ? [["atolye", "Atölye", at]] : []), ...(pv ? [["prova", "Provalar", pv]] : []), ...(dn ? [["deneme", "Denemeler", dn]] : []), ...(ck ? [["cikmis", "Çıkmış", ck]] : [])];
+  const sek = [...(ders.uniteler.length ? [["unite", "Üniteler", uniteSay]] : []), ...(at ? [["atolye", "Atölye", at]] : []), ...(pv ? [["prova", "Provalar", pv]] : []), ...(dn ? [["deneme", "Denemeler", dn]] : []), ...(ck ? [["cikmis", "Çıkmış", ck]] : [])];
   const cozulen = ders.uniteler.reduce((t, u) => { const k = oku(anahtar(u.no)); return t + (k ? k.cevap || 0 : 0); }, 0);
   if (!sek.some(x => x[0] === listeSekme) && sek.length) listeSekme = sek[0][0];
   let h = `
     <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : /^\S{12,}$/.test(ders.ad) ? " tek-kelime" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/ders-sayfasi.webp" alt="" class="dibe"></header>
-    <p class="ds-ozet">${[ders.uniteler.length ? ders.uniteler.length + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
+    <p class="ds-ozet">${[uniteSay ? uniteSay + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
     ${cozulen ? (() => { const oz = ders.uniteler.filter(u => soruSayisi(u)).map(uniteOzet), dg = oz.reduce((t, o) => t + o.dogru, 0), bt = oz.filter(o => o.kod === "tamam").length; return `<div class="ds-ilerle"><p><b>${bt} / ${oz.length} ünite tamam</b><span>%${Math.round(dg / cozulen * 100)} doğru</span></p><i><u style="width:${Math.round(cozulen / toplam * 100)}%"></u></i></div>`; })() : ""}
     ${ders.koc ? kocKart() : ""}
     ${sek.length > 1 ? `<div class="ks ds-sek" role="tablist">${sek.map(([k, ad, n]) => `<button role="tab" data-ls="${k}" class="${listeSekme === k ? "aktif" : ""}"><span>${ad}</span></button>`).join("")}</div>` : ""}`;
