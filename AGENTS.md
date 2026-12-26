@@ -267,7 +267,8 @@ Birden fazla görsel gönderilirse hepsini aynı işte yap, `?v=` ve `SURUM`'u y
 
 1. `notlar/<grup>/<ders>/` klasörüne PDF'ler ve `ders.json` (var olan bir ders örnek alınır). PDF'ler kayıpsız sıkıştırılmış olmalı.
 2. `notlar.js`'deki gruba, `dersler.html`'e ve `sitemap.xml`'e aynı ders eklenir; adın çevirisi `dil-ek.js`'e yazılır.
-3. `node testler/dersler.test.mjs` üçünün de aynı olduğunu söyler.
+3. Commit'ten sonra `python notlar/dizin_uret.py` çalıştırılır (karttaki sayfa sayısı ve tarih).
+4. `node testler/dersler.test.mjs` hepsinin aynı olduğunu söyler.
 
 ## 13. Durum ve açık işler (26 Aralık 2026)
 
@@ -291,8 +292,6 @@ Tanımları `ARAYUZ-PLANI.md`'de, istek metinleri `istekler/`'de:
 - 51. Ek 12 / 3. aşama: skor senkronizasyonu, güvenlik kuralları, mobil/Android ve performans testi
 - 13. Adım 2: ana sayfa
 - 14. Adım 3: yurtlar ve yemek menüsü
-- 15. Adım 4: notlar ve ders listesi
-- 16. Adım 5: ders sayfası
 - 17. Adım 6: Sınav Koçum
 - 18. Adım 7: takvim
 - 19. Adım 8: araçlar
