@@ -70,6 +70,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Haber ekleme tarifi `GEMINI.md`'de |
 | `askeri-yemek-*/` | Askerî öğrencilere özel bağlantılı yemek listesi (sitemap'te yok) |
 | `hesap-silme/`, `iletisim.html`, `kullanim-kosullari.html` | Hesap ve veri silme (Google Play şartı), iletişim, kullanım koşulları |
+| `ACIL-DURUM.md`, `oyunlar/acik.js` | Bir hizmet durunca ya da sınır dolunca yapılacaklar ve ziyaretçi hesabı · oyunları tek satırla kapatma ayarı (`?v=` eklenmez). Dayanıklılık testi: `node testler/dayaniklilik.test.mjs` (1–5 ile tek bölüm) |
 | `GERI-DONUS.md` | Geri dönüş noktaları (`yedek/` dalları) ve değişiklikleri geri alma yolları |
 | `CHATGPT.md`, `tasarim/` | ChatGPT'nin proje talimatı; ChatGPT'den gelen brief ve görsellerin teslim klasörü (AGENTS.md 11. bölüm) |
 | `GEMINI.md`, `GUVENLIK-RAPORU.md`, `ILERLEME.md` | Gemini kuralları (kısa içerik işleri), güvenlik denetimi raporu, iş sırası ve durum |

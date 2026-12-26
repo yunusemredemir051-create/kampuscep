@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<script>(function(){var u=false;try{u=/[?&]kaynak=uygulama/.test(location.search)||!!window.Capacitor;if(u)sessionStorage.setItem("kc-uyg","1");else u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}document.documentElement.classList.add(u?"uyg":"web")})()</script>
+<meta name="robots" content="noindex">
+<title>Oyunlar kapalı – KampüsCepte</title>
+<link rel="stylesheet" href="/kc.css?v=8">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--zemin); color: var(--yazi); font-family: var(--font); text-align: center; padding: 24px; }
+  .kart { background: var(--kart); border-radius: var(--r-3); padding: 32px 26px; max-width: 420px; box-shadow: var(--golge); }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  p { color: var(--soluk); margin: 0 0 20px; line-height: 1.6; }
+  a { display: inline-block; margin: 4px; padding: 12px 16px; border-radius: var(--r-2); background: var(--dolgu); color: var(--vurgu-yazi); font-weight: 700; text-decoration: none; }
+  a.ikincil { background: var(--mavi-acik); color: var(--mavi); }
+</style>
+<!-- PWA -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikonlar/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KampüsCepte">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
+<style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
+<script src="/tema.js?v=33"></script>
+<script src="/oyunlar/acik.js"></script>
+<script>if(window.KC_OYUN_ACIK)location.replace("/oyunlar/");</script>
+<script src="/duyuru.js?v=5" defer></script>
+<script defer src="/ozelgun.js?v=17"></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{}));</script>
+<!-- /PWA -->
+</head>
+<body>
+  <div class="kart">
+<img src="/gorseller/bos-durum.webp" alt="" style="display:block;width:150px;max-width:80%;height:auto;margin:0 auto 12px">
+    <h1>Oyunlar kısa bir süre kapalı</h1>
+    <p>Rekorların ve altınların duruyor. Menü, notlar ve takvim her zamanki gibi çalışıyor.</p>
+    <a id="ana" href="/">Ana sayfa</a>
+    <a id="notlar" class="ikincil" href="/dersler.html">Ders notları</a>
+  </div>
+<script defer src="/geri.js?v=2"></script>
+<script defer src="/dil.js?v=21"></script>
+</body>
+</html>

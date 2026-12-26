@@ -164,7 +164,7 @@
       <section class="kc-haber" aria-labelledby="kh-b">
         <div class="kh-ust"><h2 id="kh-b">Kampüsten haberler</h2><a href="/haberler/">Tümü</a></div>
       <!-- haberler:bas -->
-        <a class="kh-m" href="/haberler/finansal-veri-masasi-yunus-emre-gur.html"><img src="gorseller/haberler/finansal-veri-masasi-kapak.webp" alt="Üniversite bilgisayar laboratuvarında finans grafikleri ve veri tabloları gösteren bir monitör" width="1600" height="900" loading="lazy"><span><small>Üniversite ve Kampüs</small><b data-ceviri-yok>Dr. Öğr. Üyesi Yunus Emre Gür'den öğrencilere kod yazmadan finansal veri indirme uygulaması</b><time datetime="2026-11-23">23 Kasım 2026</time></span></a>
+        <a class="kh-m" href="/haberler/finansal-veri-masasi-yunus-emre-gur.html"><img fetchpriority="low" src="gorseller/haberler/finansal-veri-masasi-kapak.webp" alt="Üniversite bilgisayar laboratuvarında finans grafikleri ve veri tabloları gösteren bir monitör" width="1600" height="900" loading="lazy"><span><small>Üniversite ve Kampüs</small><b data-ceviri-yok>Dr. Öğr. Üyesi Yunus Emre Gür'den öğrencilere kod yazmadan finansal veri indirme uygulaması</b><time datetime="2026-11-23">23 Kasım 2026</time></span></a>
         <a class="kh-s" href="/haberler/mesut-togacar-akademik-basari-belgesi.html"><span><small>Üniversite ve Kampüs</small><b data-ceviri-yok>Doç. Dr. Mesut Toğaçar'a akademik başarı belgesi</b><time datetime="2026-06-24">24 Haziran 2026</time></span><img src="gorseller/haberler/mesut-togacar-kucuk.webp" alt="" width="360" height="360" loading="lazy"></a>
         <a class="kh-s" href="/haberler/tubitak-2209a-14-proje.html"><span><small>Üniversite ve Kampüs</small><b data-ceviri-yok>Yönetim Bilişim Sistemleri'nden 14 projeye TÜBİTAK 2209-A desteği</b><time datetime="2026-05-20">20 Mayıs 2026</time></span><img src="gorseller/haberler/tubitak-kucuk.webp" alt="" width="360" height="360" loading="lazy"></a>
         <a class="kh-s" href="/haberler/finrehber-ai-kastamonu-teknokent-odulu.html"><span><small>Üniversite ve Kampüs</small><b data-ceviri-yok>Yapay zekâ destekli finans platformu FinRehber AI'ya Kastamonu Teknokent Ödülü</b><time datetime="2026-10-21">21 Ekim 2026</time></span><img src="gorseller/haberler/finrehber-kucuk.webp" alt="" width="360" height="360" loading="lazy"></a>
@@ -180,8 +180,8 @@
         <div class="kh-ust"><h2 id="kr-b">Öğrenci Rehberi</h2><a href="/rehber/">Tümü</a></div>
         <div class="kr-iz">
       <!-- rehber:bas -->
-        <a class="kh-r" href="/haberler/universite-hayatini-keyifli-gecirmek.html"><img src="gorseller/haberler/ogrenci-yasami.webp" alt="" width="1600" height="900" loading="lazy"><b data-ceviri-yok>Üniversite Hayatını Daha Verimli ve Keyifli Geçirmenin Yolları</b></a>
-        <a class="kh-r" href="/haberler/saglikli-kalmanin-7-yolu.html"><img src="gorseller/haberler/saglikli-yasam.webp" alt="" width="1600" height="900" loading="lazy"><b data-ceviri-yok>Yoğun Üniversite Hayatında Sağlıklı Kalmanın 7 Önemli Yolu</b></a>
+        <a class="kh-r" href="/haberler/universite-hayatini-keyifli-gecirmek.html"><img fetchpriority="low" src="gorseller/haberler/ogrenci-yasami.webp" alt="" width="1600" height="900" loading="lazy"><b data-ceviri-yok>Üniversite Hayatını Daha Verimli ve Keyifli Geçirmenin Yolları</b></a>
+        <a class="kh-r" href="/haberler/saglikli-kalmanin-7-yolu.html"><img fetchpriority="low" src="gorseller/haberler/saglikli-yasam.webp" alt="" width="1600" height="900" loading="lazy"><b data-ceviri-yok>Yoğun Üniversite Hayatında Sağlıklı Kalmanın 7 Önemli Yolu</b></a>
         <a class="kh-r" href="/haberler/sinav-kaygisi-10-dakika-yazma.html"><img src="gorseller/haberler/sinav-kaygisi-yazma.webp" alt="" width="1600" height="900" loading="lazy"><b data-ceviri-yok>Sınav kaygısına karşı 10 dakikalık yöntem: Endişeleri kâğıda dökmek</b></a>
         <a class="kh-r" href="/haberler/pomodoro-teknigi-ders-calisma.html"><img src="gorseller/haberler/pomodoro-teknigi-ders-calisma-foto.webp" alt="" width="1600" height="900" loading="lazy"><b data-ceviri-yok>Pomodoro tekniği nedir, nasıl uygulanır? Final dönemi için 25+5 planı</b></a>
       <!-- rehber:son -->
@@ -411,9 +411,11 @@
 <script src="/ses.js?v=9"></script>
 <script src="/bildirim.js?v=4"></script>
 <script>/* Yorum ve puanlama (Firebase) sayfa açıldıktan sonra yüklenir, açılışı yavaşlatmaz */
-(function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=37";document.body.appendChild(s)}
-if(document.readyState==="complete")f();else{addEventListener("load",f);addEventListener("DOMContentLoaded",function(){setTimeout(f,2000)})}})();</script>
-<script src="/dil.js?v=21"></script>
+(function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=38";document.body.appendChild(s)}
+/* yalnızca puan kutusu ekrana yaklaşınca iner: oraya kaydırmayan ziyaretçi günlük doğrulama ve okuma hakkını harcamaz */
+function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
+if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
+<script src="/dil.js?v=22"></script>
 <script src="/ayarlar.js?v=21"></script>
 <script defer src="/skor.js?v=9"></script>
 <script defer src="/yeni.js?v=18"></script>
