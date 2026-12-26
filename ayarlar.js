@@ -13,7 +13,7 @@
   const AVATARLAR = AVATAR_DOSYALAR.length ? AVATAR_DOSYALAR.map(d => "img:" + d) : ["🎓", "⚡", "🚀", "💻", "🩺", "⚖️", "🎨", "🌟", "📚", "🦁"];
   const BOS_AV = '<span class="av-bos" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>';
   const gecerliAv = a => AVATARLAR.includes(a) ? a : "";
-  const avatarHtml = a => String(a).startsWith("img:") ? `<img src="/yunusemredemir051-create/kampuscep/onizleme-114/gorseller/avatar/${String(a).slice(4)}.webp" alt="" loading="lazy">` : a;
+  const avatarHtml = a => String(a).startsWith("img:") ? `<img src="/yunusemredemir051-create/kampuscep/onizleme-116/gorseller/avatar/${String(a).slice(4)}.webp" alt="" loading="lazy">` : a;
   /* Yalancılar Kahvesi'nde yüklenen profil fotoğrafı burada da görünür; sunucudan kaldırılmışsa avatara dönülür */
   const FOTO_SUNUCU = "https://kc-oyun.yunusemredemir051.workers.dev/foto/";
   const yuzHtml = (av, bos) => { const f = localStorage.getItem("kc-foto") || ""; return /^[0-9a-f]{24}$/.test(f) ? `<img src="${FOTO_SUNUCU + f}" alt="" onerror="localStorage.removeItem('kc-foto');window.kcYuzYenile&&kcYuzYenile()">` : av ? avatarHtml(av) : bos; };

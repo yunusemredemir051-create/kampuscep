@@ -1076,6 +1076,8 @@ Termodinamik|Thermodynamics|Termodînamîk|الديناميكا الحرارية
 Algoritma ve Programlama|Algorithms and Programming|Algorîtma û Bernamekirin|الخوارزميات والبرمجة
 Ayrık Matematik|Discrete Mathematics|Matematîka Veqetandî|الرياضيات المتقطعة
 Olasılık ve İstatistik|Probability and Statistics|Îhtîmal û Statîstîk|الاحتمالات والإحصاء
+Hukuka Giriş|Introduction to Law|Destpêka Hiqûqê|مدخل إلى القانون
+İktisada Giriş|Introduction to Economics|Destpêka Aboriyê|مدخل إلى الاقتصاد
 Fizyoloji|Physiology|Fîzyolojî|علم وظائف الأعضاء
 Tıbbi Biyoloji ve Genetik|Medical Biology and Genetics|Biyolojiya Bijîşkî û Genetîk|الأحياء الطبية وعلم الوراثة
 Seviye tespiti, adım adım konu anlatımı, anında geri bildirimli alıştırmalar ve gerçek sınav simülasyonuyla kişisel sınav koçu.|A personal exam coach with a level check, step-by-step lessons, practice with instant feedback and a realistic exam simulation.|Rahênerê kesane yê azmûnê bi destnîşankirina astê, vegotina gav bi gav, rahênanên bi bersiva tavilê û sîmulasyona azmûnê.|مدرب امتحانات شخصي مع تحديد المستوى وشرح خطوة بخطوة وتمارين بتقييم فوري ومحاكاة لامتحان حقيقي.
