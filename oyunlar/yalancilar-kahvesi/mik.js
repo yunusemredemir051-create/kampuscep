@@ -19,10 +19,11 @@ export function kur({ yolla, degisti, engelMi, kapandi, kurulamadi }) {
     if (!akis || engelMi(y)) return; const sv = await iceAl(); if (!akis || engelMi(y)) return; kapat1(giden, y); const pc = new RTCPeerConnection({ iceServers: sv, bundlePolicy: "max-bundle" }), p = { pc, n: ++no }; giden.set(y, p);
     try {
       const t = pc.addTransceiver(akis.getAudioTracks()[0], { direction: "sendonly", streams: [akis] }); opus(t);
-      pc.onconnectionstatechange = () => { if (giden.get(y) !== p) return; if (pc.connectionState === "connected") { kopan.delete(y); const a = t.sender.getParameters(); if (a.encodings && a.encodings[0]) { a.encodings[0].maxBitrate = BIT; t.sender.setParameters(a).catch(() => { }); } } else if (pc.connectionState === "failed") { kapat1(giden, y); const k = (kopan.get(y) || 0) + 1; kopan.set(y, k); if (k === 3) kurulamadi(y); yine(y, k < 3 ? 1500 * k : 20000); } };
-      await pc.setLocalDescription(await pc.createOffer()); await topla(pc); if (giden.get(y) === p) yolla({ t: "rtc", kime: y, d: { o: kisalt(pc.localDescription.sdp), n: p.n } });
+      pc.onconnectionstatechange = () => { if (giden.get(y) !== p) return; if (pc.connectionState === "connected") { kopan.delete(y); const a = t.sender.getParameters(); if (a.encodings && a.encodings[0]) { a.encodings[0].maxBitrate = BIT; t.sender.setParameters(a).catch(() => { }); } } else if (pc.connectionState === "failed") olmadi(y, p); };
+      await pc.setLocalDescription(await pc.createOffer()); await topla(pc); if (giden.get(y) === p) { yolla({ t: "rtc", kime: y, d: { o: kisalt(pc.localDescription.sdp), n: p.n } }); setTimeout(() => { if (pc.connectionState !== "connected") olmadi(y, p); }, 12000); }   // karşı taraftan cevap hiç gelmediyse tarayıcı "failed" demez
     } catch (e) { if (giden.get(y) === p) kapat1(giden, y); }
   }
+  function olmadi(y, p) { if (giden.get(y) !== p) return; kapat1(giden, y); const k = (kopan.get(y) || 0) + 1; kopan.set(y, k); if (k === 3) kurulamadi(y); yine(y, k < 3 ? 1500 * k : 20000); }
   /* bağlantı kurulamadıysa ya da koptuysa yeniden denenir: önce sık, sonra 20 saniyede bir. İnternet yokken beklenir, gelince hemen denenir (cevrimici) */
   function yine(y, ms) { setTimeout(() => { if (akis && !giden.has(y) && sonD.includes(y) && navigator.onLine !== false) sun(y); }, ms); }
   const cevrimici = () => { if (akis) sonD.forEach(y => { const p = giden.get(y); if (!p || !/^(connected|connecting|new)$/.test(p.pc.connectionState)) { kopan.delete(y); sun(y); } }); }; addEventListener("online", cevrimici);

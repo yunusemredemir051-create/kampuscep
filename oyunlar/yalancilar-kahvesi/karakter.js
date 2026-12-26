@@ -2,7 +2,7 @@
    kollar iki kemikli ters kinematikle çözülür. Çene, kulak, kaş ve göz kapakları ayrı kemiktir; konuşurken ağız sesin şiddetini izler. Bu yüzden hareketler birbirine karışır ve hiçbir geçiş zıplamaz.
    Karakter uzayı: +z öne (masaya) bakar, y yukarı, +x karakterin soluna düşer. */
 import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, Vector4, MeshStandardMaterial, MeshLambertMaterial, SphereGeometry, Mesh, Group, MathUtils, TextureLoader, SRGBColorSpace, RepeatWrapping } from "/oyunlar/uc/three.js?v=3";
-import { etcDoku, Iz, karakterMal, uzakMal, uzakDoku, dizinAl, dizinle } from "./hafif.js?v=2";
+import { etcDoku, Iz, karakterMal, uzakMal, uzakDoku, dizinAl, dizinle } from "./hafif.js?v=3";
 const hyp = (a, b, c = 0) => Math.sqrt(a * a + b * b + c * c);   // Math.hypot her çağrıda çöp üretir
 /* Kare içindeki geçici yön ve dönüşler havuzdan gelir, her karede yeni nesne doğmaz (telefonda çöp toplama takılması olmaz).
    Havuz yalnızca guncelle() sürerken açıktır; kareden kareye saklanacak değer KV / KQ ile alınır. */

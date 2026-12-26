@@ -1,9 +1,9 @@
 /* Yalancılar Kahvesi arayüzü: menü, bekleme odası, masa ekranı. Oyun yalnızca yatay oynanır. Bota karşı oyunda motor sayfada çalışır; arkadaşlarla oyunda olaylar sunucudan gelir. */
-import { Sahne, kartCiz } from "/oyunlar/yalancilar-kahvesi/sahne.js?v=12";
+import { Sahne, kartCiz } from "/oyunlar/yalancilar-kahvesi/sahne.js?v=13";
 import * as ses from "/oyunlar/yalancilar-kahvesi/ses3.js?v=10";
 import { SOZLER, SART, DIYALOG } from "/oyunlar/yalancilar-kahvesi/sozler.js?v=8";
 import { Sohbet } from "/oyunlar/yalancilar-kahvesi/konus.js?v=4";
-import { kur as profilKur } from "./profil.js?v=3";
+import { kur as profilKur } from "./profil.js?v=4";
 const Y = window.KC_YALANCI, K = window.KC_OYUN, S = K.S, IK = K.IK, $ = x => document.getElementById(x), SUNUCU = window.KC_MASA_SUNUCU || "https://kc-oyun.yunusemredemir051.workers.dev", ID = "yalancilar-kahvesi";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])), oku = (a, v) => { try { return localStorage.getItem(a) || v; } catch (e) { return v; } }, yaz = (a, v) => { try { localStorage.setItem(a, v); } catch (e) { } }, bekle = ms => new Promise(r => setTimeout(r, ms));
 const ADK = Y.AD, KABLO = [["Sarı", "#f2b81f", "#2a1a02"], ["Mavi", "#2f7fe0", "#fff"], ["Yeşil", "#2fa65a", "#fff"]], RENK = { G: "#c9601a", A: "#17508f", Y: "#13693f" };
@@ -255,7 +255,7 @@ const AK = "kc-yalanci-ayaz"; let ayazV = false; const ayazDun = () => { try { r
 const ILERI = { at: 1, ac: 1, sec: 1, kesti: 1, bitti: 1 };
 async function oynat(m, n) {
   const g = sahneG, canli = () => n === nesil && g === sahneG, r = m.r || 0; lafDur(); sonOlay = m.t; if (ILERI[m.t]) sozQ = sozQ.filter(q => q.on === 1.5);   /* oyun ilerledi: eski olay için sıraya girmiş ama başlamamış sözler düşer */
-  if (m.t === "basla" || m.t === "durum") { const kr = m.kisi.map(x => x.kar), yeni = kr.some(k => !sahne.kar[k] || !sahne.kar[k].kok); if (yeni) uyari("Masa hazırlanıyor"); await sahne.getir(kr); if (!canli()) return; sahne.bosalt(kr); ses.hazirla(kr); }
+  if (m.t === "basla" || m.t === "durum") { const kr = m.kisi.map(x => x.kar), yeni = kr.some(k => !sahne.kar[k] || !sahne.kar[k].kok); if (yeni) uyari("Masa hazırlanıyor"); await sahne.getir(kr); if (!canli()) return; if (yeni) await sahne.isitKar(kr); if (!canli()) return; sahne.bosalt(kr); ses.hazirla(kr); }
   if (m.t === "basla") { kisi = m.kisi; sahne.koltuk((m.yon || 0) + ben); sahne.otur(kisi.map(x => ({ ...x, kablo: x.kablo.slice() })), ben); await sahne.isin(); uyari(""); if (!canli()) return; sahne.kamera(null, .5); etiketler(); buyuk("Masaya hoş geldin", "", "#5a2a17"); sohbet.gecmis(gecOku()); sohbet.sifir(kisi, oda ? -1 : ben); ayazV = false; sozSil(); salonD.clear(); if (oda && ws && ws.readyState === 1) ws.send('{"t":"acildi"}'); if (sahne.arka && sahne.arka.hosgeldin) sahne.arka.hosgeldin(); await bekle(900); }
   if (m.t === "durum") {
     kisi = m.kisi; if (sohbet.k.length !== kisi.length || sohbet.k.some((x, i) => x.kar !== kisi[i].kar)) sohbet.sifir(kisi, oda ? -1 : ben); else sohbet.k = kisi; masa = m.masa || ""; elendim = !kisi[ben].var; sahne.koltuk((m.yon || 0) + ben); sahne.otur(kisi.map(x => ({ ...x, kablo: x.kablo.slice() })), ben); sahne.izKoy(m.izler); await sahne.isin(); uyari(""); if (!canli()) return; sahne.kamera(null, .3); etiketler(); if (masa && m.el && m.evre !== "sec" && m.evre !== "son" && m.evre !== "kes") { sahne.elKur(m.el, true); if (m.son && (m.evre === "oyna" || m.evre === "at" || m.evre === "ac")) sahne.sonKoy(m.son.adet); kisi.forEach((x, i) => { if (i !== ben && x.var && x.adet) { sahne.kis[i].adet = x.adet; sahne.kis[i].tut = true; sahne.elde(sahne.kis[i], x.adet); sahne.kaldir(sahne.kis[i], false); } }); masaYaz(); }

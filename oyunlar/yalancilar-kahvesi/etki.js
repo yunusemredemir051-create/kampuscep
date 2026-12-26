@@ -1,6 +1,6 @@
 /* Yalancılar Kahvesi: patlama. Ateş, kendi gaz benzetimimizin film şerididir (tasarim/3b/oyun/ates.py: ısı, duman aydınlığı, yoğunluk); renk ve ışık burada verilir. Duman, saç parçası, köz ve kıvılcım kodla çizilir. */
 import * as T from "/oyunlar/uc/three.js?v=3";
-import { ucuz } from "/oyunlar/yalancilar-kahvesi/hafif.js?v=2";
+import { ucuz } from "/oyunlar/yalancilar-kahvesi/hafif.js?v=3";
 const hyp = (a, b, c = 0) => Math.sqrt(a * a + b * b + c * c);   // Math.hypot her çağrıda çöp üretir
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), k01 = x => Math.max(0, Math.min(1, x)), MY = .7425;
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color(), _z = V(0, 0, 1), _v = V();

@@ -2,8 +2,8 @@
    Işığı kaplamaya işlenmiş salon (tasarim/3b/oyun/mekan5.py), sallanan lambalar, soba yalımı, camların ardında ağır ağır yağan kar, tabela, menü tahtası, fotoğraflar,
    duvar saati, tüplü televizyon, oyun otomatları ve yumuşak yanıp sönen ışıklar. Hazır görüntü yoktur; duvardaki siyah beyaz fotoğraflar oyunun kendi karakterlerinden üretilir. */
 import * as T from "/oyunlar/uc/three.js?v=3";
-import { Kedi } from "/oyunlar/yalancilar-kahvesi/kedi.js?v=3";
-import { Mekan as Hafif, LAMBA as MASAL, MASA, SOBA, ASMA } from "/oyunlar/yalancilar-kahvesi/mekan.js?v=6";
+import { Kedi } from "/oyunlar/yalancilar-kahvesi/kedi.js?v=4";
+import { Mekan as Hafif, LAMBA as MASAL, MASA, SOBA, ASMA } from "/oyunlar/yalancilar-kahvesi/mekan.js?v=7";
 const hyp = (a, b, c = 0) => Math.sqrt(a * a + b * b + c * c);   // Math.hypot her çağrıda çöp üretir
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), PI = Math.PI;
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color();

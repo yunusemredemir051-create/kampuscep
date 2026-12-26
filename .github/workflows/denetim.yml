@@ -29,6 +29,8 @@ jobs:
         run: node testler/yalancilar-test.mjs 1000
       - name: Yalancılar Kahvesi konuşmaları (1000 maç)
         run: node testler/yalancilar-soz-test.mjs 1000 > /dev/null
+      - name: Yalancılar Kahvesi hız ayarı (önce çözünürlük, sonra gölge, en son kürk)
+        run: node testler/yalancilar-hiz-test.mjs
       - name: Yol Arkadaşı ilanları
         run: node testler/yol-ilan.test.mjs yol-arkadasi/index.html
       - name: Günlük ödül ve profil fotoğrafı
