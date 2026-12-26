@@ -2,7 +2,7 @@
 (function(){
   var A="kc-tablo-deneme",AD=[["Mavi Baykuş","a01"],["kampüs_kaplanı","b04"],["Zeytin","a07"],["GeceKuşu23",""],["Çaycı","b12"],["Pusula","a16"],["lodos","b19"],["Vişne",""],["Kuzey Işığı","a22"],["mor.defter","b27"],["Tarçın","a13"],["Bozkır","b02"]];
   var EN={"2048":[12480,"tek"],yilan:[620,"hizli"],hafiza:[3760,"zor"],"kelime-avi":[2540,"zor"],refleks:[212,"tek"],bilgi:[2480,"karisik"],sudoku:[2650,"uzman"],"yalancilar-kahvesi":[1850,"tek"],"kampus-kosusu":[9840,"tek"]},V={},K=KC_KURAL;
-  function oku(){try{return JSON.parse(localStorage.getItem(A))||{s:{}}}catch(e){return {s:{}}}} function yaz(d){localStorage.setItem(A,JSON.stringify(d))}
+  function oku(){try{return JSON.parse(localStorage.getItem(A))||{s:{},g:1}}catch(e){return {s:{},g:1}}} function yaz(d){localStorage.setItem(A,JSON.stringify(d))}
   function hepsi(o){var d=oku(),t=(K.oyunlar[o]||{}).ters,e=EN[o],l=AD.map(function(a,i){return {ad:a[0],av:a[1]?"img:"+a[1]:"",puan:t?e[0]+i*17+i%3*4:Math.round(e[0]*Math.pow(.83,i)/5)*5,sev:e[1]}});if(d.ad&&d.s[o])l.push({ad:d.ad,av:d.av,puan:d.s[o].p,sev:d.s[o].v,ben:true});l.sort(function(x,y){return t?x.puan-y.puan:y.puan-x.puan});l.forEach(function(x,i){x.sira=i+1});return l}
   function kalan(o,l,b){if(!b||b.sira<=10)return 0;return Math.abs(l[9].puan-b.puan)+1}
   var hesap={girisli:function(){return !!oku().g},jeton:function(){return Promise.resolve(oku().g?"deneme":"")},giris:function(){var d=oku();d.g=1;yaz(d);kcBildirim("Önizleme: gerçek Google girişi yerine deneme girişi yapıldı","bilgi");return Promise.resolve(true)}};
