@@ -14,7 +14,7 @@ Durumlar: `[ ]` bekliyor · `[~]` devam ediyor (PR açık) · `[x]` tamamlandı 
 
 ## 2. Güvenlik ve kod temizliği (Ek 6)
 - [x] 2. **[Codex]** Ek 6 / A-1: güvenlik raporu (kod değişikliği yok) — [PR #8](https://github.com/yunusemredemir051-create/kampuscep/pull/8)
-- [~] 3. **[Codex]** Ek 6 / A-3: rapordaki açıkları önem sırasıyla kapat (her açık ya da açık grubu ayrı PR; hepsi bitince işaretle) — K-1 [PR #9](https://github.com/yunusemredemir051-create/kampuscep/pull/9), Y-1 [PR #10](https://github.com/yunusemredemir051-create/kampuscep/pull/10)
+- [~] 3. **[Codex]** Ek 6 / A-3: rapordaki açıkları önem sırasıyla kapat (her açık ya da açık grubu ayrı PR; hepsi bitince işaretle) — K-1 [PR #9](https://github.com/yunusemredemir051-create/kampuscep/pull/9), Y-1 [PR #10](https://github.com/yunusemredemir051-create/kampuscep/pull/10); O-1–O-4, D-2, D-5–D-7, E-1, E-2 final güvenlik PR'ında (26 Aralık); O-5, O-6, D-8, D-9 açık (GUVENLIK-RAPORU.md "Son durum")
   - Ek bulgular (Codex sunumu, 30 Kasım): **(E-1)** herkese açık depoda imza anahtarı `_uygulama/test-anahtari.jks` — Play yükleme/uygulama imzası ve Firebase SHA kayıtlarıyla ilişkisi kontrol edilir, ilişkiliyse anahtar yenilenir ve depodan çıkarılır (geçmişten silme kararı site sahibiyle); **(E-2)** self-hosted runner (`turkiye`) yazma yetkili: yalnızca zamanlanmış/elle tetiklenen işlerde kalmalı, PR'larla asla tetiklenmemeli, iş akışı izinleri en aza indirilir.
 - [ ] 4. **[Codex]** Ek 6 / B: kod temizliği ve MIMARI.md
 

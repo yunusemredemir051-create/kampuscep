@@ -153,7 +153,7 @@ footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1
 <div class="gizli" id="toast"></div>
 <script src="/bildirim.js?v=4"></script>
 <script src="/secim.js?v=2"></script>
-<script defer src="/dil.js?v=22"></script>
+<script defer src="/dil.js?v=23"></script>
 <script defer src="/yeni.js?v=18"></script>
 
 <script src="../veri.js?v=38"></script>
@@ -177,7 +177,7 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gst
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCredential, onAuthStateChanged, signOut, deleteUser
           } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, collection, query, where, onSnapshot,
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, updateDoc, collection, query, where, onSnapshot,
          getDocs, Timestamp, serverTimestamp, arrayUnion, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
@@ -321,7 +321,7 @@ onAuthStateChanged(auth, async u => {
   if (!u || u.isAnonymous) { ben = null; profil = null; kilit = null; $("sil-satir").classList.add("gizli"); misafirAc(); return; }
   goster("yukleniyor");
   /* Banlı hesap: site ve uygulama bu cihazda tamamen kapanır (tema.js · kcEngel) */
-  if (window.kcEngel && u.email !== "yunusemredemir051@gmail.com") getDoc(doc(db, "engelliler", u.uid)).then(e => window.kcEngel(e.exists())).catch(() => {});
+  if (window.kcEngel) u.getIdTokenResult().then(t => t.claims.admin === true ? null : getDoc(doc(db, "engelliler", u.uid))).then(e => { if (e) window.kcEngel(e.exists()); }).catch(() => {});
   try {
     const s = await getDoc(doc(db, "kullanicilar", u.uid));
     profil = s.exists() ? s.data() : null;
@@ -581,14 +581,21 @@ $("f-kaydet").onclick = async () => {
   if (yeni && !$("f-onay").checked) return hataYaz("f-hata", "İlanın gerçek olduğunu onaylaman gerekiyor.");
   $("f-kaydet").disabled = true;
   try {
-    const ref = await addDoc(collection(db, "yolculuklar"), {
+    /* ilan ve sahibinin numarası aynı anda yazılır: numara yasaklıysa ilan hiç açılmaz */
+    const ref = doc(collection(db, "yolculuklar")), toplu = writeBatch(db), numara = { ad: adim().slice(0, 40), tel }, ilan = {
       sahipUid: ben.uid, yurt: profil.yurt, yurtTur: profil.tur,
       yon: secili("f-yon"), yer: secili("f-yer"), zaman: Timestamp.fromDate(zaman),
       aranan: parseInt(secili("f-aranan"), 10), ucret, not: $("f-not").value.trim().slice(0, 120),
       katilanlar: [], olusturma: serverTimestamp()
-    });
-    try { await setDoc(doc(db, "yolculuklar", ref.id, "iletisim", ben.uid), { ad: adim().slice(0, 40), tel }); }
-    catch (e2) { await deleteDoc(ref).catch(() => {}); e2.numara = true; throw e2; }
+    };
+    toplu.set(ref, ilan); toplu.set(doc(ref, "iletisim", ben.uid), numara);
+    try { await toplu.commit(); }
+    catch (e) {
+      /* Yeni Firestore kuralları (v11) yayınlanana kadar eski kurallar birlikte yazmayı kabul etmez: önce ilan, sonra numara */
+      if (e.code !== "permission-denied") throw e;
+      await setDoc(ref, ilan);
+      try { await setDoc(doc(ref, "iletisim", ben.uid), numara); } catch (e2) { await deleteDoc(ref).catch(() => {}); throw e2; }
+    }
     hafiza.yaz("kc-tel", tel);
     $("f-not").value = ""; $("f-ucret").value = ""; $("f-onay").checked = false;
     formKapat();
@@ -596,7 +603,7 @@ $("f-kaydet").onclick = async () => {
   } catch (e) {
     console.error(e);
     hataYaz("f-hata", yeni && e.code === "permission-denied"
-      ? (e.numara ? "Bu WhatsApp numarası sahte ilan nedeniyle süresiz engellendi." : "Hesabın sahte ilan nedeniyle süresiz engellendi.")
+      ? (banli ? "Hesabın sahte ilan nedeniyle süresiz engellendi." : "Bu WhatsApp numarası sahte ilan nedeniyle süresiz engellendi.")
       : "İlan kaydedilemedi, tekrar dener misin?");
   }
   $("f-kaydet").disabled = false;

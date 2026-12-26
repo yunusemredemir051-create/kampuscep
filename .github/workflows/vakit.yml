@@ -6,13 +6,14 @@ on:
   schedule:
     - cron: "41 1 * * *"   # her gün 04:41 (TR)
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency: vakit
 
 jobs:
   guncelle:
+    permissions:
+      contents: write   # yalnızca vakitler.json için
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
