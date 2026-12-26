@@ -337,11 +337,9 @@ Yorum: Sonuçlardaki en önemli gelişmeleri sade Türkçe ile 5-8 maddede yorum
   function fbYukle(){
     if(fbSoz)return fbSoz;
     var v="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
-    fbSoz=Promise.all([import(v+"app.js"),import(v+"app-check.js"),import(v+"auth.js"),import(v+"firestore.js")]).then(function(r){
-      var uyg=r[0].getApps().length?r[0].getApps()[0]:r[0].initializeApp(window.FIREBASE_AYAR);
-      if(window.KC_RECAPTCHA){try{r[1].initializeAppCheck(uyg,{provider:new r[1].ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA),isTokenAutoRefreshEnabled:true})}catch(e){}}
-      var auth=r[2].getAuth(uyg);
-      return auth.authStateReady().then(function(){return auth.currentUser?null:r[2].signInAnonymously(auth)}).then(function(){return {fs:r[3],db:r[3].getFirestore(uyg),auth:auth}});
+    fbSoz=Promise.all([import("../../kc-oturum.js?v=1"),import(v+"auth.js"),import(v+"firestore.js")]).then(function(r){
+      var uyg=r[0].app,auth=r[0].auth;
+      return auth.authStateReady().then(function(){return auth.currentUser?null:r[1].signInAnonymously(auth)}).then(function(){return {fs:r[2],db:r[2].getFirestore(uyg),auth:auth}});
     });
     return fbSoz;
   }

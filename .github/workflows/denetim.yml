@@ -95,7 +95,10 @@ jobs:
           - { ad: "yalancılar: ekranlar sığıyor", komut: "node testler/yalancilar-ekran.test.mjs 6" }
           - { ad: "yalancılar: Android uygulaması", komut: "node testler/yalancilar-ekran.test.mjs 7" }
           - { ad: "yabancı kod çalışmıyor", komut: "node testler/kod-test.mjs" }
-          - { ad: "tek giriş", komut: "npm pack --silent --pack-destination /tmp firebase@10.12.2 && mkdir /tmp/fb && tar xf /tmp/firebase-10.12.2.tgz -C /tmp/fb && FB=/tmp/fb/package node testler/giris-test.mjs" }
+          - { ad: "tek giriş", komut: "npm pack --silent --pack-destination /tmp firebase@10.12.2 && mkdir /tmp/fb && tar xf /tmp/firebase-10.12.2.tgz -C /tmp/fb && FB=/tmp/fb/package node testler/giris-test.mjs 1" }
+          - { ad: "20 kez gir çık", komut: "npm pack --silent --pack-destination /tmp firebase@10.12.2 && mkdir /tmp/fb && tar xf /tmp/firebase-10.12.2.tgz -C /tmp/fb && FB=/tmp/fb/package node testler/giris-test.mjs 2" }
+          - { ad: "oturum silinmiyor", komut: "npm pack --silent --pack-destination /tmp firebase@10.12.2 && mkdir /tmp/fb && tar xf /tmp/firebase-10.12.2.tgz -C /tmp/fb && FB=/tmp/fb/package node testler/giris-test.mjs 3" }
+          - { ad: "hesap değişimi ve çıkış", komut: "npm pack --silent --pack-destination /tmp firebase@10.12.2 && mkdir /tmp/fb && tar xf /tmp/firebase-10.12.2.tgz -C /tmp/fb && FB=/tmp/fb/package node testler/giris-test.mjs 4" }
     steps:
       - uses: actions/checkout@v5
         with: { persist-credentials: false }

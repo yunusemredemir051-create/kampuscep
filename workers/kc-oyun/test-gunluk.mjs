@@ -24,6 +24,17 @@ await t("haftalık altın cihazdan yeni hesaba bir kez taşınır, eski hesaba t
   T.gunluk({ hafta: true }, null, "m:1"); assert.equal(T.profil(kim("a"), "m:1").bakiye, 100 + 100 + 100); assert.equal(T.gunluk({ hafta: true }, kim("a"), "").kazanc, 0); assert.equal(T.profil(kim("a"), "m:1").bakiye, 300);
   T.profil(kim("b"), ""); for (let i = 0; i < 20; i++) { T.gunluk({ hafta: true, al: true }, null, "m:x" + i); T.profil(kim("b"), "m:x" + i); } assert.equal(T.altinBak("b"), 200);
 });
+await t("ad istenildiği kadar değişir; eski ad hemen boşa çıkar, altın, puan ve fotoğraf kalır", T => {
+  T.profil(kim("a"), ""); T.ad({ ad: "Ada", av: "img:a01" }, kim("a")); T.macPuan("a", 30, ["x"]); const once = T.altinBak("a"); for (let i = 1; i <= 10; i++) assert.equal(T.ad({ ad: "Ada " + i }, kim("a")).ad, "Ada " + i);
+  T.ad({ ad: "Ada 3" }, kim("b")); assert.throws(() => T.ad({ ad: "ADA 10" }, kim("b")), /alinmis/); assert.throws(() => T.ad({ ad: "Admin" }, kim("a")), /ad/); assert.equal(T.altinBak("a"), once); const l = T.ilk("yalancilar-kahvesi"); assert.deepEqual([l.length, l[0].ad, l[0].puan], [1, "Ada 10", 30]);
+});
+await t("oyun oturumu: 90 gün, özetle saklanır, kullanıldıkça uzar, çıkışta ve hesap silinince biter", async T => {
+  const ozet = async j => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kc-oturum:" + j)))].map(x => x.toString(16).padStart(2, "0")).join(""); T.profil(kim("a"), ""); const { j } = await T.oturum({}, kim("a")), o = await ozet(j); assert.match(j, /^kco_[0-9a-f]{64}$/);
+  assert.ok(!JSON.stringify(T.sql.exec("SELECT * FROM oturum").toArray()).includes(j.slice(4))); assert.equal(T.oturumBak(o), "a"); assert.equal(T.profil(kim(T.oturumBak(o)), "").hediye, 0, "hediye ikinci kez verilmez");
+  await assert.rejects(T.oturum({}, { uid: "a", ozet: o }), /giris/); await assert.rejects(T.oturum({}, null), /giris/); for (let i = 0; i < 5; i++) { saat += 80 * GUN; assert.equal(T.oturumBak(o), "a"); } saat += 91 * GUN; assert.equal(T.oturumBak(o), "", "90 gün kullanılmayan oturum biter");
+  const b = await ozet((await T.oturum({}, kim("a"))).j); T.cikis({}, { uid: "a", ozet: b }); assert.equal(T.oturumBak(b), ""); const c = await ozet((await T.oturum({}, kim("a"))).j); T.sil({}, kim("a"), ""); assert.equal(T.oturumBak(c), "");
+  const L = []; for (let i = 0; i < 13; i++) { saat += 1000; L.push(await ozet((await T.oturum({}, kim("z"))).j)); } assert.equal(L.filter(x => T.oturumBak(x)).length, 10); assert.ok(T.oturumBak(L[12]));
+});
 // 256×256 sayılan küçük JPEG iskeleti
 const parca = (m, v) => [0xff, m, v.length + 2 >> 8, v.length + 2 & 255, ...v], yazi = s => [...Buffer.from(s)], jpg = ({ en = 256, ek = [], son = [] } = {}) => Uint8Array.from([0xff, 0xd8, ...parca(0xe0, yazi("JFIF\0\x01\x01\0\0\x01\0\x01\0\0")), ...ek, ...parca(0xdb, Array(65).fill(1)), ...parca(0xc0, [8, en >> 8, en & 255, 1, 0, 1, 1, 0x11, 0]), ...parca(0xc4, Array(60).fill(2)), ...parca(0xda, [1, 1, 0, 0, 63, 0]), ...Array(90).fill(0x55), 0xff, 0, 0xff, 0xd0, 7, 0xff, 0xd9, ...son]), b64 = b => Buffer.from(b).toString("base64");
 const EXIF = [...parca(0xe1, yazi("Exif\0\0GPS 38.67 39.22")), ...parca(0xfe, yazi("telefonum")), ...parca(0xed, yazi("Photoshop"))];
