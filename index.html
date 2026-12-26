@@ -412,18 +412,10 @@
 <script src="/ses.js?v=9"></script>
 <script src="/bildirim.js?v=4"></script>
 <script>/* Yorum ve puanlama (Firebase) sayfa açıldıktan sonra yüklenir, açılışı yavaşlatmaz */
-<<<<<<< HEAD
 (function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=38";document.body.appendChild(s)}
 /* yalnızca puan kutusu ekrana yaklaşınca iner: oraya kaydırmayan ziyaretçi günlük doğrulama ve okuma hakkını harcamaz */
 function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
 if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
-<<<<<<< HEAD
-=======
-=======
-(function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=38";document.body.appendChild(s)}
-if(document.readyState==="complete")f();else{addEventListener("load",f);addEventListener("DOMContentLoaded",function(){setTimeout(f,2000)})}})();</script>
->>>>>>> claude/final-guvenlik
->>>>>>> claude/final-dayaniklilik
 <script src="/dil.js?v=25"></script>
 <script src="/ayarlar.js?v=21"></script>
 <script defer src="/skor.js?v=9"></script>
