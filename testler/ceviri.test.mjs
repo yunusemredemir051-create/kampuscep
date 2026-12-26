@@ -1,4 +1,4 @@
-/* Yayından önce çeviri kontrolü.  Çalıştır:  node testler/ceviri.test.mjs   (dil seç: … en,ar)
+/* Yayından önce çeviri kontrolü.  Çalıştır:  node testler/ceviri.test.mjs   (dil seç: … en,ar · parça seç: … en,ku,ar 1/4)
    1) Sözlük: her satırda 4 dil dolu mu, aynı satır iki kez yazılmış mı?
    2) Sayfalar: her dilde 390 px açılır; Türkçe kalan metin, yatay taşma ve sayfa hatası aranır.
    Sorun varsa listeler ve 1 koduyla çıkar. Gerekli: npm i playwright (depoya eklenmez). */
@@ -38,12 +38,12 @@ const adim = [
   ...["ortalama", "final", "devam", "sayac", "pomodoro"].map((a) => ["Araç: " + a, "index.html#araclar", new Function(`KC_ARACLAR.ac("${a}")`)]),
   ["Ayarlar", "index.html#ayarlar"], ...["bolum", "sinif", "yurt"].map((a) => ["Seçim: " + a, "index.html#ayarlar", new Function(`document.getElementById("ay-${a}").click()`)]),
   ["Yol Arkadaşı", "yol-arkadasi/"], ["Ders: ortak", "ders.html?d=ortak/inkilap-tarihi-1"], ["Ders: YBS", "ders.html?d=ybs/2/istatistik"], ["Ders: çıkmış", "ders.html?d=ortak/turk-dili-1"],
-  ["Test", "ders.html?d=ybs/2/istatistik", () => [...document.querySelectorAll(".u2-butonlar .btn")][0]?.click()],
-  ["Sınav Koçum", "koc.html"], ["Mağaza", "magaza.html"], ["Yurt sayfası", "ahmet-kabakli/"], ["Haberler", "haberler/"], ["Rehber", "rehber/"],
+  ["Test", "ders.html?d=ybs/2/istatistik#test-1"], ["Okuyucu", "ders.html?d=ybs/2/istatistik#oku-1"],
+  ["Sınav Koçum", "koc.html"], ["Bütün dersler", "dersler.html"], ["Mağaza", "magaza.html"], ["Yurt sayfası", "ahmet-kabakli/"], ["Haberler", "haberler/"], ["Rehber", "rehber/"],
   ["Oyunlar", "oyunlar/", () => { localStorage.setItem("kc-oyunlar", '{"2048":{"n":3,"r":{"tek":900},"s":[{"p":300},{"p":900}]}}'); location.reload(); }],
   ...["2048", "yilan", "hafiza", "kelime-avi", "refleks", "bilgi", "sudoku"].flatMap((o) => [["Oyun: " + o, "oyunlar/" + o + "/"], ["Oynarken: " + o, "oyunlar/" + o + "/", () => document.querySelector("[data-is=basla]").click()], ["Duraklatınca: " + o, "oyunlar/" + o + "/", () => { document.querySelector("[data-is=basla]").click(); document.getElementById("oy-dur").click(); }]]),
   ["Yalancılar: menü", "oyunlar/yalancilar-kahvesi/"], ["Yalancılar: nasıl", "oyunlar/yalancilar-kahvesi/", () => document.querySelector("[data-y=nasil]").click()], ["Yalancılar: arkadaş", "oyunlar/yalancilar-kahvesi/", () => document.querySelector("[data-y=arkadas]").click()],
-  ["Yalancılar: profil", "oyunlar/yalancilar-kahvesi/", () => document.querySelector("[data-y=profil]").click()], ...[false, true].map((x) => ["Yalancılar: günlük ödül" + (x ? " alındı" : ""), "oyunlar/yalancilar-kahvesi/", new Function(`window.fetch = function () { return Promise.resolve(new Response(JSON.stringify({ bakiye: 120, misafir: true, gun: 2, alindi: ${x}, oduller: [20, 25, 30, 40, 45, 50, 60] }))); }; dispatchEvent(new Event("kc-oyun-giris")); setTimeout(function () { document.getElementById("yk-gun-d").click(); }, 200);`)]),
+  ["Yalancılar: profil", "oyunlar/yalancilar-kahvesi/", () => document.querySelector("[data-y=profil]").click()], ...[false, true].map((x) => ["Yalancılar: günlük ödül" + (x ? " alındı" : ""), "oyunlar/yalancilar-kahvesi/", new Function(`var F = window.fetch; window.fetch = function (u) { if (/\\.(glb|bin)(\\?|$)/.test(String(u && u.url || u))) return new Promise(function () {}); if (/\\.(json|webp|png|mp3|ktx2?)(\\?|$)|^blob:|^data:/.test(String(u && u.url || u))) return F.apply(window, arguments); return Promise.resolve(new Response(JSON.stringify({ bakiye: 120, misafir: true, gun: 2, alindi: ${x}, oduller: [20, 25, 30, 40, 45, 50, 60] }))); }; dispatchEvent(new Event("kc-oyun-giris")); var n = 0; return new Promise(function (ok, red) { var z = setInterval(function () { var d = document.getElementById("yk-gun-d"); if (document.querySelector(".yk-gun")) { clearInterval(z); return ok(); } if (d && !d.hidden) { clearInterval(z); d.click(); ok(); } else if (++n % 10 === 0) dispatchEvent(new Event("kc-oyun-giris")); if (n > 250) { clearInterval(z); red(new Error("ödül düğmesi gelmedi")); } }, 100); });`)]),
   ...[["ilk 10 dışı", { sira: 15, onceki: null, yeni: true, girdi: false, kalan: 91, puan: 40, enIyi: 40 }], ["kutlama", { sira: 2, onceki: 8, yeni: true, girdi: true, kalan: 0, puan: 200, enIyi: 200 }], ["yerinde", { sira: 2, onceki: 2, yeni: false, girdi: false, kalan: 0, puan: 100, enIyi: 200 }], ["ad", null], ["misafir", "misafir"]].map(([ad, v]) => ["Rekor tablosu: " + ad, "oyunlar/yilan/", new Function(`
     var V = ${JSON.stringify(v)}, ilk = [["Zeytin", 210], ["Lodos", 200], ["Pusula", 190], ["Bozkır", 80]].map(function (x, i) { return { sira: i + 1, ad: x[0], av: "", puan: x[1], sev: "hizli" }; });
     window.KC_TABLO_DENEME = { hesap: { jeton: function () { return Promise.resolve(V === "misafir" ? "" : "x"); } }, iste: function (y) { return y === "/bitir" ? V ? Promise.resolve(Object.assign({ ilk: ilk }, V)) : Promise.reject({ kod: "adYok" }) : Promise.resolve({ ilk: ilk, ben: V === "misafir" ? undefined : V || { ad: "x" } }); } };
@@ -70,6 +70,8 @@ const ac = async (dil, [ad, yol, ...is]) => {
   if (process.env.RESIM) await p.screenshot({ path: `${process.env.RESIM}/${dil}-${ad.replace(/[^\wçğıöşü]+/gi, "_")}.png` });
   await c.close(); return r;
 };
+/* "2/4": ekranların dörtte biri; parçalar yan yana çalıştırılabilir */
+const [pi, pn] = (process.argv[3] || "1/1").split("/").map(Number); adim.splice(0, adim.length, ...adim.filter((x, i) => i % pn === pi - 1 && (!process.env.EKRAN || x[0].includes(process.env.EKRAN))));
 const TR = {}; for (const a of adim) TR[a[0]] = new Set((await ac("tr", a)).m);
 for (const dil of diller) {
   const kalan = new Map(); let once = hata;

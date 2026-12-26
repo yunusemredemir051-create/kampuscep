@@ -644,6 +644,8 @@
       var not = document.createElement("div");
       not.className = "kar-ipucu"; not.textContent = yazi;
       not.style.bottom = (ob + H + 10) + "px"; el.appendChild(not);
+      var nr = not.getBoundingClientRect(), ck = el.querySelector(".afis-chips");      // geri sayım varsa üstünü örtmez, onun üstüne çıkar
+      if (ck && (ck = ck.getBoundingClientRect()).height && [].some.call(el.querySelectorAll(".afis-chips span"), function (s) { s = s.getBoundingClientRect(); return s.right > nr.left && s.left < nr.right && s.bottom > nr.top && s.top < nr.bottom + 4; })) not.style.bottom = (er.bottom - ck.top + 8) + "px";
       requestAnimationFrame(function () { not.classList.add("acik"); });
       setTimeout(function () { not.classList.add("gizle"); setTimeout(function () { not.remove(); }, 400); }, 4600);
       if (hareketsiz) return;

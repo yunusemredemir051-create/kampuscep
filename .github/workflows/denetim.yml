@@ -1,0 +1,102 @@
+# Her PR'da bütün testleri çalıştırır. GitHub'ın kendi sunucusunda koşar (ubuntu-latest); site sahibinin bilgisayarındaki
+# runner burada HİÇBİR ZAMAN kullanılmaz. Gizli değişken almaz, canlı siteye ya da canlı Firebase'e bağlanmaz, bir şey yazamaz.
+name: Denetim
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: denetim-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hizli:
+    name: Oyun kuralları, dersler, menü okuyucu
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Ders listeleri, notlar, sorular ve bağlantılar
+        run: node testler/dersler.test.mjs dosya
+      - name: Yalancılar Kahvesi kuralları (1000 maç)
+        run: node testler/yalancilar-test.mjs 1000
+      - name: Yalancılar Kahvesi konuşmaları (1000 maç)
+        run: node testler/yalancilar-soz-test.mjs 1000 > /dev/null
+      - name: Yol Arkadaşı ilanları
+        run: node testler/yol-ilan.test.mjs yol-arkadasi/index.html
+      - name: Günlük ödül ve profil fotoğrafı
+        run: cd workers/kc-oyun && node test-gunluk.mjs
+      - name: Üniversite Evi menü okuyucusu
+        run: |
+          python3 -m unittest discover -s .github/scripts/test -p "test*.py"
+
+  kurallar:
+    name: Firestore güvenlik kuralları
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: cd firebase/test && npm ci --no-audit --no-fund && npm test
+
+  sunucu:
+    name: Oyun sunucusu (yerel kopya)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Yerel sunucuyu aç
+        working-directory: workers/kc-oyun
+        run: |
+          npm i --prefix "$RUNNER_TEMP/w" --no-audit --no-fund wrangler@4
+          (node test.mjs anahtar &> "$RUNNER_TEMP/anahtar.txt" &)
+          ("$RUNNER_TEMP/w/node_modules/.bin/wrangler" dev --port 8787 --persist-to "$RUNNER_TEMP/d" --var JWK_ADRES:http://127.0.0.1:8788/ --var EK_IZIN:http://localhost:8900 &> "$RUNNER_TEMP/sunucu.txt" &)
+          for i in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8787/ && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/sunucu.txt"; exit 1
+      - run: cd workers/kc-oyun && node test.mjs
+      - run: cd workers/kc-oyun && node test-masa.mjs
+      - run: cd workers/kc-oyun && node test-oda.mjs 22
+      - run: cd workers/kc-oyun && node test-mik.mjs
+      - run: cd workers/kc-oyun && node test-kotu.mjs
+
+  tarayici:
+    name: Tarayıcı (${{ matrix.ad }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: "çeviri 1", komut: "node testler/ceviri.test.mjs en,ku,ar 1/4" }
+          - { ad: "çeviri 2", komut: "node testler/ceviri.test.mjs en,ku,ar 2/4" }
+          - { ad: "çeviri 3", komut: "node testler/ceviri.test.mjs en,ku,ar 3/4" }
+          - { ad: "çeviri 4", komut: "node testler/ceviri.test.mjs en,ku,ar 4/4" }
+          - { ad: "ders ekranları", komut: "node testler/dersler.test.mjs tarayici" }
+          - { ad: "dayanıklılık", komut: "node testler/dayaniklilik.test.mjs" }
+          - { ad: "yabancı kod çalışmıyor", komut: "node testler/kod-test.mjs" }
+          - { ad: "tek giriş", komut: "npm pack --silent --pack-destination /tmp firebase@10.12.2 && mkdir /tmp/fb && tar xf /tmp/firebase-10.12.2.tgz -C /tmp/fb && FB=/tmp/fb/package node testler/giris-test.mjs" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Tarayıcı
+        run: |
+          npm i --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - run: ${{ matrix.komut }}

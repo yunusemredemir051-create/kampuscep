@@ -26,8 +26,8 @@
   }
 
   function kur() {
-    el = document.createElement("div"); el.className = "ok"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.hidden = true;
-    el.innerHTML = '<header class="ok-ust"><button type="button" class="ok-d ok-geri" data-i="geri" aria-label="Okuyucuyu kapat">' + IK.geri + '</button><div class="ok-ad"><b data-ceviri-yok></b><small></small></div>' +
+    el = document.createElement("div"); el.className = "ok"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "ok-baslik"); el.hidden = true;
+    el.innerHTML = '<header class="ok-ust"><button type="button" class="ok-d ok-geri" data-i="geri" aria-label="Okuyucuyu kapat">' + IK.geri + '</button><div class="ok-ad"><b id="ok-baslik" data-ceviri-yok></b><small></small></div>' +
       '<button type="button" class="ok-d" data-i="gece" aria-label="Gece okuma" aria-pressed="false">' + IK.gece + '</button><button type="button" class="ok-d" data-i="im" aria-label="Bu sayfaya yer imi koy" aria-pressed="false">' + IK.im + '</button><button type="button" class="ok-d" data-i="indir" aria-label="PDF indir">' + IK.indir + '</button></header>' +
       '<div class="ok-govde" tabindex="0" aria-label="Not sayfaları"><div class="ok-sayfalar"></div></div><div class="ok-durum" role="status"></div>' +
       '<footer class="ok-alt"><button type="button" class="ok-d" data-i="liste" aria-label="Yer imlerin" aria-expanded="false">' + IK.liste + '</button><input type="range" min="1" max="1" value="1" aria-label="Sayfaya git"><output data-ceviri-yok></output>' +
@@ -165,7 +165,7 @@
   function ac(x) {
     if (!el) kur(); if (acik()) kapat();
     o = x; z = sinirla(+oku("kc-oku-z") || 1, 1, 4); eskiOdak = document.activeElement; imler = oku("kc-yer:" + o.yol + ":" + o.belge) || [];
-    $(".ok-ad b").textContent = o.ad; $(".ok-ad small").textContent = o.alt || ""; el.setAttribute("aria-label", o.ad); $("output").textContent = ""; $(".ok-sayfalar").innerHTML = ""; panel(false);
+    $(".ok-ad b").textContent = o.ad; $(".ok-ad small").textContent = o.alt || ""; $("output").textContent = ""; $(".ok-sayfalar").innerHTML = ""; panel(false);
     var g = null; try { g = localStorage.getItem("kc-oku-gece"); } catch (e) {} gece(g ? g === "1" : document.documentElement.getAttribute("data-tema") === "koyu");
     el.hidden = false; document.documentElement.classList.add("ok-acik"); $(".ok-govde").focus({ preventScroll: true }); yukle();
   }

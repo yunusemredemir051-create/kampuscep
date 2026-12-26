@@ -720,7 +720,7 @@ button.sekme:active, .ayar-satir:active, .satir-kart:active, .btn:active, .pf-se
 .afis .ust-bilgi h1 { font-size: 30px; line-height: 1.08; color: #fff; margin: 0; }
 .afis .ust-bilgi p { display: none; }
 .afis-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.afis-chips span { background: #fff; color: var(--yazi); font: 600 12px/1 var(--font); padding: 7px 9px; border-radius: var(--r-1); }
+.afis-chips span { background: #fff; color: #0a1024; font: 600 12px/1 var(--font); padding: 7px 9px; border-radius: var(--r-1); }
 
 /* Özel günler: günün görseli alanı kaplar */
 html.ozel .afis { min-height: 200px; }
@@ -1268,7 +1268,7 @@ input[type="date"] { min-width: 0; max-width: 100%; }
   html.web .afis .ust-bilgi { gap: 10px; }
   html.web:not(.ozel):not(.rz) .afis .ust-bilgi p { display: block; margin: 0; font-size: 17px; font-weight: 600; color: var(--soluk); max-width: 30em; }
   html.web:not(.rz) .afis-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-  html.web.ozel .afis-cta .btn { border-color: #fff; background: #fff; color: var(--yazi); box-shadow: none; }
+  html.web.ozel .afis-cta .btn { border-color: #fff; background: #fff; color: #0a1024; box-shadow: none; }
   html.web.ozel .afis-cta .btn.ana { background: var(--dolgu); border-color: var(--mavi); color:var(--vurgu-yazi); }
   html.web[data-renk]:not([data-renk="klasik"]):not(.ozel) .afis .ust-bilgi p { color: rgba(255,255,255,.85); }
 }
