@@ -3,23 +3,24 @@
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDocs, collection, onSnapshot, increment, serverTimestamp, writeBatch }
+import { getFirestore, doc, getDoc, setDoc, collection, query, where, getAggregateFromServer, sum, count, increment, serverTimestamp, writeBatch }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { giris as googleGiris, girisli as googleMu } from "./oyunlar/hesap.js?v=6";
 
 const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_AYAR);
 /* App Check: istekler yalnızca sitenin kendisinden (reCAPTCHA doğrulamalı gerçek tarayıcıdan) kabul edilir. */
-if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); } }
+if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: false }); } catch (e) { console.warn("App Check", e); } }
 const auth = getAuth(app), db = getFirestore(app);
 /* kayıtlı oturum beklenmeden misafir oturumu açılmaz: Google girişinin üstüne yazılırdı */
 const giris = async () => { await auth.authStateReady(); if (!auth.currentUser) await signInAnonymously(auth); return auth.currentUser.uid; };
-const dinleyiciler = [];
+/* Sayılar kart ekrana gelince okunur ve 10 dakika telefonda saklanır; oylar tek tek değil sunucuda toplanmış hâlde gelir (kart başına 2 okuma) */
+const SURE = 10 * 60e3, kasa = { oku(id) { try { const v = JSON.parse(localStorage.getItem("kc-ck-" + id) || "null"); return v && Date.now() - v.t < SURE ? v : null; } catch (e) { return null; } }, yaz(id, v) { try { localStorage.setItem("kc-ck-" + id, JSON.stringify({ ...v, t: Date.now() })); } catch (e) {} } };
+const benimOku = id => { try { return +localStorage.getItem("kc-ckp-" + id) || 0; } catch (e) { return 0; } }, benimYaz = (id, p) => { try { localStorage.setItem("kc-ckp-" + id, p); } catch (e) {} };
+let goz = null;
 
 async function puanOku(id) {
-  const s = await getDocs(collection(db, "cikmisSorular", id, "puanlar"));
-  let t = 0, n = 0, benim = 0; const uid = auth.currentUser && auth.currentUser.uid;
-  s.forEach(d => { const p = d.data().puan; if (p >= 1 && p <= 5) { t += p; n++; if (d.id === uid) benim = p; } });
-  return { ort: n ? t / n : 0, n, benim };
+  const { t, n } = (await getAggregateFromServer(query(collection(db, "cikmisSorular", id, "puanlar"), where("puan", ">=", 1)), { t: sum("puan"), n: count() })).data();
+  return { ort: n ? t / n : 0, n: n || 0, benim: benimOku(id) };
 }
 function yildizCiz(kart, r) {
   kart.querySelector(".ck-ort").textContent = r.n ? r.ort.toFixed(1).replace(".", ",") : "–";
@@ -32,19 +33,23 @@ function yildizCiz(kart, r) {
 
 window.Cikmis = {
   bagla(kok) {
-    dinleyiciler.splice(0).forEach(f => f());
-    kok.querySelectorAll("[data-ck]").forEach(async kart => {
-      const id = kart.dataset.ck, say = kart.querySelector(".ck-say");
-      dinleyiciler.push(onSnapshot(doc(db, "cikmisSorular", id),
-        s => { say.textContent = ((s.exists() && s.data().indirme) || 0).toLocaleString("tr-TR"); },
-        () => { say.textContent = "–"; }));
+    if (goz) goz.disconnect();
+    const oku = async kart => {
+      const id = kart.dataset.ck, k = kasa.oku(id), ciz = v => { kart.querySelector(".ck-say").textContent = v.i === null ? "–" : (v.i || 0).toLocaleString("tr-TR"); if (v.r) yildizCiz(kart, { ...v.r, benim: benimOku(id) }); };
+      if (k) return ciz(k);
+      const [s, r] = await Promise.all([getDoc(doc(db, "cikmisSorular", id)).catch(() => null), puanOku(id).catch(() => null)]), v = { i: s ? (s.exists() && +s.data().indirme) || 0 : null, r };
+      if (s && r) kasa.yaz(id, v); ciz(v);
+    };
+    goz = "IntersectionObserver" in window ? new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { goz.unobserve(x.target); oku(x.target); } }), { rootMargin: "150px 0px" }) : { observe: oku, disconnect() {} };
+    kok.querySelectorAll("[data-ck]").forEach(kart => {
+      const id = kart.dataset.ck, say = kart.querySelector(".ck-say"); goz.observe(kart);
       kart.querySelector(".ck-indir").addEventListener("click", () => {
         giris().then(uid => {
           const b = writeBatch(db);
           b.set(doc(db, "cikmisSorular", id), { indirme: increment(1) }, { merge: true });
           b.set(doc(db, "cikmisSorular", id, "indirenler", uid), { son: serverTimestamp() });
           return b.commit();
-        }).catch(() => {});
+        }).then(() => { const k = kasa.oku(id); if (k) { k.i++; kasa.yaz(id, k); say.textContent = k.i.toLocaleString("tr-TR"); } }).catch(() => {});
       });
       kart.querySelectorAll(".ck-yildiz button").forEach((b, i) => b.addEventListener("click", async () => {
         try {
@@ -55,12 +60,10 @@ window.Cikmis = {
           const uid = auth.currentUser.uid;
           yildizCiz(kart, { ...(await puanOku(id)), benim: i + 1 });
           await setDoc(doc(db, "cikmisSorular", id, "puanlar", uid), { puan: i + 1, zaman: serverTimestamp() });
-          yildizCiz(kart, await puanOku(id));
+          benimYaz(id, i + 1); const r = await puanOku(id), k = kasa.oku(id); if (k) kasa.yaz(id, { ...k, r }); yildizCiz(kart, r);
           kart.querySelector(".ck-oy").textContent += " · teşekkürler";
         } catch (e) { kart.querySelector(".ck-oy").textContent = "Oy kaydedilemedi"; }
       }));
-      try { await giris(); } catch (e) {}
-      puanOku(id).then(r => yildizCiz(kart, r)).catch(() => {});
     });
   }
 };

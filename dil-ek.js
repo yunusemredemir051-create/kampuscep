@@ -782,6 +782,14 @@ teşekkürler|thank you|spas|شكرًا
 Oy kaydedilemedi|Couldn't save your vote|Deng nehat tomarkirin|تعذّر حفظ صوتك
 indirme|downloads|daxistin|تنزيل
 Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de açıp tekrar dene.|This browser doesn't allow Google sign-in. Open the page in Chrome or Safari and try again.|Ev gerok destûrê nade têketina Google. Rûpelê di Chrome an Safari de veke û dîsa biceribîne.|هذا المتصفح لا يسمح بتسجيل الدخول عبر Google. افتح الصفحة في Chrome أو Safari وحاول مجددًا.
+Oyunlar kısa bir süre kapalı|Games are closed for a short while|Lîstik ji bo demeke kurt girtî ne|الألعاب مغلقة لفترة قصيرة
+Rekorların ve altınların duruyor. Menü, notlar ve takvim her zamanki gibi çalışıyor.|Your records and gold are safe. The menu, notes and calendar work as usual.|Rekor û zêrên te li cih in. Menû, not û salname wek her car dixebitin.|أرقامك القياسية وذهبك محفوظان. القائمة والملاحظات والتقويم تعمل كالمعتاد.
+Oyunlar kapalı – KampüsCepte|Games closed – KampüsCepte|Lîstik girtî ne – KampüsCepte|الألعاب مغلقة – KampüsCepte
+İlanlar şu an yüklenemiyor|Listings can't be loaded right now|Îlan niha nayên barkirin|يتعذر تحميل الإعلانات الآن
+Sunucuya ulaşılamadı. Menü, notlar ve takvim çalışmaya devam ediyor.|The server couldn't be reached. The menu, notes and calendar still work.|Negihîşt pêşkêşkerê. Menû, not û salname hîn dixebitin.|تعذر الوصول إلى الخادم. القائمة والملاحظات والتقويم ما زالت تعمل.
+İlanlar yükleniyor…|Loading listings…|Îlan tên barkirin…|جارٍ تحميل الإعلانات…
+Yorumlar şu an yüklenemiyor. Menü ve notlar çalışmaya devam ediyor.|Comments can't be loaded right now. The menu and notes still work.|Şîrove niha nayên barkirin. Menû û not hîn dixebitin.|يتعذر تحميل التعليقات الآن. القائمة والملاحظات ما زالت تعمل.
+Ders yüklenemedi. Bağlantın yavaş olabilir.|The course couldn't be loaded. Your connection may be slow.|Ders nehat barkirin. Dibe ku girêdana te hêdî be.|تعذر تحميل المقرر. قد يكون اتصالك بطيئًا.
 Puan vermek için Google ile giriş yap|Sign in with Google to rate|Ji bo dayîna xalan bi Google têkeve|سجّل الدخول عبر Google لتقييم الملف
 Giriş için sayfayı Chrome ya da Safari'de aç|Open this page in Chrome or Safari to sign in|Ji bo têketinê rûpelê di Chrome an Safari de veke|افتح الصفحة في Chrome أو Safari لتسجيل الدخول
 Google ile giriş yapılamadı, tekrar dener misin?|Google sign-in failed. Please try again.|Têketina bi Google pêk nehat, dîsa biceribîne.|تعذّر الدخول عبر Google، حاول مرة أخرى.

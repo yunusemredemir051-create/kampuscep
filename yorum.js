@@ -7,11 +7,11 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12
 import { getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithCredential,
          linkWithPopup, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, deleteDoc, addDoc, onSnapshot, query, where,
-         getCountFromServer, getDoc, getDocs, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+         getCountFromServer, getAggregateFromServer, sum, count, getDoc, getDocs, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_AYAR);
 /* App Check: istekler yalnızca sitenin kendisinden (reCAPTCHA doğrulamalı gerçek tarayıcıdan) kabul edilir. */
-if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); } }
+if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: false }); } catch (e) { console.warn("App Check", e); } }
 const auth = getAuth(app); auth.languageCode = "tr";
 const db = getFirestore(app);
 let ben = null;
@@ -379,7 +379,6 @@ function kur(el) {
   const eski = kutular.get(el);
   if (eski && eski.id === id) return;
   if (eski && eski.dinle) eski.dinle();
-  if (eski && eski.dinleOy) eski.dinleOy();
   if (eski && eski.gorGoz) eski.gorGoz.disconnect();
   if (!MENU_RE.test(id)) { el.innerHTML = ""; kutular.delete(el); return; }
 
@@ -397,8 +396,7 @@ function kur(el) {
     acik: false,
     yorumlar: [],
     yanit: null,
-    dinle: null,
-    dinleOy: null
+    dinle: null
   };
   kutular.set(el, d);
 
@@ -500,47 +498,50 @@ function gorunumBaslat(el) {
   d.gorGoz.observe(el);
 }
 
-/* Geçmiş günlerin oy toplamları: aynı sayfada bir kez, telefonda 6 saat saklanır (her açılışta tekrar tekrar okunmaz) */
-const GECMIS_SURE = 6 * 3600 * 1000;
+/* Oy toplamları. Oylar tek tek indirilmez: toplama sunucuda yapılır (1000 oya 1 okuma) ve telefonda saklanır; günlük okuma hakkı kalabalıkta bitmesin.
+   Bugünün toplamı 5 dakika, geçmiş günlerinki 7 gün saklanır. 9 Aralık 2026 öncesinin oyları eski biçimdedir (d alanı), onlar bir kez tek tek okunur. */
+const OY_SURE = 5 * 60e3, GECMIS_SURE = 7 * 864e5, YENI_BICIM = "2026-12-09";
+const kasa = {
+  oku(k, sure) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v && Date.now() - v.t < sure ? v.g : null; } catch (e) { return null; } },
+  yaz(k, g) { try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), g })); } catch (e) {} }
+};
 const gecmisBellek = new Map();
+async function oyTopla(id) {
+  const kol = collection(db, "menuler", id, "oylar"), g = { starTop: 0, starSay: 0, iyi: 0, kotu: 0 };
+  if ((id.match(/\d{4}-\d{2}-\d{2}/) || [""])[0] >= YENI_BICIM) {
+    const [p, r] = (await Promise.all([
+      getAggregateFromServer(query(kol, where("puan", ">=", 1)), { top: sum("puan"), say: count() }),
+      getAggregateFromServer(query(kol, where("reaksiyon", "in", [1, -1])), { top: sum("reaksiyon"), say: count() })
+    ])).map(x => x.data());
+    g.starTop = p.top || 0; g.starSay = p.say || 0; g.iyi = ((r.say || 0) + (r.top || 0)) / 2; g.kotu = ((r.say || 0) - (r.top || 0)) / 2;
+    return g;
+  }
+  (await getDocs(kol)).forEach(x => {
+    const v = x.data(), pu = typeof v.puan === "number" ? v.puan : 0;
+    if (pu >= 1 && pu <= 5) { g.starTop += pu; g.starSay++; }
+    const r = typeof v.reaksiyon === "number" ? v.reaksiyon : (v.d === 1 || v.d === -1 ? v.d : 0);
+    if (r === 1) g.iyi++; else if (r === -1) g.kotu++;
+  });
+  return g;
+}
 function gecmisGunOy(id) {
   if (gecmisBellek.has(id)) return gecmisBellek.get(id);
-  const anahtar = "kc-gecmis-" + id;
-  try {
-    const k = JSON.parse(localStorage.getItem(anahtar) || "null");
-    if (k && k.t && Date.now() - k.t < GECMIS_SURE && k.g) { const p = Promise.resolve(k.g); gecmisBellek.set(id, p); return p; }
-  } catch (e) {}
-  const p = getDocs(collection(db, "menuler", id, "oylar")).then(s => {
-    const g = { starTop: 0, starSay: 0, iyi: 0, kotu: 0 };
-    s.forEach(x => {
-      const v = x.data(), pu = typeof v.puan === "number" ? v.puan : 0;
-      if (pu >= 1 && pu <= 5) { g.starTop += pu; g.starSay++; }
-      const r = typeof v.reaksiyon === "number" ? v.reaksiyon : (v.d === 1 || v.d === -1 ? v.d : 0);
-      if (r === 1) g.iyi++; else if (r === -1) g.kotu++;
-    });
-    try { localStorage.setItem(anahtar, JSON.stringify({ t: Date.now(), g })); } catch (e) {}
-    return g;
-  }).catch(() => { gecmisBellek.delete(id); return null; });
+  const k = kasa.oku("kc-gecmis-" + id, GECMIS_SURE);
+  const p = k ? Promise.resolve(k) : oyTopla(id).then(g => { kasa.yaz("kc-gecmis-" + id, g); return g; }).catch(() => { gecmisBellek.delete(id); return null; });
   gecmisBellek.set(id, p);
   return p;
 }
 
 function oyDinleVeSay(el) {
   const d = kutular.get(el); if (!d) return;
-  if (d.dinleOy) { d.dinleOy(); d.dinleOy = null; }
 
-  // Yorum sayısını al
-  // Sayım sunucuda yapılır (1000 yoruma 1 okuma); saldırı aralığındaki spam yorumlar sayılmaz
-  const yRef = collection(db, "menuler", d.yorumId, "yorumlar");
-  Promise.all([
-    getCountFromServer(query(yRef, where("zaman", "<", new Date(SPAM_BAS)))),
-    getCountFromServer(query(yRef, where("zaman", ">", new Date(SPAM_BIT))))
-  ]).then(([a, b]) => {
-    if (kutular.get(el) === d) {
-      d.sayi.yorum = a.data().count + b.data().count;
-      barCiz(el);
-    }
-  }).catch(() => {});
+  // Yorum sayısı: sayım sunucuda yapılır. Saldırı günlerinin menülerinde o aralıktaki spam yorumlar sayılmaz
+  const yRef = collection(db, "menuler", d.yorumId, "yorumlar"), tarih = (d.yorumId.match(/\d{4}-\d{2}-\d{2}/) || [""])[0], yk = kasa.oku("kc-ys-" + d.yorumId, OY_SURE);
+  if (yk !== null) { d.sayi.yorum = yk; } else {
+    const spamGunu = tarih > "2026-10-20" && tarih < "2026-11-15";
+    Promise.all(spamGunu ? [getCountFromServer(query(yRef, where("zaman", "<", new Date(SPAM_BAS)))), getCountFromServer(query(yRef, where("zaman", ">", new Date(SPAM_BIT))))] : [getCountFromServer(yRef)])
+      .then(l => { const n = l.reduce((t, x) => t + x.data().count, 0); kasa.yaz("kc-ys-" + d.yorumId, n); if (kutular.get(el) === d && !d.acik) { d.sayi.yorum = n; barCiz(el); } }).catch(() => {});
+  }
 
   // Yerel oy bilgilerini oku
   try {
@@ -548,64 +549,44 @@ function oyDinleVeSay(el) {
     d.benimReaksiyon = parseInt(localStorage.getItem("kc-reak-" + d.oyId)) || 0;
   } catch (e) {}
 
-  // Firestore'daki ortak havuz oylarını gerçek zamanlı dinle
-  // Aynı menünün geçmiş günlerdeki oyları (bir kez okunur, bugünkülerin üstüne eklenir)
+  // Ortak havuzun bugünkü toplamı; aynı menünün geçmiş günlerdeki oyları üstüne eklenir
   d.gecmis = { starTop: 0, starSay: 0, iyi: 0, kotu: 0 };
   const gecmisGunler = ayniMenuGunleri(d.oyId);
-  let sonSnap = null;
-  if (gecmisGunler.length) {
-    Promise.all(gecmisGunler.map(gecmisGunOy)).then(liste => {
-      if (kutular.get(el) !== d) return;
-      const g = { starTop: 0, starSay: 0, iyi: 0, kotu: 0 };
-      liste.forEach(t => { if (t) { g.starTop += t.starTop; g.starSay += t.starSay; g.iyi += t.iyi; g.kotu += t.kotu; } });
-      d.gecmis = g;
-      if (sonSnap) sonSnap();
-    });
-  }
-
-  d.isleSon = () => { if (sonSnap) sonSnap(); };
-  const oylarRef = collection(db, "menuler", d.oyId, "oylar");
-  d.dinleOy = onSnapshot(oylarRef, snapOylar => {
+  if (gecmisGunler.length) Promise.all(gecmisGunler.map(gecmisGunOy)).then(liste => {
     if (kutular.get(el) !== d) return;
-    d.oyHata = false;
-    sonSnap = () => isle(snapOylar);
-    isle(snapOylar);
-  }, err => {
-    d.oyHata = true;
-    console.warn("Ortak oy havuzu dinleme hatası:", err);
+    const g = { starTop: 0, starSay: 0, iyi: 0, kotu: 0 };
+    liste.forEach(t => { if (t) for (const k in g) g[k] += t[k] || 0; });
+    d.gecmis = g; oyIsle(el);
   });
+  const hazir = kasa.oku("kc-oy-" + d.oyId, OY_SURE);
+  if (hazir) { d.oy = hazir; oyIsle(el); }
+  else oyTopla(d.oyId).then(g => { kasa.yaz("kc-oy-" + d.oyId, g); if (kutular.get(el) === d) { d.oy = g; oyIsle(el); } }).catch(e => console.warn("Oylar okunamadı:", e && e.code));
+  benimOyum(el);
+}
 
-  function isle(snapOylar) {
-    let starTop = d.gecmis.starTop, starSay = d.gecmis.starSay, iyiSay = d.gecmis.iyi, kotuSay = d.gecmis.kotu;
-    snapOylar.forEach(docSnap => {
-      const data = docSnap.data();
-      const p = typeof data.puan === "number" ? data.puan : 0;
-      if (p >= 1 && p <= 5) {
-        starTop += p;
-        starSay++;
-      }
-      const r = typeof data.reaksiyon === "number" ? data.reaksiyon : (data.d === 1 || data.d === -1 ? data.d : 0);
-      if (r === 1) iyiSay++;
-      else if (r === -1) kotuSay++;
-    });
-
-    d.sayi.starToplam = starTop;
-    d.sayi.starAdet = starSay;
-    d.sayi.starOrt = starSay > 0 ? (starTop / starSay).toFixed(1) : 0;
-    d.sayi.iyi = iyiSay;
-    d.sayi.kotu = kotuSay;
-
-    if (ben) {
-      const myDoc = snapOylar.docs.find(x => x.id === ben.uid);
-      if (myDoc) {
-        const myData = myDoc.data();
-        if (typeof myData.puan === "number") d.benimPuan = myData.puan;
-        if (typeof myData.reaksiyon === "number") d.benimReaksiyon = myData.reaksiyon;
-        else if (myData.d === 1 || myData.d === -1) d.benimReaksiyon = myData.d;
-      }
-    }
+/* Başka cihazda verilmiş oy: yalnızca Google hesabıyla girilmişse ve bu cihazda kayıt yoksa sorulur */
+function benimOyum(el) {
+  const d = kutular.get(el); if (!d || !googleMu() || d.benimPuan || d.benimReaksiyon || d.oySoruldu === ben) return;
+  d.oySoruldu = ben;
+  getDoc(doc(db, "menuler", d.oyId, "oylar", auth.currentUser.uid)).then(s => {
+    if (!s.exists() || kutular.get(el) !== d || d.benimPuan || d.benimReaksiyon) return;
+    const v = s.data(); if (typeof v.puan === "number") d.benimPuan = v.puan;
+    d.benimReaksiyon = typeof v.reaksiyon === "number" ? v.reaksiyon : (v.d === 1 || v.d === -1 ? v.d : 0);
+    try { localStorage.setItem("kc-puan-" + d.oyId, d.benimPuan); localStorage.setItem("kc-reak-" + d.oyId, d.benimReaksiyon); } catch (e) {}
     barCiz(el);
-  }
+  }).catch(() => {});
+}
+function oyIsle(el) {
+  const d = kutular.get(el); if (!d) return;
+  const t = d.oy || {}, g = d.gecmis || {}, top = k => Math.max(0, (t[k] || 0) + (g[k] || 0));
+  d.sayi.starToplam = top("starTop"); d.sayi.starAdet = top("starSay"); d.sayi.starOrt = d.sayi.starAdet > 0 ? (d.sayi.starToplam / d.sayi.starAdet).toFixed(1) : 0;
+  d.sayi.iyi = top("iyi"); d.sayi.kotu = top("kotu"); barCiz(el);
+}
+/* Kendi oyun hemen görünsün: toplam yeniden okunmadan değişim eklenir (aynı menünün sayfadaki bütün kutularında) */
+function oyEkle(id, fark) {
+  let g = null;
+  kutular.forEach((d, el) => { if (d.oyId !== id) return; g = g || Object.assign({ starTop: 0, starSay: 0, iyi: 0, kotu: 0 }, d.oy); if (fark) { for (const k in fark) g[k] += fark[k]; fark = null; } d.oy = g; oyIsle(el); });
+  if (g) kasa.yaz("kc-oy-" + id, g);
 }
 
 function barCiz(el) {
@@ -661,6 +642,7 @@ async function starPuanVer(el, p) {
   const ref = doc(db, "menuler", d.oyId, "oylar", auth.currentUser.uid);
   try {
     await setDoc(ref, { puan: yeni, zaman: serverTimestamp() }, { merge: true });
+    oyEkle(d.oyId, { starTop: yeni - onceki, starSay: (yeni > 0) - (onceki > 0) });
     if (yeni > 0) toast(`${yeni} yıldız verdin`, "ok");
   } catch (e) {
     console.error("Firestore puan hatası:", e); geri(); baglantiHata(() => starPuanVer(el, p));
@@ -681,6 +663,7 @@ async function reaksiyonVer(el, r) {
   const ref = doc(db, "menuler", d.oyId, "oylar", auth.currentUser.uid);
   try {
     await setDoc(ref, { reaksiyon: yeni, zaman: serverTimestamp() }, { merge: true });
+    oyEkle(d.oyId, { iyi: (yeni === 1) - (onceki === 1), kotu: (yeni === -1) - (onceki === -1) });
   } catch (e) {
     console.error("Firestore reaksiyon hatası:", e); geri(); baglantiHata(() => reaksiyonVer(el, r));
   }
@@ -693,7 +676,11 @@ function panelAc(el, ac) {
   p.hidden = !ac;
   barCiz(el);
   if (!ac) { if (d.dinle) { d.dinle(); d.dinle = null; } return; }
-  panelCiz(el);
+  panelCiz(el); panelDinle(el);
+}
+function panelDinle(el) {
+  const d = kutular.get(el); if (!d) return; if (d.dinle) d.dinle();
+  const p = el.querySelector(".dg-panel");
   // Yorumlar kapalıyken saldırı öncesi yorumlar okunur; spam belgeleri hiç indirilmez (okuma kotası korunur)
   const yKol = collection(db, "menuler", d.yorumId, "yorumlar");
   d.dinle = onSnapshot(YORUM_KAPALI ? query(yKol, where("zaman", "<", new Date(SPAM_BAS))) : yKol, s => {
@@ -702,8 +689,17 @@ function panelAc(el, ac) {
     d.yorumlar = s.docs.map(x => ({ id: x.id, ...x.data() })).map(y => (spamMi(y) ? { ...y, _gizli: true } : y)).filter(y => yon || !y._gizli);
     d.sayi.yorum = d.yorumlar.filter(y => !y._gizli).length; barCiz(el);
     listeCiz(el);
-  }, e => { console.error(e); p.querySelector(".dg-liste").innerHTML = '<li class="dg-bos">Yorumlar yüklenemedi.</li>'; });
+  }, e => {
+    console.error(e); d.dinle = null; const ul = p.querySelector(".dg-liste"); if (!ul) return;
+    ul.innerHTML = `<li class="dg-bos">${BOS_IKON}<span>${navigator.onLine === false ? "İnternet bağlantın yok. Bağlanınca tekrar dene." : "Yorumlar şu an yüklenemiyor. Menü ve notlar çalışmaya devam ediyor."}</span><button type="button" class="dg-tum-btn">Tekrar dene</button></li>`;
+    ul.querySelector("button").onclick = () => { ul.innerHTML = `<li class="dg-bos">Yükleniyor…</li>`; panelDinle(el); };
+  });
 }
+/* Sayfadan çıkınca ya da telefon cebe girince canlı bağlantı kapanır, geri dönünce açık panel yeniden bağlanır */
+let gizliZ = 0;
+const dinleKapat = () => kutular.forEach(d => { if (d.dinle) { d.dinle(); d.dinle = null; } }), dinleAc = () => { clearTimeout(gizliZ); kutular.forEach((d, el) => { if (d.acik && !d.dinle) panelDinle(el); }); };
+document.addEventListener("visibilitychange", () => { clearTimeout(gizliZ); if (document.visibilityState === "hidden") gizliZ = setTimeout(dinleKapat, 20000); else dinleAc(); });
+addEventListener("pagehide", dinleKapat); addEventListener("pageshow", e => { if (e.persisted) dinleAc(); });
 
 function formHtml(yanit) {
   return `<div class="dg-form${yanit ? " dg-yanit-form" : ""}"><textarea maxlength="500" rows="1" placeholder="${yanit ? "Yanıtını yaz…" : "Bu menü hakkında ne düşünüyorsun?"}"></textarea><button type="button" aria-label="Gönder" title="Gönder">${GONDER_IKON}</button></div><div class="dg-ipucu" role="status" aria-live="polite"></div>`;
@@ -1001,7 +997,7 @@ function listeCiz(el) {
 /* Kutular ekrana yaklaşınca kurulur: açılmamış sekmelerdeki menüler için boşuna sorgu atılmaz */
 const kurGoz = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { kurGoz.unobserve(e.target); kur(e.target); }
-}), { rootMargin: "1200px 0px" }) : null;
+}), { rootMargin: "300px 0px" }) : null;
 function kurGec(el) {
   if (!kurGoz || kutular.has(el)) { kur(el); return; }
   kurGoz.unobserve(el); kurGoz.observe(el);
@@ -1021,18 +1017,15 @@ async function engelDenetle(u) {
   try { const s = await getDoc(doc(db, "engelliler", u.uid)); window.kcEngel(s.exists()); } catch (e) {}
 }
 
-let ilkAuth = true;
 onAuthStateChanged(auth, async u => {
-  const ilk = ilkAuth; ilkAuth = false;
   ben = u;
   await Promise.all([takmaAdYukle(), yetkiOku(u)]);
   try { localStorage.removeItem("kc-eposta"); } catch (e) {}   /* eskiden burada e-posta saklanıyordu, kullanılmıyordu */
   engelDenetle(u);
   window.dispatchEvent(new CustomEvent("kc-auth-degisti", { detail: { user: u, admin: false } }));
   kutular.forEach((d, el) => {
-    if (ilk && !d.oyHata && d.isleSon) d.isleSon();
-    else oyDinleVeSay(el);
-    if (d.acik) panelCiz(el);
+    benimOyum(el);
+    if (d.acik) { panelCiz(el); panelDinle(el); }
   });
 });
 

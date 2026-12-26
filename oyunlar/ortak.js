@@ -7,6 +7,8 @@
      → { alan, alt, cubuk([[ad, değer], …]), bitir({ puan, baslik, satirlar, kaydetme }), seviye() } */
 (function () {
   "use strict";
+  /* Oyun dosyaları internetsiz de açılsın diye arkadan iner: ilk ziyarette değil, oyunlar bölümü açılınca (sw.js · OYUN) */
+  if ("serviceWorker" in navigator) addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.ready.then(function (k) { if (k.active) k.active.postMessage({ t: "oyun" }); }).catch(function () {}); }, 1500); });
   var S = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
   var IK = { geri: S('<path d="M15 5l-7 7 7 7"/>'), dur: S('<path d="M9 5.500v13M15 5.500v13"/>'), oyna: S('<path d="M8 5.500v13l11-6.500z" fill="currentColor"/>'), bastan: S('<path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500M4.500 4v4.500H9"/>'),
     ses: S('<path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>'), sessiz: S('<path d="M4 10v4h3.500L12 18V6L7.500 10zM16 9.500l5 5M21 9.500l-5 5"/>'), paylas: S('<path d="M12 15V4M8 7.500L12 3.500l4 4M5 12.500V19a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 19v-6.500"/>'), cik: S('<path d="M10 4H6a1.500 1.500 0 0 0-1.500 1.500v13A1.500 1.500 0 0 0 6 20h4M15 8l4 4-4 4M19 12H9.500"/>') };
