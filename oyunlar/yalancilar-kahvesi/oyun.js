@@ -28,7 +28,7 @@ async function yatay(zorla) {
 const dikeyeDon = () => { if (UYG) return uygKilit(false); try { screen.orientation.unlock(); } catch (e) { } try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { } };
 /* yön değişince birkaç "resize" art arda gelir, iPhone ölçüyü sonradan düzeltir: aynı sonuç yeniden uygulanmaz, son ölçüye bir kez daha bakılır */
 let yonZ = 0; addEventListener("resize", () => { yatayBak(); clearTimeout(yonZ); yonZ = setTimeout(yatayBak, 300); }); addEventListener("pagehide", dikeyeDon); yatayBak();
-if (UYG) { uygKilit(true); document.addEventListener("visibilitychange", () => { if (!document.hidden) uygKilit(true); }); } else try { screen.orientation.lock("landscape").catch(() => { }); } catch (e) { }
+if (UYG) { uygKilit(true); document.addEventListener("visibilitychange", () => { if (!document.hidden) [0, 500, 1600].forEach(z => setTimeout(() => { if (!document.hidden) uygKilit(true); }, z)); });   /* başka uygulamadan dönünce telefon çubukları kendisi geri açar, pencere öne gelince yeniden gizlenir */ } else try { screen.orientation.lock("landscape").catch(() => { }); } catch (e) { }
 /* bildirimler oyunun içinde durur: ekran yan çevriliyken onlar da yan çıkar */
 new MutationObserver(() => { const e = $("kc-bildirim"); if (e && e.parentNode !== kok) kok.append(e); }).observe(document.body, { childList: true });
 
@@ -95,7 +95,7 @@ async function tanit() { const d = DORT(), n = nesil; await sahne.getir(d); if (
 const kutu = $("yk-katman"), ac = (h, c) => { kutu.className = "yk-katman " + (c || ""); kutu.innerHTML = h; kutu.hidden = false; };
 /* Menü dışındaki bütün ekranlar aynı panodur: başlık, sağ üstte kapatma düğmesi, içerik, altta düğmeler. Kaydırma yoktur; ölçüler ekrana göre küçülür (yk.css). Boşluğa dokunmak da kapatır */
 const XIK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-const pano = (baslik, ic, o = {}) => ac('<div class="yk-kap yk-pano ' + (o.c || "") + '" role="dialog" aria-label="' + baslik + '"><header><h2>' + baslik + "</h2>" + (o.ek || "") + (o.kapat ? '<button type="button" class="oy-ik yk-x" data-y="' + o.kapat + '" aria-label="Kapat">' + XIK + "</button>" : "") + '</header><div class="yk-ic">' + ic + "</div>" + (o.alt ? "<footer>" + o.alt + "</footer>" : "") + "</div>", "perde " + (o.k || ""));
+const pano = (baslik, ic, o = {}) => ac('<div class="yk-kap yk-pano ' + (o.c || "") + '" role="dialog" aria-label="' + baslik + '"><header><h2>' + baslik + "</h2>" + (o.ek || "") + (o.kapat ? '<button type="button" class="oy-ik yk-x" data-y="' + o.kapat + '" aria-label="Kapat">' + XIK + "</button>" : "") + '</header><div class="yk-ic">' + ic + "</div>" + (o.alt ? "<div class=\"yk-dip\">" + o.alt + "</div>" : "") + "</div>", "perde " + (o.k || ""));
 const DG = (y, m, c = "", ik = "") => '<button type="button" class="kd ' + c + '" data-y="' + y + '">' + ik + "<span>" + m + "</span></button>";
 
 /* ---- ad, altın, engel listesi ---- */
