@@ -462,6 +462,24 @@
     "rozet": "🏠 KYK Yurdu"
   },
   {
+    "ad": "Kısır",
+    "yer": "yurt",
+    "yerAdi": "KYK Yurdu",
+    "rozet": "🏠 KYK Yurdu"
+  },
+  {
+    "ad": "Izgara köfte",
+    "yer": "yurt",
+    "yerAdi": "KYK Yurdu",
+    "rozet": "🏠 KYK Yurdu"
+  },
+  {
+    "ad": "Çiftlik köfte",
+    "yer": "yurt",
+    "yerAdi": "KYK Yurdu",
+    "rozet": "🏠 KYK Yurdu"
+  },
+  {
     "ad": "Tavuk baget kızartma",
     "yer": "yurt",
     "yerAdi": "KYK Yurdu",
@@ -664,6 +682,18 @@
     "yer": "unievi",
     "yerAdi": "Üniversite Evi",
     "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Patlıcan oturtma",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Cacık",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
   }
 ];
 
@@ -673,7 +703,7 @@
       "makarna": "unievi-makarna",
       "domates çorbası": "unievi-domates-corbasi",
       "fırında tavuk": "unievi-firinda-tavuk",
-      "bulgur pilavı": "unievi-bulgur-pilavi",
+      "bulgur pilavı": "unievi-bulgur-pilavi-2",
       "mercimek çorbası": "unievi-mercimek-corbasi",
       "mercimek çorba": "unievi-mercimek-corbasi",
       "yoğurt": "unievi-yogurt",
@@ -692,6 +722,8 @@
       "barbunya": "unievi-zeytinyagli-barbunya",
       "ankara tava": "unievi-ankara-tava",
       "misket köfte": "unievi-misket-kofte",
+      "patlıcan oturtma": "unievi-patlican-oturtma",
+      "cacık": "unievi-cacik",
       "tas kebabı": "unievi-tas-kebabi",
       "tas kebap": "unievi-tas-kebabi",
       "yayla çorbası": "unievi-yayla-corbasi",
@@ -707,7 +739,10 @@
     "unievi_2026-10-21": { "tatlı": "unievi-baklava" },
     "yurt": {
       "makarna salatası": "yurt-makarna-salatasi",
-      "tarhana çorbası": "yurt-tarhana-corbasi",
+      "tarhana çorbası": "yurt-tarhana-corbasi-2",
+      "kısır": "yurt-kisir",
+      "ızgara köfte": "yurt-izgara-kofte",
+      "çiftlik köfte": "yurt-izgara-kofte",
       "kıymalı ıspanak": "yurt-kiymali-ispanak",
       "tavuk tantuni": "yurt-tavuk-tantuni",
       "tantuni": "yurt-tavuk-tantuni",

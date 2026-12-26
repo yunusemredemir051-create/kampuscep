@@ -8,7 +8,7 @@
 <title>Ders Notları – KampüsCepte</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Ünite ünite ders notları ve sitede çözülebilen Kendini Test Et soruları.">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/kc.css?v=81906">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/kc.css?v=81143">
 <style> 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
@@ -34,10 +34,10 @@ a { color: inherit; }
 .ust-bilgi p { margin: 0; color: var(--soluk); font-size: 15px; line-height: 1.55; }
 .yazar { font-weight: 700; color: var(--yazi) !important; font-size: 14px !important; margin-top: 6px !important; }
 .ozet { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
-.ozet span { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: var(--r-hap); background: rgba(255,255,255,.7); border: 1px solid var(--cam-kenar); }
+.ozet span { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: var(--r-hap); background: var(--kart-2); border: 1px solid var(--cam-kenar); }
 .butonlar { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: var(--r-2); cursor: pointer;
-  font: 700 14px var(--font); border: 1px solid var(--cizgi); background: #fff; color: var(--yazi); text-decoration: none; }
+  font: 700 14px var(--font); border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); text-decoration: none; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn.ana { background: var(--dolgu); color:var(--vurgu-yazi); border-color: var(--mavi); }
 .btn.btn-atolye { background: var(--dolgu); border-color: transparent; }
@@ -89,7 +89,7 @@ a { color: inherit; }
 /* Test */
 .sekmeler { display: flex; gap: 6px; background: color-mix(in srgb,var(--yazi) 5%,transparent); border-radius: var(--r-2); padding: 4px; margin: 16px 0 12px; }
 .sekmeler button { flex: 1; white-space: nowrap; border: 0; background: transparent; color: var(--soluk); font: 700 13px var(--font); padding: 10px 8px; border-radius: var(--r-2); cursor: pointer; }
-.sekmeler button.aktif { background: #fff; color: var(--yazi); box-shadow: var(--golge); }
+.sekmeler button.aktif { background: var(--kart); color: var(--yazi); box-shadow: var(--golge); }
 .sekmeler .kisa { display: none; }
 .skor { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; margin: 0 2px 10px; flex-wrap: wrap; }
 .skor .d { color: var(--yesil); } .skor .y { color: var(--pembe); } .skor .k { color: var(--soluk); }
@@ -98,7 +98,7 @@ a { color: inherit; }
 .not-kutu { padding: 12px 14px; border-radius: var(--r-2); background: var(--turuncu-acik); color: #9a4a12; font-size: 13px; font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
 
 .noktalar { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 2px 12px; }
-.noktalar button { width: 30px; height: 30px; border-radius: var(--r-1); border: 1.5px solid var(--cizgi); background: #fff; color: var(--soluk); font: 700 12px var(--font); cursor: pointer; padding: 0; }
+.noktalar button { width: 30px; height: 30px; border-radius: var(--r-1); border: 1.5px solid var(--cizgi); background: var(--kart); color: var(--soluk); font: 700 12px var(--font); cursor: pointer; padding: 0; }
 .noktalar button.dogru { background: var(--yesil); border-color: var(--yesil); color: #fff; }
 .noktalar button.yanlis { background: var(--pembe); border-color: var(--pembe); color: #fff; }
 .noktalar button.su-an { border-color: var(--mavi); box-shadow: 0 0 0 2px color-mix(in srgb,var(--mavi) 25%,transparent); color: var(--mavi); }
@@ -107,7 +107,7 @@ a { color: inherit; }
 .havuz { padding: 14px; margin-bottom: 12px; }
 .havuz-baslik { font-size: 12px; font-weight: 700; color: var(--soluk); margin-bottom: 10px; }
 .kelimeler { display: flex; flex-wrap: wrap; gap: 7px; }
-.kelime { border: 1.5px solid #c9d3fb; background: #fff; color: var(--mavi); font: 700 13px var(--font); padding: 7px 11px; border-radius: var(--r-1); cursor: pointer; }
+.kelime { border: 1.5px solid #c9d3fb; background: var(--kart); color: var(--mavi); font: 700 13px var(--font); padding: 7px 11px; border-radius: var(--r-1); cursor: pointer; }
 .kelime:hover { background: var(--mavi-acik); }
 .kelime.kullanildi { opacity: .35; text-decoration: line-through; border-style: dashed; }
 
@@ -117,7 +117,7 @@ a { color: inherit; }
 .soru-metin pre.kod { margin: 12px 0 2px; padding: 14px 16px; border-radius: var(--r-2); background: #0b1430; color: #e6e9ff; font: 500 14px/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; -webkit-overflow-scrolling: touch; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); tab-size: 4; }
 .siklar { display: grid; gap: 8px; margin-top: 16px; }
 .sik { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; padding: 12px 14px; border-radius: var(--r-2);
-  border: 1.5px solid var(--cizgi); background: #fff; font: 600 15px/1.45 var(--font); color: var(--yazi); cursor: pointer; }
+  border: 1.5px solid var(--cizgi); background: var(--kart); font: 600 15px/1.45 var(--font); color: var(--yazi); cursor: pointer; }
 .sik:hover:not([disabled]) { border-color: #b8c3f5; }
 .sik .harf { width: 26px; height: 26px; border-radius: var(--r-1); flex: none; display: grid; place-items: center; background: color-mix(in srgb,var(--yazi) 6%,transparent); font-size: 13px; font-weight: 700; }
 .sik[disabled] { cursor: default; }
@@ -180,10 +180,10 @@ body { overflow-x: hidden; }
 .pv-kart h3 { margin: 0; font-size: 17px; letter-spacing: -.3px; }
 .pv-rozet { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: var(--r-hap); font-size: 12px; font-weight: 700; background: var(--yesil-acik); color: #0c6e4b; vertical-align: 2px; }
 .pv-bilgi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
-.pv-bilgi div { background: rgba(255,255,255,.7); border: 1px solid var(--cam-kenar); border-radius: var(--r-2); padding: 12px 6px; text-align: center; font-size: 12px; font-weight: 700; color: var(--soluk); }
+.pv-bilgi div { background: var(--kart-2); border: 1px solid var(--cam-kenar); border-radius: var(--r-2); padding: 12px 6px; text-align: center; font-size: 12px; font-weight: 700; color: var(--soluk); }
 .pv-bilgi b { display: block; font-size: 22px; color: var(--yazi); letter-spacing: -.5px; }
 .pv-mod { display: grid; gap: 10px; margin: 0 0 14px; }
-.pv-mod label { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: var(--r-2); border: 1.5px solid var(--cizgi); background: #fff; cursor: pointer; }
+.pv-mod label { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: var(--r-2); border: 1.5px solid var(--cizgi); background: var(--kart); cursor: pointer; }
 .pv-mod input { margin-top: 3px; accent-color: var(--mavi); width: 18px; height: 18px; }
 .pv-mod label:has(input:checked) { border-color: var(--mavi); background: var(--mavi-acik); }
 .pv-mod b { display: block; font-size: 15px; } .pv-mod small { color: var(--soluk); font-weight: 600; font-size: 13px; line-height: 1.45; }
@@ -191,7 +191,7 @@ body { overflow-x: hidden; }
 .pv-devam .butonlar .btn { flex: 1; }
 .pv-basla { width: 100%; padding: 15px; font-size: 16px; }
 .pv-gecmis { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; justify-content: center; }
-.pv-gecmis span { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: var(--r-hap); background: rgba(255,255,255,.7); border: 1px solid var(--cam-kenar); }
+.pv-gecmis span { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: var(--r-hap); background: var(--kart-2); border: 1px solid var(--cam-kenar); }
 .pv-ust { position: sticky; top: 8px; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 12px; }
 .pv-sure { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; min-width: 72px; display: flex; gap: 6px; align-items: center; }
 .pv-sure.az { color: var(--pembe); animation: nabiz 1s infinite; }
@@ -203,24 +203,24 @@ body { overflow-x: hidden; }
 @keyframes gir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .pv-soru-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
 .pv-soru-ust .soru-no { margin: 0; }
-.pv-isaret { border: 1.5px solid var(--cizgi); background: #fff; color: var(--soluk); font: 700 12px var(--font); padding: 6px 10px; border-radius: var(--r-1); cursor: pointer; }
+.pv-isaret { border: 1.5px solid var(--cizgi); background: var(--kart); color: var(--soluk); font: 700 12px var(--font); padding: 6px 10px; border-radius: var(--r-1); cursor: pointer; }
 .pv-isaret.acik { background: var(--turuncu-acik); border-color: var(--turuncu); color: #b65a14; }
 .sik.secili { border-color: var(--mavi); background: var(--mavi-acik); }
 .sik.secili .harf { background: var(--dolgu); color:var(--vurgu-yazi); }
 .pv-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin: 14px 0; }
-.pv-izgara button { height: 38px; border-radius: var(--r-1); border: 1.5px solid var(--cizgi); background: #fff; color: var(--soluk); font: 700 13px var(--font); cursor: pointer; position: relative; padding: 0; }
+.pv-izgara button { height: 38px; border-radius: var(--r-1); border: 1.5px solid var(--cizgi); background: var(--kart); color: var(--soluk); font: 700 13px var(--font); cursor: pointer; position: relative; padding: 0; }
 .pv-izgara button.cevapli { background: var(--mavi-acik); border-color: #b8c3f5; color: var(--mavi); }
 .pv-izgara button.dogru { background: var(--yesil); border-color: var(--yesil); color: #fff; }
 .pv-izgara button.yanlis { background: var(--pembe); border-color: var(--pembe); color: #fff; }
 .pv-izgara button.su-an { box-shadow: 0 0 0 3px color-mix(in srgb,var(--mavi) 30%,transparent); border-color: var(--mavi); }
 .pv-izgara button.isaretli::after { content: ""; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--turuncu); border: 2px solid #fff; }
 .pv-modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb,var(--yazi) 45%,transparent); }
-.pv-modal > div { background: #fff; border-radius: var(--r-3); padding: 24px; max-width: 380px; width: 100%; text-align: center; box-shadow: var(--golge); }
+.pv-modal > div { background: var(--kart); border-radius: var(--r-3); padding: 24px; max-width: 380px; width: 100%; text-align: center; box-shadow: var(--golge); }
 .pv-modal h3 { margin: 0 0 6px; font-size: 20px; } .pv-modal p { margin: 0 0 18px; color: var(--soluk); font-weight: 600; font-size: 14px; line-height: 1.5; }
 .pv-modal .butonlar { justify-content: center; } .pv-modal .btn { flex: 1; }
 .pv-halka { width: 156px; height: 156px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center;
   background: conic-gradient(var(--renk, var(--mavi)) calc(var(--p) * 1%), color-mix(in srgb,var(--yazi) 8%,transparent) 0); }
-.pv-halka > div { width: 124px; height: 124px; border-radius: 50%; background: #fff; display: grid; place-items: center; align-content: center; }
+.pv-halka > div { width: 124px; height: 124px; border-radius: 50%; background: var(--kart); display: grid; place-items: center; align-content: center; }
 .pv-halka b { font-size: 44px; letter-spacing: -2px; line-height: 1; } .pv-halka small { color: var(--soluk); font-weight: 700; font-size: 12px; }
 .pv-sonuc { padding: 24px 20px; text-align: center; }
 .pv-sonuc h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.4px; } .pv-sonuc > p { color: var(--soluk); font-weight: 600; margin: 0 0 16px; font-size: 14px; }
@@ -231,9 +231,9 @@ body { overflow-x: hidden; }
 .pv-zayif { text-align: left; margin: 0 0 18px; display: grid; gap: 8px; }
 .pv-zayif h4 { margin: 0; font-size: 14px; }
 .pv-zayif a { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--r-2); background: var(--pembe-acik); color: #a3264a; text-decoration: none; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
-.pv-zayif a span { flex: none; font-size: 12px; background: #fff; padding: 3px 8px; border-radius: var(--r-hap); }
+.pv-zayif a span { flex: none; font-size: 12px; background: var(--kart); padding: 3px 8px; border-radius: var(--r-hap); }
 .pv-filtre { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
-.pv-filtre button { border: 1.5px solid var(--cizgi); background: #fff; color: var(--soluk); font: 700 13px var(--font); padding: 7px 12px; border-radius: var(--r-hap); cursor: pointer; }
+.pv-filtre button { border: 1.5px solid var(--cizgi); background: var(--kart); color: var(--soluk); font: 700 13px var(--font); padding: 7px 12px; border-radius: var(--r-hap); cursor: pointer; }
 .pv-filtre button.aktif { background: var(--dolgu); border-color: var(--mavi); color:var(--vurgu-yazi); }
 .pv-inc { padding: 18px; margin-bottom: 12px; }
 .pv-inc .soru-metin { font-size: 15.5px; }
@@ -263,7 +263,7 @@ body { overflow-x: hidden; }
 .dh-ilerle small { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); margin-bottom: 6px; }
 .dh-ilerle i { display: block; height: 7px; border-radius: var(--r-hap); background: rgba(255,255,255,.22); overflow: hidden; }
 .dh-ilerle i b { display: block; height: 100%; border-radius: var(--r-hap); background: #fff; }
-.ls-sekme { background: rgba(255,255,255,.7); border: 1px solid var(--cam-kenar); padding: 5px; border-radius: var(--r-3); box-shadow: var(--golge); margin: 0 0 6px; }
+.ls-sekme { background: var(--kart-2); border: 1px solid var(--cam-kenar); padding: 5px; border-radius: var(--r-3); box-shadow: var(--golge); margin: 0 0 6px; }
 .ls-sekme button { padding: 11px 6px; border-radius: var(--r-2); font-size: 13.5px; }
 .ls-sekme button.aktif { background: var(--dolgu); color:var(--vurgu-yazi); box-shadow: var(--golge); }
 .baslik { font-size: 19px; letter-spacing: -.5px; margin: 22px 2px 12px; }
@@ -355,6 +355,8 @@ body { overflow-x: hidden; }
 .tu-soru-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .tu-soru-ust .soru-no { margin: 0; font-size: 12.5px; }
 .tu-tur { font-size: 11.5px; font-weight: 700; color: var(--soluk); }
+/* Tek uzun kelimelik ders adı (Termodinamik) telefonda bölünmesin */
+@media (max-width: 480px) { .ds-kh.tek-kelime h1 { font-size: clamp(18px, 5.7vw, 27px); } }
 .tu-soru .soru-metin { font-size: 17px; overflow-wrap: anywhere; }
 .soru-metin img { max-width: 100%; height: auto; border-radius: var(--r-2); display: block; margin: 10px 0; }
 .soru-metin code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; background: color-mix(in srgb,var(--yazi) 6%,transparent); padding: 1px 5px; border-radius: 5px; }
@@ -460,14 +462,14 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/arayuz.css?v=81906">
-<script src="/yunusemredemir051-create/kampuscep/onizleme-114/tema.js?v=331906"></script>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-114/duyuru.js?v=51906" defer></script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/ozelgun.js?v=171906"></script>
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/arayuz.css?v=81143">
+<script src="/yunusemredemir051-create/kampuscep/onizleme-114/tema.js?v=331143"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-114/duyuru.js?v=51143" defer></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/ozelgun.js?v=171143"></script>
 
 <!-- /PWA -->
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/masaustu.css?v=31906">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/uygulama.css?v=11906">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/masaustu.css?v=31143">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/uygulama.css?v=11143">
 </head>
 <body>
 <div class="isik"></div>
@@ -486,7 +488,7 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
   </footer>
 </div>
 
-<script src="kodatolye.js?v=51906"></script>
+<script src="kodatolye.js?v=51143"></script>
 <script>
 /* =====================================================================
    Ders sayfası: ders.html?d=ybs/1/bilisim-sistemleri
@@ -516,11 +518,12 @@ async function yukle() {
   if (!/^[a-z0-9\-\/]+$/.test(dersYolu)) { ICERIK.innerHTML = '<div class="cam hata">Ders bulunamadı.</div>'; return; }
   klasor = "notlar/" + dersYolu + "/";
   try {
-    const r = await fetch(klasor + "ders.json", { cache: "no-cache" });
+    const k = new AbortController(), z = setTimeout(() => k.abort(), 15000), r = await fetch(klasor + "ders.json", { cache: "no-cache", signal: k.signal }).finally(() => clearTimeout(z));
     if (!r.ok) throw new Error(r.status);
     ders = await r.json();
   } catch (e) {
-    ICERIK.innerHTML = '<div class="cam hata">Ders yüklenemedi. Sayfayı yenilemeyi dene.</div>';
+    ICERIK.innerHTML = '<div class="cam hata"><p style="margin:0 0 12px">' + (navigator.onLine === false ? "İnternet bağlantın yok. Bağlanınca tekrar dene." : "Ders yüklenemedi. Bağlantın yavaş olabilir.") + '</p><button type="button" class="btn" id="ders-tekrar">Tekrar dene</button></div>';
+    document.getElementById("ders-tekrar").onclick = () => { ICERIK.innerHTML = '<div class="cam hata">Yükleniyor…</div>'; yukle(); };
     return;
   }
   document.title = ders.ad + " – KampüsCepte";
@@ -558,17 +561,19 @@ const soruSayisi = u => u.test ? TURLER.reduce((t, [k]) => t + (u.test[k] || [])
 let listeSekme = "unite";
 function listeCiz() {
   const toplam = ders.uniteler.reduce((t, u) => t + soruSayisi(u), 0);
+  /* Sondaki "Tek sayfada sınav özeti" bir ünite değildir, sayıya katılmaz */
+  const uniteSay = ders.uniteler.filter(u => !/^Tek sayfada sınav özeti/.test(u.ad)).length;
   const pv = (ders.provalar || []).length, dn = (ders.denemeler || []).length;
   try { listeSekme = sessionStorage.getItem("kc-ls:" + dersYolu) || listeSekme; } catch (e) {}
   const at = ders.atolye && window.KodAtolye ? KodAtolye.sayi() : 0;
   const ck = (ders.cikmis || []).length;
   if ((listeSekme === "cikmis" && !ck) || (listeSekme === "prova" && !pv) || (listeSekme === "deneme" && !dn) || (listeSekme === "atolye" && !at)) listeSekme = "unite";
-  const sek = [...(ders.uniteler.length ? [["unite", "Üniteler", ders.uniteler.length]] : []), ...(at ? [["atolye", "Atölye", at]] : []), ...(pv ? [["prova", "Provalar", pv]] : []), ...(dn ? [["deneme", "Denemeler", dn]] : []), ...(ck ? [["cikmis", "Çıkmış", ck]] : [])];
+  const sek = [...(ders.uniteler.length ? [["unite", "Üniteler", uniteSay]] : []), ...(at ? [["atolye", "Atölye", at]] : []), ...(pv ? [["prova", "Provalar", pv]] : []), ...(dn ? [["deneme", "Denemeler", dn]] : []), ...(ck ? [["cikmis", "Çıkmış", ck]] : [])];
   const cozulen = ders.uniteler.reduce((t, u) => { const k = oku(anahtar(u.no)); return t + (k ? k.cevap || 0 : 0); }, 0);
   if (!sek.some(x => x[0] === listeSekme) && sek.length) listeSekme = sek[0][0];
   let h = `
-    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/ders-sayfasi.webp" alt="" class="dibe"></header>
-    <p class="ds-ozet">${[ders.uniteler.length ? ders.uniteler.length + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
+    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : /^\S{12,}$/.test(ders.ad) ? " tek-kelime" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/ders-sayfasi.webp" alt="" class="dibe"></header>
+    <p class="ds-ozet">${[uniteSay ? uniteSay + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
     ${cozulen ? (() => { const oz = ders.uniteler.filter(u => soruSayisi(u)).map(uniteOzet), dg = oz.reduce((t, o) => t + o.dogru, 0), bt = oz.filter(o => o.kod === "tamam").length; return `<div class="ds-ilerle"><p><b>${bt} / ${oz.length} ünite tamam</b><span>%${Math.round(dg / cozulen * 100)} doğru</span></p><i><u style="width:${Math.round(cozulen / toplam * 100)}%"></u></i></div>`; })() : ""}
     ${ders.koc ? kocKart() : ""}
     ${sek.length > 1 ? `<div class="ks ds-sek" role="tablist">${sek.map(([k, ad, n]) => `<button role="tab" data-ls="${k}" class="${listeSekme === k ? "aktif" : ""}"><span>${ad}</span></button>`).join("")}</div>` : ""}`;
@@ -603,10 +608,10 @@ function cikmisHtml() {
   if (!grup.length) return;
   h += `<div class="baslik">${tad} <span style="color:var(--soluk);font-weight:700">· ${grup.length}</span></div><div class="ck-liste">`;
   grup.forEach(c => {
-    const yol = klasor + c.gorsel, dosya = "KampusCepte-" + c.gorsel.split("/").pop().split("?")[0];
+    const yol = klasor + (c.pdf || c.gorsel), dosya = "KampusCepte-" + (c.pdf || c.gorsel).split("/").pop().split("?")[0];
     h += `
       <article class="ck-kart cam" data-ck="${c.id}">
-        <a class="ck-onizle" href="${yol}" target="_blank" rel="noopener"><img src="${yol}" alt="${c.ad}" loading="lazy"></a>
+        <a class="ck-onizle" href="${yol}" target="_blank" rel="noopener"><img src="${klasor + c.gorsel}" alt="${c.ad}" loading="lazy"></a>
         <div>
           <span class="ck-rozet${c.cevapsiz ? " ck-klasik" : ""}"><span>${c.cevapsiz ? "Klasik" : "Cevaplı"}</span> · <span>${c.soru} soru</span></span>
           <h2 data-ceviri-yok>${c.ad}</h2>
@@ -631,8 +636,8 @@ function cikmisBagla() {
   if (window.Cikmis) return Cikmis.bagla(ICERIK);
   document.addEventListener("cikmis-hazir", () => Cikmis.bagla(ICERIK), { once: true });
   if (ckYuklendi) return; ckYuklendi = true;
-  const f = document.createElement("script"); f.src = "firebase-ayar.js?v=21906";
-  f.onload = () => { const m = document.createElement("script"); m.type = "module"; m.src = "cikmis.js?v=41906"; document.body.appendChild(m); };
+  const f = document.createElement("script"); f.src = "firebase-ayar.js?v=21143";
+  f.onload = () => { const m = document.createElement("script"); m.type = "module"; m.src = "cikmis.js?v=61143"; document.body.appendChild(m); };
   document.body.appendChild(f);
 }
 const ikonIndir = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
@@ -641,6 +646,19 @@ function unitelerHtml() {
   const grup = ders.uniteler.some(u => u.sinav);
   const GA = { vize: "Vize konuları", final: "Final konuları", ek: "Ek · hızlı tekrar" };
   let h = grup ? "" : `<div class="baslik">Üniteler</div><div class="uniteler">`;
+  /* Notun kapaklı tek PDF'i (ders.json "tam"): üniteleri tek tek açmak istemeyenler için */
+  if (ders.tam) h = `<div class="baslik">Ders notları</div><article class="unite cam u2" data-ck="${("not-" + dersYolu.replace(/[^a-z0-9]+/g, "-") + "-tam").slice(0, 60)}">
+        <h2 data-ceviri-yok>${ders.ad}</h2>
+        <div class="u2-meta"><span>${ders.tam.sayfa} sayfa not</span></div>
+        <div class="ck-istat unite-istat">
+          <div>${ikonIndir}<b class="ck-say">…</b> indirme</div>
+          <div><b class="ck-ort">–</b><span class="ck-yildiz">${[1,2,3,4,5].map(n => `<button aria-label="${n} yıldız">${ikonYildiz}</button>`).join("")}</span><span class="ck-oy"></span></div>
+        </div>
+        <div class="u2-butonlar">
+          <a class="btn" href="${klasor + ders.tam.pdf}" target="_blank" rel="noopener">${ikonPdf}Notu aç</a>
+          <a class="btn ck-indir" href="${klasor + ders.tam.pdf}" download="KampusCepte-${ders.ad.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]+/g, "-")}.pdf">${ikonIndir}İndir</a>
+        </div>
+      </article>` + h;
   let sonGrup = null;
   ders.uniteler.forEach((u, i) => {
     if (grup && u.sinav !== sonGrup) {
@@ -1358,10 +1376,10 @@ function pvSonuc() {
 
 yukle();
 </script>
-<script src="cerez.js?v=41906" defer></script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/geri.js?v=21906"></script>
+<script src="cerez.js?v=41143" defer></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/geri.js?v=21143"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-114/altbilgi.js?v=81906" defer></script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/dil.js?v=211906"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-114/altbilgi.js?v=81143" defer></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/dil.js?v=251143"></script>
 </body>
 </html>

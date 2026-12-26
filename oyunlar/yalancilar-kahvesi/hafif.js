@@ -3,7 +3,7 @@
    · Iz: yüzdeki ve kıyafetteki kan ile yiyecek lekeleri tek dokuya yazılır; gölgelendiricide hesap yapılmaz
    · hafifKarakter: altı parça yerine tek ağ, tek atlas (15 bin ya da 8 bin üçgen)
    · ucuz: ağır malzemeyi hafifine çevirir · Toplu: aynı parçaları tek çizimde toplar · Golge: yumuşak sahte gölge · uzakMal, birlestir: salondaki insanlar */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/uc/three.js?v=31906";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-114/oyunlar/uc/three.js?v=31143";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = (a, b, x) => { x = k01((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 let gl_ = null, etcVar = false;
 export function hafifKur(R) { gl_ = R; etcVar = !!R.getContext().getExtension("WEBGL_compressed_texture_etc") && "DecompressionStream" in window; }
@@ -120,11 +120,19 @@ const UZ = new Map();
 export function uzakMal(map, ton) {
   const m = new T.MeshLambertMaterial({ map, vertexColors: true }), kr = { value: new T.Color(ton[0]) }, ky = { value: new T.Color(ton[1]) }; m.customProgramCacheKey = () => "uzak"; m.onBeforeCompile = s => { s.uniforms.tKr = kr; s.uniforms.tKy = ky; s.fragmentShader = "uniform vec3 tKr; uniform vec3 tKy;\n" + s.fragmentShader.replace("#include <color_fragment>", "diffuseColor.rgb *= vColor.rgb * (vColor.a > 0.35 && vColor.a < 0.62 ? tKr : vColor.a < 0.2 ? tKy : vec3(1.0));").replace("#include <opaque_fragment>", "outgoingLight += diffuseColor.rgb * vec3(0.95, 0.74, 0.54); diffuseColor.a = 1.0;\n#include <opaque_fragment>"); }; return m;
 }
-export function uzakDoku(ad, taban) { let d = UZ.get(ad); if (!d) UZ.set(ad, d = etcDoku(taban + "h/" + ad + "-u", 0, { v: "?v=11906" }).catch(e => { UZ.delete(ad); throw e; })); return d; }
+export function uzakDoku(ad, taban) { let d = UZ.get(ad); if (!d) UZ.set(ad, d = etcDoku(taban + "h/" + ad + "-u", 0, { v: "?v=11143" }).catch(e => { UZ.delete(ad); throw e; })); return d; }
 export function uzakBosalt() { UZ.forEach(d => d.then(t => t.dispose()).catch(() => { })); UZ.clear(); }
 /* bir kemiğe takılı bütün parçalar (şapka, gözlük, önlük…) tek ağda birleşir; renk köşeye yazılır */
 const BIR = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); BIR.customProgramCacheKey = () => "birles"; BIR.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <opaque_fragment>", "outgoingLight += diffuseColor.rgb * vec3(0.80, 0.62, 0.46);\n#include <opaque_fragment>"); };
 export function birlestir(kok, haric) {
   const L = [], sil = []; kok.updateWorldMatrix(true, true); const ters = new T.Matrix4().copy(kok.matrixWorld).invert(); for (const c of kok.children) { if (c.isBone || c === haric) continue; let var_ = 0; c.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.material.map || o.material.transparent) return; let g = o.geometry.clone(); g.applyMatrix4(_m.copy(o.matrixWorld).premultiply(ters)); for (const a in g.attributes) if (a !== "position" && a !== "normal") g.deleteAttribute(a); if (g.index) g = g.toNonIndexed(); const n = g.attributes.position.count, k = new Float32Array(n * 3), r = o.material.color; for (let i = 0; i < n; i++) r.toArray(k, i * 3); g.setAttribute("color", new T.BufferAttribute(k, 3)); L.push(g); var_ = 1; }); if (var_) sil.push(c); }
   if (!L.length) return null; const g = T.mergeGeometries(L); L.forEach(x => x.dispose()); sil.forEach(c => kok.remove(c)); const o = new T.Mesh(g, BIR); kok.add(o); return o;
+}
+/* Gerçekçi modellerin yanında gelen seyrek üçgen dizinleri (tasarim/3b/oyun/hafif/sade.mjs): aynı köşeler, daha az üçgen. kurk: kürk katmanları · <ad>_g: gölge geçişi · <ad>_u: uzaktaki bomba ve pense. Sahneden çıkarılır, dizinleri ada göre döner */
+export function dizinAl(kok) { const D = {}, S = []; kok.traverse(o => { const m = o.isMesh && /^(kurk|\w+?_[gu])(?:_\d+)?$/.exec(o.name); if (m) { D[m[1]] = o.geometry.index; S.push(o); } }); S.forEach(o => o.removeFromParent()); return D; }
+/* golge: gölge haritası çizilirken, uzak: kamera "sinir" metreden uzaktayken kullanılacak dizin. Biçim ve bellek ortaktır, yalnızca hangi üçgenlerin çizileceği değişir */
+const _u = new T.Vector3();
+export function dizinle(m, golge, uzak, sinir = 0) {
+  if (golge) { let d; m.onBeforeShadow = () => { d = m.geometry.index; m.geometry.index = golge; }; m.onAfterShadow = () => { m.geometry.index = d; }; }
+  if (uzak) { let d; m.onBeforeRender = (r, s, c) => { d = m.geometry.index; if (!sinir || _u.setFromMatrixPosition(m.matrixWorld).distanceTo(c.position) > sinir) m.geometry.index = uzak; }; m.onAfterRender = () => { m.geometry.index = d; }; }
 }

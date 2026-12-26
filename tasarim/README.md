@@ -1,8 +1,8 @@
-# tasarim/ — ChatGPT'den Codex'e teslim klasörü
+# tasarim/: üretim kaynakları
 
-ChatGPT'nin ürettiği tasarım yönleri, ekran taslakları, metinler ve görseller buraya konur; Codex buradan alıp siteye uygular.
+Sitenin yüklemediği ama görselleri, modelleri ve sesleri yeniden üretmek için gereken dosyalar. Silinmez.
 
-- `brief-<madde-no>-<konu>.md` — ChatGPT'nin hazırladığı tasarım/metin briefi (örn. `brief-08-tasarim-dili.md`).
-- `gorseller/<madde-no>-<konu>/` — ChatGPT'nin ürettiği, **Yunus Emre'nin onayladığı** görseller (PNG/WebP, kaynak çözünürlükte).
-- Codex bu klasördeki görselleri siteye koyarken boyutlandırır/WebP'ye çevirir; asıl dosya burada kalır.
-- Bu klasördeki hiçbir şey kendi başına yayında değildir.
+- `3b/`: 3 boyutlu nesneler; `3b/oyun/` Yalancılar Kahvesi'nin modelleri, sözleri ve ses betikleri (`3b/oyun/BENIOKU.md`).
+- `logo/`: logonun usta dosyası ve bütün boyutlarını üreten `uret.py`.
+- `gorseller/`: site sahibinin onayladığı görsellerin asılları.
+- `viral/`: VİRAL oyununun kaynakları.

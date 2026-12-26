@@ -66,7 +66,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .hb-gundem { border-bottom: 1px solid var(--hb-cizgi); }
 .hb-gundem .hb-ic { display: flex; align-items: center; gap: 14px; min-height: 46px; overflow-x: auto; scrollbar-width: none; }
 .hb-gundem .hb-ic::-webkit-scrollbar { display: none; }
-.hb-gundem strong { flex: none; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--hb-vurgu); padding: 5px 8px; }
+.hb-gundem strong { flex: none; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--zemin); background: var(--hb-vurgu); padding: 5px 8px; }
 .hb-gundem a { flex: none; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--hb-metin); white-space: nowrap; }
 .hb-gundem a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hb-gundem a + a::before { content: ""; display: inline-block; width: 4px; height: 4px; background: var(--hb-metin-3); border-radius: 50%; margin: 0 14px 0 0; vertical-align: middle; }
@@ -254,7 +254,7 @@ figcaption small { color: var(--hb-metin-3); }
 .hb-gundem { background: var(--hb-zemin); }
 .hb-gundem .hb-ic { gap: 12px; min-height: 48px; overflow: hidden; }
 .hb-gundem strong { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 11px 6px 9px; font-size: 11px; }
-.hb-gundem strong i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: hb-nabiz 1.6s ease-out infinite; }
+.hb-gundem strong i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: hb-nabiz 1.6s ease-out infinite; }
 @keyframes hb-nabiz { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 100% { box-shadow: 0 0 0 7px rgba(255,255,255,0); } }
 .hb-gundem-liste { display: flex; align-items: center; gap: 14px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
 .hb-gundem-liste::-webkit-scrollbar { display: none; }
@@ -283,7 +283,7 @@ a.hb-gorsel:hover img, .hb-manset-kapak:hover img { transform: scale(1.035); }
 .hb-manset-kapak .hb-gorsel { aspect-ratio: 16 / 10; border-radius: 0; }
 .hb-manset-kapak::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,0) 30%, rgba(8,14,28,.55) 62%, rgba(8,14,28,.92)); pointer-events: none; }
 .hb-manset-yazi { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 28px 30px 30px; }
-.hb-hap { display: inline-block; font: 800 11px var(--hb-sans); letter-spacing: .1em; text-transform: uppercase; background: var(--hb-vurgu); color: #fff; padding: 6px 10px; border-radius: 999px; }
+.hb-hap { display: inline-block; font: 800 11px var(--hb-sans); letter-spacing: .1em; text-transform: uppercase; background: var(--hb-vurgu); color: var(--zemin); padding: 6px 10px; border-radius: 999px; }
 .hb-manset .hb-baslik { color: #fff; font-size: 38px; line-height: 1.12; margin: 12px 0 0; text-wrap: balance; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
 .hb-manset-alt { padding: 16px 2px 0; }
 .hb-manset .hb-spot { font-size: 18px; }

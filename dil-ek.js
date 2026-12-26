@@ -782,6 +782,16 @@ teşekkürler|thank you|spas|شكرًا
 Oy kaydedilemedi|Couldn't save your vote|Deng nehat tomarkirin|تعذّر حفظ صوتك
 indirme|downloads|daxistin|تنزيل
 Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de açıp tekrar dene.|This browser doesn't allow Google sign-in. Open the page in Chrome or Safari and try again.|Ev gerok destûrê nade têketina Google. Rûpelê di Chrome an Safari de veke û dîsa biceribîne.|هذا المتصفح لا يسمح بتسجيل الدخول عبر Google. افتح الصفحة في Chrome أو Safari وحاول مجددًا.
+Oyunlar kısa bir süre kapalı|Games are closed for a short while|Lîstik ji bo demeke kurt girtî ne|الألعاب مغلقة لفترة قصيرة
+Rekorların ve altınların duruyor. Menü, notlar ve takvim her zamanki gibi çalışıyor.|Your records and gold are safe. The menu, notes and calendar work as usual.|Rekor û zêrên te li cih in. Menû, not û salname wek her car dixebitin.|أرقامك القياسية وذهبك محفوظان. القائمة والملاحظات والتقويم تعمل كالمعتاد.
+Oyunlar kapalı – KampüsCepte|Games closed – KampüsCepte|Lîstik girtî ne – KampüsCepte|الألعاب مغلقة – KampüsCepte
+İlanlar şu an yüklenemiyor|Listings can't be loaded right now|Îlan niha nayên barkirin|يتعذر تحميل الإعلانات الآن
+Sunucuya ulaşılamadı. Menü, notlar ve takvim çalışmaya devam ediyor.|The server couldn't be reached. The menu, notes and calendar still work.|Negihîşt pêşkêşkerê. Menû, not û salname hîn dixebitin.|تعذر الوصول إلى الخادم. القائمة والملاحظات والتقويم ما زالت تعمل.
+İlanlar yükleniyor…|Loading listings…|Îlan tên barkirin…|جارٍ تحميل الإعلانات…
+Yorumlar şu an yüklenemiyor. Menü ve notlar çalışmaya devam ediyor.|Comments can't be loaded right now. The menu and notes still work.|Şîrove niha nayên barkirin. Menû û not hîn dixebitin.|يتعذر تحميل التعليقات الآن. القائمة والملاحظات ما زالت تعمل.
+Ders yüklenemedi. Bağlantın yavaş olabilir.|The course couldn't be loaded. Your connection may be slow.|Ders nehat barkirin. Dibe ku girêdana te hêdî be.|تعذر تحميل المقرر. قد يكون اتصالك بطيئًا.
+Puan vermek için Google ile giriş yap|Sign in with Google to rate|Ji bo dayîna xalan bi Google têkeve|سجّل الدخول عبر Google لتقييم الملف
+Giriş için sayfayı Chrome ya da Safari'de aç|Open this page in Chrome or Safari to sign in|Ji bo têketinê rûpelê di Chrome an Safari de veke|افتح الصفحة في Chrome أو Safari لتسجيل الدخول
 Google ile giriş yapılamadı, tekrar dener misin?|Google sign-in failed. Please try again.|Têketina bi Google pêk nehat, dîsa biceribîne.|تعذّر الدخول عبر Google، حاول مرة أخرى.
 Ad en az 2 karakter olmalı.|The name must have at least 2 characters.|Divê nav herî kêm 2 tîp be.|يجب ألا يقل الاسم عن حرفين.
 Ad en fazla 24 karakter olabilir.|The name can have at most 24 characters.|Nav dikare herî zêde 24 tîp be.|يجب ألا يزيد الاسم على 24 حرفًا.
@@ -1051,7 +1061,23 @@ KampüsCepte, Elazığ'da okuyan üniversite öğrencilerinin günlük hayatın�
 Sitede neler var?|What's on the site?|Li malperê çi heye?|ماذا يوجد في الموقع؟
 Yemek menüleri|Menus|Menûyên xwarinê|قوائم الطعام
 KYK yurtlarının ve Üniversite Evi'nin günlük kahvaltı ve akşam menüleri, yemek fotoğrafları, menü puanları ve yorumlar.|Daily breakfast and dinner menus for KYK dorms and University House, with food photos, ratings and comments.|Menûyên rojane yên taştê û êvarê yên wargehên KYK û Mala Zanîngehê, wêneyên xwarinan, puan û şîrove.|قوائم الإفطار والعشاء اليومية لسكنات KYK وبيت الجامعة مع صور الأطباق والتقييمات والتعليقات.
-Yönetim Bilişim Sistemleri ve ortak dersler için ünite ünite konu özetleri, indirilebilir PDF notlar, testler, çıkmış sorular ve vize provaları.|Unit summaries, downloadable PDF notes, quizzes, past exam questions and mock exams for Management Information Systems and common courses.|Ji bo Sîstemên Zanyariyê yên Rêveberiyê û dersên hevpar kurteyên unîteyan, nîşeyên PDF, test, pirsên derketî û provayên vîzeyê.|ملخصات الوحدات وملاحظات PDF واختبارات وأسئلة سابقة واختبارات تجريبية لنظم المعلومات الإدارية والمواد المشتركة.
+ortak dersler, mühendislik, sağlık bilimleri, iktisadi ve idari bilimler ile Yönetim Bilişim Sistemleri için ünite ünite konu özetleri, indirilebilir PDF notlar, testler, çıkmış sorular ve vize provaları.|Unit summaries, downloadable PDF notes, quizzes, past exam questions and mock exams for common courses, engineering, health sciences, economics and administrative sciences, and Management Information Systems.|Ji bo dersên hevpar, endezyarî, zanistên tenduristiyê, zanistên aborî û îdarî û Sîstemên Zanyariyê yên Rêveberiyê kurteyên unîteyan, nîşeyên PDF, test, pirsên derketî û provayên vîzeyê.|ملخصات الوحدات وملاحظات PDF واختبارات وأسئلة سابقة واختبارات تجريبية للمواد المشتركة والهندسة والعلوم الصحية والعلوم الاقتصادية والإدارية ونظم المعلومات الإدارية.
+Konum|You are here|Cihê te|موقعك
+Not, test ve çıkmış soru|Notes, quizzes and past exams|Nîşe, test û pirsên derketî|ملاحظات واختبارات وأسئلة سابقة
+Genel Muhasebe|General Accounting|Hesabdariya Giştî|المحاسبة العامة
+Matematik I|Mathematics I|Matematîk I|الرياضيات 1
+Matematik II|Mathematics II|Matematîk II|الرياضيات 2
+Lineer Cebir|Linear Algebra|Cebra Xêzikî|الجبر الخطي
+Diferansiyel Denklemler|Differential Equations|Hevkêşeyên Dîferansiyel|المعادلات التفاضلية
+Fizik I|Physics I|Fîzîk I|الفيزياء 1
+Fizik II|Physics II|Fîzîk II|الفيزياء 2
+Genel Kimya|General Chemistry|Kîmyaya Giştî|الكيمياء العامة
+Termodinamik|Thermodynamics|Termodînamîk|الديناميكا الحرارية
+Algoritma ve Programlama|Algorithms and Programming|Algorîtma û Bernamekirin|الخوارزميات والبرمجة
+Ayrık Matematik|Discrete Mathematics|Matematîka Veqetandî|الرياضيات المتقطعة
+Olasılık ve İstatistik|Probability and Statistics|Îhtîmal û Statîstîk|الاحتمالات والإحصاء
+Fizyoloji|Physiology|Fîzyolojî|علم وظائف الأعضاء
+Tıbbi Biyoloji ve Genetik|Medical Biology and Genetics|Biyolojiya Bijîşkî û Genetîk|الأحياء الطبية وعلم الوراثة
 Seviye tespiti, adım adım konu anlatımı, anında geri bildirimli alıştırmalar ve gerçek sınav simülasyonuyla kişisel sınav koçu.|A personal exam coach with a level check, step-by-step lessons, practice with instant feedback and a realistic exam simulation.|Rahênerê kesane yê azmûnê bi destnîşankirina astê, vegotina gav bi gav, rahênanên bi bersiva tavilê û sîmulasyona azmûnê.|مدرب امتحانات شخصي مع تحديد المستوى وشرح خطوة بخطوة وتمارين بتقييم فوري ومحاكاة لامتحان حقيقي.
 Takvim ve program|Calendar and timetable|Salname û bername|التقويم والجدول
 Akademik takvim, sınav ve tatil sayaçları; bölümüne ve sınıfına göre ders ve vize programı.|Academic calendar, exam and holiday countdowns, and class and midterm timetables for your department and year.|Salnameya akademîk, jimêrokên azmûn û betlaneyan; bernameya ders û vîzeyan li gorî beş û pola te.|التقويم الأكاديمي وعدّادات الامتحانات والعطل، وجداول الدروس والنصفي حسب قسمك وسنتك.
@@ -1401,6 +1427,8 @@ Yer kalmadı|No seats left|Cih nema|لا مقاعد متبقية
 İlan sahibinin numarası yükleniyor…|Loading the owner's number…|Hejmara xwediyê îlanê tê barkirin…|جارٍ تحميل رقم صاحب الإعلان…
 Yalnızca ilan sahibi görür; buluşma yerini konuşmanız için gerekli.|Only the ride owner sees it, so you can agree where to meet.|Tenê xwediyê îlanê dibîne; ji bo ku hûn li ser cihê hevdîtinê biaxivin.|يراه صاحب الإعلان فقط للاتفاق على مكان اللقاء.
 Katılamadın; yer dolmuş olabilir.|Couldn't join. It may be full.|Tu nekarî tev lê bibî; dibe ku cih tije bûbe.|تعذّر الانضمام، ربما امتلأت المقاعد.
+Finallere az kaldı|Finals are almost here|Fînal nêzîk in|اقتربت الاختبارات النهائية
+Sınav yaklaşıyor|Exams coming up|Îmtîhan nêzîk e|الاختبارات تقترب
 Tatildesin|You're on holiday|Tu di betlaneyê de yî|أنت في عطلة
 Menü var|Menu available|Menû heye|القائمة متاحة
 Menü yakında|Menu coming soon|Menû di nêz de|القائمة قريبًا
@@ -1695,7 +1723,9 @@ Yıldız|Stars|Stêrk|النجوم
 Mesafe|Distance|Mesafe|المسافة
 Koşu bitti|Run over|Bez qediya|انتهى السباق
 3 boyutlu sahne açılamadı. Bağlantını kontrol edip yeniden dene.|The 3D scene couldn't open. Check your connection and try again.|Dîmena 3D venebû. Girêdana xwe kontrol bike û dîsa biceribîne.|تعذر فتح المشهد ثلاثي الأبعاد. تحقق من اتصالك وحاول مجددًا.
-Sahne açılamadı. Bağlantını kontrol edip sayfayı yenile.|The scene couldn't open. Check your connection and refresh the page.|Dîmen venebû. Girêdana xwe kontrol bike û rûpelê nû bike.|تعذر فتح المشهد. تحقق من اتصالك وحدّث الصفحة.
+Bu cihaz 3 boyutlu görüntüyü açamadı. Diğer uygulamaları kapat ya da tarayıcını güncelle, sonra tekrar dene.|This device couldn't start 3D graphics. Close other apps or update your browser, then try again.|Vê cîhazê nekarî dîmena 3D veke. Sepanên din bigire an geroka xwe nû bike, paşê dîsa biceribîne.|تعذر على هذا الجهاز تشغيل الرسوم ثلاثية الأبعاد. أغلق التطبيقات الأخرى أو حدّث المتصفح ثم أعد المحاولة.
+Oyunun dosyaları inemedi. İnternetini kontrol et, sonra tekrar dene.|The game files couldn't download. Check your internet, then try again.|Pelên lîstikê nehatin daxistin. Înternetê xwe kontrol bike, paşê dîsa biceribîne.|تعذر تنزيل ملفات اللعبة. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.
+Sahne kurulurken bir hata oldu. Tekrar dene, düzelmezse Ayarlar'dan grafiği Düşük yap.|Something went wrong while building the scene. Try again; if it keeps happening, set Graphics to Low in Settings.|Dema avakirina dîmenê çewtiyek çêbû. Dîsa biceribîne; ger rast nebe, ji Mîhengan grafîkê bike Nizm.|حدث خطأ أثناء إعداد المشهد. أعد المحاولة، وإن استمر الخطأ فاجعل الرسوم منخفضة من الإعدادات.
 Karakterini seç|Choose your character|Karakterê xwe hilbijêre|اختر شخصيتك
 Bota karşı oyna|Play against bots|Li dijî botan bilîze|العب ضد الروبوتات
 Arkadaşlarınla|With friends|Bi hevalan re|مع أصدقائك

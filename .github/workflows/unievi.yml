@@ -18,13 +18,16 @@ on:
     # Salı–cuma günde bir kez (07:17 TR): sitede sonradan yapılan düzeltmeleri yakalar.
     - cron: "17 4 * * 2-5"
 
-permissions:
-  contents: write
+permissions: {}   # varsayılan: hiçbir yetki yok; gereken tek yetki aşağıda, işin içinde verilir
 
 concurrency: unievi   # aynı anda tek iş; bilgisayar kapalıyken birikenlerden yalnızca en yenisi bekler
 
 jobs:
   guncelle:
+    # İkinci kilit: yalnızca main dalında, zamanlayıcı ya da elle başlatma ile çalışır (dosya başka dala kopyalansa bile)
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write   # yalnızca veri.js ve unievi-kayit dalı için
     runs-on: [self-hosted, Windows, turkiye]
     timeout-minutes: 15
     defaults:
@@ -38,6 +41,8 @@ jobs:
       PSExecutionPolicyPreference: Bypass
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false   # yazma anahtarı bilgisayarın diskinde beklemesin; yalnızca gönderen adımlara verilir
       - name: Python'u hazırla (kurulumsuz; yönetici izni gerektirmez)
         run: |
           $v = "3.12.10"
@@ -58,6 +63,8 @@ jobs:
           UNIEVI_MOD: ${{ github.event.schedule == '23 5-19/2 * * 6,0,1' && 'haftasonu' || 'gunluk' }}
         run: python .github/scripts/unievi_guncelle.py
       - name: Değiştiyse kaydet
+        env:
+          GH_ANAHTAR: ${{ github.token }}
         run: |
           git diff --quiet veri.js
           if ($LASTEXITCODE -eq 0) { "Menü değişmemiş."; exit 0 }
@@ -66,10 +73,12 @@ jobs:
           git add veri.js
           git commit -q -F .github/scripts/unievi-commit-mesaji.txt   # Türkçe mesaj UTF-8 dosyadan (PowerShell 5.1 -m ile bozuyor)
           git pull -q --rebase
-          git push -q
+          git push -q "https://x-access-token:$($env:GH_ANAHTAR)@github.com/${{ github.repository }}.git" HEAD:main
           if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Kaydı "unievi-kayit" dalına koy
         if: always()
+        env:
+          GH_ANAHTAR: ${{ github.token }}
         run: |
           $k = Join-Path $env:RUNNER_TEMP "kayit"
           if (Test-Path $k) { Remove-Item -Recurse -Force $k }
@@ -85,5 +94,5 @@ jobs:
           git add -A
           git commit -q -m "kayıt ${{ github.run_number }}"
           if ($LASTEXITCODE -ne 0) { exit 0 }
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" unievi-kayit
+          git push -q -f "https://x-access-token:$($env:GH_ANAHTAR)@github.com/${{ github.repository }}.git" unievi-kayit
           exit 0

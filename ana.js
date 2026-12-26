@@ -102,6 +102,9 @@ function durumHesapla() {
   }
   const sinavda = takvim.find(o => o.tur === "sinav" && bugun >= T(o.bas) && bugun <= olayBitis(o));
   if (sinavda) return { baslik: sinavda.ad, alt: `${kisa(olayBitis(sinavda))} tarihine kadar sürüyor, başarılar`, etiket: "Sınav dönemi" };
+  /* Dersler bitti, finaller başlamak üzere: "Tatildesin" yanıltır */
+  const final = takvim.find(o => /^Final/.test(o.ad) && T(o.bas) > bugun && fark(bugun, T(o.bas)) <= 7);
+  if (final) return { baslik: "Finallere az kaldı", alt: `${final.ad} ${kisa(T(final.bas))} tarihinde başlıyor (${fark(bugun, T(final.bas))} gün)`, etiket: "Sınav yaklaşıyor" };
   const sonraki = donemler.find(p => T(p.bas) > bugun);
   if (sonraki) return { baslik: "Tatildesin", alt: `${sonraki.ad} ${kisa(T(sonraki.bas))} tarihinde başlıyor (${fark(bugun, T(sonraki.bas))} gün)`, etiket: "Tatil" };
   return { baslik: "Yaz tatili", alt: "2026–2027 akademik yılı tamamlandı", etiket: "Tatil" };
@@ -467,6 +470,7 @@ function adresiAc() {
 
   if (h === "ortak") { sayfaAc("notlar"); ortakAc(); return; }
   if (h === "secmeli") { sayfaAc("notlar"); secmeliAc(); return; }
+  if (h === "iibf" || h === "muhendislik" || h === "saglik") { sayfaAc("notlar"); notAc(h); return; }
   const m = h.match(/^ybs-([1-4])$/);
   if (m) {
     sayfaAc("notlar");

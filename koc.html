@@ -8,7 +8,7 @@
 <title>Sınav Koçum · Algoritma – KampüsCepte</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Sınav Koçum: seviye tespiti, adım adım konu anlatımı, anında geri bildirimli alıştırmalar, eksik tespiti, aralıklı tekrar ve gerçek sınav simülasyonu.">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/kc.css?v=81906">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/kc.css?v=81143">
 <style> 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
@@ -226,7 +226,7 @@ svg { flex: none; }
 .geri small, .geri-hata small, .geri-dogru small, .geri-aciklama small { display: block; font-size: 11.5px; font-weight: 700; color: var(--soluk); margin-bottom: 4px; }
 .geri p, .geri-hata p, .geri-aciklama p { margin: 0; font-size: 14.5px; line-height: 1.6; }
 .cozum .geri-hata, .cozum .geri-dogru, .cozum .geri-aciklama { background: color-mix(in srgb,var(--yazi) 4%,transparent); }
-.geri-hata, .geri-dogru, .geri-aciklama { margin-top: 12px; padding: 12px; border-radius: var(--r-2); background: rgba(255,255,255,.7); }
+.geri-hata, .geri-dogru, .geri-aciklama { margin-top: 12px; padding: 12px; border-radius: var(--r-2); background: var(--kart); }
 .geri-dogru .cevap-pre { margin: 4px 0 0; }
 .cevap-sira { margin: 4px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.6; font-family: var(--mono); }
 .geri-uyari { display: flex; gap: 10px; margin-top: 12px; padding: 12px; border-radius: var(--r-2); background: var(--turuncu-acik); }
@@ -324,10 +324,10 @@ html[data-tema="koyu"] .k-alt-l { background: none; }
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}</style>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-114/tema.js?v=331906"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-114/tema.js?v=331143"></script>
 
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/masaustu.css?v=31906">
-<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/uygulama.css?v=11906">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/masaustu.css?v=31143">
+<link rel="stylesheet" href="/yunusemredemir051-create/kampuscep/onizleme-114/uygulama.css?v=11143">
 </head>
 <body>
 <div class="isik"></div>
@@ -348,8 +348,8 @@ html[data-tema="koyu"] .k-alt-l { background: none; }
 /* Sınav Koçum hangi dersin? koc.html?d=<ders yolu>. Parametre yoksa Algoritma (eski bağlantılar çalışmaya devam eder). */
 (function () {
   var DERSLER = {
-    "ybs/1/algoritma": { ad: "Algoritma", js: ["koc/algoritma-1.js?v=11906", "koc/algoritma-2.js?v=11906", "koc/algoritma-3.js?v=11906"] },
-    "ybs/2/finansal-yonetim": { ad: "Finansal Yönetim", js: ["koc/finansal-1.js?v=11906", "koc/finansal-2.js?v=11906"] }
+    "ybs/1/algoritma": { ad: "Algoritma", js: ["koc/algoritma-1.js?v=11143", "koc/algoritma-2.js?v=11143", "koc/algoritma-3.js?v=11143"] },
+    "ybs/2/finansal-yonetim": { ad: "Finansal Yönetim", js: ["koc/finansal-1.js?v=11143", "koc/finansal-2.js?v=11143"] }
   };
   var m = location.search.match(/[?&]d=([^&#]+)/), yol = m ? decodeURIComponent(m[1]) : "";
   if (!DERSLER[yol]) yol = "ybs/1/algoritma";
@@ -357,12 +357,12 @@ html[data-tema="koyu"] .k-alt-l { background: none; }
   document.title = "Sınav Koçum · " + x.ad + " – KampüsCepte";
   document.getElementById("koc-geri").href = link;
   var n = document.getElementById("koc-notlar"); n.href = link; n.textContent = x.ad + " notları";
-  x.js.concat(["koc/koc.js?v=61906"]).forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
+  x.js.concat(["koc/koc.js?v=61143"]).forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
 })();
 </script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/geri.js?v=21906"></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/geri.js?v=21143"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
-<script src="/yunusemredemir051-create/kampuscep/onizleme-114/altbilgi.js?v=81906" defer></script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/dil.js?v=211906"></script>
+<script src="/yunusemredemir051-create/kampuscep/onizleme-114/altbilgi.js?v=81143" defer></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-114/dil.js?v=251143"></script>
 </body>
 </html>

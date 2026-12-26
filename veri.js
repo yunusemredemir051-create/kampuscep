@@ -265,7 +265,11 @@ const uniEviMenuleri = {
   "2026-12-22": ["Etli taze fasulye", "Pirinç pilavı", "Mercimek çorbası", "Tulumba"],
   "2026-12-23": ["Somon kızartma", "Ezogelin çorbası", "Mevsim salata", "Tahin helva"],
   "2026-12-24": ["Et haşlama", "Pirinç pilavı", "Kadayıf", "Ayran"],
-  "2026-12-25": ["Kıymalı pırasa", "Peynirli makarna", "Ezogelin çorbası", "Yoğurt"]
+  "2026-12-25": ["Kıymalı pırasa", "Peynirli makarna", "Ezogelin çorbası", "Yoğurt"],
+  "2026-12-28": ["Et kavurma", "Pirinç pilavı", "Toyga çorbası", "Tulumba"],
+  "2026-12-29": ["Etli patates", "Bulgur pilavı", "Turşu", "Yoğurt"],
+  "2026-12-30": ["Antep tava", "Makarna", "Mercimek çorbası", "Mevsim salata"],
+  "2026-12-31": ["Etli nohut", "Pirinç pilavı", "Turşu", "Yoğurt"]
 };
 
 /* Üniversite Evi besin değerleri (unievi.firat.edu.tr'deki tablodan).
@@ -310,10 +314,14 @@ const uniEviBesin = {
   "2026-12-22": { y: [[222, 11.1, 17.9, 11.8], [326, 4.1, 49.1, 12.6], [183, 7.9, 22.8, 6.7], [430, 6.5, 70.2, 13.7]], t: [1161, 29.6, 160, 44.8] },
   "2026-12-23": { y: [[460, 48, null, 30], [114, 1.2, 13.4, 6.2], [123, 1.3, 6.3, 10.3], [212, 3.4, 17, 14.5]], t: [909, 53.9, 36.7, 61] },
   "2026-12-24": { y: [[237, 17.6, 4.3, 16.6], [326, 4.1, 49.1, 12.6], [246, 3, 27, 14], [72, 4, 5.6, 3.6]], t: [881, 28.7, 86, 46.8] },
-  "2026-12-25": { y: [[187, 11.3, 9.1, 11.7], [354, 10.7, 47.4, 13.5], [115, 1.8, 12.8, 6.3], [64, 3, 4.5, 3.8]], t: [720, 26.8, 73.8, 35.3] }
+  "2026-12-25": { y: [[187, 11.3, 9.1, 11.7], [354, 10.7, 47.4, 13.5], [115, 1.8, 12.8, 6.3], [64, 3, 4.5, 3.8]], t: [720, 26.8, 73.8, 35.3] },
+  "2026-12-28": { y: [[339, 19.6, 21.7, 16.3], [326, 4.1, 49.1, 12.6], [115, 3.3, 12.4, 5.8], [430, 6.5, 70.2, 13.7]], t: [1210, 33.5, 153.4, 48.4] },
+  "2026-12-29": { y: [[250, 10.1, 26.5, 11.5], [291, 6.5, 37.2, 12.9], [22, 1.3, 2, 1], [64, 3, 4.5, 3.8]], t: [627, 20.9, 70.2, 29.2] },
+  "2026-12-30": { y: [[400, 20, 10, 10], [355, 10.7, 47.4, 13.5], [183, 7.9, 22.8, 6.7], [123, 1.3, 6.3, 10.3]], t: [1061, 39.9, 86.5, 40.5] },
+  "2026-12-31": { y: [[350, 17.4, 38.2, 14.2], [326, 4.1, 49.1, 12.6], [22, 1.3, 2, 1], [64, 3, 4.5, 3.8]], t: [762, 25.8, 93.8, 31.6] }
 };
 /* Üniversite Evi'nin kapalı olduğu özel günler */
-const uniEviKapali = { "2026-10-29": "29 Ekim Cumhuriyet Bayramı" };
+const uniEviKapali = { "2026-10-29": "29 Ekim Cumhuriyet Bayramı", "2027-01-01": "Yılbaşı" };
 
 /* YBS dersleri — 2026-2027 güz dönemi ders programına göre (seçmeli ve staj dersleri hariç)
    link: ders sayfası ("ders.html?d=ybs/SINIF/klasor") ya da tek bir PDF ("notlar/ybs/2/dosya.pdf")
