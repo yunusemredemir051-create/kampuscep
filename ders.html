@@ -525,11 +525,12 @@ async function yukle() {
   klasor = "notlar/" + dersYolu + "/";
   const dz = fetch("notlar/dizin.json").then(r => r.ok ? r.json() : {}).then(j => j[dersYolu] || {}).catch(() => ({}));
   try {
-    const r = await fetch(klasor + "ders.json", { cache: "no-cache" });
+    const k = new AbortController(), z = setTimeout(() => k.abort(), 15000), r = await fetch(klasor + "ders.json", { cache: "no-cache", signal: k.signal }).finally(() => clearTimeout(z));
     if (!r.ok) throw new Error(r.status);
     ders = await r.json(); dizin = await dz;
   } catch (e) {
-    ICERIK.innerHTML = '<div class="cam hata">Ders yüklenemedi. Sayfayı yenilemeyi dene.</div>';
+    ICERIK.innerHTML = '<div class="cam hata"><p style="margin:0 0 12px">' + (navigator.onLine === false ? "İnternet bağlantın yok. Bağlanınca tekrar dene." : "Ders yüklenemedi. Bağlantın yavaş olabilir.") + '</p><button type="button" class="btn" id="ders-tekrar">Tekrar dene</button></div>';
+    document.getElementById("ders-tekrar").onclick = () => { ICERIK.innerHTML = '<div class="cam hata">Yükleniyor…</div>'; yukle(); };
     return;
   }
   document.title = ders.ad + " – KampüsCepte";
@@ -691,7 +692,7 @@ function cikmisBagla() {
   document.addEventListener("cikmis-hazir", () => Cikmis.bagla(ICERIK), { once: true });
   if (ckYuklendi) return; ckYuklendi = true;
   const f = document.createElement("script"); f.src = "firebase-ayar.js?v=2";
-  f.onload = () => { const m = document.createElement("script"); m.type = "module"; m.src = "cikmis.js?v=5"; document.body.appendChild(m); };
+  f.onload = () => { const m = document.createElement("script"); m.type = "module"; m.src = "cikmis.js?v=6"; document.body.appendChild(m); };
   document.body.appendChild(f);
 }
 const ikonKalp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z"/></svg>';
@@ -1452,6 +1453,6 @@ yukle();
 <script defer src="/geri.js?v=2"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
 <script src="/altbilgi.js?v=8" defer></script>
-<script defer src="/dil.js?v=23"></script>
+<script defer src="/dil.js?v=24"></script>
 </body>
 </html>

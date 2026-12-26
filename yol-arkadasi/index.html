@@ -153,7 +153,7 @@ footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1
 <div class="gizli" id="toast"></div>
 <script src="/bildirim.js?v=4"></script>
 <script src="/secim.js?v=2"></script>
-<script defer src="/dil.js?v=23"></script>
+<script defer src="/dil.js?v=24"></script>
 <script defer src="/yeni.js?v=18"></script>
 
 <script src="../veri.js?v=38"></script>
@@ -172,7 +172,14 @@ footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1
   document.body.classList.toggle("yeni", yeni);
 })();
 </script>
-<script type="module">
+<script>
+/* Google'ın kitaplığı inmezse ya da asılı kalırsa sayfa sonsuza kadar "Yükleniyor" demesin */
+window.KC_YOL_BEKCI = setTimeout(function () {
+  var k = document.getElementById("yukleniyor"); if (!k || k.classList.contains("gizli")) return;
+  k.innerHTML = '<h3>İlanlar şu an yüklenemiyor</h3><p>' + (navigator.onLine === false ? "İnternet bağlantın yok. Bağlanınca tekrar dene." : "Sunucuya ulaşılamadı. Menü, notlar ve takvim çalışmaya devam ediyor.") + '</p><button type="button" class="kd" onclick="location.reload()">Tekrar dene</button>';
+}, 10000);
+</script>
+<script type="module" async>
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCredential, onAuthStateChanged, signOut, deleteUser
@@ -204,7 +211,7 @@ const YER = { otogar: "Otogar", havaalani: "Havaalanı", miniterminal: "Mini Ter
 if (!window.FIREBASE_AYAR) { $("yukleniyor").innerHTML = "<p style='margin:0'>Bu bölüm çok yakında açılıyor.</p>"; throw new Error("Firebase ayarı yok"); }
 const app = initializeApp(window.FIREBASE_AYAR);
 /* App Check: istekler yalnızca sitenin kendisinden (reCAPTCHA doğrulamalı gerçek tarayıcıdan) kabul edilir. */
-if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); } }
+if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: false }); } catch (e) { console.warn("App Check", e); } }
 const auth = getAuth(app);
 auth.languageCode = "tr";
 const db = getFirestore(app);
@@ -319,7 +326,7 @@ onAuthStateChanged(auth, async u => {
   banli = false; document.body.classList.remove("banli");
   if (typeof iletisimTemizle === "function") iletisimTemizle(null);
   if (!u || u.isAnonymous) { ben = null; profil = null; kilit = null; $("sil-satir").classList.add("gizli"); misafirAc(); return; }
-  goster("yukleniyor");
+  $("yukleniyor").innerHTML = "<p>Yükleniyor…</p>"; goster("yukleniyor");
   /* Banlı hesap: site ve uygulama bu cihazda tamamen kapanır (tema.js · kcEngel) */
   if (window.kcEngel) u.getIdTokenResult().then(t => t.claims.admin === true ? null : getDoc(doc(db, "engelliler", u.uid))).then(e => { if (e) window.kcEngel(e.exists()); }).catch(() => {});
   try {
@@ -384,9 +391,23 @@ function misafirAc() {
   if (filtre === "benim") filtre = "hepsi";
   document.querySelectorAll("#filtre button").forEach(x => x.classList.toggle("aktif", x.dataset.f === filtre));
   goster("giris", "uygulama");
-  dinleyici = onSnapshot(collection(db, "yolculuklar"), s => { ilanlar = ilanlariOku(s); listeCiz(); },
-    e => { $("liste").innerHTML = `<div class="kb"><h3>İlanlar yüklenemedi</h3><p>Sayfayı yenileyip tekrar dene.</p></div>`; console.error(e); });
+  ilanDinle(() => true);
 }
+/* Yalnızca saati geçmemiş ilanlar dinlenir (eskiler her açılışta yeniden okunmaz). Sayfa 20 saniyeden uzun gizli kalınca
+   bağlantı kapanır, geri dönünce yeniden kurulur. */
+let ilanSuz = null, gizliZ = 0;
+function ilanDinle(suz) {
+  if (dinleyici) { dinleyici(); dinleyici = null; }
+  ilanSuz = suz;
+  dinleyici = onSnapshot(query(collection(db, "yolculuklar"), where("zaman", ">", Timestamp.fromMillis(Date.now() - 2 * 3600e3))), s => { ilanlar = ilanlariOku(s).filter(suz); listeCiz(); }, e => {
+    console.error(e); dinleyici = null;
+    $("liste").innerHTML = `<div class="kb"><h3>İlanlar şu an yüklenemiyor</h3><p>${navigator.onLine === false ? "İnternet bağlantın yok. Bağlanınca tekrar dene." : "Sunucuya ulaşılamadı. Menü, notlar ve takvim çalışmaya devam ediyor."}</p><button type="button" class="kd" id="ilan-tekrar">Tekrar dene</button></div>`;
+    $("ilan-tekrar").onclick = () => { $("liste").innerHTML = `<div class="kb"><p>İlanlar yükleniyor…</p></div>`; ilanDinle(suz); };
+  });
+}
+const ilanDur = () => { if (dinleyici && ilanSuz) { dinleyici(); dinleyici = null; iletisimTemizle(null); } }, ilanSur = () => { clearTimeout(gizliZ); if (ilanSuz && !dinleyici && $("uygulama") && !$("uygulama").classList.contains("gizli")) ilanDinle(ilanSuz); };
+document.addEventListener("visibilitychange", () => { clearTimeout(gizliZ); if (document.visibilityState === "hidden") gizliZ = setTimeout(ilanDur, 20000); else ilanSur(); });
+addEventListener("pagehide", ilanDur); addEventListener("pageshow", e => { if (e.persisted) ilanSur(); });
 function girisIste(mesaj) {
   toast(mesaj);
   $("giris").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -415,13 +436,10 @@ function uygulamaAc() {
       s.docs.forEach(d => { const x = d.data(); (sikayetler[x.ilan] = sikayetler[x.ilan] || []).push(x.neden); });
       listeCiz();
     }, e => console.error(e));
-    dinleyici = onSnapshot(collection(db, "yolculuklar"), s => { ilanlar = ilanlariOku(s); listeCiz(); },
-      e => console.error(e));
+    ilanDinle(() => true);
     return;
   }
-  const q = query(collection(db, "yolculuklar"), where("yurtTur", "==", profil.tur));
-  dinleyici = onSnapshot(q, s => { ilanlar = ilanlariOku(s); listeCiz(); },
-    e => { $("liste").innerHTML = `<div class="kb"><h3>İlanlar yüklenemedi</h3><p>Sayfayı yenileyip tekrar dene.</p></div>`; console.error(e); });
+  const tur = profil.tur; ilanDinle(i => i.yurtTur === tur);
 }
 
 document.querySelectorAll("#filtre button").forEach(b => b.onclick = () => {
