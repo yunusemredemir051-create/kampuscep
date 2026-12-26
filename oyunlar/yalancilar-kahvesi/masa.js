@@ -1,6 +1,6 @@
 /* Yalancılar Kahvesi: masanın yüzü ve bardakları. Çuha, patlamada yırtılıp yanar; kenardaki ahşap çatlayıp kararır; hasar maç bitene kadar kalır. Çay, darbede dalgalanır. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=31145";
-import { ucuz, tp, dizinAl, dizinle } from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/yalancilar-kahvesi/hafif.js?v=21145";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=31226";
+import { ucuz, tp, dizinAl, dizinle } from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/yalancilar-kahvesi/hafif.js?v=21226";
 let HF = false; export const masaHafif = a => { HF = a; if (kalip && kalip.hf !== a) kalip = null; };
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), MY = .7425, BOY = 1024, CAP = .732;
 /* oyuncuların renkleri: örtü, tabak kenarı ve sandalye derisi */

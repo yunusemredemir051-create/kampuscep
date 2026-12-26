@@ -3,7 +3,7 @@
    · Iz: yüzdeki ve kıyafetteki kan ile yiyecek lekeleri tek dokuya yazılır; gölgelendiricide hesap yapılmaz
    · hafifKarakter: altı parça yerine tek ağ, tek atlas (15 bin ya da 8 bin üçgen)
    · ucuz: ağır malzemeyi hafifine çevirir · Toplu: aynı parçaları tek çizimde toplar · Golge: yumuşak sahte gölge · uzakMal, birlestir: salondaki insanlar */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=31145";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=31226";
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = (a, b, x) => { x = k01((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 let gl_ = null, etcVar = false;
 export function hafifKur(R) { gl_ = R; etcVar = !!R.getContext().getExtension("WEBGL_compressed_texture_etc") && "DecompressionStream" in window; }
@@ -120,7 +120,7 @@ const UZ = new Map();
 export function uzakMal(map, ton) {
   const m = new T.MeshLambertMaterial({ map, vertexColors: true }), kr = { value: new T.Color(ton[0]) }, ky = { value: new T.Color(ton[1]) }; m.customProgramCacheKey = () => "uzak"; m.onBeforeCompile = s => { s.uniforms.tKr = kr; s.uniforms.tKy = ky; s.fragmentShader = "uniform vec3 tKr; uniform vec3 tKy;\n" + s.fragmentShader.replace("#include <color_fragment>", "diffuseColor.rgb *= vColor.rgb * (vColor.a > 0.35 && vColor.a < 0.62 ? tKr : vColor.a < 0.2 ? tKy : vec3(1.0));").replace("#include <opaque_fragment>", "outgoingLight += diffuseColor.rgb * vec3(0.95, 0.74, 0.54); diffuseColor.a = 1.0;\n#include <opaque_fragment>"); }; return m;
 }
-export function uzakDoku(ad, taban) { let d = UZ.get(ad); if (!d) UZ.set(ad, d = etcDoku(taban + "h/" + ad + "-u", 0, { v: "?v=11145" }).catch(e => { UZ.delete(ad); throw e; })); return d; }
+export function uzakDoku(ad, taban) { let d = UZ.get(ad); if (!d) UZ.set(ad, d = etcDoku(taban + "h/" + ad + "-u", 0, { v: "?v=11226" }).catch(e => { UZ.delete(ad); throw e; })); return d; }
 export function uzakBosalt() { UZ.forEach(d => d.then(t => t.dispose()).catch(() => { })); UZ.clear(); }
 /* bir kemiğe takılı bütün parçalar (şapka, gözlük, önlük…) tek ağda birleşir; renk köşeye yazılır */
 const BIR = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); BIR.customProgramCacheKey = () => "birles"; BIR.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <opaque_fragment>", "outgoingLight += diffuseColor.rgb * vec3(0.80, 0.62, 0.46);\n#include <opaque_fragment>"); };

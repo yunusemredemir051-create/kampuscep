@@ -60,6 +60,8 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `istekler/` | Site sahibinin isteklerinin kendi yazdığı tam metinleri. İlgili göreve başlamadan önce okunur |
 | `arayuz.css` | Ortak arayüz parçaları (başlık, kart, liste, bölmeli seçim, düğme, alan). Yeni ekran bunlarla kurulur; yeni renk/gölge uydurulmaz |
 | `secim.js` | Yurt, bölüm, sınıf seçimi ve onay pencereleri (`KC_SECIM`); tarayıcının select/prompt/confirm kutuları yerine kullanılır |
+| `notlar.css`, `okuyucu.js`, `not-istek.js`, `kitaplik/pdf-…/` | Notlar bölümünün ortak stilleri · site içi PDF okuyucu (gece okuma, yer imi, kaldığın sayfa; ders sayfasında `#oku-3`, `#oku-tam`, `#oku-c-<id>`) · istek, hata ve kaldırma penceresi (sunucusuz, hazır e-posta açar) · Mozilla pdf.js (Apache-2.0, değiştirilmeden). Okuyucu ve kitaplık yalnızca not açılınca iner, `sw.js` listelerine **eklenmez** |
+| `notlar/dizin.json`, `notlar/dizin_uret.py`, `notlar/**/kapak.webp` | Kartlardaki sayfa sayısı ve güncelleme tarihi. Not eklenip commit edildikten sonra `python notlar/dizin_uret.py` ile yeniden üretilir, elle yazılmaz. `kapak.webp` bütün notun ilk sayfasıdır |
 | `notlar.js`, `araclar.js`, `menu-gun.js`, `takvim-izgara.js` | Notlar listesi ve arama · Araçlar · gelecek günlerin menüsü · takvim |
 | `testler/kod-test.mjs`, `firebase/test/` | Kullanıcı metninde kod çalışmadığının testi (`node testler/kod-test.mjs`) ve Firestore kural testleri (emülatörde, `npm test`) |
 | `dil.js`, `dil-ek.js`, `testler/ceviri.test.mjs` | Tek çeviri sistemi. Yeni metin dört dilde birlikte `dil-ek.js`'e eklenir; yayından önce `node testler/ceviri.test.mjs` "temiz" vermelidir |
@@ -265,7 +267,8 @@ Birden fazla görsel gönderilirse hepsini aynı işte yap, `?v=` ve `SURUM`'u y
 
 1. `notlar/<grup>/<ders>/` klasörüne PDF'ler ve `ders.json` (var olan bir ders örnek alınır). PDF'ler kayıpsız sıkıştırılmış olmalı.
 2. `notlar.js`'deki gruba, `dersler.html`'e ve `sitemap.xml`'e aynı ders eklenir; adın çevirisi `dil-ek.js`'e yazılır.
-3. `node testler/dersler.test.mjs` üçünün de aynı olduğunu söyler.
+3. Commit'ten sonra `python notlar/dizin_uret.py` çalıştırılır (karttaki sayfa sayısı ve tarih).
+4. `node testler/dersler.test.mjs` hepsinin aynı olduğunu söyler.
 
 ## 13. Durum ve açık işler (26 Aralık 2026)
 
@@ -289,8 +292,6 @@ Tanımları `ARAYUZ-PLANI.md`'de, istek metinleri `istekler/`'de:
 - 51. Ek 12 / 3. aşama: skor senkronizasyonu, güvenlik kuralları, mobil/Android ve performans testi
 - 13. Adım 2: ana sayfa
 - 14. Adım 3: yurtlar ve yemek menüsü
-- 15. Adım 4: notlar ve ders listesi
-- 16. Adım 5: ders sayfası
 - 17. Adım 6: Sınav Koçum
 - 18. Adım 7: takvim
 - 19. Adım 8: araçlar

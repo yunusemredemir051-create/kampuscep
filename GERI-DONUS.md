@@ -8,6 +8,7 @@ geri döndürülebilir. **Bu dallar asla silinmez, üzerine yazılmaz, `push --f
 | `yedek/codex-oncesi` | 11 Aralık 2026, 10:18 (commit `e02d961`) | Codex ile büyük geliştirme (eski plan, 3. maddeden sonrası) başlamadan önceki tam site |
 | `yedek/oyunlar-oncesi` | 25 Aralık 2026 (commit `e65a1c98`) | Oyunlar yayına girmeden önceki tam site |
 | `yedek/final-oncesi` | 26 Aralık 2026 (commit `046d902c`) | Final hazırlığından (güvenlik, dayanıklılık, oyun görüntüsü, notlar, temizlik) önceki tam site |
+| `yedek/notlar-tasarimi-oncesi` | 26 Aralık 2026 (commit `9759d548`) | Notlar bölümünün yeni tasarımından önceki tam site |
 | `yedek/tasarim-2-oncesi` | 23 Aralık 2026 (commit `c135e2d`) | "Sahne" tasarım dilinden (koyu zemin, 3D nesneler) önceki, mor temalı site |
 
 Firestore güvenlik kurallarının o günkü hâli de bu dalda: `firebase/firestore.rules`. Kullanıcı verileri (yorumlar, puanlar,

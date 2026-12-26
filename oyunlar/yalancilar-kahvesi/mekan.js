@@ -1,10 +1,10 @@
 /* Yalancılar Kahvesi: mekân. Salon her sandalyenin göz noktasından bir kez, ağır ağır çizilmiştir (tasarim/3b/oyun/pano.py): ışık, gölge, ahşap, bakır ve cam o görüntünün içindedir.
    Oyunda bu görüntü salonun derinliğini taşıyan 8 bin üçgenlik tek yüzeye giydirilir (vekil.mjs); yürüyen garson masaların doğru yerinde görünür ya da kapanır. Tek çizim, tek kaplama.
    Canlı kalanlar: menü, tabela ve saat (net yazı), televizyonla oyun makineleri, camlarda kar, soba yalımı, masanın sallanan lambası, buhar, ışık tozu ve kedi. */
-import * as T from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=31145";
-import { Kedi } from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/yalancilar-kahvesi/kedi.js?v=31145";
-import { etcDoku } from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/yalancilar-kahvesi/hafif.js?v=21145";
-const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), PI = Math.PI, MK = "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/yalancilar-kahvesi/m/kafe/", SV = "?v=11145";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=31226";
+import { Kedi } from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/yalancilar-kahvesi/kedi.js?v=31226";
+import { etcDoku } from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/yalancilar-kahvesi/hafif.js?v=21226";
+const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), PI = Math.PI, MK = "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/yalancilar-kahvesi/m/kafe/", SV = "?v=11226";
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color(), _k = V();
 export const MASA = V(2.6, .15, 2.5);                                    // oyun masasının salondaki yeri: soba başındaki yüksek köşe
 export const LAMBA = [[2.6, 2.5, .36]], ASMA = 2.93, SOBA = V(1.75, .55, 3.98);
