@@ -7,4 +7,4 @@ for ad,enc,tepe in(('patla',7.5,.99),('moloz',5.5,.7),('kart',.7,.6),('karistir'
 def dongu(x,t0,L,c):                                    # sonu başına karıştırılır: dikişsiz döner
     a=x[int(t0*SR):int((t0+L+c)*SR)].copy();n=int(c*SR);w=np.linspace(0,1,n)[:,None];a[:n]=a[:n]*np.sqrt(w)+a[-n:]*np.sqrt(1-w);return a[:-n]
 for ad,t0,L,c,r,br in(('muz-sakin',6,112,2.5,.10,'96k'),('muz-gerilim',10,52,2.5,.11,'96k'),('ortam',.5,26,2.5,.05,'64k')):x=dongu(oku(ad+'.ham',2),t0,L,c);x*=r/np.sqrt((x**2).mean());x=np.tanh(x*1.05);yaz(ad if ad!='ortam' else 'ef-ortam',x,br,44100);print(ad,len(x)/SR)
-x=oku('muz-kazan.ham',2);e=np.abs(x).max(1);b=np.where(e>.05)[0][0];x=x[b:b+24*SR];x[-3*SR:]*=np.linspace(1,0,3*SR)[:,None];x*=.14/np.sqrt((x**2).mean());yaz('muz-kazan',np.tanh(x),'112k',44100)
+x=oku('muz-kazan.ham',2);x=x[:np.where(np.abs(x).max(1)>.002)[0][-1]+SR//4];yaz('muz-kazan',np.tanh(x*1.152),'112k',44100)   # kesilmez: kayıt 180 sn, kendi doğal sonuna kadar çalar
