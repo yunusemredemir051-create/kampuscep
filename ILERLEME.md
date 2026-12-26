@@ -40,8 +40,8 @@ Durumlar: `[ ]` bekliyor · `[~]` devam ediyor (PR açık) · `[x]` tamamlandı 
 ## 7. Sayfa sayfa arayüz (her biri mobil öncelikli, Ek 7 3. aşama kurallarıyla; Ek 10 reklam bileşenleri kullanılır; özel gün önizlemeleri kontrol edilir)
 - [ ] 13. **[ChatGPT → Codex]** Adım 2: ana sayfa
 - [ ] 14. **[ChatGPT → Codex]** Adım 3: yurtlar ve yemek menüsü
-- [~] 15. **[ChatGPT → Codex]** Adım 4: notlar ve ders listesi (Claude, dal `arayuz/notlar-bolumu`, PR_BAG)
-- [~] 16. **[ChatGPT → Codex]** Adım 5: ders sayfası (Claude, dal `arayuz/notlar-bolumu`, PR_BAG)
+- [~] 15. **[ChatGPT → Codex]** Adım 4: notlar ve ders listesi (Claude, dal `arayuz/notlar-bolumu`, [PR 123](https://github.com/yunusemredemir051-create/kampuscep/pull/123))
+- [~] 16. **[ChatGPT → Codex]** Adım 5: ders sayfası (Claude, dal `arayuz/notlar-bolumu`, [PR 123](https://github.com/yunusemredemir051-create/kampuscep/pull/123))
 - [ ] 17. **[ChatGPT → Codex]** Adım 6: Sınav Koçum
 - [ ] 18. **[ChatGPT → Codex]** Adım 7: takvim
 - [ ] 19. **[ChatGPT → Codex]** Adım 8: araçlar
