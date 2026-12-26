@@ -16,9 +16,11 @@ const auth = getAuth(app); auth.languageCode = "tr";
 const db = getFirestore(app);
 let ben = null;
 
-/* Yönetici (site sahibinin Google hesabı) yorumların altında "Sil" ve "Banla" düğmelerini görür; yetkiyi Firestore kuralları (yonetici()) denetler. */
-const YONETICI_EPOSTA = "yunusemredemir051@gmail.com";
-const yoneticiMi = () => { const u = auth.currentUser; return !!(u && u.email === YONETICI_EPOSTA && u.emailVerified); };
+/* Yönetici, yorumların altında "Sil" ve "Banla" düğmelerini görür. Yetki, hesabın kendisinin değiştiremediği yetki kaydından (custom claim) okunur;
+   asıl denetimi Firestore kuralları (yonetici()) yapar, buradaki yalnızca görünüm içindir. */
+let yonetici = false;
+const yoneticiMi = () => yonetici;
+async function yetkiOku(u) { yonetici = false; if (!u || u.isAnonymous) return; try { const t = await u.getIdTokenResult(); if (auth.currentUser === u) yonetici = t.claims.admin === true; } catch (e) {} }
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MENU_RE = /^[a-z0-9-]+_\d{4}-\d{2}-\d{2}(_(kahvalti|aksam))?$/;
@@ -926,13 +928,14 @@ function listeCiz(el) {
 
   // Yorum Beğeni
   ul.querySelectorAll("[data-yorum-begen]").forEach(b => b.onclick = async () => {
-    if (!(await kimlik())) return;
+    if (!googleMu() && !(await googleGiris())) return;   // yorum beğenisi Google hesabıyla (kural da denetler)
     const yorumId = b.dataset.yorumBegen;
     const hedef = d.yorumlar.find(x => x.id === yorumId);
     if (!hedef) return;
 
     const uId = auth.currentUser.uid;
-    let liste = Array.isArray(hedef.begeniler) ? [...hedef.begeniler] : [];
+    const onceki = Array.isArray(hedef.begeniler) ? hedef.begeniler : [];
+    let liste = [...onceki];
     if (liste.includes(uId)) {
       liste = liste.filter(x => x !== uId);
     } else {
@@ -945,7 +948,7 @@ function listeCiz(el) {
       const ref = doc(db, "menuler", d.yorumId, "yorumlar", yorumId);
       await setDoc(ref, { begeniler: liste }, { merge: true });
     } catch (e) {
-      console.error("Yorum beğenilemedi:", e);
+      console.error("Yorum beğenilemedi:", e); hedef.begeniler = onceki; listeCiz(el); baglantiHata();
     }
   });
 
@@ -1022,8 +1025,8 @@ let ilkAuth = true;
 onAuthStateChanged(auth, async u => {
   const ilk = ilkAuth; ilkAuth = false;
   ben = u;
-  await takmaAdYukle();
-  try { if (u && u.email) localStorage.setItem("kc-eposta", u.email); } catch (e) {}
+  await Promise.all([takmaAdYukle(), yetkiOku(u)]);
+  try { localStorage.removeItem("kc-eposta"); } catch (e) {}   /* eskiden burada e-posta saklanıyordu, kullanılmıyordu */
   engelDenetle(u);
   window.dispatchEvent(new CustomEvent("kc-auth-degisti", { detail: { user: u, admin: false } }));
   kutular.forEach((d, el) => {

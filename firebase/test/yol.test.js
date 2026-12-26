@@ -183,13 +183,21 @@ test("ayrılma serbest; katılan iletişimi okur, dışarıdaki okuyamaz", async
 
 /* ---------------- İlan açma ve K-1 ---------------- */
 
+// İlan, sahibinin numarasıyla aynı toplu yazımda açılır
+function ac(id, yurt, tur) {
+  const db = google("ali"), b = writeBatch(db);
+  b.set(doc(db, "yolculuklar", id), ilan("ali", yurt, tur, { olusturma: serverTimestamp() }));
+  b.set(doc(db, "yolculuklar", id, "iletisim", "ali"), { ad: "Ali", tel: "905551112244" });
+  return b.commit();
+}
+
 test("ilan açma: kilitteki türle olur, diğer türle olmaz", async () => {
-  await assertSucceeds(setDoc(doc(google("ali"), "yolculuklar", LE), ilan("ali", "firat", "erkek", { olusturma: serverTimestamp() })));
-  await assertFails(setDoc(doc(google("ali"), "yolculuklar", "AAAAAAAAAAAAAAAAAAE2"), ilan("ali", "harput", "kiz", { olusturma: serverTimestamp() })));
+  await assertSucceeds(ac(LE, "firat", "erkek"));
+  await assertFails(ac("AAAAAAAAAAAAAAAAAAE2", "harput", "kiz"));
 });
 
 test("K-1: ilan kimliği otomatik biçimde olmalı", async () => {
-  await assertFails(setDoc(doc(google("ali"), "yolculuklar", "kotu-kimlik"), ilan("ali", "firat", "erkek", { olusturma: serverTimestamp() })));
+  await assertFails(ac("kotu-kimlik", "firat", "erkek"));
 });
 
 test("K-1: ilan sahibi ücreti ve zamanı yalnızca geçerli değerlerle güncelleyebilir", async () => {

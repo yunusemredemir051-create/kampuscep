@@ -782,6 +782,8 @@ teşekkürler|thank you|spas|شكرًا
 Oy kaydedilemedi|Couldn't save your vote|Deng nehat tomarkirin|تعذّر حفظ صوتك
 indirme|downloads|daxistin|تنزيل
 Bu tarayıcı Google girişine izin vermiyor. Sayfayı Chrome veya Safari'de açıp tekrar dene.|This browser doesn't allow Google sign-in. Open the page in Chrome or Safari and try again.|Ev gerok destûrê nade têketina Google. Rûpelê di Chrome an Safari de veke û dîsa biceribîne.|هذا المتصفح لا يسمح بتسجيل الدخول عبر Google. افتح الصفحة في Chrome أو Safari وحاول مجددًا.
+Puan vermek için Google ile giriş yap|Sign in with Google to rate|Ji bo dayîna xalan bi Google têkeve|سجّل الدخول عبر Google لتقييم الملف
+Giriş için sayfayı Chrome ya da Safari'de aç|Open this page in Chrome or Safari to sign in|Ji bo têketinê rûpelê di Chrome an Safari de veke|افتح الصفحة في Chrome أو Safari لتسجيل الدخول
 Google ile giriş yapılamadı, tekrar dener misin?|Google sign-in failed. Please try again.|Têketina bi Google pêk nehat, dîsa biceribîne.|تعذّر الدخول عبر Google، حاول مرة أخرى.
 Ad en az 2 karakter olmalı.|The name must have at least 2 characters.|Divê nav herî kêm 2 tîp be.|يجب ألا يقل الاسم عن حرفين.
 Ad en fazla 24 karakter olabilir.|The name can have at most 24 characters.|Nav dikare herî zêde 24 tîp be.|يجب ألا يزيد الاسم على 24 حرفًا.

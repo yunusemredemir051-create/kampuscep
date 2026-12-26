@@ -1,5 +1,4 @@
 # Oyunlar rekor tablosu sunucusu. Yayınlama: Cloudflare → Workers & Pages → depoya bağlı (Root directory: workers/kc-oyun).
-# Yönetici e-postası buraya yazılmaz: panelde "YONETICI" adlı gizli değişken (Secret) olarak eklenir.
 name = "kc-oyun"
 main = "index.js"
 compatibility_date = "2026-12-01"

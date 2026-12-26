@@ -15,7 +15,36 @@ Cloudflare Worker kopyası, GitHub ayarları, dallar, git geçmişi ve canlı si
 - **Firebase konsolu:** Hangi giriş yöntemlerinin açık olduğu, App Check'in hangi hizmetlerde zorunlu olduğu ve
   konsoldaki kuralların depodakiyle aynı olup olmadığı görülemedi (site sahibi kontrol edecek, bkz. sondaki liste).
 
-## Özet
+## Son durum (26 Aralık 2026)
+
+Her madde kodda yeniden kontrol edildi. Kural maddeleri Firestore emülatöründe denendi: `firebase/test`, 51 test. Yeni testlerin
+11'i eski kurallarda kalıyor, yeni kurallarda geçiyor. Kurallar site sahibi konsoldan yayınlayınca geçerli olur.
+
+| No | Durum | Ne yapıldı |
+|---|---|---|
+| K-1 | Kapalı | PR #9; testleri var |
+| Y-1 | Kapalı | PR #10; testleri var |
+| O-1 | Kapandı (yetki kaydı ve kural yayını bekliyor) | Yönetici artık hesaptaki yetki kaydıyla (custom claim) tanınır; e-posta koddan çıktı. Adımlar: `firebase/yonetici/OKU.md`. `googleli()` yalnızca Google hesabını kabul eder |
+| O-2 | Kapandı (kural yayını bekliyor) | Yorum beğenisi ve çıkmış soru puanı Google hesabı ister. Menü puanı, site sahibinin kararıyla girişsiz kaldı |
+| O-3 | Kapandı (kural yayını bekliyor) | Sunucu saati, 1 saniye sınırı, ban ve kayıt kimliği denetimi |
+| O-4 | Kapandı (kural yayını bekliyor) | Ban bütün yazmalarda denetlenir; yasaklı numarayla ilan açılamaz. Yeni Google hesabı açan biri yine gelebilir |
+| O-5 | **Açık** | Kod `workers/kc-skor.js`; düzeltmesi Cloudflare hesabında kayıt alanı ve zamanlayıcı kurmayı gerektiriyor |
+| O-6 | **Açık** | `main` hâlâ korumasız; adımlar site sahibine verildi |
+| D-1 | Kabul edildi | Kelime filtresi eklenmeyecek (site sahibinin kararı); şikâyet ve silme düzeni var |
+| D-2 | Kapandı (kural yayını bekliyor) | Yeni takma ad alırken eskisi bırakılmak zorunda |
+| D-3 | Kapalı | Kuralda vardı; testi eklendi |
+| D-4 | Kabul edildi | Kullanıcı kimlikleri görünür; kişisel bilgi içermez |
+| D-5 | Kapandı | `skor.js` dışarıdan gelen bütün alanları kaçışlar |
+| D-6 | Kapandı (Firebase'de bir silme bekliyor) | Anahtar depodan çıktı. Play imzasıyla ilgisi yok; Firebase'de kayıtlıydı. Git geçmişinde duruyor |
+| D-7 | Kapandı | E-posta güncel dosyalarda yok; geçmişteki commit'lerde duruyor |
+| D-8 | **Açık** | GitHub Pages özel güvenlik başlığı ayarlatmıyor |
+| D-9 | **Açık** | Dal listesi site sahibine verilecek; izinsiz silinmez |
+| E-2 | Kapandı (bir GitHub ayarı kontrol edilmeli) | Bilgisayardaki çalıştırıcı yalnızca `main`'de, zamanlayıcı ya da elle başlatmayla çalışır; yazma anahtarı diskte bırakılmaz |
+
+Ayrıca denendi: kullanıcı metninde kod çalışmıyor (`testler/kod-test.mjs`: yorum, takma ad, ilan, not, oyun adı, oyun mesajı,
+maç skoru, adres çubuğu) ve oyun sunucusu kötüye kullanıma dayanıyor (`workers/kc-oyun/test-kotu.mjs`).
+
+## Özet (22 Kasım 2026'daki ilk hâl)
 
 | No | Önem | Konu | Kısa öneri |
 |---|---|---|---|

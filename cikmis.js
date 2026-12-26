@@ -1,10 +1,11 @@
 /* KampüsCepte — Çıkmış sorular: indirme sayacı ve 5 yıldızlı puanlama (Firestore: cikmisSorular).
-   Her indirme ayrı sayılır (aynı kişi 5 kez indirirse 5); sunucu kişi başına 10 saniyede en fazla 1 sayıma izin verir. Puanda her kişinin tek oyu vardır, değiştirebilir. */
+   Her indirme ayrı sayılır (aynı kişi 5 kez indirirse 5); sunucu kişi başına 10 saniyede en fazla 1 sayıma izin verir. Puan Google hesabıyla verilir; her kişinin tek oyu vardır, değiştirebilir. */
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDocs, collection, onSnapshot, increment, serverTimestamp, writeBatch }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { giris as googleGiris, girisli as googleMu } from "./oyunlar/hesap.js?v=6";
 
 const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_AYAR);
 /* App Check: istekler yalnızca sitenin kendisinden (reCAPTCHA doğrulamalı gerçek tarayıcıdan) kabul edilir. */
@@ -47,7 +48,11 @@ window.Cikmis = {
       });
       kart.querySelectorAll(".ck-yildiz button").forEach((b, i) => b.addEventListener("click", async () => {
         try {
-          const uid = await giris();
+          if (!googleMu()) {
+            const g = await googleGiris(), oy = kart.querySelector(".ck-oy");
+            if (g !== true) { oy.textContent = g === "tarayici" ? "Giriş için sayfayı Chrome ya da Safari'de aç" : g === "hata" ? "Google ile giriş yapılamadı, tekrar dener misin?" : "Puan vermek için Google ile giriş yap"; return; }
+          }
+          const uid = auth.currentUser.uid;
           yildizCiz(kart, { ...(await puanOku(id)), benim: i + 1 });
           await setDoc(doc(db, "cikmisSorular", id, "puanlar", uid), { puan: i + 1, zaman: serverTimestamp() });
           yildizCiz(kart, await puanOku(id));

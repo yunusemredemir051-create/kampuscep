@@ -44,9 +44,9 @@ test("sayı elle büyütülemez, okuyan kaydı olmadan artırılamaz", async () 
   await yaz(db => setDoc(doc(db, "haberOkunma", "ornek-haber"), { okunma: 5 }));
   await assertFails(setDoc(doc(anonim("a"), "haberOkunma", "ornek-haber"), { okunma: 500 }));
   await assertFails(setDoc(doc(anonim("a"), "haberOkunma", "ornek-haber"), { okunma: increment(1) }, { merge: true }));
-  const b = writeBatch(anonim("a"));
-  b.set(doc(anonim("a"), "haberOkunma", "ornek-haber"), { okunma: increment(10) }, { merge: true });
-  b.set(doc(anonim("a"), "haberOkunma", "ornek-haber", "okuyanlar", "a"), { son: serverTimestamp() });
+  const db = anonim("a"), b = writeBatch(db);
+  b.set(doc(db, "haberOkunma", "ornek-haber"), { okunma: increment(10) }, { merge: true });
+  b.set(doc(db, "haberOkunma", "ornek-haber", "okuyanlar", "a"), { son: serverTimestamp() });
   await assertFails(b.commit());
 });
 test("başkasının adına sayılamaz", async () => {

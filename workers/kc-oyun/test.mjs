@@ -1,6 +1,6 @@
 // kc-oyun sunucu testleri. Canlıya bağlanmaz: yerelde "wrangler dev" ile çalışan sunucuyu, burada üretilen sahte kimliklerle dener.
 //   1) node test.mjs anahtar        → sahte Google anahtarlarını 8788'de sunar (açık kalır)
-//   2) npx wrangler dev --port 8787 --var JWK_ADRES:http://127.0.0.1:8788/ --var EK_IZIN:http://localhost:8900 --var YONETICI:yonetici@ornek.test
+//   2) npx wrangler dev --port 8787 --var JWK_ADRES:http://127.0.0.1:8788/ --var EK_IZIN:http://localhost:8900
 //   3) node test.mjs
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -42,6 +42,6 @@ else {
   await t("adsız hesap önce ad seçer, bileti yanmaz", async () => { const j = await jeton("d" + ek), b = await bilet("yilan"), y = yilan(b.tohum, "hizli", 1), g = { oyun: "yilan", sev: "hizli", bilet: b.id, kayit: y.k }; await bekle(y.ms); assert.equal((await iste("/bitir", g, j)).v.hata, "adYok"); await iste("/ad", { ad: "Deniz " + ek }, j); assert.equal((await iste("/bitir", g, j)).v.puan, y.puan); });
   await t("kişi tabloda bir kez, en iyi skoruyla", async () => { const l = (await iste("/tablo?oyun=yilan")).v.ilk.map(x => x.ad); assert.equal(new Set(l).size, l.length); });
   await t("silinen oyuncu tablodan çıkar", async () => { await iste("/sil", {}, B); assert.ok(!(await iste("/tablo?oyun=yilan")).v.ilk.some(x => x.ad === "Baran " + ek)); });
-  await t("yalnızca yönetici oyuncu çıkarabilir", async () => { assert.equal((await iste("/cikar", { ad: "Deniz " + ek }, A)).d, 403); assert.equal((await iste("/cikar", { ad: "Deniz " + ek }, await jeton("yonetici"))).d, 200); assert.equal((await iste("/bitir", { oyun: "yilan" }, await jeton("d" + ek))).v.hata, "yasak"); });
+  await t("yalnızca yönetici oyuncu çıkarabilir", async () => { assert.equal((await iste("/cikar", { ad: "Deniz " + ek }, A)).d, 403); assert.equal((await iste("/cikar", { ad: "Deniz " + ek }, await jeton("yonetici", { email: "yonetici@ornek.test", email_verified: true }))).d, 403); assert.equal((await iste("/cikar", { ad: "Deniz " + ek }, await jeton("yonetici", { admin: true }))).d, 200); assert.equal((await iste("/bitir", { oyun: "yilan" }, await jeton("d" + ek))).v.hata, "yasak"); });
   await t("aynı bağlantıdan istek yağmuru kesilir", async () => { let n = 0; for (let i = 0; i < 250; i++) { const r = await fetch(S + "/tablo?oyun=yilan", { headers: { "CF-Connecting-IP": "9.9.9.9" } }); if (r.status === 429) n++; } assert.ok(n >= 5); });
 }

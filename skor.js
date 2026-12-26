@@ -10,7 +10,8 @@
   var CANLI = { "1H": 1, "HT": 1, "2H": 1, "ET": 1, "BT": 1, "P": 1, "LIVE": 1, "INT": 1 }, BITTI = { FT: 1, AET: 1, PEN: 1 };
   function oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function yaz(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function ad(t) { return t.id === TR_MILLI ? "Türkiye" : t.ad; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function ad(t) { return t.id === TR_MILLI ? "Türkiye" : esc(t.ad); }
   var TURK = { 645: 1, 611: 1, 549: 1, 998: 1, 777: 1 };
 
   var st = document.createElement("style");
@@ -28,7 +29,7 @@
     "@keyframes kcdus{to{transform:translateY(420px) rotate(540deg)}}";
   document.head.appendChild(st);
 
-  function logo(t) { return '<img src="https://media.api-sports.io/football/teams/' + t.id + '.png" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'; }
+  function logo(t) { return '<img src="https://media.api-sports.io/football/teams/' + (parseInt(t.id, 10) || 0) + '.png" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'; }
   function bantYap(maclar) {
     var kutu = document.getElementById("kc-skor");
     if (!kutu) {
@@ -40,9 +41,9 @@
     kutu.innerHTML = maclar.map(function (m) {
       var canli = CANLI[m.durum], bitti = BITTI[m.durum], basladi = canli || bitti;
       var saat = new Date(m.zaman).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" });
-      var g1 = basladi ? (m.ev.gol == null ? 0 : m.ev.gol) : "", g2 = basladi ? (m.dep.gol == null ? 0 : m.dep.gol) : "";
-      var lig = m.lig.replace("UEFA ", "").replace("Şampiyonlar Ligi", "Şampiyonlar L.");
-      var alt = canli ? (m.durum === "HT" ? "Devre arası" : (m.dk || "") + "'") + " · " + lig : bitti ? "MS · " + lig : saat + " · " + lig;
+      var g1 = basladi ? (+m.ev.gol || 0) : "", g2 = basladi ? (+m.dep.gol || 0) : "";
+      var lig = esc(String(m.lig || "").replace("UEFA ", "").replace("Şampiyonlar Ligi", "Şampiyonlar L."));
+      var alt = canli ? (m.durum === "HT" ? "Devre arası" : (+m.dk || "") + "'") + " · " + lig : bitti ? "MS · " + lig : saat + " · " + lig;
       return '<div class="kc-mac' + (canli ? " canli" : "") + '"><div class="r">' + logo(m.ev) + "<b>" + ad(m.ev) + "</b><em>" + g1 + '</em></div><div class="r">' + logo(m.dep) + "<b>" + ad(m.dep) + "</b><em>" + g2 + '</em></div><div class="a">' + alt + "</div></div>";
     }).join("");
   }

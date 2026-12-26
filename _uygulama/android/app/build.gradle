@@ -18,18 +18,21 @@ android {
         }
     }
     signingConfigs {
-        // Herkese açık deneme anahtarı: yalnızca telefona doğrudan kurulan test APK'sı için.
+        // Deneme anahtarı depoda tutulmaz: GitHub gizli değişkeninden gelir (bkz. .github/workflows/android.yml).
+        // Verilmediyse Android'in kendi geçici deneme anahtarı kullanılır.
         // Play'e gönderilen AAB ayrıca, gizli yükleme anahtarıyla imzalanır.
-        test {
-            storeFile file('../../test-anahtari.jks')
-            storePassword 'kampuscepte-test'
-            keyAlias 'test'
-            keyPassword 'kampuscepte-test'
+        if (System.getenv("TEST_ANAHTAR_DOSYASI")) {
+            test {
+                storeFile file(System.getenv("TEST_ANAHTAR_DOSYASI"))
+                storePassword System.getenv("TEST_SIFRE")
+                keyAlias 'test'
+                keyPassword System.getenv("TEST_SIFRE")
+            }
         }
     }
     buildTypes {
         debug {
-            signingConfig signingConfigs.test
+            if (System.getenv("TEST_ANAHTAR_DOSYASI")) signingConfig signingConfigs.test
         }
         release {
             minifyEnabled false
