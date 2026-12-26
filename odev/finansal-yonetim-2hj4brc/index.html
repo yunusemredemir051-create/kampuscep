@@ -10,7 +10,7 @@
 <meta name="description" content="Finansal Yönetim dersi ödevi: KAP'tan şirket seçimi, yatay, dikey ve trend analizi.">
 <meta property="og:title" content="Finansal Yönetim Ödevi">
 <meta property="og:description" content="Ödevi adım adım tamamlamanız için hazırlanan rehber.">
-<meta property="og:image" content="https://kampuscepte.com.tr/odev/finansal-yonetim-2hj4brc/paylasim.jpg?v=32138">
+<meta property="og:image" content="https://kampuscepte.com.tr/odev/finansal-yonetim-2hj4brc/paylasim.jpg?v=32139">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="article">
@@ -337,7 +337,7 @@ Yorum: Sonuçlardaki en önemli gelişmeleri sade Türkçe ile 5-8 maddede yorum
   function fbYukle(){
     if(fbSoz)return fbSoz;
     var v="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
-    fbSoz=Promise.all([import("../../kc-oturum.js?v=12138"),import(v+"auth.js"),import(v+"firestore.js")]).then(function(r){
+    fbSoz=Promise.all([import("../../kc-oturum.js?v=12139"),import(v+"auth.js"),import(v+"firestore.js")]).then(function(r){
       var uyg=r[0].app,auth=r[0].auth;
       return auth.authStateReady().then(function(){return auth.currentUser?null:r[1].signInAnonymously(auth)}).then(function(){return {fs:r[2],db:r[2].getFirestore(uyg),auth:auth}});
     });
@@ -369,6 +369,6 @@ Yorum: Sonuçlardaki en önemli gelişmeleri sade Türkçe ile 5-8 maddede yorum
   if(bas){git(bas,true)}
 })();
 </script>
-<script defer src="/yunusemredemir051-create/kampuscep/onizleme-116/geri.js?v=22138"></script>
+<script defer src="/yunusemredemir051-create/kampuscep/onizleme-116/geri.js?v=22139"></script>
 </body>
 </html>
