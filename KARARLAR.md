@@ -1,3 +1,4 @@
+# Kararlar günlüğü
 # İlerleme takibi
 
 Bu dosya, ARAYUZ-PLANI.md'deki işlerin sırasını ve durumunu tutar. Codex'e verilen **"Sıradaki adımı yap"** komutu
@@ -115,6 +116,7 @@ Verilen kararlar buraya tarihiyle yazılır (örn. "2026-11-20 · Ek 2: Türkiye
 - 2026-12-26 · Notlar: Site sahibi bütün derslerin aynı düzende eklenmesini istedi. İlk grup sekiz mühendislik dersi (dal `icerik/dersler-2`): Matematik I–II, Lineer Cebir, Diferansiyel Denklemler, Fizik I–II, Genel Kimya, Termodinamik. Diğer derslerin kaynakları indirme sınırı dolduğu için henüz inmedi. Site sahibinin önizleme onayı bekleniyor.
 - 2026-12-26 · Notlar: İkinci grup üç mühendislik dersi (dal `icerik/dersler-3`): Algoritma ve Programlama, Ayrık Matematik, Olasılık ve İstatistik. Ders sayfasındaki ünite sayısı artık sınav özetini saymaz. Site sahibinin önizleme onayı bekleniyor.
 - 2026-12-26 · Yalancılar Kahvesi görüntüsü (dal `claude/final-oyun`): Site sahibi sadeleştirilmiş görüntüyü beğenmedi, eski gerçekçi görüntü Yüksek ve Orta düzeye geri geldi; hafif çizim yalnızca Düşük'te kaldı. Düzey yüklenirken gerçek sahne ölçülerek seçiliyor. Modeller görünüm değişmeden seyreltildi (2,0 milyon üçgenden 0,8–0,95 milyona).
+- 2026-12-26 · Site sahibi işleri bundan sonra Claude Code'un yapacağını söyledi; kurallar tek dosyada (`AGENTS.md`) toplandı.
 - 2026-12-26 · Notlar: Site sahibi bütün derslerin aynı düzende eklenmesini istedi. İlk grup sekiz mühendislik dersi (dal `icerik/dersler-2`): Matematik I–II, Lineer Cebir, Diferansiyel Denklemler, Fizik I–II, Genel Kimya, Termodinamik. Diğer derslerin kaynakları indirme sınırı dolduğu için henüz inmedi. Yayında.
 - 2026-12-26 · Notlar: İkinci grup üç mühendislik dersi (dal `icerik/dersler-3`): Algoritma ve Programlama, Ayrık Matematik, Olasılık ve İstatistik. Ders sayfasındaki ünite sayısı artık sınav özetini saymaz. Yayında.
 - 2026-12-26 · Notlar: Sağlık Bilimleri Fakültesi başlığı ve ilk iki dersi (dal `icerik/saglik-dersleri`): Fizyoloji, Tıbbi Biyoloji ve Genetik. Yayında.

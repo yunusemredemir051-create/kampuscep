@@ -1,6 +1,7 @@
 # AGENTS.md — KampüsCepte için çalışma kuralları
 
-Bu dosya, bu depoda çalışan her yapay zekâ ajanı (Codex, Claude, Cursor vb.) ve geliştirici içindir.
+Deponun **tek rehberi** budur. İşleri Claude Code yapar; başka bir araç ya da geliştirici çalışırsa o da buna uyar.
+(26 Aralık 2026'da `CHATGPT.md`, `GEMINI.md` ve `ILERLEME.md` buraya toplandı; eski hâlleri `yedek/final-oncesi` dalında.)
 İşe başlamadan önce tamamını oku. Kurallar ile görev çelişirse dur ve site sahibine sor.
 
 ## 1. Site nedir
@@ -70,13 +71,14 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `oyunlar/yalancilar-kahvesi/`, `workers/kc-oyun/masa.js` | Hayvanlarla oynanan 3 boyutlu blöf oyunu, **yalnızca yatay**. `kural.js` hem sayfada (bota karşı) hem sunucuda (çevrim içi masa) çalışır; kartları, patlayan kabloyu, altını ve 5 saniyelik mesaj kuralını sunucu belirler; mesajlar her yerde `textContent` ile basılır, altın satılmaz ve paraya çevrilmez; başkasının eli ve patlayan kablo hiçbir zaman gönderilmez. `sahne.js` çizim, bakış, jestler ve bomba sahnesi, `karakter.js` hareket, yüz, kürk ve lekeler, `etki.js` patlama ile mekândaki hareketler, `esya.js` domates/yumurta/gül, `ses3.js` ses, `oyun.js` arayüz, bağlantı ve yatay ekran. Kart görselleri `m/kart-*.webp` site sahibinindir, izinsiz değiştirilmez. Sözler `tasarim/3b/oyun/replikler.txt` (çevirisi `replik-ceviri.txt`), değişince `python3 tasarim/3b/oyun/sozler.py`. Konuşma dosyaları `ses/<karakter>-<durum>-<sıra>.mp3`, listesi `ses/liste.json`; oyun sırasında ses üretilmez, yeni ses üretmek kredi harcar, önce site sahibine sorulur `konus.js` kimin ne zaman ne diyeceği (her sözün şartı `replikler.txt`'in 4. sütununda; karşılıklı konuşmalar `tasarim/3b/oyun/diyalog.txt`'te laf ve cevabı birlikte yazılır, cevap hiçbir zaman rastgele seçilmez), `profil.js` günlük ödül, fotoğraf ve avatar ekranları, `kedi.js` kedi. Günlük ödülün gününü ve bütün altın hesabını sunucu yapar; profil fotoğrafı yalnızca 256×256 JPEG olarak kabul edilir ve ek bilgileri sunucuda da silinir. Konuşma testi: `node testler/yalancilar-soz-test.mjs 1000`; ödül ve fotoğraf testi: `node workers/kc-oyun/test-gunluk.mjs`. Sahne `mekan.js` (salon, kar), `masa.js` (çuha, hasar, çay), `arka.js` (müşteriler, garson), `etki.js` (patlama) parçalarından oluşur; yeni efekt eklenince `Sahne.isin()` ile maçtan önce derlendiği denetlenir. Girişsiz oyuncu tarayıcıdaki gizli anahtarla tanınır (`profil` tablosu, anahtarın yalnızca özeti tutulur). Motor testi: `node testler/yalancilar-test.mjs 1000`. Bekleme odası (bot ekleme, hazır, sahiplik geçişi, kopma, aynı anda çok oda): `node workers/kc-oyun/test-oda.mjs 22`. Oyunda çıkan hatalar kişisel bilgi olmadan sunucuda birikir (`hata` tablosu), yalnızca yönetici "En iyi 10" tablosunun altından görür. Salondaki müşterilerin konuşmaları `ses/salon-*.mp3` (`tasarim/3b/oyun/salon-ses.py`), grafik düzeyi Otomatik/Düşük/Orta/Yüksek (`Sahne.duzey`). **Yüksek ve Orta aynı gerçekçi sahnedir** (`mekan-tam.js`: gerçek salon, gölge, katmanlı kürk); Orta'da çözünürlük, gölge sıklığı, kaplama boyu ve kürk katmanı azdır. Düşük yalnızca kasan telefonlar içindir: kafe önceden çizilmiş görüntü (`mekan.js`, `m/kafe/`), hafif karakterler `m/h/` (`hafif.js`). Site sahibi gerçekçi görüntüyü istiyor; Yüksek/Orta'nın görünümü izinsiz sadeleştirilmez. Otomatikte düzey yükleme ekranının ardında gerçek sahne ölçülerek seçilir (`olc`), maç içinde yalnızca çözünürlük, gölge ve kürk kademeleri değişir (`KADEME`), Düşük'e geçiş maç bitince yapılır. Modellerin seyreltilmesi `tasarim/3b/oyun/hafif/sade.mjs` ve `mek.mjs`; özgün modeller `aef55796` commit'indedir. Hedef: iyi telefonda 60, zayıfta en az 30 kare; ölçmek için adrese `?olcum=1` eklenir (`olcum.js`). `mik.js` masadaki oyuncuların sesli konuşması: yalnızca biri mikrofonunu açınca iner, ses telefondan telefona gider, ağ izin vermezse Cloudflare aracısından (TURN; gizli değişkenler `TURN_ID` ve `TURN_ANAHTAR`, yoksa kapalı; ay ve kişi sınırı `index.js` içinde `AKTAR_AY`, `AKTAR_GUN`) geçer, sunucu yalnızca tanıştırır, kaydedilmez; testi `node workers/kc-oyun/test-mik.mjs`. |
 | `oyunlar/kampus-kosusu/` (yayında değil) | 25 Aralık 2026: site sahibi bu oyunu yayına almadı, klasör siteden çıkarıldı. Son hâli d299f79c commit'inde; geri almak için `git checkout d299f79c -- oyunlar/kampus-kosusu` ve Oyunlar sayfasına kartı eklenir. 3 boyutlu koşu. Kurallar `oyunlar/kurallar.js` (`kosu`), saniyede 60 sabit adım; sunucu hareketleri baştan oynatır. Yol değişirse `node testler/kosu-test.mjs 80` ile geçilebilirliği denenir |
 | `oyunlar/uc/three.js`, `tasarim/3b/oyun/` | İki oyunun ortak 3D kitaplığı ve model kaynakları (CC0 beden ağı + özgün betikler). 3D dosyalar yalnızca oyun açılınca iner; `sw.js`'deki `OYUN` listesine **eklenmez** |
-| `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Haber ekleme tarifi `GEMINI.md`'de |
+| `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Yeni haber, var olan bir haber sayfası örnek alınarak eklenir; sitemap'e de yazılır |
 | `askeri-yemek-*/` | Askerî öğrencilere özel bağlantılı yemek listesi (sitemap'te yok) |
 | `hesap-silme/`, `iletisim.html`, `kullanim-kosullari.html` | Hesap ve veri silme (Google Play şartı), iletişim, kullanım koşulları |
 | `ACIL-DURUM.md`, `oyunlar/acik.js` | Bir hizmet durunca ya da sınır dolunca yapılacaklar ve ziyaretçi hesabı · oyunları tek satırla kapatma ayarı (`?v=` eklenmez). Dayanıklılık testi: `node testler/dayaniklilik.test.mjs` (1–5 ile tek bölüm) |
 | `GERI-DONUS.md` | Geri dönüş noktaları (`yedek/` dalları) ve değişiklikleri geri alma yolları |
-| `CHATGPT.md`, `tasarim/` | ChatGPT'nin proje talimatı; ChatGPT'den gelen brief ve görsellerin teslim klasörü (AGENTS.md 11. bölüm) |
-| `GEMINI.md`, `GUVENLIK-RAPORU.md`, `ILERLEME.md` | Gemini kuralları (kısa içerik işleri), güvenlik denetimi raporu, iş sırası ve durum |
+| `tasarim/` | Üretim kaynakları: 3B modeller, logo, sözler, onaylı tasarım görselleri. Site bunları yüklemez, silinmez |
+| `GUVENLIK-RAPORU.md`, `ACIL-DURUM.md`, `KARARLAR.md`, `ARAYUZ-PLANI.md` | Güvenlik denetimi ve maddelerin durumu · bir hizmet durursa yapılacaklar · verilmiş kararların günlüğü · eski arayüz planı (Ek'lerin tanımı) |
+| `testler/`, `.github/workflows/denetim.yml` | Otomatik testler. Her PR'da GitHub'ın sunucusunda çalışır (bkz. 10. bölüm) |
 | `sw.js` | Service worker (önbellek). `SURUM` sabiti var |
 | `firebase/firestore.rules` | Firestore güvenlik kuralları (16 Kasım 2026'da Firebase konsolundaki yayındaki sürümden kopyalandı). Depodaki dosya Firebase'e **otomatik yüklenmez**; değişiklikler site sahibi tarafından konsoldan yayınlanır. Kuralı değiştiren PR, konsola yapıştırılacak tam metni ve neyin değiştiğini açıkça yazar |
 | `gorseller/`, `ikonlar/`, `favicon.svg` | Logo ve uygulama ikonu (dokunulmaz), yemek fotoğrafları (`gorseller/yemek/`, dokunulmaz), avatarlar, illüstrasyonlar, özel gün görselleri |
@@ -100,7 +102,7 @@ Arayüz işinde aşağıdakiler **değiştirilmez**. Gerekirse PR'da gerekçesiy
   Bunların dışındaki görseller — arayüz ikonları, avatarlar, illüstrasyonlar, afişler, özel gün görselleri, arka planlar —
   tasarımın gerektirdiği ölçüde yenilenebilir ya da değiştirilebilir. Kurallar: yeni ikonlar tek tutarlı bir set olarak elle
   yazılmış SVG olur (aynı çizgi kalınlığı, ızgara, `currentColor`; ikon kütüphanesi ve emoji yok); yeni illüstrasyonlar
-  ChatGPT'den gelir (AGENTS.md 11. bölüm) ya da CSS/SVG ile yapılır; değiştirilen görselin eskisi silinmez, PR birleşene kadar
+  site sahibinin onayıyla `tasarim/gorseller/`'den gelir ya da CSS/SVG ile yapılır; değiştirilen görselin eskisi silinmez, PR birleşene kadar
   geri dönülebilir kalır; her görsel değişikliği PR'da önce/sonra gösterilir.
 - **Yemek fotoğrafları:** `gorseller/yemek/` içindeki dosyalar ve `yemekfoto.js`'deki yemek adı → fotoğraf eşleşmeleri.
   Fotoğraf silinmez, yeniden adlandırılmaz, sıkıştırılmaz, kırpılmaz, üzerine filtre uygulanmaz. Görünüm değişebilir
@@ -174,66 +176,151 @@ Sayfa sayfa yenileme planı ve her adımın görev tanımı: `ARAYUZ-PLANI.md`.
 
 ## 9. Çalışma ortamı
 
-Bu depoda tercih edilen ortam, **geliştiricinin bilgisayarında VS Code + Codex eklentisi** (yerel çalışma).
-Bulut ortamı yalnızca tarayıcı ve ağ gerektirmeyen işler için (kod temizliği, belge) kullanılabilir.
+- İşler Claude Code ile, bulut oturumunda ya da site sahibinin bilgisayarında yapılır. Tarayıcı denemeleri Playwright ile, telefon (390 × 844) ve
+  masaüstü (1440 px) boyutunda yapılır. Yerelde site: depo kökünde `python3 -m http.server 8000`.
+- Üniversite Evi menüsü yalnızca Türkiye'den açılır; onu site sahibinin bilgisayarındaki runner okur (`unievi.yml`). Başka hiçbir iş o runner'da çalışmaz.
+- Firestore kuralları yalnızca Emulator'da denenir (`firebase/test`, Java 21, `demo-kampuscepte`). Canlı Firebase'e deneme verisi yazılmaz.
+- **Yayına alma:** `main`'e birleştirmeyi site sahibi onaylar. Birleşince site ve `kc-oyun` sunucusu kendiliğinden yayına girer; `_uygulama/` değiştiyse
+  Android derlemesi de çalışır. Firebase kurallarını site sahibi konsoldan yayınlar: **önce sayfa canlıya çıkar (yaklaşık 10 dakika), sonra kurallar.**
+- Gizli anahtar, şifre, `.env`, keystore depoya eklenmez. `git add -A` öncesi `git status` bakılır.
+- Yeni dosya türü: site dosyası mı, üretim dosyası mı? Üretim ve deneme dosyaları `tasarim/` ya da `testler/` altında durur.
 
-**Yerelde yapılması zorunlu işler:**
-- Arayüz adımları (ARAYUZ-PLANI.md Adım 0–13): site yerelde açılır, gerçek tarayıcıda 390 px ve 1440 px genişlikte
-  bakılır, ekran görüntüleri buradan alınır.
-- Ek 2 (Üniversite Evi menüsü): unievi.firat.edu.tr erişimi Türkiye'deki bu bilgisayardan test edilir ve yurt dışı
-  (GitHub Actions) erişimiyle karşılaştırılır.
-- Ek 3, Ek 5, Ek 6'daki güvenlik kuralı testleri: Firebase Emulator Suite ile yerelde yapılır; canlı Firebase projesine
-  test verisi yazılmaz.
+## 10. Testler
 
-**Kurulum (bir kez):**
-1. Git, VS Code ve VS Code için Codex eklentisi.
-2. Depoyu klonla: `git clone https://github.com/yunusemredemir051-create/kampuscep.git`
-3. Siteyi aç: depo kökünde `python3 -m http.server 8000` (Windows'ta `py -m http.server 8000`) → `http://localhost:8000`
-4. Android uygulaması için (Ek 7): Android Studio, bir Android emülatörü ve USB hata ayıklaması açık bir telefon.
-5. Güvenlik testleri için: Node.js LTS, Java 21+, `npm i -g firebase-tools`; emulator yalnızca demo proje kimliğiyle
-   çalıştırılır (`firebase emulators:start --project demo-kampuscepte`), gerçek projeye bağlanmaz.
+Her PR'da `.github/workflows/denetim.yml` hepsini çalıştırır; kırmızıysa PR birleştirilmez. Test silinerek ya da atlanarak yeşil yapılmaz.
 
-**Yerel çalışmada dikkat edilecekler:**
-- Canlı ortama yayına alma (Firebase kurallarını yayınlama, Cloudflare Worker'ı güncelleme, Firebase ayarları) ajanın
-  işi değildir; PR'da tam metin ve adımlar verilir, yayına alma site sahibiyle birlikte yapılır.
-- Ajan, komut çalıştırmadan ve depo dışındaki dosyalara erişmeden önce onay ister (onaylı mod açık kalır).
-- Gizli anahtar, `.env` ya da kişisel dosya depoya eklenmez; `git add -A` öncesi `git status` kontrol edilir.
-- `localhost` adresinde giriş ve yorum denenebilir; bu denemelerde gerçek kullanıcıların verisi değiştirilmez, silinmez.
+| Komut | Neyi dener |
+|---|---|
+| `node testler/dersler.test.mjs` | Ders listeleri aynı mı, bütün PDF, test, prova, çıkmış soru ve site içi bağlantılar açılıyor mu |
+| `node testler/ceviri.test.mjs` | Dört dilde çevrilmemiş yazı, taşma, sayfa hatası (`en,ku,ar 1/4` ile parça parça) |
+| `node testler/dayaniklilik.test.mjs` | İnternet ya da bir hizmet yokken sayfalar açılıyor mu |
+| `node testler/kod-test.mjs` | Yorum, isim, ilan ve mesajda yabancı kod çalışmıyor mu |
+| `node testler/giris-test.mjs` | Tek giriş (Firebase paketi gerekir, dosyanın başında yazar) |
+| `cd firebase/test && npm test` | Firestore güvenlik kuralları |
+| `workers/kc-oyun/test*.mjs` | Oyun sunucusu: altın, tablo, masa, oda, mikrofon, kötüye kullanım |
+| `node testler/yalancilar-test.mjs 1000`, `yalancilar-soz-test.mjs 1000` | Yalancılar Kahvesi kuralları ve konuşmaları |
 
-## 10. "Sıradaki adımı yap" komutu
+## 11. Site sahibiyle çalışma
 
-(Büyük bir aşamaya — tasarım dili, Android mimarisi, yönetici paneli, asistan — başlamadan önce `yedek/<kısa-ad>` dalı aç ve
-`GERI-DONUS.md` tablosuna ekle.)
+- Site sahibi yazılımcı değil. Kısa ve sade Türkçe yazılır; teknik terim bir cümleyle açıklanır.
+- İstenmeyen değişiklik "bu arada" diye yapılmaz. Emin olunmayan şey sorulur, tahminle ilerlenmez.
+- Denenmeyen şeye "çözüldü" denmez; gerçek telefonda bakılmadıysa "telefonda denenmesi gerekiyor" yazılır.
+- Ücretli hizmet alınmaz. Yeni ses üretmek kredi harcar, önce sorulur.
+- YBS derslerini (`notlar/ybs/`, `veri.js`'deki `ybsDersleri`) site sahibi kendisi yönetir; istemeden değiştirilmez.
+- Büyük bir aşamadan önce `yedek/<kısa-ad>` dalı açılır ve `GERI-DONUS.md`'ye yazılır.
+- **"Sıradaki adımı yap"** denirse 13. bölümdeki ilk açık madde alınır: önce kısa özet ve onay, sonra tek PR. Karar gerekiyorsa durulur; karar
+  tarihiyle `KARARLAR.md`'ye yazılır. Biten madde listeden çıkarılır.
 
-Site sahibi ve Hocam her seferinde yalnızca şunu yazabilir: **"Sıradaki adımı yap."** Bu durumda:
+## 12. Tarifler
 
-1. `ILERLEME.md`'yi oku. `[~]` (devam ediyor) bir madde varsa önce onun durumunu sor: PR birleştirildi mi, düzeltme mi
-   istendi? Birleştirildiyse `[x]` yap; düzeltme istendiyse aynı PR üzerinde düzeltmeye devam et.
-2. `[~]` yoksa, ilk `[ ]` maddeyi al. Başlamadan önce kısa bir Türkçe özet ver: hangi madde, ne yapacaksın, ne kadar
-   sürebilir, işin sonunda hangi kararı ya da kontrolü isteyeceksin. Onay gelince başla.
-3. Maddeyi ARAYUZ-PLANI.md'deki tanımına ve (varsa) `istekler/` dosyasına göre yap; PR aç. PR açarken aynı PR'da
-   `ILERLEME.md`'de maddeyi `[~]` yap ve PR bağlantısını maddenin sonuna yaz.
-4. Bitirdiğinde site sahibine sade bir dille söyle: neyi kontrol etmeleri gerektiği (hangi sayfa, telefonda/bilgisayarda),
-   hangi kararı vermeleri gerektiği (seçenekler ve önerinle).
-5. Karar gerektiren maddelerde karar verilmeden sonraki maddeye geçme; maddeyi `[!]` yap. Verilen kararı
-   `ILERLEME.md`'nin "Kararlar günlüğü" bölümüne tarihiyle yaz.
-6. **Aynı anda tek madde.** Kendi kendine birden fazla maddeyi art arda yapma; PR'ı kendin birleştirme.
-7. Site sahibi sırayı değiştirmek isterse (örn. "önce Ek 9'u yapalım") `ILERLEME.md`'deki sırayı buna göre güncelle.
-8. "Neredeyiz?" diye sorulursa `ILERLEME.md`'ye göre tamamlananları, açık olanı ve sıradaki 3 maddeyi özetle.
+### Yemek fotoğrafı eklemek
 
-## 11. ChatGPT ile iş bölümü
+Yemek fotoğrafları `yemekfoto.js` ile menüdeki yemek adına bağlanır. Her fotoğrafın **iki kopyası** vardır:
 
-Site sahibi ChatGPT'yi tasarım ve içerik ortağı olarak kullanır (bağlamı: `CHATGPT.md`). `ILERLEME.md`'deki her madde
-kimin işi olduğunu gösteren bir etiket taşır:
+| Dosya | Boyut | Ne için |
+|---|---|---|
+| `gorseller/yemek/<ad>.webp` | 800 × 800 | Dokununca açılan büyük görsel |
+| `gorseller/yemek/k/<ad>.webp` | 200 × 200 | Menü listesindeki küçük görsel |
 
-- **[Codex]** — yalnızca Codex.
-- **[ChatGPT → Codex]** — maddeye başlamadan önce `tasarim/brief-<madde-no>-*.md` var mı bak. **Varsa** ona göre uygula
-  (brief ile AGENTS.md çelişirse AGENTS.md geçerlidir; çelişkiyi PR'da yaz). **Yoksa** site sahibine "Bu madde için önce
-  ChatGPT'den brief/görsel alınması planlanmış; brief olmadan mı ilerleyeyim, bekleyeyim mi?" diye sor.
-- **[Codex → ChatGPT → Codex]** — önce gereken görsel/metin listesini (ölçü, konu, üslup ve ChatGPT'ye yapıştırılacak hazır
-  istem metniyle) çıkar, maddeyi `[!]` yap ve bekle; görseller `tasarim/gorseller/` altına gelince yerleştir.
-- **İkinci göz:** Site sahibi bir PR'ı ChatGPT'ye inceletebilir. Gelen yorumları değerlendir; katılmadığın yerde gerekçeni yaz.
+**Adımlar:**
 
-Kurallar: `tasarim/` altındaki görseller site sahibinin onayıyla gelmiş sayılır
-(sıkıştırılmış kopyası siteye konur, asıl dosya `tasarim/`'de kalır). ChatGPT görseli yoksa yerine kendi illüstrasyonunu
-uydurma; CSS/SVG ile sade bir yer tutucu kullan ve eksik görseli listele.
+1. **Hangi yer, hangi yemek?** Yer ya `unievi` (Üniversite Evi) ya `yurt` (KYK yurtları). Site sahibi
+   söylemediyse sor. Bu iki yerin fotoğrafları birbirine karışmaz; Üniversite Evi fotoğrafı yurda verilmez.
+2. **Dosya adı:** `<yer>-<yemek-adı>` biçiminde, küçük harf, Türkçe karaktersiz, kelimeler arası tire.
+   Örnek: Üniversite Evi "Fırında Tavuk" → `unievi-firinda-tavuk`; yurt "Kıymalı Ispanak" → `yurt-kiymali-ispanak`.
+   Aynı ad zaten varsa (`gorseller/yemek/` içinde) **üzerine yazma**; site sahibine "bu yemeğin fotoğrafı
+   zaten var, değiştireyim mi?" diye sor.
+3. **Görseli hazırla:** Site sahibinin verdiği görseli ortadan kare kırp, 800 × 800 ve 200 × 200 olarak
+   `webp` (kalite 85) kaydet. Saydam yer varsa beyaz arka plan kullan. Renk, filtre, yazı ekleme.
+   Python ile örnek (gerekirse önce `py -m pip install pillow`):
+   ```python
+   from PIL import Image, ImageOps
+   im = Image.open(KAYNAK).convert("RGBA")
+   arka = Image.new("RGBA", im.size, "white"); arka.alpha_composite(im); im = arka.convert("RGB")
+   ImageOps.fit(im, (800, 800), Image.LANCZOS).save(f"gorseller/yemek/{AD}.webp", "WEBP", quality=85)
+   ImageOps.fit(im, (200, 200), Image.LANCZOS).save(f"gorseller/yemek/k/{AD}.webp", "WEBP", quality=85)
+   ```
+   Kaynak görseli depoya ekleme; yalnızca iki `.webp` dosyası eklenir.
+4. **Eşleşmeyi ekle:** `yemekfoto.js` içindeki `const FOTOLAR = { … }` nesnesinde ilgili yerin
+   (`"unievi"` ya da `"yurt"`) bloğuna satır ekle. Anahtar **menüde yazdığı gibi, küçük harfle** yemek adıdır:
+   ```js
+   "fırında tavuk": "unievi-firinda-tavuk",
+   ```
+   Menüde aynı yemek farklı yazılıyorsa (ör. "tarhana çorbası" / "tarhana çorba") her yazım için ayrı satır
+   ekle, hepsi aynı dosyayı göstersin. Menüdeki gerçek yazımı `veri.js`'teki menülerden kontrol et.
+   Var olan satırları silme ya da değiştirme.
+5. **Katalog:** Yemek `TUM_KATALOG` listesinde yoksa aynı biçimde bir kayıt ekle
+   (`ad`, `yer`, `yerAdi`, `rozet` alanları; mevcut kayıtları örnek al).
+6. **Önbelleği yenile:** `yemekfoto.js` değiştiği için onu yükleyen **bütün** `.html` dosyalarındaki
+   `yemekfoto.js?v=N` numarasını bir artır (hepsi aynı numara olmalı) ve `sw.js` içindeki
+   `SURUM` değerini bir artır (`kc-v307` → `kc-v308` gibi). Bunu yapmazsan kullanıcılar yeni fotoğrafı görmez.
+7. **Kontrol:** `yemekfoto.js`'de sözdizimi hatası olmadığından emin ol (`node --check yemekfoto.js`
+   varsa çalıştır). Sonra site sahibine "Ana sayfada <yer> menüsünde <yemek> fotoğrafına bak" de.
+
+Birden fazla görsel gönderilirse hepsini aynı işte yap, `?v=` ve `SURUM`'u yalnızca bir kez artır.
+
+### Final ya da vize programı eklemek
+
+`vize.js`'in başındaki açıklamaya göre yalnızca `VIZE` listesi, `BITIS` ve `YIL` değişir. Kart, `BITIS` geçince kendiliğinden gizlenir.
+
+### Ders eklemek
+
+1. `notlar/<grup>/<ders>/` klasörüne PDF'ler ve `ders.json` (var olan bir ders örnek alınır). PDF'ler kayıpsız sıkıştırılmış olmalı.
+2. `notlar.js`'deki gruba, `dersler.html`'e ve `sitemap.xml`'e aynı ders eklenir; adın çevirisi `dil-ek.js`'e yazılır.
+3. Commit'ten sonra `python notlar/dizin_uret.py` çalıştırılır (karttaki sayfa sayısı ve tarih).
+4. `node testler/dersler.test.mjs` hepsinin aynı olduğunu söyler.
+
+## 13. Durum ve açık işler (26 Aralık 2026)
+
+Finaller 4 Ocak 2027'de başlıyor. Finallere hazırlık beş PR'da: güvenlik, dayanıklılık, oyun, notlar, temizlik (bu sırayla yayınlanır).
+Güvenlikte açık kalanlar: O-5, O-6, D-8, D-9 (`GUVENLIK-RAPORU.md`).
+
+Finallerden sonraya kalan eski plan maddeleri. Bir kısmı başka işlerin içinde yapıldı; başlamadan önce güncelliği site sahibine sorulur.
+Tanımları `ARAYUZ-PLANI.md`'de, istek metinleri `istekler/`'de:
+
+- 4. Ek 6 / B: kod temizliği ve MIMARI.md
+- 5. Ek 7 / 1. aşama: mimari karşılaştırma (önce istekler/mobil-uygulama.md) — karar gerekir
+- 6. Ek 7 / 2. aşama: Android altyapısı (seçilen mimariyle; APK gerçek telefonda denenir)
+- 7. Ek 1
+- 8. Adım 0 + Ek 11 / 1. aşama: tasarım dili ve merkezi tema sistemi (mobil öncelikli)
+- 9. Adım 1: gezinme (mobil öncelikli)
+- 10. Ek 9: Sponsorluk ve Reklam Merkezi (önce istekler/sponsorluk-reklam.md) — paket, fiyat ve başvuru yöntemi kararı gerekir
+- 11. Ek 10 / 1. aşama: site içi reklam yerleşim planı (kod yok; önce istekler/reklam-alanlari-ve-temalar.md) — karar gerekir
+- 12. Ek 10 / 2. aşama: reklam bileşenleri ve veri yapısı
+- 49. Ek 12 / 1. aşama: Oyun Merkezi + 2048, Yılan, Refleks Testi (önce istekler/oyun-merkezi.md; oyun kartı görselleri ChatGPT'den, yoksa sade CSS/SVG)
+- 50. Ek 12 / 2. aşama: Hafıza Kartları, Kelime Avı, Bilgi Yarışması
+- 51. Ek 12 / 3. aşama: skor senkronizasyonu, güvenlik kuralları, mobil/Android ve performans testi
+- 13. Adım 2: ana sayfa
+- 14. Adım 3: yurtlar ve yemek menüsü
+- 17. Adım 6: Sınav Koçum
+- 18. Adım 7: takvim
+- 19. Adım 8: araçlar
+- 20. Adım 9: ayarlar
+- 21. Adım 10: Yol Arkadaşı
+- 22. Adım 11: mağaza ve sponsor sayfaları
+- 23. Adım 12: yan sayfalar
+- 24. Adım 13: son tutarlılık turu
+- 25. Ek 7 / 4. aşama + Ek 11 / 2. aşama: temalar ve arka plan atmosferleri (klasik, Türk, takım temaları; açık/koyu)
+- 26. Ek 7 / 5. aşama: ses, animasyon, dokunsal geri bildirim
+- 27. Ek 7 / 6. aşama: performans ve test
+- 28. Ek 8 / 1. aşama: inceleme raporu (önce istekler/ozel-gunler.md) — site sahibinin bildirdiği 7 hata dahil (ARAYUZ-PLANI.md Ek 8)
+- 29. Ek 8 / 2. aşama: altyapı ve önizleme
+- 30. Ek 8 / 3. aşama: Ramazan, sayaçlar, imsakiye, şehir seçimi
+- 31. Ek 8 / 4. aşama + Ek 11 / 3. aşama: gün gün tasarım ve özel gün arka planları
+- 32. Ek 8 / 5. aşama: test
+- 33. Ek 3 / 1. aşama: tasarım belgesi ve maliyet — karar gerekir
+- 34. Ek 3 / 2. aşama: yetki ve güvenlik kuralları
+- 35. Ek 3 / 3. aşama: içeriğin Firestore'a taşınması
+- 36. Ek 3 / 4. aşama: panel ekranları
+- 37. Ek 3 / 5. aşama: görselden menü aktarma
+- 38. Ek 10 / 3. aşama: reklamların panelden yönetimi, gösterim/tıklama ölçümü ve sponsor raporları
+- 39. Ek 5 / 1. aşama: tasarım belgesi, maliyet, ilk 30 test sorusu — karar gerekir (asistanın adı dahil)
+- 40. Ek 5 / 2. aşama: dizinleme ve asistan/ dosyalarının ilk sürümleri
+- 41. Ek 5 / 3. aşama: erişim ve ölçümü
+- 42. Ek 5 / 4. aşama: cevap üretimi ve güvenlik sınırları
+- 43. Ek 5 / 5. aşama: tam test seti ve karşılaştırma raporu
+- 44. Ek 5 / 6. aşama: yönetici paneli ekranları
+- 45. Ek 4 / 1: hata bildirimleri
+- 46. Ek 4 / 2: veritabanı yedeği
+- 47. Ek 4 / 3: önizlemede giriş
+- 48. Ek 4 / 4: hız turu

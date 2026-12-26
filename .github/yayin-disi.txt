@@ -1,0 +1,10 @@
+# Siteyle birlikte yayınlanmayacak dosya ve klasörler (yayin.yml okur). Sitedeki hiçbir sayfa bunlara bağlantı vermez.
+_uygulama
+firebase
+tasarim
+testler
+workers
+istekler
+.github
+.gitignore
+*.md
