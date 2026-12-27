@@ -88,3 +88,4 @@ html body .yurt-kart .secici button.aktif, html body #detay-secici button.aktif,
   html body #detay-yemekler.iki .uc .yf-s .yf { height: 210px; }
   html.web #ana .yurt-kart .yk-ust .sc-dugme { font-size: 27px; }
 }
+@media (max-width: 379px) { #ana .yk-ust .sc-dugme { font-size: 18px; } }
