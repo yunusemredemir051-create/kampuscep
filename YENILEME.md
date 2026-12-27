@@ -13,8 +13,8 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [~] 3. Ana sayfa ve alt bilgi; YBS'yi varsayılan gösteren yerlerin genelleştirilmesi (dal `yenileme/4-ana-sayfa`, 4. bölümün dalı üstüne kurulu; site sahibinin bakması ve testler bekleniyor. "Not gönder" 5. bölüm bitene kadar hazır e-posta açar)
 - [~] 4. Yedi yurt sayfası tek ortak yapıda (adresler aynı) (dal `yenileme/3-yurt-sayfasi`; PR açılmadı, GitHub testleri çalışmadı. Eksik: sevilen yemek bildirimi, internetsiz son menü ve hız ölçümü)
 - [~] 5. Notlar ve Not gönder (dal `yenileme/5-notlar`, 3. bölümün dalı üstüne kurulu; PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi. Not gönder sunucusu yazıldı ama kurulmadı: site sahibi `workers/kc-not/KURULUM.md` adımlarını yapacak, sonra `not-gonder.js` içindeki adres yazılacak ve gerçek Google girişiyle denenecek)
-- [~] 6. Araçlar (dal `yenileme/6-araclar`, 5. bölümün dalı üstüne kurulu; PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi. Eksik: Android uygulaması dosya kaydedemiyor, resim ve PDF kaydetmek için `_uygulama/` güncellemesi gerekir; o zamana kadar "Siteyi Chrome’da aç" der)
-- [ ] 7. Takım temaları ve özel günler
+- [~] 6. Araçlar (site sahibi 27 Aralık'ta onayladı; dal `yenileme/6-araclar`, 5. bölümün dalı üstüne kurulu; PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi. Eksik: Android uygulaması dosya kaydedemiyor, resim ve PDF kaydetmek için `_uygulama/` güncellemesi gerekir; o zamana kadar "Siteyi Chrome’da aç" der)
+- [~] 7. Takım temaları ve özel günler (dal `yenileme/7-temalar`, 6. bölümün dalı üstüne kurulu; site sahibinin bakması bekleniyor. PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi)
 - [ ] 8a. Oyunlar vitrini, ortak kabuk, karşılıklı oyun altyapısı
 - [ ] 8b. 2048, Sudoku, Hafıza, Kelime Avı, Refleks, Bilgi Yarışması bölümleri ve çözülebilirlik testleri
 - [ ] 8c. Yılan
