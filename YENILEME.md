@@ -6,7 +6,7 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 
 ## Sıra
 - [x] Yedek dalı: `yedek/buyuk-yenileme-oncesi`
-- [x] Görsel promptları: `tasarim/gorsel-promptlari/` (262 görsel)
+- [x] Görsel promptları: `tasarim/gorsel-promptlari/` (144 görsel; yemekler listede yok)
 - [ ] Tasarım yönü: ana sayfa, Ahmet Kabaklı ve bir oyun ekranı; telefon ve bilgisayar; bugünkü görsellerle
 - [?] Yönün site sahibince onaylanması. Aşağıdaki bölümler bundan sonra başlar
 - [ ] 2. Tasarım sistemi (renk, yazı, boşluk, köşe, gölge, ikon, hareket; açık ve koyu mod)
@@ -26,6 +26,7 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [ ] Teslim: istek metni baştan okunur, her madde tek tek işaretlenir
 
 ## Görseller gelince
-Aslı `tasarim/gorseller/` altına, sıkıştırılmış kopyası `gorseller/` altına konur. Yemekler `AGENTS.md` 12. bölümdeki tarifle eklenir.
+Aslı `tasarim/gorseller/` altına, sıkıştırılmış kopyası `gorseller/` altına konur. Yemek fotoğrafı çizdirilmez (27 Aralık kararı): site sahibinin yükledikleri kalır, fotoğrafı olmayan yemekte temsili görsel
+durur, fotoğraf `AGENTS.md` 12. bölümdeki tarifle eklenince temsili görsel kendiliğinden kalkar.
 Yurt binaları şeffaf katmandır; arkalarına öğüne göre `gok-*` gökyüzü katmanı gelir.
 Yalancılar Kahvesi'nin kapağı için prompt yoktur: oyunun kendi görüntüsünden alınır, oyuna dokunulmaz.

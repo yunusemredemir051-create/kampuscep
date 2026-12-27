@@ -10,16 +10,6 @@ STIL = ("Series art direction, identical in every image: premium cinematic 3D re
         "fine detail and believable scale. Not flat vector, not a sticker, no outlines, no toy-like plastic, no neon or purple-blue gradients. " + YASAK)
 SEFFAF = "Isolated on a fully transparent background (PNG with alpha), nothing cropped, small margin on all sides, must look right on both light and dark pages."
 KATMAN = "Clear foreground, midground and background layers with light atmospheric haze."
-TABAK = {"yurt": {"d": "a plain white deep plate with a softly scalloped rim", "b": "a plain white round bowl", "c": "a small plain white round plate"},
-         "unievi": {"b": "a plain white round bowl", "c": "a plain white round plate with a smooth rim"}}
-ORNEK = {"yurt": {"d": "yemek/yurt-sulu-patates", "b": "yemek/yurt-mercimek-corbasi", "c": "yemek/yurt-sekerpare"},
-         "unievi": {"b": "yemek/unievi-yayla-corbasi", "c": "yemek/unievi-tas-kebabi"}}
-def yemek(tur, kap, ne):
-    return (f"Photorealistic food photograph that looks like a real camera photo. {ne}. A modest student canteen portion in {TABAK[tur][kap]}. "
-            "Camera about 65 degrees above the table, whole dish centred and filling about 90 percent of the frame. Pure white background, soft even daylight "
-            "from the upper left, faint natural shadow under the dish. Natural home-style colours, slightly uneven serving, real texture and oil sheen. "
-            "Match the angle, light, plate and framing of the attached reference photo, but not its food. No cutlery, napkin, hands or extra garnish. "
-            f"Not an illustration, not a 3D render. {YASAK} {ORAN['K']}")
 liste, grup = [], None
 def koy(dosya, yer, istem, boy, arka, ek=""):
     liste.append(dict(no=len(liste) + 1, grup=grup["ad"], onc=grup["onc"], dosya=dosya + ".png", yer=yer, boyut=BOY[boy], arka=arka, ek=ek, istem=" ".join(istem.split())))
@@ -30,8 +20,7 @@ for s in (K / "liste.txt").read_text(encoding="utf-8").splitlines():
         grup = dict(ad=p[0], boy=p[1], arka=p[2], tur=p[3], onc=int(p[4])); continue
     t = grup["tur"]; p += [""] * (6 - len(p))
     boy = p[3] if p[3] in BOY else grup["boy"]
-    if t in TABAK: koy(p[0], p[1], yemek(t, p[2], p[3]), "K", "dolu (düz beyaz)", ORNEK[t][p[2]])
-    elif t == "tema":
+    if t == "tema":
         for ek, b, d in (("telefon", "T", "Landmark in the lower third, large calm area above and in the middle for cards."),
                          ("bilgisayar", "Y", "Landmark on the right third, calm darker area on the left and centre for content.")):
             koy(f"tema-{p[0]}-{ek}", f"{p[1]} temasının arka planı, {ek}", f"Atmospheric background scene: {p[3]}. Whole palette built only from {p[2]}, natural materials, "
