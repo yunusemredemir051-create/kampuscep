@@ -281,6 +281,9 @@ body .koc-kart .koc-g { flex: none; width: 88px; height: auto; margin: -6px 0; }
   html.rz #ana > .afis { display: block; min-height: 380px; padding: 40px 48px; }
   html.rz #ana > .afis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
   html.rz #ana > .afis .ust-bilgi { position: relative; z-index: 2; max-width: 420px; }
+  /* tema sahnesi geniş kartta büyüyüp kesilmesin: sağda kendi oranında durur, solu temanın koyu rengi doldurur */
+  html[data-renk]:not(.ozel):not(.rz) body #ana > .afis { background-size: max(64%, 560px) auto; background-position: right 40%; }
+  html[data-renk][dir="rtl"]:not(.ozel):not(.rz) body #ana > .afis { background-position: left 40%; }
 }
 
 /* ---------- Alt çubuk temayla birlikte değişir ---------- */

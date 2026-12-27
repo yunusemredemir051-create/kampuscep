@@ -40,7 +40,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `altbilgi.js` | Bilgisayardaki en alt bölüm, bütün sayfalarda ortak. Bağlantı listesi site sahibinin seçimidir, bölüme özel (YBS gibi) bağlantı konmaz |
 | `masaustu.css` | Yalnızca web + geniş ekran kuralları. Her kural `html.web` ile başlar |
 | `uygulama.css` | Yalnızca Android uygulaması kuralları. Her kural `html.uyg` ile başlar |
-| `tema.js` | Koyu mod ve takım temaları (aynı belirteçleri değiştirir) |
+| `tema.js`, `gorseller/tema/sahne/`, `tasarim/tema/uret.py` | Koyu mod ve takım temaları (aynı belirteçleri değiştirir). Her temanın sahnesi `uret.py` ile çizilir: `<id>.webp` karşılama kartı, `-t` aynası (Arapça), `-k`/`-a` sayfa arkası (koyu/açık), `-s` tema düğmesi. Betik her görselin sol kenar rengini yazar; değişirse `tema.js` içindeki `SOL` tablosu da güncellenir ve `?v=` artırılır. Yalnızca seçilen temanın görseli iner. Karşılama yazısının arkasında beyaza karşıtlık en az 4,5 olmalıdır |
 | `veri.js` | Menüler, yurtlar, dersler, takvim — **içerik verisi** |
 | `ders.html`, `dersler.html` | Ders listesi ve ders sayfası (üniteler, test, çıkmış sorular, provalar) |
 | `koc.html`, `koc/` | Sınav Koçum |
@@ -59,7 +59,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `ayarlar.js`, `program.js`, `vize.js` | Ayarlar (bölüm/sınıf), ders ve vize programı |
 | `ses.js`, `bildirim.js`, `duyuru.js` | Ses efektleri (hepsi kodla üretilir, kayıt yok), tek bildirim çubuğu (`kcBildirim(mesaj, tur, {dugme, tikla})`), duyurular |
 | `ders-adi.js`, `sayfa.css` | Ders programındaki kısaltmaların açık adları; bilgi sayfalarının (İletişim, Gizlilik, Hakkımızda…) ortak düzeni |
-| `ozelgun.js`, `gorseller/ozel/`, `vakitler.json` | Özel gün temaları (`?tarih=YYYY-AA-GG` önizleme, `?tarih=kapat` çıkış), özel gün görselleri, Ramazan sayaçları için namaz vakitleri. Bkz. ARAYUZ-PLANI.md Ek 8 |
+| `ozelgun.js`, `gorseller/ozel/`, `vakitler.json` | Anma günlerinde (`ozel-anma`) ses, süs, sayaç etiketi ve ana sayfadaki oyun kartı yoktur. Özel gün temaları (`?tarih=YYYY-AA-GG` önizleme, `?tarih=kapat` çıkış), özel gün görselleri, Ramazan sayaçları için namaz vakitleri. Bkz. ARAYUZ-PLANI.md Ek 8 |
 | `.github/scripts/unievi_guncelle.py`, `.github/workflows/unievi.yml` | Üniversite Evi menüsünü otomatik okuma. unievi.firat.edu.tr yurt dışını engellediği için site sahibinin bilgisayarındaki self-hosted runner'da (`runs-on: [self-hosted, Windows, turkiye]`) çalışır. **Başka hiçbir iş akışı self-hosted runner kullanmaz; `pull_request` ile tetiklenen iş akışlarında asla kullanılmaz** (depo herkese açık). Testleri `.github/scripts/test/` |
 | `istekler/` | Site sahibinin isteklerinin kendi yazdığı tam metinleri. İlgili göreve başlamadan önce okunur |
 | `arayuz.css` | Ortak arayüz parçaları (başlık, kart, liste, bölmeli seçim, düğme, alan). Yeni ekran bunlarla kurulur; yeni renk/gölge uydurulmaz |

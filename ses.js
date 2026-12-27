@@ -60,7 +60,7 @@
   ["touchend", "pointerup", "click", "keydown"].forEach(function (o) { addEventListener(o, ac, { capture: true, passive: true }); });
   window.KC_SES = {
     cal: function (ad, zorla) {
-      if (!acik && !zorla) return; if (!hazir() || !SESLER[ad]) return;
+      if (!acik && !zorla || document.documentElement.classList.contains("ozel-anma")) return; if (!hazir() || !SESLER[ad]) return;
       try { if (ctx.state !== "running") { ctx.resume().then(function () { SESLER[ad](); }); return; } SESLER[ad](); } catch (e) {}
     },
     titret: function (ms) { if (acik && navigator.vibrate) try { navigator.vibrate(ms || 8); } catch (e) {} },

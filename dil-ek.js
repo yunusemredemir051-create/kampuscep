@@ -59,6 +59,7 @@ Yönetmeliğe göre teorik derslerin en az %70’ine, uygulamaların en az %80�
 Bir saat azalt|One hour less|Saetekê kêm bike|ساعة أقل
 Bir saat ekle|One hour more|Saetekê zêde bike|ساعة أكثر
 gün kaldı|days left|roj man|يوم متبقٍ
+Bugün son gün|Today is the last day|Îro roja dawî ye|اليوم هو اليوم الأخير
 Başarılar|Good luck|Serkeftin|بالتوفيق
 Saat (isteğe bağlı)|Time (optional)|Saet (ne mecbûrî)|الساعة (اختياري)
 Sınavı sil|Delete exam|Azmûnê jê bibe|حذف الامتحان
@@ -2524,6 +2525,7 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["{n} sana sağlık, başarı ve bol mutluluk getirsin.", "May {n} bring you health, success and happiness.", "Bila {n} ji te re tenduristî, serkeftin û bextewarî bîne.", "نتمنى أن يحمل لك عام {n} الصحة والنجاح والسعادة."],
     ["Ramazan'ın {n}. günü", "Day {n} of Ramadan", "Roja {n}. a Remezanê", "اليوم {n} من رمضان"],
     ["{n}/{m}. gün", "Day {n}/{m}", "Roj {n}/{m}", "اليوم {n}/{m}"],
+    ["{a} {n}. gün", "{a}, day {n}", "{a}, roja {n}.", "{a}، اليوم {n}"],
     ["{n}. gün", "Day {n}", "Roja {n}.", "اليوم {n}"],
     ["Ulusal Egemenlik ve Çocuk Bayramımızın {n}. yılı kutlu olsun.", "Happy {n}th anniversary of National Sovereignty and Children's Day.", "Salvegera {n}. a Cejna Serweriya Neteweyî û Zarokan pîroz be.", "الذكرى {n} لعيد السيادة الوطنية والطفل مباركة."],
     ["Atatürk'ü Anma, Gençlik ve Spor Bayramımızın {n}. yılı kutlu olsun.", "Happy {n}th anniversary of Youth and Sports Day.", "Salvegera {n}. a Cejna Ciwan û Werzişê pîroz be.", "الذكرى {n} لعيد الشباب والرياضة مباركة."],
@@ -2628,6 +2630,7 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["{n} yanlış", "{n} wrong", "{n} şaş", "{n} أخطاء"],
     ["{n} kart", "{n} cards", "{n} kart", "{n} بطاقات"],
     ["{n} / {m} ünite", "{n} / {m} units", "{n} / {m} yekîne", "{n} / {m} وحدات"],
+    ["Bitmesine {n} gün kaldı", "{n} days until they end", "{n} roj maye ku biqede", "بقي {n} أيام على الانتهاء"],
     ["{n} gün kaldı", "{n} days left", "{n} roj man", "بقي {n} أيام"],
     ["Yeniden çöz ({n})", "Solve again ({n})", "Dîsa çareser bike ({n})", "حلها مجددًا ({n})"],
     ["İndiriliyor %{n}", "Downloading {n}%", "Tê daxistin %{n}", "جارٍ التنزيل {n}%"],
