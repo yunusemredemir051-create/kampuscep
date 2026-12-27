@@ -2088,6 +2088,21 @@ Not açılamadı|Could not open the notes|Nîşe venebû|تعذّر فتح ال�
 İnternetini kontrol edip yeniden dene ya da PDF'yi ayrı aç.|Check your connection and try again, or open the PDF separately.|Înterneta xwe kontrol bike û dîsa biceribîne, an PDF'yê cuda veke.|تحقق من اتصالك وحاول مجددًا أو افتح ملف PDF منفصلًا.
 Bilgisayarındaki indirme programı (örneğin IDM) PDF'yi kendine aldı. Programın ayarlarında bu siteyi hariç tut ya da PDF'yi ayrı aç.|A download manager on your computer (such as IDM) took over the PDF. Exclude this site in its settings or open the PDF separately.|Bernameya daxistinê ya kompûtera te (mînak IDM) PDF girt ser xwe. Di mîhengên wê de vê malperê derxe an PDF'yê cuda veke.|استولى برنامج التنزيل في حاسوبك (مثل IDM) على ملف PDF. استثنِ هذا الموقع من إعداداته أو افتح الملف منفصلًا.
 PDF'yi ayrı aç|Open the PDF separately|PDF'yê cuda veke|افتح PDF منفصلًا
+Yemek ara|Search for a dish|Li xwarinê bigere|ابحث عن طبق
+Diğer günler|Other days|Rojên din|أيام أخرى
+Gün seç|Choose a day|Rojekê hilbijêre|اختر يومًا
+Birini seç|Choose one|Yekê hilbijêre|اختر واحدًا
+Fiyat listesinde yok|Not on the price list|Di lîsteya bihayan de tune|غير موجود في قائمة الأسعار
+Kahvaltı açık|Breakfast is open|Taştê vekirî ye|الفطور متاح الآن
+Akşam yemeği açık|Dinner is open|Şîv vekirî ye|العشاء متاح الآن
+Kahvaltı 06.30’da|Breakfast at 06.30|Taştê di 06.30’an de|الفطور الساعة 06.30
+Akşam yemeği 16.00’da|Dinner at 16.00|Şîv di 16.00’an de|العشاء الساعة 16.00
+Yarın kahvaltı 06.30’da|Breakfast tomorrow at 06.30|Sibe taştê di 06.30’an de|الفطور غدًا الساعة 06.30
+Yayımlanan menülerde bu yemek yok.|This dish is not on the published menus.|Ev xwarin di menuyên weşandî de tune.|هذا الطبق غير موجود في القوائم المنشورة.
+Sevdiğin yemekler yakında çıkmıyor.|Your favourite dishes are not coming up soon.|Xwarinên ku tu jê hez dikî di demeke nêz de dernakevin.|أطباقك المفضلة ليست في القوائم القريبة.
+Sevdiklerime ekle|Add to favourites|Li bijareyên min zêde bike|أضف إلى المفضلة
+Menüyü paylaş|Share the menu|Menuyê parve bike|مشاركة القائمة
+Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parvekirinê|صورة القائمة للمشاركة
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
@@ -2216,6 +2231,7 @@ PDF'yi ayrı aç|Open the PDF separately|PDF'yê cuda veke|افتح PDF منفص
     ["Yeni altınına {n} gün kaldı", "{n} days until your next gold", "Ji bo zêrê te yê nû {n} roj man", "بقي {n} أيام على ذهبك التالي"],
     ["Sesin {ad} adlı oyuncuya ulaşmıyor: internet ağınız sesli bağlantıya izin vermiyor", "Your voice can't reach {ad}: your networks don't allow a voice connection", "Dengê te nagihîje {ad}: torên we rê nadin girêdana dengî", "صوتك لا يصل إلى {ad}: شبكتاكما لا تسمحان باتصال صوتي"],
     ["{n} altını al", "Collect {n} gold", "{n} zêr bistîne", "خذ {n} ذهبًا"], ["Bugünkü ödülünü aldın. Yarın {n} altın seni bekliyor.", "You collected today's reward. {n} gold is waiting tomorrow.", "Te xelata îro stand. Sibê {n} zêr li benda te ne.", "أخذت مكافأة اليوم. غدًا ينتظرك {n} ذهبًا."],
-    ["{n} kartı at", "Play {n} card(s)", "{n} kartan bavêje", "العب {n} ورقة"], ["Toplam puanın: {b}", "Your total: {b}", "Puana te ya giştî: {b}", "مجموع نقاطك: {b}"]
+    ["{n} kartı at", "Play {n} card(s)", "{n} kartan bavêje", "العب {n} ورقة"], ["Toplam puanın: {b}", "Your total: {b}", "Puana te ya giştî: {b}", "مجموع نقاطك: {b}"],
+    ["{n} saat {m} dakika kaldı", "{n} h {m} min left", "{n} saet {m} deqe man", "بقي {n} س و{m} د"], ["{n} saat {m} dakika sonra", "in {n} h {m} min", "piştî {n} saet {m} deqeyan", "بعد {n} س و{m} د"], ["{n} saat kaldı", "{n} h left", "{n} saet man", "بقي {n} س"], ["{n} saat sonra", "in {n} h", "piştî {n} saetan", "بعد {n} س"], ["{n} dakika kaldı", "{n} min left", "{n} deqe man", "بقي {n} د"], ["{n} dakika sonra", "in {n} min", "piştî {n} deqeyan", "بعد {n} د"]
   ]
 };

@@ -1487,6 +1487,14 @@
   html body ul.yemekler li .yf-kcal, html body ul.yemekler li .yf-fiyat { display: block; margin: 0; padding: 0; background: none; text-align: end; font: 800 18px/1.1 var(--font); letter-spacing: -.03em; color: var(--yazi); font-variant-numeric: tabular-nums; white-space: nowrap; }
   html body ul.yemekler li .yf-fiyat b { padding: 0; background: none; font: inherit; color: inherit; } html body ul.yemekler li .yf-kcal small { opacity: 1; font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--soluk); }
   html body .yf-sec-fiyat { gap: 7px; margin-inline-start: 8px; } html body .yf-sec-fiyat b { padding: 0; background: none; font: 700 14px/1.3 var(--font); color: var(--yazi); } html body .yf-sec-fiyat em { opacity: 1; font: 500 13px/1.3 var(--font); color: var(--soluk); }
+  /* Ana yemek öne çıkar; birden çok seçenek varsa her biri kendi satırında, seçilince öğünün değeri değişir (27 Aralık 2026) */
+  html body ul.yemekler li.fotolu.ana { grid-template-columns: 92px minmax(0, 1fr) auto; min-height: 112px; font-size: 18px; } html body ul.yemekler li.ana .yf-grup, html body ul.yemekler li.ana .yf-grup .yf { width: 92px; height: 92px; border-radius: 23px; }
+  html body ul.yemekler li.fotolu.cok { display: block !important; padding: 14px 0 6px !important; }
+  .yf-sb { margin: 0 0 2px; font: 600 13.5px/1.3 var(--font); color: var(--soluk); }
+  .yf-s { position: relative; display: grid; grid-template-columns: 62px minmax(0, 1fr) auto 24px; gap: 0 14px; align-items: center; min-height: 76px; }
+  html body .yf-s .yf { position: relative; z-index: 1; width: 62px; height: 62px; border-radius: 17px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 30, 70, .07) !important; }
+  html body li.ana .yf-s { grid-template-columns: 78px minmax(0, 1fr) auto 24px; min-height: 92px; } html body li.ana .yf-s .yf { width: 78px; height: 78px; border-radius: 20px; }
+  html body .yf-s input { box-sizing: border-box; padding: 0; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border: 2px solid color-mix(in srgb, var(--soluk) 65%, transparent); border-radius: 50%; background: none; cursor: pointer; } .yf-s input::after { content: ""; position: absolute; inset: 0; border-radius: 17px; } .yf-s input:checked { border: 7px solid var(--mavi); } .yf-s input:focus-visible { outline: 3px solid color-mix(in srgb, var(--mavi) 45%, transparent); outline-offset: 2px; }
   .yf-ozet { margin: 8px 0 0; padding: 15px 16px 14px; border-radius: 19px; background: var(--kart-2); color: var(--yazi); }
   .yf-oz-ust { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .yf-oz-ust > span { font: 700 15px/1.3 var(--font); } .yf-oz-ust > b { font: 800 27px/1 var(--font-b); letter-spacing: -.045em; color: var(--mavi); font-variant-numeric: tabular-nums; } .yf-oz-ust small { font: 600 14px/1 var(--font); letter-spacing: 0; color: var(--soluk); }
   .yf-oz-besin { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 9px; font: 500 13.5px/1.4 var(--font); color: var(--soluk); } .yf-oz-besin b { font-weight: 700; color: var(--yazi); }
@@ -1953,6 +1961,24 @@
   }
   function tlYaz(v) { return (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",")) + " ₺"; }
 
+  /* Seçenekli yemeklerde hangisinin seçildiği (sayfa açık kaldıkça hatırlanır) */
+  const SECIM = {};
+  function secenekKur(li, parcalar, fiyatlar, yer, ad, anahtar, degisti) {
+    li.textContent = ""; li.classList.add("fotolu", "cok");
+    const b = document.createElement("p"); b.className = "yf-sb"; b.textContent = "Birini seç"; li.appendChild(b);
+    const k = document.createElement("div"); k.setAttribute("role", "radiogroup"); k.setAttribute("aria-label", "Birini seç"); li.appendChild(k);
+    parcalar.forEach((p, i) => {
+      const g = fotoBul(p, yer), f = fiyatlar[i], s = document.createElement("div"); s.className = "yf-s";
+      const r = document.createElement("button"); r.type = "button"; r.className = "yf"; r.title = p; r.setAttribute("aria-label", p + (temsiliMi(g) ? " temsili görseli" : " fotoğrafı"));
+      const im = document.createElement("img"); im.src = resimSrc(g); im.alt = ""; im.loading = "lazy"; r.appendChild(im); r.onclick = e => { e.stopPropagation(); buyut(g, p); };
+      const m = document.createElement("span"); m.className = "yf-metin"; const a = document.createElement("span"); a.textContent = p; m.appendChild(a);
+      const gr = document.createElement("small"), gs = document.createElement("span"); gr.className = "yf-besin"; gs.textContent = f ? f.g : "Fiyat listesinde yok"; gr.appendChild(gs); m.appendChild(gr);
+      const fe = document.createElement("span"); fe.className = "yf-fiyat"; if (f) { const fb = document.createElement("b"); fb.textContent = tlYaz(f.tl); fe.appendChild(fb); }
+      const n = document.createElement("input"); n.type = "radio"; n.name = ad; n.checked = i === (SECIM[anahtar] || 0); n.setAttribute("aria-label", p); n.onchange = () => { SECIM[anahtar] = i; degisti(); };
+      s.append(r, m, fe, n); k.appendChild(s);
+    });
+  }
+
   function guncelle(ul) {
     const kimlik = menuKimligi(ul);
     const eskiOz = ul.parentNode.querySelector(".yf-ozet"); if (eskiOz) eskiOz.remove();
@@ -1960,7 +1986,10 @@
     if (!kimlik) return;
     const [yer, tarih, ogun] = kimlik.split("_");
     const fiyatli = yer !== "unievi" && (ogun === "kahvalti" || ogun === "aksam");
-    let fMin = 0, fMax = 0, fSay = 0;
+    let fMin = 0, fSay = 0;
+    const secmeli = [];   // [seçim anahtarı, fiyatlar]
+    const satirFiyat = [];   // ana yemeği bulmak için: [li, en yüksek fiyat]
+    const toplam = () => fMin + secmeli.reduce((t, [a, fs]) => { const f = fs[SECIM[a] || 0]; return t + (f ? f.tl : 0); }, 0);
     const genel = yer === "unievi" ? "unievi" : "yurt";
 
     const yoneticiMi = false; // elle fotoğraf ekleme kaldırıldı
@@ -1983,6 +2012,15 @@
       if (!yazi) return;
 
       const parcalar = seceneklereAyir(yazi);
+      li.classList.remove("cok", "ana");
+      if (yer === "unievi" && sira === 0) li.classList.add("ana");
+      if (fiyatli && parcalar.length > 1) {
+        const sonek = parcalar[parcalar.length - 1].split(/\s+/).pop();   // "Zeytinli / peynirli açma": fiyat "Zeytinli açma" diye aranır
+        const fs = parcalar.map(p => kykFiyat(/^\S+(lı|li|lu|lü)$/i.test(p) ? p + " " + sonek : p, ogun)), a = kimlik + ":" + sira;
+        secenekKur(li, parcalar, fs, genel, (ul.id || "menu") + "-" + sira, a, () => { const e = ul.parentNode.querySelector(".yf-oz-ust b"); if (e) e.textContent = tlYaz(toplam()); });
+        secmeli.push([a, fs]); if (fs.some(Boolean)) { fSay++; satirFiyat.push([li, Math.max(...fs.filter(Boolean).map(f => f.tl))]); }
+        return;
+      }
       let secenekler = [];
 
       if (parcalar.length === 1) {
@@ -2038,27 +2076,12 @@
       const eskiF = li.querySelector(".yf-fiyat"); if (eskiF) eskiF.remove();
       li.querySelectorAll(".yf-sec-fiyat").forEach(x => x.remove());
       if (fiyatli) {
-        const pr = seceneklereAyir(li.dataset.yemek);
-        const son = pr.length > 1 ? pr[pr.length - 1].trim().split(/\s+/).pop() : "";
-        const fs = pr.map(x => /^\S+(lı|li|lu|lü)$/i.test(x.trim()) && son ? x + " " + son : x).map(x => kykFiyat(x, ogun)).filter(Boolean);
-        if (fs.length) {
-          const lo = Math.min(...fs.map(x => x.tl)), hi = Math.max(...fs.map(x => x.tl));
-          fMin += lo; fMax += hi; fSay++;
-          const gr = [...new Set(fs.map(x => x.g))];
+        const f = kykFiyat(li.dataset.yemek, ogun);
+        if (f) {
+          fMin += f.tl; fSay++; satirFiyat.push([li, f.tl]);
           const metin = li.querySelector(".yf-metin") || li;
-          const secSpan = metin.querySelector(":scope > span[style*='flex'] > span, :scope > span > span[style*='display: block']");
-          const secler = secSpan ? [...secSpan.parentNode.children] : [];
-          if (lo !== hi && pr.length > 1 && secler.length === pr.length && fs.length === pr.length) {
-            secler.forEach((sp, i) => {
-              const t = document.createElement("small"); t.className = "yf-sec-fiyat";
-              t.innerHTML = `<b>${tlYaz(fs[i].tl)}</b><em>${fs[i].g}</em>`; sp.appendChild(t);
-            });
-            return;
-          }
-          const fe = document.createElement("span"); fe.className = "yf-fiyat";
-          fe.innerHTML = `<b>${lo === hi ? tlYaz(lo) : lo + "–" + tlYaz(hi)}</b>`;
-          li.appendChild(fe);
-          const g = document.createElement("small"); g.className = "yf-besin"; g.innerHTML = `<span>${gr.length === 1 ? gr[0] : "porsiyon"}</span>`;
+          const fe = document.createElement("span"); fe.className = "yf-fiyat"; fe.innerHTML = `<b>${tlYaz(f.tl)}</b>`; li.appendChild(fe);
+          const g = document.createElement("small"); g.className = "yf-besin"; g.innerHTML = `<span>${f.g}</span>`;
           metin.querySelectorAll(":scope > .yf-besin").forEach(x => x.remove()); if (metin !== li) metin.appendChild(g);
         }
       }
@@ -2084,13 +2107,15 @@
       }
     });
 
+    if (ogun === "aksam" && satirFiyat.length) satirFiyat.reduce((x, y) => y[1] > x[1] ? y : x)[0].classList.add("ana");
+
     /* Özet: öğünün değeri ya da enerjisi ile menünün yanında verilenler tek alanda (yurt ve Üniversite Evi aynı düzen) */
     if (ul.querySelector("li:not(.bos-menu):not(.bos):not(.not)")) {
       const oz = document.createElement("div"); oz.className = "yf-ozet"; let ic = "", dip = "";
       const f = v => String(v).replace(".", ",");
       if (fiyatli && fSay >= 2) {
-        ic = `<div class="yf-oz-ust"><span>Öğün değeri</span><b>${fMin === fMax ? tlYaz(fMin) : tlYaz(fMin).replace(" ₺", "") + "–" + tlYaz(fMax)}</b></div>`;
-        dip = `GSB Elazığ 2026–2027 listesine göre${fMin !== fMax ? ", seçimine göre değişir" : ""}`;
+        ic = `<div class="yf-oz-ust"><span>Öğün değeri</span><b>${tlYaz(toplam())}</b></div>`;
+        dip = `GSB Elazığ 2026–2027 listesine göre${secmeli.length ? ", seçimine göre değişir" : ""}`;
       } else if (besin && besin.t) {
         const t = besin.t;
         ic = `<div class="yf-oz-ust"><span>Toplam enerji</span><b>${t[0]}<small> kcal</small></b></div><div class="yf-oz-besin"><span>Protein <b>${f(t[1])} g</b></span><span>Karbonhidrat <b>${f(t[2])} g</b></span><span>Yağ <b>${f(t[3])} g</b></span></div>`;

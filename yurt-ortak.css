@@ -1,0 +1,56 @@
+/* Yurt sayfaları ile ana sayfadaki yurt kartının ortak parçaları: günün saatine göre manzara, öğün durumu, yemek arama. Kodu yurt-ortak.js */
+.yh-sahne { --hy: #fff; --hp: rgba(6, 12, 32, .42); position: relative; isolation: isolate; color: var(--hy); }
+.yh-resim { position: absolute; inset: 0; z-index: -2; overflow: hidden; -webkit-mask: linear-gradient(#000 72%, transparent 99%); mask: linear-gradient(#000 72%, transparent 99%); }
+.yh-resim img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+.yh-resim::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--hp), transparent 62%); }
+.yh-resim canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+html[data-vakit=aksam] .yh-sahne { --hp: rgba(38, 26, 74, .64); }
+html[data-vakit=sabah]:not([data-tema=koyu]) .yh-sahne, html[data-vakit=gunduz]:not([data-tema=koyu]) .yh-sahne { --hy: #0f1c33; --hp: rgba(255, 255, 255, .5); }
+html[data-tema=koyu][data-vakit=sabah] .yh-resim img, html[data-tema=koyu][data-vakit=gunduz] .yh-resim img { filter: brightness(.46) saturate(.9); }
+html[data-tema=koyu][data-vakit=aksam] .yh-resim img { filter: brightness(.72); }
+.yh-durum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; margin: 7px 0 0; font: 600 15px/1.35 var(--font); }
+.yh-durum b { font-weight: 800; }
+.yh-durum.acik b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 9px; border-radius: 50%; background: var(--ikincil); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ikincil) 32%, transparent); }
+html[data-vakit=aksam] .yurt-b { filter: brightness(.82) sepia(.16) hue-rotate(-14deg) saturate(1.1); }
+html[data-tema=koyu]:not([data-vakit=gece]) .yurt-b { filter: brightness(.68); }
+html[data-vakit=gece] .yurt-b[data-gunduz] { filter: brightness(.5) saturate(.8); }
+
+/* yemek arama */
+.yh-ara { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 15px; border-radius: 16px; background: var(--kart); border: 1px solid var(--cam-kenar); color: var(--soluk); }
+.yh-ara:focus-within { border-color: var(--mavi); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mavi) 18%, transparent); }
+.yh-ara input { flex: 1; min-width: 0; height: 50px; border: 0; outline: 0; background: none; color: var(--yazi); font: 600 16px/1 var(--font); text-overflow: ellipsis; }
+.yh-ara input::placeholder { color: var(--soluk); opacity: 1; font-weight: 500; }
+.yh-i { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.yh-bul { grid-column: 1 / -1; margin: 0; padding: 4px 16px; list-style: none; border-radius: var(--r-3); background: var(--kart); border: 1px solid var(--cam-kenar); box-shadow: var(--golge); }
+.yh-bul:empty { display: none; }
+.yh-bul li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; } .yh-bul li + li { border-top: 1px solid var(--cizgi); }
+.yh-bul li.bos { display: block; padding: 14px 0; color: var(--soluk); font-size: 14.5px; line-height: 1.5; }
+.yh-gun { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; min-height: 72px; padding: 8px 0; border: 0; background: none; color: var(--yazi); text-align: start; font: 700 16px/1.3 var(--font); cursor: pointer; }
+.yh-gun img { width: 52px; height: 52px; border-radius: 15px; object-fit: cover; background: #fff; }
+.yh-gun small { display: block; margin-top: 3px; color: var(--soluk); font: 500 14px/1.35 var(--font); }
+.yh-kalp { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--soluk); cursor: pointer; } .yh-kalp:active { transform: scale(.86); }
+.yh-kalp[aria-pressed=true] { color: var(--pembe); } .yh-kalp[aria-pressed=true] svg { fill: currentColor; }
+
+/* ---- Ana sayfadaki "Yurt menüsü" kartı: seçilen yurdun binası kartın üstünde ---- */
+#ana .yurt-kart { overflow: hidden; }
+#ana .yk-sahne { height: 222px; margin: -22px -20px 0; padding: 20px 20px 0; }
+#ana .yk-sahne .menu-ust { margin: 0; padding-left: 0 !important; } #ana .yk-sahne .menu-ust::before { display: none; } #ana .yk-sahne .menu-ust > div { padding: 0; }
+#ana .yk-sahne h2 { color: inherit; } #ana .yk-sahne .menu-ust p { display: none; } #ana .yk-sahne .yh-durum { margin-top: 5px; }
+#ana .yk-bina { position: absolute; z-index: -1; left: 50%; bottom: 2px; width: min(56%, 218px); height: auto; transform: translateX(-50%); }
+#ana .yurt-kart > .sc-dugme { margin-top: 0; }
+#ana .yk-ara { margin: 0 0 10px; } #ana .yk-ara .yh-ara { background: var(--kart-2); border-color: transparent; } #ana .yk-ara .yh-ara:focus-within { border-color: var(--mavi); } #ana .yk-ara .yh-bul { margin-top: 8px; box-shadow: none; }
+/* Üniversite Evi kapalıyken yurt menüsü önce gelir */
+.menu-grid > .menu-kart:nth-child(2):has(.bos-menu) { order: 1; }
+@media (min-width: 960px) {
+  /* iki sütun: solda Üniversite Evi, sınav, program, dönem, oyunlar; sağda yurt menüsü. Kartların altında boşluk kalmaz */
+  html.web #ana.aktif { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(9, auto) 1fr; gap: 0 20px; }
+  html.web #ana.aktif > *, html.web #ana.aktif .menu-kart { margin-bottom: 20px; } html.web #ana > * { grid-column: 1 / -1; } html.web #ana > .menu-grid { display: contents; }
+  html.web #ana > .afis { grid-row: 1; } html.web #ana > .kutular { grid-row: 2; } html.web #ana > #kc-skor { grid-row: 3; }
+  html.web #ana .menu-grid > .menu-kart:nth-child(2) { grid-column: 1; grid-row: 4; align-self: start; } html.web #ana .menu-grid > .yurt-kart { grid-column: 2; grid-row: 4 / 11; align-self: start; }
+  html.web #ana > #kc-vize { grid-column: 1; grid-row: 5; } html.web #ana > #kc-program { grid-column: 1; grid-row: 6; } html.web #ana > .durum { grid-column: 1; grid-row: 7; } html.web #ana > .kc-oyun { grid-column: 1; grid-row: 8; }
+  html.web #ana > :is(#kc-vize, #kc-program, .durum, .kc-oyun) { align-self: start; margin-top: 0; }
+  html.web #ana > .kc-haber { grid-row: 11; } html.web #ana > .kc-rehber { grid-row: 12; } html.web #ana > .vitrin { grid-row: 13; }
+  /* Üniversite Evi kapalıyken sol sütun kısa kalır: haberler oraya geçer */
+  html.web #ana:has(.menu-kart:nth-child(2) .bos-menu) > .kc-haber { display: block; grid-column: 1; grid-row: 9 / 11; margin-top: 8px; } html.web #ana:has(.menu-kart:nth-child(2) .bos-menu) .kh-m img { height: 270px; } html.web #ana:has(.menu-kart:nth-child(2) .bos-menu) .kh-m b { font-size: 22px; }
+  html.web #ana .yk-sahne { height: 268px; } html.web #ana .yk-bina { width: 300px; }
+}
