@@ -1487,14 +1487,6 @@
   html body ul.yemekler li .yf-kcal, html body ul.yemekler li .yf-fiyat { display: block; margin: 0; padding: 0; background: none; text-align: end; font: 800 18px/1.1 var(--font); letter-spacing: -.03em; color: var(--yazi); font-variant-numeric: tabular-nums; white-space: nowrap; }
   html body ul.yemekler li .yf-fiyat b { padding: 0; background: none; font: inherit; color: inherit; } html body ul.yemekler li .yf-kcal small { opacity: 1; font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--soluk); }
   html body .yf-sec-fiyat { gap: 7px; margin-inline-start: 8px; } html body .yf-sec-fiyat b { padding: 0; background: none; font: 700 14px/1.3 var(--font); color: var(--yazi); } html body .yf-sec-fiyat em { opacity: 1; font: 500 13px/1.3 var(--font); color: var(--soluk); }
-  /* Ana yemek öne çıkar; birden çok seçenek varsa her biri kendi satırında, seçilince öğünün değeri değişir (27 Aralık 2026) */
-  html body ul.yemekler li.fotolu.ana { grid-template-columns: 92px minmax(0, 1fr) auto; min-height: 112px; font-size: 18px; } html body ul.yemekler li.ana .yf-grup, html body ul.yemekler li.ana .yf-grup .yf { width: 92px; height: 92px; border-radius: 23px; }
-  html body ul.yemekler li.fotolu.cok { display: block !important; padding: 14px 0 6px !important; }
-  .yf-sb { margin: 0 0 2px; font: 600 13.5px/1.3 var(--font); color: var(--soluk); }
-  .yf-s { position: relative; display: grid; grid-template-columns: 62px minmax(0, 1fr) auto 24px; gap: 0 14px; align-items: center; min-height: 76px; }
-  html body .yf-s .yf { position: relative; z-index: 1; width: 62px; height: 62px; border-radius: 17px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 30, 70, .07) !important; }
-  html body li.ana .yf-s { grid-template-columns: 78px minmax(0, 1fr) auto 24px; min-height: 92px; } html body li.ana .yf-s .yf { width: 78px; height: 78px; border-radius: 20px; }
-  html body .yf-s input { box-sizing: border-box; padding: 0; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border: 2px solid color-mix(in srgb, var(--soluk) 65%, transparent); border-radius: 50%; background: none; cursor: pointer; } .yf-s input::after { content: ""; position: absolute; inset: 0; border-radius: 17px; } .yf-s input:checked { border: 7px solid var(--mavi); } .yf-s input:focus-visible { outline: 3px solid color-mix(in srgb, var(--mavi) 45%, transparent); outline-offset: 2px; }
   .yf-ozet { margin: 8px 0 0; padding: 15px 16px 14px; border-radius: 19px; background: var(--kart-2); color: var(--yazi); }
   .yf-oz-ust { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .yf-oz-ust > span { font: 700 15px/1.3 var(--font); } .yf-oz-ust > b { font: 800 27px/1 var(--font-b); letter-spacing: -.045em; color: var(--mavi); font-variant-numeric: tabular-nums; } .yf-oz-ust small { font: 600 14px/1 var(--font); letter-spacing: 0; color: var(--soluk); }
   .yf-oz-besin { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 9px; font: 500 13.5px/1.4 var(--font); color: var(--soluk); } .yf-oz-besin b { font-weight: 700; color: var(--yazi); }
@@ -1503,40 +1495,23 @@
   .yf-ozet p { margin: 10px 0 0; font: 500 13px/1.45 var(--font); color: var(--soluk); }
   html body .yf-algotur { margin-top: 10px; border: 0; border-radius: 19px; background: var(--kart-2); } html body .yf-ag-dugme { min-height: 66px; padding: 12px 16px; } html body .yf-ag-ikon { width: 40px; height: 40px; border-radius: 13px; background: var(--mavi-acik); color: var(--mavi); box-shadow: none; } html body .yf-ag-yazi b { font: 700 15.5px/1.3 var(--font); } html body .yf-ag-yazi small { font: 500 14px/1.3 var(--font); }
   html body .yf-ag-urunler { padding: 2px 14px 0; } html body .yf-ag-urun { border: 0; border-radius: 15px; background: var(--kart) !important; } html body .yf-ag-ad b { font-size: 14px; line-height: 1.25; } html body .yf-ag-ad small { font-size: 13px; } html body .yf-ag-not { margin: 11px 16px 15px; font-size: 14px; }
-  /* Tek ekran düzeni (27 Aralık 2026): yurt öğünleri iki sütun, ana yemeğin seçenekleri yan yana; Üniversite Evi tek sütun ama alçak satır */
-  html body ul.yemekler li, html body ul.yemekler li.fotolu, html body ul.yemekler li.fotolu.ana { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 12px !important; min-height: 64px; padding: 6px 0 !important; font-size: 15px; }
-  html body .yf-grup, html body .yf-grup .yf, html body ul.yemekler li.ana .yf-grup, html body ul.yemekler li.ana .yf-grup .yf { width: 52px; height: 52px; border-radius: 15px; }
+  /* Düzenli liste (27 Aralık 2026): her yemek tek satır; fotoğraf, ad ve fiyat hep aynı hizada. Çizgi çeşitleri ayırır,
+     aynı çeşidin seçenekleri arasında çizgi yoktur ve adın önünde "veya" yazar. */
+  html body ul.yemekler li, html body ul.yemekler li.fotolu { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 12px !important; min-height: 64px; padding: 6px 0 !important; font-size: 15px; }
+  html body .yf-grup, html body .yf-grup .yf { width: 52px; height: 52px; border-radius: 15px; }
   html body ul.yemekler li .yf-besin { margin-top: 2px; }
-  html body ul.yemekler.iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
-  html body ul.yemekler.iki > li, html body ul.yemekler.iki > li.fotolu { grid-template-columns: 50px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 10px !important; min-height: 60px; padding: 5px 0 !important; border: 0; font: 700 14px/1.22 var(--font); }
-  html body ul.yemekler.iki > li.cok, html body ul.yemekler.iki > li.not { grid-column: 1 / -1; padding: 0 !important; }
-  html body ul.yemekler.iki > li.not { padding: 8px 0 !important; }
-  html body ul.yemekler.iki .yf-grup, html body ul.yemekler.iki .yf-grup .yf, html body ul.yemekler.iki .yf-s .yf { width: 50px; height: 50px; border-radius: 15px; }
-  html body ul.yemekler.iki .yf-grup { grid-row: 1 / 5; align-self: center; } html body ul.yemekler.iki .yf-metin { grid-column: 2; grid-row: 2; } html body ul.yemekler.iki .yf-fiyat { grid-column: 2; grid-row: 3; }
-  html body ul.yemekler.iki .yf-fiyat { margin-top: 2px; text-align: start; font: 600 13px/1.25 var(--font); letter-spacing: 0; white-space: normal; } html body ul.yemekler.iki .yf-fiyat b { margin-inline-end: 7px; font-weight: 800; white-space: nowrap; } html body ul.yemekler.iki .yf-fiyat small { margin: 0; opacity: 1; font: 500 12.5px/1.25 var(--font); color: var(--soluk); white-space: normal; }
-  .iki .yf-fiyat b, .iki .yf-fiyat small { unicode-bidi: isolate; }
-  .iki .yf-sb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .iki .yf-sk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
-  html body .iki .yf-s, html body .iki li.ana .yf-s { grid-template-columns: 50px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 10px; min-height: 60px; padding: 5px 0; }
-  .iki .yf-s .yf { grid-row: 1 / 5; align-self: center; }
-  /* seçili olan: fotoğrafın çevresinde ince çerçeve ve onay işareti */
-  html body .iki .yf-s input, html body .iki .yf-s input:checked { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 15px; } .iki .yf-s input::after { content: none; }
-  html body .iki .yf-s .yf { transition: box-shadow .18s; } html body .iki .yf-s:has(:checked) .yf { box-shadow: 0 0 0 2px var(--kart), 0 0 0 3.5px var(--yazi) !important; }
-  .iki .yf-s:has(:checked)::after { content: ""; position: absolute; z-index: 2; left: 38px; top: 2px; width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--kart); background: var(--yazi); pointer-events: none; }
-  .iki .yf-s:has(:checked)::before { content: ""; position: absolute; z-index: 3; left: 45px; top: 7px; width: 4px; height: 7px; border: solid var(--kart); border-width: 0 1.8px 1.8px 0; transform: rotate(42deg); pointer-events: none; }
-  [dir="rtl"] .iki .yf-s:has(:checked)::after { left: auto; right: 38px; } [dir="rtl"] .iki .yf-s:has(:checked)::before { left: auto; right: 46px; }
-  .iki .yf-s:not(:has(:checked)) .yf-metin { color: var(--soluk); }
-  .iki .yf-sk.uc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; margin: 7px 0 5px; padding: 11px 0 9px; border: solid var(--cizgi); border-width: 1px 0; }
-  html body .iki .uc .yf-s, html body .iki li.ana .uc .yf-s { display: flex; flex-direction: column; align-items: flex-start; padding: 0; }
-  html body ul.yemekler.iki .uc .yf-s .yf { width: 100%; height: 80px; align-self: stretch; border-radius: 17px; } .iki .uc .yf-s .yf img { width: 100%; height: 100%; object-fit: cover; }
-  html body ul.yemekler.iki .uc .yf-metin, html body ul.yemekler.iki .uc .yf-fiyat { flex: none; width: 100%; margin-inline: 0; } html body ul.yemekler.iki .uc .yf-metin { margin-top: 8px; font-size: 13.5px; }
-  .iki .uc .yf-s:has(:checked)::after, [dir="rtl"] .iki .uc .yf-s:has(:checked)::after { left: auto; right: 5px; top: 5px; width: 20px; height: 20px; } .iki .uc .yf-s:has(:checked)::before, [dir="rtl"] .iki .uc .yf-s:has(:checked)::before { left: auto; right: 14px; top: 11px; }
-  .yf-ozet { margin-top: 6px; padding: 12px 0 0; border-top: 1px solid var(--cizgi); border-radius: 0; background: none; } .yf-oz-ust > b { font-size: 24px; color: var(--yazi); }
+  html body ul.yemekler.liste li.fotolu, html body .liste .yf-s { display: grid !important; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 0 12px !important; min-height: 50px; padding: 3px 0 !important; font: 700 15px/1.22 var(--font); }
+  html body ul.yemekler.liste li.fotolu.cok { display: block !important; min-height: 0; padding: 0 !important; }
+  html body .liste .yf-grup, html body .liste .yf-grup .yf, html body .liste .yf-s .yf { width: 42px; height: 42px; border-radius: 13px; } html body .liste .yf-s .yf { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 30, 70, .07) !important; }
+  html body .liste .yf-grup.cift .yf { width: 29px; height: 29px; border-radius: 10px; } html body .liste .yf-grup.cift .yf + .yf { left: 17px; top: 17px; width: 25px; height: 25px; border-radius: 9px; box-shadow: 0 0 0 2px var(--kart) !important; }
+  html body ul.yemekler.liste { display: block; } html body ul.yemekler.liste > li { margin: 0 !important; border-top: 0 !important; }
+  .liste .yf-veya { font-weight: 500; color: var(--soluk); }
+  html body ul.yemekler.liste .yf-fiyat { font: 700 15px/1.2 var(--font); letter-spacing: -.01em; } html body ul.yemekler.liste .yf-fiyat small { display: block; margin: 1px 0 0; opacity: 1; font: 500 12.5px/1.2 var(--font); letter-spacing: 0; color: var(--soluk); } .liste .yf-fiyat b, .liste .yf-fiyat small { unicode-bidi: isolate; }
+  html body ul.yemekler.liste > li.not { padding: 8px 0 !important; }
+  .yf-ozet { margin-top: 0; padding: 11px 0 0; border-top: 1px solid var(--cizgi); border-radius: 0; background: none; } .yf-oz-ust > b { font-size: 24px; color: var(--yazi); }
   .yf-oz-ust ~ .yf-oz-ek { margin-top: 5px; padding-top: 0; border: 0; } .yf-oz-ek > span { font-weight: 500; color: var(--soluk); } .yf-oz-ek img { width: 28px; height: 28px; border-radius: 9px; } .yf-ozet p { margin-top: 4px; font-size: 12.5px; }
   @media (min-width: 960px) {
-    html body ul.yemekler.iki, .iki .yf-sk { column-gap: 24px; } html body ul.yemekler.iki > li, html body ul.yemekler.iki > li.fotolu, html body .iki .yf-s, html body .iki li.ana .yf-s { grid-template-columns: 62px minmax(0, 1fr); column-gap: 14px !important; min-height: 78px; font-size: 15.5px; }
-    html body ul.yemekler.iki .yf-grup, html body ul.yemekler.iki .yf-grup .yf, html body ul.yemekler.iki .yf-s .yf { width: 62px; height: 62px; border-radius: 18px; } .iki .yf-s:has(:checked)::after { left: 50px; top: 5px; } .iki .yf-s:has(:checked)::before { left: 57px; top: 10px; }
-    html body ul.yemekler.iki .uc .yf-s .yf { height: 128px; border-radius: 20px; } html body ul.yemekler.iki .uc .yf-metin { font-size: 15.5px; } html body ul.yemekler.iki .yf-fiyat { font-size: 14.5px; } html body ul.yemekler.iki .yf-fiyat small { font-size: 13.5px; }
+    html body ul.yemekler.liste li.fotolu, html body .liste .yf-s { grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 16px !important; min-height: 64px; font-size: 16.5px; } html body .liste .yf-grup, html body .liste .yf-grup .yf, html body .liste .yf-s .yf { width: 52px; height: 52px; border-radius: 15px; } html body ul.yemekler.liste .yf-fiyat { font-size: 16.5px; } html body ul.yemekler.liste .yf-fiyat small { font-size: 13.5px; }
   }
   `;
   document.head.appendChild(css);
@@ -1996,21 +1971,20 @@
   }
   function tlYaz(v) { return (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",")) + " ₺"; }
 
-  /* Seçenekli yemeklerde hangisinin seçildiği (sayfa açık kaldıkça hatırlanır) */
-  const SECIM = {};
-  function secenekKur(li, parcalar, fiyatlar, yer, ad, anahtar, degisti) {
+  /* Aynı çeşidin seçenekleri: her biri kendi satırında, ikinciden itibaren adın önünde "veya" */
+  function secenekKur(li, parcalar, fiyatlar, yer) {
     li.textContent = ""; li.classList.add("fotolu", "cok");
-    const b = document.createElement("p"); b.className = "yf-sb"; b.textContent = "Birini seç"; li.appendChild(b);
-    const k = document.createElement("div"); k.setAttribute("role", "radiogroup"); k.setAttribute("aria-label", "Birini seç"); li.appendChild(k); k.className = "yf-sk" + (parcalar.length > 2 ? " uc" : "");
     parcalar.forEach((p, i) => {
       const g = fotoBul(p, yer), f = fiyatlar[i], s = document.createElement("div"); s.className = "yf-s";
       const r = document.createElement("button"); r.type = "button"; r.className = "yf"; r.title = p; r.setAttribute("aria-label", p + (temsiliMi(g) ? " temsili görseli" : " fotoğrafı"));
       const im = document.createElement("img"); im.src = resimSrc(g); im.alt = ""; r.appendChild(im); r.onclick = e => { e.stopPropagation(); buyut(g, p); };
-      const m = document.createElement("span"); m.className = "yf-metin"; const a = document.createElement("span"); a.textContent = p; m.appendChild(a);
-      const fe = document.createElement("span"), gs = document.createElement("small"); fe.className = "yf-fiyat"; gs.textContent = f ? f.g : "Fiyat yok"; if (f) { const fb = document.createElement("b"); fb.textContent = tlYaz(f.tl); fe.appendChild(fb); } fe.appendChild(gs);
-      const n = document.createElement("input"); n.type = "radio"; n.name = ad; n.checked = i === (SECIM[anahtar] || 0); n.setAttribute("aria-label", p); n.onchange = () => { SECIM[anahtar] = i; degisti(); };
-      s.append(r, m, fe, n); k.appendChild(s);
+      const m = document.createElement("span"); m.className = "yf-metin"; if (i) { const v = document.createElement("span"); v.className = "yf-veya"; v.textContent = "veya"; m.append(v, " "); } const a = document.createElement("span"); a.textContent = p; m.appendChild(a);
+      s.append(r, m, fiyatYaz(f)); li.appendChild(s);
     });
+  }
+  function fiyatYaz(f) {
+    const e = document.createElement("span"), k = document.createElement("small"); e.className = "yf-fiyat"; k.textContent = f ? f.g : "Fiyat yok";
+    if (f) { const b = document.createElement("b"); b.textContent = tlYaz(f.tl); e.appendChild(b); } e.appendChild(k); return e;
   }
 
   function guncelle(ul) {
@@ -2020,11 +1994,8 @@
     if (!kimlik) return;
     const [yer, tarih, ogun] = kimlik.split("_");
     const fiyatli = yer !== "unievi" && (ogun === "kahvalti" || ogun === "aksam");
-    ul.classList.toggle("iki", fiyatli && !!ul.querySelector("li:not(.bos-menu):not(.bos):not(.not)"));   // iki sütun: bütün öğün tek telefon ekranına sığar
-    let fMin = 0, fSay = 0;
-    const secmeli = [];   // [seçim anahtarı, fiyatlar]
-    const satirFiyat = [];   // ana yemeği bulmak için: [li, en yüksek fiyat]
-    const toplam = () => fMin + secmeli.reduce((t, [a, fs]) => { const f = fs[SECIM[a] || 0]; return t + (f ? f.tl : 0); }, 0);
+    let fiyatVar = false;
+    ul.classList.toggle("liste", fiyatli && !!ul.querySelector("li:not(.bos-menu):not(.bos):not(.not)"));   // yurt öğünleri: her yemek tek satır
     const genel = yer === "unievi" ? "unievi" : "yurt";
 
     const yoneticiMi = false; // elle fotoğraf ekleme kaldırıldı
@@ -2047,13 +2018,11 @@
       if (!yazi) return;
 
       const parcalar = seceneklereAyir(yazi);
-      li.classList.remove("cok", "ana");
-      if (yer === "unievi" && sira === 0) li.classList.add("ana");
+      li.classList.remove("cok");
       if (fiyatli && parcalar.length > 1) {
         const sonek = parcalar[parcalar.length - 1].split(/\s+/).pop();   // "Zeytinli / peynirli açma": fiyat "Zeytinli açma" diye aranır
-        const fs = parcalar.map(p => kykFiyat(/^\S+(lı|li|lu|lü)$/i.test(p) ? p + " " + sonek : p, ogun)), a = kimlik + ":" + sira;
-        secenekKur(li, parcalar, fs, genel, (ul.id || "menu") + "-" + sira, a, () => { const e = ul.parentNode.querySelector(".yf-oz-ust b"); if (e) e.textContent = tlYaz(toplam()); });
-        secmeli.push([a, fs]); if (fs.some(Boolean)) { fSay++; satirFiyat.push([li, Math.max(...fs.filter(Boolean).map(f => f.tl))]); }
+        const fs = parcalar.map(p => kykFiyat(/^\S+(lı|li|lu|lü)$/i.test(p) ? p + " " + sonek : p, ogun));
+        secenekKur(li, parcalar, fs, genel); if (fs.some(Boolean)) fiyatVar = true;
         return;
       }
       let secenekler = [];
@@ -2113,9 +2082,9 @@
       if (fiyatli) {
         const f = kykFiyat(li.dataset.yemek, ogun);
         if (f) {
-          fMin += f.tl; fSay++; satirFiyat.push([li, f.tl]);
+          fiyatVar = true;
           const metin = li.querySelector(".yf-metin") || li;
-          const fe = document.createElement("span"); fe.className = "yf-fiyat"; fe.innerHTML = `<b>${tlYaz(f.tl)}</b><small>${f.g}</small>`; li.appendChild(fe);
+          li.appendChild(fiyatYaz(f));
           metin.querySelectorAll(":scope > .yf-besin").forEach(x => x.remove());
         }
       }
@@ -2141,15 +2110,12 @@
       }
     });
 
-    if (ogun === "aksam" && satirFiyat.length) satirFiyat.reduce((x, y) => y[1] > x[1] ? y : x)[0].classList.add("ana");
-
-    /* Özet: öğünün değeri ya da enerjisi ile menünün yanında verilenler tek alanda (yurt ve Üniversite Evi aynı düzen) */
+    /* Özet: Üniversite Evi öğününün enerjisi ile menünün yanında verilenler tek alanda (yurt ve Üniversite Evi aynı düzen) */
     if (ul.querySelector("li:not(.bos-menu):not(.bos):not(.not)")) {
       const oz = document.createElement("div"); oz.className = "yf-ozet"; let ic = "", dip = "";
       const f = v => String(v).replace(".", ",");
-      if (fiyatli && fSay >= 2) {
-        ic = `<div class="yf-oz-ust"><span>Öğün değeri</span><b>${tlYaz(toplam())}</b></div>`;
-        dip = `GSB Elazığ 2026–2027 listesine göre${secmeli.length ? ", seçimine göre değişir" : ""}`;
+      if (fiyatVar) {
+        dip = "GSB Elazığ 2026–2027 listesine göre";
       } else if (besin && besin.t) {
         const t = besin.t;
         ic = `<div class="yf-oz-ust"><span>Toplam enerji</span><b>${t[0]}<small> kcal</small></b></div><div class="yf-oz-besin"><span>Protein <b>${f(t[1])} g</b></span><span>Karbonhidrat <b>${f(t[2])} g</b></span><span>Yağ <b>${f(t[3])} g</b></span></div>`;

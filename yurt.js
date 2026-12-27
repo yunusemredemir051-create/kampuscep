@@ -109,5 +109,13 @@
     $(".yh-gonder", ic).onclick = async function () { if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) {} } else { var l = document.createElement("a"); l.href = u; l.download = f.name; l.click(); } };
   };
 
+  /* Telefonda üst çubuk (site bağlantısı, koyu mod) sayfanın sonunda durur; tarayıcının üst şeridi gökyüzünün rengini alır */
+  addEventListener("load", function () {
+    var u = $(".ust"), m = $('meta[name="theme-color"]'), dar = matchMedia("(max-width: 959px)"), ana = $("main"), son = $("main > footer"), gok = { sabah: "#b1bfd3", gunduz: "#86b6d5", aksam: "#6b5a86", gece: "#1e2943" };
+    function renk() { var r = document.documentElement.dataset.tema === "koyu" ? "#1e2943" : gok[document.documentElement.dataset.vakit]; if (dar.matches && m && r && m.content !== r) m.content = r; }
+    function yer() { if (!u) return; u.classList.toggle("alta", dar.matches); ana.insertBefore(u, dar.matches ? son : ana.firstChild); renk(); }
+    yer(); dar.addEventListener("change", yer); if (m) new MutationObserver(renk).observe(m, { attributes: true });
+  });
+
   goster(0); O.durum(kimlik("durum")); O.kar($(".yh-resim"));
 })();

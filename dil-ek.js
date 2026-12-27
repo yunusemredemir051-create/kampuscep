@@ -1754,7 +1754,6 @@ Arkadaşlarınla oyna|Play with friends|Bi hevalan re bilîze|العب مع أص
 1 yumurta + 30 g peynir|1 egg + 30 g cheese|1 hêk + 30 g penîr|بيضة واحدة + 30 غ جبن
 porsiyon|portion|porsiyon|حصة
 1 yumurta|1 egg|1 hêk|بيضة واحدة
-GSB Elazığ 2026–2027 listesine göre, seçimine göre değişir|Based on the GSB Elazığ 2026–2027 list, varies with your choice|Li gorî lîsteya GSB Elazığê ya 2026–2027, li gorî hilbijartina te diguhere|بحسب قائمة GSB إلازيغ 2026–2027، ويتغير حسب اختيارك
 Puan için masada en az iki gerçek oyuncu olmalı.|A table needs at least two real players to earn points.|Ji bo pûanan divê li maseyê herî kêm du lîstikvanên rastîn hebin.|يلزم وجود لاعبين حقيقيين اثنين على الأقل لكسب النقاط.
 puanın saklandı. Google ile giriş yapınca tabloya yazılır.|points saved. Sign in with Google to add them to the leaderboard.|pûanên te hatin parastin. Dema bi Google têkevî li tabloyê tên nivîsandin.|نقطة محفوظة. سجّل الدخول عبر Google لإضافتها إلى الجدول.
 Yeni masa kur|Set up a new table|Maseyeke nû deyne|أنشئ طاولة جديدة
@@ -2091,7 +2090,7 @@ PDF'yi ayrı aç|Open the PDF separately|PDF'yê cuda veke|افتح PDF منفص
 Yemek ara|Search for a dish|Li xwarinê bigere|ابحث عن طبق
 Diğer günler|Other days|Rojên din|أيام أخرى
 Gün seç|Choose a day|Rojekê hilbijêre|اختر يومًا
-Birini seç|Choose one|Yekê hilbijêre|اختر واحدًا
+veya|or|an jî|أو
 Fiyat yok|No price|Biha tune|لا يوجد سعر
 Kahvaltı açık|Breakfast is open|Taştê vekirî ye|الفطور متاح الآن
 Akşam yemeği açık|Dinner is open|Şîv vekirî ye|العشاء متاح الآن

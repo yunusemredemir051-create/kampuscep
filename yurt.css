@@ -11,9 +11,8 @@ main { max-width: 600px; margin: 0 auto; padding: 0 16px 48px; }
 .baslik-g { position: relative; isolation: isolate; height: 190px; margin: -22px -16px 0; padding: 18px 20px 0; color: var(--hy); }
 .baslik-g h1 { max-width: 7em; margin: 3px 0 0; font: 800 clamp(23px, 6.7vw, 28px)/1.06 var(--font-b); letter-spacing: -.045em; color: inherit; }
 .baslik-g .alt { margin: 0; font: 600 14.5px/1.35 var(--font); color: inherit; opacity: .88; }
-.baslik-g > .yurt-b, .baslik-g > .kar-bina { position: absolute; right: 10px; bottom: 14px; width: min(46%, 184px); z-index: -1; } [dir=rtl] .baslik-g > .yurt-b, [dir=rtl] .baslik-g > .kar-bina { right: auto; left: 10px; } .baslik-g .yh-durum { flex-direction: column; font-size: 14px; }
+.baslik-g > .yurt-b { position: absolute; right: 10px; bottom: 14px; width: min(46%, 184px); z-index: -1; } [dir=rtl] .baslik-g > .yurt-b { right: auto; left: 10px; } .baslik-g .yh-durum { flex-direction: column; font-size: 14px; }
 .baslik-g .yurt-b { height: auto; display: block; }
-.baslik-g .kar-bina .yurt-b { width: 100%; }
 
 /* ---- Gün seçimi, arama, paylaşma ---- */
 .yh-ust { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 46px 46px; gap: 8px; align-items: center; margin-bottom: 10px; } .yh-arac { display: contents; } .yh-arac .yh-ara { grid-column: 1 / -1; }
@@ -54,12 +53,20 @@ footer { margin-top: 22px; text-align: center; color: var(--soluk); font-size: 1
 @keyframes yh-yuksel { from { transform: translateY(28px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .yh-p { animation: none; } .yh-kay { transition: none; } }
 
+/* ---- Telefon: üstte çubuk yok, gökyüzü ekranın en tepesinden başlar. Çubuktaki düğmeleri yurt.js sayfanın sonuna taşır ---- */
+@media (max-width: 959px) {
+  .ust:not(.alta) { display: none !important; }
+  .baslik-g { height: 214px; margin-top: 0; padding-top: 26px; }
+  .yh-resim { top: calc(-1 * max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))); }
+  body div.ust.alta { margin: 22px 0 0; padding: 0; } body div.ust.alta::before { content: none; }
+}
+
 /* ---- Bilgisayar: geniş karşılama, altında iki sütun ---- */
 @media (min-width: 960px) {
   main { max-width: 1180px; padding: 0 28px 64px; }
   .baslik-g { height: 400px; margin: -22px calc(50% - 50vw) 0; padding: 76px max(28px, calc(50vw - 562px)) 0; }
   .baslik-g h1 { max-width: 9em; font-size: 58px; line-height: 1; } .baslik-g .alt { margin-bottom: 10px; font-size: 18px; } .yh-durum { font-size: 19px; margin-top: 18px; }
-  .baslik-g > .yurt-b, .baslik-g > .kar-bina { left: auto; right: max(28px, calc(50vw - 562px)); bottom: 18px; width: 470px; } .baslik-g .yh-durum { flex-direction: row; }
+  .baslik-g > .yurt-b { left: auto; right: max(28px, calc(50vw - 562px)); bottom: 18px; width: 470px; } .baslik-g .yh-durum { flex-direction: row; }
   .gun-sec { width: 440px; } .yh-ust { grid-template-columns: 440px minmax(0, 1fr) auto; gap: 16px; margin-bottom: 24px; } .yh-arac .yh-ac { display: none; } .yh-arac .yh-ara, .yh-arac .yh-ara[hidden] { display: flex; grid-column: auto; order: 0; border-radius: 27px; } .yh-pay { display: flex; gap: 8px; width: auto; height: 54px; padding: 0 22px; border-radius: 27px; } .yh-pay span { display: inline; }
   .yh-iki { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 24px; align-items: start; } .kart { padding: 26px; margin-bottom: 24px; } .kart h2 { font-size: 26px; }
   .yh-iki .vitrin { margin-top: 0 !important; margin-bottom: 24px !important; }
