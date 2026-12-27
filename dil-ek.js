@@ -5,6 +5,289 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+en az|at least|herî kêm|على الأقل
+En çok kullandıkların|Your most used|Yên ku tu herî zêde bi kar tînî|الأكثر استخدامًا لديك
+Finaller için|For finals|Ji bo fînalan|للامتحانات النهائية
+Dönem, genel ve hedef ortalama|Term, overall and target GPA|Navînciya demsalê, giştî û armancê|معدل الفصل والعام والمستهدف
+Haftanı kur, resim olarak kaydet|Build your week, save as an image|Hefteya xwe ava bike, wek wêne tomar bike|رتّب أسبوعك واحفظه كصورة
+Birim çevirici|Unit converter|Veguherîna yekeyan|محوّل الوحدات
+Uzunluk, ağırlık, sıcaklık ve dahası|Length, weight, temperature and more|Dirêjahî, giranî, germahî û zêdetir|الطول والوزن والحرارة والمزيد
+Final çalışma planı|Finals study plan|Plana xebata fînalê|خطة الدراسة للنهائي
+Konularını günlere böl|Spread your topics over the days|Mijarên xwe li rojan parve bike|وزّع مواضيعك على الأيام
+Ödev ve belge|Homework and documents|Erk û belge|الواجبات والمستندات
+PDF araçları|PDF tools|Amûrên PDF|أدوات PDF
+Fotoğraftan PDF, birleştir, küçült|Photos to PDF, merge, shrink|Ji wêneyan PDF, yek bike, biçûk bike|صور إلى PDF، دمج، تصغير
+Kaynakça hazırla|Make a bibliography|Çavkaniyan amade bike|إعداد قائمة المراجع
+APA ve IEEE biçiminde|In APA and IEEE style|Bi şêwaza APA û IEEE|بأسلوب APA و IEEE
+Kelime ve karakter sayacı|Word and character counter|Jimêrerê peyv û tîpan|عدّاد الكلمات والأحرف
+Ödevin kaç kelime, gör|See how long your homework is|Bibîne erka te çend peyv e|اعرف عدد كلمات واجبك
+Karekod oluştur|Create a QR code|QR kodê çêke|إنشاء رمز QR
+Bağlantı, yazı ya da Wi-Fi|Link, text or Wi-Fi|Girêdan, nivîs an Wi-Fi|رابط أو نص أو Wi-Fi
+Günlük hayat|Daily life|Jiyana rojane|الحياة اليومية
+Bütçe|Budget|Budce|الميزانية
+Ay sonuna ne kadar kaldı?|How much is left for the month?|Heta dawiya mehê çiqas ma?|كم بقي حتى نهاية الشهر؟
+Ev masrafı bölüştür|Split house costs|Mesrefa malê parve bike|تقسيم مصاريف البيت
+Kim kime ne kadar verecek?|Who owes whom, and how much?|Kî dê çiqasî bide kê?|من يدفع لمن وكم؟
+Yurt hatırlatıcısı|Dorm reminder|Bîrxistina wargehê|منبّه السكن
+Çamaşır ve yemek saati|Laundry and meal times|Demê cilşûştin û xwarinê|مواعيد الغسيل والطعام
+Araç ara|Search tools|Li amûran bigere|ابحث عن أداة
+Bu adla bir araç yok. Başka bir kelime dene.|No tool with that name. Try another word.|Bi vî navî amûrek tune. Peyveke din biceribîne.|لا توجد أداة بهذا الاسم. جرّب كلمة أخرى.
+Açılıyor…|Opening…|Vedibe…|جارٍ الفتح…
+Araç açılamadı. İnternetini kontrol edip yeniden dene.|The tool couldn't open. Check your internet and try again.|Amûr venebû. Înterneta xwe kontrol bike û dîsa biceribîne.|تعذّر فتح الأداة. تحقق من الإنترنت وحاول مجددًا.
+100’lük|Out of 100|Ji 100an|من 100
+Not sistemi|Grading system|Pergala notan|نظام الدرجات
+Derslerimi getir|Add my courses|Dersên min bîne|أضف موادي
+Önceki dönemler|Previous terms|Demsalên berê|الفصول السابقة
+Genel ortalaman|Your overall GPA|Navînciya te ya giştî|معدلك العام
+Toplam AKTS|Total ECTS|AKTS ya giştî|مجموع ECTS
+Ortalamam şu olsun|The GPA I want|Bila navînciya min ev be|المعدل الذي أريده
+Hedefin|Your target|Armanca te|هدفك
+Hedefini yaz, bu dönem kaç ortalama gerektiğini gör.|Enter your target and see the GPA you need this term.|Armanca xwe binivîse, bibîne vê demsalê çi navîncî pêwîst e.|اكتب هدفك لترى المعدل المطلوب هذا الفصل.
+Bölümün hangi not sistemini kullanıyorsa onu seç. AKTS kredileri ders bilgi formunda yazar.|Pick the grading system your department uses. ECTS credits are on the course information form.|Pergala notan a ku beşa te bi kar tîne hilbijêre. Krediyên AKTS di forma agahiya dersê de ne.|اختر نظام الدرجات الذي يستخدمه قسمك. نقاط ECTS مكتوبة في نموذج معلومات المادة.
+Bu hedefin zaten üstünde kalıyorsun.|You already stay above this target.|Tu jixwe li ser vê armancê dimînî.|أنت أعلى من هذا الهدف أصلًا.
+Bu dönem gereken ortalama|GPA needed this term|Navînciya pêwîst a vê demsalê|المعدل المطلوب هذا الفصل
+Her dersten en az|At least, in every course|Ji her dersê herî kêm|على الأقل في كل مادة
+Bu dönem yetişmiyor.|Not reachable this term.|Vê demsalê nagihîje.|لا يمكن بلوغه هذا الفصل.
+Önce bu dönemki derslerini yaz.|First enter this term's courses.|Pêşî dersên vê demsalê binivîse.|اكتب أولًا مواد هذا الفصل.
+Vize notunu 0 ile 100 arasında yaz|Enter a midterm grade from 0 to 100|Nota vîzeyê di navbera 0 û 100 de binivîse|اكتب درجة النصفي بين 0 و100
+Önce vize notunu yaz.|Enter your midterm grade first.|Pêşî nota vîzeyê binivîse.|اكتب درجة النصفي أولًا.
+Bu dersi sakla|Save this course|Vê dersê tomar bike|احفظ هذه المادة
+Sakla|Save|Tomar bike|احفظ
+Sakladığın dersler|Saved courses|Dersên te yên tomarkirî|المواد المحفوظة
+Pay ders bilgi formunda yazar; ara sınav %40 ile %60 arasında sayılır ve finalde en az 50 gerekir. Çan sistemi uygulanan derslerde harf notu değişebilir.|The share is on the course information form; the midterm counts for 40% to 60% and you need at least 50 in the final. Letter grades may differ in courses graded on a curve.|Par di forma agahiya dersê de ye; vîze di navbera %40 û %60 de tê hesibandin û di fînalê de herî kêm 50 pêwîst e. Di dersên bi pergala çanê de nota tîpî dikare biguhere.|النسبة مكتوبة في نموذج معلومات المادة؛ يُحتسب النصفي بين 40% و60% ويلزم 50 على الأقل في النهائي. قد تتغير الدرجة الحرفية في المواد التي تعتمد المنحنى.
+Yönetmeliğe göre teorik derslerin en az %70’ine, uygulamaların en az %80’ine katılman gerekir. Yoklamayı dersin hocası tutar, son söz onundur.|By regulation you must attend at least 70% of theory classes and 80% of practical ones. The lecturer keeps attendance and has the final say.|Li gorî rêziknameyê divê tu herî kêm beşdarî %70ê dersên teorîk û %80ê yên pratîk bibî. Mamoste amadebûnê digire, gotina dawî ya wî/wê ye.|حسب اللائحة يجب حضور 70% على الأقل من الدروس النظرية و80% من العملية. المدرّس يسجّل الحضور وله الكلمة الأخيرة.
+Bir saat azalt|One hour less|Saetekê kêm bike|ساعة أقل
+Bir saat ekle|One hour more|Saetekê zêde bike|ساعة أكثر
+gün kaldı|days left|roj man|يوم متبقٍ
+Başarılar|Good luck|Serkeftin|بالتوفيق
+Saat (isteğe bağlı)|Time (optional)|Saet (ne mecbûrî)|الساعة (اختياري)
+Sınavı sil|Delete exam|Azmûnê jê bibe|حذف الامتحان
+Süreler|Durations|Dem|المدد
+Hazır süreler|Preset durations|Demên amade|مدد جاهزة
+Çalışma (dakika)|Work (minutes)|Xebat (deqe)|العمل (دقيقة)
+Mola (dakika)|Break (minutes)|Navber (deqe)|الاستراحة (دقيقة)
+Son 7 gün|Last 7 days|7 rojên dawî|آخر 7 أيام
+Ne çalışıyorsun?|What are you working on?|Tu li ser çi dixebitî?|ماذا تدرس الآن؟
+Bu güne ders eklemedin.|No classes on this day yet.|Te ji bo vê rojê ders zêde nekir.|لم تضف مواد لهذا اليوم.
+Bitiş|End|Dawî|النهاية
+Derslik (isteğe bağlı)|Classroom (optional)|Dersxane (ne mecbûrî)|القاعة (اختياري)
+Gün|Day|Roj|اليوم
+Haftan|Your week|Hefteya te|أسبوعك
+Haftalık ders programı|Weekly timetable|Bernameya dersan a hefteyî|جدول الدروس الأسبوعي
+Resim olarak kaydet|Save as image|Wek wêne tomar bike|احفظ كصورة
+Bitiş saati başlangıçtan sonra olmalı.|The end time must be after the start.|Divê dema dawî piştî destpêkê be.|يجب أن تكون النهاية بعد البداية.
+Sınavların|Your exams|Azmûnên te|امتحاناتك
+Sınav günü|Exam day|Roja azmûnê|يوم الامتحان
+Kaç konu var?|How many topics?|Çend mijar hene?|كم موضوعًا؟
+Plana ekle|Add to plan|Li planê zêde bike|أضف إلى الخطة
+Notlardaki derslerimden seç|Pick from my courses in Notes|Ji dersên min ên di Notan de hilbijêre|اختر من موادي في الملاحظات
+Genel tekrar|General review|Dubarekirina giştî|مراجعة عامة
+Sınavlarını ekle, konularını kalan günlere bölelim. Yetiştiremediğin gün olursa plan kendini yeniler.|Add your exams and we'll spread your topics over the days left. If you miss a day, the plan updates itself.|Azmûnên xwe zêde bike, em mijaran li rojên mayî parve bikin. Heke rojek bimîne, plan xwe nû dike.|أضف امتحاناتك لنوزّع المواضيع على الأيام المتبقية. إن فاتك يوم تتجدد الخطة تلقائيًا.
+Fotoğraftan|From photos|Ji wêneyan|من الصور
+Birleştir|Merge|Yek bike|دمج
+Küçült|Shrink|Biçûk bike|تصغير
+İşlem|Action|Kar|العملية
+Fotoğraf seç|Choose photos|Wêneyan hilbijêre|اختر صورًا
+Her fotoğraf bir sayfa olur|Each photo becomes a page|Her wêne dibe rûpelek|كل صورة تصبح صفحة
+PDF seç|Choose a PDF|PDF hilbijêre|اختر ملف PDF
+PDF ya da fotoğraf ekle|Add PDFs or photos|PDF an wêne zêde bike|أضف ملفات PDF أو صورًا
+Sıraya göre tek dosya olur|Joined into one file in this order|Li gorî rêzê dibe yek pel|تُجمع في ملف واحد بالترتيب
+Sayfalar resme çevrilir, yazılar seçilemez olur|Pages become images, so text can't be selected|Rûpel dibin wêne, nivîs êdî nayê hilbijartin|تتحول الصفحات إلى صور فلا يمكن تحديد النص
+Ne kadar küçülsün?|How much smaller?|Çiqas biçûk bibe?|ما مقدار التصغير؟
+Az|A little|Hindik|قليلًا
+Çok|A lot|Pir|كثيرًا
+PDF hazır|PDF ready|PDF amade ye|ملف PDF جاهز
+PDF yap|Make PDF|PDF çêke|أنشئ PDF
+PDF’i kaydet|Save PDF|PDF tomar bike|احفظ PDF
+Yeni dosya|New file|Pelê nû|ملف جديد
+Dosyaların telefonundan çıkmaz, her şey burada yapılır. Sayfadan ayrılınca listeden silinir.|Your files never leave your phone; everything happens here. The list is cleared when you leave the page.|Pelên te ji telefona te dernakevin, her tişt li vir tê kirin. Dema tu ji rûpelê derkevî ji lîsteyê tên jêbirin.|ملفاتك لا تغادر هاتفك وكل شيء يتم هنا. تُمسح القائمة عند مغادرة الصفحة.
+Fotoğraf hazırlanıyor…|Preparing photo…|Wêne tê amadekirin…|جارٍ تجهيز الصورة…
+Burada fotoğraf seç. PDF için Birleştir’i kullan.|Choose photos here. Use Merge for PDFs.|Li vir wêne hilbijêre. Ji bo PDF “Yek bike” bi kar bîne.|اختر صورًا هنا. لملفات PDF استخدم «دمج».
+Bir PDF dosyası seç.|Choose a PDF file.|Pelekî PDF hilbijêre.|اختر ملف PDF.
+En fazla 60 dosya eklenebilir.|You can add up to 60 files.|Herî zêde 60 pel dikarin werin zêdekirin.|يمكن إضافة 60 ملفًا كحد أقصى.
+Dosya çok büyük, en fazla 100 MB olabilir.|The file is too big; the limit is 100 MB.|Pel pir mezin e, herî zêde 100 MB dibe.|الملف كبير جدًا، الحد الأقصى 100 م.ب.
+PDF şifreli. Şifresini kaldırıp yeniden dene.|The PDF is password protected. Remove the password and try again.|PDF bi şîfre ye. Şîfreyê rake û dîsa biceribîne.|الملف محمي بكلمة مرور. أزلها وحاول مجددًا.
+Bu işlem için bir kez internete bağlanman gerekiyor.|You need to go online once for this.|Ji bo vî karî divê tu carekê bi înternetê ve girê bidî.|يلزم الاتصال بالإنترنت مرة واحدة لهذه العملية.
+Birleştirmek için en az iki dosya ekle.|Add at least two files to merge.|Ji bo yekkirinê herî kêm du pelan zêde bike.|أضف ملفين على الأقل للدمج.
+Bu PDF zaten küçük, daha fazla küçülmüyor.|This PDF is already small and can't shrink further.|Ev PDF jixwe biçûk e, bêtir biçûk nabe.|هذا الملف صغير أصلًا ولا يمكن تصغيره أكثر.
+Uygulama şimdilik dosya kaydedemiyor. Siteyi Chrome’da açıp yeniden dene.|The app can't save files yet. Open the site in Chrome and try again.|Sepan hê nikare pelan tomar bike. Malperê di Chrome de veke û dîsa biceribîne.|لا يستطيع التطبيق حفظ الملفات حاليًا. افتح الموقع في Chrome وحاول مجددًا.
+Kopyalanamadı, yazıyı seçip kendin kopyala.|Couldn't copy. Select the text and copy it yourself.|Nehat kopîkirin, nivîsê hilbijêre û bi xwe kopî bike.|تعذّر النسخ. حدّد النص وانسخه بنفسك.
+Biçim|Style|Şêwaz|الأسلوب
+Kaynaklarını ekle, listen sıralı ve kopyalamaya hazır olsun.|Add your sources and get an ordered list ready to copy.|Çavkaniyên xwe zêde bike, lîsteya te rêzkirî û ji bo kopîkirinê amade be.|أضف مراجعك لتحصل على قائمة مرتبة جاهزة للنسخ.
+Kaynak ekle|Add source|Çavkaniyê zêde bike|أضف مرجعًا
+Kaynak türü|Source type|Cureyê çavkaniyê|نوع المرجع
+Kitap|Book|Pirtûk|كتاب
+Makale|Article|Gotar|مقال
+İnternet|Website|Înternet|إنترنت
+Tez|Thesis|Tez|رسالة
+Yazarlar (her satıra bir kişi)|Authors (one per line)|Nivîskar (her rêzekê kesek)|المؤلفون (واحد في كل سطر)
+Yazar bir kurum|The author is an organisation|Nivîskar sazî ye|المؤلف مؤسسة
+Kitabın adı|Book title|Navê pirtûkê|عنوان الكتاب
+Yıl|Year|Sal|السنة
+Yayınevi|Publisher|Weşanxane|دار النشر
+Baskı (isteğe bağlı)|Edition (optional)|Çap (ne mecbûrî)|الطبعة (اختياري)
+Hocanın ya da bölümünün kendi yazım kılavuzu varsa onu esas al.|If your lecturer or department has its own style guide, follow that.|Heke rêbera nivîsandinê ya mamoste an beşa te hebe, li gorî wê bike.|إن كان لمدرّسك أو قسمك دليل كتابة خاص فاتبعه.
+Makalenin adı|Article title|Navê gotarê|عنوان المقال
+Dergi|Journal|Kovar|المجلة
+Cilt|Volume|Cild|المجلد
+Sayı|Issue|Hejmar|العدد
+Sayfalar|Pages|Rûpel|الصفحات
+DOI (isteğe bağlı)|DOI (optional)|DOI (ne mecbûrî)|DOI (اختياري)
+Sayfanın başlığı|Page title|Sernavê rûpelê|عنوان الصفحة
+Sitenin adı|Site name|Navê malperê|اسم الموقع
+Adresi|Address|Navnîşan|العنوان
+Yayın yılı|Year published|Sala weşanê|سنة النشر
+Baktığın tarih|Date you visited|Roja ku te lê nihêrî|تاريخ الاطلاع
+Tezin adı|Thesis title|Navê tezê|عنوان الرسالة
+Türü|Type|Cure|النوع
+Üniversite|University|Zanîngeh|الجامعة
+Adresi (isteğe bağlı)|Address (optional)|Navnîşan (ne mecbûrî)|العنوان (اختياري)
+Kaynakçayı kopyala|Copy bibliography|Çavkaniyan kopî bike|انسخ قائمة المراجع
+Kaynağı düzelt|Edit source|Çavkaniyê sererast bike|تعديل المرجع
+Karakter|Characters|Tîp|الأحرف
+Boşluksuz karakter|Characters without spaces|Tîpên bê valahî|الأحرف بلا مسافات
+Cümle|Sentences|Hevok|الجمل
+Paragraf|Paragraphs|Paragraf|الفقرات
+Sayfa (yaklaşık)|Pages (approx.)|Rûpel (nêzîkî)|الصفحات (تقريبًا)
+Okuma süresi (dakika)|Reading time (minutes)|Dema xwendinê (deqe)|مدة القراءة (دقيقة)
+Metnin|Your text|Nivîsa te|نصك
+Kopyala|Copy|Kopî bike|نسخ
+Temizle|Clear|Paqij bike|مسح
+Metin silindi|Text cleared|Nivîs hat jêbirin|تم مسح النص
+Yazını buraya yapıştır ya da yaz|Paste or type your text here|Nivîsa xwe li vir bizeliqîne an binivîse|الصق نصك هنا أو اكتبه
+Bağlantı ya da yazı|Link or text|Girêdan an nivîs|رابط أو نص
+Yazınca karekodun burada çıkar.|Your QR code appears here as you type.|Dema tu binivîsî QR koda te li vir derdikeve.|يظهر رمز QR هنا عند الكتابة.
+Bu yazı karekoda sığmıyor, biraz kısalt.|This text doesn't fit in a QR code; shorten it a little.|Ev nivîs di QR kodê de hilnayê, hinekî kurt bike.|هذا النص لا يتسع في الرمز، اختصره قليلًا.
+Karekod türü|QR code type|Cureyê QR kodê|نوع الرمز
+Karekod|QR code|QR kod|رمز QR
+Ağ adı|Network name|Navê torê|اسم الشبكة
+Şifre|Password|Şîfre|كلمة المرور
+Okutan kişi ağa şifre yazmadan bağlanır. Şifren kaydedilmez.|Whoever scans it joins the network without typing the password. Your password isn't saved.|Kesê ku dixwîne bêyî şîfre binivîse bi torê ve girê dide. Şîfreya te nayê tomarkirin.|من يمسحه يتصل بالشبكة دون كتابة كلمة المرور. لا تُحفظ كلمة مرورك.
+Harcadığın|Spent|Te xerc kir|ما أنفقته
+Kalan|Left|Ma|المتبقي
+Bütçeni aştın|Over budget|Te budceya xwe derbas kir|تجاوزت ميزانيتك
+Aylık paranı yazınca kalanı görürsün|Enter your monthly money to see what's left|Pereyê xwe yê mehane binivîse da ku ya mayî bibînî|اكتب مالك الشهري لترى المتبقي
+Harcama ekle|Add spending|Lêçûnê zêde bike|أضف مصروفًا
+Harcama türü|Spending type|Cureyê lêçûnê|نوع المصروف
+Tutar (TL)|Amount (TL)|Bir (TL)|المبلغ (TL)
+Tutarı rakamla yaz.|Enter the amount in numbers.|Birê bi hejmaran binivîse.|اكتب المبلغ بالأرقام.
+Kira ve yurt|Rent and dorm|Kirê û wargeh|الإيجار والسكن
+Fatura|Bills|Fature|الفواتير
+Eğlence|Fun|Kêf|الترفيه
+Diğer|Other|Yên din|أخرى
+Bu ayki paran|Your money this month|Pereyê te yê vê mehê|مالك هذا الشهر
+Burs, harçlık, maaş (TL)|Grant, allowance, salary (TL)|Burs, xerçlix, meaş (TL)|منحة، مصروف، راتب (TL)
+Önceki ay|Previous month|Meha berê|الشهر السابق
+Sonraki ay|Next month|Meha din|الشهر التالي
+Nereye gitti?|Where did it go?|Çû ku derê?|أين ذهب؟
+Harcamaların|Your spending|Lêçûnên te|مصروفاتك
+Hepsini göster|Show all|Hemûyan nîşan bide|عرض الكل
+Harcamayı sil|Delete spending|Lêçûnê jê bibe|حذف المصروف
+Evdekiler|People at home|Yên li malê|سكان البيت
+Önce kendini, sonra ev arkadaşlarını ekle.|Add yourself first, then your housemates.|Pêşî xwe, paşê hevalên malê zêde bike.|أضف نفسك أولًا ثم رفاق السكن.
+Ad|Name|Nav|الاسم
+Ödeşmek için|To settle up|Ji bo hevdîtina hesab|لتصفية الحساب
+Hesap kapandı|All settled|Hesab hat girtin|تمت التصفية
+Hesabı kopyala|Copy summary|Hesabê kopî bike|انسخ الحساب
+Hesabı kapat|Close the account|Hesabê bigire|أغلق الحساب
+Hesap kapansın mı?|Close the account?|Bila hesab were girtin?|هل تريد إغلاق الحساب؟
+Herkes ödediyse masraf listesi silinir, kişiler kalır.|If everyone has paid, the cost list is cleared and the people stay.|Heke her kesî da, lîsteya mesrefan tê jêbirin, kes dimînin.|إن دفع الجميع تُمسح قائمة المصاريف ويبقى الأشخاص.
+Masraf ekle|Add cost|Mesrefê zêde bike|أضف مصروفًا
+Ne için?|What for?|Ji bo çi?|لأجل ماذا؟
+Kim ödedi?|Who paid?|Kê da?|من دفع؟
+Kimler paylaşıyor?|Who shares it?|Kî parve dike?|من يتقاسمه؟
+Masraflar|Costs|Mesref|المصاريف
+Ödeyen|Paid by|Yê ku da|الدافع
+Kişiyi çıkar|Remove person|Kesê derxe|إزالة الشخص
+Doğal gaz|Natural gas|Gaza xwezayî|الغاز الطبيعي
+Masrafı sil|Delete cost|Mesrefê jê bibe|حذف المصروف
+Bu ad zaten var.|That name is already there.|Ev nav jixwe heye.|هذا الاسم موجود أصلًا.
+En az bir kişi seç.|Choose at least one person.|Herî kêm kesekî hilbijêre.|اختر شخصًا واحدًا على الأقل.
+En fazla 12 kişi eklenebilir.|You can add up to 12 people.|Herî zêde 12 kes dikarin werin zêdekirin.|يمكن إضافة 12 شخصًا كحد أقصى.
+Bu kişinin masrafı var. Önce hesabı kapat ya da masrafı sil.|This person has costs. Close the account or delete the cost first.|Mesrefa vî kesî heye. Pêşî hesabê bigire an mesrefê jê bibe.|لهذا الشخص مصاريف. أغلق الحساب أو احذف المصروف أولًا.
+Çamaşır|Laundry|Cilşûştin|الغسيل
+Çamaşırın bitti, makineyi boşalt|Your laundry is done, empty the machine|Cilên te qediyan, makîneyê vala bike|انتهى غسيلك، أفرغ الغسالة
+Kahvaltı başladı|Breakfast has started|Taştê dest pê kir|بدأ الإفطار
+Akşam yemeği başladı|Dinner has started|Şîv dest pê kir|بدأ العشاء
+Makineyi çalıştırınca başlat|Start when you start the machine|Dema te makîne xebitand dest pê bike|ابدأ عند تشغيل الغسالة
+Yemek saati|Meal time|Dema xwarinê|وقت الطعام
+Her gün 06.30|Every day 06.30|Her roj 06.30|كل يوم 06.30
+Her gün 16.00|Every day 16.00|Her roj 16.00|كل يوم 16.00
+Bildirimlere izin ver|Allow notifications|Destûrê bide agahdariyan|اسمح بالإشعارات
+Uyarı, KampüsCepte açıkken gelir. Site kapalıyken de haber almak için telefon takvimine ekle.|Alerts come while KampüsCepte is open. To be told when it's closed too, add it to your phone calendar.|Hişyarî dema KampüsCepte vekirî be tê. Ji bo ku dema girtî be jî agahdar bibî, li salnameya telefonê zêde bike.|يصل التنبيه عندما يكون KampüsCepte مفتوحًا. لتصلك التنبيهات وهو مغلق أضفه إلى تقويم الهاتف.
+Telefon takvimine ekle|Add to phone calendar|Li salnameya telefonê zêde bike|أضف إلى تقويم الهاتف
+Takvime ekle|Add to calendar|Li salnameyê zêde bike|أضف إلى التقويم
+Durdur|Stop|Rawestîne|إيقاف
+Tür|Type|Cure|النوع
+Değer|Value|Nirx|القيمة
+Birim|Unit|Yeke|الوحدة
+Uzunluk|Length|Dirêjahî|الطول
+Ağırlık|Weight|Giranî|الوزن
+Sıcaklık|Temperature|Germahî|الحرارة
+Alan|Area|Rûber|المساحة
+Hacim|Volume|Qebare|الحجم
+Hız|Speed|Lez|السرعة
+Basınç|Pressure|Pestan|الضغط
+Enerji|Energy|Enerjî|الطاقة
+Veri|Data|Dane|البيانات
+Açı|Angle|Goşe|الزاوية
+Milimetre|Millimetre|Mîlîmetre|مليمتر
+Santimetre|Centimetre|Santîmetre|سنتيمتر
+Metre|Metre|Metre|متر
+Kilometre|Kilometre|Kîlometre|كيلومتر
+İnç|Inch|Înç|بوصة
+Fit|Foot|Fît|قدم
+Yarda|Yard|Yarda|ياردة
+Mil|Mile|Mîl|ميل
+Miligram|Milligram|Mîlîgram|مليغرام
+Gram|Gram|Gram|غرام
+Kilogram|Kilogram|Kîlogram|كيلوغرام
+Ton|Tonne|Ton|طن
+Ons|Ounce|Ons|أونصة
+Libre|Pound|Lîbre|رطل
+Santigrat|Celsius|Santîgrat|مئوية
+Fahrenhayt|Fahrenheit|Fahrenhayt|فهرنهايت
+Kelvin|Kelvin|Kelvin|كلفن
+Santimetrekare|Square centimetre|Santîmetrekare|سنتيمتر مربع
+Metrekare|Square metre|Metrekare|متر مربع
+Dönüm|Dönüm (1,000 m²)|Donim|دونم
+Hektar|Hectare|Hektar|هكتار
+Kilometrekare|Square kilometre|Kîlometrekare|كيلومتر مربع
+Fitkare|Square foot|Fîtkare|قدم مربعة
+Mililitre|Millilitre|Mîlîlître|مليلتر
+Litre|Litre|Lître|لتر
+Santimetreküp|Cubic centimetre|Santîmetrekup|سنتيمتر مكعب
+Metreküp|Cubic metre|Metrekup|متر مكعب
+Galon (ABD)|Gallon (US)|Galon (DYA)|غالون (أمريكي)
+Metre/saniye|Metres/second|Metre/çirke|متر/ثانية
+Kilometre/saat|Kilometres/hour|Kîlometre/saet|كيلومتر/ساعة
+Mil/saat|Miles/hour|Mîl/saet|ميل/ساعة
+Deniz mili/saat|Knot|Mîla deryayê/saet|عقدة
+Paskal|Pascal|Paskal|باسكال
+Kilopaskal|Kilopascal|Kîlopaskal|كيلوباسكال
+Bar|Bar|Bar|بار
+Atmosfer|Atmosphere|Atmosfer|ضغط جوي
+Milimetre cıva|Millimetre of mercury|Mîlîmetre cîwa|مليمتر زئبق
+Psi|Psi|Psi|رطل/بوصة مربعة
+Jul|Joule|Jul|جول
+Kilojul|Kilojoule|Kîlojul|كيلوجول
+Kalori|Calorie|Kalorî|سعرة
+Kilokalori|Kilocalorie|Kîlokalorî|كيلوسعرة
+Vatsaat|Watt-hour|Watsaet|واط ساعة
+Kilovatsaat|Kilowatt-hour|Kîlowatsaet|كيلوواط ساعة
+Elektronvolt|Electronvolt|Elektronvolt|إلكترون فولت
+Bit|Bit|Bît|بت
+Bayt|Byte|Bayt|بايت
+Kilobayt|Kilobyte|Kîlobayt|كيلوبايت
+Megabayt|Megabyte|Megabayt|ميغابايت
+Gigabayt|Gigabyte|Gîgabayt|غيغابايت
+Terabayt|Terabyte|Terabayt|تيرابايت
+Kibibayt|Kibibyte|Kîbîbayt|كيبيبايت
+Mebibayt|Mebibyte|Mebîbayt|ميبيبايت
+Gibibayt|Gibibyte|Gîbîbayt|غيبيبايت
+Derece|Degree|Derece|درجة
+Radyan|Radian|Radyan|راديان
+Grad|Gradian|Grad|غراد
 Not gönderme|Sending notes|Şandina notan|إرسال الملاحظات
 Not göndermek için Google ile giriş yapman gerekir. Sunucumuzda dosyan, ders ve konu adı, yazdıysan adın, hesabının kimlik numarası ve notun durumu tutulur; e-posta adresin kaydedilmez. Toplu gönderimi engellemek için internet adresin (IP) en fazla iki gün saklanır. Fotoğrafların telefonunda yeniden kaydedilir, konum ve cihaz bilgisi silinir. PDF, Word ve PowerPoint dosyaların olduğu gibi gelir; içlerinde adın yazıyor olabilir.|You need to sign in with Google to send a note. Our server keeps your file, the course and topic, your name if you wrote it, your account's ID number and the note's status; your email address is not stored. Your internet address (IP) is kept for at most two days to prevent bulk sending. Photos are re-saved on your phone and lose their location and device details. PDF, Word and PowerPoint files arrive as they are and may contain your name.|Ji bo şandina notê divê tu bi Google têkevî. Li ser servera me pelê te, navê ders û mijarê, heke te nivîsandibe navê te, hejmara nasnameya hesabê te û rewşa notê tên parastin; navnîşana e-nameya te nayê tomarkirin. Ji bo rêgirtina şandina bi komî, navnîşana te ya înternetê (IP) herî zêde du rojan tê parastin. Wêneyên te li telefona te ji nû ve tên tomarkirin, agahiyên cih û cîhazê tên jêbirin. Pelên PDF, Word û PowerPoint wek xwe tên; dibe ku navê te tê de hebe.|تحتاج إلى تسجيل الدخول بحساب Google لإرسال ملاحظة. يحتفظ خادمنا بملفك واسم المادة والموضوع واسمك إن كتبته ورقم معرّف حسابك وحالة الملاحظة؛ ولا يُحفظ بريدك الإلكتروني. يُحفظ عنوان الإنترنت (IP) يومين على الأكثر لمنع الإرسال الجماعي. تُحفظ صورك من جديد على هاتفك فتُحذف بيانات الموقع والجهاز. أما ملفات PDF وWord وPowerPoint فتصل كما هي وقد يكون اسمك مكتوبًا فيها.
 Dosyanı yalnızca yönetici görür. İncelendikten 3 gün sonra, incelenmezse 30 gün sonra sunucudan silinir. Ders, konu ve durum bilgisi en fazla bir yıl kalır. “Not gönder” ekranındaki çarpıya basarak notunu ve kaydını istediğin zaman silebilirsin.|Only the administrator sees your file. It is deleted from the server 3 days after review, or after 30 days if not reviewed. The course, topic and status stay for at most one year. You can delete your note and its record any time by tapping the cross on the “Send a note” screen.|Pelê te tenê rêveber dibîne. 3 roj piştî lêkolînê, heke neyê lêkolîn piştî 30 rojan ji serverê tê jêbirin. Agahiyên ders, mijar û rewşê herî zêde salekê dimînin. Tu dikarî her dem li ekrana “Not bişîne” li xaçê bixî û nota xwe û tomara wê jê bibî.|لا يرى ملفك سوى المسؤول. يُحذف من الخادم بعد 3 أيام من المراجعة، أو بعد 30 يومًا إن لم يُراجع. تبقى معلومات المادة والموضوع والحالة سنة على الأكثر. يمكنك حذف ملاحظتك وسجلها متى شئت بالضغط على علامة × في شاشة “أرسل ملاحظة”.
@@ -2350,5 +2633,13 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["İndiriliyor %{n}", "Downloading {n}%", "Tê daxistin %{n}", "جارٍ التنزيل {n}%"],
     ["Gönderiliyor %{n}", "Sending {n}%", "Tê şandin %{n}", "جارٍ الإرسال {n}%"],
     ["İnternetsiz oku ({b} MB)", "Read offline ({b} MB)", "Bê înternet bixwîne ({b} MB)", "اقرأ دون إنترنت ({b} م.ب)"],
+    ["Hedef en fazla {n} olabilir.", "The target can be {n} at most.", "Armanc herî zêde dikare {n} be.", "الهدف {n} كحد أقصى."],
+    ["En yüksek notlarla {n} AKTS gerekir.", "It takes {n} ECTS with top grades.", "Bi notên herî bilind {n} AKTS pêwîst e.", "يلزم {n} ECTS بأعلى الدرجات."],
+    ["Vize {n}", "Midterm {n}", "Vîze {n}", "النصفي {n}"], ["En az {n}", "At least {n}", "Herî kêm {n}", "{n} على الأقل"],
+    ["{n} / {m} saat", "{n} / {m} hours", "{n} / {m} saet", "{n} / {m} ساعة"], ["Bu hafta gitmedim ({n} saat)", "I missed this week ({n} hours)", "Vê hefteyê neçûm ({n} saet)", "غبت هذا الأسبوع ({n} ساعات)"],
+    ["Derslerimin sınavlarını ekle ({n})", "Add my courses' exams ({n})", "Azmûnên dersên min zêde bike ({n})", "أضف امتحانات موادي ({n})"], ["Saat {b} gibi biter", "Done around {b}", "Nêzîkî saet {b} diqede", "ينتهي نحو الساعة {b}"], ["Saat {n}:{m}", "At {n}:{m}", "Saet {n}:{m}", "الساعة {n}:{m}"],
+    ["Toplam {n} dakika", "{n} minutes in total", "Bi giştî {n} deqe", "المجموع {n} دقيقة"], ["Bugün {n} tur", "{n} rounds today", "Îro {n} tur", "اليوم {n} جولات"], ["Konu {n}", "Topic {n}", "Mijar {n}", "الموضوع {n}"],
+    ["Sayfa {n} / {m}", "Page {n} / {m}", "Rûpel {n} / {m}", "صفحة {n} / {m}"], ["Önceki boyutu {b}", "It was {b}", "Mezinahiya berê {b}", "كان حجمه {b}"],
+    ["Günde en fazla {b} TL", "Up to {b} TL a day", "Rojê herî zêde {b} TL", "حتى {b} TL في اليوم"], ["Toplam harcama {b} TL", "Spent {b} TL in total", "Lêçûna giştî {b} TL", "مجموع المصروف {b} TL"], ["Toplam masraf {b} TL", "Total cost {b} TL", "Mesrefa giştî {b} TL", "مجموع المصاريف {b} TL"],
   ]
 };

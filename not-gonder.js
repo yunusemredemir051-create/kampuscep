@@ -62,25 +62,12 @@
     for (var d of l) {
       if (foto.length >= EN_FOTO) break;
       try {
-        var b = await createImageBitmap(d), o = Math.min(1, 1800 / Math.max(b.width, b.height)), t = document.createElement("canvas"); t.width = Math.round(b.width * o); t.height = Math.round(b.height * o);
-        var c = t.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, t.width, t.height); c.drawImage(b, 0, 0, t.width, t.height); b.close();
-        var j = await new Promise(function (r) { t.toBlob(r, "image/jpeg", .78); }); if (!j) throw 0; if (!p) return; foto.push({ j: j, w: t.width, h: t.height, u: URL.createObjectURL(j) }); ciz();
+        await pdfAl(); var r = await KC_PDF.foto(d, 1800, .78); if (!p) return; foto.push({ j: r.j, w: r.w, h: r.h, u: URL.createObjectURL(r.j) }); ciz();
       } catch (x) { mesaj("foto"); }
     }
   }
-  /* Her sayfada bir JPEG olan en yalın PDF; sayfa eni A4 */
-  async function pdfYap() {
-    var y = [], boy = 0, yer = [], k = new TextEncoder(), yaz = function (s) { var b = typeof s === "string" ? k.encode(s) : s; y.push(b); boy += b.length; }, nes = function (n, s) { yer[n] = boy; yaz(n + " 0 obj\n" + s + "\nendobj\n"); };
-    yaz("%PDF-1.4\n"); nes(1, "<</Type/Catalog/Pages 2 0 R>>"); nes(2, "<</Type/Pages/Count " + foto.length + "/Kids[" + foto.map(function (f, i) { return (3 + i * 3) + " 0 R"; }).join(" ") + "]>>");
-    for (var i = 0; i < foto.length; i++) {
-      var f = foto[i], n = 3 + i * 3, w = f.w > f.h ? 842 : 595, h = Math.round(w * f.h / f.w), c = "q " + w + " 0 0 " + h + " 0 0 cm /G Do Q", b = new Uint8Array(await f.j.arrayBuffer());
-      nes(n, "<</Type/Page/Parent 2 0 R/MediaBox[0 0 " + w + " " + h + "]/Resources<</XObject<</G " + (n + 1) + " 0 R>>>>/Contents " + (n + 2) + " 0 R>>");
-      yer[n + 1] = boy; yaz((n + 1) + " 0 obj\n<</Type/XObject/Subtype/Image/Width " + f.w + "/Height " + f.h + "/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length " + b.length + ">>stream\n"); yaz(b); yaz("\nendstream\nendobj\n");
-      nes(n + 2, "<</Length " + c.length + ">>stream\n" + c + "\nendstream");
-    }
-    var son = 3 + foto.length * 3, bas = boy; yaz("xref\n0 " + son + "\n0000000000 65535 f \n"); for (i = 1; i < son; i++) yaz(String(yer[i]).padStart(10, "0") + " 00000 n \n"); yaz("trailer\n<</Size " + son + "/Root 1 0 R>>\nstartxref\n" + bas + "\n%%EOF\n");
-    return new Blob(y, { type: "application/pdf" });
-  }
+  /* Resimden PDF: pdf-yap.js (Araçlar ile ortak), ilk fotoğrafta yüklenir */
+  function pdfAl() { return window.KC_PDF ? Promise.resolve() : new Promise(function (t, h) { var s = document.createElement("script"); s.src = "/pdf-yap.js?v=1"; s.onload = t; s.onerror = h; document.head.appendChild(s); }); }
   async function iste(m, yol, govde, bas, ilerle) {
     var j = await hesap.jeton(); if (!j) throw hata("giris");
     return new Promise(function (tamam, red) {
@@ -96,7 +83,7 @@
     if (!hesap.girisli()) { var g = await hesap.giris(); if (!p) return; if (g !== true) return mesaj(g === false ? "" : g === "tarayici" ? g : "giris"); dugme(); }
     gidiyor = true; b.disabled = true; b.textContent = "Hazırlanıyor…";
     try {
-      var v = dosya || await pdfYap(); if (v.size > EN_BOY) throw hata("buyuk");
+      var v = dosya || await KC_PDF.yap(foto); if (v.size > EN_BOY) throw hata("buyuk");
       await iste("POST", "/gonder", v, { "Content-Type": "application/octet-stream", "X-Not": encodeURIComponent(JSON.stringify({ ders: d, konu: k, ad: f.ad.value.trim(), dosya: dosya ? dosya.name : d + " " + k, hak: true })) }, function (n) { b.textContent = n < 100 ? "Gönderiliyor %" + n : "Denetleniyor…"; });
       foto.forEach(function (x) { URL.revokeObjectURL(x.u); }); foto = []; dosya = null; ciz(); f.konu.value = ""; f.hak.checked = false; mesaj("Notun bize ulaştı. Durumunu aşağıdan görebilirsin."); await listele(); var l = al(".ng-g"); if (l) l.scrollIntoView({ block: "end" });
     } catch (x) { mesaj(HATA[x.kod] ? x.kod : "ag"); }

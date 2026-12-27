@@ -204,7 +204,7 @@
       var s = C.sinavlar(); [].forEach.call(f.querySelectorAll("input"), function (i) { if (/^\d{4}-\d\d-\d\d$/.test(i.value)) s[i.name] = i.value; else delete s[i.name]; }); C.sinavYaz(s); icerikYukle();
     });
   }
-  window.KC_NOTLAR = { acik: function () { return !!pen; }, kapat: penKapat };
+  window.KC_NOTLAR = { acik: function () { return !!pen; }, kapat: penKapat, ad: function (y) { return HEPSI[y] ? HEPSI[y].ad : ""; }, benim: function () { return benim().map(function (y) { return HEPSI[y].ad; }); } };
 
   var ara;
   function sekmeYaz() { [].forEach.call(kok.querySelectorAll("[data-sekme]"), function (b) { var s = b.dataset.sekme === sekme; b.classList.toggle("aktif", s); b.setAttribute("aria-pressed", s); }); }
