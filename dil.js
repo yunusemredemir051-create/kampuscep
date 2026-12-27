@@ -494,6 +494,7 @@
     [/^(\d+) yıldız verdin! ⭐$/, function (m, d) { return d === "en" ? "You gave " + m[1] + " stars! ⭐" : d === "ku" ? "Te " + m[1] + " stêrk da! ⭐" : "أعطيت " + m[1] + " نجوم! ⭐"; }],
     [/^(\d+) dk önce$/, function (m, d) { return d === "en" ? m[1] + " min ago" : d === "ku" ? m[1] + " deq berê" : "قبل " + m[1] + " د"; }],
     [/^(\d+) sa önce$/, function (m, d) { return d === "en" ? m[1] + " h ago" : d === "ku" ? m[1] + " saet berê" : "قبل " + m[1] + " س"; }],
+    [/^(.+) temsili görseli$/, function (m, d) { return d === "en" ? m[1] + " sample image" : d === "ku" ? "Wêneyê nimûneyî yê " + m[1] : "صورة توضيحية: " + m[1]; }],
     [/^(.+) fotoğrafı$/, function (m, d) { return d === "en" ? m[1] + " photo" : d === "ku" ? "Wêneyê " + m[1] : "صورة " + m[1]; }]
   ];
 
@@ -651,7 +652,7 @@
   /* ek sözlük: yalnızca Türkçe dışında bir dil gerekince indirilir */
   const EK_ADRES = (function () {
     const b = document.currentScript && document.currentScript.src;
-    return (b ? b.replace(/dil\.js.*$/, "") : "/") + "dil-ek.js?v=28";
+    return (b ? b.replace(/dil\.js.*$/, "") : "/") + "dil-ek.js?v=29";
   })();
   let ekDurum = 0;                              // 0 yok, 1 iniyor, 2 hazır
   function ekYukle() {
