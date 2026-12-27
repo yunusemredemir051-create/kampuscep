@@ -35,6 +35,9 @@
   var kucuk = function (s) { return String(s).toLocaleLowerCase("tr-TR"); }, KALP = "M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z";
   function arama(o) {
     var ara = o.girdi, bul = o.liste;
+    /* büyüteç düğmesi arama alanını açar, kapatır (telefonda menüye yer kalsın diye alan başta kapalıdır) */
+    function ac(x) { if (!o.dugme) return; o.alan.hidden = !x; o.dugme.setAttribute("aria-expanded", x); if (x) ara.focus(); else { ara.value = ""; bul.innerHTML = ""; } }
+    if (o.dugme) o.dugme.onclick = function () { ac(o.alan.hidden); };
     function ciz() {
       var s = kucuk(ara.value.trim()), r = [], bs = anahtar(simdi()), ym = (typeof yurtMenuleri !== "undefined" && yurtMenuleri[o.yurt()]) || {}, evi = typeof uniEviMenuleri !== "undefined" ? uniEviMenuleri : {};
       if (!s && !(document.activeElement === ara && sev.length)) { bul.innerHTML = ""; return; }
@@ -48,7 +51,7 @@
     bul.onclick = function (e) {
       var kalp = e.target.closest(".yh-kalp"), b = e.target.closest("[data-k]");
       if (kalp) { var a = kalp.dataset.ad, i = sev.indexOf(a); if (i < 0) sev.push(a); else sev.splice(i, 1); bul.querySelectorAll(".yh-kalp").forEach(function (x) { x.setAttribute("aria-pressed", sev.indexOf(x.dataset.ad) >= 0); }); try { localStorage.setItem(SEV, JSON.stringify(sev)); } catch (x) {} }
-      else if (b) { var k = b.dataset.k, og = b.dataset.o, yer = b.dataset.yer; ara.value = ""; bul.innerHTML = ""; ara.blur(); o.sec(k, og, yer); }
+      else if (b) { var k = b.dataset.k, og = b.dataset.o, yer = b.dataset.yer; ara.value = ""; bul.innerHTML = ""; ara.blur(); ac(false); o.sec(k, og, yer); }
     };
   }
 
@@ -68,14 +71,21 @@
 
   window.KC_YURT = { simdi: simdi, anahtar: anahtar, haftaSonu: haftaSonu, esc: esc, tarihYaz: tarihYaz, ikon: ikon, foto: foto, ayir: ayir, satir: satir, durum: durum, arama: arama, kar: kar };
 
-  /* ---- ana sayfadaki yurt kartı ---- */
-  var kart = document.querySelector("#ana .yk-sahne");
+  /* ---- ana sayfa: yurt kartında durum ve arama; Yurtlar bölümündeki yurt sayfasında manzara ve bina ---- */
+  var GECE = ["ahmet-kabakli"], sahne = document.querySelector("#yurt-detay .yh-sahne"), kart = document.querySelector("#ana .yurt-kart");   /* GECE: pencereleri yanan gece görseli olan yurtlar */
+  if (sahne) {
+    var acildi = false;
+    window.KC_YURT.detay = function (id) {
+      var v = h.dataset.vakit, g = v === "gece" && GECE.indexOf(id) >= 0, b = document.getElementById("detay-gorsel"), r = sahne.querySelector(".yh-resim");
+      b.src = "/gorseller/yurtlar/" + (g ? "gece/" : "") + id + ".webp"; if (g) delete b.dataset.gunduz; else b.dataset.gunduz = "";
+      if (acildi) return; acildi = true;
+      r.innerHTML = '<picture><source media="(min-width:760px)" srcset="/gorseller/manzara/' + v + '-genis.webp"><img src="/gorseller/manzara/' + v + '-dar.webp" alt=""></picture>'; durum(document.getElementById("detay-durum")); kar(r);
+    };
+  }
   if (kart) {
-    var sec = document.getElementById("ana-yurt"), bina = kart.querySelector(".yk-bina"), GECE = ["ahmet-kabakli"], v = h.dataset.vakit;   /* GECE: pencereleri yanan gece görseli olan yurtlar */
-    kart.querySelector(".yh-resim").innerHTML = '<img src="/gorseller/manzara/' + v + '-dar.webp" alt="" loading="lazy">';
-    var binaKoy = function () { var id = sec.value, g = v === "gece" && GECE.indexOf(id) >= 0; bina.src = "/gorseller/yurtlar/" + (g ? "gece/" : "") + id + ".webp"; if (g) delete bina.dataset.gunduz; else bina.dataset.gunduz = ""; };
-    binaKoy(); sec.addEventListener("change", binaKoy); durum(kart.querySelector(".yh-durum")); kar(kart.querySelector(".yh-resim"));
-    arama({ girdi: document.getElementById("ana-yemek-ara"), liste: document.getElementById("ana-yemek-bul"), yurt: function () { return sec.value; }, sec: function (k, og, yer) {
+    var sec = document.getElementById("ana-yurt"), sira = function () { var d = simdi(), m = d.getHours() * 60 + d.getMinutes(); kart.parentNode.classList.toggle("yurt-once", m < 630 || m >= 990); }; sira(); document.addEventListener("visibilitychange", sira);
+    durum(kart.querySelector(".yh-durum"));
+    arama({ girdi: document.getElementById("ana-yemek-ara"), liste: document.getElementById("ana-yemek-bul"), dugme: document.getElementById("ana-ara-ac"), alan: kart.querySelector(".yk-ara"), yurt: function () { return sec.value; }, sec: function (k, og, yer) {
       if (yer === "unievi") return uniEviHaftaAc(k);
       if (k === anahtar(simdi())) { var b = document.querySelector('#ana-secici [data-ogun="' + og + '"]'); if (b) b.click(); return; }
       aylikMenuAc(sec.value, og, k);

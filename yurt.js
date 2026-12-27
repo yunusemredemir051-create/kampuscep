@@ -81,7 +81,7 @@
   })();
 
   /* ---- yemek arama ---- */
-  O.arama({ girdi: kimlik("yemek-ara"), liste: kimlik("yemek-bul"), yurt: function () { return YURT; }, sec: function (k) { goster(fark(k)); $(".gun-sec").scrollIntoView({ behavior: azalt ? "auto" : "smooth", block: "start" }); } });
+  O.arama({ girdi: kimlik("yemek-ara"), liste: kimlik("yemek-bul"), dugme: kimlik("ara-ac"), alan: kimlik("yemek-ara").closest("label"), yurt: function () { return YURT; }, sec: function (k) { goster(fark(k)); $(".gun-sec").scrollIntoView({ behavior: azalt ? "auto" : "smooth", block: "start" }); } });
 
   /* ---- WhatsApp görseli: 1080 × 1350, telefonda çizilir, hiçbir yere gönderilmez ---- */
   var yukle = function (s) { return new Promise(function (r, h) { var i = new Image(); i.onload = function () { r(i); }; i.onerror = h; i.src = s; }); };

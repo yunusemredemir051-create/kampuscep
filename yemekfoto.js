@@ -1503,6 +1503,41 @@
   .yf-ozet p { margin: 10px 0 0; font: 500 13px/1.45 var(--font); color: var(--soluk); }
   html body .yf-algotur { margin-top: 10px; border: 0; border-radius: 19px; background: var(--kart-2); } html body .yf-ag-dugme { min-height: 66px; padding: 12px 16px; } html body .yf-ag-ikon { width: 40px; height: 40px; border-radius: 13px; background: var(--mavi-acik); color: var(--mavi); box-shadow: none; } html body .yf-ag-yazi b { font: 700 15.5px/1.3 var(--font); } html body .yf-ag-yazi small { font: 500 14px/1.3 var(--font); }
   html body .yf-ag-urunler { padding: 2px 14px 0; } html body .yf-ag-urun { border: 0; border-radius: 15px; background: var(--kart) !important; } html body .yf-ag-ad b { font-size: 14px; line-height: 1.25; } html body .yf-ag-ad small { font-size: 13px; } html body .yf-ag-not { margin: 11px 16px 15px; font-size: 14px; }
+  /* Tek ekran düzeni (27 Aralık 2026): yurt öğünleri iki sütun, ana yemeğin seçenekleri yan yana; Üniversite Evi tek sütun ama alçak satır */
+  html body ul.yemekler li, html body ul.yemekler li.fotolu, html body ul.yemekler li.fotolu.ana { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 12px !important; min-height: 64px; padding: 6px 0 !important; font-size: 15px; }
+  html body .yf-grup, html body .yf-grup .yf, html body ul.yemekler li.ana .yf-grup, html body ul.yemekler li.ana .yf-grup .yf { width: 52px; height: 52px; border-radius: 15px; }
+  html body ul.yemekler li .yf-besin { margin-top: 2px; }
+  html body ul.yemekler.iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  html body ul.yemekler.iki > li, html body ul.yemekler.iki > li.fotolu { grid-template-columns: 50px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 10px !important; min-height: 60px; padding: 5px 0 !important; border: 0; font: 700 14px/1.22 var(--font); }
+  html body ul.yemekler.iki > li.cok, html body ul.yemekler.iki > li.not { grid-column: 1 / -1; padding: 0 !important; }
+  html body ul.yemekler.iki > li.not { padding: 8px 0 !important; }
+  html body ul.yemekler.iki .yf-grup, html body ul.yemekler.iki .yf-grup .yf, html body ul.yemekler.iki .yf-s .yf { width: 50px; height: 50px; border-radius: 15px; }
+  html body ul.yemekler.iki .yf-grup { grid-row: 1 / 5; align-self: center; } html body ul.yemekler.iki .yf-metin { grid-column: 2; grid-row: 2; } html body ul.yemekler.iki .yf-fiyat { grid-column: 2; grid-row: 3; }
+  html body ul.yemekler.iki .yf-fiyat { margin-top: 2px; text-align: start; font: 600 13px/1.25 var(--font); letter-spacing: 0; white-space: normal; } html body ul.yemekler.iki .yf-fiyat b { margin-inline-end: 7px; font-weight: 800; white-space: nowrap; } html body ul.yemekler.iki .yf-fiyat small { margin: 0; opacity: 1; font: 500 12.5px/1.25 var(--font); color: var(--soluk); white-space: normal; }
+  .iki .yf-fiyat b, .iki .yf-fiyat small { unicode-bidi: isolate; }
+  .iki .yf-sb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .iki .yf-sk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  html body .iki .yf-s, html body .iki li.ana .yf-s { grid-template-columns: 50px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 10px; min-height: 60px; padding: 5px 0; }
+  .iki .yf-s .yf { grid-row: 1 / 5; align-self: center; }
+  /* seçili olan: fotoğrafın çevresinde ince çerçeve ve onay işareti */
+  html body .iki .yf-s input, html body .iki .yf-s input:checked { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 15px; } .iki .yf-s input::after { content: none; }
+  html body .iki .yf-s .yf { transition: box-shadow .18s; } html body .iki .yf-s:has(:checked) .yf { box-shadow: 0 0 0 2px var(--kart), 0 0 0 3.5px var(--yazi) !important; }
+  .iki .yf-s:has(:checked)::after { content: ""; position: absolute; z-index: 2; left: 38px; top: 2px; width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--kart); background: var(--yazi); pointer-events: none; }
+  .iki .yf-s:has(:checked)::before { content: ""; position: absolute; z-index: 3; left: 45px; top: 7px; width: 4px; height: 7px; border: solid var(--kart); border-width: 0 1.8px 1.8px 0; transform: rotate(42deg); pointer-events: none; }
+  [dir="rtl"] .iki .yf-s:has(:checked)::after { left: auto; right: 38px; } [dir="rtl"] .iki .yf-s:has(:checked)::before { left: auto; right: 46px; }
+  .iki .yf-s:not(:has(:checked)) .yf-metin { color: var(--soluk); }
+  .iki .yf-sk.uc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; margin: 7px 0 5px; padding: 11px 0 9px; border: solid var(--cizgi); border-width: 1px 0; }
+  html body .iki .uc .yf-s, html body .iki li.ana .uc .yf-s { display: flex; flex-direction: column; align-items: flex-start; padding: 0; }
+  html body ul.yemekler.iki .uc .yf-s .yf { width: 100%; height: 80px; align-self: stretch; border-radius: 17px; } .iki .uc .yf-s .yf img { width: 100%; height: 100%; object-fit: cover; }
+  html body ul.yemekler.iki .uc .yf-metin, html body ul.yemekler.iki .uc .yf-fiyat { flex: none; width: 100%; margin-inline: 0; } html body ul.yemekler.iki .uc .yf-metin { margin-top: 8px; font-size: 13.5px; }
+  .iki .uc .yf-s:has(:checked)::after, [dir="rtl"] .iki .uc .yf-s:has(:checked)::after { left: auto; right: 5px; top: 5px; width: 20px; height: 20px; } .iki .uc .yf-s:has(:checked)::before, [dir="rtl"] .iki .uc .yf-s:has(:checked)::before { left: auto; right: 14px; top: 11px; }
+  .yf-ozet { margin-top: 6px; padding: 12px 0 0; border-top: 1px solid var(--cizgi); border-radius: 0; background: none; } .yf-oz-ust > b { font-size: 24px; color: var(--yazi); }
+  .yf-oz-ust ~ .yf-oz-ek { margin-top: 5px; padding-top: 0; border: 0; } .yf-oz-ek > span { font-weight: 500; color: var(--soluk); } .yf-oz-ek img { width: 28px; height: 28px; border-radius: 9px; } .yf-ozet p { margin-top: 4px; font-size: 12.5px; }
+  @media (min-width: 960px) {
+    html body ul.yemekler.iki, .iki .yf-sk { column-gap: 24px; } html body ul.yemekler.iki > li, html body ul.yemekler.iki > li.fotolu, html body .iki .yf-s, html body .iki li.ana .yf-s { grid-template-columns: 62px minmax(0, 1fr); column-gap: 14px !important; min-height: 78px; font-size: 15.5px; }
+    html body ul.yemekler.iki .yf-grup, html body ul.yemekler.iki .yf-grup .yf, html body ul.yemekler.iki .yf-s .yf { width: 62px; height: 62px; border-radius: 18px; } .iki .yf-s:has(:checked)::after { left: 50px; top: 5px; } .iki .yf-s:has(:checked)::before { left: 57px; top: 10px; }
+    html body ul.yemekler.iki .uc .yf-s .yf { height: 128px; border-radius: 20px; } html body ul.yemekler.iki .uc .yf-metin { font-size: 15.5px; } html body ul.yemekler.iki .yf-fiyat { font-size: 14.5px; } html body ul.yemekler.iki .yf-fiyat small { font-size: 13.5px; }
+  }
   `;
   document.head.appendChild(css);
 
@@ -1966,14 +2001,13 @@
   function secenekKur(li, parcalar, fiyatlar, yer, ad, anahtar, degisti) {
     li.textContent = ""; li.classList.add("fotolu", "cok");
     const b = document.createElement("p"); b.className = "yf-sb"; b.textContent = "Birini seç"; li.appendChild(b);
-    const k = document.createElement("div"); k.setAttribute("role", "radiogroup"); k.setAttribute("aria-label", "Birini seç"); li.appendChild(k);
+    const k = document.createElement("div"); k.setAttribute("role", "radiogroup"); k.setAttribute("aria-label", "Birini seç"); li.appendChild(k); k.className = "yf-sk" + (parcalar.length > 2 ? " uc" : "");
     parcalar.forEach((p, i) => {
       const g = fotoBul(p, yer), f = fiyatlar[i], s = document.createElement("div"); s.className = "yf-s";
       const r = document.createElement("button"); r.type = "button"; r.className = "yf"; r.title = p; r.setAttribute("aria-label", p + (temsiliMi(g) ? " temsili görseli" : " fotoğrafı"));
-      const im = document.createElement("img"); im.src = resimSrc(g); im.alt = ""; im.loading = "lazy"; r.appendChild(im); r.onclick = e => { e.stopPropagation(); buyut(g, p); };
+      const im = document.createElement("img"); im.src = resimSrc(g); im.alt = ""; r.appendChild(im); r.onclick = e => { e.stopPropagation(); buyut(g, p); };
       const m = document.createElement("span"); m.className = "yf-metin"; const a = document.createElement("span"); a.textContent = p; m.appendChild(a);
-      const gr = document.createElement("small"), gs = document.createElement("span"); gr.className = "yf-besin"; gs.textContent = f ? f.g : "Fiyat listesinde yok"; gr.appendChild(gs); m.appendChild(gr);
-      const fe = document.createElement("span"); fe.className = "yf-fiyat"; if (f) { const fb = document.createElement("b"); fb.textContent = tlYaz(f.tl); fe.appendChild(fb); }
+      const fe = document.createElement("span"), gs = document.createElement("small"); fe.className = "yf-fiyat"; gs.textContent = f ? f.g : "Fiyat yok"; if (f) { const fb = document.createElement("b"); fb.textContent = tlYaz(f.tl); fe.appendChild(fb); } fe.appendChild(gs);
       const n = document.createElement("input"); n.type = "radio"; n.name = ad; n.checked = i === (SECIM[anahtar] || 0); n.setAttribute("aria-label", p); n.onchange = () => { SECIM[anahtar] = i; degisti(); };
       s.append(r, m, fe, n); k.appendChild(s);
     });
@@ -1986,6 +2020,7 @@
     if (!kimlik) return;
     const [yer, tarih, ogun] = kimlik.split("_");
     const fiyatli = yer !== "unievi" && (ogun === "kahvalti" || ogun === "aksam");
+    ul.classList.toggle("iki", fiyatli && !!ul.querySelector("li:not(.bos-menu):not(.bos):not(.not)"));   // iki sütun: bütün öğün tek telefon ekranına sığar
     let fMin = 0, fSay = 0;
     const secmeli = [];   // [seçim anahtarı, fiyatlar]
     const satirFiyat = [];   // ana yemeği bulmak için: [li, en yüksek fiyat]
@@ -2042,7 +2077,7 @@
         secenekler.slice(0, 2).forEach(([ad, g]) => {
           const b = document.createElement("button"); b.className = "yf"; b.type = "button"; b.setAttribute("aria-label", temsiliMi(g) ? ad + " temsili görseli" : ad + " fotoğrafı");
           b.title = ad;
-          b.innerHTML = `<img src="${resimSrc(g)}" alt="${ad}" loading="lazy">`;
+          b.innerHTML = `<img src="${resimSrc(g)}" alt="${ad}">`;
           b.onclick = (e) => {
             e.stopPropagation();
             buyut(g, ad);
@@ -2080,9 +2115,8 @@
         if (f) {
           fMin += f.tl; fSay++; satirFiyat.push([li, f.tl]);
           const metin = li.querySelector(".yf-metin") || li;
-          const fe = document.createElement("span"); fe.className = "yf-fiyat"; fe.innerHTML = `<b>${tlYaz(f.tl)}</b>`; li.appendChild(fe);
-          const g = document.createElement("small"); g.className = "yf-besin"; g.innerHTML = `<span>${f.g}</span>`;
-          metin.querySelectorAll(":scope > .yf-besin").forEach(x => x.remove()); if (metin !== li) metin.appendChild(g);
+          const fe = document.createElement("span"); fe.className = "yf-fiyat"; fe.innerHTML = `<b>${tlYaz(f.tl)}</b><small>${f.g}</small>`; li.appendChild(fe);
+          metin.querySelectorAll(":scope > .yf-besin").forEach(x => x.remove());
         }
       }
 

@@ -2092,7 +2092,7 @@ Yemek ara|Search for a dish|Li xwarinê bigere|ابحث عن طبق
 Diğer günler|Other days|Rojên din|أيام أخرى
 Gün seç|Choose a day|Rojekê hilbijêre|اختر يومًا
 Birini seç|Choose one|Yekê hilbijêre|اختر واحدًا
-Fiyat listesinde yok|Not on the price list|Di lîsteya bihayan de tune|غير موجود في قائمة الأسعار
+Fiyat yok|No price|Biha tune|لا يوجد سعر
 Kahvaltı açık|Breakfast is open|Taştê vekirî ye|الفطور متاح الآن
 Akşam yemeği açık|Dinner is open|Şîv vekirî ye|العشاء متاح الآن
 Kahvaltı 06.30’da|Breakfast at 06.30|Taştê di 06.30’an de|الفطور الساعة 06.30

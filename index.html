@@ -129,20 +129,15 @@
 
       <div class="menu-grid">
         <div class="menu-kart cam yurt-kart">
-          <div class="yk-sahne yh-sahne"><div class="yh-resim"></div>
-          <div class="menu-ust">
-            <div><h2 data-i18n="yurt_menusu">Yurt menüsü</h2><p data-i18n="yurt_sec_aciklama">Yurdunu seç, bir dahaki sefere hatırlanır</p><div class="yh-durum"></div></div>
-            <span class="etiket mavi">KYK</span>
-          </div>
-          <img class="yk-bina yurt-b" alt="" width="218" height="131"></div>
-          <select class="yurt-sec" id="ana-yurt" aria-label="Yurt seç"></select>
-          <div class="yk-ara"><label class="yh-ara"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13z"/><path d="M16 16l4 4"/></svg><input id="ana-yemek-ara" type="search" placeholder="Yemek ara" aria-label="Yemek ara" autocomplete="off" enterkeyhint="search"></label><ul class="yh-bul" id="ana-yemek-bul" aria-live="polite"></ul></div>
+          <div class="yk-ust"><div><h2 data-i18n="yurt_menusu">Yurt menüsü</h2><select class="yurt-sec" id="ana-yurt" aria-label="Yurt seç"></select></div><button type="button" class="yh-ac" id="ana-ara-ac" aria-label="Yemek ara" aria-expanded="false"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13z"/><path d="M16 16l4 4"/></svg></button></div>
+          <p class="yh-durum"></p>
+          <div class="yk-ara" hidden><label class="yh-ara"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13z"/><path d="M16 16l4 4"/></svg><input id="ana-yemek-ara" type="search" placeholder="Yemek ara" aria-label="Yemek ara" autocomplete="off" enterkeyhint="search"></label><ul class="yh-bul" id="ana-yemek-bul" aria-live="polite"></ul></div>
           <div class="secici" id="ana-secici">
             <button data-ogun="kahvalti">Kahvaltı</button>
             <button data-ogun="aksam">Akşam</button>
           </div>
-          <p class="ogun-saat" id="ana-saat"></p>
           <ul class="yemekler" id="ana-yemekler"></ul>
+          <p class="ogun-saat" id="ana-saat"></p>
           <div class="menu-not-kutu" id="ana-menu-not"></div>
           <div class="degerlendir" id="dg-ana" data-menu=""></div>
           <button class="aylik-btn" type="button" onclick="aylikMenuAc(anaYurt, anaOgun)">
@@ -234,15 +229,15 @@
 
       <div id="yurt-detay" style="display:none">
         <button class="geri" onclick="yurtListeyeDon()">‹ Tüm yurtlar</button>
-        <div class="ust-bilgi gorselli"><div><small id="detay-tur"></small><h1 id="detay-ad"></h1></div><img class="yurt-b" id="detay-gorsel" alt="" loading="lazy"></div>
+        <div class="ust-bilgi gorselli yh-sahne"><div class="yh-resim"></div><div><small id="detay-tur"></small><h1 id="detay-ad"></h1><p class="yh-durum" id="detay-durum"></p></div><img class="yurt-b" id="detay-gorsel" alt="" loading="lazy"></div>
         <div class="menu-kart cam">
           <div class="menu-ust"><div><h2>Bugünün menüsü</h2></div></div>
           <div class="secici" id="detay-secici" style="margin-top:14px">
             <button data-ogun="kahvalti">Kahvaltı</button>
             <button data-ogun="aksam">Akşam</button>
           </div>
-          <p class="ogun-saat" id="detay-saat"></p>
           <ul class="yemekler" id="detay-yemekler"></ul>
+          <p class="ogun-saat" id="detay-saat"></p>
           <div class="menu-not-kutu" id="detay-menu-not"></div>
           <div class="degerlendir" id="dg-detay" data-menu=""></div>
           <button class="aylik-btn" type="button" onclick="aylikMenuAc(detayYurt ? detayYurt.id : anaYurt, detayYurt ? detayOgun : anaOgun)">
@@ -406,7 +401,7 @@
 <script src="veri.js?v=36"></script>
 <script src="/yurtbilgi.js?v=1"></script>
 <script src="/secim.js?v=2"></script>
-<script src="/ana.js?v=14"></script>
+<script src="/ana.js?v=15"></script>
 <script src="/not-istek.js?v=1"></script><script src="/notlar.js?v=8"></script>
 <script src="/takvim-izgara.js?v=3"></script>
 <script src="/araclar.js?v=1"></script>

@@ -270,7 +270,7 @@ function anaMenuGuncelle() {
 }
 document.querySelectorAll("#ana-secici button").forEach(b => b.onclick = () => { anaOgun = b.dataset.ogun; anaMenuGuncelle(); });
 anaMenuGuncelle();
-if (window.KC_SECIM) KC_SECIM.bagla(anaSec, { baslik: "Yurdunu seç", gorsel: id => "gorseller/yurtlar/k/" + id + ".webp" });
+if (window.KC_SECIM) KC_SECIM.bagla(anaSec, { baslik: "Yurdunu seç" });   /* yurt fotoğrafı ana sayfada gösterilmez, yalnızca yurdun kendi sayfasında (site sahibinin kararı) */
 /* Üniversite Evi: tarihe göre menü */
 function tarihAnahtar(d) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -326,6 +326,7 @@ function yurtAc(id) {
   document.getElementById("yurt-detay").style.display = "block";
   document.getElementById("detay-ad").textContent = detayYurt.ad;
   document.getElementById("detay-gorsel").src = "gorseller/yurtlar/" + detayYurt.id + ".webp";
+  if (window.KC_YURT) KC_YURT.detay(detayYurt.id);
   document.getElementById("detay-tur").textContent = (detayYurt.tur === "kiz" ? "Kız" : "Erkek") + " yurdu · KYK";
   yurtBilgiYaz(detayYurt.id);
   detayMenuGuncelle();
