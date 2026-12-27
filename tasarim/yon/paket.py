@@ -4,7 +4,7 @@ D = pathlib.Path(sys.argv[1]); Y = pathlib.Path("tasarim/yon"); D.mkdir(parents=
 for f in ["index.html", "ana.html", "yurt.html", "2048.html", "yon.css", "yon.js", "veri-yon.js"]:
     t = (Y / f).read_text(encoding="utf-8"); al |= set(re.findall(r'\.\./\.\./([\w./-]+\.(?:webp|png|woff2))', t)); (D / f).write_text(t.replace("../../", ""), encoding="utf-8", newline="\n")
 al |= {"tasarim/yon/g/" + g.name for g in (Y / "g").glob("*.webp")}; ad = {}
-for i, a in enumerate(sorted(al)): ad[a] = "%02d%s" % (i, pathlib.Path(a).suffix); shutil.copy(a, D / ad[a])
+for i, a in enumerate(sorted(al)): ad[a] = "b%02d%s" % (i, pathlib.Path(a).suffix); shutil.copy(a, D / ad[a])
 for f in D.glob("*.*"):
     if f.suffix in (".html", ".css", ".js"):
         t = f.read_text(encoding="utf-8")

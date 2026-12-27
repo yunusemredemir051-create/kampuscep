@@ -25,17 +25,12 @@
 
   function manzara(el) { var a = h.dataset.hava, r = document.createElement("div"); r.className = "resim"; r.innerHTML = '<picture><source media="(min-width:760px)" srcset="g/' + a + '-genis.webp"><img src="g/' + a + '-dar.webp" alt="" fetchpriority="high"></picture>'; el.prepend(r); var i = $("img", r); if (!azalt) addEventListener("scroll", function () { if (scrollY < 1000) i.style.transform = "translateY(" + scrollY * 0.16 + "px)"; }, { passive: true }); }
 
-  /* tabakları tepsiye yerleştir: daireler birbirini iterek boş yer bulur */
-  var AZ = /zeytin|peynir|reçel|çay|labne|turşu|yoğurt|ayran|bal|tereyağ|meyve|elma/i;
+  /* tabaklar hizalı durur: ana yemek ortada, ötekiler iki yanda; kahvaltıda eşit sıralar (tepsi 16:9) */
   function tepsi(el, tabak, ana, tik) {
-    var en = el.clientWidth, boy = el.clientHeight, p = 0.075 * Math.min(en, boy) + 6, dar = boy > en, n = tabak.length;
-    var enIyi = null, C = function (tohum) { return tabak.map(function (t, i) { var a = i * 2.4 + tohum; return { r: i === ana ? 1 : AZ.test(t.ad) ? 0.5 : 0.7, x: i === ana ? (dar ? en * 0.42 : en * 0.33) : en * (0.5 + 0.36 * Math.cos(a)), y: i === ana ? (dar ? boy * 0.62 : boy * 0.52) : boy * (0.5 + 0.36 * Math.sin(a)) }; }); }, c = C(3.6);
-    var top = c.reduce(function (s, x) { return s + x.r * x.r * Math.PI; }, 0), ol = Math.sqrt((en - 2 * p) * (boy - 2 * p) * 0.8 / top); ol = Math.min(ol, (Math.min(en, boy) - 2 * p) / 2 * 0.9);
-    ara: for (var dene = 0; dene < 26; dene++) { for (var th = 0; th < 8; th++) {
-      var y = C(3.6 + th * 0.79).map(function (o) { return { r: o.r * ol, x: o.x, y: o.y }; }), kotu = 0;
-      for (var k = 0; k < 220; k++) { kotu = 0; for (var i = 0; i < n; i++) { for (var j = i + 1; j < n; j++) { var a = y[i], b = y[j], dx = b.x - a.x || 0.1, dy = b.y - a.y || 0.1, u = Math.hypot(dx, dy), g = a.r + b.r + en * 0.012 - u; if (g > 0) { kotu = Math.max(kotu, g); var w = a.r / (a.r + b.r); a.x -= dx / u * g * (1 - w); a.y -= dy / u * g * (1 - w); b.x += dx / u * g * w; b.y += dy / u * g * w; } } var o = y[i]; o.x = Math.min(en - p - o.r, Math.max(p + o.r, o.x)); o.y = Math.min(boy - p - o.r, Math.max(p + o.r, o.y)); } }
-      if (kotu < 1.5) break ara; } ol *= 0.965;
-    }
+    var en = 160, boy = 90, n = tabak.length, y = [];
+    if (ana && n < 7) { var yan = tabak.map(function (_, i) { return i; }).filter(function (i) { return i !== ana; }), sol = yan.slice(0, Math.ceil(yan.length / 2)), sag = yan.slice(sol.length); y[ana] = { x: 80, y: 45, r: 33 };
+      [[sol, 27], [sag, 133]].forEach(function (k) { k[0].forEach(function (i, s) { var m = k[0].length; y[i] = { x: k[1], y: 45 + (s - (m - 1) / 2) * (m > 2 ? 25 : 37), r: m > 2 ? 11.5 : 17 }; }); });
+    } else { var ust = Math.ceil(n / 2), r = Math.min(17.5, 138 / ust / 2 - 1.5); tabak.forEach(function (_, i) { var u = i < ust, m = u ? ust : n - ust, s = u ? i : i - ust; y[i] = { x: 80 + (s - (m - 1) / 2) * 138 / ust, y: u ? 26 : 64, r: r }; }); }
     var eski = {}; el.querySelectorAll("button").forEach(function (b) { eski[b.dataset.i] = b.dataset.ad; }); el.innerHTML = "";
     y.forEach(function (o, i) { var b = document.createElement("button"), t = tabak[i]; b.type = "button"; b.dataset.i = i; b.dataset.ad = t.ad; b.setAttribute("aria-label", t.ad + ", büyüt"); b.style.cssText = "left:" + o.x / en * 100 + "%;top:" + o.y / boy * 100 + "%;width:" + o.r * 2 / en * 100 + "%;animation-delay:" + (eski[i] ? 0 : i * 45) + "ms"; if (eski[i] !== t.ad) b.className = "kon"; b.innerHTML = '<img src="' + kok + t.f + '" alt="" draggable="false">'; b.onclick = function () { (tik || buyut)(t, i); }; el.appendChild(b); });
   }
@@ -51,6 +46,8 @@
       P.forEach(function (p) { p.f += dt; var dx = p.x - fx, dy = p.y - fy, u = dx * dx + dy * dy; if (u < 4900) { p.vx += dx / 70 * 60 * dt * 9; p.y += dy / 70 * 40 * dt; } p.vx *= 0.96; p.x += (Math.sin(p.f * 0.9) * 9 * p.z + 5 + p.vx) * dt; p.y += p.v * dt; if (p.y > boy + 4) { p.y = -4; p.x = Math.random() * en; } if (p.x > en + 4) p.x = -4; if (p.x < -4) p.x = en + 4; x.globalAlpha = (0.35 + 0.6 * p.z) * Math.min(1, (boy - p.y) / (boy * 0.3)); x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }); requestAnimationFrame(ciz); }
     requestAnimationFrame(ciz);
   }
+  /* alttan açılan pencere: ayrıntı burada durur, sayfa sade kalır */
+  function pencere(baslik, ic) { var d = document.createElement("dialog"); d.className = "alttan"; d.innerHTML = '<div class="b"><h2>' + baslik + '</h2><button class="yd" type="button" aria-label="Kapat">' + S("M6 6l12 12M18 6 6 18") + "</button></div>" + ic; document.body.appendChild(d); d.onclick = function (e) { if (e.target === d) d.close(); }; $(".b button", d).onclick = function () { d.close(); }; d.onclose = function () { d.remove(); }; d.showModal(); return d; }
   function cerceve(secili, baslik) {
     var L = [["ana.html", "ev", "Ana sayfa"], ["yurt.html", "yurt", "Yurtlar"], ["#", "not", "Notlar"], ["#", "takvim", "Takvim"], ["#", "daha", "Daha fazla"]], M = [["ana.html", "Ana sayfa"], ["yurt.html", "Yurtlar"], ["#", "Notlar"], ["#", "Takvim"], ["#", "Araçlar"], ["2048.html", "Oyunlar"], ["#", "Haberler"]], e = q.toString() ? "?" + q : "", bg = function (u) { return u === "#" ? "#" : u + e; };
     var u = document.createElement("header"); u.className = "ust"; u.innerHTML = '<div><a class="marka" href="' + bg("ana.html") + '"><img src="' + kok + 'ikonlar/ikon-192.png" alt="">KampüsCepte</a><nav aria-label="Sayfalar">' + M.map(function (m) { return '<a href="' + bg(m[0]) + '"' + (m[1] === secili ? ' aria-current="page"' : "") + ">" + m[1] + "</a>"; }).join("") + '</nav><div class="sag"><button class="yd" type="button" aria-label="Ara">' + S(IK.ara) + '</button><button class="yd" type="button" data-tema-d aria-label="Açık ya da koyu görünüm">' + S(IK.ay) + "</button></div></div>"; document.body.prepend(u);
@@ -59,5 +56,5 @@
     var s = document.createElement("footer"); s.className = "son"; s.innerHTML = "<div><ul>" + "Yurtlar|Notlar ve çıkmış sorular|Araçlar|Takvim|Oyunlar|Öğrenci Rehberi|Not gönder|Uygulamayı indir|Reklam ver|İletişim".split("|").map(function (x) { return '<li><a href="' + bg(x === "Yurtlar" ? "yurt.html" : x === "Oyunlar" ? "2048.html" : "#") + '">' + x + "</a></li>"; }).join("") + "</ul><small>KampüsCepte, Elazığ’daki öğrenciler için.</small></div>"; a.before(s);
     document.addEventListener("click", function (e) { var b = e.target.closest('a[href="#"]'); if (b) e.preventDefault(); });
   }
-  window.YON = { $: $, S: S, IK: IK, AY: AY, GUN: GUN, T: T, an: an, simdi: simdi, ogun: ogun, yaz: yaz, kok: kok, V: V, manzara: manzara, tepsi: tepsi, buyut: buyut, kar: kar, cerceve: cerceve, azalt: azalt, tarih: function (d) { return d.getDate() + " " + AY[d.getMonth()] + " " + GUN[d.getDay()]; } };
+  window.YON = { $: $, S: S, IK: IK, AY: AY, GUN: GUN, T: T, an: an, simdi: simdi, ogun: ogun, yaz: yaz, kok: kok, V: V, manzara: manzara, tepsi: tepsi, pencere: pencere, buyut: buyut, kar: kar, cerceve: cerceve, azalt: azalt, tarih: function (d) { return d.getDate() + " " + AY[d.getMonth()] + " " + GUN[d.getDay()]; } };
 })();
