@@ -2,8 +2,8 @@
    Oyunda bu görüntü salonun derinliğini taşıyan 8 bin üçgenlik tek yüzeye giydirilir (vekil.mjs); yürüyen garson masaların doğru yerinde görünür ya da kapanır. Tek çizim, tek kaplama.
    Canlı kalanlar: menü, tabela ve saat (net yazı), televizyonla oyun makineleri, camlarda kar, soba yalımı, masanın sallanan lambası, buhar, ışık tozu ve kedi. */
 import * as T from "/oyunlar/uc/three.js?v=3";
-import { Kedi } from "/oyunlar/yalancilar-kahvesi/kedi.js?v=3";
-import { etcDoku } from "/oyunlar/yalancilar-kahvesi/hafif.js?v=2";
+import { Kedi } from "/oyunlar/yalancilar-kahvesi/kedi.js?v=4";
+import { etcDoku } from "/oyunlar/yalancilar-kahvesi/hafif.js?v=3";
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), PI = Math.PI, MK = "/oyunlar/yalancilar-kahvesi/m/kafe/", SV = "?v=1";
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color(), _k = V();
 export const MASA = V(2.6, .15, 2.5);                                    // oyun masasının salondaki yeri: soba başındaki yüksek köşe

@@ -6,7 +6,7 @@
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten.
    - Son açılan sayfalar ve ders notları ayrı kutuda (SAYFA) durur; yeni sürüm yayınlanınca silinmez.
    - Oyun dosyaları ilk ziyarette değil, Oyunlar açılınca iner (oyunlar/ortak.js haber verir). */
-const SURUM = "kc-v393";
+const SURUM = "kc-v394";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
                "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "not-istek.js", "notlar.css", "araclar.js", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html", "ders.html"];
 /* Oyunlar internetsiz de açılsın: hepsi (≈0,5 MB) oyunlar bölümü açılınca arkadan iner; biri inmezse öbürleri yine iner */
@@ -14,6 +14,8 @@ const OYUN = ["oyunlar/", "oyunlar/acik.js", "oyunlar/kapali.html", "oyunlar/oyu
   .concat(["unievi-baklava", "unievi-elma", "unievi-mercimek-corbasi", "yurt-beyaz-peynir", "yurt-cay", "yurt-cikolatali-kek", "yurt-domates-salatalik", "yurt-ekmek-arasi-kofte", "yurt-etsiz-kuru-fasulye", "yurt-haslanmis-yumurta", "yurt-karisik-kizartma", "yurt-karisik-pizza", "yurt-karisik-salata", "yurt-patates-kizartma", "yurt-sekerpare", "yurt-simit", "yurt-tavuk-cop-sis", "yurt-tulumba", "yurt-yogurt", "yurt-zeytin"].map(x => "gorseller/yemek/k/" + x + ".webp"));
 const SAYFA_BEKLE = 3000, VERI_BEKLE = 5000;
 const SAYFA = "kc-sayfa-1", SAYFA_COK = 90;
+/* 3 boyutlu oyunun ?v= numaralı model, kaplama ve ses dosyaları kendi kutusunda durur: site yenilenince silinmez, ikinci açılışta internetten inmez. Yalnızca oyuna girilince dolar; dosyanın yeni sürümü gelince eskisi silinir */
+const UC = "kc-uc-1", ucMu = u => u.origin === location.origin && u.searchParams.has("v") && /^\/oyunlar\/yalancilar-kahvesi\/(m|ses)\/.+\.(glb|webp|mp3)$/.test(u.pathname);
 /* Sayfa açılamadığında beyaz ekran yerine */
 const ACIKLAMA = '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bağlantı kurulamadı – KampüsCepte</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#0b1020;color:#f4f6ff;font:500 16px/1.6 system-ui,sans-serif;text-align:center}main{max-width:380px}h1{font-size:24px;line-height:1.25;margin:0 0 10px}p{margin:0 0 22px;color:#b9c1dc}a,button{display:inline-block;box-sizing:border-box;min-height:48px;padding:12px 20px;margin:4px;border:0;border-radius:12px;font:700 16px/24px system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#4f63ff;color:#fff}a{background:#1d2540}</style></head><body><main><h1>Bu sayfa şu an açılamıyor</h1><p>İnternet bağlantın kopmuş ya da sunucu cevap vermiyor olabilir. Daha önce açtığın sayfalar, menü ve takvim internetsiz de çalışır.</p><button onclick="location.reload()">Tekrar dene</button><a href="/">Ana sayfa</a></main></body></html>';
 
@@ -21,7 +23,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(SURUM).then(c => c.addAll(TEMEL).then(() => kabuk(c))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(tasi().catch(() => {}).then(() => caches.keys()).then(k => Promise.all(k.filter(x => x !== SURUM && x !== SAYFA).map(x => caches.delete(x))))
+  e.waitUntil(tasi().catch(() => {}).then(() => caches.keys()).then(k => Promise.all(k.filter(x => x !== SURUM && x !== SAYFA && x !== UC).map(x => caches.delete(x))))
     .then(() => self.clients.claim()));
 });
 /* Ana sayfa ve ders sayfasının kullandığı ?v= numaralı dosyalar: sayfa bunları az önce indirdiği için tarayıcının kendi kopyasından alınır */
@@ -33,7 +35,7 @@ async function kabuk(c) {
 /* Eski sürümün kutusu silinmeden: oyun dosyaları yeni kutuya, açılmış sayfa ve notlar SAYFA kutusuna alınır (yeniden indirilmez) */
 async function tasi() {
   const yeni = await caches.open(SURUM), sayfa = await caches.open(SAYFA), oyun = new Set(OYUN.map(x => new URL(x, self.registration.scope).pathname));
-  for (const ad of (await caches.keys()).filter(x => x !== SURUM && x !== SAYFA && x.startsWith("kc-"))) {
+  for (const ad of (await caches.keys()).filter(x => x !== SURUM && x !== SAYFA && x !== UC && x.startsWith("kc-"))) {
     const c = await caches.open(ad);
     for (const r of await c.keys()) {
       const yol = new URL(r.url).pathname, hedef = oyun.has(yol) ? yeni : sayfaMi(r.url) ? sayfa : null;
@@ -44,6 +46,8 @@ async function tasi() {
 const sayfaMi = u => { const y = new URL(u); return y.origin === location.origin && (/^\/notlar\//.test(y.pathname) && !/\.(js|css)$/.test(y.pathname) || /(\/|\.html)$/.test(y.pathname)); };
 let oyunIniyor = null;
 self.addEventListener("message", e => {
+  /* ilk girişte işçi daha sayfayı yönetmiyordu: inmiş dosyalar tarayıcının kopyasından kutuya alınır */
+  if (e.data && e.data.t === "uc" && Array.isArray(e.data.l)) return e.waitUntil(caches.open(UC).then(async c => { for (const x of e.data.l.slice(0, 400)) { let u; try { u = new URL(x, location.origin); } catch (h) { continue; } if (ucMu(u) && !await c.match(u.href)) await fetch(u.href, { cache: "force-cache" }).then(y => y.status === 200 && ucYaz(c, u, y)).catch(() => {}); } }));
   if (!e.data || e.data.t !== "oyun") return;
   oyunIniyor = oyunIniyor || caches.open(SURUM).then(c => Promise.all(OYUN.map(async x => { if (!await c.match(x, { ignoreSearch: true })) await c.add(x).catch(() => {}); }))).finally(() => { oyunIniyor = null; });
   e.waitUntil(oyunIniyor);
@@ -65,6 +69,12 @@ function sakla(r, y, eskileriSil) {
   }).catch(() => {});
 }
 
+/* 3 boyutlu oyun dosyası: aynı yolun eski ?v= kopyaları yeni dosya yazılınca silinir */
+async function ucYaz(c, u, y) { await c.put(u.href, y); for (const x of await c.keys(u.pathname, { ignoreSearch: true })) if (x.url !== u.href) await c.delete(x); }
+async function ucGetir(e, r, u) {
+  const c = await caches.open(UC).catch(() => null), o = c && await c.match(u.href); if (o) return o;
+  const y = await fetch(r); if (c && y.status === 200) { const k = y.clone(); e.waitUntil(ucYaz(c, u, k).catch(() => {})); } return y;
+}
 /* İnternetten çek; cevap gelince önbelleğe yazılması işçi kapanmadan tamamlansın diye hemen kayda alınır */
 function ag(e, r, eskileriSil, taze) {
   /* taze: tarayıcının kendi HTTP önbelleğini atla (GitHub Pages sayfaları 10 dk saklatıyor; yeni sürüm hemen gelsin) */
@@ -121,6 +131,8 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
+
+  if (ucMu(u) && !r.headers.has("range")) { e.respondWith(ucGetir(e, r, u).catch(() => Response.error())); return; }
 
   // Görseller, PDF'ler vb.: önce önbellek
   e.respondWith(caches.match(r).then(o => o || ag(e, r)).catch(() => Response.error()));
