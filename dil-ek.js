@@ -1750,6 +1750,8 @@ Yalancı!|Liar!|Derewîn!|كذّاب!
 Ceza|Penalty|Ceza|العقوبة
 Joker|Joker|Joker|الجوكر
 Arkadaşlarınla oyna|Play with friends|Bi hevalan re bilîze|العب مع أصدقائك
+1 yumurta + 30 g peynir|1 egg + 30 g cheese|1 hêk + 30 g penîr|بيضة واحدة + 30 غ جبن
+porsiyon|portion|porsiyon|حصة
 1 yumurta|1 egg|1 hêk|بيضة واحدة
 GSB Elazığ 2026–2027 listesine göre, seçimine göre değişir|Based on the GSB Elazığ 2026–2027 list, varies with your choice|Li gorî lîsteya GSB Elazığê ya 2026–2027, li gorî hilbijartina te diguhere|بحسب قائمة GSB إلازيغ 2026–2027، ويتغير حسب اختيارك
 Puan için masada en az iki gerçek oyuncu olmalı.|A table needs at least two real players to earn points.|Ji bo pûanan divê li maseyê herî kêm du lîstikvanên rastîn hebin.|يلزم وجود لاعبين حقيقيين اثنين على الأقل لكسب النقاط.
