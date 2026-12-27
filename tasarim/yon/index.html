@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>KampüsCepte yeni tasarım yönü</title>
+<meta name="claude:search" content="KampüsCepte sitesinin yeni tasarım yönünün denenebilir önizlemesi: ana sayfa, Ahmet Kabaklı Yurdu yemek menüsü ve 2048 oyunu. Telefon ve bilgisayar görünümü, günün saati ve açık ya da koyu görünüm değiştirilebilir. Karlı dağ manzarası, yemek tepsisi ve maden taşları kullanan bir site tasarımı taslağı.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#10192d;color:#eef3fc;font:600 15px/1.3 Manrope,system-ui,sans-serif}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../../yazitipi/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}@font-face{font-family:Manrope;font-weight:200 800;src:url(../../yazitipi/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+header{display:flex;flex-wrap:wrap;gap:6px 26px;padding:8px 16px;align-items:center}fieldset{border:0;margin:0;padding:0;display:flex}legend{position:absolute;clip-path:inset(50%)}
+label{position:relative;cursor:pointer}input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}label span{display:flex;align-items:center;min-height:44px;padding:0 11px;color:#a9b8d6;border-bottom:3px solid transparent}input:checked+span{color:#fff;border-color:#f0743c}input:focus-visible+span{outline:2px solid #fff;outline-offset:-3px;border-radius:6px}
+main{position:relative;overflow:hidden;display:grid;place-items:center}iframe{border:0;background:#fff;position:absolute;left:50%;top:50%;border-radius:12px}
+body.tel iframe{border-radius:34px;box-shadow:0 0 0 9px #05080f,0 0 0 10.5px #45526e,0 40px 90px rgba(0,0,0,.6)}
+@media(max-width:700px){header{padding:2px 6px;gap:0 8px;flex-wrap:nowrap;overflow-x:auto}label span{padding:0 9px;font-size:14px;white-space:nowrap}.cihaz{display:none}body.tel iframe,iframe{border-radius:0;box-shadow:none!important}}
+</style></head><body class="tel">
+<header id="u"></header><main id="m"><iframe id="f" title="Tasarım önizlemesi"></iframe></main>
+<script>
+{const S={sayfa:["Sayfa",[["ana.html","Ana sayfa"],["yurt.html","Ahmet Kabaklı"],["2048.html","2048"]]],cihaz:["Cihaz",[["tel","Telefon"],["pc","Bilgisayar"]]],saat:["Günün saati",[["7.30","Sabah"],["13.00","Gündüz"],["17.10","Akşam"],["20.30","Gece"]]],tema:["Görünüm",[["acik","Açık"],["koyu","Koyu"]]]},D={sayfa:"ana.html",cihaz:innerWidth>1100?"pc":"tel",saat:"17.10",tema:"acik"},u=document.getElementById("u"),f=document.getElementById("f"),m=document.getElementById("m");
+u.innerHTML=Object.entries(S).map(([k,[b,l]])=>`<fieldset class="${k}"><legend>${b}</legend>${l.map(([v,a])=>`<label><input type="radio" name="${k}" id="${k}-${v.replace(".","")}" value="${v}"${D[k]===v?" checked":""}><span>${a}</span></label>`).join("")}</fieldset>`).join("");
+const boy=()=>{const W=m.clientWidth,H=m.clientHeight,dar=innerWidth<=700,t=D.cihaz==="tel";let w=t?390:1440,h=t?844:900,s;document.body.classList.toggle("tel",t);if(dar){w=W;h=H;s=1}else s=t?Math.min(1,(H-44)/h):Math.min(1,(W-32)/w,(H-20)/h);if(!t&&!dar)h=Math.max(900,Math.min(1100,(H-20)/s));f.style.cssText=`width:${w}px;height:${h}px;transform:translate(-50%,-50%) scale(${s})`};
+const ac=()=>{f.src=D.sayfa+`?gun=2026-12-28&saat=${D.saat}&tema=${D.tema}`+(D.sayfa==="2048.html"?"&ornek=1":"");boy()};
+u.addEventListener("change",e=>{D[e.target.name]=e.target.value;e.target.name==="cihaz"?boy():ac()});addEventListener("resize",boy);ac();}
+</script></body></html>
