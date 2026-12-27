@@ -5,6 +5,93 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Not gönderme|Sending notes|Şandina notan|إرسال الملاحظات
+Not göndermek için Google ile giriş yapman gerekir. Sunucumuzda dosyan, ders ve konu adı, yazdıysan adın, hesabının kimlik numarası ve notun durumu tutulur; e-posta adresin kaydedilmez. Toplu gönderimi engellemek için internet adresin (IP) en fazla iki gün saklanır. Fotoğrafların telefonunda yeniden kaydedilir, konum ve cihaz bilgisi silinir. PDF, Word ve PowerPoint dosyaların olduğu gibi gelir; içlerinde adın yazıyor olabilir.|You need to sign in with Google to send a note. Our server keeps your file, the course and topic, your name if you wrote it, your account's ID number and the note's status; your email address is not stored. Your internet address (IP) is kept for at most two days to prevent bulk sending. Photos are re-saved on your phone and lose their location and device details. PDF, Word and PowerPoint files arrive as they are and may contain your name.|Ji bo şandina notê divê tu bi Google têkevî. Li ser servera me pelê te, navê ders û mijarê, heke te nivîsandibe navê te, hejmara nasnameya hesabê te û rewşa notê tên parastin; navnîşana e-nameya te nayê tomarkirin. Ji bo rêgirtina şandina bi komî, navnîşana te ya înternetê (IP) herî zêde du rojan tê parastin. Wêneyên te li telefona te ji nû ve tên tomarkirin, agahiyên cih û cîhazê tên jêbirin. Pelên PDF, Word û PowerPoint wek xwe tên; dibe ku navê te tê de hebe.|تحتاج إلى تسجيل الدخول بحساب Google لإرسال ملاحظة. يحتفظ خادمنا بملفك واسم المادة والموضوع واسمك إن كتبته ورقم معرّف حسابك وحالة الملاحظة؛ ولا يُحفظ بريدك الإلكتروني. يُحفظ عنوان الإنترنت (IP) يومين على الأكثر لمنع الإرسال الجماعي. تُحفظ صورك من جديد على هاتفك فتُحذف بيانات الموقع والجهاز. أما ملفات PDF وWord وPowerPoint فتصل كما هي وقد يكون اسمك مكتوبًا فيها.
+Dosyanı yalnızca yönetici görür. İncelendikten 3 gün sonra, incelenmezse 30 gün sonra sunucudan silinir. Ders, konu ve durum bilgisi en fazla bir yıl kalır. “Not gönder” ekranındaki çarpıya basarak notunu ve kaydını istediğin zaman silebilirsin.|Only the administrator sees your file. It is deleted from the server 3 days after review, or after 30 days if not reviewed. The course, topic and status stay for at most one year. You can delete your note and its record any time by tapping the cross on the “Send a note” screen.|Pelê te tenê rêveber dibîne. 3 roj piştî lêkolînê, heke neyê lêkolîn piştî 30 rojan ji serverê tê jêbirin. Agahiyên ders, mijar û rewşê herî zêde salekê dimînin. Tu dikarî her dem li ekrana “Not bişîne” li xaçê bixî û nota xwe û tomara wê jê bibî.|لا يرى ملفك سوى المسؤول. يُحذف من الخادم بعد 3 أيام من المراجعة، أو بعد 30 يومًا إن لم يُراجع. تبقى معلومات المادة والموضوع والحالة سنة على الأكثر. يمكنك حذف ملاحظتك وسجلها متى شئت بالضغط على علامة × في شاشة “أرسل ملاحظة”.
+Derslerim|My courses|Dersên min|موادي
+Bütün dersler|All courses|Hemû ders|كل المواد
+Derslerin|Your courses|Dersên te|موادك
+Derslerini bir kez seç|Pick your courses once|Dersên xwe carekê hilbijêre|اختر موادك مرة واحدة
+Bölümünü ve sınıfını söyle, Notlar bundan sonra senin derslerinle açılsın.|Tell us your department and year, and Notes will open with your courses from now on.|Beş û pola xwe bibêje, ji niha û pê ve Not bi dersên te vebe.|أخبرنا بقسمك وسنتك لتفتح الملاحظات بموادك من الآن فصاعدًا.
+Fakülte ve bölüm|Faculty and department|Fakulte û beş|الكلية والقسم
+Final planı|Finals plan|Plana fînalê|خطة النهائي
+Sınav günlerini gir|Enter exam dates|Rojên azmûnê binivîse|أدخل مواعيد الامتحانات
+Sınav günleri|Exam dates|Rojên azmûnê|مواعيد الامتحانات
+Sınav günlerini yaz, bugün hangi üniteye çalışacağın burada çıksın.|Add your exam dates and see here which unit to study today.|Rojên azmûnê binivîse, li vir derkeve ku îro tu yê li kîjan yekîneyê bixebitî.|أدخل مواعيد امتحاناتك لتظهر هنا الوحدة التي ستدرسها اليوم.
+Bilmediğini boş bırak, sonra eklersin.|Leave unknown ones blank; you can add them later.|Yên ku nizanî vala bihêle, paşê lê zêde dikî.|اترك ما لا تعرفه فارغًا وأضفه لاحقًا.
+Sınav bugün|Exam today|Azmûn îro ye|الامتحان اليوم
+Bugünün işi kalmadı.|Nothing left for today.|Îro tiştek nemaye.|لم يبقَ شيء لليوم.
+Sonraki günler|Next days|Rojên din|الأيام التالية
+Bitti olarak işaretle|Mark as done|Wek qediyayî nîşan bike|ضع علامة تم
+Yanlış yaptığın sorular|Questions you got wrong|Pirsên ku te şaş kirine|الأسئلة التي أخطأت فيها
+Henüz ders seçmedin|No courses picked yet|Te hîn ders hilnebijartiye|لم تختر أي مادة بعد
+Bu dönem aldığın dersleri seç, hepsi burada dursun.|Pick the courses you take this term and keep them here.|Dersên vê demsalê hilbijêre, hemû li vir bimînin.|اختر مواد هذا الفصل لتبقى كلها هنا.
+Derslerimi seç|Pick my courses|Dersên min hilbijêre|اختيار موادي
+Derslerini seç|Pick your courses|Dersên xwe hilbijêre|اختر موادك
+Bu dönem aldıklarını işaretle, istediğin zaman değiştirirsin.|Tick the ones you take this term; you can change them any time.|Yên vê demsalê nîşan bike, kengî bixwazî diguherînî.|حدّد مواد هذا الفصل، ويمكنك تغييرها متى شئت.
+Yazdığına en yakın sonuçlar|Closest matches to what you typed|Encamên herî nêzî nivîsa te|أقرب النتائج لما كتبت
+Notların içinde geçenler|Found inside notes|Yên di nav notan de|داخل الملاحظات
+Notların içinde aranıyor…|Searching inside notes…|Di nav notan de tê gerîn…|جارٍ البحث داخل الملاحظات…
+Telefonuna indirdiklerin|Saved on your phone|Yên li telefona te|المحفوظة على هاتفك
+İnternetsiz açılır|Opens offline|Bê înternet vedibe|يفتح دون إنترنت
+İndirilen notu sil|Delete saved note|Nota daxistî jê bibe|حذف الملاحظة المحفوظة
+İnternetsiz oku|Read offline|Bê înternet bixwîne|اقرأ دون إنترنت
+Telefonunda, internetsiz açılır|On your phone, opens offline|Li telefona te ye, bê înternet vedibe|على هاتفك، يفتح دون إنترنت
+İndirilemedi, tekrar dene|Couldn't download, try again|Nehat daxistin, dîsa biceribîne|تعذر التنزيل، حاول مرة أخرى
+İndirilen not silinsin mi?|Delete the saved note?|Nota daxistî were jêbirin?|حذف الملاحظة المحفوظة؟
+Bu dersi internetsiz okuyamazsın, istediğinde yeniden indirirsin.|You won't be able to read this course offline until you download it again.|Tu yê nikaribî vê dersê bê înternet bixwînî, dixwazî dîsa daxe.|لن تتمكن من قراءة هذه المادة دون إنترنت حتى تنزّلها مجددًا.
+Bilgi kartları|Flashcards|Kartên agahiyê|بطاقات المعلومات
+Soruyu gör, cevabı düşün, kartı çevir|See the question, think, flip the card|Pirsê bibîne, bifikire, kartê bizivirîne|اقرأ السؤال، فكّر، ثم اقلب البطاقة
+Bugünlük bitti|Done for today|Ji bo îro qediya|انتهى لليوم
+Doğru cevabı ve nedenini gör|See the right answer and why|Bersiva rast û sedemê bibîne|شاهد الإجابة الصحيحة وسببها
+Ünite testleri|Unit tests|Testên yekîneyan|اختبارات الوحدات
+Bu turu bitirdin|Round finished|Te ev ger qedand|أنهيت هذه الجولة
+Bugünlük kart kalmadı|No cards left today|Îro kart neman|لا بطاقات متبقية اليوم
+Sırada bekleyen kartların var.|You still have cards waiting.|Hîn kartên te hene.|لا تزال لديك بطاقات بانتظارك.
+Bildiğin kartlar birkaç gün sonra yeniden karşına çıkacak.|Cards you know will come back in a few days.|Kartên ku tu dizanî piştî çend rojan dîsa derdikevin.|البطاقات التي تعرفها ستعود بعد أيام.
+Hepsini yeniden çalış|Study them all again|Hemûyan dîsa bixebite|راجعها كلها من جديد
+Tekrar et|Again|Dubare bike|أعد
+Biliyorum|I know it|Dizanim|أعرفها
+Yanlışın yok|No mistakes|Şaşiya te tune|لا أخطاء لديك
+Ünite testlerinde yanlış yaptığın sorular burada birikir.|Questions you miss in unit tests collect here.|Pirsên ku tu di testên yekîneyan de şaş dikî li vir kom dibin.|تتجمع هنا الأسئلة التي تخطئ فيها في اختبارات الوحدات.
+Sendeki notu ya da çıkmış soruyu paylaş, inceleyip ekleyelim.|Share a note or past exam you have; we'll review and add it.|Not an pirsa derketî ya xwe parve bike, em binêrin û lê zêde bikin.|شارك ملاحظة أو أسئلة سابقة لديك لنراجعها ونضيفها.
+Fotoğraf ekle|Add photos|Wêne lê zêde bike|أضف صورًا
+Dosya seç|Choose file|Pelê hilbijêre|اختر ملفًا
+PDF, Word ya da PowerPoint, en fazla 15 MB. Fotoğraflar tek PDF olur.|PDF, Word or PowerPoint, up to 15 MB. Photos become one PDF.|PDF, Word an PowerPoint, herî zêde 15 MB. Wêne dibin yek PDF.|PDF أو Word أو PowerPoint حتى 15 م.ب. تُجمع الصور في PDF واحد.
+Adın (isteğe bağlı)|Your name (optional)|Navê te (ne mecbûrî)|اسمك (اختياري)
+Bu notu paylaşma hakkım var.|I have the right to share this note.|Mafê min heye ku vê notê parve bikim.|لدي الحق في مشاركة هذه الملاحظة.
+Google ile giriş yap ve gönder|Sign in with Google and send|Bi Google têkeve û bişîne|سجّل الدخول بحساب Google وأرسل
+Hazırlanıyor…|Preparing…|Tê amadekirin…|جارٍ التحضير…
+Denetleniyor…|Checking…|Tê kontrolkirin…|جارٍ الفحص…
+Dosyayı kaldır|Remove file|Pelê rake|إزالة الملف
+Fotoğrafı kaldır|Remove photo|Wêneyê rake|إزالة الصورة
+Bir sayfa öne al|Move one page earlier|Rûpelekê bibe pêş|تقديم صفحة واحدة
+Bu dosya türü alınmıyor. PDF, Word (.docx), PowerPoint (.pptx) ya da fotoğraf seç.|This file type isn't accepted. Choose a PDF, Word (.docx), PowerPoint (.pptx) or photo.|Ev cureyê pelê nayê qebûlkirin. PDF, Word (.docx), PowerPoint (.pptx) an wêne hilbijêre.|هذا النوع غير مقبول. اختر PDF أو Word (.docx) أو PowerPoint (.pptx) أو صورة.
+Eski Word ve PowerPoint dosyaları alınmıyor. Dosyayı PDF olarak kaydedip yeniden seç.|Old Word and PowerPoint files aren't accepted. Save it as a PDF and choose again.|Pelên kevn ên Word û PowerPoint nayên qebûlkirin. Wek PDF tomar bike û dîsa hilbijêre.|ملفات Word وPowerPoint القديمة غير مقبولة. احفظ الملف PDF واختره مجددًا.
+Dosya çok büyük, en fazla 15 MB olabilir.|The file is too big; the limit is 15 MB.|Pel pir mezin e, herî zêde 15 MB.|الملف كبير جدًا، الحد 15 م.ب.
+Dosya açılamadı, bozuk olabilir.|The file couldn't be opened; it may be damaged.|Pel venebû, dibe ku xera be.|تعذر فتح الملف، قد يكون تالفًا.
+Dosya şifreli. Şifresini kaldırıp yeniden seç.|The file is locked. Remove its password and choose again.|Pel şîfrekirî ye. Şîfreyê rake û dîsa hilbijêre.|الملف محمي بكلمة مرور. أزلها واختره مجددًا.
+Dosyanın içinde makro ya da betik var. PDF olarak kaydedip yeniden dene.|The file contains macros or scripts. Save it as a PDF and try again.|Di pelê de makro an skrîpt heye. Wek PDF tomar bike û dîsa biceribîne.|يحتوي الملف على ماكرو أو نص برمجي. احفظه PDF وحاول مجددًا.
+Bu dosya daha önce gönderilmiş.|This file has already been sent.|Ev pel berê hatiye şandin.|أُرسل هذا الملف من قبل.
+Bugünlük gönderme sınırına ulaştın, yarın yeniden dene.|You've reached today's limit. Try again tomorrow.|Te sînorê îro derbas kir, sibe dîsa biceribîne.|وصلت إلى حد اليوم، حاول غدًا.
+İncelenmeyi bekleyen notların var. Onlar sonuçlanınca yenisini gönderebilirsin.|You have notes waiting for review. You can send more once they're done.|Notên te yên li bendê hene. Dema ew qediyan, dikarî yên nû bişînî.|لديك ملاحظات قيد المراجعة. يمكنك إرسال غيرها بعد البت فيها.
+Bugün çok fazla not geldi, yarın yeniden dene.|Too many notes came in today. Try again tomorrow.|Îro pir not hatin, sibe dîsa biceribîne.|وصلت ملاحظات كثيرة اليوم، حاول غدًا.
+Bu fotoğraf açılamadı. JPG ya da PNG olarak kaydedip yeniden seç.|This photo couldn't be opened. Save it as JPG or PNG and choose again.|Ev wêne venebû. Wek JPG an PNG tomar bike û dîsa hilbijêre.|تعذر فتح الصورة. احفظها JPG أو PNG واخترها مجددًا.
+Bu tarayıcıda Google girişi açılmıyor. Siteyi Chrome ya da Safari ile aç.|Google sign-in doesn't work in this browser. Open the site in Chrome or Safari.|Di vê gerokê de têketina Google venabe. Malperê bi Chrome an Safari veke.|تسجيل الدخول بـ Google لا يعمل في هذا المتصفح. افتح الموقع في Chrome أو Safari.
+Önce notunu seç.|Choose your note first.|Pêşî nota xwe hilbijêre.|اختر ملاحظتك أولًا.
+Gönderilemedi. Bağlantını kontrol edip yeniden dene.|Couldn't send. Check your connection and try again.|Nehat şandin. Girêdana xwe kontrol bike û dîsa biceribîne.|تعذر الإرسال. تحقق من اتصالك وحاول مجددًا.
+Dersin adını yaz.|Enter the course name.|Navê dersê binivîse.|اكتب اسم المادة.
+Konuyu yaz.|Enter the topic.|Mijarê binivîse.|اكتب الموضوع.
+Göndermek için paylaşma hakkını onayla.|Confirm you have the right to share it.|Ji bo şandinê mafê parvekirinê erê bike.|أكد حقك في المشاركة للإرسال.
+Notun bize ulaştı. Durumunu aşağıdan görebilirsin.|We got your note. You can follow its status below.|Nota te gihîşt me. Rewşa wê li jêr dibînî.|وصلتنا ملاحظتك. يمكنك متابعة حالتها أدناه.
+Gönderdiklerin|Notes you sent|Yên ku te şandine|ما أرسلته
+İncelemede|In review|Di lêkolînê de|قيد المراجعة
+Yayınlandı|Published|Hat weşandin|نُشرت
+Uygun bulunmadı|Not accepted|Nehat qebûlkirin|لم تُقبل
+Süresi doldu|Expired|Dema wê qediya|انتهت مدتها
+Notu geri çek|Withdraw note|Notê paşve bikişîne|سحب الملاحظة
+Listeden kaldır|Remove from list|Ji lîsteyê rake|إزالة من القائمة
+Tam not|Full notes|Nota tevahî|الملاحظات كاملة
 Bütün sınavlar|All exams|Hemû azmûn|كل الامتحانات
 Ana sayfayı düzenle|Edit home page|Rûpela sereke biguherîne|تعديل الصفحة الرئيسية
 Bölümleri istediğin sıraya koy, kullanmadığını kapat.|Put the sections in any order and turn off the ones you don't use.|Beşan li gorî xwe rêz bike, yên ku bi kar naynî bigire.|رتّب الأقسام كما تريد وأغلق ما لا تستخدمه.
@@ -2254,6 +2341,14 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["Sesin {ad} adlı oyuncuya ulaşmıyor: internet ağınız sesli bağlantıya izin vermiyor", "Your voice can't reach {ad}: your networks don't allow a voice connection", "Dengê te nagihîje {ad}: torên we rê nadin girêdana dengî", "صوتك لا يصل إلى {ad}: شبكتاكما لا تسمحان باتصال صوتي"],
     ["{n} altını al", "Collect {n} gold", "{n} zêr bistîne", "خذ {n} ذهبًا"], ["Bugünkü ödülünü aldın. Yarın {n} altın seni bekliyor.", "You collected today's reward. {n} gold is waiting tomorrow.", "Te xelata îro stand. Sibê {n} zêr li benda te ne.", "أخذت مكافأة اليوم. غدًا ينتظرك {n} ذهبًا."],
     ["{n} kartı at", "Play {n} card(s)", "{n} kartan bavêje", "العب {n} ورقة"], ["Toplam puanın: {b}", "Your total: {b}", "Puana te ya giştî: {b}", "مجموع نقاطك: {b}"],
-    ["{n} saat {m} dakika kaldı", "{n} h {m} min left", "{n} saet {m} deqe man", "بقي {n} س و{m} د"], ["{n} saat {m} dakika sonra", "in {n} h {m} min", "piştî {n} saet {m} deqeyan", "بعد {n} س و{m} د"], ["{n} saat kaldı", "{n} h left", "{n} saet man", "بقي {n} س"], ["{n} saat sonra", "in {n} h", "piştî {n} saetan", "بعد {n} س"], ["{n} dakika kaldı", "{n} min left", "{n} deqe man", "بقي {n} د"], ["{n} dakika sonra", "in {n} min", "piştî {n} deqeyan", "بعد {n} د"]
+    ["{n} saat {m} dakika kaldı", "{n} h {m} min left", "{n} saet {m} deqe man", "بقي {n} س و{m} د"], ["{n} saat {m} dakika sonra", "in {n} h {m} min", "piştî {n} saet {m} deqeyan", "بعد {n} س و{m} د"], ["{n} saat kaldı", "{n} h left", "{n} saet man", "بقي {n} س"], ["{n} saat sonra", "in {n} h", "piştî {n} saetan", "بعد {n} س"], ["{n} dakika kaldı", "{n} min left", "{n} deqe man", "بقي {n} د"], ["{n} dakika sonra", "in {n} min", "piştî {n} deqeyan", "بعد {n} د"],
+    ["{n} yanlış", "{n} wrong", "{n} şaş", "{n} أخطاء"],
+    ["{n} kart", "{n} cards", "{n} kart", "{n} بطاقات"],
+    ["{n} / {m} ünite", "{n} / {m} units", "{n} / {m} yekîne", "{n} / {m} وحدات"],
+    ["{n} gün kaldı", "{n} days left", "{n} roj man", "بقي {n} أيام"],
+    ["Yeniden çöz ({n})", "Solve again ({n})", "Dîsa çareser bike ({n})", "حلها مجددًا ({n})"],
+    ["İndiriliyor %{n}", "Downloading {n}%", "Tê daxistin %{n}", "جارٍ التنزيل {n}%"],
+    ["Gönderiliyor %{n}", "Sending {n}%", "Tê şandin %{n}", "جارٍ الإرسال {n}%"],
+    ["İnternetsiz oku ({b} MB)", "Read offline ({b} MB)", "Bê înternet bixwîne ({b} MB)", "اقرأ دون إنترنت ({b} م.ب)"],
   ]
 };

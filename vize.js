@@ -186,6 +186,8 @@
 
   window.KC_VIZE = {
     veri: VIZE,
+    /* Notlar sayfasındaki final planı: ders notu olan sınavların günleri */
+    sinavlar: function (p) { return (gorunsunMu() && listeBul(p) || []).map(function (v) { var m = /\?d=([a-z0-9\-\/]+)/.exec(v.link || ""), t = v.t.split("."); return m && { d: m[1], t: YIL + "-" + t[1] + "-" + t[0] }; }).filter(Boolean); },
     /* p: akademikProfil() → { bolum: "ybs", sinif: "2" }. Program yoksa "" döner, hiçbir şey görünmez. */
     kart: function (p) {
       var liste = listeBul(p);

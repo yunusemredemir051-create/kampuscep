@@ -6,14 +6,16 @@
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten.
    - Son açılan sayfalar ve ders notları ayrı kutuda (SAYFA) durur; yeni sürüm yayınlanınca silinmez.
    - Oyun dosyaları ilk ziyarette değil, Oyunlar açılınca iner (oyunlar/ortak.js haber verir). */
-const SURUM = "kc-v400";
+const SURUM = "kc-v401";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
-               "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "not-istek.js", "notlar.css", "araclar.js", "anasayfa.js", "anasayfa.css", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html", "ders.html"];
+               "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "calisma.js", "ders-calisma.js", "not-istek.js", "not-gonder.js", "notlar.css", "araclar.js", "anasayfa.js", "anasayfa.css", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html", "ders.html"];
 /* Oyunlar internetsiz de açılsın: hepsi (≈0,5 MB) oyunlar bölümü açılınca arkadan iner; biri inmezse öbürleri yine iner */
 const OYUN = ["oyunlar/", "oyunlar/acik.js", "oyunlar/kapali.html", "oyunlar/oyunlar.css", "oyunlar/ortak.js", "oyunlar/kurallar.js", "oyunlar/tablo.js", "oyunlar/veri/kelimeler.json", "oyunlar/veri/sorular.json", "oyunlar/veri/sudoku.json", "oyunlar/sudoku/", "oyunlar/sudoku/oyun.js", "oyunlar/2048/", "oyunlar/2048/oyun.js", "oyunlar/yilan/", "oyunlar/yilan/oyun.js", "oyunlar/hafiza/", "oyunlar/hafiza/oyun.js", "oyunlar/kelime-avi/", "oyunlar/kelime-avi/oyun.js", "oyunlar/refleks/", "oyunlar/refleks/oyun.js", "oyunlar/bilgi/", "oyunlar/bilgi/oyun.js", "sayfa.css", "dil.js", "dil-ek.js", "geri.js", "ikonlar/logo-128.png"]
   .concat(["unievi-baklava", "unievi-elma", "unievi-mercimek-corbasi", "yurt-beyaz-peynir", "yurt-cay", "yurt-cikolatali-kek", "yurt-domates-salatalik", "yurt-ekmek-arasi-kofte", "yurt-etsiz-kuru-fasulye", "yurt-haslanmis-yumurta", "yurt-karisik-kizartma", "yurt-karisik-pizza", "yurt-karisik-salata", "yurt-patates-kizartma", "yurt-sekerpare", "yurt-simit", "yurt-tavuk-cop-sis", "yurt-tulumba", "yurt-yogurt", "yurt-zeytin"].map(x => "gorseller/yemek/k/" + x + ".webp"));
 const SAYFA_BEKLE = 3000, VERI_BEKLE = 5000;
 const SAYFA = "kc-sayfa-1", SAYFA_COK = 90;
+/* Öğrencinin "İnternetsiz oku" ile indirdiği dersler (ders-calisma.js yazar); yeni sürümde silinmez */
+const INDIR = "kc-indir-1";
 /* 3 boyutlu oyunun ?v= numaralı model, kaplama ve ses dosyaları kendi kutusunda durur: site yenilenince silinmez, ikinci açılışta internetten inmez. Yalnızca oyuna girilince dolar; dosyanın yeni sürümü gelince eskisi silinir */
 const UC = "kc-uc-1", ucMu = u => u.origin === location.origin && u.searchParams.has("v") && /^\/oyunlar\/yalancilar-kahvesi\/(m|ses)\/.+\.(glb|webp|mp3)$/.test(u.pathname);
 /* Sayfa açılamadığında beyaz ekran yerine */
@@ -23,7 +25,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(SURUM).then(c => c.addAll(TEMEL).then(() => kabuk(c))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(tasi().catch(() => {}).then(() => caches.keys()).then(k => Promise.all(k.filter(x => x !== SURUM && x !== SAYFA && x !== UC).map(x => caches.delete(x))))
+  e.waitUntil(tasi().catch(() => {}).then(() => caches.keys()).then(k => Promise.all(k.filter(x => x !== SURUM && x !== SAYFA && x !== UC && x !== INDIR).map(x => caches.delete(x))))
     .then(() => self.clients.claim()));
 });
 /* Ana sayfa ve ders sayfasının kullandığı ?v= numaralı dosyalar: sayfa bunları az önce indirdiği için tarayıcının kendi kopyasından alınır */
@@ -35,7 +37,7 @@ async function kabuk(c) {
 /* Eski sürümün kutusu silinmeden: oyun dosyaları yeni kutuya, açılmış sayfa ve notlar SAYFA kutusuna alınır (yeniden indirilmez) */
 async function tasi() {
   const yeni = await caches.open(SURUM), sayfa = await caches.open(SAYFA), oyun = new Set(OYUN.map(x => new URL(x, self.registration.scope).pathname));
-  for (const ad of (await caches.keys()).filter(x => x !== SURUM && x !== SAYFA && x !== UC && x.startsWith("kc-"))) {
+  for (const ad of (await caches.keys()).filter(x => x !== SURUM && x !== SAYFA && x !== UC && x !== INDIR && x.startsWith("kc-"))) {
     const c = await caches.open(ad);
     for (const r of await c.keys()) {
       const yol = new URL(r.url).pathname, hedef = oyun.has(yol) ? yeni : sayfaMi(r.url) ? sayfa : null;

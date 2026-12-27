@@ -468,9 +468,9 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
 <script defer src="/ozelgun.js?v=17"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));</script>
 <!-- /PWA -->
-<link rel="stylesheet" href="/masaustu.css?v=4">
+<link rel="stylesheet" href="/masaustu.css?v=5">
 <link rel="stylesheet" href="/uygulama.css?v=1">
-<link rel="stylesheet" href="/notlar.css?v=3">
+<link rel="stylesheet" href="/notlar.css?v=4">
 </head>
 <body>
 <div class="isik"></div>
@@ -491,6 +491,7 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
 
 <script src="kodatolye.js?v=5"></script>
 <script src="/not-istek.js?v=1"></script>
+<script src="/ders-calisma.js?v=1"></script>
 <script>
 /* =====================================================================
    Ders sayfası: ders.html?d=ybs/1/bilisim-sistemleri
@@ -590,7 +591,10 @@ function yonlendir() {
     else { KodAtolye.ayarla(a ? +a.slice(1) : 0); listeSekme = "atolye"; try { sessionStorage.setItem("kc-ls:" + dersYolu, "atolye"); } catch (e) {} listeCiz(); }
   }
   else if (pm && pvTanim(pm[1]) && pvTanim(pm[1]).adet) pvGiris(pm[1]);
-  else if (u) testAc(u); else listeCiz();
+  else if (location.hash === "#kart" && kartListe().length) kartAc();
+  else if (location.hash === "#yanlis") yanlisAc();
+  else if (u) testAc(u);
+  else { const sm = location.hash.match(/^#(ozet|cikmis|test|prova)$/); if (sm) sekmeSec(sm[1]); listeCiz(); }   // Notlar'daki final planının bağlantıları
   window.scrollTo({ top: 0 });
 }
 function listeyeDon(yerine) { history[yerine ? "replaceState" : "pushState"]("", "", location.pathname + location.search); yonlendir(); }
@@ -613,10 +617,12 @@ function listeCiz() {
   const uniteSay = ders.uniteler.filter(u => !ozetMi(u)).length, oz = ozetListe().length;
   const pv = (ders.provalar || []).length, dn = (ders.denemeler || []).length;
   try { listeSekme = sessionStorage.getItem("kc-ls:" + dersYolu) || listeSekme; } catch (e) {}
+  if (listeSekme === "deneme") listeSekme = "prova";   // eski kayıt: provalar ve denemeler artık aynı sekmede
   const at = ders.atolye && window.KodAtolye ? KodAtolye.sayi() : 0;
   const ck = (ders.cikmis || []).length;
-  if ((listeSekme === "cikmis" && !ck) || (listeSekme === "prova" && !pv) || (listeSekme === "deneme" && !dn) || (listeSekme === "atolye" && !at) || (listeSekme === "ozet" && !oz)) listeSekme = "unite";
-  const sek = [...(ders.uniteler.length ? [["unite", "Notlar"]] : []), ...(oz ? [["ozet", "Özet"]] : []), ...(ck ? [["cikmis", "Çıkmış sorular"]] : []), ...(pv ? [["prova", "Provalar"]] : []), ...(dn ? [["deneme", "Denemeler"]] : []), ...(at ? [["atolye", "Atölye"]] : [])];
+  if ((listeSekme === "cikmis" && !ck) || (listeSekme === "prova" && !pv && !dn) || (listeSekme === "test" && !toplam) || (listeSekme === "atolye" && !at) || (listeSekme === "ozet" && !oz)) listeSekme = "unite";
+  /* Her derste aynı sıra; derste olmayan bölümün sekmesi çıkmaz */
+  const sek = [...(oz ? [["ozet", "Özet"]] : []), ...(ders.uniteler.length ? [["unite", "Notlar"]] : []), ...(ck ? [["cikmis", "Çıkmış sorular"]] : []), ...(toplam ? [["test", "Test"]] : []), ...(pv + dn ? [["prova", "Provalar"]] : []), ...(at ? [["atolye", "Atölye"]] : [])];
   const cozulen = ders.uniteler.reduce((t, u) => { const k = oku(anahtar(u.no)); return t + (k ? k.cevap || 0 : 0); }, 0);
   if (!sek.some(x => x[0] === listeSekme) && sek.length) listeSekme = sek[0][0];
   let h = `
@@ -628,11 +634,11 @@ function listeCiz() {
     ${sek.length > 1 || ders.koc ? `<div class="ks ds-sek" role="tablist">${sek.map(([k, ad]) => `<button role="tab" data-ls="${k}" aria-selected="${listeSekme === k}" class="${listeSekme === k ? "aktif" : ""}"><span>${ad}</span></button>`).join("")}${ders.koc ? `<a href="${ders.koc}">Sınav Koçum</a>` : ""}</div>` : ""}
     ${ders.koc && listeSekme === "unite" ? kocKart() : ""}`;
   if (listeSekme === "atolye") h += KodAtolye.listeHtml();
-  else if (listeSekme === "prova") h += pvProvaHtml();
-  else if (listeSekme === "deneme") h += pvDenemeHtml();
+  else if (listeSekme === "prova") h += (pv ? pvProvaHtml() : "") + (dn ? pvDenemeHtml() : "");
+  else if (listeSekme === "test") h += testSekme();
   else if (listeSekme === "cikmis") h += cikmisHtml();
   else if (listeSekme === "ozet") h += ozetHtml();
-  else h += unitelerHtml();
+  else h += `<button type="button" class="dc-indir" hidden>${ikonIndir}<span></span></button>` + unitelerHtml();
   if (window.KC_NOTISTEK) h += `<div class="baslik">Eksik ya da yanlış mı var?</div>${KC_NOTISTEK.satirlar(ders.ad)}`;
   h += `<div class="vitrin">Sponsorlu alan</div>`;
   ICERIK.innerHTML = h;
@@ -641,6 +647,10 @@ function listeCiz() {
   ICERIK.querySelectorAll("[data-ls]").forEach(b => b.onclick = () => { const y = scrollY; sekmeSec(b.dataset.ls); listeCiz(); scrollTo({ top: y }); ICERIK.querySelector(".ds-sek .aktif").focus({ preventScroll: true }); });
   const kutu = ICERIK.querySelector(".ds-sek"), secili = kutu && kutu.querySelector(".aktif"); if (secili) kutu.scrollLeft = secili.offsetLeft - (kutu.clientWidth - secili.offsetWidth) / 2;
   ICERIK.querySelector(".ds-fav").onclick = e => favDegis(e.currentTarget);
+  indirBagla();
+  /* Seçili sekme dar ekranda görünür kalsın; çeviri yazıları genişlettiği için bir kez de sonra bakılır */
+  const sekmeGor = () => { const sk = ICERIK.querySelector(".ds-sek .aktif"), kap = sk && sk.parentElement; if (!kap || kap.scrollWidth <= kap.clientWidth) return; const a = sk.getBoundingClientRect(), k = kap.getBoundingClientRect(); if (a.left < k.left || a.right > k.right) kap.scrollLeft += a.left + a.width / 2 - k.left - k.width / 2; };
+  sekmeGor(); setTimeout(sekmeGor, 900);
 }
 /* SINAV KOÇUM giriş kartı (ders.json: "koc": "koc.html") */
 function kocKart() {
@@ -1385,7 +1395,8 @@ function pvBitir(sureDoldu) {
   clearInterval(pvZaman);
   P.bitti = true; P.sureDoldu = !!sureDoldu; P.bitisZ = Date.now();
   const s = pvSay();
-  if (P.id !== "tekrar") {
+  if (P.id === "tekrar") yanlisDuzelt(P);
+  else {
     const g = oku(pvGecmisK(P.id)) || [];
     g.push({ t: Date.now(), d: s.d, y: s.y, b: s.b, puan: s.d * P.puan });
     yaz(pvGecmisK(P.id), g.slice(-8));
@@ -1452,7 +1463,7 @@ yukle();
 <script src="cerez.js?v=4" defer></script>
 <script defer src="/geri.js?v=2"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
-<script src="/altbilgi.js?v=9" defer></script>
-<script defer src="/dil.js?v=35"></script>
+<script src="/altbilgi.js?v=10" defer></script>
+<script defer src="/dil.js?v=36"></script>
 </body>
 </html>
