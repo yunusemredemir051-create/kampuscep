@@ -962,6 +962,13 @@ Google ile giriş yap|Sign in with Google|Bi Google têkeve|تسجيل الدخ�
 İlanlar girişsiz isimsiz görünür. Kız yurdu ilanlarına yalnızca kız yurdunda, erkek yurdu ilanlarına yalnızca erkek yurdunda kalanlar katılabilir.|Without signing in, rides appear without names. Only women's dorm residents can join women's dorm rides, and only men's dorm residents can join men's dorm rides.|Bêyî têketinê îlan bê nav xuya dikin. Tev li îlanên wargeha keçan tenê yên li wargeha keçan, tev li îlanên wargeha kuran tenê yên li wargeha kuran dikarin bibin.|تظهر الإعلانات بلا أسماء دون تسجيل الدخول. لا ينضم إلى إعلانات سكن الطالبات إلا المقيمات فيه، ولا إلى إعلانات سكن الطلاب إلا المقيمون فيه.
 Yurdu değiştir|Change dorm|Wargehê biguhere|تغيير السكن
 Çıkış|Sign out|Derketin|خروج
+Topluluk kurallarına aykırı paylaşımların nedeniyle KampüsCepte'yi bu cihazda artık kullanamazsın.|You can't use KampüsCepte on this device because your posts broke the community rules.|Ji ber parvekirinên te yên li dijî rêzikên civakê, tu nikarî li ser vê cîhazê KampüsCepte bi kar bînî.|لا يمكنك استخدام KampüsCepte على هذا الجهاز لأن منشوراتك خالفت قواعد المجتمع.
+Bir hata olduğunu düşünüyorsan:|If you think this is a mistake:|Heke tu difikirî ku ev şaşî ye:|إذا كنت تعتقد أن هذا خطأ:
+Yeniden kontrol et|Check again|Dîsa kontrol bike|تحقق مجددًا
+Kontrol ediliyor…|Checking…|Tê kontrolkirin…|جارٍ التحقق…
+Bu hesabın engeli sürüyor.|This account is still blocked.|Astengiya vî hesabî berdewam e.|ما زال هذا الحساب محظورًا.
+Kontrol için Google hesabınla giriş yapmalısın.|Sign in with your Google account to check.|Ji bo kontrolê divê bi hesabê xwe yê Google têkevî.|سجّل الدخول بحساب Google للتحقق.
+Şu an kontrol edilemedi. İnternetini kontrol edip tekrar dene.|Couldn't check right now. Check your connection and try again.|Niha nehat kontrolkirin. Înterneta xwe kontrol bike û dîsa biceribîne.|تعذر التحقق الآن. تأكد من اتصالك وحاول مجددًا.
 Hesabın engellendi|Your account is blocked|Hesabê te hat astengkirin|تم حظر حسابك
 Sahte ilan verdiğin için yol arkadaşı bölümünde süresiz olarak ilan veremez ve ilanlara katılamazsın. Bir hata olduğunu düşünüyorsan|You posted a fake ride, so you can no longer post or join rides. If you think this is a mistake, write to|Ji ber ku te îlaneke sexte daye, tu bê dem nikarî îlan bidî û tev li îlanan bibî. Heke tu difikirî ku ev şaşî ye, binivîse|بسبب نشرك إعلانًا مزيفًا لا يمكنك نشر الإعلانات أو الانضمام إليها نهائيًا. إن كنت ترى أن هذا خطأ فراسلنا على
 adresine yaz.|.|.|.
@@ -1743,6 +1750,8 @@ Yalancı!|Liar!|Derewîn!|كذّاب!
 Ceza|Penalty|Ceza|العقوبة
 Joker|Joker|Joker|الجوكر
 Arkadaşlarınla oyna|Play with friends|Bi hevalan re bilîze|العب مع أصدقائك
+1 yumurta + 30 g peynir|1 egg + 30 g cheese|1 hêk + 30 g penîr|بيضة واحدة + 30 غ جبن
+porsiyon|portion|porsiyon|حصة
 1 yumurta|1 egg|1 hêk|بيضة واحدة
 GSB Elazığ 2026–2027 listesine göre, seçimine göre değişir|Based on the GSB Elazığ 2026–2027 list, varies with your choice|Li gorî lîsteya GSB Elazığê ya 2026–2027, li gorî hilbijartina te diguhere|بحسب قائمة GSB إلازيغ 2026–2027، ويتغير حسب اختيارك
 Puan için masada en az iki gerçek oyuncu olmalı.|A table needs at least two real players to earn points.|Ji bo pûanan divê li maseyê herî kêm du lîstikvanên rastîn hebin.|يلزم وجود لاعبين حقيقيين اثنين على الأقل لكسب النقاط.

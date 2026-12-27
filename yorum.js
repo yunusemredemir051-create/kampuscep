@@ -1007,10 +1007,17 @@ new MutationObserver(ml => {
 
 /* Banlı Google hesabı: site ve uygulama bu cihazda tamamen kapanır (tema.js · kcEngel). Yönetici hiçbir zaman engellenmez. */
 async function engelDenetle(u) {
-  if (!u || u.isAnonymous || !window.kcEngel) return;
-  if (yoneticiMi()) { window.kcEngel(false); return; }
-  try { const s = await getDoc(doc(db, "engelliler", u.uid)); window.kcEngel(s.exists()); } catch (e) {}
+  if (!u || u.isAnonymous || !window.kcEngel) return "giris";
+  if (yoneticiMi()) { window.kcEngel(false); return "acik"; }
+  try { const s = await getDoc(doc(db, "engelliler", u.uid)); window.kcEngel(s.exists()); return s.exists() ? "engelli" : "acik"; } catch (e) { return "hata"; }
 }
+/* Engel ekranındaki "Yeniden kontrol et" (tema.js): çıkış yapmış kişi önce Google ile girer. Döner: acik | engelli | giris | hata */
+window.kcEngelBak = async () => {
+  await auth.authStateReady();
+  if (!googleMu() && !(await googleGiris())) return "giris";
+  await yetkiOku(auth.currentUser);
+  return engelDenetle(auth.currentUser);
+};
 
 onAuthStateChanged(auth, async u => {
   ben = u;
