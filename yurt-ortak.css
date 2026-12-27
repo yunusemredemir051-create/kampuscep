@@ -33,8 +33,11 @@ html[data-vakit=gece] .yurt-b[data-gunduz] { filter: brightness(.5) saturate(.8)
 
 /* bina: alt kenarı kara karışır, altında yumuşak gölge vardır; yapıştırılmış durmaz */
 .yh-bina { position: absolute; z-index: -1; display: block; }
-html body .yh-bina .yurt-b { display: block; width: 100%; max-width: none; height: auto; margin: 0; -webkit-mask: linear-gradient(#000 86%, transparent 93%); mask: linear-gradient(#000 86%, transparent 93%); }
+html body .yh-bina .yurt-b { display: block; width: 100%; max-width: none; height: auto; margin: 0; -webkit-mask: linear-gradient(#000 var(--b1, 86%), transparent var(--b2, 93%)); mask: linear-gradient(#000 var(--b1, 86%), transparent var(--b2, 93%)); }
 .yh-bina::before { content: ""; position: absolute; z-index: -1; inset: 81% -3% -1%; background: radial-gradient(closest-side, rgba(12, 22, 52, .42), transparent); }
+
+/* her binanın kaldırımı farklı yerde biter: kara karışma payı ona göre */
+.yurt-b[src*="fethi-sekin"] { --b1: 90%; --b2: 99%; } .yurt-b[src*="firat"] { --b1: 91%; --b2: 98%; } .yurt-b[src*="harput"] { --b1: 91%; --b2: 98%; } html body .yh-bina .yurt-b[src*="harput"] { -webkit-mask-image: linear-gradient(#000 91%, transparent 98%), linear-gradient(90deg, transparent, #000 5% 95%, transparent); mask-image: linear-gradient(#000 91%, transparent 98%), linear-gradient(90deg, transparent, #000 5% 95%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; } .yurt-b[src*="izzetpasa"] { --b1: 90%; --b2: 98%; } .yurt-b[src*="omer-"] { --b1: 94%; --b2: 99%; } .yurt-b[src*="sare-ana"] { --b1: 88%; --b2: 97%; }
 
 /* yurt hakkında: tek satır durur, dokununca açılır */
 .yh-hak { padding: 0 !important; } .yh-hak summary { display: grid; grid-template-columns: 44px minmax(0, 1fr) 24px; gap: 14px; align-items: center; min-height: 72px; padding: 12px 16px; list-style: none; cursor: pointer; } .yh-hak summary::-webkit-details-marker { display: none; }
@@ -42,8 +45,8 @@ html body .yh-bina .yurt-b { display: block; width: 100%; max-width: none; heigh
 .yh-hak summary b { display: block; font: 800 17px/1.25 var(--font-b); letter-spacing: -.03em; } .yh-hak summary small { display: block; margin-top: 2px; color: var(--soluk); font: 500 14px/1.3 var(--font); }
 .yh-hak .ok { color: var(--soluk); transition: transform .2s; } .yh-hak[open] .ok { transform: rotate(180deg); }
 .yh-hk { padding: 2px 16px 18px; } .yh-hak[open] .yh-hk { animation: yh-ac .22s ease-out; } @keyframes yh-ac { from { opacity: 0; transform: translateY(-6px); } } @media (prefers-reduced-motion: reduce) { .yh-hak[open] .yh-hk { animation: none; } .yh-hak .ok { transition: none; } }
-.yh-hm { display: grid; grid-template-columns: 1fr 1fr; margin: 0 !important; padding: 14px 0; border-block: 1px solid var(--cizgi); } .yh-hm span + span { padding-inline-start: 18px; border-inline-start: 1px solid var(--cizgi); } .yh-hm b { display: block; font: 800 25px/1.1 var(--font-b); letter-spacing: -.045em; } .yh-hm small { color: var(--soluk); font: 500 14px/1.4 var(--font); }
-.yh-hk dl { margin: 0; } .yh-hk dl > div { padding: 13px 0; border-bottom: 1px solid var(--cizgi); } .yh-hk dt { color: var(--soluk); font: 500 14px/1.3 var(--font); } .yh-hk dd { margin: 3px 0 0; font: 700 15.5px/1.45 var(--font); } .yh-hk dd a { color: var(--mavi); }
+.yh-hm { display: grid; grid-template-columns: 1fr 1fr; margin: 0 !important; padding: 14px 0; border-block: 1px solid var(--cizgi); } .yh-hm span + span { padding-inline-start: 18px; border-inline-start: 1px solid var(--cizgi); } .yh-hm b { display: inline-block; direction: ltr; unicode-bidi: isolate; font: 800 25px/1.1 var(--font-b); letter-spacing: -.045em; } .yh-hm small { display: block; color: var(--soluk); font: 500 14px/1.4 var(--font); }
+.yh-hk dl { margin: 0; } .yh-hk dl > div { padding: 13px 0; border-bottom: 1px solid var(--cizgi); } .yh-hk dt { color: var(--soluk); font: 500 14px/1.3 var(--font); } .yh-hk dd { margin: 3px 0 0; font: 700 15.5px/1.45 var(--font); } .yh-hk dd a { display: inline-block; direction: ltr; unicode-bidi: isolate; color: var(--mavi); }
 .yh-hk p { margin: 14px 0; font: 500 15px/1.62 var(--font); } .yh-hb { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 25px; background: var(--yazi); color: var(--kart) !important; font: 700 15.5px/1 var(--font); text-decoration: none; } .yh-hb:active { transform: scale(.98); }
 .yh-hn { display: block; margin-top: 12px; color: var(--soluk); font: 500 13px/1.5 var(--font); }
 /* sekmelerde renkli dolgu yerine koyu mürekkep */

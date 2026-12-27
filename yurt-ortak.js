@@ -70,7 +70,7 @@
   window.KC_YURT = { simdi: simdi, anahtar: anahtar, haftaSonu: haftaSonu, esc: esc, tarihYaz: tarihYaz, ikon: ikon, foto: foto, ayir: ayir, satir: satir, durum: durum, arama: arama, kar: kar };
 
   /* ---- ana sayfa: yurt kartında durum ve arama; Yurtlar bölümündeki yurt sayfasında manzara ve bina ---- */
-  var GECE = ["ahmet-kabakli"], sahne = document.querySelector("#yurt-detay .yh-sahne"), kart = document.querySelector("#ana .yurt-kart");   /* GECE: pencereleri yanan gece görseli olan yurtlar */
+  var GECE = ["ahmet-kabakli", "fethi-sekin", "firat", "harput", "izzetpasa", "omer-bilginoglu", "sare-ana"], sahne = document.querySelector("#yurt-detay .yh-sahne"), kart = document.querySelector("#ana .yurt-kart");   /* GECE: pencereleri yanan gece görseli olan yurtlar */
   if (sahne) {
     var acildi = false;
     window.KC_YURT.detay = function (id) {

@@ -2102,7 +2102,7 @@ Yayımlanan menülerde bu yemek yok.|This dish is not on the published menus.|Ev
 Sevdiğin yemekler yakında çıkmıyor.|Your favourite dishes are not coming up soon.|Xwarinên ku tu jê hez dikî di demeke nêz de dernakevin.|أطباقك المفضلة ليست في القوائم القريبة.
 Sevdiğin yemeği ara, kalbine dokun; çıkacağı gün burada görünsün.|Search for a dish you like and tap its heart; the day it is served will show here.|Li xwarina ku jê hez dikî bigere, li dilê wê bitikîne; roja ku derdikeve li vir xuya bibe.|ابحث عن طبق تحبه والمس القلب، وسيظهر هنا يوم تقديمه.
 Adres, ulaşım ve harita|Address, getting there and map|Navnîşan, gihîştin û nexşe|العنوان والوصول والخريطة
-Ahmet Kabaklı KYK Erkek Öğrenci Yurdu. Mesafeler karayoluyla yaklaşıktır; adres Fırat Üniversitesi kayıt duyurusundan alınmıştır.|Ahmet Kabaklı KYK Men's Dormitory. Distances are approximate, by road; the address is from Fırat University's registration notice.|Wargeha Xwendekarên Kur a KYK Ahmet Kabaklı. Dûrahî bi rê û texmînî ne; navnîşan ji daxuyaniya qeydê ya Zanîngeha Firatê hatiye girtin.|سكن أحمد كاباكلي للطلاب الذكور التابع لـ KYK. المسافات تقريبية برًّا، والعنوان مأخوذ من إعلان التسجيل في جامعة الفرات.
+Mesafeler karayoluyla yaklaşıktır; adres Fırat Üniversitesi kayıt duyurusundan alınmıştır.|Distances are approximate, by road; the address is from Fırat University's registration notice.|Dûrahî bi rê û texmînî ne; navnîşan ji daxuyaniya qeydê ya Zanîngeha Firatê hatiye girtin.|المسافات تقريبية برًّا، والعنوان مأخوذ من إعلان التسجيل في جامعة الفرات.
 Sevdiklerime ekle|Add to favourites|Li bijareyên min zêde bike|أضف إلى المفضلة
 Menüyü paylaş|Share the menu|Menuyê parve bike|مشاركة القائمة
 Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parvekirinê|صورة القائمة للمشاركة

@@ -16,75 +16,8 @@
 <meta property="og:locale" content="tr_TR">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/kc.css?v=9">
-<style> 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--yazi); background: var(--zemin); -webkit-font-smoothing: antialiased; }
-.isik { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(520px 380px at 90% 0%, rgba(255,170,110,.45), transparent 70%),
-              radial-gradient(600px 460px at -5% 25%, rgba(120,150,255,.40), transparent 70%),
-              radial-gradient(520px 420px at 80% 100%, rgba(90,220,170,.30), transparent 70%), var(--zemin); }
-.cam { background: var(--cam); border: 1px solid var(--cam-kenar); border-radius: var(--r-3); box-shadow: var(--golge);
-  }
-main { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
-.ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--yazi); text-decoration: none; }
-.logo-ikon { width: 34px; height: 34px; border-radius: var(--r-2); display: grid; place-items: center;
-  background: var(--dolgu); color: var(--vurgu-yazi); font-weight: 700; }
-.site-btn { border: 0; background: #fff; color: var(--mavi); font: 700 13px var(--font); padding: 9px 14px; border-radius: var(--r-2);
-  text-decoration: none; box-shadow: var(--golge); white-space: nowrap; }
-h1 { font-size: 26px; letter-spacing: -.5px; margin: 0 0 4px; }
-.alt { color: var(--soluk); font-weight: 600; font-size: 14px; margin: 0 0 16px; }
-.gun-sec { display: grid; grid-template-columns: 1fr 1fr; background: color-mix(in srgb,var(--yazi) 5%,transparent); border-radius: var(--r-2); padding: 4px; margin-bottom: 16px; }
-.gun-sec button { border: 0; background: transparent; color: var(--soluk); font: 700 14px var(--font); padding: 10px; border-radius: var(--r-1); cursor: pointer; }
-.gun-sec button.aktif { background: #fff; color: var(--yazi); box-shadow: var(--golge); }
-.kart { padding: 18px 20px; margin-bottom: 14px; }
-.kart-ust h2 .saat { display: block; font-size: 12.5px; font-weight: 700; color: var(--soluk); margin-top: 2px; letter-spacing: 0; }
-.kart-ust { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.kart h2 { font-size: 17px; margin: 0; }
-.etiket { font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: var(--r-1); }
-.etiket.turuncu { background: var(--turuncu-acik); color: color-mix(in srgb,var(--turuncu) 68%,var(--yazi)); }
-.etiket.mavi { background: var(--mavi-acik); color: var(--mavi); }
-.yemekler { list-style: none; margin: 0; padding: 0; }
-.yemekler li { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--cizgi); font-weight: 600; font-size: 15px; }
-.yemekler li:last-child { border-bottom: 0; }
-.yemekler li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--turuncu); flex: none; }
-.yemekler li.not, .yemekler li.bos { color: var(--soluk); font-size: 13px; }
-.yemekler li.not::before, .yemekler li.bos::before { display: none; }
-.kesfet h2 { margin-bottom: 12px; }
-.kisayol { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.kisayol a { display: block; background: #fff; border-radius: var(--r-2); padding: 14px; text-decoration: none; color: var(--yazi);
-  font-weight: 700; font-size: 14px; border: 1px solid var(--cizgi); }
-.kisayol a img { display: block; width: 56px; height: 56px; margin: -4px 0 6px -4px; animation: kc-yuz 3s ease-in-out infinite; }
-.kisayol a:nth-child(2) img { animation-delay: .4s; } .kisayol a:nth-child(3) img { animation-delay: .8s; } .kisayol a:nth-child(4) img { animation-delay: 1.2s; }
-@media (prefers-reduced-motion: reduce) { .kisayol a img { animation: none; } }
-.kisayol a small { display: block; color: var(--soluk); font-weight: 600; font-size: 12px; margin-top: 2px; }
-.kaynak { color: var(--soluk); font-size: 12px; margin: 10px 0 0; }
-.kaynak a { color: inherit; }
-footer { text-align: center; color: var(--soluk); font-size: 12px; margin-top: 20px; }
-footer a { color: inherit; }
-.baslik-g { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.baslik-g img { width: 110px; height: auto; flex: none; }
-.baslik-g img.yurt-b { width: 170px; animation: none; filter: drop-shadow(0 8px 14px rgba(40,60,140,.14)); }
-@media (max-width: 420px) { .baslik-g img.yurt-b { width: 140px; } }
-
-.yurt-hakkinda p { margin: 6px 0 10px; line-height: 1.6; font-size: 14.5px; }
-.yurt-hakkinda .yh-ad { color: var(--soluk); font-weight: 700; font-size: 13px; margin-top: 2px; }
-.yh-liste { margin: 0; } .yh-liste > div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--cizgi); font-size: 14px; }
-.yh-liste dt { color: var(--soluk); font-weight: 700; } .yh-liste dd { margin: 0; font-weight: 600; } .yh-liste a { color: var(--mavi); }
-/* ================= HAREKET ================= */
-@keyframes kc-yuz { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-2deg); } }
-@keyframes kc-gir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes kc-nokta { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,138,61,.45); } 50% { transform: scale(1.15); box-shadow: 0 0 0 5px rgba(255,138,61,0); } }
-.yemekler li { animation: kc-gir .45s ease both; }
-.yemekler li:nth-child(2) { animation-delay: .06s; } .yemekler li:nth-child(3) { animation-delay: .12s; }
-.yemekler li:nth-child(4) { animation-delay: .18s; } .yemekler li:nth-child(5) { animation-delay: .24s; }
-.yemekler li:nth-child(6) { animation-delay: .30s; } .yemekler li:nth-child(7) { animation-delay: .36s; }
-.yemekler li:nth-child(8) { animation-delay: .42s; } .yemekler li:nth-child(n+9) { animation-delay: .48s; }
-.yemekler li::before { animation: kc-nokta 2.4s ease-in-out infinite; }
-.yemekler li:nth-child(2n)::before { animation-delay: .6s; } .yemekler li:nth-child(3n)::before { animation-delay: 1.2s; }
-.baslik-g img { animation: kc-yuz 3.2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .yemekler li, .yemekler li::before, .gorselli img, .kutu .resim, .afis img, .baslik-g img, .kapak { animation: none !important; } }
-</style>
+<link rel="stylesheet" href="/yurt-ortak.css?v=3">
+<link rel="stylesheet" href="/yurt.css?v=3">
 <!-- PWA -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../ikonlar/apple-touch-icon.png">
@@ -103,21 +36,23 @@ footer a { color: inherit; }
 <!-- /PWA -->
 </head>
 <body>
-<div class="isik"></div>
-<main>
+<main data-yurt="omer-bilginoglu">
   <div class="ust">
     <a class="logo" href="../"><img class="logo-ikon" src="/ikonlar/logo-128.png" alt="" width="34" height="34">KampüsCepte</a>
     <a class="site-btn" href="../">Siteyi gez ›</a>
   </div>
 
-  <div class="baslik-g"><div><h1>Ömer Bilginoğlu Yurdu</h1>
-  <p class="alt" id="tarih"></p></div><img class="yurt-b" src="../gorseller/yurtlar/omer-bilginoglu.webp" alt="Ömer Bilginoğlu Yurdu" width="170" loading="lazy"></div>
+  <div class="baslik-g yh-sahne"><div class="yh-resim"></div><div><p class="yh-gizli" id="tarih"></p>
+  <h1>Ömer Bilginoğlu Yurdu</h1>
+  <p class="yh-durum" id="durum"></p></div><span class="yh-bina"><img class="yurt-b" src="../gorseller/yurtlar/omer-bilginoglu.webp" data-gece="../gorseller/yurtlar/gece/omer-bilginoglu.webp" alt="Ömer Bilginoğlu Yurdu" width="720" height="433" loading="lazy"></span>
+  <script>/* saate göre manzara ve bina: ilk çizimden önce seçilir, sonradan değişip göz kırpmaz */
+  (function(){var h=document.documentElement,s=/[?&]saat=(\d+)[.:](\d+)/.exec(location.search),d=new Date(),t=s?+s[1]+s[2]/60:d.getHours()+d.getMinutes()/60,v=t>=5.5&&t<9?"sabah":t>=9&&t<15.5?"gunduz":t>=15.5&&t<18?"aksam":"gece",b=document.querySelector(".yurt-b"),g="/gorseller/manzara/"+v;h.dataset.vakit=v;
+  document.querySelector(".yh-resim").innerHTML='<picture><source media="(min-width:760px)" srcset="'+g+'-genis.webp"><img src="'+g+'-dar.webp" alt="" fetchpriority="high"></picture>';
+  if(v==="gece"&&b.dataset.gece)b.src=b.dataset.gece;else b.dataset.gunduz="";b.loading="eager"})();</script></div>
 
-  <div class="gun-sec">
-    <button data-g="0">Bugün</button>
-    <button data-g="1">Yarın</button>
-  </div>
+  <div class="yh-gunler" id="gunler" role="group" aria-label="Gün seç"></div>
 
+  <div class="yh-iki"><div class="yh-kay">
   <section class="kart cam" id="kart-kahvalti">
     <div class="kart-ust"><h2>Kahvaltı <small class="saat" id="saat-kahvalti"></small></h2><span class="etiket mavi">KYK</span></div>
     <ul class="yemekler" id="kahvalti"></ul>
@@ -130,6 +65,13 @@ footer a { color: inherit; }
     <div class="degerlendir" id="dg-aksam" data-menu=""></div>
   </section>
 
+  <button type="button" class="yh-pay" id="menu-paylas"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V20h14v-7.500"/></svg><span>Menüyü paylaş</span></button>
+  </div><div>
+  <section class="kart cam yh-arama">
+    <h2>Yemek ara</h2>
+    <label class="yh-ara"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13z"/><path d="M16 16l4 4"/></svg><input id="yemek-ara" type="search" placeholder="Hangi gün çıkıyor?" aria-label="Yemek ara" autocomplete="off" enterkeyhint="search"></label>
+    <ul class="yh-bul" id="yemek-bul" aria-live="polite"></ul>
+  </section>
   <div class="vitrin" data-boyut="banner" style="display:none;margin:14px 0"></div>
 
   <section class="kart cam">
@@ -139,17 +81,16 @@ footer a { color: inherit; }
   </section>
 
 
-  <section class="kart cam yurt-hakkinda">
-    <div class="kart-ust"><h2>Yurt hakkında</h2><span class="etiket mavi">KYK</span></div>
-    <p class="yh-ad">Ömer Bilginoğlu KYK Erkek Öğrenci Yurdu</p>
-    <p>Ataşehir Mahallesi'ndeki KYK erkek yurdu. Fethi Sekin Kız Yurdu ile aynı mahallededir.</p>
-    <dl class="yh-liste">
-      <div><dt>Adres</dt><dd>Ataşehir Mahallesi, Mazı Sokak No: 4, Merkez / Elazığ</dd></div>
-      <div><dt>Telefon</dt><dd><a href="tel:+904242476891">0424 247 68 91</a></dd></div>
-      <div><dt>Ulaşım</dt><dd>Otogara ~5,9 km · Elazığ Havalimanı'na ~17,1 km (karayoluyla, yaklaşık)</dd></div>
-    </dl>
-    <p class="kaynak"><a href="https://www.google.com/maps/search/?api=1&query=%C3%96mer%20Bilgino%C4%9Flu%20KYK%20Erkek%20%C3%96%C4%9Frenci%20Yurdu%2C%20Elaz%C4%B1%C4%9F" target="_blank" rel="noopener">Haritada aç</a> · Adres kaynağı: Fırat Üniversitesi kayıt duyurusu (KYK yurt listesi)</p>
-  </section>
+  <details class="kart cam yh-hak">
+    <summary><span class="yh-hi"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><path d="M12 7a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg></span><span><b>Yurt hakkında</b><small>Adres, ulaşım ve harita</small></span><svg class="yh-i ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="yh-hk">
+      <p class="yh-hm"><span><b>5,9 km</b><small>Otogara</small></span><span><b>17,1 km</b><small>Havalimanına</small></span></p>
+      <dl><div><dt>Adres</dt><dd>Ataşehir Mahallesi, Mazı Sokak No: 4, Merkez / Elazığ</dd></div><div><dt>Telefon</dt><dd><a href="tel:+904242476891">0424 247 68 91</a></dd></div></dl>
+      <p>Ataşehir Mahallesi'ndeki KYK erkek yurdu. Fethi Sekin Kız Yurdu ile aynı mahallededir.</p>
+      <a class="yh-hb" href="https://www.google.com/maps/search/?api=1&query=%C3%96mer%20Bilgino%C4%9Flu%20KYK%20Erkek%20%C3%96%C4%9Frenci%20Yurdu%2C%20Elaz%C4%B1%C4%9F" target="_blank" rel="noopener">Haritada aç</a>
+      <small class="yh-hn"><span>Ömer Bilginoğlu KYK Erkek Öğrenci Yurdu</span><br><span>Mesafeler karayoluyla yaklaşıktır; adres Fırat Üniversitesi kayıt duyurusundan alınmıştır.</span></small>
+    </div>
+  </details>
   <section class="kart cam kesfet">
     <h2>KampüsCepte'de başka neler var?</h2>
     <div class="kisayol">
@@ -160,68 +101,14 @@ footer a { color: inherit; }
     </div>
   </section>
 
+  </div></div>
   <footer>Menüler yurt panosundaki listeden alınır; değişiklik olabilir. · <a href="../gizlilik.html">Gizlilik</a></footer>
 </main>
 
 <script src="../veri.js?v=38"></script>
-<script>
-const YURT = "omer-bilginoglu";
-
-/* WhatsApp'tan gelen biri geri tuşuna basınca uygulamadan çıkmak yerine
-   KampüsCepte ana sayfasına gitsin: geçmişe önce ana sayfayı, üstüne bu sayfayı koy. */
-(function () {
-  let disaridan = true;
-  try { disaridan = !document.referrer || new URL(document.referrer).origin !== location.origin; } catch (e) {}
-  if (!disaridan || !history.pushState) return;
-  const buSayfa = location.href;
-  const ana = new URL("../", location.href).href;
-  history.replaceState({ kc: "ana" }, "", ana);
-  history.pushState({ kc: "menu" }, "", buSayfa);
-  addEventListener("popstate", e => { if (e.state && e.state.kc === "ana") location.replace(ana); });
-})();
-
-const bugun = new Date(); bugun.setHours(0, 0, 0, 0);
-const anahtar = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-function yaz(id, liste, bosYazi, not) {
-  const el = document.getElementById(id);
-  el.innerHTML = liste && liste.length
-    ? liste.map(y => `<li>${esc(y)}</li>`).join("") + (not ? `<li class="not">${esc(not)}</li>` : "")
-    : `<li class="bos">${bosYazi}</li>`;
-}
-
-function goster(ekGun) {
-  const d = new Date(bugun); d.setDate(d.getDate() + ekGun);
-  const k = anahtar(d);
-  document.querySelectorAll(".gun-sec button").forEach(b => b.classList.toggle("aktif", +b.dataset.g === ekGun));
-  document.getElementById("tarih").textContent =
-    d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) + " menüsü";
-  const ym = (typeof yurtMenuleri !== "undefined" && yurtMenuleri[YURT]) || null;
-  const gun = ym ? (ym.kahvalti || ym.aksam ? ym : ym[k]) : null;
-  const bos = ym ? "Bu günün menüsü henüz eklenmedi." : "Bu yurdun menüsü henüz eklenmedi.";
-  yaz("kahvalti", gun && gun.kahvalti, bos, ym && ym.kahvaltiNotu);
-  /* kahvaltı saati: hafta içi 12.00'ye, hafta sonu 12.30'a kadar; bugün için bu saat geçtiyse akşam yemeği öne gelir */
-  const hsonu = d.getDay() === 0 || d.getDay() === 6;
-  document.getElementById("saat-kahvalti").textContent = "06.30–" + (hsonu ? "12.30" : "12.00");
-  const simdi = new Date(), dk = simdi.getHours() * 60 + simdi.getMinutes();
-  const kk = document.getElementById("kart-kahvalti"), ka = document.getElementById("kart-aksam");
-  if (ekGun === 0 && dk >= (hsonu ? 750 : 720)) kk.before(ka); else ka.before(kk);
-  const dg = (i, var_, id) => { const e = document.getElementById("dg-" + i); if (e) e.dataset.menu = var_ ? id : ""; };
-  dg("kahvalti", gun && gun.kahvalti && gun.kahvalti.length, `${YURT}_${k}_kahvalti`);
-  dg("aksam", gun && gun.aksam && gun.aksam.length, `${YURT}_${k}_aksam`);
-  dg("unievi", typeof uniEviMenuleri !== "undefined" && uniEviMenuleri[k], `unievi_${k}`);
-  yaz("aksam", gun && gun.aksam, bos, gun && gun.aksamNotu);
-  const hs = d.getDay() === 0 || d.getDay() === 6;
-  yaz("unievi", typeof uniEviMenuleri !== "undefined" && uniEviMenuleri[k],
-      hs ? "Üniversite Evi hafta sonu yemek vermiyor." : "Bu günün menüsü henüz eklenmedi.");
-}
-
-
-document.querySelectorAll(".gun-sec button").forEach(b => b.onclick = () => goster(+b.dataset.g));
-goster(0);
-</script>
 <script src="/yemekfoto.js?v=67"></script>
+<script src="/yurt-ortak.js?v=3"></script>
+<script src="/yurt.js?v=3"></script>
 <script src="/firebase-ayar.js?v=2"></script>
 <script src="/bildirim.js?v=4"></script>
 <script>/* Yorum ve puanlama (Firebase) sayfa açıldıktan sonra yüklenir, açılışı yavaşlatmaz */
@@ -230,7 +117,7 @@ goster(0);
 function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
 if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
 <script src="/vitrin.js?v=15"></script>
-<script src="/dil.js?v=33"></script>
+<script src="/dil.js?v=34"></script>
 <script defer src="/skor.js?v=9"></script>
 <script defer src="/geri.js?v=2"></script>
 </body>
