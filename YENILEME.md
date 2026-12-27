@@ -7,11 +7,11 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 ## Sıra
 - [x] Yedek dalı: `yedek/buyuk-yenileme-oncesi`
 - [x] Görsel promptları: `tasarim/gorsel-promptlari/` (144 görsel; yemekler listede yok)
-- [ ] Tasarım yönü: ana sayfa, Ahmet Kabaklı ve bir oyun ekranı; telefon ve bilgisayar; bugünkü görsellerle
-- [?] Yönün site sahibince onaylanması. Aşağıdaki bölümler bundan sonra başlar
+- [x] Tasarım yönü: site sahibi bugünkü düzenin korunup kalitesinin yükseltilmesini istedi (27 Aralık); deneme ekranları `yenileme/2-tasarim-yonu` dalında
+- Yemek seçme ve toplam tutar yok, "veya" yazılmaz, yurt fotoğrafı ana sayfada yok, afiş küçültülmez (site sahibinin kararları)
 - [ ] 2. Tasarım sistemi (renk, yazı, boşluk, köşe, gölge, ikon, hareket; açık ve koyu mod)
-- [ ] 3. Ana sayfa ve alt bilgi; YBS'yi varsayılan gösteren yerlerin genelleştirilmesi
-- [ ] 4. Yedi yurt sayfası tek ortak yapıda (adresler aynı)
+- [~] 3. Ana sayfa ve alt bilgi; YBS'yi varsayılan gösteren yerlerin genelleştirilmesi (dal `yenileme/4-ana-sayfa`, 4. bölümün dalı üstüne kurulu; site sahibinin bakması ve testler bekleniyor. "Not gönder" 5. bölüm bitene kadar hazır e-posta açar)
+- [~] 4. Yedi yurt sayfası tek ortak yapıda (adresler aynı) (dal `yenileme/3-yurt-sayfasi`; PR açılmadı, GitHub testleri çalışmadı. Eksik: sevilen yemek bildirimi, internetsiz son menü ve hız ölçümü)
 - [ ] 5. Notlar ve Not gönder
 - [ ] 6. Araçlar
 - [ ] 7. Takım temaları ve özel günler
