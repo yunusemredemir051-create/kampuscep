@@ -153,7 +153,7 @@ footer { margin-top: 20px; text-align: center; font-size: 13.5px; line-height: 1
 <div class="gizli" id="toast"></div>
 <script src="/bildirim.js?v=4"></script>
 <script src="/secim.js?v=2"></script>
-<script defer src="/dil.js?v=29"></script>
+<script defer src="/dil.js?v=30"></script>
 <script defer src="/yeni.js?v=18"></script>
 
 <script src="../veri.js?v=38"></script>
@@ -180,9 +180,8 @@ window.KC_YOL_BEKCI = setTimeout(function () {
 }, 10000);
 </script>
 <script type="module" async>
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCredential, onAuthStateChanged, signOut, deleteUser
+import { app, auth, cikis, oyunOturumuSil } from "../kc-oturum.js?v=1";
+import { GoogleAuthProvider, signInWithPopup, signInWithCredential, onAuthStateChanged, deleteUser
           } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, deleteDoc, updateDoc, collection, query, where, onSnapshot,
          getDocs, Timestamp, serverTimestamp, arrayUnion, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -209,11 +208,6 @@ const YER = { otogar: "Otogar", havaalani: "Havaalanı", miniterminal: "Mini Ter
 })();
 
 if (!window.FIREBASE_AYAR) { $("yukleniyor").innerHTML = "<p style='margin:0'>Bu bölüm çok yakında açılıyor.</p>"; throw new Error("Firebase ayarı yok"); }
-const app = initializeApp(window.FIREBASE_AYAR);
-/* App Check: istekler yalnızca sitenin kendisinden (reCAPTCHA doğrulamalı gerçek tarayıcıdan) kabul edilir. */
-if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: false }); } catch (e) { console.warn("App Check", e); } }
-const auth = getAuth(app);
-auth.languageCode = "tr";
 const db = getFirestore(app);
 
 let ben = null, profil = null, ilanlar = [], filtre = "hepsi", dinleyici = null;
@@ -277,7 +271,7 @@ $("google-giris").onclick = async () => {
       hataYaz("giris-hata", "Giriş yapılamadı, tekrar dener misin? (" + kod + ")");
   }
 };
-$("cikis").onclick = async () => { try { if (yerel) await yerelGiris().signOut(); } catch (e) {} signOut(auth); };
+$("cikis").onclick = () => cikis();
 
 /* Hesabı silme: ilanların, numaran ve yurt seçimin silinir, Google bağlantın kaldırılır */
 /* Sunucu hiç yayınlanmamışsa (adres cevap veriyor ama oyun sunucusu yok) silinecek kayıt da yoktur; hesap silme sürer.
@@ -314,6 +308,7 @@ $("hesap-sil").onclick = async () => {
       else throw e;
     }
     try { localStorage.removeItem("kc-tel"); } catch (e) {}
+    oyunOturumuSil();
     try { if (yerel) await yerelGiris().signOut(); } catch (e) {}
     toast("Hesabın ve tüm bilgilerin silindi.");
   } catch (e) { console.error(e); toast("Hesap silinemedi, tekrar dener misin?"); }

@@ -1,16 +1,12 @@
 /* KampüsCepte — Çıkmış sorular: indirme sayacı ve 5 yıldızlı puanlama (Firestore: cikmisSorular).
    Her indirme ayrı sayılır (aynı kişi 5 kez indirirse 5); sunucu kişi başına 10 saniyede en fazla 1 sayıma izin verir. Puan Google hesabıyla verilir; her kişinin tek oyu vardır, değiştirebilir. */
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { app, auth } from "./kc-oturum.js?v=1";
+import { signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, collection, query, where, getAggregateFromServer, sum, count, increment, serverTimestamp, writeBatch }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { giris as googleGiris, girisli as googleMu } from "./oyunlar/hesap.js?v=6";
+import { giris as googleGiris, girisli as googleMu } from "./oyunlar/hesap.js?v=7";
 
-const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_AYAR);
-/* App Check: istekler yalnızca sitenin kendisinden (reCAPTCHA doğrulamalı gerçek tarayıcıdan) kabul edilir. */
-if (!window.__kcAppCheck && window.KC_RECAPTCHA) { try { window.__kcAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.KC_RECAPTCHA), isTokenAutoRefreshEnabled: false }); } catch (e) { console.warn("App Check", e); } }
-const auth = getAuth(app), db = getFirestore(app);
+const db = getFirestore(app);
 /* kayıtlı oturum beklenmeden misafir oturumu açılmaz: Google girişinin üstüne yazılırdı */
 const giris = async () => { await auth.authStateReady(); if (!auth.currentUser) await signInAnonymously(auth); return auth.currentUser.uid; };
 /* Sayılar kart ekrana gelince okunur ve 10 dakika telefonda saklanır; oylar tek tek değil sunucuda toplanmış hâlde gelir (kart başına 2 okuma) */

@@ -1699,7 +1699,6 @@ Bu oyun doğrulanamadı, tabloya yazılmadı.|This game couldn't be verified, so
 Tabloda görünecek adını yaz|Enter the name to show on the board|Navê ku dê di tabloyê de xuya bibe binivîse|اكتب الاسم الذي سيظهر في اللوحة
 2–24 karakter, uygun bir ad yaz.|Enter a suitable name of 2–24 characters.|Navekî guncaw ê 2–24 tîpan binivîse.|اكتب اسمًا مناسبًا من 2 إلى 24 حرفًا.
 Bu ad alınmış, başka bir ad dene.|That name is taken, try another.|Ev nav hatiye girtin, navekî din biceribîne.|هذا الاسم مستخدم، جرّب اسمًا آخر.
-Adını 7 günde bir değiştirebilirsin.|You can change your name once every 7 days.|Tu dikarî navê xwe her 7 rojan carekê biguherînî.|يمكنك تغيير اسمك مرة كل 7 أيام.
 Zirve senin!|You're number one!|Lûtke ya te ye!|القمة لك!
 İlk 10’dasın!|You're in the top 10!|Tu di nav 10ên pêşîn de yî!|أنت ضمن أول 10!
 Sıran yükseldi|You moved up|Rêza te bilind bû|تقدّم ترتيبك
@@ -1954,10 +1953,10 @@ Sessize al|Mute|Bêdeng bike|اكتم
 Mikrofonu aç|Turn microphone on|Mîkrofonê veke|شغّل الميكروفون
 Mikrofonu kapat|Turn microphone off|Mîkrofonê bigire|أوقف الميكروفون
 Mikrofonu açık|Microphone on|Mîkrofona wî vekirî ye|الميكروفون مفتوح
-Mikrofon kapandı|Microphone turned off|Mîkrofon hat girtin|أُغلق الميكروفون
 Konuşmak için giriş yapmalısın|Sign in to talk|Ji bo axaftinê divê tu têkevî|سجّل الدخول للتحدث
-Telefonun yavaşladığı için mikrofon bu maçta kapalı|The microphone is off for this match because your phone slowed down|Ji ber ku telefona te hêdî bû, mîkrofon di vê maçê de girtî ye|الميكروفون مغلق في هذه المباراة لأن هاتفك تباطأ
-Telefonun yavaşladığı için mikrofon kapatıldı|The microphone was turned off because your phone slowed down|Ji ber ku telefona te hêdî bû, mîkrofon hat girtin|أُغلق الميكروفون لأن هاتفك تباطأ
+Mikrofonun kapalı. Konuşmak için mikrofon düğmesine dokun|Your microphone is off. Tap the microphone button to talk|Mîkrofona te girtî ye. Ji bo axaftinê li bişkoka mîkrofonê bixe|ميكروفونك مغلق. اضغط زر الميكروفون للتحدث
+Şu an kaydedilemedi, internet gelince kaydedilecek|Couldn’t save right now, it will be saved when you’re back online|Niha nehat tomarkirin, dema înternet hat wê bê tomarkirin|تعذّر الحفظ الآن، سيتم الحفظ عند عودة الإنترنت
+Hesabına şu an ulaşılamıyor, sıran bağlantı düzelince görünecek|Your account can’t be reached right now, your rank will show when the connection is back|Niha hesabê te nayê gihîştin, rêza te dema girêdan baş bû wê xuya bibe|يتعذّر الوصول إلى حسابك الآن، سيظهر ترتيبك عند عودة الاتصال
 Bu tarayıcı sesli konuşmayı desteklemiyor|This browser does not support voice chat|Ev gerok axaftina bi deng piştgirî nake|هذا المتصفح لا يدعم المحادثة الصوتية
 Mikrofonun açık, masadakiler seni duyuyor|Your microphone is on, the table can hear you|Mîkrofona te vekirî ye, yên li ser maseyê te dibihîzin|ميكروفونك مفتوح، ومن على الطاولة يسمعونك
 Mikrofon izni verilmedi. Oyuna böyle de devam edebilirsin|Microphone permission was not given. You can keep playing without it|Destûra mîkrofonê nehat dayîn. Tu dikarî bêyî wê jî bilîzî|لم يُمنح إذن الميكروفون. يمكنك متابعة اللعب بدونه

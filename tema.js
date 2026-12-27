@@ -502,7 +502,7 @@
     var ayar = window.FIREBASE_AYAR ? Promise.resolve() : new Promise(function (tamam, olmadi) {
       var s = document.createElement("script"); s.src = "/firebase-ayar.js?v=2"; s.onload = tamam; s.onerror = olmadi; document.head.appendChild(s);
     });
-    return ayar.then(function () { return import("/yorum.js?v=39"); });
+    return ayar.then(function () { return import("/yorum.js?v=40"); });
   }
   function yenidenBak(b) {
     var y = document.getElementById("kc-engel-yazi"), son = function (m) { y.textContent = m; b.disabled = false; };
