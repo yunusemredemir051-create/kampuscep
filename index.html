@@ -26,8 +26,9 @@
 <link rel="stylesheet" href="/arayuz.css?v=8">
 <link rel="stylesheet" href="/masaustu.css?v=4">
 <link rel="stylesheet" href="/uygulama.css?v=1">
-<link rel="stylesheet" href="/notlar.css?v=2">
-<link rel="stylesheet" href="/yurt-ortak.css?v=3">
+<link rel="stylesheet" href="/notlar.css?v=3">
+<link rel="stylesheet" href="/yurt-ortak.css?v=4">
+<link rel="stylesheet" href="/anasayfa.css?v=1">
 <!-- PWA -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikonlar/apple-touch-icon.png">
@@ -161,6 +162,13 @@
         </div>
       </div>
 
+      <div id="ad-devam" hidden></div>
+
+      <section class="ad-arac" id="ad-arac" aria-labelledby="ad-ar">
+        <div class="kh-ust"><h2 id="ad-ar">Araçlar</h2><a href="#araclar">Tümü</a></div>
+        <div class="kl" id="ad-arac-l"></div>
+      </section>
+
       <section class="kc-haber" aria-labelledby="kh-b">
         <div class="kh-ust"><h2 id="kh-b">Kampüsten haberler</h2><a href="/haberler/">Tümü</a></div>
       <!-- haberler:bas -->
@@ -187,6 +195,8 @@
       <!-- rehber:son -->
         </div>
       </section>
+
+      <div class="ad-alt"><button type="button" id="ad-duzenle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ana sayfayı düzenle</button></div>
 
       <div class="vitrin" data-boyut="banner">Sponsorlu alan</div>
 
@@ -389,7 +399,10 @@
     </section>
 
     <footer class="alt-bilgi">
-      <a href="dersler.html">Ders notları</a>
+      <a href="index.html#yurtlar">Yurtlar</a>
+      <a href="dersler.html">Notlar ve çıkmış sorular</a>
+      <a href="oyunlar/">Oyunlar</a>
+      <a href="rehber/">Öğrenci Rehberi</a>
       <a href="hakkimizda.html">Hakkımızda ve iletişim</a>
       <a href="gizlilik.html">Gizlilik ve çerezler</a>
       <span>© 2026 KampüsCepte</span>
@@ -402,9 +415,9 @@
 <script src="/yurtbilgi.js?v=1"></script>
 <script src="/secim.js?v=2"></script>
 <script src="/ana.js?v=16"></script>
-<script src="/not-istek.js?v=1"></script><script src="/notlar.js?v=8"></script>
+<script src="/not-istek.js?v=1"></script><script src="/notlar.js?v=9"></script>
 <script src="/takvim-izgara.js?v=3"></script>
-<script src="/araclar.js?v=1"></script>
+<script src="/araclar.js?v=2"></script>
 <script src="cerez.js?v=4" defer></script>
 <script src="/yemekfoto.js?v=67"></script>
 <script src="/firebase-ayar.js?v=2"></script>
@@ -415,14 +428,15 @@
 /* yalnızca puan kutusu ekrana yaklaşınca iner: oraya kaydırmayan ziyaretçi günlük doğrulama ve okuma hakkını harcamaz */
 function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
 if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
-<script src="/dil.js?v=34"></script>
+<script src="/dil.js?v=35"></script>
 <script src="/ayarlar.js?v=21"></script>
 <script defer src="/skor.js?v=9"></script>
 <script defer src="/yeni.js?v=18"></script>
 <script defer src="/geri.js?v=2"></script>
-<script src="/vize.js?v=11"></script>
+<script src="/vize.js?v=12"></script>
 <script src="/ders-adi.js?v=2"></script>
-<script src="/program.js?v=10"></script>
+<script src="/program.js?v=11"></script>
+<script src="/anasayfa.js?v=1"></script>
 <script src="/vitrin.js?v=15"></script>
 <!-- Aylık Menü Modalı -->
 <div class="modal-perde" id="aylik-modal" onclick="if(event.target===this)aylikMenuKapat()">
@@ -467,6 +481,7 @@ if(document.readyState==="complete")g();else{addEventListener("load",g);addEvent
       [function () { return document.querySelector(".yf-modal-perde"); }, function () { document.querySelector(".yf-modal-perde").remove(); }, "Kapat"],
       [function () { var p = document.querySelector(".kc-sheet-perde.acik"); return p && !p.hidden; }, function () { document.querySelector(".kc-sheet-perde.acik").click(); }, "Kapat"],
       [function () { var av = document.getElementById("av-ekran"); return av && !av.hidden; }, function () { document.getElementById("av-kapat").click(); }, "Kapat"],
+      [function () { return window.KC_ANASAYFA && KC_ANASAYFA.acik(); }, function () { KC_ANASAYFA.kapat(); }, "Kapat"],
       [function () { return window.KC_NOTISTEK && KC_NOTISTEK.acik(); }, function () { KC_NOTISTEK.kapat(); }, "Kapat"],
       [function () { return window.KC_SECIM && KC_SECIM.acik(); }, function () { KC_SECIM.kapat(); }, "Kapat"],
       [function () { var am = document.getElementById("aylik-modal"); return am && am.classList.contains("aktif"); }, function () { aylikMenuKapat(); }, "Kapat"],
@@ -522,6 +537,6 @@ if(document.readyState==="complete")g();else{addEventListener("load",g);addEvent
   guncelle();
 })();
 </script>
-<script src="/altbilgi.js?v=8" defer></script>
+<script src="/altbilgi.js?v=9" defer></script>
 </body>
 </html>

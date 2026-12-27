@@ -66,19 +66,22 @@
     var o = !s.u && /^(tam|\d+|c-[\w-]+)$/.test(s.o || "") ? s.o : "";
     return '<a class="nt-devam" href="ders.html?d=' + s.d + (s.u ? "#test-" + (+s.u) : o ? "#oku-" + o : "") + '"><span><small>Kaldığın yerden devam et</small><b data-ceviri-yok>' + e(s.ad) + "</b>" + (s.u ? "<em>Ünite " + (+s.u) + "</em>" : o ? "<em><span>" + (/^\d/.test(o) ? "Ünite " + o : o === "tam" ? "Ders notları" : "Çıkmış sorular") + "</span> · <span>Sayfa " + (+s.s || 1) + "</span></em>" : "") + "</span>" + OK + "</a>";
   }
+  window.KC_DEVAM = devam;   /* ana sayfadaki "kaldığın yer" kartı */
   function favoriler() { return fav.length ? grup("Favorilerin", "", fav.map(function (x) { return { ad: x.ad, link: "ders.html?d=" + x.d }; })) : ""; }
   /* Başlığına dokununca açılan ders grubu: uzun sayfayı kaydırmadan istenen fakülteye gidilir */
-  function katli(k, ad, l) { return '<details class="nt-gr" id="nt-' + k + '" data-k="' + k + '"' + (acikGrup[k] ? " open" : "") + "><summary><span><b>" + ad + "</b><small>" + l.length + " ders</small></span>" + OK + '</summary><div class="nt-l">' + l.map(function (d) { return satir(d); }).join("") + "</div></details>"; }
+  function katli(k, ad, l, ic) { return '<details class="nt-gr" id="nt-' + k + '" data-k="' + k + '"' + (acikGrup[k] ? " open" : "") + "><summary><span><b>" + ad + "</b><small>" + l.length + " ders</small></span>" + OK + "</summary>" + (ic || '<div class="nt-l">' + l.map(function (d) { return satir(d); }).join("") + "</div>") + "</details>"; }
   var ortakMi = function (d) { return /\?d=(ortak|secmeli)\//.test(d.link || ""); };
   function grup(ad, alt, l) { return '<h2 class="kg">' + ad + "</h2>" + (alt ? '<p class="nt-alt">' + alt + "</p>" : "") + '<div class="kl">' + l.map(function (d) { return satir(d); }).join("") + "</div>"; }
   function liste() {
     var l = (ybsDersleri[sinif] || []).filter(function (d) { return String(d.donem || 1) === donem && !ortakMi(d); });
     l = l.filter(function (d) { return d.link; }).concat(l.filter(function (d) { return !d.link; }));
     var sinifH = l.length ? grup(sinif + ". sınıf dersleri", "Yönetim Bilişim Sistemleri", l) : '<div class="kb"><h3>' + sinif + '. sınıf dersleri</h3><p>Bu dönemin dersleri yakında eklenecek.</p></div>';
-    var ortakH = '<h2 class="kg">Ortak ve fakülte dersleri</h2>' + katli("ortak", "Ortak dersler", ORTAK) + katli("secmeli", "Seçmeli dersler", SECMELI) + katli("iibf", "İktisadi ve İdari Bilimler Fakültesi", IIBF) + katli("muhendislik", "Mühendislik Fakültesi", MUH) + katli("saglik", "Sağlık Bilimleri Fakültesi", SAGLIK);
-    /* Bölümü YBS olmayan öğrenciye önce kendi işine yarayan ortak dersler gösterilir */
-    var once = prof.bolum !== "ybs" && localStorage.getItem("kc-birim");
-    return (once ? ortakH + sinifH : sinifH + ortakH) + '<a class="kd ikincil" href="dersler.html">Bütün konu özetleri</a><h2 class="kg">Eksik ya da yanlış mı var?</h2>' + (window.KC_NOTISTEK ? KC_NOTISTEK.satirlar() : "");
+    var ybsMi = prof.bolum === "ybs", hepsi = [], gor = {};
+    [1, 2, 3, 4].forEach(function (x) { (ybsDersleri[x] || []).forEach(function (d) { if (d.link && !ortakMi(d) && !gor[d.link]) { gor[d.link] = 1; hepsi.push(d); } }); });
+    /* Bölümü Yönetim Bilişim Sistemleri olan öğrenciye önce kendi sınıfı açılır; öbür herkese bu bölüm de fakülteler gibi kapalı bir gruptur */
+    var ybsH = ybsMi ? "" : katli("ybs", "Yönetim Bilişim Sistemleri", hepsi, '<div class="nt-ybs">' + sinifSec() + '</div><div class="nt-l">' + (l.length ? l.map(function (d) { return satir(d); }).join("") : '<p class="nt-bosluk">Bu dönemin dersleri yakında eklenecek.</p>') + "</div>");
+    var ortakH = '<h2 class="kg">Ortak ve fakülte dersleri</h2>' + katli("ortak", "Ortak dersler", ORTAK) + katli("secmeli", "Seçmeli dersler", SECMELI) + katli("iibf", "İktisadi ve İdari Bilimler Fakültesi", IIBF) + ybsH + katli("muhendislik", "Mühendislik Fakültesi", MUH) + katli("saglik", "Sağlık Bilimleri Fakültesi", SAGLIK);
+    return (ybsMi ? sinifSec() + sinifH + ortakH : ortakH) + '<a class="kd ikincil" href="dersler.html">Bütün konu özetleri</a><h2 class="kg">Eksik ya da yanlış mı var?</h2>' + (window.KC_NOTISTEK ? KC_NOTISTEK.satirlar() : "");
   }
   function sinifSec() {
     var b = function (k, v, ad, s) { return '<button type="button" data-' + k + '="' + v + '" aria-pressed="' + s + '"' + (s ? ' class="aktif"' : "") + ">" + ad + "</button>"; };
@@ -106,7 +109,7 @@
     }).catch(function () { yukleniyor = false; });
   }
   var ara;
-  function govde() { var q = ara.value.trim(); document.getElementById("nt-g").innerHTML = q.length > 1 ? sonuc(q) : devam() + favoriler() + sinifSec() + liste(); }
+  function govde() { var q = ara.value.trim(); document.getElementById("nt-g").innerHTML = q.length > 1 ? sonuc(q) : devam() + favoriler() + liste(); }
   kok.innerHTML = '<header class="kh"><div class="kh-yazi"><small>Not, çıkmış soru, prova</small><h1>Ders notları</h1></div><img src="gorseller/ders-notlari.webp" alt="" width="720" height="606" loading="lazy"></header>' +
     '<label class="nt-ara">' + ARA + '<input type="search" placeholder="Ders, konu ya da hoca ara" autocomplete="off" enterkeyhint="search"></label>' +
     '<div id="nt-g"></div>';

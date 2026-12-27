@@ -130,6 +130,7 @@
     ".vz-satir.bitti{opacity:.5}.vz-satir.bitti .vz-tarih{background:color-mix(in srgb,var(--yazi) 6%,transparent);color:var(--soluk)}.vz-satir.bitti .vz-orta b{text-decoration:line-through;text-decoration-thickness:1.5px}" +
     ".vz-satir.bugun .vz-tarih,.vz-satir.simdi .vz-tarih{background:var(--pembe);color:#fff}" +
     "a.vz-satir:active{transform:scale(.99)}" +
+    ".vz-hepsi summary{display:flex;align-items:center;justify-content:center;min-height:46px;border-top:1px solid var(--cizgi);color:var(--mavi);font:700 15px/1.2 var(--font);cursor:pointer;list-style:none}.vz-hepsi summary::-webkit-details-marker{display:none}" +
     ".vz-salon{display:flex;gap:9px;align-items:flex-start;margin-top:8px;padding:11px 13px;border-radius:var(--r-2);background:color-mix(in srgb,var(--yazi) 4%,transparent);font-size:12.5px;font-weight:600;color:var(--soluk);line-height:1.45}.vz-salon svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--mavi)}.vz-salon b{color:var(--yazi)}" +
     "html[data-tema=koyu] .vz-satir{border-color:rgba(255,255,255,.08)}html[data-tema=koyu] .vz-cip{background:rgba(255,255,255,.08)}html[data-tema=koyu] .vz-cip.not{background:rgba(74,222,160,.14);color:#7ee2b8}html[data-tema=koyu] .vz-sira,html[data-tema=koyu] .vz-cip.bugun,html[data-tema=koyu] .vz-cip.simdi,html[data-tema=koyu] .vz-satir.bugun .vz-tarih,html[data-tema=koyu] .vz-satir.simdi .vz-tarih{background:#b5315a}html[data-tema=koyu] .vz-salon{background:rgba(255,255,255,.06)}html[data-tema=koyu] .vz-satir.bitti .vz-tarih{background:rgba(255,255,255,.07)}";
   document.head.appendChild(st);
@@ -158,7 +159,9 @@
       var ic = '<div class="vz-say">' + say + "</div><div><small class=\"u\">" + (d.k === "simdi" ? "Sınav sürüyor" : YAZI.sira) + "</small><strong>" + esc(sira.ad) + '</strong><span class="z">' + tarihYazi(sira, true) + " · " + sira.s + "</span></div>";
       h += sira.link ? '<a class="vz-sira" href="' + sira.link + '">' + ic + "</a>" : '<div class="vz-sira">' + ic + "</div>";
     }
-    h += '<div class="vz-liste">' + liste.map(function (v) { return satir(v, simdi); }).join("") + "</div>";
+    /* Uzun listede önce sıradaki üç sınav; bütün liste dokununca açılır */
+    var yaz = function (l) { return '<div class="vz-liste">' + l.map(function (v) { return satir(v, simdi); }).join("") + "</div>"; }, kalan = liste.filter(function (v) { return v !== sira && simdi < v.bit; });
+    h += liste.length > 5 ? yaz(kalan.slice(0, 3)) + '<details class="vz-hepsi"><summary>Bütün sınavlar</summary>' + yaz(liste) + "</details>" : yaz(liste);
     h += '<div class="vz-salon">' + IK_KONUM + "<div>Tüm sınavlar <b>" + SALON + "</b> salonlarında. Gözetmen ve salon değişikliklerini bölüm panosundan da kontrol et.</div></div>";
     return h;
   }

@@ -36,6 +36,8 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `index.html` | Ana sayfa (tek sayfa, sekmeli: `.sayfa` blokları) |
 | `kc.css` | **Tasarım sistemi.** Renk, yazı tipi, köşe, gölge belirteçleri (`--mavi`, `--kart`, `--r-2` …). Bütün sayfalar önce bunu yükler |
 | `ana.css` | Ana sayfa stilleri |
+| `anasayfa.js`, `anasayfa.css` | Ana sayfadaki bölümlerin sırası, gizlenmesi ve "Ana sayfayı düzenle" penceresi (cihazda `kc-ana-duzen`); bilgisayarda kartları iki sütuna boşluksuz dizer. Yeni bölüm eklenince `ONCE`, `AD` ve `SEC` listelerine de yazılır |
+| `altbilgi.js` | Bilgisayardaki en alt bölüm, bütün sayfalarda ortak. Bağlantı listesi site sahibinin seçimidir, bölüme özel (YBS gibi) bağlantı konmaz |
 | `masaustu.css` | Yalnızca web + geniş ekran kuralları. Her kural `html.web` ile başlar |
 | `uygulama.css` | Yalnızca Android uygulaması kuralları. Her kural `html.uyg` ile başlar |
 | `tema.js` | Koyu mod ve takım temaları (aynı belirteçleri değiştirir) |

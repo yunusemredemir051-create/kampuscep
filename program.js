@@ -272,7 +272,8 @@
   function vizeCiz() {
     var k = document.getElementById("kc-vize"); if (!k) return;
     var h = window.KC_VIZE ? KC_VIZE.kart(profil()) : "";
-    k.innerHTML = h; k.hidden = !h;
+    var acik = k.querySelector("details[open]"); k.innerHTML = h; k.hidden = !h;
+    if (acik && k.querySelector("details")) k.querySelector("details").open = true;   /* dakikada bir yenilenirken açık liste kapanmasın */
   }
   function basla() { kartEkle(); ayarEkle(); not(); ciz(); vizeCiz(); setInterval(function () { vizeCiz(); if (!document.hidden) ciz(); }, 60000); document.addEventListener("visibilitychange", function () { if (!document.hidden) ciz(); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", basla); else basla();

@@ -5,6 +5,25 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Bütün sınavlar|All exams|Hemû azmûn|كل الامتحانات
+Ana sayfayı düzenle|Edit home page|Rûpela sereke biguherîne|تعديل الصفحة الرئيسية
+Bölümleri istediğin sıraya koy, kullanmadığını kapat.|Put the sections in any order and turn off the ones you don't use.|Beşan li gorî xwe rêz bike, yên ku bi kar naynî bigire.|رتّب الأقسام كما تريد وأغلق ما لا تستخدمه.
+İlk düzene dön|Restore original layout|Vegere rêza destpêkê|العودة إلى الترتيب الأصلي
+Yukarı taşı|Move up|Bibe jor|نقل إلى أعلى
+Aşağı taşı|Move down|Bibe jêr|نقل إلى أسفل
+Kaldığın ders notu|Your last course note|Nota dersê ya dawî|آخر ملاحظات درس فتحتها
+Dönem, sınav ve ders programı|Term, exams and timetable|Dem, azmûn û bernameya dersan|الفصل والامتحانات وجدول الدروس
+Notlar ve çıkmış sorular|Notes and past questions|Not û pirsên derketî|الملاحظات وأسئلة سابقة
+Not gönder|Send notes|Not bişîne|أرسل ملاحظات
+Uygulamayı indir|Get the app|Sepanê daxe|نزّل التطبيق
+Yurt menüleri|Dorm menus|Menûyên wargehan|قوائم السكنات
+Elazığ'daki üniversite öğrencileri için yemek menüleri, ders notları, takvim ve araçlar tek yerde.|Food menus, course notes, calendar and tools in one place for university students in Elazığ.|Ji bo xwendekarên zanîngehê yên li Elezîzê menûyên xwarinê, notên dersan, salname û amûr li yek cihî.|قوائم الطعام وملاحظات الدروس والتقويم والأدوات في مكان واحد لطلاب الجامعة في إلازيغ.
+KampüsCepte telefonunda da bilgisayarında da uygulama gibi açılır.|KampüsCepte opens like an app on your phone and your computer.|KampüsCepte li ser telefon û komputera te wekî sepanekê vedibe.|يفتح KampüsCepte كتطبيق على هاتفك وحاسوبك.
+Siteyi Chrome'da aç, sağ üstteki menüden "Ana ekrana ekle" seçeneğine dokun.|Open the site in Chrome and choose "Add to Home screen" from the top-right menu.|Malperê di Chrome de veke, ji menûya jorîn a rastê "Li ekrana sereke zêde bike" hilbijêre.|افتح الموقع في Chrome واختر «إضافة إلى الشاشة الرئيسية» من القائمة أعلى اليمين.
+Siteyi Safari'de aç, paylaş düğmesine, sonra "Ana Ekrana Ekle" seçeneğine dokun.|Open the site in Safari, tap the share button, then "Add to Home Screen".|Malperê di Safari de veke, pêl bişkoka parvekirinê bike, paşê "Li Ekrana Sereke Zêde Bike".|افتح الموقع في Safari واضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».
+Chrome ya da Edge'de adres çubuğunun sağındaki yükle simgesine tıkla.|In Chrome or Edge, click the install icon at the right of the address bar.|Di Chrome an Edge de pêl îkona sazkirinê ya li rastê darika navnîşanê bike.|في Chrome أو Edge انقر رمز التثبيت على يمين شريط العنوان.
+Ders notları, çıkmış sorular, testler|Course notes, past questions, tests|Notên dersan, pirsên derketî, test|ملاحظات الدروس وأسئلة سابقة واختبارات
+Bilgisayar|Computer|Komputer|الحاسوب
 Pazartesi|Monday|Duşem|الاثنين
 Salı|Tuesday|Sêşem|الثلاثاء
 Çarşamba|Wednesday|Çarşem|الأربعاء

@@ -124,7 +124,13 @@
     kok.innerHTML = E[acik](); sonuc(); if (acik === "pomodoro") pTik();
     if (window.KC_SECIM) kok.querySelectorAll("select").forEach(function (s) { KC_SECIM.bagla(s, { baslik: "Harf notu", kisa: true }); });
   }
-  function git(id) { acik = id; ciz(); scrollTo({ top: 0 }); document.dispatchEvent(new CustomEvent("kc-geri")); }
+  /* Ana sayfadaki kısa liste: en çok açılan araçlar önce gelir ("kc-arac-say") */
+  function sayim() { try { return JSON.parse(localStorage.getItem("kc-arac-say")) || {}; } catch (x) { return {}; } }
+  function kisa(kac) {
+    var c = sayim(), l = ["final", "ortalama", "sayac", "devam", "pomodoro"]; l = l.map(function (k, i) { return [k, +c[k] || 0, i]; }).sort(function (a, b) { return b[1] - a[1] || a[2] - b[2]; });
+    return l.slice(0, kac).map(function (x) { var k = x[0]; return '<button type="button" class="kl-s" data-arac="' + k + '"><span class="kl-ik">' + IK[k] + '</span><span class="kl-or"><b>' + AD[k][0] + "</b><small>" + AD[k][1] + "</small></span><em>" + ozet(k) + "</em>" + IK.git + "</button>"; }).join("");
+  }
+  function git(id) { if (id) { var c = sayim(); c[id] = (+c[id] || 0) + 1; try { localStorage.setItem("kc-arac-say", JSON.stringify(c)); } catch (x) {} } acik = id; ciz(); scrollTo({ top: 0 }); document.dispatchEvent(new CustomEvent("kc-geri")); }
 
   kok.addEventListener("input", function (ev) {
     var t = ev.target;
@@ -152,6 +158,6 @@
     else V.sinavlar.push({ a: a, t: f.elements.t.value });
     yaz(); ciz();
   });
-  window.KC_ARACLAR = { acik: function () { return !!acik; }, ac: git, kapat: function () { git(""); } };
+  window.KC_ARACLAR = { acik: function () { return !!acik; }, ac: git, kisa: kisa, kapat: function () { git(""); } };
   ciz();
 })();
