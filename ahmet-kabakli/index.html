@@ -16,8 +16,8 @@
 <meta property="og:locale" content="tr_TR">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/kc.css?v=9">
-<link rel="stylesheet" href="/yurt-ortak.css?v=1">
-<link rel="stylesheet" href="/yurt.css?v=1">
+<link rel="stylesheet" href="/yurt-ortak.css?v=2">
+<link rel="stylesheet" href="/yurt.css?v=2">
 <!-- PWA -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../ikonlar/apple-touch-icon.png">
@@ -42,27 +42,15 @@
     <a class="site-btn" href="../">Siteyi gez ›</a>
   </div>
 
-  <div class="baslik-g yh-sahne"><div class="yh-resim"></div><div><p class="alt" id="tarih"></p>
+  <div class="baslik-g yh-sahne"><div class="yh-resim"></div><div><p class="yh-gizli" id="tarih"></p>
   <h1>Ahmet Kabaklı Yurdu</h1>
-  <p class="yh-durum" id="durum"></p></div><img class="yurt-b" src="../gorseller/yurtlar/ahmet-kabakli.webp" data-gece="../gorseller/yurtlar/gece/ahmet-kabakli.webp" alt="Ahmet Kabaklı Yurdu" width="470" height="290" loading="lazy">
+  <p class="yh-durum" id="durum"></p></div><span class="yh-bina"><img class="yurt-b" src="../gorseller/yurtlar/ahmet-kabakli.webp" data-gece="../gorseller/yurtlar/gece/ahmet-kabakli.webp" alt="Ahmet Kabaklı Yurdu" width="720" height="433" loading="lazy"></span>
   <script>/* saate göre manzara ve bina: ilk çizimden önce seçilir, sonradan değişip göz kırpmaz */
   (function(){var h=document.documentElement,s=/[?&]saat=(\d+)[.:](\d+)/.exec(location.search),d=new Date(),t=s?+s[1]+s[2]/60:d.getHours()+d.getMinutes()/60,v=t>=5.5&&t<9?"sabah":t>=9&&t<15.5?"gunduz":t>=15.5&&t<18?"aksam":"gece",b=document.querySelector(".yurt-b"),g="/gorseller/manzara/"+v;h.dataset.vakit=v;
   document.querySelector(".yh-resim").innerHTML='<picture><source media="(min-width:760px)" srcset="'+g+'-genis.webp"><img src="'+g+'-dar.webp" alt="" fetchpriority="high"></picture>';
   if(v==="gece"&&b.dataset.gece)b.src=b.dataset.gece;else b.dataset.gunduz="";b.loading="eager"})();</script></div>
 
-  <div class="yh-ust">
-    <div class="gun-sec" role="group" aria-label="Gün seç">
-      <button type="button" data-g="0">Bugün</button>
-      <button type="button" data-g="1">Yarın</button>
-      <button type="button" data-g="tum">Diğer günler</button>
-    </div>
-    <div class="yh-arac">
-      <button type="button" class="yh-ac" id="ara-ac" aria-label="Yemek ara" aria-expanded="false"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13z"/><path d="M16 16l4 4"/></svg></button>
-      <label class="yh-ara" hidden><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13z"/><path d="M16 16l4 4"/></svg><input id="yemek-ara" type="search" placeholder="Yemek ara" aria-label="Yemek ara" autocomplete="off" enterkeyhint="search"></label>
-      <button type="button" class="yh-pay" id="menu-paylas" aria-label="Paylaş"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V20h14v-7.500"/></svg><span>Paylaş</span></button>
-      <ul class="yh-bul" id="yemek-bul" aria-live="polite"></ul>
-    </div>
-  </div>
+  <div class="yh-gunler" id="gunler" role="group" aria-label="Gün seç"></div>
 
   <div class="yh-iki"><div class="yh-kay">
   <section class="kart cam" id="kart-kahvalti">
@@ -77,7 +65,13 @@
     <div class="degerlendir" id="dg-aksam" data-menu=""></div>
   </section>
 
+  <button type="button" class="yh-pay" id="menu-paylas"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V20h14v-7.500"/></svg><span>Menüyü paylaş</span></button>
   </div><div>
+  <section class="kart cam yh-arama">
+    <h2>Yemek ara</h2>
+    <label class="yh-ara"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13z"/><path d="M16 16l4 4"/></svg><input id="yemek-ara" type="search" placeholder="Hangi gün çıkıyor?" aria-label="Yemek ara" autocomplete="off" enterkeyhint="search"></label>
+    <ul class="yh-bul" id="yemek-bul" aria-live="polite"></ul>
+  </section>
   <div class="vitrin" data-boyut="banner" style="display:none;margin:14px 0"></div>
 
   <section class="kart cam">
@@ -87,17 +81,16 @@
   </section>
 
 
-  <section class="kart cam yurt-hakkinda">
-    <div class="kart-ust"><h2>Yurt hakkında</h2><span class="etiket mavi">KYK</span></div>
-    <p class="yh-ad">Ahmet Kabaklı KYK Erkek Öğrenci Yurdu</p>
-    <p>Elazığ'daki üç KYK erkek yurdundan biri. Çaydaçıra Mahallesi'nde, İzzetpaşa Kız Yurdu ile aynı bölgede bulunur. Elazığ'daki KYK yurtları arasında otogara en uzak olanıdır; şehir merkezine ve kampüse genellikle toplu taşımayla gidilir.</p>
-    <dl class="yh-liste">
-      <div><dt>Adres</dt><dd>Çaydaçıra Mahallesi, Anguzu Baba Sokak No: 50-50/1, Merkez / Elazığ</dd></div>
-      
-      <div><dt>Ulaşım</dt><dd>Otogara ~8 km · Elazığ Havalimanı'na ~19,3 km (karayoluyla, yaklaşık)</dd></div>
-    </dl>
-    <p class="kaynak"><a href="https://www.google.com/maps/search/?api=1&query=Ahmet%20Kabakl%C4%B1%20KYK%20Erkek%20%C3%96%C4%9Frenci%20Yurdu%2C%20Elaz%C4%B1%C4%9F" target="_blank" rel="noopener">Haritada aç</a> · Adres kaynağı: Fırat Üniversitesi kayıt duyurusu (KYK yurt listesi)</p>
-  </section>
+  <details class="kart cam yh-hak">
+    <summary><span class="yh-hi"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><path d="M12 7a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg></span><span><b>Yurt hakkında</b><small>Adres, ulaşım ve harita</small></span><svg class="yh-i ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="yh-hk">
+      <p class="yh-hm"><span><b>8 km</b><small>Otogara</small></span><span><b>19,3 km</b><small>Havalimanına</small></span></p>
+      <dl><div><dt>Adres</dt><dd>Çaydaçıra Mahallesi, Anguzu Baba Sokak No: 50-50/1, Merkez / Elazığ</dd></div></dl>
+      <p>Elazığ'daki üç KYK erkek yurdundan biri. Çaydaçıra Mahallesi'nde, İzzetpaşa Kız Yurdu ile aynı bölgede bulunur. Elazığ'daki KYK yurtları arasında otogara en uzak olanıdır; şehir merkezine ve kampüse genellikle toplu taşımayla gidilir.</p>
+      <a class="yh-hb" href="https://www.google.com/maps/search/?api=1&query=Ahmet%20Kabakl%C4%B1%20KYK%20Erkek%20%C3%96%C4%9Frenci%20Yurdu%2C%20Elaz%C4%B1%C4%9F" target="_blank" rel="noopener">Haritada aç</a>
+      <small class="yh-hn">Ahmet Kabaklı KYK Erkek Öğrenci Yurdu. Mesafeler karayoluyla yaklaşıktır; adres Fırat Üniversitesi kayıt duyurusundan alınmıştır.</small>
+    </div>
+  </details>
   <section class="kart cam kesfet">
     <h2>KampüsCepte'de başka neler var?</h2>
     <div class="kisayol">
@@ -113,9 +106,9 @@
 </main>
 
 <script src="../veri.js?v=38"></script>
-<script src="/yemekfoto.js?v=66"></script>
-<script src="/yurt-ortak.js?v=1"></script>
-<script src="/yurt.js?v=1"></script>
+<script src="/yemekfoto.js?v=67"></script>
+<script src="/yurt-ortak.js?v=2"></script>
+<script src="/yurt.js?v=2"></script>
 <script src="/firebase-ayar.js?v=2"></script>
 <script src="/bildirim.js?v=4"></script>
 <script>/* Yorum ve puanlama (Firebase) sayfa açıldıktan sonra yüklenir, açılışı yavaşlatmaz */
@@ -124,7 +117,7 @@
 function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
 if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
 <script src="/vitrin.js?v=15"></script>
-<script src="/dil.js?v=32"></script>
+<script src="/dil.js?v=33"></script>
 <script defer src="/skor.js?v=9"></script>
 <script defer src="/geri.js?v=2"></script>
 </body>

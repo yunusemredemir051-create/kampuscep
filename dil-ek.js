@@ -55,6 +55,7 @@ Domates-salatalık|Tomato and cucumber|Firingî û xiyar|طماطم وخيار
 Mevsim sebzeleri söğüş|Sliced seasonal vegetables|Sebzeyên demsalê yên hûrkirî|خضار موسمية مقطعة
 Çay|Tea|Çay|شاي
 Ayran|Ayran (yoghurt drink)|Dew|عيران
+Ayran / Meyve suyu|Ayran / Fruit juice|Dew / Ava fêkiyan|عيران / عصير فواكه
 Ayran veya meyve suyu|Ayran or fruit juice|Dew an ava fêkiyan|عيران أو عصير فواكه
 Meyve suyu|Fruit juice|Ava fêkiyan|عصير فواكه
 Kek|Cake|Kek|كيك
@@ -2088,9 +2089,9 @@ Not açılamadı|Could not open the notes|Nîşe venebû|تعذّر فتح ال�
 Bilgisayarındaki indirme programı (örneğin IDM) PDF'yi kendine aldı. Programın ayarlarında bu siteyi hariç tut ya da PDF'yi ayrı aç.|A download manager on your computer (such as IDM) took over the PDF. Exclude this site in its settings or open the PDF separately.|Bernameya daxistinê ya kompûtera te (mînak IDM) PDF girt ser xwe. Di mîhengên wê de vê malperê derxe an PDF'yê cuda veke.|استولى برنامج التنزيل في حاسوبك (مثل IDM) على ملف PDF. استثنِ هذا الموقع من إعداداته أو افتح الملف منفصلًا.
 PDF'yi ayrı aç|Open the PDF separately|PDF'yê cuda veke|افتح PDF منفصلًا
 Yemek ara|Search for a dish|Li xwarinê bigere|ابحث عن طبق
-Diğer günler|Other days|Rojên din|أيام أخرى
+Hangi gün çıkıyor?|Which day is it served?|Kîjan rojê derdikeve?|في أي يوم يُقدَّم؟
+Yemek ara, hangi gün çıkıyor?|Search a dish: which day is it?|Li xwarinê bigere: kîjan rojê ye?|ابحث عن طبق: في أي يوم؟
 Gün seç|Choose a day|Rojekê hilbijêre|اختر يومًا
-veya|or|an jî|أو
 Fiyat yok|No price|Biha tune|لا يوجد سعر
 Kahvaltı açık|Breakfast is open|Taştê vekirî ye|الفطور متاح الآن
 Akşam yemeği açık|Dinner is open|Şîv vekirî ye|العشاء متاح الآن
@@ -2099,6 +2100,9 @@ Akşam yemeği 16.00’da|Dinner at 16.00|Şîv di 16.00’an de|العشاء ا
 Yarın kahvaltı 06.30’da|Breakfast tomorrow at 06.30|Sibe taştê di 06.30’an de|الفطور غدًا الساعة 06.30
 Yayımlanan menülerde bu yemek yok.|This dish is not on the published menus.|Ev xwarin di menuyên weşandî de tune.|هذا الطبق غير موجود في القوائم المنشورة.
 Sevdiğin yemekler yakında çıkmıyor.|Your favourite dishes are not coming up soon.|Xwarinên ku tu jê hez dikî di demeke nêz de dernakevin.|أطباقك المفضلة ليست في القوائم القريبة.
+Sevdiğin yemeği ara, kalbine dokun; çıkacağı gün burada görünsün.|Search for a dish you like and tap its heart; the day it is served will show here.|Li xwarina ku jê hez dikî bigere, li dilê wê bitikîne; roja ku derdikeve li vir xuya bibe.|ابحث عن طبق تحبه والمس القلب، وسيظهر هنا يوم تقديمه.
+Adres, ulaşım ve harita|Address, getting there and map|Navnîşan, gihîştin û nexşe|العنوان والوصول والخريطة
+Ahmet Kabaklı KYK Erkek Öğrenci Yurdu. Mesafeler karayoluyla yaklaşıktır; adres Fırat Üniversitesi kayıt duyurusundan alınmıştır.|Ahmet Kabaklı KYK Men's Dormitory. Distances are approximate, by road; the address is from Fırat University's registration notice.|Wargeha Xwendekarên Kur a KYK Ahmet Kabaklı. Dûrahî bi rê û texmînî ne; navnîşan ji daxuyaniya qeydê ya Zanîngeha Firatê hatiye girtin.|سكن أحمد كاباكلي للطلاب الذكور التابع لـ KYK. المسافات تقريبية برًّا، والعنوان مأخوذ من إعلان التسجيل في جامعة الفرات.
 Sevdiklerime ekle|Add to favourites|Li bijareyên min zêde bike|أضف إلى المفضلة
 Menüyü paylaş|Share the menu|Menuyê parve bike|مشاركة القائمة
 Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parvekirinê|صورة القائمة للمشاركة

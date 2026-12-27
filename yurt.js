@@ -23,7 +23,13 @@
   var gunEkle = function (n) { var d = new Date(bugun); d.setDate(d.getDate() + n); return d; }, fark = function (k) { return Math.round((new Date(k + "T00:00:00") - bugun) / 864e5); };
   var ym = (typeof yurtMenuleri !== "undefined" && yurtMenuleri[YURT]) || null, evi = typeof uniEviMenuleri !== "undefined" ? uniEviMenuleri : {};
   var gunler = ym ? Object.keys(ym).filter(function (k) { return /^\d{4}-\d\d-\d\d$/.test(k) && k >= anahtar(bugun); }).sort() : [];
-  var secili = 0;
+  var secili = 0, serit = kimlik("gunler"), enCok = Math.max(1, gunler.length ? fark(gunler[gunler.length - 1]) : 1), KISA = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+
+  /* ---- gün şeridi: bütün günler hep görünür, tek dokunuşla değişir ---- */
+  for (var gi = 0; gi <= enCok; gi++) (function (i) {
+    var b = document.createElement("button"), d = gunEkle(i); b.type = "button"; b.dataset.g = i; b.setAttribute("aria-label", tarihYaz(d));
+    b.innerHTML = "<b>" + d.getDate() + "</b><span>" + (i === 0 ? "Bugün" : i === 1 ? "Yarın" : KISA[d.getDay()]) + "</span>"; b.onclick = function () { goster(i); }; serit.appendChild(b);
+  })(gi);
 
   /* ---- menü kartları ---- */
   function yaz(id, liste, bosYazi, not) {
@@ -33,9 +39,9 @@
   }
   function goster(ekGun) {
     secili = ekGun;
-    var d = gunEkle(ekGun), k = anahtar(d), tum = $(".gun-sec [data-g=tum]");
-    document.querySelectorAll(".gun-sec button").forEach(function (b) { var a = b === tum ? ekGun > 1 : +b.dataset.g === ekGun; b.classList.toggle("aktif", a); b.setAttribute("aria-pressed", a); });
-    tum.textContent = ekGun > 1 ? d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) : "Diğer günler";
+    var d = gunEkle(ekGun), k = anahtar(d), sb = serit.children[ekGun];
+    [].forEach.call(serit.children, function (b, i) { b.setAttribute("aria-pressed", i === ekGun); });
+    if (sb) serit.scrollTo({ left: sb.offsetLeft - serit.clientWidth / 2 + sb.clientWidth / 2, behavior: azalt ? "auto" : "smooth" });
     kimlik("tarih").textContent = tarihYaz(d) + " menüsü";
     var gun = ym ? (ym.kahvalti || ym.aksam ? ym : ym[k]) : null, bos = ym ? "Bu günün menüsü henüz eklenmedi." : "Bu yurdun menüsü henüz eklenmedi.";
     /* kahvaltı saati: hafta içi 12.00'ye, hafta sonu 12.30'a kadar; bugün için bu saat geçtiyse akşam yemeği öne gelir */
@@ -58,17 +64,10 @@
     document.body.appendChild(d); d.onclick = function (e) { if (e.target === d) d.close(); }; $("header button", d).onclick = function () { d.close(); };
     d.addEventListener("close", function () { d.remove(); }); d.showModal(); return d;
   }
-  function tumGunler() {
-    var d = pencere("Gün seç"), ic = d.lastElementChild;
-    ic.innerHTML = gunler.length ? gunler.map(function (k) { var a = ym[k].aksam || ym[k].kahvalti || [], y = ayir(a[1] || a[0] || "")[0]; return satir(foto(y, "yurt"), tarihYaz(gunEkle(fark(k))), "<span>" + esc(y) + "</span>", k, fark(k) === secili); }).join("") : "<p>Bu yurdun menüsü henüz eklenmedi.</p>";
-    ic.onclick = function (e) { var b = e.target.closest("[data-k]"); if (b) { d.close(); goster(fark(b.dataset.k)); } };
-    var c = $("[aria-current]", ic); if (c && secili > 2) c.scrollIntoView({ block: "center" });
-  }
-  document.querySelectorAll(".gun-sec button").forEach(function (b) { b.onclick = function () { b.dataset.g === "tum" ? tumGunler() : goster(+b.dataset.g); }; });
 
   /* ---- kartları yana kaydırınca önceki ya da sonraki gün ---- */
   (function () {
-    var e = $(".yh-kay"), x = null, y = 0, enCok = gunler.length ? fark(gunler[gunler.length - 1]) : 1;
+    var e = $(".yh-kay"), x = null, y = 0;
     e.addEventListener("touchstart", function (o) { x = o.touches.length === 1 ? o.touches[0].clientX : null; y = o.touches[0].clientY; }, { passive: true });
     e.addEventListener("touchend", function (o) {
       if (x === null) return; var a = o.changedTouches[0], dx = a.clientX - x, dy = a.clientY - y; x = null;
@@ -81,7 +80,7 @@
   })();
 
   /* ---- yemek arama ---- */
-  O.arama({ girdi: kimlik("yemek-ara"), liste: kimlik("yemek-bul"), dugme: kimlik("ara-ac"), alan: kimlik("yemek-ara").closest("label"), yurt: function () { return YURT; }, sec: function (k) { goster(fark(k)); $(".gun-sec").scrollIntoView({ behavior: azalt ? "auto" : "smooth", block: "start" }); } });
+  O.arama({ girdi: kimlik("yemek-ara"), liste: kimlik("yemek-bul"), hep: true, yurt: function () { return YURT; }, sec: function (k, og, yer) { goster(fark(k)); var e = yer === "unievi" ? kimlik("unievi").closest(".kart") : kimlik("kart-" + og); scrollTo({ top: e === $(".yh-kay .kart") ? 0 : e.getBoundingClientRect().top + scrollY - 12, behavior: azalt ? "auto" : "smooth" }); } });
 
   /* ---- WhatsApp görseli: 1080 × 1350, telefonda çizilir, hiçbir yere gönderilmez ---- */
   var yukle = function (s) { return new Promise(function (r, h) { var i = new Image(); i.onload = function () { r(i); }; i.onerror = h; i.src = s; }); };

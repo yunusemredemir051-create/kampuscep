@@ -1496,7 +1496,7 @@
   html body .yf-algotur { margin-top: 10px; border: 0; border-radius: 19px; background: var(--kart-2); } html body .yf-ag-dugme { min-height: 66px; padding: 12px 16px; } html body .yf-ag-ikon { width: 40px; height: 40px; border-radius: 13px; background: var(--mavi-acik); color: var(--mavi); box-shadow: none; } html body .yf-ag-yazi b { font: 700 15.5px/1.3 var(--font); } html body .yf-ag-yazi small { font: 500 14px/1.3 var(--font); }
   html body .yf-ag-urunler { padding: 2px 14px 0; } html body .yf-ag-urun { border: 0; border-radius: 15px; background: var(--kart) !important; } html body .yf-ag-ad b { font-size: 14px; line-height: 1.25; } html body .yf-ag-ad small { font-size: 13px; } html body .yf-ag-not { margin: 11px 16px 15px; font-size: 14px; }
   /* Düzenli liste (27 Aralık 2026): her yemek tek satır; fotoğraf, ad ve fiyat hep aynı hizada. Çizgi çeşitleri ayırır,
-     aynı çeşidin seçenekleri arasında çizgi yoktur ve adın önünde "veya" yazar. */
+     aynı çeşidin seçenekleri arasında çizgi yoktur. */
   html body ul.yemekler li, html body ul.yemekler li.fotolu { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 12px !important; min-height: 64px; padding: 6px 0 !important; font-size: 15px; }
   html body .yf-grup, html body .yf-grup .yf { width: 52px; height: 52px; border-radius: 15px; }
   html body ul.yemekler li .yf-besin { margin-top: 2px; }
@@ -1505,7 +1505,6 @@
   html body .liste .yf-grup, html body .liste .yf-grup .yf, html body .liste .yf-s .yf { width: 42px; height: 42px; border-radius: 13px; } html body .liste .yf-s .yf { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 30, 70, .07) !important; }
   html body .liste .yf-grup.cift .yf { width: 29px; height: 29px; border-radius: 10px; } html body .liste .yf-grup.cift .yf + .yf { left: 17px; top: 17px; width: 25px; height: 25px; border-radius: 9px; box-shadow: 0 0 0 2px var(--kart) !important; }
   html body ul.yemekler.liste { display: block; } html body ul.yemekler.liste > li { margin: 0 !important; border-top: 0 !important; }
-  .liste .yf-veya { font-weight: 500; color: var(--soluk); }
   html body ul.yemekler.liste .yf-fiyat { font: 700 15px/1.2 var(--font); letter-spacing: -.01em; } html body ul.yemekler.liste .yf-fiyat small { display: block; margin: 1px 0 0; opacity: 1; font: 500 12.5px/1.2 var(--font); letter-spacing: 0; color: var(--soluk); } .liste .yf-fiyat b, .liste .yf-fiyat small { unicode-bidi: isolate; }
   html body ul.yemekler.liste > li.not { padding: 8px 0 !important; }
   .yf-ozet { margin-top: 0; padding: 11px 0 0; border-top: 1px solid var(--cizgi); border-radius: 0; background: none; } .yf-oz-ust > b { font-size: 24px; color: var(--yazi); }
@@ -1971,14 +1970,14 @@
   }
   function tlYaz(v) { return (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",")) + " ₺"; }
 
-  /* Aynı çeşidin seçenekleri: her biri kendi satırında, ikinciden itibaren adın önünde "veya" */
+  /* Aynı çeşidin seçenekleri: her biri kendi satırında, araları çizgisiz */
   function secenekKur(li, parcalar, fiyatlar, yer) {
     li.textContent = ""; li.classList.add("fotolu", "cok");
     parcalar.forEach((p, i) => {
       const g = fotoBul(p, yer), f = fiyatlar[i], s = document.createElement("div"); s.className = "yf-s";
       const r = document.createElement("button"); r.type = "button"; r.className = "yf"; r.title = p; r.setAttribute("aria-label", p + (temsiliMi(g) ? " temsili görseli" : " fotoğrafı"));
       const im = document.createElement("img"); im.src = resimSrc(g); im.alt = ""; r.appendChild(im); r.onclick = e => { e.stopPropagation(); buyut(g, p); };
-      const m = document.createElement("span"); m.className = "yf-metin"; if (i) { const v = document.createElement("span"); v.className = "yf-veya"; v.textContent = "veya"; m.append(v, " "); } const a = document.createElement("span"); a.textContent = p; m.appendChild(a);
+      const m = document.createElement("span"); m.className = "yf-metin"; const a = document.createElement("span"); a.textContent = p; m.appendChild(a);
       s.append(r, m, fiyatYaz(f)); li.appendChild(s);
     });
   }
@@ -2056,7 +2055,7 @@
 
         const spanMetin = document.createElement("span");
         spanMetin.className = "yf-metin";
-        altAlta(spanMetin, yazi);
+        altAlta(spanMetin, yazi.replace(/ veya (.)/, (x, h) => " / " + h.toLocaleUpperCase("tr")));   /* menüde "veya" yazmaz */
 
         li.appendChild(kutu);
         li.appendChild(spanMetin);

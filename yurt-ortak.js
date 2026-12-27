@@ -30,28 +30,26 @@
     ciz(); setInterval(ciz, 20000);
   }
 
-  /* yemek arama ve sevdiklerim (yalnızca bu telefonda saklanır). o: { girdi, liste, yurt(): kimlik, sec(gün, öğün, yer) } */
+  /* yemek arama ve sevdiklerim (yalnızca bu telefonda saklanır). o: { girdi, liste, yurt(): kimlik, sec(gün, öğün, yer), hep: sevdiklerim yazmadan da görünsün } */
   var SEV = "kc-sevdigim-yemek", sev = []; try { sev = JSON.parse(localStorage.getItem(SEV) || "[]"); if (!Array.isArray(sev)) sev = []; } catch (e) {}
   var kucuk = function (s) { return String(s).toLocaleLowerCase("tr-TR"); }, KALP = "M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z";
   function arama(o) {
     var ara = o.girdi, bul = o.liste;
-    /* büyüteç düğmesi arama alanını açar, kapatır (telefonda menüye yer kalsın diye alan başta kapalıdır) */
-    function ac(x) { if (!o.dugme) return; o.alan.hidden = !x; o.dugme.setAttribute("aria-expanded", x); if (x) ara.focus(); else { ara.value = ""; bul.innerHTML = ""; } }
-    if (o.dugme) o.dugme.onclick = function () { ac(o.alan.hidden); };
     function ciz() {
       var s = kucuk(ara.value.trim()), r = [], bs = anahtar(simdi()), ym = (typeof yurtMenuleri !== "undefined" && yurtMenuleri[o.yurt()]) || {}, evi = typeof uniEviMenuleri !== "undefined" ? uniEviMenuleri : {};
-      if (!s && !(document.activeElement === ara && sev.length)) { bul.innerHTML = ""; return; }
+      if (!s && !o.hep && !(document.activeElement === ara && sev.length)) { bul.innerHTML = ""; return; }
       var bak = function (k, liste, ogun, yer) { (liste || []).forEach(function (y) { ayir(y).forEach(function (a) { if (s ? kucuk(a).indexOf(s) >= 0 : sev.indexOf(kucuk(a)) >= 0) r.push([k, a, ogun, yer]); }); }); };
-      Array.from(new Set(Object.keys(ym).concat(Object.keys(evi)))).filter(function (k) { return /^\d{4}-\d\d-\d\d$/.test(k) && k >= bs; }).sort().forEach(function (k) { if (ym[k]) { bak(k, ym[k].kahvalti, "Kahvaltı", "yurt"); bak(k, ym[k].aksam, "Akşam yemeği", "yurt"); } bak(k, evi[k], "Üniversite Evi", "unievi"); });
+      Array.from(new Set(Object.keys(ym).concat(Object.keys(evi)))).filter(function (k) { return /^\d{4}-\d\d-\d\d$/.test(k) && k >= bs; }).sort().forEach(function (k) { if (ym[k]) { bak(k, ym[k].kahvalti, "Kahvaltı", "yurt"); bak(k, ym[k].aksam, "Akşam", "yurt"); } bak(k, evi[k], "Üniversite Evi", "unievi"); });
       bul.innerHTML = r.length ? r.slice(0, 8).map(function (x) { return "<li>" + satir(foto(x[1], x[3]), x[1], "<span>" + tarihYaz(new Date(x[0] + "T12:00:00")) + "</span> · <span>" + x[2] + "</span>", x[0], false, ' data-o="' + (x[2] === "Kahvaltı" ? "kahvalti" : "aksam") + '" data-yer="' + x[3] + '"') + '<button type="button" class="yh-kalp" data-ad="' + esc(kucuk(x[1])) + '" aria-pressed="' + (sev.indexOf(kucuk(x[1])) >= 0) + '" aria-label="Sevdiklerime ekle">' + ikon(KALP) + "</button></li>"; }).join("")
-        : '<li class="bos">' + (s ? "Yayımlanan menülerde bu yemek yok." : "Sevdiğin yemekler yakında çıkmıyor.") + "</li>";
+        : '<li class="bos">' + (s ? "Yayımlanan menülerde bu yemek yok." : sev.length ? "Sevdiğin yemekler yakında çıkmıyor." : "Sevdiğin yemeği ara, kalbine dokun; çıkacağı gün burada görünsün.") + "</li>";
     }
+    if (o.hep) ciz();
     ara.addEventListener("input", ciz); ara.addEventListener("focus", ciz);
-    document.addEventListener("pointerdown", function (e) { if (!ara.value && !ara.closest("label").contains(e.target) && !bul.contains(e.target)) bul.innerHTML = ""; });
+    document.addEventListener("pointerdown", function (e) { if (!ara.value && !o.hep && !ara.closest("label").contains(e.target) && !bul.contains(e.target)) bul.innerHTML = ""; });
     bul.onclick = function (e) {
       var kalp = e.target.closest(".yh-kalp"), b = e.target.closest("[data-k]");
       if (kalp) { var a = kalp.dataset.ad, i = sev.indexOf(a); if (i < 0) sev.push(a); else sev.splice(i, 1); bul.querySelectorAll(".yh-kalp").forEach(function (x) { x.setAttribute("aria-pressed", sev.indexOf(x.dataset.ad) >= 0); }); try { localStorage.setItem(SEV, JSON.stringify(sev)); } catch (x) {} }
-      else if (b) { var k = b.dataset.k, og = b.dataset.o, yer = b.dataset.yer; ara.value = ""; bul.innerHTML = ""; ara.blur(); ac(false); o.sec(k, og, yer); }
+      else if (b) { var k = b.dataset.k, og = b.dataset.o, yer = b.dataset.yer; ara.value = ""; ara.blur(); if (o.hep) ciz(); else bul.innerHTML = ""; o.sec(k, og, yer); }
     };
   }
 
@@ -85,7 +83,7 @@
   if (kart) {
     var sec = document.getElementById("ana-yurt"), sira = function () { var d = simdi(), m = d.getHours() * 60 + d.getMinutes(); kart.parentNode.classList.toggle("yurt-once", m < 630 || m >= 990); }; sira(); document.addEventListener("visibilitychange", sira);
     durum(kart.querySelector(".yh-durum"));
-    arama({ girdi: document.getElementById("ana-yemek-ara"), liste: document.getElementById("ana-yemek-bul"), dugme: document.getElementById("ana-ara-ac"), alan: kart.querySelector(".yk-ara"), yurt: function () { return sec.value; }, sec: function (k, og, yer) {
+    arama({ girdi: document.getElementById("ana-yemek-ara"), liste: document.getElementById("ana-yemek-bul"), yurt: function () { return sec.value; }, sec: function (k, og, yer) {
       if (yer === "unievi") return uniEviHaftaAc(k);
       if (k === anahtar(simdi())) { var b = document.querySelector('#ana-secici [data-ogun="' + og + '"]'); if (b) b.click(); return; }
       aylikMenuAc(sec.value, og, k);

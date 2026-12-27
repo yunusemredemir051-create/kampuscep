@@ -348,24 +348,13 @@ function yurtBilgiYaz(id) {
   camasirhaneYaz(!!(b || (detayYurt && detayYurt.id)));
   if (!b) { kutu.hidden = true; return; }
   const telNo = b.tel ? "+90" + b.tel.replace(/\D/g, "").replace(/^0/, "") : "";
-  kutu.innerHTML = `
-    <div class="yb-ust">
-      <span class="yb-rozet">${YB_IK.bina}</span>
-      <div><h2>Yurt hakkında</h2><p>${b.tamAd}</p></div>
-    </div>
-    <p class="yb-aciklama">${b.aciklama}</p>
-    <div class="yb-satir">
-      <span class="yb-ik">${YB_IK.konum}</span>
-      <div><small>Adres</small><b>${b.adres}</b></div>
-    </div>
-    ${b.tel ? `<a class="yb-satir yb-tik" href="tel:${telNo}"><span class="yb-ik">${YB_IK.tel}</span><div><small>Telefon</small><b>${b.tel}</b></div><span class="yb-git">Ara ›</span></a>` : ""}
-    <div class="yb-mesafe">
-      <div><span class="yb-ik">${YB_IK.otobus}</span><div><small>Otogara</small><b>~${b.otogar} km</b></div></div>
-      <div><span class="yb-ik">${YB_IK.ucak}</span><div><small>Havalimanına</small><b>~${b.havalimani} km</b></div></div>
-    </div>
-    <div class="yb-eylem">
-      <a class="yb-btn birincil" href="${yurtHaritaLinki(id)}" target="_blank" rel="noopener">${YB_IK.harita}Haritada aç</a>
-      ${b.tel ? `<a class="yb-btn" href="tel:${telNo}">${YB_IK.tel}Yurdu ara</a>` : ""}
+  kutu.open = false;
+  kutu.innerHTML = `<summary><span class="yh-hi"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><path d="M12 7a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg></span><span><b>Yurt hakkında</b><small>Adres, ulaşım ve harita</small></span><svg class="yh-i ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="yh-hk">
+      <p class="yh-hm"><span><b>${b.otogar} km</b><small>Otogara</small></span><span><b>${b.havalimani} km</b><small>Havalimanına</small></span></p>
+      <dl><div><dt>Adres</dt><dd>${b.adres}</dd></div>${b.tel ? `<div><dt>Telefon</dt><dd><a href="tel:${telNo}">${b.tel}</a></dd></div>` : ""}</dl>
+      <p>${b.aciklama}</p>
+      <a class="yh-hb" href="${yurtHaritaLinki(id)}" target="_blank" rel="noopener">Haritada aç</a>
     </div>`;
   kutu.hidden = false;
 }
