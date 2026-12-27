@@ -12,7 +12,7 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [ ] 2. Tasarım sistemi (renk, yazı, boşluk, köşe, gölge, ikon, hareket; açık ve koyu mod)
 - [~] 3. Ana sayfa ve alt bilgi; YBS'yi varsayılan gösteren yerlerin genelleştirilmesi (dal `yenileme/4-ana-sayfa`, 4. bölümün dalı üstüne kurulu; site sahibinin bakması ve testler bekleniyor. "Not gönder" 5. bölüm bitene kadar hazır e-posta açar)
 - [~] 4. Yedi yurt sayfası tek ortak yapıda (adresler aynı) (dal `yenileme/3-yurt-sayfasi`; PR açılmadı, GitHub testleri çalışmadı. Eksik: sevilen yemek bildirimi, internetsiz son menü ve hız ölçümü)
-- [ ] 5. Notlar ve Not gönder
+- [~] 5. Notlar ve Not gönder (dal `yenileme/5-notlar`, 3. bölümün dalı üstüne kurulu; PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi. Not gönder sunucusu yazıldı ama kurulmadı: site sahibi `workers/kc-not/KURULUM.md` adımlarını yapacak, sonra `not-gonder.js` içindeki adres yazılacak ve gerçek Google girişiyle denenecek)
 - [ ] 6. Araçlar
 - [ ] 7. Takım temaları ve özel günler
 - [ ] 8a. Oyunlar vitrini, ortak kabuk, karşılıklı oyun altyapısı
