@@ -9,7 +9,7 @@
   var HERKESE_ACIK = true;
 
   var kok = document.documentElement;
-  var saat = new Date().getHours(); if (saat >= 7 && saat < 17) kok.setAttribute("data-gunduz", "");   // ana sayfadaki kampüs: gündüz mü gece mi (arayuz.css)
+  var saat = new Date().getHours(); if (saat >= 6 && saat < 18) kok.setAttribute("data-gunduz", "");   // ana sayfadaki kampüs: "Günaydın" ve "İyi günler" yazarken gündüz, "İyi akşamlar" ve "İyi geceler" yazarken gece; saatler ana.js'deki selamla aynı kalmalı (arayuz.css)
   function oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function yaz(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function stil(css) { var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }
