@@ -2327,6 +2327,10 @@ Puanların yalnızca bu cihazda saklanır.|Your scores are kept only on this dev
 Duraklatıldı|Paused|Hat rawestandin|متوقف مؤقتًا
 Çıkmak istiyor musun?|Do you want to quit?|Tu dixwazî derkevî?|هل تريد الخروج؟
 Oyundan çık|Quit game|Ji lîstikê derkeve|الخروج من اللعبة
+Müzik açık|Music on|Muzîk vekirî|الموسيقى مفعّلة
+Müzik kapalı|Music off|Muzîk girtî|الموسيقى مغلقة
+Efekt açık|Effects on|Efekt vekirî|المؤثرات مفعّلة
+Efekt kapalı|Effects off|Efekt girtî|المؤثرات مغلقة
 Ses açık|Sound on|Deng vekirî|الصوت مفعّل
 Ses kapalı|Sound off|Deng girtî|الصوت مغلق
 Kaldığın yerden sürdür|Resume your game|Ji cihê ku te hiştî bidomîne|تابع لعبتك

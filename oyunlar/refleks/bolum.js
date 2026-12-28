@@ -19,7 +19,7 @@ window.KC_REFLEKS_BOLUM = function (oyun) {
   function basla(n) { sil(); L = B.refleks(n); i = 0; puan = []; giris(); }
   /* her aşama, oyuncu hazır olunca başlar; duraklatılan aşama da buradan yeniden başlar */
   function giris() {
-    sil(); isle = null; var a = L[i], r = oyun.rnd, d = a.t === "renk" || a.t === "yazi" ? B.refleksDizi(a, r) : null; a.d = d; cubuk(a.t === "sira" ? "Kutu" : a.t === "sayi" ? "Sayı" : a.t === "renk" || a.t === "yazi" ? "Hata hakkı" : "Tur", a.t === "sira" ? a.uz : a.t === "sayi" ? a.say : a.t === "renk" || a.t === "yazi" ? a.hak : a.tur); oyun.alt.innerHTML = "";
+    sil(); isle = null; if (window.KC_MUZIK) KC_MUZIK.sus(L[i].t === "ses"); var a = L[i], r = oyun.rnd, d = a.t === "renk" || a.t === "yazi" ? B.refleksDizi(a, r) : null; a.d = d; cubuk(a.t === "sira" ? "Kutu" : a.t === "sayi" ? "Sayı" : a.t === "renk" || a.t === "yazi" ? "Hata hakkı" : "Tur", a.t === "sira" ? a.uz : a.t === "sayi" ? a.say : a.t === "renk" || a.t === "yazi" ? a.hak : a.tur); oyun.alt.innerHTML = "";
     var e = kur((a.t === "renk" ? sekil(d.hedef) : "") + "<h2></h2><small>Hazırsan dokun</small>", "hazir"); e.querySelector("h2").textContent = a.t === "renk" ? HEDEF[d.hedef] : a.t === "yazi" ? "Yazı ile rengi aynıysa dokun" : a.t === "yesil" ? "Yeşil yanınca dokun" : a.t === "ses" ? "Tiz sesi duyunca dokun" : a.t === "sira" ? (a.ters ? "Kutuları izle, tersten bas" : "Kutuları izle, aynı sırayla bas") : "Sayılara sırayla dokun";
     if (a.t === "ses") e.querySelector("small").textContent = KC_SES.acik() ? "Telefonunun sesi açık olsun. Hazırsan dokun" : "Sesin kapalı: ekranda “Tiz” yazınca dokun. Hazırsan başla";
     dokun = function () { dokun = null; K.ses("tik"); isle = { yesil: tepki, ses: tepki, renk: dizi, yazi: dizi, sira: siraOyna, sayi: sayi }[a.t]; isle(a); };
@@ -41,7 +41,7 @@ window.KC_REFLEKS_BOLUM = function (oyun) {
     }
     function son(t) { ac = false; dokun = null; sil(); koy("sonuc", Math.round(t) + " ms", ""); if (l.length < a.tur) return sonra(700, tur); var o = Math.round(l.reduce(function (x, y) { return x + y; }, 0) / l.length); gecti.s = [["Ortalama", o + " ms"], ["Sınır", a.ms + " ms"]]; sonra(500, function () { if (o <= a.ms) gecti(Math.min(1, (a.ms - o) / (a.ms * 0.3))); else kaldi("Biraz yavaş kaldın", gecti.s); }); }
     function bas_(e) {
-      if (!ac) { sil(); dokun = null; erken++; K.ses("hata"); K.titret(40); koy("erken", "Erken bastın", ""); return sonra(800, function () { if (erken > 2) kaldi("Üç kez erken bastın", [["Tur", l.length + "/" + a.tur]]); else tur(); }); }
+      if (!ac) { sil(); dokun = null; erken++; K.ses("hata", "erken"); K.titret(40); koy("erken", "Erken bastın", ""); return sonra(800, function () { if (erken > 2) kaldi("Üç kez erken bastın", [["Tur", l.length + "/" + a.tur]]); else tur(); }); }
       var t = Math.max(1, an(e) - bas); l.push(t); K.titret(8); son(t);
     }
     tur();
@@ -49,11 +49,11 @@ window.KC_REFLEKS_BOLUM = function (oyun) {
   /* şekil ve yazı: sıradakiler art arda gelir, yalnızca doğru olana dokunulur */
   function dizi(a) {
     var n = -1, hata = 0, bak = 0, p = kur('<div class="rb-o"></div>'), o = p.firstChild; alt(a.t === "renk" ? HEDEF[a.d.hedef] : "Yazı ile rengi aynıysa dokun");
-    function yanlis(m) { hata++; cubuk("Hata hakkı", Math.max(0, a.hak - hata)); K.ses("hata"); K.titret(40); p.classList.remove("yan"); void p.offsetWidth; p.classList.add("yan"); if (hata > a.hak) { gecti.s = [["Geçen", n + 1 + "/" + a.say], ["Hata", hata]]; sil(); dokun = null; sonra(350, function () { kaldi(m, gecti.s); }); return true; } }
+    function yanlis(m) { hata++; cubuk("Hata hakkı", Math.max(0, a.hak - hata)); K.ses("hata", "erken"); K.titret(40); p.classList.remove("yan"); void p.offsetWidth; p.classList.add("yan"); if (hata > a.hak) { gecti.s = [["Geçen", n + 1 + "/" + a.say], ["Hata", hata]]; sil(); dokun = null; sonra(350, function () { kaldi(m, gecti.s); }); return true; } }
     function ileri() {
       n++; if (n >= a.say) { gecti.s = [["Geçen", a.say], ["Hata", hata]]; return gecti(hata ? (a.hak > 1 && hata === 1 ? 0.6 : 0.3) : 1); }
       var x = a.d.l[n], bitti = false; p.classList.remove("yan", "ok"); if (a.t === "renk") o.innerHTML = sekil(x.x); else { o.innerHTML = '<b class="rb-y"></b>'; o.firstChild.textContent = YAZI[x.x[0]]; o.firstChild.style.color = RENK[x.x[1]]; }
-      dokun = function () { if (bitti) return; bitti = true; if (x.hedef) { K.ses("sekme"); K.titret(8); p.classList.add("ok"); } else yanlis("Yanlışa dokundun"); };
+      dokun = function () { if (bitti) return; bitti = true; if (x.hedef) { K.ses("sekme", "isabet"); K.titret(8); p.classList.add("ok"); } else yanlis("Yanlışa dokundun"); };
       sonra(a.ms, function () { dokun = null; o.innerHTML = ""; if (x.hedef && !bitti && yanlis("Birini kaçırdın")) return; sonra(230, ileri); });
     }
     sonra(500, ileri);
@@ -64,8 +64,8 @@ window.KC_REFLEKS_BOLUM = function (oyun) {
     function yak(x, ms, c) { k[x].classList.add(c || "yan"); setTimeout(function () { k[x].classList.remove(c || "yan"); }, ms); }
     function goster() { n = 0; dokun = null; alt("İzle"); cubuk("Kutu", "0/" + a.uz); l.forEach(function (x, j) { sonra(600 + j * (a.ms + 160), function () { yak(x, a.ms); K.ses("tik"); }); }); sonra(600 + l.length * (a.ms + 160), function () { alt(a.ters ? "Şimdi tersten bas" : "Şimdi sen bas"); dokun = bas; }); }
     function bas(e) {
-      var b = e.target.closest && e.target.closest("[data-k]"); if (!b) return; var x = +b.dataset.k; if (x === istenen[n]) { n++; yak(x, 180); K.ses("sekme"); K.titret(6); cubuk("Kutu", n + "/" + a.uz); if (n === a.uz) { dokun = null; gecti.s = [["Kutu", a.uz], ["Hata", 2 - hak]]; sonra(400, function () { gecti(hak === 2 ? 1 : 0.4); }); } return; }
-      hak--; dokun = null; yak(x, 500, "hatali"); yak(istenen[n], 700); K.ses("hata"); K.titret(40); if (hak) { alt("Olmadı, bir kez daha izle"); sonra(1100, goster); } else sonra(900, function () { kaldi("Sıra karıştı", [["Doğru", n + "/" + a.uz]]); });
+      var b = e.target.closest && e.target.closest("[data-k]"); if (!b) return; var x = +b.dataset.k; if (x === istenen[n]) { n++; yak(x, 180); K.ses("sekme", "isabet"); K.titret(6); cubuk("Kutu", n + "/" + a.uz); if (n === a.uz) { dokun = null; gecti.s = [["Kutu", a.uz], ["Hata", 2 - hak]]; sonra(400, function () { gecti(hak === 2 ? 1 : 0.4); }); } return; }
+      hak--; dokun = null; yak(x, 500, "hatali"); yak(istenen[n], 700); K.ses("hata", "erken"); K.titret(40); if (hak) { alt("Olmadı, bir kez daha izle"); sonra(1100, goster); } else sonra(900, function () { kaldi("Sıra karıştı", [["Doğru", n + "/" + a.uz]]); });
     }
     goster();
   }
@@ -77,8 +77,8 @@ window.KC_REFLEKS_BOLUM = function (oyun) {
     function gecen() { return (performance.now() - bas) / 1000 + ceza; }
     (function say() { var t = a.sn - gecen(); oyun.cubuk((L.length > 1 ? [["Aşama", (i + 1) + "/" + L.length]] : []).concat([["Sıradaki", hedef], ["Süre", Math.max(0, t).toFixed(1)]])); if (t <= 0) return kaldi("Süre doldu", [["Bulunan", (hedef - 1) + "/" + a.say]]); sonra(100, say); })();
     dokun = function (e) {
-      var b = e.target.closest && e.target.closest("[data-v]"), v = b && +b.dataset.v; if (!v) return; if (v !== hedef) { ceza++; K.ses("hata"); K.titret(30); b.classList.remove("hatali"); void b.offsetWidth; b.classList.add("hatali"); return; }
-      d[d.indexOf(v)] = 0; hedef++; K.ses("sekme"); K.titret(5); if (hedef > a.say) { var t = gecen(); ciz(); gecti.s = [["Süre", t.toFixed(1) + " sn"], ["Sınır", a.sn + " sn"]]; return gecti(Math.min(1, (a.sn - t) / (a.sn * 0.35))); }
+      var b = e.target.closest && e.target.closest("[data-v]"), v = b && +b.dataset.v; if (!v) return; if (v !== hedef) { ceza++; K.ses("hata", "erken"); K.titret(30); b.classList.remove("hatali"); void b.offsetWidth; b.classList.add("hatali"); return; }
+      d[d.indexOf(v)] = 0; hedef++; K.ses("sekme", "isabet"); K.titret(5); if (hedef > a.say) { var t = gecen(); ciz(); gecti.s = [["Süre", t.toFixed(1) + " sn"], ["Sınır", a.sn + " sn"]]; return gecti(Math.min(1, (a.sn - t) / (a.sn * 0.35))); }
       if (a.karis && v % 5 === 0) d = KC_KURAL.karistir(d, oyun.rnd); ciz();
     };
   }

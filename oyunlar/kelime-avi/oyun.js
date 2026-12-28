@@ -26,7 +26,7 @@
   function karsi(m) {
     B = null; T = { N: m.s.N, g: m.s.g, konu: m.s.konu, hedef: m.s.w.map(function (w) { return { w: w }; }) }; N = T.N; g = T.g; hedef = T.hedef; konu = T.konu; bulunan = 0; bas = simdi = bekleyen = null; surukle = false; clearInterval(tik); tahtaCiz(); document.getElementById("ka-ip").remove();
     var bul = function (e) { var ben = e.kim === m.ben, r = ben ? "#12a37a" : "#d2502f", li = oyun.alt.querySelector('[data-w="' + e.w + '"]'); cizgi({ r: e.y[0], c: e.y[1] }, { r: e.y[2], c: e.y[3] }, r, "bul"); li.classList.add("tamam"); li.style.setProperty("--c", r); hedef.forEach(function (h) { if (h.w === e.w) h.b = true; }); }; m.s.bul.forEach(bul);
-    return function (e) { if (e.t !== "bul") return; bul(e); K.ses(e.kim === m.ben ? "sekme" : "tik"); if (e.kim === m.ben) K.titret(14); };
+    return function (e) { if (e.t !== "bul") return; bul(e); K.ses(e.kim === m.ben ? "sekme" : "tik", e.kim === m.ben ? "bul" : ""); if (e.kim === m.ben) K.titret(14); };
   }
   function kurTahta() {
     B = null; haric = konuSon; T = R.kur(oyun.rnd, kume, sevi, haric); konuSon = T.konu; tahtaBasla();
@@ -52,11 +52,11 @@
   function dene(a, b) {
     var yer = [a.r, a.c, b.r, b.c]; if (oyun.mac) { if ((a.r !== b.r || a.c !== b.c) && R.bul(T, yer)) oyun.mac.yolla({ t: "b", y: yer }); else K.titret(4); return false; }
     var x = R.bul(T, yer); if (!x) { if (a.r !== b.r || a.c !== b.c) K.titret(4); return false; }
-    x.b = true; kayit.push(yer); cizgi(a, b, RENK[bulunan % RENK.length], "bul"); bulunan++; var li = oyun.alt.querySelector('[data-w="' + x.w + '"]'); li.textContent = x.w; li.classList.add("tamam"); li.style.setProperty("--c", RENK[(bulunan - 1) % RENK.length]); K.ses("sekme"); K.titret(14); yaz();
+    x.b = true; kayit.push(yer); cizgi(a, b, RENK[bulunan % RENK.length], "bul"); bulunan++; var li = oyun.alt.querySelector('[data-w="' + x.w + '"]'); li.textContent = x.w; li.classList.add("tamam"); li.style.setProperty("--c", RENK[(bulunan - 1) % RENK.length]); K.ses("sekme", "bul"); K.titret(14); yaz();
     if (bulunan === hedef.length) { saat.dur(); clearInterval(tik); var sn = Math.round(saat.sn()); if (oyun.bolum != null) { oyun.bolumBitir({ gecti: true, yildiz: KC_BOLUM.kelime.yildiz(B, 3 - ipucu, sn), satirlar: [["Süre", K.sure(sn)], ["İpucu", 3 - ipucu]], bekle: 900 }); return true; } var p = R.puan(T, sevi, 3 - ipucu, sn), ek = p - R.puan(T, sevi, 3 - ipucu); oyun.bitir({ puan: p, kayit: { haric: haric, b: kayit, ip: 3 - ipucu, sn: sn }, baslik: "Bütün kelimeleri buldun", satirlar: [["Süre", K.sure(sn)], ["Süre puanı", "+" + ek]], bekle: 900 }); }
     return true;
   }
-  function ipucuVer() { if (!ipucu || !oyun.oynuyor()) return; var x = hedef.filter(function (h) { return !h.b; })[0]; if (!x) return; ipucu--; document.querySelector("#ka-ip b").textContent = ipucu; document.getElementById("ka-ip").disabled = !ipucu; var e = oyun.alan.querySelectorAll(".ka-t i")[x.r * N + x.c]; e.classList.remove("ip"); void e.offsetWidth; e.classList.add("ip"); var li = oyun.alt.querySelector('[data-w="' + x.w + '"]'); li.classList.add("ip"); setTimeout(function () { li.classList.remove("ip"); }, 2400); K.ses("bilgi"); yaz(); }
+  function ipucuVer() { if (!ipucu || !oyun.oynuyor()) return; var x = hedef.filter(function (h) { return !h.b; })[0]; if (!x) return; ipucu--; document.querySelector("#ka-ip b").textContent = ipucu; document.getElementById("ka-ip").disabled = !ipucu; var e = oyun.alan.querySelectorAll(".ka-t i")[x.r * N + x.c]; e.classList.remove("ip"); void e.offsetWidth; e.classList.add("ip"); var li = oyun.alt.querySelector('[data-w="' + x.w + '"]'); li.classList.add("ip"); setTimeout(function () { li.classList.remove("ip"); }, 2400); K.ses("bilgi", "ipucu"); yaz(); }
   var surukle = false, bekleyen = null;
   oyun.alan.addEventListener("pointerdown", function (e) {
     if (!oyun.oynuyor() || !svg) return; var h = hucre(e); if (!h || !h.ic) return; e.preventDefault(); try { oyun.alan.setPointerCapture(e.pointerId); } catch (x) {}

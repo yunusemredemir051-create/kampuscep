@@ -15,8 +15,8 @@
     var a = "", c, koy = function (cls, b, s) { p.className = "rf " + cls; p.querySelector("b").textContent = b; p.querySelector("small").textContent = s; }; clearTimeout(zaman);
     oyun.alan.innerHTML = '<button type="button" class="rf"><span class="rf-h"></span><b></b><small></small></button>'; oyun.alt.innerHTML = '<p class="kr-n">Üç turu alan kazanır</p>'; p = oyun.alan.firstChild; koy("bekle", "Bekle", "Yeşil olunca dokun"); a = m.s.tur ? "ara" : "";
     p.addEventListener("pointerdown", dokun); m.dokun = function (e) {
-      if (a === "bekle") { a = "ara"; m.yolla({ t: "erken" }); K.ses("hata"); K.titret(40); koy("erken", "Erken bastın", "Bu tur rakibinin"); }
-      else if (a === "yan") { a = "ara"; c = Math.round(Math.max(1, (e.timeStamp > 0 ? e.timeStamp : performance.now()) - bas)); m.yolla({ t: "bas", ms: c }); K.ses("sekme"); K.titret(8); koy("sonuc", c + " ms", "Rakibin bekleniyor"); }
+      if (a === "bekle") { a = "ara"; m.yolla({ t: "erken" }); K.ses("hata", "erken"); K.titret(40); koy("erken", "Erken bastın", "Bu tur rakibinin"); }
+      else if (a === "yan") { a = "ara"; c = Math.round(Math.max(1, (e.timeStamp > 0 ? e.timeStamp : performance.now()) - bas)); m.yolla({ t: "bas", ms: c }); K.ses("sekme", "isabet"); K.titret(8); koy("sonuc", c + " ms", "Rakibin bekleniyor"); }
     };
     return function (e) {
       if (e.t === "tur") { a = "bekle"; koy("bekle", "Bekle", "Yeşil olunca dokun"); }
@@ -33,9 +33,9 @@
   function bekle() { clearTimeout(zaman); yaz("bekle", "Bekle", "Yeşil olunca dokun"); zaman = setTimeout(function () { yaz("simdi", "Dokun!", ""); K.titret(0); requestAnimationFrame(function (z) { bas = z; }); bas = performance.now(); }, KC_KURAL.refleks.bekle(oyun.rnd)); }
   function dokun(e) {
     e.preventDefault(); if (!oyun.oynuyor()) return; if (oyun.mac) return oyun.mac.dokun(e);
-    if (asama === "bekle") { clearTimeout(zaman); yanlis++; K.ses("hata"); K.titret(40); yaz("erken", "Erken bastın", "Yeniden denemek için dokun"); return; }
+    if (asama === "bekle") { clearTimeout(zaman); yanlis++; K.ses("hata", "erken"); K.titret(40); yaz("erken", "Erken bastın", "Yeniden denemek için dokun"); return; }
     if (asama === "simdi") {
-      var t = Math.max(1, (e.timeStamp > 0 ? e.timeStamp : performance.now()) - bas); sureler.push(t); K.ses("sekme"); K.titret(8);
+      var t = Math.max(1, (e.timeStamp > 0 ? e.timeStamp : performance.now()) - bas); sureler.push(t); K.ses("sekme", "isabet"); K.titret(8);
       var li = oyun.alt.querySelectorAll("li"), en = Math.min.apply(null, sureler); sureler.forEach(function (x, i) { li[i].textContent = Math.round(x); li[i].className = x === en ? "en" : "ok"; });
       if (sureler.length === TUR) { yaz("sonuc", Math.round(t) + " ms", ""); var o = sureler.reduce(function (a, b) { return a + b; }, 0) / TUR; oyun.bitir({ puan: Math.round(o), kayit: { s: sureler }, baslik: o < 230 ? "Şimşek gibisin" : o < 300 ? "Hızlısın" : o < 400 ? "Fena değil" : "Biraz uykulusun", satirlar: [["En hızlı", Math.round(en) + " ms"], ["Erken basış", yanlis]], bekle: 700 }); }
       else yaz("sonuc", Math.round(t) + " ms", "Sıradaki tur için dokun"); return;

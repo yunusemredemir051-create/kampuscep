@@ -24,7 +24,7 @@
     tahta.querySelectorAll(".gider").forEach(function (e) { e.remove(); }); var b = L.b, s = BK.kay(L, [dr, dc]), yerde = {}, bir = {}; if (!s) return; tas.forEach(function (t) { yerde[t.r * b.c + t.c] = t; });
     s.yol.forEach(function (y) { var t = yerde[y[0]]; t.r = Math.floor(y[1] / b.c); t.c = y[1] % b.c; yer(t); (bir[y[1]] = bir[y[1]] || []).push(t); });
     s.bir.forEach(function (i) { var g = bir[i]; tas = tas.filter(function (t) { return g.indexOf(t) < 0; }); g.forEach(function (t) { t.el.classList.add("gider"); setTimeout(function () { t.el.remove(); }, 130); }); koy(L.k[i], Math.floor(i / b.c), i % b.c, "birlesti"); });
-    s.kir.forEach(function (i) { oyun.alan.querySelectorAll(".t48 > i")[i].className = "kirik"; }); K.ses(s.kir.length ? "bilgi" : s.bir.length ? "sekme" : "tik"); K.titret(s.kir.length ? 18 : s.bir.length ? 7 : 4);
+    s.kir.forEach(function (i) { oyun.alan.querySelectorAll(".t48 > i")[i].className = "kirik"; }); K.ses(s.kir.length ? "bilgi" : s.bir.length ? "sekme" : "tik", s.kir.length || !s.bir.length ? "" : "birles"); K.titret(s.kir.length ? 18 : s.bir.length ? 7 : 4);
     var son = function (g, m) { bitti = true; bolumYaz(); oyun.bolumBitir({ gecti: g, yildiz: g ? BK.yildiz(b, L.hamle) : 0, baslik: m, satirlar: [["Hamle", L.hamle + "/" + b.hamle], ["En büyük taş", Math.max.apply(null, L.k)]], bekle: 750 }); };
     if (BK.tamam(L)) return son(true); var i = BK.ekle(L); if (i >= 0) koy(L.k[i], Math.floor(i / b.c), i % b.c, "yeni"); bolumYaz(); if (L.hamle >= b.hamle) return son(false, "Hamlen bitti"); if (BK.tikali(L)) son(false, "Tahta doldu");
   }
@@ -82,7 +82,7 @@
       tas = tas.filter(function (t) { return t !== b[0] && t !== b[1]; }); b[0].el.classList.add("gider"); b[1].el.classList.add("gider");
       koy(b[0].v * 2, b[1].r, b[1].c, "birlesti"); var e1 = b[0].el, e2 = b[1].el; setTimeout(function () { e1.remove(); e2.remove(); }, 130);
     });
-    if (kazanc) { K.ses(buyuk >= 256 ? "basari" : "sekme"); K.titret(buyuk >= 128 ? 18 : 7); } else K.ses("tik");
+    if (kazanc) { K.ses(buyuk >= 256 ? "basari" : "sekme", buyuk >= 256 ? "buyuk" : "birles", buyuk >= 256 ? 1 : .88 + Math.log(buyuk) * .05); K.titret(buyuk >= 128 ? 18 : 7); } else K.ses("tik");
     ekle(); yaz(); if (oyun.mac) { oyun.mac.yolla({ t: "h", h: kayit.slice(-1) }); if (!oynanir()) bitti = true; return; }
     if (!kazandi && buyuk >= 2048) { kazandi = true; kcBildirim("2048 yaptın! Devam edebilirsin.", "ok"); }
     if (!oynanir()) { bitti = true; sakla(); K.titret(40); oyun.bitir({ puan: skor, kayit: { h: kayit }, baslik: "Hamle kalmadı", satirlar: [["En büyük taş", Math.max.apply(null, tas.map(function (t) { return t.v; }))]], bekle: 900 }); } else sakla();

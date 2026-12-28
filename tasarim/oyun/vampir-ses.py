@@ -31,15 +31,15 @@ def lufs(x):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128=framelog=quiet", "-f", "null", "-"], input=x.astype("<f4").tobytes(), capture_output=True).stderr.decode("utf8", "replace")
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
 
-dongu = {}
-for ad, (hedef, bit, bas, son, a, b, F, *olcu) in SES.items():
-    if len(sys.argv) > 1 and ad not in sys.argv[1:]: continue
-    x = oku(K + ad + ".mp3"); x = x[int(bas * SR):int(son * SR) if son else None].copy()
+def hazirla(K, C, ad, hedef, bit, bas, son, a, b, F, *olcu, x=None):
+    """Bir sesi işler, C klasörüne .ses olarak yazar; döngüsü varsa [başı, sonu] döner."""
+    dongu = None
+    x = oku(K + ad + ".mp3") if x is None else x; x = x[int(bas * SR):int(son * SR) if son else None].copy()
     if a:
         s, e, puan, orta = esle(x, a, b, *olcu); p, f = int(PAY * SR), int(F * SR); s0, e0 = s - p - f, e - p - f
         t = np.linspace(0, 1, f)[:, None]; u, v = x[e0:e0 + f], x[s0:s0 + f]; r = max(0, float((u * v).sum() / np.sqrt((u ** 2).sum() * (v ** 2).sum() + 1e-12)))
         g, h = np.cos(t * np.pi / 2), np.sin(t * np.pi / 2); nm = np.sqrt(g * g + h * h + 2 * r * g * h)     # benzer sesler toplanınca yükselmesin
-        x = np.vstack([x[:e0], (u * g + v * h) / nm, x[s - p:s + p]]); dongu[ad] = [round(s / SR, 5), round(e / SR, 5)]
+        x = np.vstack([x[:e0], (u * g + v * h) / nm, x[s - p:s + p]]); dongu = [round(s / SR, 5), round(e / SR, 5)]
         print(f"{ad}: döngü {s/SR:.2f}–{e/SR:.2f} sn, benzerlik {puan:.2f} (ortalama {orta:.2f}), dalga uyumu {r:.2f}")
     else: n = int(.35 * SR); x[-n:] *= np.linspace(1, 0, n)[:, None]; x[:400] *= np.linspace(0, 1, 400)[:, None]
     x *= 10 ** ((hedef - lufs(x)) / 20); tp = abs(x).max(); T = .8
@@ -47,8 +47,20 @@ for ad, (hedef, bit, bas, son, a, b, F, *olcu) in SES.items():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-map_metadata", "-1", "-b:a", f"{bit}k", "-f", "mp3", C + ad + ".ses"], input=x.astype("<f4").tobytes(), check=True)
     b = open(C + ad + ".ses", "rb").read(); open(C + ad + ".ses", "wb").write(b"KCSES1\0\0" + b)     # indirme yöneticileri mp3 sanıp yakalamasın; ses.js bu 8 baytı atlar
     print(f"  {ad}: {len(x)/SR:.1f} sn, {os.path.getsize(C+ad+'.ses')//1024} KB, tepe {tp:.2f}, yumuşatılan {100*np.mean(abs(x)>.6):.2f}%")
-if len(sys.argv) > 1: print(dongu); sys.exit()      # tek dosya denemesi: ses.js elle yazılır
-satir = "  var DONGU = {" + ", ".join(f"{k}: [{v[0]}, {v[1]}]" for k, v in dongu.items()) + "};"
-y = open("oyunlar/vampir-koylu/ses.js", encoding="utf8", newline="").read(); y2, n = re.subn(r"  var DONGU = \{.*?\};", satir, y)
-if n: open("oyunlar/vampir-koylu/ses.js", "w", encoding="utf8", newline="").write(y2)
-print(satir, "(ses.js'ye yazıldı)" if n else "(ses.js'de DONGU satırı yok!)")
+    return dongu
+
+def satir(js, ad, dongu):
+    """Bulunan döngü noktalarını sayfanın kodundaki tek satıra yazar."""
+    s = "  var " + ad + " = {" + ", ".join(f'"{k}": [{v[0]}, {v[1]}]' if not k.isidentifier() or k[0].isdigit() else f"{k}: [{v[0]}, {v[1]}]" for k, v in dongu.items()) + "};"
+    y = open(js, encoding="utf8", newline="").read(); y2, n = re.subn(r"  var " + ad + r" = \{.*?\};", lambda m: s, y)
+    if n: open(js, "w", encoding="utf8", newline="").write(y2)
+    print(s, f"({js} içine yazıldı)" if n else f"({js} içinde {ad} satırı yok!)")
+
+if __name__ == "__main__":
+    dongu = {}
+    for ad, v in SES.items():
+        if len(sys.argv) > 1 and ad not in sys.argv[1:]: continue
+        d = hazirla(K, C, ad, *v)
+        if d: dongu[ad] = d
+    if len(sys.argv) > 1: print(dongu)      # tek dosya denemesi: ses.js elle yazılır
+    else: satir("oyunlar/vampir-koylu/ses.js", "DONGU", dongu)

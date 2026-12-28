@@ -53,17 +53,17 @@
     if (notMu) { if (g[sec]) return; iz(sec); not[sec] ^= 1 << n; K.ses("tik"); ciz(); sakla(); return; }
     if (oyun.mac) {
       if (g[sec] || performance.now() < kilit) { K.titret(8); return; } var c = sec; g[c] = n; oyun.mac.yolla({ t: "h", c: c, v: n });
-      if (n === D.cozum[c]) { not[c] = 0; temizle(c, n); K.ses("sekme"); K.titret(8); parla(c); ciz(); } else { ciz(); K.ses("hata"); K.titret(40); h[c].classList.add("salla"); kilitle(5000); kcBildirim("Yanlış. 5 saniye bekle.", "uyari"); setTimeout(function () { h[c].classList.remove("salla"); if (g[c] === n) { g[c] = 0; ciz(); } }, 900); }
+      if (n === D.cozum[c]) { not[c] = 0; temizle(c, n); K.ses("sekme", "yaz"); K.titret(8); parla(c); ciz(); } else { ciz(); K.ses("hata"); K.titret(40); h[c].classList.add("salla"); kilitle(5000); kcBildirim("Yanlış. 5 saniye bekle.", "uyari"); setTimeout(function () { h[c].classList.remove("salla"); if (g[c] === n) { g[c] = 0; ciz(); } }, 900); }
       return;
     }
     if (g[sec] === n) return; iz(sec); g[sec] = n; not[sec] = 0; kayit.push(sec, n);
     if (n !== D.cozum[sec]) { hata++; if (goster) { K.ses("hata"); K.titret(40); var e = h[sec]; e.classList.remove("salla"); void e.offsetWidth; e.classList.add("salla"); } else K.ses("tik"); }
-    else { temizle(sec, n); K.ses("sekme"); K.titret(8); parla(sec); } sonra();
+    else { temizle(sec, n); K.ses("sekme", "yaz"); K.titret(8); parla(sec); } sonra();
   }
   function temizle(i, n) { for (var k = 0; k < 81; k++) if (k !== i && komsu(k, i)) not[k] &= ~(1 << n); }
   function parla(i) {                                          // satır, sütun ya da kutu tamamlanınca kısa bir dalga
     var u = [[], [], []]; for (var k = 0; k < 81; k++) { if (Math.floor(k / 9) === Math.floor(i / 9)) u[0].push(k); if (k % 9 === i % 9) u[1].push(k); if (Math.floor(k / 27) === Math.floor(i / 27) && Math.floor(k % 9 / 3) === Math.floor(i % 9 / 3)) u[2].push(k); }
-    u.forEach(function (l) { if (l.every(function (k) { return g[k] === D.cozum[k]; })) { l.forEach(function (k) { var e = h[k], u = Math.abs(k % 9 - i % 9) + Math.abs(Math.floor(k / 9) - Math.floor(i / 9)); e.style.setProperty("--g", u * 32 + "ms"); e.classList.remove("parla"); void e.offsetWidth; e.classList.add("parla"); }); K.ses("basari"); } });
+    u.forEach(function (l) { if (l.every(function (k) { return g[k] === D.cozum[k]; })) { l.forEach(function (k) { var e = h[k], u = Math.abs(k % 9 - i % 9) + Math.abs(Math.floor(k / 9) - Math.floor(i / 9)); e.style.setProperty("--g", u * 32 + "ms"); e.classList.remove("parla"); void e.offsetWidth; e.classList.add("parla"); }); K.ses("basari", "tamam"); } });
   }
   function sonra() {
     ciz(); sakla(); if (g.indexOf(0) >= 0) return;

@@ -25,9 +25,9 @@
   }
   function bolumSon(g, m) { bolumYaz.son = true; saat.dur(); clearInterval(tik); kilit = true; var sn = saat.sn(); oyun.bolumBitir({ gecti: g, yildiz: g ? KC_BOLUM.hafizaYildiz(B, acis, sn) : 0, baslik: m, satirlar: [["Süre", K.sure(sn)], ["Açış", acis]], bekle: g ? 900 : 700 }); }
   function bolumTik(b) {
-    var W = oyun.alan.querySelectorAll("[data-i]"), i = +b.dataset.i; b.classList.add("acik"); b.setAttribute("aria-label", kart[i][1]); acik.push(b); K.ses("tik"); K.titret(5); if (acik.length < B.grup) return;
+    var W = oyun.alan.querySelectorAll("[data-i]"), i = +b.dataset.i; b.classList.add("acik"); b.setAttribute("aria-label", kart[i][1]); acik.push(b); K.ses("tik", "cevir"); K.titret(5); if (acik.length < B.grup) return;
     var l = acik, ad = kart[l[0].dataset.i]; acik = []; acis++;
-    if (l.every(function (x) { return kart[x.dataset.i] === ad; })) { l.forEach(function (x) { bul[x.dataset.i] = 1; }); setTimeout(function () { l.forEach(function (x) { x.classList.add("es"); }); K.ses("sekme"); K.titret(14); var p = oyun.alt.querySelector(".hf-ad"); if (p) p.textContent = ad[1]; }, 260); bolumYaz(); if (Object.keys(bul).length === kart.length) return bolumSon(true); if (B.hak && acis >= B.hak) bolumSon(false, "Hakkın bitti"); return; }
+    if (l.every(function (x) { return kart[x.dataset.i] === ad; })) { l.forEach(function (x) { bul[x.dataset.i] = 1; }); setTimeout(function () { l.forEach(function (x) { x.classList.add("es"); }); K.ses("sekme", "es"); K.titret(14); var p = oyun.alt.querySelector(".hf-ad"); if (p) p.textContent = ad[1]; }, 260); bolumYaz(); if (Object.keys(bul).length === kart.length) return bolumSon(true); if (B.hak && acis >= B.hak) bolumSon(false, "Hakkın bitti"); return; }
     kilit = true; yan++; bolumYaz(); setTimeout(function () { l.forEach(function (x) { x.classList.add("yok"); }); }, 330); if (B.hak && acis >= B.hak) return bolumSon(false, "Hakkın bitti");
     setTimeout(function () { l.forEach(function (x) { x.classList.remove("acik", "yok"); x.setAttribute("aria-label", "Kapalı kart " + (+x.dataset.i + 1)); }); if (!B.degis || yan % B.degis) { kilit = false; return; } setTimeout(function () { degis(W); }, 380); }, B.grup === 3 ? 1150 : 880);
   }
@@ -47,8 +47,8 @@
     m.s.bul.forEach(function (x) { ac(x[0], x[1]); es(x[0], x[2]); }); m.s.ac.forEach(function (x) { ac(x[0], x[1]); }); siraYaz(m.s.sira, m.s.kal || 12000);
     m.dokun = function (b) { if (sira !== m.ben || bz || b.classList.contains("acik") || b.classList.contains("sor")) return; if (oyun.alan.querySelectorAll(".sor, .acik:not(.es)").length > 1) return; b.classList.add("sor"); m.yolla({ t: "ac", i: +b.dataset.i }); K.titret(5); };
     return function (e) {
-      if (e.t === "ac") { W[e.i].classList.remove("sor"); ac(e.i, e.n); K.ses("tik"); } else if (e.t === "sira") siraYaz(e.kim, e.kal);
-      else if (e.t === "es") { bz = true; e.i.forEach(function (i) { es(i, e.kim); }); K.ses("sekme"); if (e.kim === m.ben) K.titret(14); }
+      if (e.t === "ac") { W[e.i].classList.remove("sor"); ac(e.i, e.n); K.ses("tik", "cevir"); } else if (e.t === "sira") siraYaz(e.kim, e.kal);
+      else if (e.t === "es") { bz = true; e.i.forEach(function (i) { es(i, e.kim); }); K.ses("sekme", "es"); if (e.kim === m.ben) K.titret(14); }
       else if (e.t === "kapa") { oyun.alan.querySelectorAll(".sor").forEach(function (b) { b.classList.remove("sor"); }); e.i.forEach(function (i) { W[i].classList.remove("acik"); W[i].setAttribute("aria-label", "Kapalı kart " + (i + 1)); }); }
     };
   }
@@ -60,10 +60,10 @@
   function yaz() { if (oyun.oynuyor()) oyun.cubuk([["Süre", K.sure(saat.sn())], ["Hamle", hamle], ["Eş", bulunan + "/" + kart.length / 2]]); }
   oyun.alan.addEventListener("click", function (e) {
     var b = e.target.closest("[data-i]"); if (!b || !oyun.oynuyor()) return; if (oyun.mac) return oyun.mac.dokun(b); if (kilit || b.classList.contains("acik")) return; if (oyun.bolum != null) return bolumTik(b);
-    b.classList.add("acik"); b.setAttribute("aria-label", kart[b.dataset.i][1]); acik.push(b); kayit.push(+b.dataset.i); K.ses("tik"); K.titret(5);
+    b.classList.add("acik"); b.setAttribute("aria-label", kart[b.dataset.i][1]); acik.push(b); kayit.push(+b.dataset.i); K.ses("tik", "cevir"); K.titret(5);
     if (acik.length < 2) return; hamle++; var a = acik[0], c = acik[1], ad = kart[a.dataset.i]; acik = [];
     if (ad === kart[c.dataset.i]) {
-      bulunan++; setTimeout(function () { a.classList.add("es"); c.classList.add("es"); K.ses("sekme"); K.titret(14); oyun.alt.querySelector(".hf-ad").textContent = ad[1]; }, 260);
+      bulunan++; setTimeout(function () { a.classList.add("es"); c.classList.add("es"); K.ses("sekme", "es"); K.titret(14); oyun.alt.querySelector(".hf-ad").textContent = ad[1]; }, 260);
       if (bulunan === kart.length / 2) son();
     } else { kilit = true; setTimeout(function () { a.classList.add("yok"); c.classList.add("yok"); }, 330); setTimeout(function () { [a, c].forEach(function (x) { x.classList.remove("acik", "yok"); x.setAttribute("aria-label", "Kapalı kart " + (+x.dataset.i + 1)); }); kilit = false; }, 880); }
     yaz();

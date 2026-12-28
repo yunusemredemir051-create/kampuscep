@@ -33,7 +33,7 @@
     return function (e) {
       if (e.t === "soru") return goster(e, null);
       if (e.t !== "ac" || !Q(e.d)) return; var ok = e.c[m.ben] === e.d; oyun.alan.querySelector(".bl-s i").style.animationPlayState = "paused";
-      oyun.alan.querySelectorAll(".bl-c button").forEach(function (b, x) { b.disabled = true; b.className = x === e.d ? "dogru" : x === e.c[m.ben] ? "yanlis" : "sonuk"; }); if (ok) dogruN++; K.ses(ok ? "basari" : "hata"); K.titret(ok ? 12 : 40);
+      oyun.alan.querySelectorAll(".bl-c button").forEach(function (b, x) { b.disabled = true; b.className = x === e.d ? "dogru" : x === e.c[m.ben] ? "yanlis" : "sonuk"; }); if (ok) dogruN++; K.ses(ok ? "basari" : "hata", ok ? "dogru" : "yanlis"); K.titret(ok ? 12 : 40);
       oyun.alt.innerHTML = '<div class="bl-son ' + (ok ? "ok" : "yok") + '"><b>' + (ok ? "Doğru" : e.c[m.ben] < 0 ? "Süre doldu" : "Yanlış") + "</b>" + (ok ? '<span data-ceviri-yok>+' + (+e.ek[m.ben]) + "</span>" : "") + '</div><p class="kr-n"></p>';
     };
   }
@@ -60,7 +60,7 @@
     if (cevapli || !oyun.oynuyor()) return; cevapli = true; cancelAnimationFrame(id); id = 0; kayit.push([soru[i][0], soru[i][2], b ? +b.dataset.n : -1, Math.round(Math.max(0, kal) * 100) / 100]);
     kal = Math.round(Math.max(0, kal) * 100) / 100;
     var ok = b && b.dataset.d, ek = 0; oyun.alan.querySelectorAll(".bl-c button").forEach(function (x) { x.disabled = true; if (x.dataset.d) x.classList.add("dogru"); else if (x === b) x.classList.add("yanlis"); else x.classList.add("sonuk"); });
-    if (ok) { dogru++; seri++; ek = KC_KURAL.bilgi.puan(kal, seri); puan += ek; K.ses("basari"); K.titret(12); } else { seri = 0; K.ses("hata"); K.titret(40); }
+    if (ok) { dogru++; seri++; ek = KC_KURAL.bilgi.puan(kal, seri); puan += ek; K.ses("basari", "dogru"); K.titret(12); } else { seri = 0; K.ses("hata", "yanlis"); K.titret(40); }
     cubuk();
     oyun.alt.innerHTML = '<div class="bl-son ' + (ok ? "ok" : "yok") + '"><b>' + (ok ? "Doğru" : b ? "Yanlış" : "Süre doldu") + "</b>" + (ok ? '<span data-ceviri-yok>+' + ek + "</span>" : "") + '</div><button type="button" class="kd" id="bl-i"><span>' + (i === soru.length - 1 ? "Sonucu gör" : "Sıradaki soru") + "</span></button>";
     var d = document.getElementById("bl-i"); d.onclick = function () { if (!oyun.oynuyor()) return; if (i === soru.length - 1) bitti(); else { i++; goster(); oyun.alan.scrollTop = 0; } }; d.focus({ preventScroll: true });
