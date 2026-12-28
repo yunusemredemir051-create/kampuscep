@@ -1,0 +1,12 @@
+# Arka masadaki müşteriler ve garson: masa | konuşan: söz | … (HENÜZ SESLENDİRİLMEDİ). Kişiler ses3.js’teki SOHBET listesindekilerdir.
+masat|Hüso: [annoyed] Boş yapma, at zarı!|Mustafa: [indignant] Boş yapan sensin, pulun üç turdur kapıda!|Hüso: [grumbling] Kapıda değil o, misafirlikte.
+masat|Mustafa: [annoyed] Dur bir, telefonum çaldı.|Hüso: [suspicious] Yenilirken hep telefonun çalıyor senin.|Mustafa: [laughs] Hanım hissediyor, ne yapayım.
+masat|Hüso: [proudly] Ben bu oyunu otuz yıldır oynuyorum.|Mustafa: [mocking] Belli. Otuz yıldır aynı hatayı yapıyorsun.
+dantel|Ercan: [excited] Bu sene kesin mezun oluyorum.|Cem: [laughs] Boş yapma, geçen sene de kesindi!|Ercan: [sighs] O prova kesiniydi.
+dantel|Cem: [suspicious] Hesabı kim ödüyor?|Ercan: [innocent] Cüzdanım evde kalmış ya.|Cem: [mocking] Senin cüzdan hiç dışarı çıkmıyor zaten.
+dantel|Ercan: [whispers] Yarınki sınav hangi derstendi?|Cem: [shocked] Yarın değil o, bugündü!
+kirmizi|Bade: [excited] Sadece bir dilim yiyeceğim, sonra diyet.|Ayşe: [teasing] Boş yapma, tabağı bana uzat.|Bade: [indignant] Pazartesi dedim ya, bugün pazar!
+kirmizi|Ayşe: [suspicious] Mesajına kaç saatte cevap yazdı?|Bade: [sighs] Üç gün. Ama çok hızlı yazdı.
+kirmizi|Ayşe: [amused] Bakar mısınız, sütlaç var mı?|Garson: [cheerful] Var abla, iki kaşıkla getireyim mi?|Bade: [indignant] Tek kaşık! Bu sefer paylaşmıyorum!
+masat|Mustafa: [cheerful] Evladım, menemen soğanlı mı?|Garson: [nervous laugh] Abi o konuyu açmayın, geçen masa küstü.|Hüso: [booming] Soğanlı olur! Tartışma bitmiştir!
+dantel|Cem: [innocent] En ucuz ne var?|Garson: [amused] Su var abi. O da bardakla.
