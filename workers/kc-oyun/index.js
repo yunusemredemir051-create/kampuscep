@@ -245,10 +245,12 @@ export class Tablo extends DurableObject {
     const m = this.tek("SELECT * FROM yl WHERE uid=?", mis); if (!m) return; if (!this.tek("SELECT 1 FROM yl WHERE uid=?", uid)) for (const t of ["yl", "ylb", "ylg"]) { this.sql.exec("DELETE FROM " + t + " WHERE uid=?", uid); this.sql.exec("UPDATE " + t + " SET uid=? WHERE uid=?", uid, mis); }
     else { let n = 0; for (const b of this.sql.exec("SELECT b, y, e FROM ylb WHERE uid=?", mis).toArray()) n += this.ylBolum(uid, b.b, b.y, b.e); if (n) this.ylVer(uid, n); for (const t of ["yl", "ylb", "ylg"]) this.sql.exec("DELETE FROM " + t + " WHERE uid=?", mis); }
   }
+  /* Yılan'da her yılanın bir gücü vardır (sıra % 6). Hesapta o gücün yılanı yoksa kayıt kabul edilmez; ilk yılan (güç 0) herkeste vardır */
+  ylGuc(uid, k) { const g = k.g == null ? 0 : k.g; if (!Number.isInteger(g) || g < 0 || g > 5) throw red("gecersiz", 422); if (g && !uid.some(u => u && (this.tek("SELECT acik FROM yl WHERE uid=?", u) || { acik: 1 }).acik & 0b000001000001000001000001 << g)) throw red("gecersiz", 422); }
   yilan(g, kim, mis) {
     if (!kim && !mis) throw red("giris", 401); const uid = kim ? kim.uid : mis, E = YILAN.ELMAS, z = Date.now(); if (kim && mis) this.ylTasi(uid, mis); let kazanc = 0, sinir = false;
     if (g.is === "bolum" || g.is === "sonsuz") {
-      const bol = g.is === "bolum", B = bol && Number.isInteger(g.n) ? yilanBolum[g.n] : null, k = g.kayit && typeof g.kayit === "object" ? g.kayit : {}; if (bol && !B) throw red("gecersiz", 422); const b = this.biletAl(g.bilet, "yilan", "elmas", z); let s;
+      const bol = g.is === "bolum", B = bol && Number.isInteger(g.n) ? yilanBolum[g.n] : null, k = g.kayit && typeof g.kayit === "object" ? g.kayit : {}; if (bol && !B) throw red("gecersiz", 422); this.ylGuc([uid], k); const b = this.biletAl(g.bilet, "yilan", "elmas", z); let s;
       try { s = bol ? YILAN.dogrulaBolum(B, k) : YILAN.dogrula(b.tohum, String(g.sev), k); } catch (e) { throw red("gecersiz", 422); } if (s.enAzMs > z - b.basladi + 2500 || bol && !s.gecti) throw red("gecersiz", 422);
       const y = this.ylGun(uid); y.tabak += s.ye; if (bol) { y.bolum++; kazanc = this.ylBolum(uid, g.n, s.yildiz, s.elmas); } else { y.puan = Math.max(y.puan, s.puan); kazanc = Math.max(0, Math.min(s.elmas, E.gunSonsuz - y.sonsuz)); sinir = s.elmas > kazanc; y.sonsuz += kazanc; } this.ylGunYaz(uid, y); if (kazanc) this.ylVer(uid, kazanc);
     } else if (g.is === "gorev") {
@@ -263,7 +265,7 @@ export class Tablo extends DurableObject {
   bitir({ oyun, sev, bilet, kayit }, kim) {
     if (!kim) throw red("giris", 401); if (this.tek("SELECT 1 FROM yasak WHERE uid=?", kim.uid)) throw red("yasak", 403);
     if (!this.tek("SELECT 1 FROM kisi WHERE uid=?", kim.uid)) throw red("adYok", 409);
-    const z = Date.now(), b = this.biletAl(bilet, oyun, "puan", z);
+    const z = Date.now(); if (oyun === "yilan") this.ylGuc([kim.uid], kayit && typeof kayit === "object" ? kayit : {}); const b = this.biletAl(bilet, oyun, "puan", z);
     let s; try { s = OYUNLAR[oyun].dogrula(b.tohum, String(sev), kayit && typeof kayit === "object" ? kayit : {}, { kelimeler, sorular, sudoku }); } catch (e) { throw red("gecersiz", 422); }
     if (!Number.isSafeInteger(s.puan) || s.puan < 0 || s.enAzMs > z - b.basladi + 2500) throw red("gecersiz", 422);
     const ters = OYUNLAR[oyun].ters, eski = this.sira(oyun, kim.uid), yeni = (ters || s.puan > 0) && (!eski || (ters ? s.puan < eski.puan : s.puan > eski.puan));

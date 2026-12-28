@@ -5,6 +5,50 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Elmas oyunda toplanır, satılmaz. Altı güç her sınıfta vardır; pahalı yılan daha güçlü değildir.|Diamonds are earned in the game, never sold. All six powers exist in every class; a pricier snake is not stronger.|Elmas di lîstikê de tên berhevkirin, nayên firotin. Her şeş hêz di her polê de hene; marê biha ne bihêztir e.|يُجمع الألماس داخل اللعبة ولا يُباع. القوى الست موجودة في كل فئة، والأفعى الأغلى ليست أقوى.
+12 saniye içinde bir çarpmayı karşılar|Absorbs one crash within 12 seconds|Di nav 12 saniyeyan de lêdanekê digire|يصدّ اصطدامًا واحدًا خلال 12 ثانية
+3 elması topla|Collect 3 diamonds|3 elmasan berhev bike|اجمع 3 ألماسات
+3 saniye engellerin ve yılanların içinden geçersin|Pass through obstacles and snakes for 3 seconds|3 saniyeyan di nav asteng û maran re derbas dibî|تمر عبر العوائق والأفاعي لمدة 3 ثوانٍ
+5 saniye her şey yavaşlar|Everything slows down for 5 seconds|5 saniyeyan her tişt hêdî dibe|يتباطأ كل شيء لمدة 5 ثوانٍ
+7 saniye tabaklar sana gelir|Plates come to you for 7 seconds|7 saniyeyan firaq tên cem te|تأتي الأطباق إليك لمدة 7 ثوانٍ
+Altın yağmuru|Golden rain|Barana zêr|مطر الذهب
+Atılım|Dash|Êrîş|اندفاع
+Ağır çekim|Slow motion|Hêdîkirin|حركة بطيئة
+Bir kez girmen yeterli, bütün oyunlar açılır. Rekorların, elmasların ve altının hesabında durur.|Sign in once and every game opens. Your records, diamonds and gold stay in your account.|Carekê têketin bes e, hemû lîstik vedibin. Rekor, elmas û zêrê te di hesabê te de dimînin.|يكفي أن تسجّل الدخول مرة واحدة لتُفتح كل الألعاب. تبقى أرقامك وألماسك وذهبك في حسابك.
+Dönen taşların arasından zamanında geç|Time your way through the spinning stones|Di dema rast de di nav kevirên dizivirin re derbas bibe|اعبر بين الحجارة الدوّارة في الوقت المناسب
+Elmas için internet gerekir.|Diamonds need internet.|Ji bo elmasan înternet pêwîst e.|يحتاج الألماس إلى الإنترنت.
+Elmasın şu an yazılamadı.|Your diamonds could not be saved right now.|Elmasên te niha nehatin tomarkirin.|تعذّر حفظ ألماسك الآن.
+Gidip gelen engele dikkat et|Watch the moving obstacle|Hay ji astenga ku diçe û tê hebe|انتبه إلى العائق المتحرك
+Giriş için internete bağlan|Connect to the internet to sign in|Ji bo têketinê bi înternetê ve girê bide|اتصل بالإنترنت لتسجيل الدخول
+Google penceresi açılıyor|Opening the Google window|Paceya Google vedibe|تُفتح نافذة Google
+Gölge yılan geldi|The shadow snake is here|Marê siyê hat|وصلت أفعى الظل
+Gölge yılan peşinde, onu gövdene çarptır|The shadow snake is after you, make it hit your body|Marê siyê li pey te ye, bihêle li laşê te bikeve|أفعى الظل تلاحقك، اجعلها تصطدم بجسمك
+Gölge yılan seni yakaladı|The shadow snake caught you|Marê siyê tu girtî|أمسكت بك أفعى الظل
+Gölge yılanı dağıttın|You broke the shadow snake|Te marê siyê belav kir|بددتَ أفعى الظل
+Gövden kısalır, yer açılır|Your body gets shorter and frees up space|Laşê te kurt dibe, cih vedibe|يقصر جسمك فتتسع المساحة
+Hayalet|Ghost|Giyan|شبح
+Hepsini toplamaya çalış|Try to collect them all|Hewl bide hemûyan berhev bikî|حاول جمعها كلها
+Işıklı kapıdan gir, aynı renktekinden çık|Enter a glowing gate, come out of the one in the same colour|Ji deriyê ronî têkeve, ji yê heman rengî derkeve|ادخل من بوابة مضيئة واخرج من البوابة ذات اللون نفسه
+Işıklı kapılardan 2 kez geç|Go through the glowing gates twice|Du caran di deriyên ronî re derbas bibe|اعبر البوابات المضيئة مرتين
+Kalkan seni korudu|The shield saved you|Mertal tu parastî|حماك الدرع
+Kapanın dişleri çıkınca üstünden geçme|Don't cross a trap while its spikes are out|Dema diranên dafikê derketin di ser re derbas nebe|لا تمر فوق الفخ عندما تبرز أسنانه
+Kapılar yer değiştirir, engeller çoğalır, gölge yılan peşine düşer. Ne kadar dayanabilirsin?|Gates move, obstacles grow, a shadow snake hunts you. How long can you last?|Derî cih diguherin, asteng zêde dibin, marê siyê dikeve pey te. Tu dikarî çiqas li ber xwe bidî?|تتبدل أماكن البوابات وتكثر العوائق وتطاردك أفعى الظل. إلى متى تصمد؟
+Kapılar yer değiştiriyor|The gates are moving|Derî cih diguherin|تتبدل أماكن البوابات
+Kenara ve kendi gövdene çarpma|Don't hit the edge or your own body|Li qiraxê û li laşê xwe nekeve|لا تصطدم بالحافة ولا بجسمك
+Küçülme|Shrink|Biçûkbûn|تقلّص
+Mantarlar seni sektirir, zarar vermez|Mushrooms bounce you, they don't hurt|Kivark te vedigerînin, zirarê nadin|الفطر يرتد بك ولا يؤذيك
+Ne kadar dayanabilirsin?|How long can you last?|Tu dikarî çiqas li ber xwe bidî?|إلى متى تصمد؟
+Oku izle, içine gir|Follow the arrow and go in|Li pey tîrê here, têkeve hundir|اتبع السهم وادخل
+Ona değme, gövdene çarptır|Don't touch it, make it hit your body|Destê xwe nedê, bihêle li laşê te bikeve|لا تلمسها، اجعلها تصطدم بجسمك
+Oynamak için giriş yap|Sign in to play|Ji bo lîstinê têkeve|سجّل الدخول للعب
+Oyun menüsü|Game menu|Menuya lîstikê|قائمة اللعبة
+Oyun menüsüne dön|Back to game menu|Vegere menuya lîstikê|العودة إلى قائمة اللعبة
+Oyunlara dön|Back to games|Vegere lîstikan|العودة إلى الألعاب
+Yuva açıldı|The nest is open|Hêlîn vebû|انفتح العش
+Yuvaya gir|Enter the nest|Têkeve hêlînê|ادخل العش
+İki kat puan|Double points|Du qat puan|نقاط مضاعفة
+İleri fırlar, engelleri kırarsın|You dash ahead and break obstacles|Tu ber bi pêş ve diavêjî û astengan dişkînî|تندفع إلى الأمام وتكسر العوائق
+Şimşekli taşlar seni ileri fırlatır|Lightning stones launch you forward|Kevirên birûskê te ber bi pêş ve diavêjin|حجارة البرق تقذفك إلى الأمام
 Orman|Forest|Daristan|الغابة
 Çöl|Desert|Çol|الصحراء
 Buz gölü|Ice lake|Gola qeşayî|بحيرة الجليد
@@ -65,7 +109,6 @@ Elmas hesabına ulaşılamadı.|Couldn't reach your diamond account.|Negihîşt 
 Yeni yılanın takıldı|Your new snake is on|Marê te yê nû hat bikaranîn|أفعاك الجديدة قيد الاستخدام
 Elmasın yetmiyor|Not enough diamonds|Elmasên te têrê nakin|الألماس لا يكفي
 Mağazaya şu an ulaşılamıyor.|The shop can't be reached right now.|Niha negihîştin firoşgehê.|يتعذّر الوصول إلى المتجر الآن.
-Elmas oyunda toplanır, satılmaz. Yılanlar yalnızca görünümü değiştirir, oyunda üstünlük vermez.|Diamonds are earned in the game and never sold. Snakes only change the look; they give no advantage.|Elmas di lîstikê de tên berhevkirin, nayên firotin. Mar tenê xuyangê diguherînin, avantajê nadin.|يُجمع الألماس داخل اللعبة ولا يُباع. الأفاعي تغيّر الشكل فقط ولا تمنح أفضلية.
 Toprak@oyun|Earth|Ax|التراب
 Zeytin@oyun|Olive|Zeytûn|الزيتون
 Kum Baklavası|Sand Diamond|Baqlawaya Xîzê|معيّن الرمل
@@ -2958,6 +3001,9 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["{n} elmas daha gerekiyor", "{n} more diamonds needed", "Hê {n} elmas pêwîst in", "تحتاج إلى {n} ألماسة أخرى"],
     ["{n} bölüm geç", "Complete {n} levels", "{n} astan derbas bike", "اجتز {n} مراحل"],
     ["Sonsuz modda {n} puana ulaş", "Reach {n} points in endless mode", "Di moda bêdawî de bigihîje {n} puanan", "صِل إلى {n} نقطة في الوضع اللانهائي"],
+    ["{n} tabak topla, yuvaya gir", "Collect {n} plates, then enter the nest", "{n} firaqan berhev bike, têkeve hêlînê", "اجمع {n} أطباق ثم ادخل العش"],
+    ["{n} halkadan sırayla geç, yuvaya gir", "Go through {n} rings in order, then enter the nest", "Bi rêzê di {n} xelekan re derbas bibe, têkeve hêlînê", "اعبر {n} حلقات بالترتيب ثم ادخل العش"],
+    ["{n} saniyede bitir", "Finish in {n} seconds", "Di {n} saniyeyan de biqedîne", "أنهِها في {n} ثانية"],
     ["{n} gram", "{n} g", "{n} g", "{n} غ"],
     ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
     ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],

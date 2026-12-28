@@ -142,7 +142,7 @@
     kur: function (m) { var Y = K.KC_YILAN; m.d.son = 0; m.d.art = 0; m.d.o = []; m.d.cn = dizi(m.d.n, 0); Y.Alan.kur(m.d, m.d.n, Math.max(0, Y.HARITA.indexOf(m.d.sev))); },
     basla: function (m) { m.d.son = m.simdi(); m.zaman("tik", 33); },
     yuv: function (x) { return Math.round(x * 10) / 10; },
-    gor: function (m) { var d = m.d, u = this.yuv; return { h: d.h, en: d.en, boyu: d.boyu, engel: d.engel, yem: d.yem, n: d.n_, y: d.y.map(function (y) { var iz = [], i = K.KC_YILAN.kuyruk(y); for (; i < y.id.length; i += 3) iz.push(Math.round(y.ix[i]), Math.round(y.iy[i])); iz.push(u(y.x), u(y.y)); return { x: u(y.x), y: u(y.y), a: y.a, l: Math.round(y.boy), iz: iz, o: y.o ? 1 : 0, no: y.no }; }) }; },
+    gor: function (m) { var d = m.d, u = this.yuv; return { h: d.h, en: d.en, boyu: d.boyu, engel: d.engel, g: d.g, yem: d.yem, n: d.n_, y: d.y.map(function (y) { var iz = [], i = K.KC_YILAN.kuyruk(y); for (; i < y.id.length; i += 3) iz.push(Math.round(y.ix[i]), Math.round(y.iy[i])); iz.push(u(y.x), u(y.y)); return { x: u(y.x), y: u(y.y), a: y.a, l: Math.round(y.boy), iz: iz, o: y.o ? 1 : 0, no: y.no }; }) }; },
     z: { tik: function (m) { OY.yilan.tik(m); } },
     yedek: function (m) { var u = this.yuv; m.d.y.forEach(function (y) { ["ix", "iy", "id"].forEach(function (a) { y[a] = y[a].slice(y.b).map(u); }); y.b = 0; }); },      // saklanan kopya küçük kalsın
     tik: function (m) {

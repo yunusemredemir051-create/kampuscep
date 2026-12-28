@@ -65,7 +65,7 @@ const ac = async (dil, [ad, yol, ...is]) => {
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }), p = await c.newPage(); const h = [];
   p.on("pageerror", (e) => h.push(e.message));
   await p.route((u) => !u.href.startsWith(U), (r) => r.abort());
-  await p.addInitScript((d) => { try { localStorage.setItem("kc-dil", d); localStorage.setItem("kc-birim", "Yönetim Bilişim Sistemleri"); localStorage.setItem("kc-sinif", "2"); localStorage.setItem("kc-cerez", "1"); } catch (e) {} }, dil);
+  await p.addInitScript((d) => { try { localStorage.setItem("kc-dil", d); localStorage.setItem("kc-birim", "Yönetim Bilişim Sistemleri"); localStorage.setItem("kc-sinif", "2"); localStorage.setItem("kc-cerez", "1"); localStorage.setItem("kc-oyun-giris", "1"); } catch (e) {} }, dil);
   await p.goto(U + yol, { waitUntil: "domcontentloaded" }); await p.waitForTimeout(900);
   await p.waitForTimeout(150); for (const f of is) { await p.evaluate(f); await p.waitForTimeout(350); }
   const r = await p.evaluate(oku, ICERIK); r.h = h;

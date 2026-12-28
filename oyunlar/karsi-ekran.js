@@ -73,7 +73,7 @@
     }
     function hata(b, m) {
       var maci = !!son && !sonuc, tur = b.tur; if (sonuc) { ws = null; bag = null; return rovansYaz("Rövanş süresi doldu."); } birak(); yaz(A, null); serit("");
-      if (maci || b.donus) { son = null; ic.oyna(false); return pencere("bilgi", '<h2 id="oy-kutu-b">' + (m === "yeni" ? "Maç başka yerde açık" : "Maça dönülemedi") + '</h2><p class="kr-p"></p><button type="button" class="kd" data-kr="vazgec"><span>Oyun ekranı</span></button>'), metin(".kr-p", m === "yok" || m === "basladi" ? "Maç sona ermiş." : HATA[m] || HATA.net); }
+      if (maci || b.donus) { son = null; ic.oyna(false); return pencere("bilgi", '<h2 id="oy-kutu-b">' + (m === "yeni" ? "Maç başka yerde açık" : "Maça dönülemedi") + '</h2><p class="kr-p"></p><button type="button" class="kd" data-kr="vazgec"><span>Oyun menüsü</span></button>'), metin(".kr-p", m === "yok" || m === "basladi" ? "Maç sona ermiş." : HATA[m] || HATA.net); }
       if (tur === "acik") { if (ekran !== "bekle") bekliyor("Rakip aranamadı", ""); return botOner(HATA[m] || HATA.net); } arkadas(HATA[m] || HATA.net, b.kod);
     }
     function birak() { var w = ws; ws = null; if (bag) clearTimeout(bag.z); bag = null; if (w) { w.onclose = w.onmessage = null; try { w.close(); } catch (e) {} } }
@@ -132,7 +132,7 @@
       sonuc = m; puan = m.puan; don.sira = -1; cubuk(); ic.oyna(false); clearInterval(tik); yaz(A, null); serit(""); var ben = son.ben, kz = m.kazanan === ben, br = m.kazanan < 0, s = son; K.ses(kz ? "yildiz" : br ? "basari" : "kapat"); if (kz) K.titret(30);
       setTimeout(function () {
         if (sonuc !== m) return; ic.durum("mac");
-        pencere("son", '<p class="oy-son-u"></p><h2 id="oy-kutu-b" class="kr-son">' + (br ? "Berabere" : kz ? "Kazandın" : s.kisi.length > 2 ? m.sira.indexOf(ben) + 1 + ". oldun" : "Kaybettin") + '</h2><ol class="kr-sl"></ol><p class="kr-p" aria-live="polite"></p><button type="button" class="kd" data-kr="tekrar">' + IK.bastan + '<span>Rövanş</span></button><button type="button" class="kd ikincil" data-kr="vazgec"><span>Oyun ekranı</span></button>');
+        pencere("son", '<p class="oy-son-u"></p><h2 id="oy-kutu-b" class="kr-son">' + (br ? "Berabere" : kz ? "Kazandın" : s.kisi.length > 2 ? m.sira.indexOf(ben) + 1 + ". oldun" : "Kaybettin") + '</h2><ol class="kr-sl"></ol><p class="kr-p" aria-live="polite"></p><button type="button" class="kd" data-kr="tekrar">' + IK.bastan + '<span>Rövanş</span></button><button type="button" class="kd ikincil" data-kr="vazgec"><span>Oyun menüsü</span></button><a class="oy-ay" href="/oyunlar/">Oyunlara dön</a>');
         metin(".oy-son-u", m.neden === "ayrildi" ? (kz ? "Rakibin oyundan ayrıldı" : "Oyun bitti") : m.neden === "sure" ? "Süre doldu" : "Oyun bitti"); var l = kutu.querySelector("ol");
         m.sira.forEach(function (i) { var e = document.createElement("li"), a = document.createElement("span"), b = document.createElement("b"); if (i === ben) { e.className = "ben"; a.textContent = "Sen"; } else { a.setAttribute("data-ceviri-yok", ""); a.textContent = s.kisi[i].ad; } b.setAttribute("data-ceviri-yok", ""); b.textContent = puanYaz(puan[i]); e.appendChild(a); e.appendChild(b); l.appendChild(e); }); if (oda) rovansBak(); else if (!yerel && !ws) rovansYaz("Bağlantın koptu.");
       }, 900);
