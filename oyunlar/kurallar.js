@@ -234,7 +234,8 @@
     rastgele: rastgele, karistir: karistir,
     oyunlar: { "2048": { dogrula: dogrula48 }, yilan: { dogrula: dogrulaYilan }, hafiza: { dogrula: dogrulaHafiza }, "kelime-avi": { dogrula: dogrulaKelime }, refleks: { dogrula: dogrulaRefleks, ters: true }, bilgi: { dogrula: dogrulaBilgi }, sudoku: { dogrula: dogrulaSudoku }, "kampus-kosusu": { dogrula: dogrulaKosu } },
     yilan: { SU: YSU, YON: YYON, kur: yilanKur, adim: yilanAdim }, hafiza: { SEV: HSEV, kur: hafizaKur, puan: hafizaPuan },
-    kelime: { SEV: KSEV, kur: kelimeKur, bul: kelimeBul, puan: kelimePuan }, refleks: { bekle: refleksBekle }, bilgi: { puan: bilgiPuan }, sudoku: { kur: sudokuKur, puan: sudokuPuan },
+    kelime: { SEV: KSEV, kur: kelimeKur, bul: kelimeBul, puan: kelimePuan }, refleks: { bekle: refleksBekle }, bilgi: { puan: bilgiPuan }, sudoku: { kur: sudokuKur, puan: sudokuPuan, coz: sudokuCoz },
+    k48: { YON: YON48, ekle: ekle48, kay: kay48, bitti: bitti48 },
     kosu: { S: KS, TUR: KTUR, kur: function () { var d = kosuKur(); d.yer = 0; return d; }, adim: kosuAdim, yuk: kosuYuk }
   };
 })(typeof globalThis !== "undefined" ? globalThis : window);

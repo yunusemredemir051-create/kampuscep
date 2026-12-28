@@ -19,12 +19,14 @@
 //   POST /fotosikayet { foto, cihaz? }   → uygunsuz fotoğraf bildirimi
 //   POST /fotokaldir { foto }            → yalnızca yönetici: fotoğrafı siler, sahibi 30 gün yeni fotoğraf yükleyemez
 //   POST /sikayetler { sil? }            → yalnızca yönetici: masalardan gelen şikâyetler
+//   POST /duello { oyun, sev, tur }      → { kod } ; GET /duello/KOD (WebSocket)  karşılıklı oyunlar, bkz. duello.js
 //   POST /cikar  { ad }                  → yalnızca yönetici (Firebase hesabındaki admin yetki kaydı; bkz. firebase/yonetici/OKU.md): oyuncuyu tablodan çıkarır, yeniden yazmasını engeller
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
 import kelimeler from "../../oyunlar/veri/kelimeler.json";
 import sorular from "../../oyunlar/veri/sorular.json";
 import { Masa as MasaTemel, Salon } from "./masa.js";
+import { Duello as DuelloTemel } from "./duello.js";
 import sudoku from "../../oyunlar/veri/sudoku.json";
 
 const PROJE = "kampuscepte-2b0a1";
@@ -288,6 +290,14 @@ export class Masa extends MasaTemel {
   }
 }
 
+/* karşılıklı oyunlar: bütün odalar tek nesnede (duello.js) */
+export class Duello extends DuelloTemel {
+  constructor(ctx, env) {
+    super(ctx, { ...env, veri: { kelimeler, sorular, sudoku }, adBak: a => { try { return adBak(a); } catch (e) { return ""; } }, kimdir: async (j, c) => { const [k, m] = await Promise.all([jetonCoz(j, env).catch(e => { if (e.message === "oturumBitti") return null; throw e; }), cihazCoz(c)]); return k || m ? tabloN(env).masaKisi(k, m) : null; }, hataYaz: h => tabloN(env).hataYaz(h) });
+  }
+}
+const duelloN = env => env.DUELLO.get(env.DUELLO.idFromName("duello"));
+
 const YOLLAR = { "GET /tablo": "tablo", "POST /basla": "basla", "POST /ad": "ad", "POST /oturum": "oturum", "POST /cikis": "cikis", "POST /bitir": "bitir", "POST /sil": "sil", "POST /cikar": "cikar", "POST /altin": "altin", "POST /sikayetler": "sikayetler", "POST /gunluk": "gunluk", "POST /foto": "foto", "POST /fotosikayet": "fotosikayet", "POST /fotokaldir": "fotokaldir", "POST /hata": "hata", "POST /hatalar": "hatalar" };
 export default {
   async fetch(req, env) {
@@ -304,6 +314,11 @@ export default {
         if (!izin.includes(o)) return ver({ hata: "kaynak" }, 403); const g = await req.json().catch(() => ({})), tur = g && g.tur === "acik" ? "acik" : "ozel";
         const s = await env.SALON.get(env.SALON.idFromName("salon")).bul(tur, req.headers.get("CF-Connecting-IP") || ""); if (!s) return ver({ hata: "yavas" }, 429);
         if (s.yeni) await env.MASA.get(env.MASA.idFromName(s.kod)).ac(s.kod, tur); return ver({ kod: s.kod });
+      }
+      if (/^\/duello\/[A-Z0-9]{5}$/.test(u.pathname) && req.headers.get("Upgrade") === "websocket") return izin.includes(o) ? duelloN(env).fetch(req) : ver({ hata: "kaynak" }, 403);
+      if (req.method === "POST" && u.pathname === "/duello") {
+        if (!izin.includes(o)) return ver({ hata: "kaynak" }, 403); const g = await req.json().catch(() => null) || {}, s = await duelloN(env).bul({ oyun: g.oyun, sev: g.sev, tur: g.tur }, req.headers.get("CF-Connecting-IP") || "");
+        return s.kod ? ver(s) : ver(s, s.hata === "oyun" ? 400 : 429);
       }
       const yol = YOLLAR[req.method + " " + u.pathname]; if (!yol) return ver({ hata: "yol" }, 404);
       let g = { oyun: u.searchParams.get("oyun") };

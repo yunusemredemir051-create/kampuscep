@@ -7,7 +7,7 @@
     id: "bilgi", ad: "Bilgi Yarışması",
     anlat: ["10 soru, her soru için 20 saniye.", "Hızlı cevap ve art arda doğru daha çok puan getirir.", "Yarı yarıya hakkın bir turda bir kez geçerli."],
     seviyeler: [["karisik", "Karışık"], ["Genel kültür", "Genel kültür"], ["Bilim", "Bilim"], ["Tarih", "Tarih"], ["Teknoloji", "Teknoloji"], ["Coğrafya", "Coğrafya"], ["Üniversite hayatı", "Üniversite hayatı"]],
-    basla: basla, dur: function () { cancelAnimationFrame(id); id = 0; }, surdur: function () { if (!cevapli && soru) { son = performance.now(); say(son); } }
+    basla: basla, karsi: karsi, dur: function () { cancelAnimationFrame(id); id = 0; }, surdur: function () { if (!cevapli && soru) { son = performance.now(); say(son); } }
   });
   function gorulen() { try { return JSON.parse(localStorage.getItem("kc-oyun-bilgi")) || {}; } catch (e) { return {}; } }
   function sec(ad, n) {
@@ -17,6 +17,24 @@
   function basla(v) {
     sev = v; soru = null; if (D) return kurTur();
     fetch("../veri/sorular.json").then(function (r) { return r.json(); }).then(function (j) { D = j; kurTur(); }).catch(function () { oyun.alan.innerHTML = '<div class="kb"><p>Sorular yüklenemedi. İnternete bir kez bağlanıp yeniden dene.</p></div>'; });
+  }
+  /* karşılıklı: aynı soru herkese aynı anda gelir; doğru cevabı sunucu, herkes cevaplayınca ya da süre dolunca söyler */
+  function karsi(m) {
+    var no = -1, ben = null, dogruN = m.s.dogru || 0, sayi = 0, Q = function (x) { return oyun.alan.querySelectorAll(".bl-c button")[x]; }; cancelAnimationFrame(id); id = 0; cevapli = true; soru = null; oyun.alan.classList.add("bl-alan");
+    oyun.alan.innerHTML = ""; oyun.alt.innerHTML = '<p class="kr-n"></p>'; var not = function (t) { oyun.alt.querySelector(".kr-n").textContent = t; };
+    function goster(e, c) {
+      no = e.n; ben = c; sayi = 0; not((no + 1) + ". soru"); oyun.alan.scrollTop = 0; oyun.alan.innerHTML = '<div class="bl"><div class="bl-s"><i></i></div><small class="bl-k" data-baglam="oyun"></small><h2 data-ceviri-yok data-yalniz-tr></h2><div class="bl-c" data-ceviri-yok data-yalniz-tr></div></div>'; oyun.alan.querySelector(".bl-k").textContent = e.k; oyun.alan.querySelector("h2").textContent = e.q;
+      var k = oyun.alan.querySelector(".bl-c"), i = oyun.alan.querySelector(".bl-s i"); e.c.forEach(function (x, n) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = "<em>" + "ABCD"[n] + "</em><span></span>"; b.lastChild.textContent = x; b.onclick = function () { if (ben != null || !oyun.oynuyor()) return; sec(n); m.yolla({ t: "c", n: no, s: n }); K.ses("tik"); K.titret(5); }; k.appendChild(b); });
+      i.style.animation = "krSure " + e.top + "ms linear " + (e.kal - e.top) + "ms both"; if (c != null) sec(c);
+    }
+    function sec(n) { ben = n; oyun.alan.querySelectorAll(".bl-c button").forEach(function (b, x) { b.disabled = true; b.classList.add(x === n ? "secti" : "sonuk"); }); not(m.kisi.length > 2 ? "Öbür oyuncular bekleniyor" : "Rakibin bekleniyor"); }
+    if (m.s.soru) goster(m.s.soru, m.s.c); else not("Sıradaki soru geliyor");
+    return function (e) {
+      if (e.t === "soru") return goster(e, null);
+      if (e.t !== "ac" || !Q(e.d)) return; var ok = e.c[m.ben] === e.d; oyun.alan.querySelector(".bl-s i").style.animationPlayState = "paused";
+      oyun.alan.querySelectorAll(".bl-c button").forEach(function (b, x) { b.disabled = true; b.className = x === e.d ? "dogru" : x === e.c[m.ben] ? "yanlis" : "sonuk"; }); if (ok) dogruN++; K.ses(ok ? "basari" : "hata"); K.titret(ok ? 12 : 40);
+      oyun.alt.innerHTML = '<div class="bl-son ' + (ok ? "ok" : "yok") + '"><b>' + (ok ? "Doğru" : e.c[m.ben] < 0 ? "Süre doldu" : "Yanlış") + "</b>" + (ok ? '<span data-ceviri-yok>+' + (+e.ek[m.ben]) + "</span>" : "") + '</div><p class="kr-n"></p>';
+    };
   }
   function kurTur() {
     if (sev === "karisik") { var a = K.karistir(Object.keys(D)); soru = []; a.forEach(function (ad, x) { soru = soru.concat(sec(ad, x < 4 ? 2 : 1)); }); soru = K.karistir(soru); } else soru = sec(sev, 10);

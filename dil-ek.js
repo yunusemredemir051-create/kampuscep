@@ -5,6 +5,72 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Karşılıklı oyna|Play against others|Li hember hev bilîze|العب ضد الآخرين
+Arkadaşınla|With a friend|Bi hevalê xwe re|مع صديق
+Rastgele rakip|Random opponent|Hevrikê rasthatî|خصم عشوائي
+Arkadaşınla oyna|Play with a friend|Bi hevalê xwe re bilîze|العب مع صديق
+Oda kur, kodu gönder. 2–8 kişi oynayabilirsiniz.|Create a room and send the code. 2–8 people can play.|Odeyekê çêke, kodê bişîne. 2–8 kes dikarin bilîzin.|أنشئ غرفة وأرسل الرمز. يمكن أن يلعب من 2 إلى 8 أشخاص.
+Oda kur, kodu arkadaşına gönder.|Create a room and send the code to your friend.|Odeyekê çêke, kodê ji hevalê xwe re bişîne.|أنشئ غرفة وأرسل الرمز إلى صديقك.
+Oda kur|Create room|Odeyekê çêke|أنشئ غرفة
+Sana kod geldiyse|If you received a code|Heke kod ji te re hatibe|إذا وصلك رمز
+KODU YAZ|ENTER CODE|KODÊ BINIVÎSE|اكتب الرمز
+Uygun bir oyuncu çıkınca maç kendiliğinden başlar.|The match starts as soon as a player is found.|Gava lîstikvanek derkeve maç bixwe dest pê dike.|تبدأ المباراة تلقائيًا عند العثور على لاعب.
+Şu an arayan başka kimse yok. Beklemeye devam edebilir ya da bota karşı oynayabilirsin.|Nobody else is looking right now. You can keep waiting or play against a bot.|Niha kesek din nagere. Tu dikarî li bendê bimînî an li hember botê bilîzî.|لا يوجد من يبحث الآن. يمكنك الانتظار أو اللعب ضد الروبوت.
+Böyle bir oda yok. Kodu kontrol et.|There is no such room. Check the code.|Odeyeke wisa tune. Kodê kontrol bike.|لا توجد غرفة كهذه. تحقق من الرمز.
+Bu oda dolu.|This room is full.|Ev ode tijî ye.|هذه الغرفة ممتلئة.
+Bu odada oyun başlamış.|The game in this room has already started.|Di vê odeyê de lîstik dest pê kiriye.|بدأت اللعبة في هذه الغرفة.
+Bu maça başka bir yerden girdin.|You joined this match from somewhere else.|Tu ji cihekî din ketî vê maçê.|دخلت هذه المباراة من مكان آخر.
+Çok sık denedin. Bir dakika sonra yeniden dene.|Too many attempts. Try again in a minute.|Te pir caran ceriband. Piştî deqeyekê dîsa biceribîne.|محاولات كثيرة. حاول مجددًا بعد دقيقة.
+Şu an çok oyuncu var. Biraz sonra yeniden dene.|There are too many players right now. Try again shortly.|Niha pir lîstikvan hene. Piştî demekê dîsa biceribîne.|يوجد لاعبون كثيرون الآن. حاول مجددًا بعد قليل.
+Oda uzun süre boş kaldığı için kapandı.|The room was closed because it stayed empty for too long.|Ode ji ber ku demeke dirêj vala ma hat girtin.|أُغلقت الغرفة لأنها بقيت فارغة طويلًا.
+Bağlanılamadı. İnternetini kontrol et.|Could not connect. Check your internet.|Girêdan çênebû. Înterneta xwe kontrol bike.|تعذر الاتصال. تحقق من الإنترنت.
+Odaya giriliyor|Joining the room|Têketina odeyê|جارٍ دخول الغرفة
+Birkaç saniye sürer.|This takes a few seconds.|Çend saniyeyan digire.|يستغرق بضع ثوانٍ.
+Oda kodu|Room code|Koda odeyê|رمز الغرفة
+Kodu gönder|Send code|Kodê bişîne|أرسل الرمز
+Odadan çık|Leave room|Ji odeyê derkeve|اخرج من الغرفة
+Arkadaşın katılınca oyun kendiliğinden başlar.|The game starts as soon as your friend joins.|Gava hevalê te tev lê bibe lîstik bixwe dest pê dike.|تبدأ اللعبة تلقائيًا عند انضمام صديقك.
+Herkes geldiyse başlat.|Start when everyone is here.|Heke her kes hatibe dest pê bike.|ابدأ عندما يحضر الجميع.
+En az bir arkadaşın katılmalı.|At least one friend must join.|Herî kêm hevalekî te divê tev lê bibe.|يجب أن ينضم صديق واحد على الأقل.
+Odayı kuran başlatınca oyun açılır.|The game opens when the room owner starts it.|Gava xwediyê odeyê dest pê bike lîstik vedibe.|تُفتح اللعبة عندما يبدأها منشئ الغرفة.
+Maç başka yerde açık|Match open elsewhere|Maç li cihekî din vekirî ye|المباراة مفتوحة في مكان آخر
+Maça dönülemedi|Could not return to the match|Vegera maçê çênebû|تعذرت العودة إلى المباراة
+Maç sona ermiş.|The match is over.|Maç qediya ye.|انتهت المباراة.
+Rakip aranamadı|Could not search for an opponent|Li hevrik nehat gerîn|تعذر البحث عن خصم
+Bağlantın koptu, yeniden bağlanılıyor|Connection lost, reconnecting|Girêdana te qut bû, ji nû ve tê girêdan|انقطع اتصالك، جارٍ إعادة الاتصال
+Bağlantın koptu.|You lost connection.|Girêdana te qut bû.|انقطع اتصالك.
+Rövanş süresi doldu.|The rematch time ran out.|Dema rovanşê qediya.|انتهى وقت مباراة الإعادة.
+Hazırlanıyor|Getting ready|Tê amadekirin|جارٍ التحضير
+Oyun dosyası inemedi. İnternete bir kez bağlanıp yeniden dene.|The game file could not be downloaded. Connect to the internet once and try again.|Pelê lîstikê nehat daxistin. Carekê bi înternetê ve girê bide û dîsa biceribîne.|تعذر تنزيل ملف اللعبة. اتصل بالإنترنت مرة وحاول مجددًا.
+Yarışma birkaç saniye içinde başlıyor.|The quiz starts in a few seconds.|Pêşbirk di çend saniyeyan de dest pê dike.|تبدأ المسابقة خلال ثوانٍ.
+Yarışma başlıyor|The quiz is starting|Pêşbirk dest pê dike|المسابقة تبدأ
+Rakibinin bağlantısı koptu, bekleniyor|Your opponent lost connection, waiting|Girêdana hevrikê te qut bû, li bendê ne|انقطع اتصال خصمك، جارٍ الانتظار
+Kaybettin|You lost|Te winda kir|خسرت
+Rakibin oyundan ayrıldı|Your opponent left the game|Hevrikê te ji lîstikê derket|غادر خصمك اللعبة
+Rakibin ayrıldı.|Your opponent left.|Hevrikê te derket.|غادر خصمك.
+Rövanş için karşı taraf bekleniyor.|Waiting for the other side to accept a rematch.|Ji bo rovanşê li aliyê din tê bendê.|بانتظار الطرف الآخر لمباراة الإعادة.
+Rakibin rövanş istiyor.|Your opponent wants a rematch.|Hevrikê te rovanş dixwaze.|خصمك يريد مباراة إعادة.
+Maçtan çıkmak istiyor musun?|Do you want to leave the match?|Tu dixwazî ji maçê derkevî?|هل تريد الخروج من المباراة؟
+Çıkarsan maçı kaybetmiş sayılırsın.|If you leave, it counts as a loss.|Heke derkevî tu wek windakirî tê hesibandin.|إذا خرجت فستُحتسب خسارة.
+Maçtan çık|Leave match|Ji maçê derkeve|اخرج من المباراة
+Maça dönülüyor|Returning to the match|Vegera maçê|جارٍ العودة إلى المباراة
+Bağlantın koptuğu yerden sürecek.|It will continue from where you left off.|Ji cihê ku qut bûye dê bidome.|ستستمر من حيث انقطعت.
+Hamlen kalmadı, rakibin oynuyor|You have no moves left, your opponent is playing|Tevgera te nema, hevrikê te dilîze|لم تبق لك حركات، خصمك يلعب
+Süre bitince puanı yüksek olan kazanır|Highest score wins when time runs out|Gava dem biqede yê ku puana wî zêde ye bi ser dikeve|يفوز صاحب أعلى نقاط عند انتهاء الوقت
+Yanlış. 5 saniye bekle.|Wrong. Wait 5 seconds.|Şaş. 5 saniyeyan li bendê be.|خطأ. انتظر 5 ثوانٍ.
+Sıra sende|Your turn|Dor a te ye|دورك
+Sıra rakibinde|Opponent's turn|Dor a hevrikê te ye|دور خصمك
+Üç turu alan kazanır|First to three rounds wins|Yê ku sê geran bistîne bi ser dikeve|يفوز من يكسب ثلاث جولات
+Bu tur senin|You took this round|Ev ger a te ye|هذه الجولة لك
+Bu tur rakibinin|Your opponent took this round|Ev ger a hevrikê te ye|هذه الجولة لخصمك
+Rakibin erken bastı|Your opponent tapped too early|Hevrikê te zû lê da|ضغط خصمك مبكرًا
+Rakibin bekleniyor|Waiting for your opponent|Li hevrikê te tê bendê|بانتظار خصمك
+Rakibin|Opponent|Hevrikê te|خصمك
+Öbür oyuncular bekleniyor|Waiting for the other players|Li lîstikvanên din tê bendê|بانتظار اللاعبين الآخرين
+Sıradaki soru geliyor|Next question coming up|Pirsa din tê|السؤال التالي قادم
+Rövanş|Rematch|Rovanş|مباراة إعادة
+Berabere|Draw|Wekhev|تعادل
+Oyuna dön|Back to game|Vegere lîstikê|عد إلى اللعبة
 Bütün oyunlar|All games|Hemû lîstik|كل الألعاب
 Önceki oyun|Previous game|Lîstika berê|اللعبة السابقة
 Sonraki oyun|Next game|Lîstika paşê|اللعبة التالية
@@ -2526,6 +2592,9 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
   kaliplar: [
     ["{b}–{c} tarihleri arasında yurdumuzda ({d}) menüsü verilecektir.", "Between {b} and {c} our dorm serves this menu: {d}.", "Di navbera {b} û {c} de li wargeha me ev menu tê dayîn: {d}.", "بين {b} و{c} تُقدَّم في سكننا هذه القائمة: {d}."],
+    ["{n} oyuncu bulundu", "{n} players found", "{n} lîstikvan hatin dîtin", "تم العثور على {n} لاعبين"],
+    ["{n}. oldun", "You came {n}", "Tu bûyî yê {n}.", "حللت في المركز {n}"],
+    ["{n}. soru", "Question {n}", "Pirsa {n}.", "السؤال {n}"],
     ["İlk 10’a {n} puan kaldı", "{n} points to the top 10", "{n} puan ji bo 10ên pêşîn ma", "بقي {n} نقطة لدخول أول 10"],
     ["İlk 10’a {n} ms kaldı", "{n} ms to the top 10", "{n} ms ji bo 10ên pêşîn ma", "بقي {n} مللي ثانية لدخول أول 10"],
     ["Öndekine {n} puan kaldı", "{n} points to the next player", "{n} puan ji bo yê pêş te ma", "بقي {n} نقطة للاعب الذي أمامك"],

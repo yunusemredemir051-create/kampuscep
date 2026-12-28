@@ -6,21 +6,27 @@
     id: "2048", ad: "2048",
     anlat: ["Kaydır, aynı sayılar birleşsin.", "2048’e ulaş, durma devam et.", "Üç kez hamleni geri alabilirsin."],
     devamVar: function () { try { return !!JSON.parse(localStorage.getItem(ANAHTAR)); } catch (e) { return false; } },
-    basla: basla
+    basla: basla, karsi: karsi
   });
-  function sakla() { try { bitti ? localStorage.removeItem(ANAHTAR) : localStorage.setItem(ANAHTAR, JSON.stringify({ t: tas.map(function (x) { return [x.v, x.r, x.c]; }), s: skor, g: geriHak, k: kazandi, h: kayit, o: oyun.oturum, d: oyun.rnd.d })); } catch (e) {} }
+  function sakla() { if (oyun.mac) return; try { bitti ? localStorage.removeItem(ANAHTAR) : localStorage.setItem(ANAHTAR, JSON.stringify({ t: tas.map(function (x) { return [x.v, x.r, x.c]; }), s: skor, g: geriHak, k: kazandi, h: kayit, o: oyun.oturum, d: oyun.rnd.d })); } catch (e) {} }
+  /* karşılıklı: iki oyuncu aynı taşlarla başlar, süre bitince puanı yüksek olan kazanır */
+  function karsi(m) {
+    var yerlestir = function (s) { tas = []; tahta.innerHTML = ""; s.g.forEach(function (v, i) { if (v) koy(v, Math.floor(i / N), i % N); }); skor = s.p; oyun.rnd.d = s.d; bitti = !!s.b; not(); }, not = function () { oyun.alt.innerHTML = '<p class="kr-n">' + (bitti ? "Hamlen kalmadı, rakibin oynuyor" : "Süre bitince puanı yüksek olan kazanır") + "</p>"; };
+    onceki = null; geriHak = 0; kazandi = true; kayit = ""; oyun.otur({ b: null, t: 0 }); tahtaKur(); yerlestir(m.s); return function (e) { if (e.t === "esit") yerlestir(e.s); else if (e.t === "tikandi" && e.kim === m.ben) { bitti = true; not(); } };
+  }
+  function tahtaKur() { oyun.alan.innerHTML = '<div class="t48" dir="ltr" data-ceviri-yok role="application" aria-label="2048">' + "<i></i>".repeat(16) + '<div class="t48-k"></div></div>'; tahta = oyun.alan.querySelector(".t48-k"); }
   function basla(sev, devam) {
     tas = []; skor = 0; geriHak = 3; onceki = null; kazandi = false; bitti = false; kayit = "";
-    oyun.alan.innerHTML = '<div class="t48" dir="ltr" data-ceviri-yok role="application" aria-label="2048">' + "<i></i>".repeat(16) + '<div class="t48-k"></div></div>';
+    tahtaKur();
     oyun.alt.innerHTML = '<button type="button" class="oy-kucuk" id="t48-geri">' + K.S('<path d="M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/>') + '<span>Geri al</span><b data-ceviri-yok></b></button>';
-    tahta = oyun.alan.querySelector(".t48-k"); document.getElementById("t48-geri").onclick = geriAl;
+    document.getElementById("t48-geri").onclick = geriAl;
     var d = null; if (devam) try { d = JSON.parse(localStorage.getItem(ANAHTAR)); } catch (e) {}
     if (d) { d.t.forEach(function (x) { koy(x[0], x[1], x[2]); }); skor = d.s; geriHak = d.g; kazandi = d.k; kayit = d.h || ""; oyun.otur(d.o); if (d.o) oyun.rnd.d = d.d; } else { ekle(); ekle(); }
     yaz(); sakla();
   }
   function yaz() {
     oyun.cubuk([["Puan", K.sayi(skor)], ["Rekor", K.sayi(Math.max(skor, oyun.rekor() || 0))]]);
-    var b = document.getElementById("t48-geri"); b.disabled = !onceki || !geriHak; b.querySelector("b").textContent = geriHak;
+    var b = document.getElementById("t48-geri"); if (b) b.disabled = !onceki || !geriHak; if (b) b.querySelector("b").textContent = geriHak;
   }
   function yer(t) { t.el.style.transform = "translate(" + t.c * 100 + "%," + t.r * 100 + "%)"; }
   function koy(v, r, c, tur) {
@@ -58,7 +64,7 @@
       koy(b[0].v * 2, b[1].r, b[1].c, "birlesti"); var e1 = b[0].el, e2 = b[1].el; setTimeout(function () { e1.remove(); e2.remove(); }, 130);
     });
     if (kazanc) { K.ses(buyuk >= 256 ? "basari" : "sekme"); K.titret(buyuk >= 128 ? 18 : 7); } else K.ses("tik");
-    ekle(); yaz();
+    ekle(); yaz(); if (oyun.mac) { oyun.mac.yolla({ t: "h", h: kayit.slice(-1) }); if (!oynanir()) bitti = true; return; }
     if (!kazandi && buyuk >= 2048) { kazandi = true; kcBildirim("2048 yaptın! Devam edebilirsin.", "ok"); }
     if (!oynanir()) { bitti = true; sakla(); K.titret(40); oyun.bitir({ puan: skor, kayit: { h: kayit }, baslik: "Hamle kalmadı", satirlar: [["En büyük taş", Math.max.apply(null, tas.map(function (t) { return t.v; }))]], bekle: 900 }); } else sakla();
   }
