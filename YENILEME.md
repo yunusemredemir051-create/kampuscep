@@ -22,6 +22,7 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
   - Kaldı: sunucunun GitHub'daki gerçek Cloudflare aracıyla denenmesi (PR açılınca), gerçek telefon; Kelime Avı'nın gerçek kapağı (şimdiki geçici).
 - [ ] 8b. 2048, Sudoku, Hafıza, Kelime Avı, Refleks, Bilgi Yarışması bölümleri ve çözülebilirlik testleri
 - [ ] 8c. Yılan
+  - Yapıldı (kc-v412, yayında değil): serbest dönen yılan, 150 bölüm, sonsuz mod (4 harita), 24 yılan, elmas mağazası, günlük görevler, 2–8 kişilik ortak alan. Kaldı: gerçek telefonda deneme, GitHub'daki gerçek Cloudflare aracıyla deneme, Google girişiyle deneme.
 - [ ] 8d. Vampir Köylü
 - [?] 8e. Müzik: önce eldeki sesler, kalan kredi ve tahmini kredi listelenir; onaysız üretilmez
 - [ ] 9. Askerî yemek sayfasının kaldırılması, kök klasörün düzeni, kullanılmayan dosyalar (kanıtla; emin olunmayan sorulur)
