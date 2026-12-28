@@ -18,6 +18,7 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [ ] 8a. Oyunlar vitrini, ortak kabuk, karşılıklı oyun altyapısı
   - Yapıldı (`yenileme/8-oyunlar`, kc-v409, yayında değil): dönen vitrin, düz liste, kapaklar, yedi oyunun mekânı.
   - Yapıldı (kc-v410, yayında değil): altı oyunda arkadaşınla kodla, rastgele rakip, bot, kopunca geri dönme, rövanş. Yılan'ınki 8c ile gelir.
+  - Yapıldı (kc-v411, yayında değil): altı oyunda 1100 bölüm, bölüm haritası, yıldızlar, üç sekmeli giriş; bitirilebilirlik testi. Yılan'ın bölümleri 8c ile gelir. Bilgi soruları gözden geçirildi, dış kaynakla tek tek karşılaştırılmadı.
   - Kaldı: sunucunun GitHub'daki gerçek Cloudflare aracıyla denenmesi (PR açılınca), gerçek telefon; Kelime Avı'nın gerçek kapağı (şimdiki geçici).
 - [ ] 8b. 2048, Sudoku, Hafıza, Kelime Avı, Refleks, Bilgi Yarışması bölümleri ve çözülebilirlik testleri
 - [ ] 8c. Yılan
