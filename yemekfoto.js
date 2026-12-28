@@ -755,6 +755,7 @@
       "makarna salatası": "yurt-makarna-salatasi",
       "tarhana çorbası": "yurt-tarhana-corbasi-2",
       "kısır": "yurt-kisir",
+      "orman kebabı": "yurt-orman-kebabi",
       "ızgara köfte": "yurt-izgara-kofte",
       "çiftlik köfte": "yurt-izgara-kofte",
       "kıymalı ıspanak": "yurt-kiymali-ispanak",
