@@ -1,6 +1,6 @@
 /* Yalancılar Kahvesi: patlama. Ateş, kendi gaz benzetimimizin film şerididir (tasarim/3b/oyun/ates.py: ısı, duman aydınlığı, yoğunluk); renk ve ışık burada verilir. Duman, saç parçası, köz ve kıvılcım kodla çizilir. */
-import * as T from "/oyunlar/uc/three.js?v=3";
-import { ucuz } from "/oyunlar/yalancilar-kahvesi/hafif.js?v=3";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-foto-2/oyunlar/uc/three.js?v=3";
+import { ucuz } from "/yunusemredemir051-create/kampuscep/onizleme-foto-2/oyunlar/yalancilar-kahvesi/hafif.js?v=3";
 const hyp = (a, b, c = 0) => Math.sqrt(a * a + b * b + c * c);   // Math.hypot her çağrıda çöp üretir
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), k01 = x => Math.max(0, Math.min(1, x)), MY = .7425;
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _p = V(), _s = V(), _c = new T.Color(), _z = V(0, 0, 1), _v = V();
@@ -26,7 +26,7 @@ function atesMal(t, sut, sat, dongu) {
       vec3 dm = vec3(0.115, 0.098, 0.088) * a.g * (0.70 + 0.6 * in_); float sn = vColor.b; vec3 renk = (dm + al) * sn; float ay = clamp(a.b, 0.0, 1.0) * sn * ${dongu ? "0.75" : "0.97"};`).replace("#include <opaque_fragment>", "float yk = smoothstep(0.22, 0.75, vYk); gl_FragColor = vec4(renk, ay) * yk;").replace("#include <premultiplied_alpha_fragment>", "");
   }; return m;
 }
-const TX = new T.TextureLoader(), YOL = "/oyunlar/yalancilar-kahvesi/m/";
+const TX = new T.TextureLoader(), YOL = "/yunusemredemir051-create/kampuscep/onizleme-foto-2/oyunlar/yalancilar-kahvesi/m/";
 /* düzensiz köşeli kıymık: her örnek ölçüyle değişir */
 function kiymikGeo() { const kg = new T.BoxGeometry(1, 1, 1).toNonIndexed(), kp = kg.attributes.position, kx = {}; for (let i = 0; i < kp.count; i++) { const k = [0, 1, 2].map(j => kp.array[i * 3 + j] > 0 ? 1 : 0).join(""), o = kx[k] || (kx[k] = [ra(.25, 1), ra(.3, 1), ra(.35, 1)]); for (let j = 0; j < 3; j++) kp.array[i * 3 + j] *= o[j]; } kg.computeVertexNormals(); return kg; }
 /* bombanın gövdesinden kopan kavisli saç parçası */

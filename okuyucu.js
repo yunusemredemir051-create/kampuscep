@@ -5,7 +5,7 @@
    Kayıt (yalnızca bu cihazda):  kc-oku:<ders>:<belge> → { s: sayfa, y: sayfanın neresi, n: toplam }   kc-yer:<ders>:<belge> → [yer imi konan sayfalar]   kc-oku-gece → "1" | "0"   kc-oku-z → yakınlık */
 (function () {
   "use strict";
-  var KITAP = "/kitaplik/pdf-6.5.438/", kitap = null;
+  var KITAP = "/yunusemredemir051-create/kampuscep/onizleme-foto-2/kitaplik/pdf-6.5.438/", kitap = null;
   var S = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
   var IK = {
     geri: S('<path d="M15 5l-7 7 7 7"/>'), gece: S('<path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>'),
