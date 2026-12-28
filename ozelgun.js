@@ -219,7 +219,9 @@
     "babalar": [[8, -8, 95, 42, "240,180,100", .4, .24], [106, 82, 100, 50, "120,78,38", .16, .36]]
   };
   const S = GUN[t.id];
+  const [KOYU, KENAR] = S ? S.h : ["#2a211d", "#2a211d"];
   if (S) {
+    S.h = `linear-gradient(118deg,${KOYU} 24%,${S.d[0]})`;   // tema.js bunu öteki sayfaların renkli kartlarına (--sahne) verir: geçerli bir arka plan olmalı
     const hs = (h, s, l) => `hsl(${h} ${Math.round(s)}% ${l}%)`, [H, D] = S.s, [KH, KD] = S.zk || S.s;
     S.id = "oz-" + t.id; S.c = [S.a[0], S.i[1]];
     S.z = [hs(H, D, 93), hs(H, D, 99), hs(H, D, 96), hs(H, D * .7, 83), hs(H, Math.min(60, D + 15), 9), hs(H, Math.min(20, D), 37)];
@@ -231,7 +233,6 @@
     kok.classList.add("oz", "oz-" + S.duzen, "oz-" + t.id);
   } else if (t.id === "sinav") kok.classList.add("oz", "oz-alta", "oz-sinav");   // sınav haftaları: öğrencinin kendi teması kalır
 
-  const [KOYU, KENAR] = S ? S.h : ["#2a211d", "#2a211d"];
   const css = document.createElement("style");
   css.textContent = `
   .ozel-serit{position:relative;z-index:5;padding:10px 16px;text-align:center;color:#fff;font:700 13.5px/1.4 var(--font);background:${S ? KOYU : "var(--sahne)"}}
