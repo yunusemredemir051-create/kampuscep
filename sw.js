@@ -6,7 +6,7 @@
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten.
    - Son açılan sayfalar ve ders notları ayrı kutuda (SAYFA) durur; yeni sürüm yayınlanınca silinmez.
    - Oyun dosyaları ilk ziyarette değil, Oyunlar açılınca iner (oyunlar/ortak.js haber verir). */
-const SURUM = "kc-v414";
+const SURUM = "kc-v415";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
                "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "calisma.js", "ders-calisma.js", "not-istek.js", "not-gonder.js", "notlar.css", "araclar.js", "araclar-ek.js", "araclar.css", "pdf-yap.js", "anasayfa.js", "anasayfa.css", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html", "ders.html"];
 /* Oyunlar internetsiz de açılsın: hepsi (≈5 MB, çoğu kapak ve arka plan görseli) oyunlar bölümü açılınca arkadan iner; biri inmezse öbürleri yine iner */
@@ -20,8 +20,8 @@ const SAYFA_BEKLE = 3000, VERI_BEKLE = 5000;
 const SAYFA = "kc-sayfa-1", SAYFA_COK = 90;
 /* Öğrencinin "İnternetsiz oku" ile indirdiği dersler (ders-calisma.js yazar); yeni sürümde silinmez */
 const INDIR = "kc-indir-1";
-/* 3 boyutlu oyunun ?v= numaralı model, kaplama ve ses dosyaları kendi kutusunda durur: site yenilenince silinmez, ikinci açılışta internetten inmez. Yalnızca oyuna girilince dolar; dosyanın yeni sürümü gelince eskisi silinir */
-const UC = "kc-uc-1", ucMu = u => u.origin === location.origin && u.searchParams.has("v") && /^\/oyunlar\/yalancilar-kahvesi\/(m|ses)\/.+\.(glb|webp|mp3)$/.test(u.pathname);
+/* 3 boyutlu oyunun ?v= numaralı model, kaplama ve ses dosyaları ile Vampir Köylü'nün müzikleri kendi kutusunda durur: site yenilenince silinmez, ikinci açılışta internetten inmez. Yalnızca oyuna girilince dolar; dosyanın yeni sürümü gelince eskisi silinir */
+const UC = "kc-uc-1", ucMu = u => u.origin === location.origin && u.searchParams.has("v") && /^\/oyunlar\/(yalancilar-kahvesi\/(m|ses)|vampir-koylu\/ses)\/.+\.(glb|webp|mp3|ses)$/.test(u.pathname);
 /* Sayfa açılamadığında beyaz ekran yerine */
 const ACIKLAMA = '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bağlantı kurulamadı – KampüsCepte</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#0b1020;color:#f4f6ff;font:500 16px/1.6 system-ui,sans-serif;text-align:center}main{max-width:380px}h1{font-size:24px;line-height:1.25;margin:0 0 10px}p{margin:0 0 22px;color:#b9c1dc}a,button{display:inline-block;box-sizing:border-box;min-height:48px;padding:12px 20px;margin:4px;border:0;border-radius:12px;font:700 16px/24px system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#4f63ff;color:#fff}a{background:#1d2540}</style></head><body><main><h1>Bu sayfa şu an açılamıyor</h1><p>İnternet bağlantın kopmuş ya da sunucu cevap vermiyor olabilir. Daha önce açtığın sayfalar, menü ve takvim internetsiz de çalışır.</p><button onclick="location.reload()">Tekrar dene</button><a href="/">Ana sayfa</a></main></body></html>';
 
