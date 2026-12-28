@@ -189,6 +189,17 @@
     var t = SOL[r.id] || "#000000"; if (r.s === "") return r.h;   // özel günlerin görseli afişin kendisindedir
     return "url(/gorseller/tema/sahne/" + r.id + (ters ? "-t" : "") + ".webp?v=1) " + (ters ? "left" : "right") + " center/cover no-repeat," + t;
   }
+  /* Takım temalarında karşılama kartı ve sayfa arkası o takımın şehridir (site sahibinin çizimleri, tasarim/tema/sehir.py): -h/-hg kart, -k/-a sayfa arkası;
+     g bilgisayar, t sağdan sola dillerin aynası. Kumaş sahnesi (--sahne) küçük kartlarda kalır. */
+  var SEHIR = "gs fb bjk ts amed erzincan elazig antep bursa malatya erzurum urfa aydin afyon".split(" "), SV = "?v=2";
+  function sehirMi(r) { return SEHIR.indexOf(r.id) >= 0; }
+  function sehirCss(r, S, K) {
+    var u = function (e) { return "url(/gorseller/tema/sahne/" + r.id + "-" + e + ".webp" + SV + ")"; }, A = ":not(.ozel):not(.rz) body #ana>.afis", R = '[dir="rtl"]';
+    var arka = function (e) { return "{--arka:" + u(e) + "}"; };
+    var kart = function (e, y) { return "{background:" + u(e) + " " + y + " center/cover no-repeat " + r.n[0] + "}"; };
+    return S + arka("a") + K + arka("k") + S + A + kart("h", "right") + S + R + A + kart("ht", "left") + S + A + ">img{display:none}" +   // sahnenin kendisi yeter, öğrenci çizimi üstüne binmez
+      "@media (min-width:821px){" + S + arka("ag") + K + arka("kg") + S + " body::before{background-size:cover;background-position:center bottom}" + S + A + kart("hg", "right") + S + R + A + kart("hgt", "left") + "}\n";
+  }
   /* ARKA PLAN: her temada ve özel günde yumuşak ışıklar; çizgi, bant ya da tekrar eden desen yok.
      bg = [açık, koyu]; her biri { z: [üst, orta, alt renk], i: [[x%, y%, en%, boy%, "r,g,b", güç], …] }.
      Işıklar on iki duraklı, çan eğrisi gibi sönen geçişlerdir (kenar izi kalmaz); üstteki çok ince tanecik bantlaşmayı kırar. */
@@ -200,6 +211,7 @@
   function arkaYap(b) { return b.i.map(isik).join(",") + ",linear-gradient(180deg," + b.z[0] + "," + b.z[1] + " 52%," + b.z[2] + ")"; }
   /* takım ve doğa temalarında ışıkların altında kumaşın kıvrımı da görünür (yalnızca ışık ve gölge; renk zeminden gelir) */
   function arkaCss(r, S, K) {
+    if (sehirMi(r)) return sehirCss(r, S, K);
     var k = function (n) { var a = arkaYap(r.bg[n]); return r.id && r.s !== "" ? "url(/gorseller/tema/sahne/" + r.id + (n ? "-k" : "-a") + ".webp?v=1)," + a : a; };
     return r.bg ? S + "{--arka:" + k(0) + "}\n" + K + "{--arka:" + k(1) + "}\n" : "";
   }
@@ -281,7 +293,7 @@
     });
     document.querySelectorAll("[data-rd]").forEach(function (e) {
       var r = RENKLER.filter(function (x) { return x.id === e.getAttribute("data-rd"); })[0];
-      e.style.background = r.id ? "url(/gorseller/tema/sahne/" + r.id + "-s.webp?v=1) center/cover," + r.h : "linear-gradient(115deg,#0c1330 20%,#3a65fc 70%,#8450fb)";
+      e.style.background = r.id ? "url(/gorseller/tema/sahne/" + r.id + "-s.webp?v=2) center/cover," + r.h : "linear-gradient(115deg,#0c1330 20%,#3a65fc 70%,#8450fb)";
     });
     renkUygula();
   }

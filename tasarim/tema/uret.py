@@ -155,4 +155,5 @@ if __name__ == "__main__":
         else: takim(ad)
         arka(ad); print(ad, *[f"{os.path.getsize(f'{CIKTI}/{ad}{e}.webp') / 1024:.0f}" for e in ("", "-k", "-a")], "KB")
         im = Image.open(f"{CIKTI}/{ad}.webp").convert("RGB"); im.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(f"{CIKTI}/{ad}-t.webp", quality=80, method=6)   # sağdan sola diller
+        if ad in TAKIM and ad != "turk": os.remove(f"{CIKTI}/{ad}-k.webp"); os.remove(f"{CIKTI}/{ad}-a.webp"); print("  sayfa arkası ve düğme için sehir.py çalıştırılmalı"); continue   # takımlarda bu üçü sehir.py'den gelir
         im.crop((300, 0, 960, 330)).resize((240, 120), Image.LANCZOS).save(f"{CIKTI}/{ad}-s.webp", quality=78, method=6)                                       # tema seçme düğmesi

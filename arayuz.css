@@ -180,7 +180,7 @@ details.tk-s { display: block; } .tk-s summary { list-style: none; cursor: point
 .ay-profil .ayar-avatar-buyuk { flex: none; width: 66px; height: 66px; border: 0; overflow: hidden; background: #fff; box-shadow: none; }
 .ay-profil .av-harf { width: 100%; height: 100%; display: grid; place-items: center; background: #fff; color: var(--dolgu); font: 800 27px/1 var(--font-b); } .ay-profil .av-bos { border: 0; background: #fff; color: #4059f5; }
 .ay-pm { flex: 1; min-width: 0; } .ay-pm b { display: block; font: 800 19px/1.25 var(--font-b); letter-spacing: -.03em; overflow-wrap: anywhere; } .ay-pm small { display: block; margin-top: 3px; font: 500 14px/1.35 var(--font); color: rgba(255, 255, 255, .86); } .ay-pm small[hidden] { display: none; }
-.ay-duz { flex: none; padding: 9px 13px; border-radius: 12px; background: rgba(255, 255, 255, .17); font: 700 14px/1.2 var(--font); }
+.ay-duz { flex: none; padding: 9px 13px; border-radius: 12px; background: rgba(255, 255, 255, .17); font: 700 14px/1.2 var(--font); background: rgba(0, 0, 0, .55); }
 .ay-surum { margin: 22px 0 0; text-align: center; font-size: 13.5px; color: var(--soluk); }
 #ayar-ses-satir em { max-width: none; }
 #ayar-alt .ayar-geri-satir { margin: 2px 0 16px; gap: 12px; } #ayar-alt .ayar-geri-satir h2 { font: 800 23px/1.2 var(--font-b); letter-spacing: -.035em; }
