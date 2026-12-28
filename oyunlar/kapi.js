@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   if (window.KC_OYUN_ACIK === false) return;
-  var R = document.documentElement, MENU = /\/oyunlar\/(index\.html)?$/.test(location.pathname), DON = /^\/oyunlar\/[a-z0-9-]+\/(\?[A-Za-z0-9=&_.-]*)?$/;
+  var R = document.documentElement, MENU = /\/oyunlar\/(index\.html)?$/.test(location.pathname), DON = /^\/oyunlar\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?(\?[A-Za-z0-9=&_.-]*)?$/;
   function oku(a) { try { return JSON.parse(localStorage.getItem(a)); } catch (e) { return null; } }
   /* kayıttaki Google hesabının kimliği; misafir oturumu sayılmaz */
   function izli(v) { try { if (typeof v === "string") v = JSON.parse(v); } catch (e) { return ""; } return v && v.uid && !v.isAnonymous ? v.uid : ""; }

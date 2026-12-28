@@ -2841,10 +2841,187 @@ Mesafeler karayoluyla yaklaşıktır; adres Fırat Üniversitesi kayıt duyurusu
 Sevdiklerime ekle|Add to favourites|Li bijareyên min zêde bike|أضف إلى المفضلة
 Menüyü paylaş|Share the menu|Menuyê parve bike|مشاركة القائمة
 Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parvekirinê|صورة القائمة للمشاركة
+Vampir Köylü|Vampires and Villagers|Vampîr û Gundî|مصاصو الدماء والقرويون
+Sınıfça telefonlardan oynanır, roller gizlidir.|The whole class plays on phones, roles stay secret.|Tevahiya polê bi telefonan dilîze, rol veşartî ne.|يلعبها الصف كله من الهواتف، والأدوار سرية.
+5–60 kişilik|5–60 players|5–60 kes|5–60 لاعباً
+Vampir|Vampire|Vampîr|مصاص دماء
+Köylü|Villager|Gundî|قروي
+Doktor|Doctor|Doktor|طبيب
+Büyücü|Seer|Efsûnger|عرّاف
+Geceleri öbür vampirlerle ortak birini seçersiniz. Gündüz köylü gibi davran.|At night you and the other vampires pick one person together. By day, act like a villager.|Şevê tu û vampîrên din bi hev re kesekî hildibijêrin. Rojê wek gundiyekî tevbigere.|ليلاً تختار مع بقية مصاصي الدماء شخصاً واحداً. ونهاراً تصرّف كقروي.
+Gündüz vampirleri bulmaya çalış. Gece kimden şüphelendiğini işaretle.|Try to find the vampires by day. At night, mark who you suspect.|Rojê hewl bide vampîran bibînî. Şevê nîşan bide ku tu ji kê guman dikî.|حاول كشف مصاصي الدماء نهاراً. وليلاً حدّد من تشك فيه.
+Her gece bir kişiyi koru. Aynı kişiyi üst üste iki gece koruyamazsın.|Protect one person each night. You cannot protect the same person two nights in a row.|Her şev kesekî biparêze. Tu nikarî du şevan li pey hev heman kesî biparêzî.|احمِ شخصاً كل ليلة. لا يمكنك حماية الشخص نفسه ليلتين متتاليتين.
+Her gece merak ettiğin bir kişinin rolünü öğren.|Each night, learn the role of one person you are curious about.|Her şev rola kesekî ku tu meraq dikî hîn bibe.|اكتشف كل ليلة دور شخص يثير فضولك.
+Bu kodla açık bir oda yok|There is no open room with this code|Bi vê kodê odeyeke vekirî tune|لا توجد غرفة مفتوحة بهذا الرمز
+Bu oyun başlamış, yeni oyuncu alınmıyor|This game has started, no new players can join|Ev lîstik dest pê kiriye, lîstikvanên nû nayên girtin|بدأت هذه اللعبة ولا تقبل لاعبين جدداً
+Oda dolu|The room is full|Ode tije ye|الغرفة ممتلئة
+Hakem odayı kilitledi|The host locked the room|Hakem ode kilît kir|أقفل الحكم الغرفة
+Bu ad odada var, başka bir ad yaz|This name is taken in the room, enter another|Ev nav di odeyê de heye, navekî din binivîse|هذا الاسم مستخدم في الغرفة، اكتب اسماً آخر
+Bu ad kullanılamıyor, başka bir ad yaz|This name cannot be used, enter another|Ev nav nayê bikaranîn, navekî din binivîse|لا يمكن استخدام هذا الاسم، اكتب اسماً آخر
+Hakem seni oyundan çıkardı|The host removed you from the game|Hakem tu ji lîstikê derxistî|أخرجك الحكم من اللعبة
+Oyundan çıktın|You left the game|Tu ji lîstikê derketî|خرجت من اللعبة
+Hakem odayı kapattı|The host closed the room|Hakem ode girt|أغلق الحكم الغرفة
+Hakem odayı kapattı.|The host closed the room.|Hakem ode girt.|أغلق الحكم الغرفة.
+Oyun başka bir sekmede açıldı|The game was opened in another tab|Lîstik di hilpekîneke din de hat vekirin|فُتحت اللعبة في علامة تبويب أخرى
+Çok sık denedin, biraz bekle|Too many tries, wait a little|Te pir caran ceriband, hinekî bisekine|محاولات كثيرة، انتظر قليلاً
+Şu an çok oda açık, biraz sonra dene|Too many rooms are open right now, try again soon|Niha pir ode vekirî ne, piştî demekê biceribîne|هناك غرف كثيرة مفتوحة الآن، حاول بعد قليل
+Oda kurmak için giriş yap|Sign in to open a room|Ji bo vekirina odeyê têkeve|سجّل الدخول لإنشاء غرفة
+Bağlanılamadı, yeniden dene|Could not connect, try again|Girêdan çênebû, dîsa biceribîne|تعذر الاتصال، حاول مجدداً
+Ses ayarları|Sound settings|Mîhengên deng|إعدادات الصوت
+Müzik ve ortam|Music and ambience|Muzîk û hawîrdor|الموسيقى والأجواء
+Adını yaz, köye gir.|Enter your name and join the village.|Navê xwe binivîse, têkeve gund.|اكتب اسمك وادخل القرية.
+Sınıfta, 5–60 kişi, herkes kendi telefonunda.|In class, 5–60 people, everyone on their own phone.|Li polê, 5–60 kes, her kes bi telefona xwe.|في الصف، 5–60 شخصاً، كلٌّ من هاتفه.
+Oyun kodu|Game code|Koda lîstikê|رمز اللعبة
+Adın|Your name|Navê te|اسمك
+Köye gir|Join the village|Têkeve gund|ادخل القرية
+Hakem ol, oda kur|Be the host, open a room|Bibe hakem, ode veke|كن الحكم وأنشئ غرفة
+Hakem odayı kurar ve oyunu yönetir. Rolleri sunucu gizlice dağıtır.|The host opens the room and runs the game. The server deals the roles in secret.|Hakem odeyê vedike û lîstikê birêve dibe. Rolan server bi dizî belav dike.|ينشئ الحكم الغرفة ويدير اللعبة، ويوزع الخادم الأدوار سراً.
+Gece vampirler ortak birini seçer, doktor bir kişiyi korur, büyücü birinin rolünü öğrenir.|At night the vampires pick one person, the doctor protects someone and the seer learns a role.|Şevê vampîr bi hev re kesekî hildibijêrin, doktor kesekî diparêze, efsûnger rola kesekî hîn dibe.|ليلاً يختار مصاصو الدماء شخصاً، ويحمي الطبيب شخصاً، ويكتشف العرّاف دور أحدهم.
+Gündüz konuşur, gizli oyla birini köyden gönderirsiniz.|By day you talk, then send someone away by secret vote.|Rojê hûn diaxivin û bi dengdana veşartî kesekî ji gund dişînin.|نهاراً تتناقشون ثم تُخرجون شخصاً من القرية بتصويت سري.
+Vampirler bitince köy, sayıları kalanlara eşitlenince vampirler kazanır.|The village wins when no vampires are left. The vampires win when they equal the rest.|Dema vampîr neman gund, dema hejmara wan bi yên mayî re wekhev bû vampîr bi ser dikevin.|تفوز القرية عندما ينتهي مصاصو الدماء، ويفوزون هم عندما يتساوى عددهم مع الباقين.
+Oyun kodu 5 harf ya da rakamdır|The game code is 5 letters or digits|Koda lîstikê 5 tîp an hejmar e|رمز اللعبة مكوّن من 5 أحرف أو أرقام
+İnternet bağlantın yok|You are offline|Girêdana te ya înternetê tune|لا يوجد اتصال بالإنترنت
+Bu kişiyi seçemezsin|You cannot pick this person|Tu nikarî vî kesî hilbijêrî|لا يمكنك اختيار هذا الشخص
+Hakem oyunu durdurdu|The host paused the game|Hakem lîstik rawestand|أوقف الحكم اللعبة مؤقتاً
+Hakemin bağlantısı koptu, dönünce oyun sürecek|The host lost connection, the game continues when they return|Girêdana hakem qut bû, dema vegere lîstik dê bidome|انقطع اتصال الحكم، وستستمر اللعبة عند عودته
+Bağlantısı kopan oyuncu bekleniyor|Waiting for a disconnected player|Li benda lîstikvanê ku girêdana wî qut bûye ne|بانتظار لاعب انقطع اتصاله
+Oyuncular|Players|Lîstikvan|اللاعبون
+Elendin, artık izliyorsun. Rolünü söyleme, ipucu verme.|You are out and now watching. Do not reveal your role or give hints.|Tu derketî, êdî temaşe dikî. Rola xwe nebêje, serenaxê nede.|خرجت من اللعبة وأنت الآن متفرج. لا تكشف دورك ولا تعطِ تلميحات.
+Köydesin|You are in the village|Tu li gund î|أنت في القرية
+Hakem başlatınca kartın gelecek.|Your card arrives when the host starts.|Dema hakem dest pê bike karta te dê bê.|ستصلك بطاقتك عندما يبدأ الحكم.
+Kartın geldi|Your card is here|Karta te hat|وصلت بطاقتك
+Kimse görmeden kartını basılı tut.|Press and hold your card where no one can see.|Bêyî ku kes bibîne karta xwe pêl bike û bigire.|اضغط مطولاً على بطاقتك دون أن يراك أحد.
+Basılı tut|Press and hold|Pêl bike û bigire|اضغط مطولاً
+Rolünü görenler|Seen their role|Yên rola xwe dîtine|من رأوا أدوارهم
+Rolümü gördüm|I have seen my role|Min rola xwe dît|رأيت دوري
+Oy verdin|You voted|Te deng da|لقد صوّتَّ
+Seçimini yaptın. Kartların yalnızca basılı tutunca açılır.|You have chosen. Your cards open only while you hold them.|Te hilbijart. Kartên te tenê dema tu pêl dikî vedibin.|لقد اخترت. لا تُفتح بطاقاتك إلا أثناء الضغط عليها.
+Kime oy verdiğini yalnızca hakem görür.|Only the host sees who you voted for.|Tenê hakem dibîne ku te deng da kê.|الحكم وحده يرى لمن صوّتّ.
+Rolün|Your role|Rola te|دورك
+Bu gece|Tonight|Îşev|هذه الليلة
+Seçimini yapanlar|Have chosen|Yên hilbijartine|من اختاروا
+İkinci oylama|Second vote|Dengdana duyem|التصويت الثاني
+Oylama|Voting|Dengdan|التصويت
+Oylar eşit çıktı. Yalnızca bu kişilerden birini seç.|The vote was tied. Pick only one of these people.|Deng wekhev derketin. Tenê yek ji van kesan hilbijêre.|تعادلت الأصوات. اختر واحداً من هؤلاء فقط.
+Oylar eşit çıktı. Yalnızca bu kişiler arasından seçin.|The vote was tied. Choose only among these people.|Deng wekhev derketin. Tenê ji nav van kesan hilbijêrin.|تعادلت الأصوات. اختاروا من بين هؤلاء فقط.
+Kim köyden gitsin? Oylar gizli.|Who should leave the village? Votes are secret.|Kî ji gund here? Deng veşartî ne.|من يغادر القرية؟ التصويت سري.
+Kartında bu geceki görevin yazıyor. Sonra bir isim seç.|Your card shows tonight's task. Then pick a name.|Li ser karta te erka îşev heye. Paşê navekî hilbijêre.|مهمة الليلة مكتوبة على بطاقتك. ثم اختر اسماً.
+Seçimimi onayla|Confirm my choice|Hilbijartina min piştrast bike|تأكيد اختياري
+Oyumu ver|Cast my vote|Dengê xwe bide|أدلِ بصوتي
+Oy verenler|Have voted|Yên deng dane|من صوّتوا
+Sabah oldu|Morning has come|Bû sibe|حل الصباح
+Bu gece sen elendin.|You were eliminated last night.|Îşev tu derketî.|لقد أُقصيت هذه الليلة.
+Bu gece köyden ayrıldı.|Left the village last night.|Îşev ji gund derket.|غادر القرية هذه الليلة.
+Herkes sağ salim|Everyone is safe|Her kes sax û silamet e|الجميع بخير
+Bu gece kimse elenmedi.|No one was eliminated last night.|Îşev kes derneket.|لم يُقصَ أحد هذه الليلة.
+Tartışma|Discussion|Gotûbêj|النقاش
+Kim vampir olabilir? Konuşun, dinleyin, ikna edin.|Who could be a vampire? Talk, listen, persuade.|Kî dikare vampîr be? Biaxivin, guhdarî bikin, îqna bikin.|من قد يكون مصاص دماء؟ تحدثوا واستمعوا وأقنعوا.
+Kim vampir olabilir?|Who could be a vampire?|Kî dikare vampîr be?|من قد يكون مصاص دماء؟
+Köy kararını verdi|The village has decided|Gund biryara xwe da|قررت القرية
+Oylamayla sen elendin.|You were voted out.|Bi dengdanê tu derketî.|أُقصيت بالتصويت.
+Oylamayla köyden gönderildi.|Voted out of the village.|Bi dengdanê ji gund hat şandin.|أُخرج من القرية بالتصويت.
+Köy karar veremedi|The village could not decide|Gund nekarî biryarê bide|لم تستطع القرية أن تقرر
+Kimse gitmedi|No one left|Kes neçû|لم يغادر أحد
+Oylar yine eşit kaldı ya da kimse oy vermedi.|The votes were tied again or no one voted.|Deng dîsa wekhev man an kesî deng neda.|تعادلت الأصوات مجدداً أو لم يصوّت أحد.
+Vampirler kazandı|The vampires won|Vampîr bi ser ketin|فاز مصاصو الدماء
+Köy kazandı|The village won|Gund bi ser ket|فازت القرية
+Burada kal: hakem yeni oyunu kurunca kendiliğinden katılırsın.|Stay here: you join automatically when the host sets up a new game.|Li vir bimîne: dema hakem lîstika nû ava bike tu bixweber tevlî dibî.|ابقَ هنا: ستنضم تلقائياً عندما يبدأ الحكم لعبة جديدة.
+Bu gece onu seçtin.|You picked them tonight.|Îşev te ew hilbijart.|اخترته هذه الليلة.
+Bu gece onu koruyorsun.|You are protecting them tonight.|Îşev tu wî diparêzî.|أنت تحميه هذه الليلة.
+Ondan şüphelendin. Bunu yalnızca hakem görür.|You suspected them. Only the host sees this.|Tu jê ketî gumanê. Vê tenê hakem dibîne.|شككت فيه. الحكم وحده يرى ذلك.
+Öbür vampirler|The other vampires|Vampîrên din|بقية مصاصي الدماء
+seçti:|picked:|hilbijart:|اختار:
+henüz seçmedi|has not picked yet|hê hilnebijartiye|لم يختر بعد
+Tek vampir sensin|You are the only vampire|Tenê vampîr tu yî|أنت مصاص الدماء الوحيد
+Öğrendiklerin|What you learned|Tiştên tu hîn bûyî|ما اكتشفته
+Dün gece koruduğun|Protected last night|Yê te şeva borî parast|من حميته الليلة الماضية
+Oyundan çıkmak için geri düğmesine yeniden dokun|Tap back again to leave the game|Ji bo derketina ji lîstikê dîsa pêl bişkoka paş bike|اضغط زر الرجوع مجدداً للخروج من اللعبة
+Köye dönülüyor|Returning to the village|Vegera gund|العودة إلى القرية
+Tam ekran|Full screen|Dîmendera tije|ملء الشاشة
+Tahta ekranı|Board screen|Dîmendera textê|شاشة السبورة
+Bağlan|Connect|Girê bide|اتصال
+Hakem bekleniyor|Waiting for the host|Li benda hakem in|بانتظار الحكم
+Oyun durduruldu|Game paused|Lîstik hat rawestandin|أُوقفت اللعبة مؤقتاً
+Karekodu okut ya da adresi açıp kodu yaz.|Scan the QR code, or open the address and enter the code.|Karekodê bixwîne an navnîşanê veke û kodê binivîse.|امسح رمز QR أو افتح العنوان واكتب الرمز.
+Kartlar dağıtıldı|The cards are dealt|Kart hatin belavkirin|وُزعت البطاقات
+Kartını kimseye göstermeden basılı tut.|Press and hold your card without showing anyone.|Karta xwe bêyî ku nîşanî kesî bidî pêl bike û bigire.|اضغط مطولاً على بطاقتك دون أن تريها لأحد.
+Herkes telefonuna baksın, kimse konuşmasın.|Eyes on your phones, no talking.|Bila her kes li telefona xwe binêre, kes neaxive.|لينظر الجميع إلى هواتفهم دون كلام.
+Roller dağıtıldı|The roles are dealt|Rol hatin belavkirin|وُزعت الأدوار
+Gece|Night|Şev|الليل
+Sabah|Morning|Sibe|الصباح
+Karar|Decision|Biryar|القرار
+Herkes kartına bakıyor.|Everyone is looking at their card.|Her kes li karta xwe dinêre.|الجميع ينظر إلى بطاقته.
+Vampirler, doktor ve büyücü seçim yapıyor.|The vampires, doctor and seer are choosing.|Vampîr, doktor û efsûnger hildibijêrin.|مصاصو الدماء والطبيب والعرّاف يختارون.
+Gecenin sonucu açıklanıyor.|The night's result is being announced.|Encama şevê tê ragihandin.|تُعلن نتيجة الليل.
+Söz oyuncularda.|The players have the floor.|Gotin ya lîstikvanan e.|الكلمة للاعبين.
+Gizli oylama sürüyor.|Secret voting is under way.|Dengdana veşartî didome.|التصويت السري جارٍ.
+Oylamanın sonucu açıklanıyor.|The vote result is being announced.|Encama dengdanê tê ragihandin.|تُعلن نتيجة التصويت.
+Hakem ekranı gizli|Host screen hidden|Dîmendera hakem veşartî ye|شاشة الحكم مخفية
+Ekranı göster|Show the screen|Dîmenderê nîşan bide|إظهار الشاشة
+Oyunu sen yönet|You run the game|Tu lîstikê birêve bibe|أدِر اللعبة بنفسك
+Rolleri, seçimleri ve oyları yalnızca sen görürsün. Oyuncular giriş yapmadan kodla katılır.|Only you see the roles, choices and votes. Players join with a code, no sign-in.|Rol, hilbijartin û dengan tenê tu dibînî. Lîstikvan bê têketin bi kodê tevlî dibin.|أنت وحدك ترى الأدوار والاختيارات والأصوات. ينضم اللاعبون بالرمز دون تسجيل دخول.
+Oyuncu olarak katıl|Join as a player|Wek lîstikvan tevlî bibe|انضم كلاعب
+Oyun sunucusuna ulaşılamadı, yeniden dene|Could not reach the game server, try again|Negihişt servera lîstikê, dîsa biceribîne|تعذر الوصول إلى خادم اللعبة، حاول مجدداً
+Oda kapandı|The room is closed|Ode hat girtin|أُغلقت الغرفة
+Bağlantın koptu, oyun duraklatıldı. Yeniden bağlanılıyor|You lost connection and the game is paused. Reconnecting|Girêdana te qut bû, lîstik rawestiya. Dîsa tê girêdan|انقطع اتصالك وتوقفت اللعبة. تجري إعادة الاتصال
+Oyunu durdurdun|You paused the game|Te lîstik rawestand|أوقفت اللعبة مؤقتاً
+Kopan oyuncu bekleniyor, dönünce süre kendiliğinden sürer|Waiting for the disconnected player, the clock resumes when they return|Li benda lîstikvanê qutbûyî ne, dema vegere dem bixweber didome|بانتظار اللاعب المنقطع، ويستأنف الوقت تلقائياً عند عودته
+Oyuncular karekodu okutsun ya da kodu yazsın|Players scan the QR code or enter the code|Bila lîstikvan karekodê bixwînin an kodê binivîsin|ليمسح اللاعبون رمز QR أو يكتبوا الرمز
+Tahta ekranını aç|Open the board screen|Dîmendera textê veke|افتح شاشة السبورة
+Deneme oyuncusu ekle|Add a test player|Lîstikvanê ceribandinê lê zêde bike|أضف لاعباً تجريبياً
+Rolleri dağıt ve başlat|Deal the roles and start|Rolan belav bike û dest pê bike|وزّع الأدوار وابدأ
+Odayı kapat|Close the room|Odeyê bigire|أغلق الغرفة
+Oda kilitli, kilidi aç|Room locked, unlock it|Ode kilîtkirî ye, veke|الغرفة مقفلة، افتحها
+Yeni girişi kapat|Lock the room|Têketinên nû bigire|أوقف الانضمام
+deneme|test|ceribandin|تجريبي
+koptu|offline|qut bû|منقطع
+Henüz kimse katılmadı.|No one has joined yet.|Hê kes tevlî nebûye.|لم ينضم أحد بعد.
+Roller|Roles|Rol|الأدوار
+Sayılar kişi sayısına göre kendiliğinden ayarlanıyor.|The numbers adjust to the player count.|Hejmar li gorî hejmara lîstikvanan bixweber têne sazkirin.|تُضبط الأعداد تلقائياً حسب عدد اللاعبين.
+Önerilen sayılara dön|Use the suggested numbers|Vegere hejmarên pêşniyarkirî|العودة إلى الأعداد المقترحة
+Başlamak için en az 5 oyuncu gerekir|At least 5 players are needed to start|Ji bo destpêkê herî kêm 5 lîstikvan pêwîst in|يلزم 5 لاعبين على الأقل للبدء
+Vampir sayısı oyuncuların yarısından az olmalı|Vampires must be fewer than half the players|Divê hejmara vampîran ji nîvê lîstikvanan kêmtir be|يجب أن يكون عدد مصاصي الدماء أقل من نصف اللاعبين
+Rol sayısı oyuncu sayısını geçiyor|There are more roles than players|Hejmara rolan ji ya lîstikvanan zêdetir e|عدد الأدوار أكبر من عدد اللاعبين
+Oyunun geçmişi|Game history|Dîroka lîstikê|سجل اللعبة
+Roller aşağıda. İstersen sınıfa sen açıkla.|The roles are below. You can announce them to the class.|Rol li jêr in. Eger bixwazî tu ji polê re eşkere bike.|الأدوار في الأسفل. يمكنك إعلانها للصف.
+Oylamaya geç|Go to voting|Derbasî dengdanê bibe|انتقل إلى التصويت
+Geceyi bitir|End the night|Şevê biqedîne|أنهِ الليل
+Oylamayı bitir|End the voting|Dengdanê biqedîne|أنهِ التصويت
+Sonraki aşama|Next phase|Qonaxa din|المرحلة التالية
+Sürdür|Resume|Bidomîne|استئناف
+30 saniye|30 seconds|30 çirke|30 ثانية
+Kopanı bekle|Wait for offline|Li benda qutbûyî be|انتظر المنقطع
+Hakem ekranı gizle|Hide host screen|Dîmendera hakem veşêre|إخفاء شاشة الحكم
+Yaşayan|In the game|Yên mayî|الباقون
+Kopan|Offline|Qutbûyî|المنقطعون
+Rolünü gören|Seen their role|Yên rola xwe dîtine|من رأوا أدوارهم
+Seçimini yapan|Have chosen|Yên hilbijartine|من اختاروا
+Oy veren|Have voted|Yên deng dane|من صوّتوا
+Vampirlerin seçimi|The vampires' choice|Hilbijartina vampîran|اختيار مصاصي الدماء
+Oylar|Votes|Deng|الأصوات
+Dün gece|Last night|Şeva borî|الليلة الماضية
+Çıktı|Left|Derket|خرج
+Kartını gördü|Saw the card|Karta xwe dît|رأى بطاقته
+Bekleniyor|Waiting|Tê payîn|بالانتظار
+Oy veren olmadı|No one voted|Kesî deng neda|لم يصوّت أحد
+gönderildi|sent away|hat şandin|أُخرج
+Çıkan|Left|Yê derketî|الخارج
+Vampirler:|Vampires:|Vampîr:|مصاصو الدماء:
+Vampirler seçim yapmadı|The vampires made no choice|Vampîran hilnebijart|لم يختر مصاصو الدماء أحداً
+Korunan:|Protected:|Yê parastî:|المحمي:
+Büyücünün baktığı:|Seen by the seer:|Yê efsûnger lê nêrî:|من رآه العرّاف:
+Kimse elenmedi|No one was eliminated|Kes derneket|لم يُقصَ أحد
+Emin misin? Yeniden dokun|Are you sure? Tap again|Tu piştrast î? Dîsa pêl bike|هل أنت متأكد؟ اضغط مجدداً
+Oyundan çıkarılırsa bu oyuna geri dönemez.|Once removed, they cannot return to this game.|Heke bê derxistin nikare vegere vê lîstikê.|إذا أُخرج فلن يستطيع العودة إلى هذه اللعبة.
+Çoğu internet yokken de oynanır, reklam yok.|Most play offline too, no ads.|Piraniya wan bê înternet jî tên lîstin, reklam tune.|معظمها يعمل دون إنترنت، وبلا إعلانات.
+Odaya katılma karekodu|QR code to join the room|Karekoda tevlîbûna odeyê|رمز QR للانضمام إلى الغرفة
+Oyundan çıkar|Remove from game|Ji lîstikê derxe|أخرجه من اللعبة
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
   kaliplar: [
+    ["{n} kişi köyde", "{n} people in the village", "{n} kes li gund in", "{n} في القرية"], ["Gece {n}", "Night {n}", "Şev {n}", "الليلة {n}"], ["{n} oyuncu", "{n} players", "{n} lîstikvan", "{n} لاعبين"],
+    ["{a} azalt", "Decrease: {a}", "Kêm bike: {a}", "إنقاص: {a}"], ["{a} artır", "Increase: {a}", "Zêde bike: {a}", "زيادة: {a}"],
     ["{b}–{c} tarihleri arasında yurdumuzda ({d}) menüsü verilecektir.", "Between {b} and {c} our dorm serves this menu: {d}.", "Di navbera {b} û {c} de li wargeha me ev menu tê dayîn: {d}.", "بين {b} و{c} تُقدَّم في سكننا هذه القائمة: {d}."],
     ["{n} oyuncu bulundu", "{n} players found", "{n} lîstikvan hatin dîtin", "تم العثور على {n} لاعبين"],
     ["{n}. oldun", "You came {n}", "Tu bûyî yê {n}.", "حللت في المركز {n}"],

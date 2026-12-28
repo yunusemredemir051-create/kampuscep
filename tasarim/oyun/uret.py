@@ -30,7 +30,7 @@ def kelime():
     a = np.asarray(im, float) / 255; b = np.asarray(y, float) / 255; al = b[..., 3:] * .93
     return Image.fromarray(((a * (1 - al) + a * b[..., :3] * 1.05 * al).clip(0, 1) * 255).astype("uint8"))   # mürekkep: kâğıdın dokusu altından görünür
 
-KAPAK = {"yilan": 19, "2048": 20, "sudoku": 21, "hafiza": 22, "refleks": 23, "bilgi": 24, "kelime-avi": 0, "yalancilar-kahvesi": -1}
+KAPAK = {"yilan": 19, "2048": 20, "sudoku": 21, "hafiza": 22, "refleks": 23, "bilgi": 24, "kelime-avi": 0, "vampir-koylu": 25, "yalancilar-kahvesi": -1}
 ZEMIN = {"2048": 78, "sudoku": 80, "hafiza": 82, "kelime-avi": 84, "refleks": 86, "bilgi": 88, "sahne": 39}
 NESNE = {91: "anahtar kabuk saat kus cay topac cezve elma pusula eldiven mum gemi", 92: "kamera at keman fener kozalak gozluk seker tuy araba nar can mercek"}
 is_ = sys.argv[2:] or ["kapak", "zemin", "nesne", "doku"]

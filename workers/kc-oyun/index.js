@@ -20,6 +20,7 @@
 //   POST /fotokaldir { foto }            → yalnızca yönetici: fotoğrafı siler, sahibi 30 gün yeni fotoğraf yükleyemez
 //   POST /sikayetler { sil? }            → yalnızca yönetici: masalardan gelen şikâyetler
 //   POST /duello { oyun, sev, tur }      → { kod } ; GET /duello/KOD (WebSocket)  karşılıklı oyunlar, bkz. duello.js
+//   POST /vampir { kod? } (giriş şart) → { kod, an } ; GET /vampir/KOD (WebSocket)  Vampir Köylü, bkz. vampir.js
 //   POST /cikar  { ad }                  → yalnızca yönetici (Firebase hesabındaki admin yetki kaydı; bkz. firebase/yonetici/OKU.md): oyuncuyu tablodan çıkarır, yeniden yazmasını engeller
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
@@ -28,6 +29,7 @@ import yilanBolum from "../../oyunlar/veri/bolum-yilan.json";
 import kelimeler from "../../oyunlar/veri/kelimeler.json";
 import sorular from "../../oyunlar/veri/sorular.json";
 import { Masa as MasaTemel, Salon } from "./masa.js";
+import { Koy as KoyTemel } from "./vampir.js";
 import { Duello as DuelloTemel } from "./duello.js";
 import sudoku from "../../oyunlar/veri/sudoku.json";
 
@@ -343,6 +345,9 @@ export class Duello extends DuelloTemel {
   }
 }
 const duelloN = env => env.DUELLO.get(env.DUELLO.idFromName("duello"));
+/* Vampir Köylü odaları (vampir.js) */
+export class Koy extends KoyTemel { constructor(ctx, env) { super(ctx, { adBak: a => { try { return adBak(a); } catch (e) { return ""; } }, hataYaz: h => tabloN(env).hataYaz(h) }); } }
+const koyN = env => env.KOY.get(env.KOY.idFromName("koy"));
 
 const YOLLAR = { "GET /tablo": "tablo", "POST /basla": "basla", "POST /ad": "ad", "POST /oturum": "oturum", "POST /cikis": "cikis", "POST /bitir": "bitir", "POST /sil": "sil", "POST /cikar": "cikar", "POST /altin": "altin", "POST /sikayetler": "sikayetler", "POST /gunluk": "gunluk", "POST /foto": "foto", "POST /fotosikayet": "fotosikayet", "POST /fotokaldir": "fotokaldir", "POST /hata": "hata", "POST /hatalar": "hatalar", "POST /yilan": "yilan" };
 export default {
@@ -365,6 +370,11 @@ export default {
       if (req.method === "POST" && u.pathname === "/duello") {
         if (!izin.includes(o)) return ver({ hata: "kaynak" }, 403); const g = await req.json().catch(() => null) || {}, s = await duelloN(env).bul({ oyun: g.oyun, sev: g.sev, tur: g.tur }, req.headers.get("CF-Connecting-IP") || "");
         return s.kod ? ver(s) : ver(s, s.hata === "oyun" ? 400 : 429);
+      }
+      if (/^\/vampir\/[A-Z0-9]{5}$/.test(u.pathname) && req.headers.get("Upgrade") === "websocket") return izin.includes(o) ? koyN(env).fetch(req) : ver({ hata: "kaynak" }, 403);
+      if (req.method === "POST" && u.pathname === "/vampir") {
+        if (!izin.includes(o)) return ver({ hata: "kaynak" }, 403); const k = await kimlik(req, env); if (!k || !await tabloN(env).masaKisi(k, null)) return ver({ hata: "giris" }, 401);
+        const g = await req.json().catch(() => null) || {}, s = await koyN(env).kur(k.uid, typeof g.kod === "string" ? g.kod.slice(0, 5) : ""); return ver(s, s.hata ? s.hata === "yok" ? 404 : 429 : 200);
       }
       const yol = YOLLAR[req.method + " " + u.pathname]; if (!yol) return ver({ hata: "yol" }, 404);
       let g = { oyun: u.searchParams.get("oyun") };
