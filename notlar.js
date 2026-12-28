@@ -168,7 +168,7 @@
       (r.konu.length ? '<h2 class="kg">Konular</h2>' + unite(r.konu.slice(0, 20)) : "") + (r.ic.length ? '<h2 class="kg">Notların içinde geçenler</h2>' + unite(r.ic.slice(0, 20)) : "");
     if (h) return not + h;
     if (!icerik && yukleniyor) return '<p class="nt-yakin" role="status">Notların içinde aranıyor…</p>';
-    return '<div class="kb"><img class="kb-g" src="/gorseller/bos-ekran.webp" alt="" loading="lazy"><h3>Sonuç bulunamadı</h3><p>Ders adını, hocayı ya da konuyu farklı yazmayı dene.</p><button type="button" class="kd ikincil" data-ni="istek" data-ders="' + e(q) + '">Not isteği gönder</button></div>';
+    return '<div class="kb"><img class="kb-g" src="/gorseller/sayfa/bos.webp?v=1" alt="" loading="lazy"><h3>Sonuç bulunamadı</h3><p>Ders adını, hocayı ya da konuyu farklı yazmayı dene.</p><button type="button" class="kd ikincil" data-ni="istek" data-ders="' + e(q) + '">Not isteği gönder</button></div>';
   }
   function icerikYukle() {
     if (icerik || yukleniyor) return; yukleniyor = true;
@@ -222,7 +222,7 @@
   }
   function inenSil(y) { caches.open("kc-indir-1").then(function (c) { return c.keys().then(function (l) { return Promise.all(l.filter(function (r) { return new URL(r.url).pathname.indexOf("/notlar/" + y + "/") >= 0; }).map(function (r) { return c.delete(r); })); }); }).then(inenler); }
 
-  kok.innerHTML = '<header class="kh"><div class="kh-yazi"><small>Not, çıkmış soru, prova</small><h1>Ders notları</h1></div><img src="gorseller/ders-notlari.webp" alt="" width="720" height="606" loading="lazy"></header>' +
+  kok.innerHTML = '<header class="kh kh-esya"><div class="kh-yazi"><small>Not, çıkmış soru, prova</small><h1>Ders notları</h1></div><picture><source media="(min-width:821px)" srcset="/gorseller/sayfa/notlar.webp?v=1" width="1000" height="597"><img src="/gorseller/sayfa/notlar-d.webp?v=1" alt="" width="560" height="865"></picture></header>' +
     '<label class="nt-ara">' + ARA + '<input type="search" placeholder="Ders, konu ya da hoca ara" autocomplete="off" enterkeyhint="search"></label>' +
     '<div class="ks nt-yol" role="group" aria-label="Notlar"><button type="button" data-sekme="benim">Derslerim</button><button type="button" data-sekme="hepsi">Bütün dersler</button></div><div id="nt-g"></div>';
   ara = kok.querySelector("input"); var araZ = 0;

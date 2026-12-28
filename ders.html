@@ -462,8 +462,8 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
-<link rel="stylesheet" href="/arayuz.css?v=10">
-<script src="/tema.js?v=37"></script>
+<link rel="stylesheet" href="/arayuz.css?v=11">
+<script src="/tema.js?v=38"></script>
 <script src="/duyuru.js?v=5" defer></script>
 <script defer src="/ozelgun.js?v=20"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));</script>
@@ -626,7 +626,7 @@ function listeCiz() {
   const cozulen = ders.uniteler.reduce((t, u) => { const k = oku(anahtar(u.no)); return t + (k ? k.cevap || 0 : 0); }, 0);
   if (!sek.some(x => x[0] === listeSekme) && sek.length) listeSekme = sek[0][0];
   let h = `
-    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : /^\S{12,}$/.test(ders.ad) ? " tek-kelime" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/ders-sayfasi.webp" alt="" class="dibe"></header>
+    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : /^\S{12,}$/.test(ders.ad) ? " tek-kelime" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="/gorseller/sayfa/notlar.webp?v=1" alt="" width="1000" height="597" class="dibe"></header>
     <div class="ds-ust"><div><p class="ds-ozet">${[uniteSay ? uniteSay + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : "", dizin.s ? dizin.s + " sayfa not" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
       ${dizin.g ? `<p class="ds-ozet">Güncelleme: ${guncel()}</p>` : ""}</div>
       <button type="button" class="ds-fav" aria-pressed="${favMi()}" aria-label="${favMi() ? "Favorilerden çıkar" : "Favorilere ekle"}">${ikonKalp}</button></div>
@@ -658,7 +658,7 @@ function kocKart() {
   let st = null; try { st = JSON.parse(localStorage.getItem("kc-koc:" + kid)); } catch (e) {}
   const ogr = st && st.konu ? Object.keys(st.konu).filter(n => +n <= kn && st.konu[n].gecti).length : 0;
   const alt = !st || !st.seviye ? (ders.koc_alt || "Seviye tespitiyle başla · sana özel plan, anlatım, alıştırma ve gerçek sınav simülasyonu") : ogr + " / " + kn + " konu öğrenildi · kaldığın yerden devam et";
-  return `<a class="koc-kart" href="${ders.koc}"><img class="koc-g" src="gorseller/sinav-kocum.webp" alt="" width="810" height="840">
+  return `<a class="koc-kart" href="${ders.koc}"><img class="koc-g" src="/gorseller/sayfa/koc.webp?v=1" alt="" width="800" height="776">
     <div><b>Sınav Koçum</b><span>${alt}</span>${st && st.seviye ? `<i class="koc-cubuk"><em style="width:${Math.round(Math.min(ogr, kn) / kn * 100)}%"></em></i>` : ""}</div><span class="koc-ok">›</span></a>`;
 }
 function cikmisHtml() {

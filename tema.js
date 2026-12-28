@@ -9,6 +9,7 @@
   var HERKESE_ACIK = true;
 
   var kok = document.documentElement;
+  var saat = new Date().getHours(); if (saat >= 7 && saat < 17) kok.setAttribute("data-gunduz", "");   // ana sayfadaki kampüs: gündüz mü gece mi (arayuz.css)
   function oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function yaz(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function stil(css) { var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }
@@ -211,9 +212,10 @@
   function arkaYap(b) { return b.i.map(isik).join(",") + ",linear-gradient(180deg," + b.z[0] + "," + b.z[1] + " 52%," + b.z[2] + ")"; }
   /* takım ve doğa temalarında ışıkların altında kumaşın kıvrımı da görünür (yalnızca ışık ve gölge; renk zeminden gelir) */
   function arkaCss(r, S, K) {
-    if (sehirMi(r)) return sehirCss(r, S, K);
+    if (sehirMi(r)) return sehirCss(r, S, K); var kam = "";
+    if (r.id && r.s !== "") kam = S + ":not(.ozel):not(.rz) body #ana>.afis{background:var(--sahne)}\n";   // doğa temaları ve Türk: kampüs yerine kendi sahneleri
     var k = function (n) { var a = arkaYap(r.bg[n]); return r.id && r.s !== "" ? "url(/gorseller/tema/sahne/" + r.id + (n ? "-k" : "-a") + ".webp?v=1)," + a : a; };
-    return r.bg ? S + "{--arka:" + k(0) + "}\n" + K + "{--arka:" + k(1) + "}\n" : "";
+    return kam + (r.bg ? S + "{--arka:" + k(0) + "}\n" + K + "{--arka:" + k(1) + "}\n" : "");
   }
   var TANECIK = null;
   function tanecik() {                                   // telefonun gerçek pikseli boyutunda, gözle seçilmeyen gürültü
