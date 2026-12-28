@@ -53,6 +53,7 @@
     sekme: function () { temas(250, 0.10); },
     tik: function () { temas(210, 0.07); },
     yildiz: function () { kece(N.D5, 0, 0.24, 0.09); kece(N.Fs5, 0.07, 0.28, 0.08); kece(N.A5, 0.14, 0.5, 0.07); },
+    tiz: function () { kece(N.A5, 0, 0.3, 0.2); }, kalin: function () { kece(N.A3, 0, 0.4, 0.3); },
     yenile: function () { kece(N.A4, 0, 0.2, 0.07); kece(N.B4, 0.06, 0.2, 0.07); kece(N.E5, 0.12, 0.36, 0.07); }
   };
   var acik = true; try { acik = localStorage.getItem("kc-ses") !== "0"; } catch (e) {}
@@ -65,6 +66,7 @@
     },
     titret: function (ms) { if (acik && navigator.vibrate) try { navigator.vibrate(ms || 8); } catch (e) {} },
     acik: function (v) { if (v === undefined) return acik; acik = !!v; try { localStorage.setItem("kc-ses", acik ? "1" : "0"); } catch (e) {} return acik; },
+    gecikme: function () { return ctx ? ((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000 : 0; },   // sesin hoparlöre varma süresi (ms); tepki ölçülürken düşülür
     calisiyor: function () { var c = hazir(); return !!c && c.state === "running"; },
     adlar: Object.keys(SESLER),
     /* test: çevrimdışı çiz, tepe ve süre döndür */

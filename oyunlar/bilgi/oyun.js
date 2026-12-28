@@ -2,11 +2,12 @@
    { "Kategori": [[soru, doğru, yanlış, yanlış, yanlış], …] } — şıklar her seferinde karışır; görülen soru, kategori bitene dek yinelenmez. */
 (function () {
   "use strict";
-  var K = KC_OYUN, SURE = 20, D, soru, i, puan, dogru, seri, kal, son, kayit, id = 0, cevapli, yari, sev;
+  var K = KC_OYUN, SURE = 20, D, soru, i, puan, dogru, seri, kal, son, kayit, id = 0, cevapli, yari, sev, gec = 0;
   var oyun = K.kur({
     id: "bilgi", ad: "Bilgi Yarışması",
     anlat: ["10 soru, her soru için 20 saniye.", "Hızlı cevap ve art arda doğru daha çok puan getirir.", "Yarı yarıya hakkın bir turda bir kez geçerli."],
     seviyeler: [["karisik", "Karışık"], ["Genel kültür", "Genel kültür"], ["Bilim", "Bilim"], ["Tarih", "Tarih"], ["Teknoloji", "Teknoloji"], ["Coğrafya", "Coğrafya"], ["Üniversite hayatı", "Üniversite hayatı"]],
+    karsiAnlat: "Soru herkese aynı anda gelir, puanı en yüksek olan kazanır.", bolum: { gorev: function (n, v) { return [v[n][0], v[n][2].length + " sorudan en az " + v[n][1] + " tanesini bil"]; }, basla: function (n, v) { bolumTur(v[n]); } },
     basla: basla, karsi: karsi, dur: function () { cancelAnimationFrame(id); id = 0; }, surdur: function () { if (!cevapli && soru) { son = performance.now(); say(son); } }
   });
   function gorulen() { try { return JSON.parse(localStorage.getItem("kc-oyun-bilgi")) || {}; } catch (e) { return {}; } }
@@ -36,11 +37,16 @@
       oyun.alt.innerHTML = '<div class="bl-son ' + (ok ? "ok" : "yok") + '"><b>' + (ok ? "Doğru" : e.c[m.ben] < 0 ? "Süre doldu" : "Yanlış") + "</b>" + (ok ? '<span data-ceviri-yok>+' + (+e.ek[m.ben]) + "</span>" : "") + '</div><p class="kr-n"></p>';
     };
   }
+  /* bölüm: beş sabit soru; konu ve geçme sınırı oyunlar/veri/bolum-bilgi.json içindedir */
+  function bolumTur(b) { soru = b[2].map(function (s, x) { return [b[0], s, x]; }); gec = b[1]; tur(); }
   function kurTur() {
     if (sev === "karisik") { var a = K.karistir(Object.keys(D)); soru = []; a.forEach(function (ad, x) { soru = soru.concat(sec(ad, x < 4 ? 2 : 1)); }); soru = K.karistir(soru); } else soru = sec(sev, 10);
+    tur();
+  }
+  function tur() {
     i = 0; kayit = []; puan = 0; dogru = 0; seri = 0; yari = true; oyun.alan.classList.add("bl-alan"); goster();
   }
-  function cubuk() { oyun.cubuk([["Soru", (i + 1) + "/10"], ["Puan", K.sayi(puan)], ["Doğru", dogru]]); }
+  function cubuk() { oyun.cubuk(oyun.bolum != null ? [["Soru", (i + 1) + "/" + soru.length], ["Doğru", dogru + "/" + gec]] : [["Soru", (i + 1) + "/10"], ["Puan", K.sayi(puan)], ["Doğru", dogru]]); }
   function goster() {
     var s = soru[i]; cevapli = false; kal = SURE; cubuk();
     oyun.alan.innerHTML = '<div class="bl"><div class="bl-s"><i></i></div><small class="bl-k" data-baglam="oyun">' + s[0] + '</small><h2 data-ceviri-yok data-yalniz-tr></h2><div class="bl-c" data-ceviri-yok data-yalniz-tr></div></div>'; oyun.alan.querySelector("h2").textContent = s[1][0];
@@ -56,9 +62,9 @@
     var ok = b && b.dataset.d, ek = 0; oyun.alan.querySelectorAll(".bl-c button").forEach(function (x) { x.disabled = true; if (x.dataset.d) x.classList.add("dogru"); else if (x === b) x.classList.add("yanlis"); else x.classList.add("sonuk"); });
     if (ok) { dogru++; seri++; ek = KC_KURAL.bilgi.puan(kal, seri); puan += ek; K.ses("basari"); K.titret(12); } else { seri = 0; K.ses("hata"); K.titret(40); }
     cubuk();
-    oyun.alt.innerHTML = '<div class="bl-son ' + (ok ? "ok" : "yok") + '"><b>' + (ok ? "Doğru" : b ? "Yanlış" : "Süre doldu") + "</b>" + (ok ? '<span data-ceviri-yok>+' + ek + "</span>" : "") + '</div><button type="button" class="kd" id="bl-i"><span>' + (i === 9 ? "Sonucu gör" : "Sıradaki soru") + "</span></button>";
-    var d = document.getElementById("bl-i"); d.onclick = function () { if (!oyun.oynuyor()) return; if (i === 9) bitti(); else { i++; goster(); oyun.alan.scrollTop = 0; } }; d.focus({ preventScroll: true });
+    oyun.alt.innerHTML = '<div class="bl-son ' + (ok ? "ok" : "yok") + '"><b>' + (ok ? "Doğru" : b ? "Yanlış" : "Süre doldu") + "</b>" + (ok ? '<span data-ceviri-yok>+' + ek + "</span>" : "") + '</div><button type="button" class="kd" id="bl-i"><span>' + (i === soru.length - 1 ? "Sonucu gör" : "Sıradaki soru") + "</span></button>";
+    var d = document.getElementById("bl-i"); d.onclick = function () { if (!oyun.oynuyor()) return; if (i === soru.length - 1) bitti(); else { i++; goster(); oyun.alan.scrollTop = 0; } }; d.focus({ preventScroll: true });
   }
-  function bitti() { oyun.bitir({ puan: puan, kayit: { s: kayit }, baslik: dogru === 10 ? "Kusursuz tur" : dogru >= 7 ? "Çok iyi" : dogru >= 4 ? "Fena değil" : "Bir tur daha dene", satirlar: [["Doğru", dogru + "/10"], ["Yanlış", 10 - dogru]], bekle: 100 }); }
+  function bitti() { if (oyun.bolum != null) { var ok = dogru >= gec; return oyun.bolumBitir({ gecti: ok, yildiz: ok ? KC_BOLUM.bilgiYildiz(dogru) : 0, baslik: ok ? "" : "Bu kez yetmedi", satirlar: [["Doğru", dogru + "/" + soru.length], ["Gereken", gec]], bekle: 100 }); } oyun.bitir({ puan: puan, kayit: { s: kayit }, baslik: dogru === 10 ? "Kusursuz tur" : dogru >= 7 ? "Çok iyi" : dogru >= 4 ? "Fena değil" : "Bir tur daha dene", satirlar: [["Doğru", dogru + "/10"], ["Yanlış", 10 - dogru]], bekle: 100 }); }
   addEventListener("keydown", function (e) { var n = "1234".indexOf(e.key); if (n < 0) n = "abcd".indexOf(e.key.toLowerCase()); if (n >= 0 && e.key && oyun.oynuyor()) { var b = oyun.alan.querySelectorAll(".bl-c button")[n]; if (b && !b.disabled) b.click(); } });
 })();

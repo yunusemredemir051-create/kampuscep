@@ -103,7 +103,7 @@
     return { N: N, konu: konu, g: g, hedef: hedef };
   }
   function kelimeKur(r, kume, sev, haric) {
-    var s = KSEV[sev], t = null; for (var d = 0; d < 400 && !t; d++) t = kelimeYerles(r, kume, s, haric); if (!t) hata("tahta");
+    var s = Array.isArray(sev) ? sev : KSEV[sev], t = null; for (var d = 0; d < 400 && !t; d++) t = kelimeYerles(r, kume, s, haric); if (!t) hata("tahta");
     var N = t.N, bosl = t.g.map(function (x) { return !x; });
     for (d = 0; d < 60; d++) {
       t.g = t.g.map(function (x, i) { return bosl[i] ? HARF[Math.floor(r() * HARF.length)] : x; });
@@ -117,7 +117,7 @@
   function kelimeBul(t, a) { var w = kelimeOku(t, a), x = w.split("").reverse().join(""); return t.hedef.filter(function (h) { return !h.b && (h.w === w || h.w === x); })[0]; }
   function kelimePuan(t, sev, ip, sn) { var s = KSEV[sev]; return Math.max(0, t.hedef.reduce(function (p, x) { return p + (x.b ? x.w.length * 10 * s[5] : 0); }, 0) - ip * 15 * s[5]) + (sn == null ? 0 : Math.max(0, s[6] - sn) * s[5]); }
   function dogrulaKelime(t, sev, k, veri) {
-    if (!KSEV[sev] || !Array.isArray(k.b) || k.b.length > 20 || !tam(k.ip, 0, 3) || !tam(k.sn, 0, 86400) || typeof k.haric !== "string") hata("kayit");
+    if (typeof sev !== "string" || !KSEV[sev] || !Array.isArray(k.b) || k.b.length > 20 || !tam(k.ip, 0, 3) || !tam(k.sn, 0, 86400) || typeof k.haric !== "string") hata("kayit");
     var d = kelimeKur(rastgele(t), veri.kelimeler, sev, k.haric), N = d.N;
     k.b.forEach(function (a) { if (!Array.isArray(a) || a.length !== 4 || !a.every(function (x) { return tam(x, 0, N - 1); })) hata("yer"); var x = kelimeBul(d, a); if (!x) hata("kelime"); x.b = true; });
     if (d.hedef.some(function (h) { return !h.b; })) hata("bitmemis"); if (k.sn < d.hedef.length * 0.7) hata("sure");

@@ -5,6 +5,127 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Isınma|Warm-up|Germbûn|الإحماء
+Hamle sınırı|Move limit|Sînorê gavan|حد الحركات
+Küçük tahta|Small board|Texteya biçûk|لوحة صغيرة
+Taş bloklar|Stone blocks|Blokên kevirî|كتل حجرية
+Buzları kır|Break the ice|Qeşayê bişkîne|اكسر الجليد
+Uzun tahta|Long board|Texteya dirêj|لوحة طويلة
+Say ve birleştir|Count and merge|Bijmêre û bike yek|عُدّ وادمج
+Geniş tahta|Wide board|Texteya fireh|لوحة واسعة
+Dar geçit|Narrow pass|Derbasgeha teng|ممر ضيق
+Usta|Master|Hosta|محترف
+Rahat|Relaxed|Rihet|مريح
+Orta üstü|Upper medium|Li ser navîn|فوق المتوسط
+Zorlu|Tough|Dijwar|شاق
+Çok zor|Very hard|Pir zor|صعب جدًا
+Sayılı hak|Limited tries|Mafê sînorkirî|محاولات محدودة
+Yer değiştirenler|Shifting cards|Kartên ku cih diguherînin|بطاقات متنقلة
+Zamana karşı|Against the clock|Li dijî demê|ضد الوقت
+Üçlüler|Triples|Sêlî|ثلاثيات
+Büyük tahta|Big board|Texteya mezin|لوحة كبيرة
+Hızlı değişim|Quick swaps|Guherîna bilez|تبديل سريع
+Karışan üçlüler|Shuffling triples|Sêliyên tevlihev|ثلاثيات متبدلة
+Uzun tur|Long round|Gera dirêj|جولة طويلة
+Düz yazılar|Straight words|Peyvên rast|كلمات مستقيمة
+Çapraz bakış|Diagonal look|Nêrîna xaçerê|نظرة قطرية
+Kalabalık tahta|Crowded board|Texteya qerebalix|لوحة مزدحمة
+Tersten oku|Read backwards|Berevajî bixwîne|اقرأ بالعكس
+Gizli liste|Hidden list|Lîsteya veşartî|قائمة مخفية
+Gizli ve ters|Hidden and reversed|Veşartî û berevajî|مخفية ومعكوسة
+Yeşili bekle|Wait for green|Li benda kesk be|انتظر الأخضر
+Doğru şekil|The right shape|Şiklê rast|الشكل الصحيح
+Sırayı hatırla|Remember the order|Rêzê bi bîr bîne|تذكر الترتيب
+Sayıları bul|Find the numbers|Hejmaran bibîne|جد الأرقام
+Yazı yanıltır|Words deceive|Nivîs dixapîne|الكتابة تخدع
+Kulağını aç|Listen closely|Guhê xwe veke|أصغِ جيدًا
+Çabuk karar|Quick decision|Biryara bilez|قرار سريع
+Tersine sıra|Reverse order|Rêza berevajî|ترتيب معكوس
+İki aşama|Two stages|Du qonax|مرحلتان
+Biraz düşün|Think a little|Hinekî bifikire|فكّر قليلًا
+Edebiyat|Literature|Wêje|الأدب
+Sanat ve müzik|Art and music|Huner û muzîk|الفن والموسيقى
+Spor|Sports|Werziş|الرياضة
+Dil ve anlam|Language and meaning|Ziman û wate|اللغة والمعنى
+Bölümler yüklenemedi. İnternete bir kez bağlanıp yeniden dene.|The levels couldn't load. Go online once and try again.|Ast nehatin barkirin. Carekê bikeve înternetê û dîsa biceribîne.|تعذّر تحميل المراحل. اتصل بالإنترنت مرة ثم أعد المحاولة.
+Önceki bölümler|Previous levels|Astên berê|المراحل السابقة
+Sonraki bölümler|Next levels|Astên paşê|المراحل التالية
+Sıradaki bölüm|Next level|Asta din|المرحلة التالية
+Bütün bölümler@oyun|All levels|Hemû ast|كل المراحل
+Bölümü geçtin|Level complete|Te ast derbas kir|اجتزت المرحلة
+Bütün bölümleri bitirdin.|You've finished every level.|Te hemû ast qedandin.|أنهيت كل المراحل.
+Olmadı|Not this time|Nebû|لم تنجح
+Bölümler|Levels|Ast|المراحل
+Serbest|Free play|Azad|لعب حر
+Sonsuz|Endless|Bêdawî|بلا نهاية
+Karşılıklı|Versus|Li hember hev|مواجهة
+Oyun türü|Game mode|Cureyê lîstikê|نوع اللعب
+Bölümden çık|Leave level|Ji astê derkeve|اخرج من المرحلة
+MAVİ|BLUE|ŞÎN|أزرق
+KIRMIZI|RED|SOR|أحمر
+SARI|YELLOW|ZER|أصفر
+YEŞİL|GREEN|KESK|أخضر
+MOR|PURPLE|MOR|بنفسجي
+Yalnızca mavi daireye dokun|Tap only the blue circle|Tenê li çembera şîn bixe|المس الدائرة الزرقاء فقط
+Yalnızca kırmızı kareye dokun|Tap only the red square|Tenê li çargoşeya sor bixe|المس المربع الأحمر فقط
+Yalnızca sarı üçgene dokun|Tap only the yellow triangle|Tenê li sêgoşeya zer bixe|المس المثلث الأصفر فقط
+Yalnızca yeşil altıgene dokun|Tap only the green hexagon|Tenê li şeşgoşeya kesk bixe|المس المسدس الأخضر فقط
+Yalnızca mor yıldıza dokun|Tap only the purple star|Tenê li stêrka mor bixe|المس النجمة البنفسجية فقط
+Yalnızca turuncu baklavaya dokun|Tap only the orange diamond|Tenê li elmasa porteqalî bixe|المس المعيّن البرتقالي فقط
+Aşama|Stage|Qonax|المرحلة
+Kutu|Boxes|Qutî|المربعات
+Hata hakkı|Mistakes left|Mafê şaşiyê|أخطاء مسموحة
+Hazırsan dokun|Tap when ready|Heke amade yî bixe|المس عندما تستعد
+Yazı ile rengi aynıysa dokun|Tap if the word matches its colour|Heke nivîs û reng yek bin bixe|المس إذا طابقت الكلمة لونها
+Yeşil yanınca dokun|Tap when it turns green|Dema kesk bibe bixe|المس عندما يصبح أخضر
+Tiz sesi duyunca dokun|Tap when you hear the high note|Dema dengê zirav bibihîzî bixe|المس عند سماع النغمة الحادة
+Kutuları izle, tersten bas|Watch the boxes, then tap in reverse|Li qutiyan temaşe bike, berevajî bixe|راقب المربعات ثم المسها بالعكس
+Kutuları izle, aynı sırayla bas|Watch the boxes, then repeat the order|Li qutiyan temaşe bike, bi heman rêzê bixe|راقب المربعات ثم كرر الترتيب
+Sayılara sırayla dokun|Tap the numbers in order|Bi rêzê li hejmaran bixe|المس الأرقام بالترتيب
+Telefonunun sesi açık olsun. Hazırsan dokun|Turn your volume up. Tap when ready|Bila dengê telefonê vekirî be. Heke amade yî bixe|شغّل صوت هاتفك. المس عندما تستعد
+Sesin kapalı: ekranda “Tiz” yazınca dokun. Hazırsan başla|Sound is off: tap when “High” appears. Start when ready|Deng girtî ye: dema “Zirav” derkeve bixe. Heke amade yî dest pê bike|الصوت مغلق: المس عندما تظهر كلمة «حاد». ابدأ عندما تستعد
+Dinle|Listen|Guhdarî bike|استمع
+Kalın|Low|Stûr|غليظ
+Tiz|High|Zirav|حاد
+Sınır|Limit|Sînor|الحد
+Biraz yavaş kaldın|A little too slow|Tu hinekî hêdî mayî|كنت بطيئًا قليلًا
+Üç kez erken bastın|You tapped early three times|Te sê caran zû lê xist|ضغطت مبكرًا ثلاث مرات
+Geçen|Passed|Derbasbûyî|ما مرّ
+Yanlışa dokundun|You tapped the wrong one|Te li ya şaş xist|لمست الخطأ
+Birini kaçırdın|You missed one|Te yek ji dest da|فاتك واحد
+Şimdi tersten bas|Now tap in reverse|Niha berevajî bixe|الآن المس بالعكس
+Şimdi sen bas|Your turn|Niha tu bixe|دورك الآن
+Olmadı, bir kez daha izle|Not quite, watch once more|Nebû, carek din temaşe bike|لم تنجح، شاهد مرة أخرى
+Sıra karıştı|Wrong order|Rêz tevlihev bû|اختلط الترتيب
+Yanlış dokunuş 1 saniye götürür|A wrong tap costs 1 second|Lêdana şaş 1 saniyeyê dibe|اللمسة الخاطئة تخصم ثانية
+Bulunan|Found|Hatine dîtin|ما وُجد
+İkiniz de aynı taşlarla başlarsınız. Süre bitince puanı yüksek olan kazanır.|You both start with the same tiles. The higher score wins when time runs out.|Hûn her du bi heman keviran dest pê dikin. Dema wext qediya, yê xwedî puana bilind bi ser dikeve.|تبدآن بالقطع نفسها. عند انتهاء الوقت يفوز صاحب النقاط الأعلى.
+Buzu kır|Break the ice|Qeşayê bişkîne|اكسر الجليد
+Buz, yanında birleştirme yapınca kırılır|Ice breaks when you merge next to it|Qeşa dema li kêlekê bikî yek dişkê|ينكسر الجليد عند الدمج بجواره
+Taş bloklar yerinden oynamaz|Stone blocks never move|Blokên kevirî ji cihê xwe naleqin|الكتل الحجرية لا تتحرك
+Kalan hamle|Moves left|Gavên mayî|الحركات المتبقية
+En büyük|Largest|Ya herî mezin|الأكبر
+Kalan buz|Ice left|Qeşaya mayî|الجليد المتبقي
+Hamlen bitti|Out of moves|Gavên te qediyan|انتهت حركاتك
+Tahta doldu|The board is full|Texte tije bû|امتلأت اللوحة
+Aynı bulmacayı önce bitiren kazanır. Yanlış yazan 5 saniye bekler.|First to finish the same puzzle wins. A wrong number costs a 5-second wait.|Yê ku heman xaçepirsê pêşî biqedîne bi ser dikeve. Yê şaş binivîse 5 saniyeyan disekine.|من ينهي اللغز نفسه أولًا يفوز. من يخطئ ينتظر 5 ثوانٍ.
+Az hata ve az ipucuyla üç yıldız al|Few mistakes and hints earn three stars|Bi kêm şaşî û kêm serişteyan sê stêrkan bistîne|أخطاء وتلميحات أقل تمنحك ثلاث نجوم
+Kaldığın yerden sürecek|Continues where you left off|Dê ji cihê ku te hiştî bidome|سيستمر من حيث توقفت
+Sırayla iki kart açılır. Eşi bulan bir daha oynar.|Take turns flipping two cards. Find a pair and play again.|Bi dorê du kart tên vekirin. Yê cotê bibîne dîsa dilîze.|يُكشف بطاقتان بالتناوب. من يجد زوجًا يلعب مجددًا.
+Kalan hak|Tries left|Mafê mayî|المحاولات المتبقية
+Üçlü|Triples|Sêlî|الثلاثيات
+Açış|Turns|Vekirin|الكشف
+Hakkın bitti|Out of tries|Mafê te qediya|انتهت محاولاتك
+Kartlar yer değiştirdi|The cards swapped places|Kartan cih guhertin|تبدلت أماكن البطاقات
+Aynı tahtada kelimeyi ilk çizen kapar.|On the same board, the first to mark a word takes it.|Li ser heman texteyê, yê ku peyvê pêşî xêz bike distîne.|على اللوحة نفسها، من يحدد الكلمة أولًا يأخذها.
+Kelimeler sağa ve aşağı yazılı|Words run right and down|Peyv ber bi rast û jêr ve ne|الكلمات نحو اليمين والأسفل
+Çapraz kelimeler de var|Some words are diagonal|Peyvên xaçerê jî hene|توجد كلمات قطرية أيضًا
+Ters ve çapraz kelimeler de var|Some words are reversed or diagonal|Peyvên berevajî û xaçerê jî hene|توجد كلمات معكوسة وقطرية أيضًا
+Listede yalnızca ilk harfler görünür|The list shows only first letters|Di lîsteyê de tenê tîpên pêşî xuya dibin|تظهر في القائمة الحروف الأولى فقط
+Yeşile önce dokunan turu alır, üç turu alan kazanır.|First to tap on green takes the round. Three rounds win.|Yê ku pêşî li kesk bixe gerê distîne, yê sê geran bistîne bi ser dikeve.|من يلمس الأخضر أولًا يأخذ الجولة، ومن يأخذ ثلاث جولات يفوز.
+Soru herkese aynı anda gelir, puanı en yüksek olan kazanır.|Everyone gets the question at once. The highest score wins.|Pirs di heman demê de ji her kesî re tê, yê xwedî puana herî bilind bi ser dikeve.|يصل السؤال للجميع في الوقت نفسه، ويفوز صاحب أعلى نقاط.
+Bu kez yetmedi|Not enough this time|Vê carê têr nekir|لم يكفِ هذه المرة
+Gereken|Needed|Pêwîst|المطلوب
 Karşılıklı oyna|Play against others|Li hember hev bilîze|العب ضد الآخرين
 Arkadaşınla|With a friend|Bi hevalê xwe re|مع صديق
 Rastgele rakip|Random opponent|Hevrikê rasthatî|خصم عشوائي
@@ -2712,6 +2833,29 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["{b} KYK Kız Öğrenci Yurdu", "{b} KYK Women's Dorm", "Wargeha Keçan a KYK ya {b}", "سكن {b} للطالبات (KYK)"],
     ["Geri: {a}", "Back: {a}", "Paş: {a}", "رجوع: {a}"],
     ["{n} yıldız", "{n} stars", "{n} stêrk", "{n} نجوم"],
+    ["{n}. bölüm", "Level {n}", "Asta {n}", "المرحلة {n}"],
+    ["{n} / {m} bölüm", "{n} / {m} levels", "{n} / {m} ast", "{n} / {m} مرحلة"],
+    ["{n} sayısına ulaş", "Reach {n}", "Bigihîje {n}", "صِل إلى {n}"],
+    ["{n} kez {m} yap", "Make {m} {n} times", "{n} caran {m} çêke", "اصنع {m} عدد {n} مرات"],
+    ["{n} yapılan", "{n}s made", "{n} çêkirî", "ما صُنع من {n}"],
+    ["{n} buzu da kır", "Break all {n} ice blocks", "Her {n} qeşayan bişkîne", "اكسر كل قطع الجليد ({n})"],
+    ["En çok {n} hamle", "At most {n} moves", "Herî zêde {n} gav", "{n} حركة كحد أقصى"],
+    ["{n} kutuyu doldur", "Fill in {n} cells", "{n} qutiyan tije bike", "املأ {n} خانة"],
+    ["{n} çifti bul", "Find {n} pairs", "{n} cotan bibîne", "جد {n} أزواج"],
+    ["{n} üçlüyü bul", "Find {n} triples", "{n} sêliyan bibîne", "جد {n} ثلاثيات"],
+    ["En çok {n} kez iki kart aç", "Flip two cards at most {n} times", "Herî zêde {n} caran du kartan veke", "اكشف بطاقتين {n} مرة كحد أقصى"],
+    ["En çok {n} kez üç kart aç", "Flip three cards at most {n} times", "Herî zêde {n} caran sê kartan veke", "اكشف ثلاث بطاقات {n} مرة كحد أقصى"],
+    ["{n} saniyen var", "You have {n} seconds", "{n} saniyeyên te hene", "لديك {n} ثانية"],
+    ["Her {n} yanlışta kapalı kartlar yer değiştirir", "Hidden cards swap after every {n} misses", "Piştî her {n} şaşiyan kartên girtî cih diguherînin", "تتبدل البطاقات المغلقة بعد كل {n} أخطاء"],
+    ["{n} kelimeyi bul", "Find {n} words", "{n} peyvan bibîne", "جد {n} كلمات"],
+    ["{n} sorudan en az {m} tanesini bil", "Get at least {m} of {n} questions right", "Ji {n} pirsan herî kêm {m} bersivê rast bide", "أجب عن {m} من {n} أسئلة على الأقل"],
+    ["Yeşil yanınca dokun: ortalama {n} ms ya da daha hızlı", "Tap on green: average {n} ms or faster", "Li kesk bixe: navînî {n} ms an zûtir", "المس عند الأخضر: بمعدل {n} م.ث أو أسرع"],
+    ["Tiz sesi duyunca dokun: ortalama {n} ms ya da daha hızlı", "Tap on the high note: average {n} ms or faster", "Li dengê zirav bixe: navînî {n} ms an zûtir", "المس عند النغمة الحادة: بمعدل {n} م.ث أو أسرع"],
+    ["Yalnızca istenen şekle dokun, {n} şekil geçecek", "Tap only the requested shape, {n} shapes in all", "Tenê li şiklê xwestî bixe, {n} şikil dê derbas bibin", "المس الشكل المطلوب فقط، سيمر {n} شكلًا"],
+    ["Yazı ile rengi aynıysa dokun, {n} yazı geçecek", "Tap if the word matches its colour, {n} words in all", "Heke nivîs û reng yek bin bixe, {n} nivîs dê derbas bibin", "المس إذا طابقت الكلمة لونها، ستمر {n} كلمة"],
+    ["{n} kutuyu yandığı sırayla bas", "Repeat {n} boxes in order", "{n} qutiyan bi rêza ku vêketine bixe", "كرر {n} مربعات بالترتيب"],
+    ["{n} kutuyu yandığının tersi sırayla bas", "Repeat {n} boxes in reverse", "{n} qutiyan berevajî bixe", "كرر {n} مربعات بترتيب معكوس"],
+    ["1’den başlayıp {n} sayıya sırayla dokun, {m} saniyen var", "Tap {n} numbers in order from 1, you have {m} seconds", "Ji 1ê dest pê bike û bi rêzê li {n} hejmaran bixe, {m} saniyeyên te hene", "المس {n} رقمًا بالترتيب بدءًا من 1، لديك {m} ثانية"],
     ["{n} gram", "{n} g", "{n} g", "{n} غ"],
     ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
     ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],

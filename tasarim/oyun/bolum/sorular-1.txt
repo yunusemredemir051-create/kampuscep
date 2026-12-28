@@ -1,0 +1,246 @@
+# Bilim 2
+Periyodik tabloda simgesi "K" olan element hangisidir?|Potasyum|Kalsiyum|Kobalt|Kripton
+Periyodik tabloda simgesi "Na" olan element hangisidir?|Sodyum|Azot|Neon|Nikel
+Gümüşün element simgesi nedir?|Ag|Gm|Al|Au
+Bakırın element simgesi nedir?|Cu|Ba|Br|Co
+Kurşunun element simgesi nedir?|Pb|Kr|Pt|Sn
+Balonlara doldurulan, yanmayan hafif gaz hangisidir?|Helyum|Hidrojen|Metan|Oksijen
+Atom numarası neyin sayısını gösterir?|Protonların|Nötronların|Elektron katmanlarının|Moleküllerin
+Elektronun elektrik yükü nasıldır?|Negatif|Pozitif|Yüksüz|Sürekli değişir
+Havanın yaklaşık yüzde kaçı oksijendir?|21|50|78|5
+Işığın bir ortamdan başka bir ortama geçerken yön değiştirmesine ne denir?|Kırılma|Yansıma|Soğurma|Saçılma
+Beyaz ışığı renklerine ayıran cam cisim hangisidir?|Prizma|Düz ayna|Diyafram|Tüp
+Gücün SI birimi nedir?|Watt|Volt|Newton|Hertz
+Frekansın birimi nedir?|Hertz|Desibel|Lümen|Watt
+Elektrik geriliminin birimi nedir?|Volt|Amper|Ohm|Farad
+Ses şiddeti düzeyi hangi birimle belirtilir?|Desibel|Lüks|Kelvin|Pascal
+Halkalarıyla en çok tanınan gezegen hangisidir?|Satürn|Mars|Venüs|Merkür
+Güneş sisteminin en sıcak gezegeni hangisidir?|Venüs|Merkür|Mars|Jüpiter
+Güneş'e en uzak gezegen hangisidir?|Neptün|Uranüs|Satürn|Jüpiter
+2006'da cüce gezegen sınıfına alınan gök cismi hangisidir?|Plüton|Neptün|Titan|Europa
+Güneş Sistemi'nin içinde bulunduğu galaksi hangisidir?|Samanyolu|Andromeda|Üçgen|Sombrero
+Ay'ın Dünya ile Güneş arasına girmesiyle ne oluşur?|Güneş tutulması|Ay tutulması|Dolunay|Gelgit kırılması
+Dünya'nın Güneş çevresindeki bir turu yaklaşık ne kadar sürer?|365 gün 6 saat|24 saat|27 gün|360 gün
+Gelgitlerin oluşmasında en etkili gök cismi hangisidir?|Ay|Mars|Venüs|Jüpiter
+İnsanda gaz alışverişi akciğerin hangi yapısında olur?|Alveol|Bronş|Gırtlak|Diyafram
+Kanı süzerek idrarı oluşturan organ hangisidir?|Böbrek|Karaciğer|Dalak|Mide
+İnsan vücudundaki en uzun kemik hangisidir?|Uyluk kemiği|Kaval kemiği|Pazı kemiği|Ön kol kemiği
+İnsan vücudundaki en küçük kemik nerede bulunur?|Orta kulakta|Burunda|El bileğinde|Ayak parmağında
+Kalıtım bilgisini taşıyan molekül hangisidir?|DNA|ATP|Glikoz|Hemoglobin
+Bitkilere yeşil rengini veren madde hangisidir?|Klorofil|Melanin|Karoten|Keratin
+Fotosentez hücrenin hangi organelinde gerçekleşir?|Kloroplast|Mitokondri|Ribozom|Lizozom
+Örümceklerin kaç bacağı vardır?|8|6|10|12
+Böceklerin kaç bacağı vardır?|6|8|4|10
+Aşağıdakilerden hangisi memelidir?|Yunus|Köpek balığı|Penguen|Timsah
+Aşağıdakilerden hangisi uçamayan bir kuştur?|Deve kuşu|Kartal|Leylek|Kırlangıç
+Kurbağalar hangi hayvan grubundandır?|İki yaşamlılar|Sürüngenler|Memeliler|Balıklar
+Yalnızca bitkiyle beslenen hayvanlara ne denir?|Otçul|Etçil|Hepçil|Çürükçül
+Tırtılın kelebeğe dönüşmesi gibi biçim değiştirmeye ne denir?|Başkalaşım|Fotosentez|Göç|Kış uykusu
+Sıvı hâlden gaz hâle geçişe ne denir?|Buharlaşma|Yoğuşma|Donma|Erime
+Gaz hâlden sıvı hâle geçişe ne denir?|Yoğuşma|Süblimleşme|Erime|Buharlaşma
+Saf su deniz seviyesinde kaç santigrat derecede donar?|0|4|10|32
+Turnusol kâğıdını kırmızıya çeviren maddeler hangileridir?|Asitler|Bazlar|Tuzlar|Yağlar
+Karbondioksitin kimyasal formülü nedir?|CO₂|CO|C₂O|CaO
+Paslanma hangi maddenin demirle tepkimesinin sonucudur?|Oksijen|Azot|Helyum|Argon
+Bir cismin birim hacmindeki kütlesine ne denir?|Yoğunluk|Ağırlık|Basınç|Hacim
+Sıvıların kaldırma kuvvetiyle anılan Antik Çağ bilgini kimdir?|Arşimet|Öklid|Sokrates|Hipokrat
+Etki-tepki yasası kimin hareket yasalarındandır?|Isaac Newton|Galileo Galilei|Niels Bohr|Michael Faraday
+Depremin yeraltındaki başlangıç noktasına ne denir?|Hiposantr (odak)|Merkez üssü|Fay aynası|Krater
+Mıknatısın zıt kutupları birbirini nasıl etkiler?|Çeker|İter|Etkilemez|Isıtır
+Hücreyi çevreleyen ve madde geçişini denetleyen yapı hangisidir?|Hücre zarı|Çekirdekçik|Golgi aygıtı|Sentrozom
+A, B, AB ve 0 hangi sınıflandırmanın gruplarıdır?|Kan grupları|Vitamin grupları|Kas tipleri|Hormon türleri
+# Bilim 3
+Periyodik tabloda simgesi "W" olan element hangisidir?|Tungsten|Vanadyum|Uranyum|Zirkonyum
+Periyodik tabloda simgesi "Sn" olan element hangisidir?|Kalay|Selenyum|Antimon|Skandiyum
+Cıvanın element simgesi nedir?|Hg|Cv|Mc|Mg
+Evrende en bol bulunan element hangisidir?|Hidrojen|Oksijen|Karbon|Demir
+Yer kabuğunda kütlece en bol bulunan element hangisidir?|Oksijen|Demir|Silisyum|Alüminyum
+Yer kabuğunda en bol bulunan metal hangisidir?|Alüminyum|Demir|Bakır|Magnezyum
+Oda sıcaklığında sıvı olan ametal element hangisidir?|Brom|İyot|Kükürt|Klor
+Proton sayısı aynı, nötron sayısı farklı atomlara ne denir?|İzotop|İzobar|İyon|Allotrop
+Elmas ile grafit karbonun nesidir?|Allotropu|İzotopu|İyonu|Bileşiği
+Mutlak sıfır yaklaşık kaç santigrat derecedir?|−273|−100|−196|−459
+Avogadro sayısı yaklaşık kaçtır?|6,02 × 10²³|3,14 × 10²³|9,81 × 10²³|1,60 × 10¹⁹
+Yer çekimi ivmesi Dünya yüzeyinde yaklaşık kaç m/s²'dir?|9,8|1,6|3,7|24,8
+Işığın hem dalga hem parçacık gibi davranmasına ne denir?|Dalga-parçacık ikiliği|Doppler etkisi|Girişim|Kutuplanma
+Yaklaşan bir ambulansın sesinin tizleşmesi hangi etkiyle açıklanır?|Doppler etkisi|Fotoelektrik etki|Sera etkisi|Coriolis etkisi
+Einstein 1921 Nobel Fizik Ödülü'nü özellikle hangi açıklamasıyla aldı?|Fotoelektrik etki|Genel görelilik|Kara delikler|Atom bombası
+"Belirsizlik ilkesi" hangi fizikçiyle anılır?|Werner Heisenberg|Max Planck|Paul Dirac|Enrico Fermi
+Periyodik tabloyu düzenleyerek eksik elementleri öngören kimyager kimdir?|Dmitri Mendeleyev|Antoine Lavoisier|John Dalton|Robert Boyle
+Elektronu keşfeden bilim insanı kimdir?|J. J. Thomson|Ernest Rutherford|James Chadwick|Niels Bohr
+Nötronu keşfeden bilim insanı kimdir?|James Chadwick|J. J. Thomson|Marie Curie|Albert Einstein
+X ışınlarını keşfeden bilim insanı kimdir?|Wilhelm Röntgen|Henri Becquerel|Nikola Tesla|Pierre Curie
+DNA'nın çift sarmal yapısını 1953'te açıklayan ikili kimdir?|Watson ve Crick|Pasteur ve Koch|Curie ve Becquerel|Mendel ve Darwin
+Çiçek hastalığına karşı aşıyı geliştiren hekim kimdir?|Edward Jenner|Louis Pasteur|Robert Koch|Joseph Lister
+DNA'da adenin hangi bazla eşleşir?|Timin|Guanin|Sitozin|Urasil
+RNA'da bulunup DNA'da bulunmayan baz hangisidir?|Urasil|Timin|Adenin|Guanin
+Kanda oksijeni bağlayan protein hangisidir?|Hemoglobin|Keratin|Kolajen|İnsülin
+Hemoglobinin yapısında bulunan metal hangisidir?|Demir|Çinko|Bakır|Kalsiyum
+Tiroit bezinin çalışması için gerekli element hangisidir?|İyot|Flor|Sodyum|Kükürt
+Dengenin sağlanmasında en önemli beyin bölümü hangisidir?|Beyincik|Omurilik soğanı|Hipofiz|Talamus
+Saç ve tırnağın temel proteini hangisidir?|Keratin|Miyozin|Aktin|Albümin
+Genel verici olarak bilinen kan grubu hangisidir?|0 Rh negatif|AB Rh pozitif|A Rh pozitif|B Rh negatif
+Raşitizm çocuklarda en çok hangi vitaminin eksikliğinde görülür?|D vitamini|K vitamini|A vitamini|E vitamini
+Gece körlüğü hangi vitaminin eksikliğiyle ilgilidir?|A vitamini|C vitamini|B12 vitamini|K vitamini
+Kanın pıhtılaşması için gerekli vitamin hangisidir?|K vitamini|C vitamini|D vitamini|A vitamini
+Ahtapotun kaç kalbi vardır?|3|1|2|8
+Kara hayvanlarının en hızlısı hangisidir?|Çita|Aslan|Antilop|Tazı
+Yumurtlayan memeli hangisidir?|Ornitorenk|Yarasa|Kirpi|Fok
+Canlıları ikili adlandırma sistemini yerleştiren bilim insanı kimdir?|Carl Linnaeus|Charles Darwin|Aristoteles|Georges Cuvier
+İnsan türünün bilimsel adı nedir?|Homo sapiens|Homo erectus|Homo habilis|Pan troglodytes
+Mantarları inceleyen bilim dalı hangisidir?|Mikoloji|Botanik|Entomoloji|Ornitoloji
+Böcekleri inceleyen bilim dalı hangisidir?|Entomoloji|Ornitoloji|Mikoloji|Herpetoloji
+Kuşları inceleyen bilim dalı hangisidir?|Ornitoloji|Entomoloji|İhtiyoloji|Paleontoloji
+Fosilleri inceleyen bilim dalı hangisidir?|Paleontoloji|Arkeoloji|Antropoloji|Mineraloji
+Ozon molekülü kaç oksijen atomundan oluşur?|3|2|1|4
+Ozon tabakası atmosferin hangi katmanındadır?|Stratosfer|Troposfer|Mezosfer|Termosfer
+Hava olayları en çok atmosferin hangi katmanında görülür?|Troposfer|Stratosfer|Mezosfer|Ekzosfer
+Mohs sertlik ölçeğinde en sert mineral hangisidir?|Elmas|Kuvars|Topaz|Korindon
+Mohs sertlik ölçeğinde en yumuşak mineral hangisidir?|Talk|Jips|Kalsit|Florit
+Güneş ışığı Dünya'ya yaklaşık kaç dakikada ulaşır?|8|1|24|60
+Jüpiter'in ve Güneş sisteminin en büyük uydusu hangisidir?|Ganymedes|Titan|Europa|Callisto
+Titan hangi gezegenin uydusudur?|Satürn|Jüpiter|Uranüs|Neptün
+Güneş sisteminin en yüksek yanardağı Olympus Mons nerededir?|Mars|Venüs|Io|Merkür
+Yıldızlara enerjisini veren tepkime hangisidir?|Çekirdek kaynaşması (füzyon)|Çekirdek bölünmesi (fisyon)|Yanma|Elektroliz
+Bir ışık yılı neyin ölçüsüdür?|Uzaklık|Zaman|Parlaklık|Hız
+Elektromanyetik tayfta dalga boyu en kısa olan hangisidir?|Gama ışınları|Radyo dalgaları|Mikrodalga|Kızılötesi
+Görünür ışıkta dalga boyu en uzun olan renk hangisidir?|Kırmızı|Mor|Yeşil|Mavi
+Amonyağın kimyasal formülü nedir?|NH₃|NO₂|N₂O|HNO₃
+Sülfürik asidin formülü nedir?|H₂SO₄|HCl|HNO₃|H₃PO₄
+Mide salgısında bulunan güçlü asit hangisidir?|Hidroklorik asit|Sülfürik asit|Asetik asit|Sitrik asit
+Sirkeye ekşiliğini veren asit hangisidir?|Asetik asit|Laktik asit|Sitrik asit|Malik asit
+Pirinç alaşımı hangi iki metalden oluşur?|Bakır ve çinko|Bakır ve kalay|Demir ve nikel|Kurşun ve kalay
+Tunç alaşımı temelde hangi iki metalden oluşur?|Bakır ve kalay|Bakır ve çinko|Demir ve krom|Altın ve gümüş
+Çelik, demire en çok hangi elementin katılmasıyla elde edilir?|Karbon|Kükürt|Azot|Helyum
+Endotermik bir tepkime ne yapar?|Isı alır|Isı verir|Işık saçar|Kütle kaybeder
+Suyun en yoğun olduğu sıcaklık yaklaşık kaç °C'dir?|4|0|25|100
+Bir hücrenin iki eş hücreye bölünmesine ne denir?|Mitoz|Mayoz|Osmoz|Difüzyon
+# Matematik 2
+Bir üçgenin iç açıları toplamı kaç derecedir?|180|360|90|270
+Bir dörtgenin iç açıları toplamı kaç derecedir?|360|180|540|720
+En küçük asal sayı kaçtır?|2|1|3|0
+12 ile 18'in en büyük ortak böleni kaçtır?|6|3|12|36
+4 ile 6'nın en küçük ortak katı kaçtır?|12|24|6|2
+2 üzeri 10 kaçtır?|1024|512|2048|1000
+144'ün karekökü kaçtır?|12|14|11|16
+Yüzde 25'i 50 olan sayı kaçtır?|200|100|75|125
+Dik üçgende kenarlar arasındaki bağıntı hangi adla bilinir?|Pisagor teoremi|Tales teoremi|Öklid algoritması|Fermat teoremi
+Pi sayısının yaklaşık değeri hangisidir?|3,14|2,71|1,61|1,41
+Bir çemberin çapı yarıçapının kaç katıdır?|2|3|4|π
+Yarıçapı r olan dairenin alanı hangisidir?|πr²|2πr|πr³|4πr
+Küpün kaç yüzü vardır?|6|8|12|4
+Küpün kaç ayrıtı vardır?|12|8|6|10
+Sekiz kenarlı çokgene ne denir?|Sekizgen|Altıgen|Beşgen|Ongen
+5 faktöriyel (5!) kaçtır?|120|25|60|720
+3, 5, 7, 9, 11 sayılarının ortalaması kaçtır?|7|5|8|9
+Sıralı veride tam ortadaki değere ne denir?|Medyan (ortanca)|Mod|Aritmetik ortalama|Standart sapma
+Bir veri grubunda en çok tekrar eden değere ne denir?|Mod (tepe değer)|Medyan|Açıklık|Varyans
+İki zar atıldığında toplamın alabileceği en büyük değer kaçtır?|12|6|36|10
+Bir madeni para atıldığında tura gelme olasılığı kaçtır?|1/2|1/4|1/3|1
+0,75 kesir olarak hangisidir?|3/4|2/3|4/5|7/5
+Bir saatte kaç saniye vardır?|3600|60|360|6000
+1 kilometre kaç metredir?|1000|100|10.000|500
+Bütün kenarları eşit üçgene ne denir?|Eşkenar üçgen|İkizkenar üçgen|Çeşitkenar üçgen|Dik üçgen
+90 dereceden küçük açıya ne denir?|Dar açı|Geniş açı|Dik açı|Doğru açı
+−7 + 12 işleminin sonucu kaçtır?|5|−5|19|−19
+2x + 6 = 20 ise x kaçtır?|7|13|8|14
+Roma rakamıyla "C" kaçtır?|100|50|500|1000
+Roma rakamıyla "D" kaçtır?|500|100|1000|50
+# Matematik 3
+Fibonacci dizisinde 1, 1, 2, 3, 5, 8'den sonra kaç gelir?|13|11|12|16
+Doğal logaritmanın tabanı olan e sayısı yaklaşık kaçtır?|2,718|3,142|1,618|1,414
+Altın oran yaklaşık kaçtır?|1,618|1,414|2,718|3,142
+x² fonksiyonunun türevi nedir?|2x|x|x³/3|2
+sin x fonksiyonunun türevi nedir?|cos x|−cos x|tan x|−sin x
+Sıfırdan farklı bir sayının sıfırıncı kuvveti kaçtır?|1|0|Sayının kendisi|Tanımsız
+10 tabanında log 1000 kaçtır?|3|10|100|4
+sin 30° kaçtır?|1/2|√3/2|1|√2/2
+cos 60° kaçtır?|1/2|0|√3/2|1
+tan 45° kaçtır?|1|0|√3|1/2
+Beş kişi yan yana kaç farklı biçimde sıralanır?|120|25|60|24
+6 kişiden 2 kişilik kaç farklı grup seçilir?|15|30|12|36
+İki zar atıldığında toplamın 7 gelme olasılığı kaçtır?|1/6|1/12|7/36|1/7
+1'den 100'e kadar olan tam sayıların toplamı kaçtır?|5050|5000|10.100|4950
+100'den küçük en büyük asal sayı kaçtır?|97|99|91|89
+Kendisi dışındaki pozitif bölenlerinin toplamı kendisine eşit sayılara ne denir?|Mükemmel sayı|Asal sayı|Tam kare|Irrasyonel sayı
+En küçük mükemmel sayı kaçtır?|6|28|1|12
+√2 nasıl bir sayıdır?|İrrasyonel|Rasyonel|Tam sayı|Doğal sayı
+Sanal birim i için i² kaçtır?|−1|1|0|i
+Altıgenin iç açıları toplamı kaç derecedir?|720|540|1080|360
+Yarıçapı r olan kürenin hacmi hangisidir?|4/3 πr³|4πr²|πr³|2πr³
+"Elementler" adlı geometri eserinin yazarı kimdir?|Öklid|Pisagor|Arşimet|Tales
+Cebir biliminin kurucusu sayılan bilgin kimdir?|Harezmî|Ömer Hayyam|Farabi|İbn Sina
+"Algoritma" sözcüğü hangi bilginin adından gelir?|Harezmî|Biruni|Uluğ Bey|Cezerî
+İkilik sistemde 11111 onluk sistemde kaçtır?|31|32|15|63
+Onaltılık "FF" onluk sistemde kaçtır?|255|256|128|155
+Determinantı sıfır olan kare matris için hangisi doğrudur?|Tersi yoktur|Birim matristir|Tersi kendisidir|Simetriktir
+Kesişen iki doğrunun eğimleri çarpımı −1 ise doğrular nasıldır?|Dik|Paralel|Çakışık|Aykırı
+Bir sayı önce %20 artırılıp sonra %20 azaltılırsa ne olur?|%4 azalır|Değişmez|%4 artar|%2 azalır
+Normal dağılımda verilerin yaklaşık yüzde kaçı ortalamadan bir standart sapma uzaklıktadır?|68|50|95|99
+# Teknoloji 2
+1 kilobayt (ikilik tanımıyla) kaç bayttır?|1024|1000|512|8
+Aşağıdaki birimlerden en büyüğü hangisidir?|Terabayt|Gigabayt|Megabayt|Kilobayt
+"USB" en çok ne için kullanılır?|Cihazları bilgisayara bağlamak|Ağ şifrelemek|Virüs taramak|Ekran parlatmak
+Yapıştırma kısayolu (Windows) hangisidir?|Ctrl + V|Ctrl + P|Ctrl + X|Ctrl + Y
+Kesme kısayolu (Windows) hangisidir?|Ctrl + X|Ctrl + K|Ctrl + C|Ctrl + D
+Yazdırma kısayolu (Windows) hangisidir?|Ctrl + P|Ctrl + Y|Ctrl + W|Ctrl + B
+Belgede ya da sayfada arama kısayolu (Windows) hangisidir?|Ctrl + F|Ctrl + A|Ctrl + S|Ctrl + N
+Tümünü seçme kısayolu (Windows) hangisidir?|Ctrl + A|Ctrl + T|Ctrl + S|Ctrl + E
+Kaydetme kısayolu (Windows) hangisidir?|Ctrl + S|Ctrl + K|Ctrl + G|Ctrl + L
+Bilgisayarın bütün parçalarının takıldığı ana kart hangi adla bilinir?|Anakart|Ekran kartı|Ses kartı|Ağ kartı
+Görüntü işlemekten sorumlu işlemci hangisidir?|GPU|SSD|RAM|PSU
+".jpg" uzantılı dosya ne tür bir dosyadır?|Görsel|Ses|Tablo|Program
+".mp3" uzantılı dosya ne tür bir dosyadır?|Ses|Video|Metin|Görsel
+".zip" uzantılı dosya nedir?|Sıkıştırılmış arşiv|Müzik dosyası|Yazı tipi|İşletim sistemi
+Aşağıdakilerden hangisi bir web tarayıcısıdır?|Firefox|Photoshop|Excel|Ubuntu
+Aşağıdakilerden hangisi bir işletim sistemidir?|Linux|Chrome|Word|Google
+İstenmeyen toplu e-postaya ne denir?|Spam|Çerez|Önbellek|Yama
+Sitelerin tarayıcıya bıraktığı küçük bilgi dosyalarına ne denir?|Çerez|Solucan|Modem|Eklenti
+Bir programdaki hataya ne denir?|Bug|Byte|Boot|Blog
+Bir yazılımın hatalarını gidermek için yayımlanan küçük güncellemeye ne denir?|Yama|Kabuk|Tema|Çerez
+E-posta adresinde kullanıcı adını alan adından ayıran işaret hangisidir?|@|#|&|%
+Ekran görüntüsünün diğer adı nedir?|Screenshot|Shortcut|Shareware|Script
+Wikipedia nasıl bir sitedir?|Herkesin düzenleyebildiği ansiklopedi|Alışveriş sitesi|Video sitesi|Haber ajansı
+Facebook'un kurucularından biri kimdir?|Mark Zuckerberg|Elon Musk|Jeff Bezos|Tim Cook
+Amazon şirketinin kurucusu kimdir?|Jeff Bezos|Bill Gates|Larry Page|Steve Jobs
+iPhone telefonların işletim sistemi hangisidir?|iOS|Android|Windows|Linux
+Dokunmatik ekranda iki parmağı açma hareketi genellikle ne yapar?|Yakınlaştırır|Kapatır|Siler|Sesi açar
+VPN en çok ne sağlar?|Şifreli bir bağlantı tüneli|Daha büyük ekran|Daha çok RAM|Daha uzun pil ömrü
+Dosyaların kopyasını başka yerde saklamaya ne denir?|Yedekleme|Biçimlendirme|Derleme|Önyükleme
+Bir hücreye "=TOPLA(A1:A5)" yazılan program türü hangisidir?|Hesap tablosu|Sunum|Kelime işlemci|Tarayıcı
+# Teknoloji 3
+IPv4 adresi kaç bittir?|32|64|128|16
+IPv6 adresi kaç bittir?|128|32|64|256
+HTTP'de "404" kodu ne anlama gelir?|Sayfa bulunamadı|Sunucu hatası|Yönlendirme|Başarılı
+HTTP'de "200" kodu ne anlama gelir?|İstek başarılı|Yetki yok|Sayfa bulunamadı|Sunucu meşgul
+HTTPS varsayılan olarak hangi kapıyı (port) kullanır?|443|80|21|25
+"Son giren ilk çıkar" mantığıyla çalışan veri yapısı hangisidir?|Yığın (stack)|Kuyruk (queue)|Ağaç|Sözlük
+"İlk giren ilk çıkar" mantığıyla çalışan veri yapısı hangisidir?|Kuyruk (queue)|Yığın (stack)|Küme|Matris
+Sıralı bir dizide arama yaparken her adımda aralığı yarıya indiren yöntem hangisidir?|İkili arama|Doğrusal arama|Kabarcık sıralama|Derinlik öncelikli arama
+İkili aramanın zaman karmaşıklığı hangisidir?|O(log n)|O(n)|O(n²)|O(1)
+Kendi kendini çağıran fonksiyona ne denir?|Özyinelemeli|Eşzamansız|Anonim|Statik
+Sürüm denetim sistemi Git'i kim geliştirmiştir?|Linus Torvalds|Guido van Rossum|Dennis Ritchie|James Gosling
+C programlama dilini kim geliştirmiştir?|Dennis Ritchie|Bjarne Stroustrup|James Gosling|Ken Thompson
+C++ dilini kim geliştirmiştir?|Bjarne Stroustrup|Dennis Ritchie|Brendan Eich|Linus Torvalds
+JavaScript dilini kim geliştirmiştir?|Brendan Eich|James Gosling|Tim Berners-Lee|Rasmus Lerdorf
+Java dilinin geliştirilmesine öncülük eden kimdir?|James Gosling|Brendan Eich|Larry Wall|Anders Hejlsberg
+SQL'de tablodan veri okuyan komut hangisidir?|SELECT|INSERT|UPDATE|DROP
+SQL'de tabloya yeni satır ekleyen komut hangisidir?|INSERT|SELECT|ALTER|JOIN
+Veri tabanında her satırı benzersiz tanımlayan alana ne denir?|Birincil anahtar|Yabancı anahtar|İndeks|Görünüm
+Transistör sayısının yaklaşık iki yılda bir ikiye katlanacağını öngören gözlem hangisidir?|Moore yasası|Murphy yasası|Ohm yasası|Metcalfe yasası
+"API" en çok neyi sağlar?|Yazılımların birbiriyle konuşmasını|Ekranın parlaklığını|Dosyanın sıkıştırılmasını|Pilin şarjını
+Yalnızca iki girdisi de 1 olduğunda 1 veren mantık kapısı hangisidir?|VE (AND)|VEYA (OR)|ÖZEL VEYA (XOR)|DEĞİL (NOT)
+Girdileri farklıysa 1 veren mantık kapısı hangisidir?|ÖZEL VEYA (XOR)|VE (AND)|VEYA (OR)|VE DEĞİL (NAND)
+İnternetin öncüsü sayılan ağ hangisidir?|ARPANET|Ethernet|Usenet|Intranet
+Açık anahtarlı şifrelemede paylaşılmaması gereken anahtar hangisidir?|Özel anahtar|Açık anahtar|Oturum adı|Sertifika
+RSA neyin adıdır?|Bir şifreleme yönteminin|Bir programlama dilinin|Bir işletim sisteminin|Bir ekran türünün
+Bilgisayar açılırken donanımı başlatan yazılım hangisidir?|BIOS/UEFI|Tarayıcı|Derleyici|Çerez
+Kullanıcı girdisine zararlı veri tabanı komutu yerleştirme saldırısına ne denir?|SQL enjeksiyonu|Oltalama|Kaba kuvvet|Hizmet engelleme
+Bir siteyi çok sayıda istekle çalışamaz hâle getiren saldırı hangisidir?|Hizmet engelleme (DDoS)|Oltalama|Casus yazılım|Tuş kaydedici
+RGB renk modelinde hangi üç renk vardır?|Kırmızı, yeşil, mavi|Kırmızı, sarı, mavi|Camgöbeği, macenta, sarı|Siyah, beyaz, gri
+Yazıcılarda kullanılan CMYK modelinde "K" hangi rengi belirtir?|Siyah|Kırmızı|Kahverengi|Koyu mavi
+1947'de Bell Laboratuvarları'nda geliştirilen ve elektroniği değiştiren parça hangisidir?|Transistör|Mikroişlemci|Elektron tüpü|Lazer
+Satrançta Garry Kasparov'u 1997'de yenen bilgisayar hangisidir?|Deep Blue|AlphaGo|Watson|ENIAC
+Go oyununda Lee Sedol'u 2016'da yenen program hangisidir?|AlphaGo|Deep Blue|Stockfish|Watson
+Ağ maskesi 255.255.255.0 olan ağda kullanılabilir adres sayısı kaçtır?|254|256|255|128
+Bir programı satır satır çalıştıran yazılıma ne denir?|Yorumlayıcı|Derleyici|Bağlayıcı|Sürücü

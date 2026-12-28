@@ -2,12 +2,14 @@
    Süre, yeşilin ekrana geldiği kareden dokunuşun zaman damgasına kadar ölçülür. */
 (function () {
   "use strict";
-  var K = KC_OYUN, TUR = 5, p, asama, sureler, zaman, bas, yanlis;
+  var K = KC_OYUN, B = null, TUR = 5, p, asama, sureler, zaman, bas, yanlis;
   var oyun = K.kur({
     id: "refleks", ad: "Refleks Testi", ters: true, yaz: function (x) { return Math.round(x) + " ms"; },
     anlat: ["Ekran yeşile dönünce hemen dokun.", "Erken dokunursan o tur yeniden başlar.", "Beş turun ortalaması puanındır."],
-    basla: basla, dur: function () { clearTimeout(zaman); }, surdur: function () { bekle(); }, karsi: karsi
+    basla: basla, dur: function () { clearTimeout(zaman); if (oyun.bolum != null) B.dur(); }, surdur: function () { if (oyun.bolum != null) B.surdur(); else bekle(); }, karsi: karsi, karsiAnlat: "Yeşile önce dokunan turu alır, üç turu alan kazanır.",
+    bolum: { gorev: function (n) { return KC_BOLUM.refleks(n).map(B_().gorev); }, basla: function (n) { clearTimeout(zaman); p = null; B_().basla(n); } }
   });
+  function B_() { return B || (B = KC_REFLEKS_BOLUM(oyun)); }
   /* karşılıklı: yeşilin ne zaman yanacağını yalnızca sunucu bilir. Süreyi bu telefon ölçer, sunucu imkânsız olanı kabul etmez */
   function karsi(m) {
     var a = "", c, koy = function (cls, b, s) { p.className = "rf " + cls; p.querySelector("b").textContent = b; p.querySelector("small").textContent = s; }; clearTimeout(zaman);
@@ -40,5 +42,5 @@
     }
     if (asama === "sonuc" || asama === "erken") bekle();
   }
-  addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && oyun.oynuyor() && p) dokun(e); });
+  addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && oyun.bolum == null && oyun.oynuyor() && p) dokun(e); });
 })();
