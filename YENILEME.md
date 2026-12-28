@@ -14,7 +14,7 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [~] 4. Yedi yurt sayfası tek ortak yapıda (adresler aynı) (dal `yenileme/3-yurt-sayfasi`; PR açılmadı, GitHub testleri çalışmadı. Eksik: sevilen yemek bildirimi, internetsiz son menü ve hız ölçümü)
 - [~] 5. Notlar ve Not gönder (dal `yenileme/5-notlar`, 3. bölümün dalı üstüne kurulu; PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi. Not gönder sunucusu yazıldı ama kurulmadı: site sahibi `workers/kc-not/KURULUM.md` adımlarını yapacak, sonra `not-gonder.js` içindeki adres yazılacak ve gerçek Google girişiyle denenecek)
 - [~] 6. Araçlar (site sahibi 27 Aralık'ta onayladı; dal `yenileme/6-araclar`, 5. bölümün dalı üstüne kurulu; PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi. Eksik: Android uygulaması dosya kaydedemiyor, resim ve PDF kaydetmek için `_uygulama/` güncellemesi gerekir; o zamana kadar "Siteyi Chrome’da aç" der)
-- [~] 7. Takım temaları ve özel günler (dal `yenileme/7-temalar`, 6. bölümün dalı üstüne kurulu; site sahibinin bakması bekleniyor. PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi)
+- [~] 7. Takım temaları ve özel günler (28 Aralık'ta site sahibinin görselleriyle baştan yapıldı: 20 özel gün ve 14 takım; 19 Mayıs'ın yeni görseli bekleniyor; dal `yenileme/7-temalar`, 6. bölümün dalı üstüne kurulu; site sahibinin bakması bekleniyor. PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi)
 - [ ] 8a. Oyunlar vitrini, ortak kabuk, karşılıklı oyun altyapısı
 - [ ] 8b. 2048, Sudoku, Hafıza, Kelime Avı, Refleks, Bilgi Yarışması bölümleri ve çözülebilirlik testleri
 - [ ] 8c. Yılan
@@ -26,6 +26,11 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [ ] Teslim: istek metni baştan okunur, her madde tek tek işaretlenir
 
 ## Görseller gelince
+28 Aralık 2026: site sahibi 148 görseli tek zip olarak verdi (`Sohbet_Gorselleri_Full_HD_Konu_Adli.zip`, site sahibinin bilgisayarında İndirilenler klasöründe; 390 MB olduğu için depoya konmadı).
+Dosya adları listedekinden farklıdır, baştaki sıra numarasıyla tanınır: 001–004 ana sayfa, 005–011 gökyüzü (006 tekrar), 012–018 yurtlar, 019–025 oyun kapakları, 026–036 sayfa sahneleri, 037–040 yurt listesi ve Oyunlar,
+041–060 özel günler (061 tekrar), 062–071 Vampir Köylü, 072–077 Yılan zemin ve nesneleri, 078–089 oyun içi arka planlar, 090–093 hafıza kartları, 094–120 yılanlar, 121–148 takım temaları.
+Kullanılanlar: özel günler (`tasarim/ozel/uret.py`), takım temaları (`tasarim/tema/sehir.py`). Eksik dört görsel: `ozel-19-mayis`, `kapak-kelime-avi`, `vampir-gece-telefon`, `vampir-sabah-telefon`.
+Yurt binası görsellerinden 017 ve 018'deki bayrakların ay yıldızı yok; kullanılacaksa düzeltilmeli.
 Aslı `tasarim/gorseller/` altına, sıkıştırılmış kopyası `gorseller/` altına konur. Yemek fotoğrafı çizdirilmez (27 Aralık kararı): site sahibinin yükledikleri kalır, fotoğrafı olmayan yemekte temsili görsel
 durur, fotoğraf `AGENTS.md` 12. bölümdeki tarifle eklenince temsili görsel kendiliğinden kalkar.
 Yurt binaları şeffaf katmandır; arkalarına öğüne göre `gok-*` gökyüzü katmanı gelir.
