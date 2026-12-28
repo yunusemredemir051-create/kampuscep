@@ -17,7 +17,8 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [~] 7. Takım temaları ve özel günler (28 Aralık'ta site sahibinin görselleriyle baştan yapıldı: 20 özel gün ve 14 takım; 19 Mayıs'ın yeni görseli bekleniyor; dal `yenileme/7-temalar`, 6. bölümün dalı üstüne kurulu; site sahibinin bakması bekleniyor. PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi)
 - [ ] 8a. Oyunlar vitrini, ortak kabuk, karşılıklı oyun altyapısı
   - Yapıldı (`yenileme/8-oyunlar`, kc-v409, yayında değil): dönen vitrin, düz liste, kapaklar, yedi oyunun mekânı.
-  - Kaldı: arkadaşınla kodla, rastgele rakip, bot önerisi, kopunca geri dönme; Kelime Avı'nın gerçek kapağı (şimdiki geçici).
+  - Yapıldı (kc-v410, yayında değil): altı oyunda arkadaşınla kodla, rastgele rakip, bot, kopunca geri dönme, rövanş. Yılan'ınki 8c ile gelir.
+  - Kaldı: sunucunun GitHub'daki gerçek Cloudflare aracıyla denenmesi (PR açılınca), gerçek telefon; Kelime Avı'nın gerçek kapağı (şimdiki geçici).
 - [ ] 8b. 2048, Sudoku, Hafıza, Kelime Avı, Refleks, Bilgi Yarışması bölümleri ve çözülebilirlik testleri
 - [ ] 8c. Yılan
 - [ ] 8d. Vampir Köylü
