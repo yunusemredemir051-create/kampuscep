@@ -5,6 +5,96 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Orman|Forest|Daristan|الغابة
+Çöl|Desert|Çol|الصحراء
+Buz gölü|Ice lake|Gola qeşayî|بحيرة الجليد
+24 yılan, 150 bölüm, 8 kişilik alan.|24 snakes, 150 levels, an arena for 8.|24 mar, 150 ast, qada 8 kesan.|24 أفعى و150 مرحلة وساحة لثمانية لاعبين.
+Tapınak|Temple|Perestgeh|المعبد
+Orman yolu|Forest path|Rêya daristanê|درب الغابة
+Çöl geçidi|Desert pass|Derbasgeha çolê|ممر الصحراء
+Eski tapınak|Old temple|Perestgeha kevn|المعبد القديم
+Karanlık orman|Dark forest|Daristana tarî|الغابة المظلمة
+Son sınav|Final trial|Ceribandina dawî|الاختبار الأخير
+Tabakları topla, kendi gövdene ve engellere çarpma.|Collect the plates; don't hit yourself or the obstacles.|Firaqan berhev bike, li laşê xwe û astengan nekeve.|اجمع الأطباق ولا تصطدم بجسمك أو بالعوائق.
+Ara vermeden toplarsan puanın 5 katına kadar çıkar.|Keep collecting without a break for up to 5 times the points.|Heke bê navber berhev bikî, puan heta 5 qatan zêde dibe.|إذا جمعت دون توقف تتضاعف نقاطك حتى 5 مرات.
+Görevleri bitir, elmas kazan. Oyun giderek hızlanır, yeni engeller düşer.|Finish tasks to earn diamonds. The game speeds up and new obstacles fall.|Erkan biqedîne, elmasan qezenc bike. Lîstik bileztir dibe, astengên nû dikevin.|أنهِ المهام واكسب الألماس. تتسارع اللعبة وتسقط عوائق جديدة.
+2–8 kişi aynı alanda. Tabak topla, büyü, rakiplerini gövdene çarptır. Süre bitince en çok puan toplayan kazanır.|2–8 players in one arena. Collect plates, grow, make rivals hit your body. The highest score wins when time runs out.|2–8 kes di heman qadê de. Firaqan berhev bike, mezin bibe, bila hevrik li laşê te bikevin. Dema dem qediya, yê herî zêde puan girtî bi ser dikeve.|من 2 إلى 8 لاعبين في ساحة واحدة. اجمع الأطباق واكبر واجعل خصومك يصطدمون بجسمك. يفوز صاحب أعلى نقاط عند انتهاء الوقت.
+Tabak|Plates|Firaq|الأطباق
+Halka|Rings|Xelek|الحلقات
+Seri|Streak|Rêz|السلسلة
+Elmas|Diamonds|Elmas|الألماس
+Yılan oyun alanı|Snake game area|Qada lîstika mar|ساحة لعبة الأفعى
+Hızlan|Speed up|Bileztir bibe|تسارع
+Bu tarayıcı oyunun görüntüsünü açamıyor. Tarayıcını güncelle ya da başka bir telefonda dene.|This browser can't show the game. Update it or try another phone.|Ev gerok nikare lîstikê nîşan bide. Geroka xwe nû bike an li telefoneke din biceribîne.|لا يستطيع هذا المتصفح عرض اللعبة. حدّثه أو جرّب هاتفًا آخر.
+Parmağını koy, gideceğin yöne sürükle|Put your finger down and drag where you want to go|Tiliya xwe deyne û ber bi aliyê ku diçî ve bikişîne|ضع إصبعك واسحبه نحو الاتجاه الذي تريده
+Fareyle ya da ok tuşlarıyla yön ver|Steer with the mouse or arrow keys|Bi mişk an bişkokên tîran arasta bike|وجّه بالفأرة أو بمفاتيح الأسهم
+Telefonu yan çevir|Turn your phone sideways|Telefonê berwarî bigire|أدر الهاتف أفقيًا
+Hazır olunca yön ver|Steer when you're ready|Dema amade bî arasta bike|وجّه عندما تكون جاهزًا
+Sürükle: yön. Şimşek: hızlan|Drag: steer. Lightning: speed up|Bikişîne: arasta. Birûsk: bilez|اسحب: توجيه. البرق: تسارع
+Fare: yön. Boşluk ya da fare düğmesi: hızlan|Mouse: steer. Space or mouse button: speed up|Mişk: arasta. Valahî an bişkoka mişk: bilez|الفأرة: توجيه. المسافة أو زر الفأرة: تسارع
+Başkasının gövdesine çarpma|Don't hit another snake's body|Li laşê kesekî din nekeve|لا تصطدم بجسم غيرك
+Yakalandın|You got caught|Tu hatî girtin|أُمسك بك
+3 saniye sonra yeniden başlıyorsun|You're back in 3 seconds|Piştî 3 saniyeyan tu ji nû ve dest pê dikî|ستعود بعد 3 ثوانٍ
+Kendi gövdene çarptın|You hit yourself|Tu li laşê xwe ketî|اصطدمت بجسمك
+Engele çarptın|You hit an obstacle|Tu li astengê ketî|اصطدمت بعائق
+Kenara çarptın|You hit the edge|Tu li qeraxê ketî|اصطدمت بالحافة
+Görev tamam|Task done|Erk qediya|اكتملت المهمة
+Seriyi 4’e çıkar|Build a streak of 4|Rêzê bigihîne 4an|أوصل السلسلة إلى 4
+15 saniyede 4 tabak topla|Collect 4 plates in 15 seconds|Di 15 saniyeyan de 4 firaqan berhev bike|اجمع 4 أطباق في 15 ثانية
+Başka tabak 3 saniye kaybettirir|A wrong plate costs 3 seconds|Firaqa din 3 saniyeyan ji te dibe|الطبق الخطأ يكلّفك 3 ثوانٍ
+Karanlıkta yalnızca çevren görünür|In the dark you see only what's near|Di tariyê de tenê dora te xuya dike|في الظلام لا ترى إلا ما حولك
+Koyu kumda yavaşlarsın|Dark sand slows you down|Di xîza tarî de tu hêdî dibî|الرمل الداكن يبطئك
+Kaygan buzda zor dönersin|It's hard to turn on slick ice|Li ser qeşaya şemitok zivirîn dijwar e|يصعب الانعطاف على الجليد الزلق
+Yılanlarım|My snakes|Marên min|أفاعيّ
+Ödülün var|Reward waiting|Xelata te heye|لديك مكافأة
+Sıradan|Common|Asayî|عادية
+Nadir|Rare|Kêmpeyda|نادرة
+Destansı|Epic|Destanî|ملحمية
+Efsane|Legendary|Efsane|أسطورية
+Takılı|In use|Tê bikaranîn|مستخدمة
+Senin@oyun|Yours|Ya te|لك
+Al@oyun|Get|Bistîne|احصل
+Bunu tak|Use this|Vê bi kar bîne|استخدمها
+Alındı|Claimed|Hat standin|تم الاستلام
+Bugünün görevleri|Today's tasks|Erkên îro|مهام اليوم
+Mağaza için internet gerekir.|The shop needs internet.|Ji bo firoşgehê înternet pêwîst e.|يحتاج المتجر إلى الإنترنت.
+Elmas kazanmak için internet gerekir.|You need internet to earn diamonds.|Ji bo qezenckirina elmasan înternet pêwîst e.|تحتاج إلى الإنترنت لكسب الألماس.
+Bugünün elmas sınırına ulaştın.|You've reached today's diamond limit.|Tu gihîştî sînorê elmasan ê îro.|بلغت حد الألماس لهذا اليوم.
+Bu oyun doğrulanamadı, elmas yazılmadı.|This game couldn't be verified, so no diamonds were added.|Ev lîstik nehat piştrastkirin, elmas nehatin nivîsandin.|تعذّر التحقق من هذه اللعبة ولم يُضف ألماس.
+Elmas hesabına ulaşılamadı.|Couldn't reach your diamond account.|Negihîşt hesabê elmasan.|تعذّر الوصول إلى رصيد الألماس.
+Yeni yılanın takıldı|Your new snake is on|Marê te yê nû hat bikaranîn|أفعاك الجديدة قيد الاستخدام
+Elmasın yetmiyor|Not enough diamonds|Elmasên te têrê nakin|الألماس لا يكفي
+Mağazaya şu an ulaşılamıyor.|The shop can't be reached right now.|Niha negihîştin firoşgehê.|يتعذّر الوصول إلى المتجر الآن.
+Elmas oyunda toplanır, satılmaz. Yılanlar yalnızca görünümü değiştirir, oyunda üstünlük vermez.|Diamonds are earned in the game and never sold. Snakes only change the look; they give no advantage.|Elmas di lîstikê de tên berhevkirin, nayên firotin. Mar tenê xuyangê diguherînin, avantajê nadin.|يُجمع الألماس داخل اللعبة ولا يُباع. الأفاعي تغيّر الشكل فقط ولا تمنح أفضلية.
+Toprak@oyun|Earth|Ax|التراب
+Zeytin@oyun|Olive|Zeytûn|الزيتون
+Kum Baklavası|Sand Diamond|Baqlawaya Xîzê|معيّن الرمل
+Kiremit|Terracotta|Kerpîç|القرميد
+Duman@oyun|Smoke|Dûman|الدخان
+Kum Saati|Hourglass|Saeta Xîzê|الساعة الرملية
+Mısır@oyun|Corn|Garis|الذرة
+Gece Mavisi|Midnight Blue|Şîna Şevê|أزرق الليل
+Mercan|Coral|Mercan|المرجان
+Zümrüt Boa|Emerald Boa|Boaya Zimrûd|بوا الزمرد
+Turkuaz Çini|Turquoise Tile|Çîniya Tirkuaz|خزف فيروزي
+Patinalı Bakır|Aged Copper|Sifirê Kevnar|نحاس معتّق
+Kar Tanesi|Snowflake|Kulîlka Berfê|ندفة الثلج
+Ametist|Amethyst|Ametîst|الجمشت
+Yıldız Tozu|Stardust|Toza Stêrkan|غبار النجوم
+Yakut Taç|Ruby Crown|Taca Yaqût|تاج الياقوت
+Alev Tüyü|Flame Feather|Perê Agir|ريش اللهب
+Kaplan|Tiger|Piling|النمر
+Orman Ruhu|Forest Spirit|Giyanê Daristanê|روح الغابة
+Derin Deniz|Deep Sea|Derya Kûr|أعماق البحر
+Anadolu Kilimi|Anatolian Kilim|Berika Anatolyayê|كليم الأناضول
+Saat Ustası|Clockwork|Hostayê Saetan|صانع الساعات
+Buz Ejderi|Ice Dragon|Ejderê Qeşayê|تنين الجليد
+Lav@oyun|Lava|Lava|الحمم
+Bot Çınar|Bot Plane|Bot Çinar|الروبوت تشينار
+Bot Kaya|Bot Rock|Bot Zinar|الروبوت صخرة
+Bot Fırtına|Bot Storm|Bot Bahoz|الروبوت عاصفة
+Bot Gölge|Bot Shadow|Bot Sî|الروبوت ظل
+Bot Ateş|Bot Fire|Bot Agir|الروبوت نار
 Isınma|Warm-up|Germbûn|الإحماء
 Hamle sınırı|Move limit|Sînorê gavan|حد الحركات
 Küçük tahta|Small board|Texteya biçûk|لوحة صغيرة
@@ -2589,7 +2679,7 @@ Kazandın!|You won!|Te bi ser xist!|فزت!
 Altının|Your gold|Zêrê te|ذهبك
 Yönetici: şikâyetler|Admin: reports|Rêveber: gilî|المشرف: البلاغات
 Şikâyetler alınamadı|Couldn't load reports|Gilî nehatin wergirtin|تعذّر تحميل البلاغات
-Yalancılar Kahvesi’nde seçtiğin adı ve yazdığın mesajları masadaki oyuncular görür. Mesaj yazmak için giriş yapman gerekir; mesajlar masa kapanınca silinir. Biri seni şikâyet ederse masadaki son 20 mesaj, adlar ve maç bilgisi yöneticiye iletilir ve 90 gün sonra silinir. Oyundaki altın yalnızca oyun içinde kullanılır; satın alınamaz, paraya çevrilemez.|In Liars' Coffeehouse, players at your table see the name you choose and the messages you write. You need to sign in to write messages; they are deleted when the table closes. If someone reports you, the last 20 messages at the table, the names and match details are sent to the admin and deleted after 90 days. Gold is only used inside the game; it can't be bought or turned into money.|Di Qehwexaneya Derewînan de lîstikvanên li ser maseyê navê ku tu hildibijêrî û peyamên ku tu dinivîsî dibînin. Ji bo nivîsandina peyamê divê tu têkevî; dema ku mase tê girtin peyam tên jêbirin. Heke kesek te gilî bike, 20 peyamên dawî yên maseyê, nav û agahiyên maçê ji rêveber re tên şandin û piştî 90 rojan tên jêbirin. Zêrê lîstikê tenê di nav lîstikê de tê bikaranîn; nayê kirîn û nabe pere.|في مقهى الكذّابين يرى اللاعبون على طاولتك الاسم الذي تختاره والرسائل التي تكتبها. عليك تسجيل الدخول لكتابة الرسائل، وتُحذف عند إغلاق الطاولة. إذا أبلغ عنك أحد تُرسل آخر 20 رسالة على الطاولة والأسماء ومعلومات المباراة إلى المشرف وتُحذف بعد 90 يومًا. يُستخدم الذهب داخل اللعبة فقط، ولا يمكن شراؤه أو تحويله إلى مال.
+Yalancılar Kahvesi’nde seçtiğin adı ve yazdığın mesajları masadaki oyuncular görür. Mesaj yazmak için giriş yapman gerekir; mesajlar masa kapanınca silinir. Biri seni şikâyet ederse masadaki son 20 mesaj, adlar ve maç bilgisi yöneticiye iletilir ve 90 gün sonra silinir. Oyundaki altın ve elmas yalnızca oyun içinde kullanılır; satın alınamaz, paraya çevrilemez.|In Liars' Coffeehouse, players at your table see the name you choose and the messages you write. You need to sign in to write messages; they are deleted when the table closes. If someone reports you, the last 20 messages at the table, the names and match details are sent to the admin and deleted after 90 days. Gold and diamonds are only used inside the game; they can't be bought or turned into money.|Di Qehwexaneya Derewînan de lîstikvanên li ser maseyê navê ku tu hildibijêrî û peyamên ku tu dinivîsî dibînin. Ji bo nivîsandina peyamê divê tu têkevî; dema ku mase tê girtin peyam tên jêbirin. Heke kesek te gilî bike, 20 peyamên dawî yên maseyê, nav û agahiyên maçê ji rêveber re tên şandin û piştî 90 rojan tên jêbirin. Zêr û elmasên lîstikê tenê di nav lîstikê de tên bikaranîn; nayên kirîn û nabin pere.|في مقهى الكذّابين يرى اللاعبون على طاولتك الاسم الذي تختاره والرسائل التي تكتبها. عليك تسجيل الدخول لكتابة الرسائل، وتُحذف عند إغلاق الطاولة. إذا أبلغ عنك أحد تُرسل آخر 20 رسالة على الطاولة والأسماء ومعلومات المباراة إلى المشرف وتُحذف بعد 90 يومًا. يُستخدم الذهب والألماس داخل اللعبة فقط، ولا يمكن شراؤهما أو تحويلهما إلى مال.
 Önce menüden masadaki adını yaz|First enter your table name in the menu|Pêşî ji menuyê navê xwe yê li ser maseyê binivîse|اكتب أولًا اسمك على الطاولة من القائمة
 Görüntü toparlanıyor|Restoring the picture|Dîmen tê vegerandin|تتم استعادة الصورة
 Google ile ilk girişin: 100 altın hediye|Your first Google sign-in: 100 gold as a gift|Yekem têketina te ya bi Google: 100 zêr diyarî|أول دخول لك عبر Google: هدية 100 قطعة ذهب
@@ -2856,6 +2946,18 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["{n} kutuyu yandığı sırayla bas", "Repeat {n} boxes in order", "{n} qutiyan bi rêza ku vêketine bixe", "كرر {n} مربعات بالترتيب"],
     ["{n} kutuyu yandığının tersi sırayla bas", "Repeat {n} boxes in reverse", "{n} qutiyan berevajî bixe", "كرر {n} مربعات بترتيب معكوس"],
     ["1’den başlayıp {n} sayıya sırayla dokun, {m} saniyen var", "Tap {n} numbers in order from 1, you have {m} seconds", "Ji 1ê dest pê bike û bi rêzê li {n} hejmaran bixe, {m} saniyeyên te hene", "المس {n} رقمًا بالترتيب بدءًا من 1، لديك {m} ثانية"],
+    ["{n} tabak topla", "Collect {n} plates", "{n} firaqan berhev bike", "اجمع {n} أطباق"],
+    ["{n} tabağı numara sırasıyla topla", "Collect {n} plates in number order", "{n} firaqan bi rêza hejmaran berhev bike", "اجمع {n} أطباق بترتيب الأرقام"],
+    ["Bu tabaktan {n} tane topla", "Collect {n} of this plate", "Ji vê firaqê {n} heban berhev bike", "اجمع {n} من هذا الطبق"],
+    ["{n} halkadan sırayla geç", "Go through {n} rings in order", "Bi rêzê di {n} xelekan re derbas bibe", "اعبر {n} حلقات بالترتيب"],
+    ["{n} saniye ayakta kal, en az {m} tabak topla", "Survive {n} seconds and collect at least {m} plates", "{n} saniyeyan li ser xwe bimîne, herî kêm {m} firaqan berhev bike", "اصمد {n} ثانية واجمع {m} أطباق على الأقل"],
+    ["Süren {n} saniye", "You have {n} seconds", "Dema te {n} saniye ye", "لديك {n} ثانية"],
+    ["Üç yıldız için {n} tabak", "{n} plates for three stars", "Ji bo sê stêrkan {n} firaq", "{n} طبقًا لثلاث نجوم"],
+    ["Üç yıldız için {n} saniye", "{n} seconds for three stars", "Ji bo sê stêrkan {n} saniye", "{n} ثانية لثلاث نجوم"],
+    ["+{n} elmas", "+{n} diamonds", "+{n} elmas", "+{n} ألماس"],
+    ["{n} elmas daha gerekiyor", "{n} more diamonds needed", "Hê {n} elmas pêwîst in", "تحتاج إلى {n} ألماسة أخرى"],
+    ["{n} bölüm geç", "Complete {n} levels", "{n} astan derbas bike", "اجتز {n} مراحل"],
+    ["Sonsuz modda {n} puana ulaş", "Reach {n} points in endless mode", "Di moda bêdawî de bigihîje {n} puanan", "صِل إلى {n} نقطة في الوضع اللانهائي"],
     ["{n} gram", "{n} g", "{n} g", "{n} غ"],
     ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
     ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],

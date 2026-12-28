@@ -17,6 +17,7 @@
   /* ---- kayıt ---- */
   var A = "kc-oyunlar";
   function oku() { try { return JSON.parse(localStorage.getItem(A)) || {}; } catch (e) { return {}; } }
+  var ESKI = { yilan: /^(yavas|normal|hizli)$/ };              // kuralı değişen oyunun eski rekorları cihazda durur ama yenileriyle karışmaz
   function kayit(id) { var k = oku()[id] || {}; return { n: k.n || 0, r: k.r || {}, s: k.s || [] }; }
   function isle(id, sev, puan, ters) {                       // yeni rekorsa true
     var h = oku(), k = kayit(id), o = k.r[sev], yeni = o == null || (ters ? puan < o : puan > o);
@@ -24,7 +25,7 @@
     h[id] = k; try { localStorage.setItem(A, JSON.stringify(h)); } catch (e) {}
     return yeni && (ters || puan > 0);
   }
-  function enIyi(id, ters) { var r = kayit(id).r, v = Object.keys(r).map(function (x) { return r[x]; }); return v.length ? Math[ters ? "min" : "max"].apply(null, v) : null; }
+  function enIyi(id, ters) { var r = kayit(id).r, v = Object.keys(r).filter(function (x) { return !ESKI[id] || !ESKI[id].test(x); }).map(function (x) { return r[x]; }); return v.length ? Math[ters ? "min" : "max"].apply(null, v) : null; }
   var sayi = function (n) { return Math.round(n).toLocaleString("tr-TR"); };
 
   /* ---- kapak: başlangıç ekranında sahnenin göründüğü boşluk; telefonda çizim sayfanın arkasındadır (oyunlar.css), bilgisayarda soldaki karttır ---- */
@@ -53,21 +54,25 @@
     function sekmeler() { return '<div class="ks bo-sk" role="group" aria-label="Oyun türü">' + [["bolum", "Bölümler"], ["serbest", o.serbest || "Serbest"], ["karsi", "Karşılıklı"]].map(function (x) { return '<button type="button" data-sekme="' + x[0] + '" aria-pressed="' + (x[0] === sekme) + '" class="' + (x[0] === sekme ? "aktif" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>"; }
     function anlat() { return '<ul class="oy-anlat">' + o.anlat.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
     function harita() { durum = "harita"; gor(false); tuzakKur(); ekran.className = "oy-ekran oy-giris har"; ekran.innerHTML = kapak(o.id) + '<div class="oy-sag"></div>'; bol.harita(ekran.lastChild); }
+    /* oyunun kendi sayfası (Yılan'ın mağazası): giriş ekranının içinde açılır, geri tuşu girişe döner */
+    function sayfa(f, ad) { durum = "harita"; gor(false); tuzakKur(); ekran.className = "oy-ekran oy-giris har ozg"; ekran.innerHTML = '<div class="oy-sag"></div>'; ekran.scrollTop = 0; document.querySelector(".oy-ust h1").textContent = ad || o.ad; f(ekran.lastChild); }
+    function ekYaz() { if (o.bolumBilet && window.KC_TABLO) KC_TABLO.hazirla(o.id); if (!o.ek) return; var e = document.createElement("div"), s = ekran.querySelector(".oy-sag"); e.className = "oy-ek"; s.insertBefore(e, s.children[bol ? 1 : 0]); o.ek(e, don); }
     function giris() {
+      document.querySelector(".oy-ust h1").textContent = o.ad;
       durum = "giris"; don.bolum = null; gor(false); if (o.giris) o.giris();
       if (bol && sekme !== "serbest") {
         ekran.className = "oy-ekran oy-giris"; ekran.innerHTML = kapak(o.id) + '<div class="oy-sag">' + sekmeler() + '<div class="bo-ic"></div></div>'; var ic = ekran.querySelector(".bo-ic");
-        if (sekme === "bolum") bol.giris(ic); else ic.innerHTML = '<p class="bo-kp">' + (o.karsiAnlat || "") + "</p>" + (o.karsiSeviye === false ? "" : sevSec()) + karsi.dugmeler(); return;
+        if (sekme === "bolum") bol.giris(ic); else ic.innerHTML = '<p class="bo-kp">' + (o.karsiAnlat || "") + "</p>" + (o.karsiSeviye === false ? "" : sevSec()) + karsi.dugmeler(); ekYaz(); return;
       }
       var k = kayit(o.id), r = k.r[sev], d = o.devamVar && o.devamVar();
       ekran.className = "oy-ekran oy-giris";
       ekran.innerHTML = kapak(o.id) + '<div class="oy-sag">' + (bol ? sekmeler() : "") + anlat() + sevSec() +
         (d ? '<button type="button" class="kd" data-is="devam">' + IK.oyna + '<span>Kaldığın yerden sürdür</span></button><button type="button" class="kd ikincil" data-is="basla"><span>Yeni oyun</span></button>' : '<button type="button" class="kd" data-is="basla">' + IK.oyna + "<span>Başla</span></button>") + (karsi && !bol ? karsi.dugmeler() : "") +
         '<dl class="oy-ozet"><div><dt>Rekorun</dt><dd data-ceviri-yok>' + (r == null ? "–" : yaz(r)) + "</dd></div><div><dt>Oynadığın</dt><dd data-ceviri-yok>" + k.n + "</dd></div></dl>" + "</div>";
-      if (window.KC_TABLO) { KC_TABLO.hazirla(o.id); var tb = document.createElement("section"); tb.className = "tb"; ekran.lastChild.appendChild(tb); KC_TABLO.tablo(tb, { id: o.id, ters: !!o.ters, yaz: yaz, seviyeler: o.seviyeler }); }
+      ekYaz(); if (window.KC_TABLO) { KC_TABLO.hazirla(o.id); var tb = document.createElement("section"); tb.className = "tb"; ekran.lastChild.appendChild(tb); KC_TABLO.tablo(tb, { id: o.id, ters: !!o.ters, yaz: yaz, seviyeler: o.seviyeler }); }
     }
     function basla(devam, n) {
-      durum = "oyun"; don.mac = null; don.bolum = n == null ? null : n; cub.className = "oy-cubuk"; cub.dataset.ad = ""; if (!devam) don.otur(window.KC_TABLO && n == null ? KC_TABLO.al(o.id) : null); perde.hidden = true; alan.innerHTML = ""; alt.innerHTML = ""; alan.className = "oy-alan"; gor(true); scrollTo(0, 0);
+      durum = "oyun"; don.mac = null; don.bolum = n == null ? null : n; cub.className = "oy-cubuk"; cub.dataset.ad = ""; if (!devam) don.otur(window.KC_TABLO && (n == null || o.bolumBilet) ? KC_TABLO.al(o.id) : null); perde.hidden = true; alan.innerHTML = ""; alt.innerHTML = ""; alan.className = "oy-alan"; gor(true); scrollTo(0, 0);
       tuzakKur();
       if (n == null) o.basla(sev, !!devam); else bol.basla(n);
     }
@@ -96,7 +101,7 @@
     }
     function bolumBitir(s) {
       if (durum !== "oyun") return; durum = "son"; q("oy-dur").hidden = true; ses(s.gecti ? "yildiz" : "kapat"); if (s.gecti) titret(30); var n = don.bolum;
-      setTimeout(function () { if (durum !== "son" || don.bolum !== n) return; kutu.innerHTML = bol.sonuc(n, s).h; perde.hidden = false; kutu.scrollTop = 0; }, s.bekle == null ? 650 : s.bekle);
+      setTimeout(function () { if (durum !== "son" || don.bolum !== n) return; kutu.innerHTML = bol.sonuc(n, s).h; var oz = kutu.querySelector(".oy-ozet"); if (s.ek && oz) oz.insertAdjacentHTML("afterend", s.ek); perde.hidden = false; kutu.scrollTop = 0; }, s.bekle == null ? 650 : s.bekle);
     }
     function cik() { if (geldi) history.go(tuzak ? -2 : -1); else location.replace("../"); }
     function geri() {                                         // üstteki ok, telefonun geri tuşu ve Android geri olayı
@@ -127,7 +132,7 @@
         if (cub.dataset.ad !== ad) { cub.dataset.ad = ad; cub.innerHTML = l.map(function (x) { return "<div><small>" + x[0] + "</small><b data-ceviri-yok></b></div>"; }).join(""); }
         var b = cub.querySelectorAll("b"); l.forEach(function (x, i) { x = String(x[1]); if (b[i].textContent !== x) b[i].textContent = x; });
       },
-      seviye: function (x) { sev = x; },                       // kaydedilmiş oyun başka seviyedeyse
+      sayfa: sayfa, seviyem: function () { return sev; }, seviye: function (x) { sev = x; },                       // kaydedilmiş oyun başka seviyedeyse
       otur: function (x) { don.oturum = x || { b: null, t: (Math.random() * 4294967296) | 0 }; don.rnd = KC_KURAL.rastgele(don.oturum.t); } };
     if (o.karsi && window.KC_KARSI_EKRAN && window.KC_TABLO) karsi = KC_KARSI_EKRAN.kur({ o: o, don: don, kok: kok, kutu: kutu, perde: perde, cub: cub, alan: alan, alt: alt, gor: gor, giris: giris, tuzak: tuzakKur, sev: function () { return sev; }, oyna: function (v) { macta = v; }, durum: function (x) { if (x) { durum = x; document.documentElement.classList.toggle("oy-macta", x === "mac"); } return durum; } });
     if (o.bolum && karsi && window.KC_BOLUM_EKRAN) {

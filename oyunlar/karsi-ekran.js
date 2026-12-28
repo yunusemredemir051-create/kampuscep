@@ -9,7 +9,7 @@
   function oku(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function yaz(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function rasgele(n) { return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(n)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
-  function cihaz() { var c = oku("kc-oyun-cihaz"); if (!/^[a-z0-9-]{40,80}$/.test(c || "")) { c = rasgele(32); yaz("kc-oyun-cihaz", c); } return c; }
+  function cihaz() { return KC_TABLO.cihaz(); }                // altın ve elmas bu anahtara bağlıdır: tek yerden okunur, başka biçimde yazılmaz
   function sunucu() { return KC_TABLO.sunucu(); }
   function jeton() { return KC_TABLO.oturumVar().then(function (v) { return v ? Promise.race([KC_TABLO.jeton(), new Promise(function (t) { setTimeout(function () { t(""); }, 8000); })]) : ""; }).catch(function () { return ""; }); }
   var HATA = { yok: "Böyle bir oda yok. Kodu kontrol et.", dolu: "Bu oda dolu.", basladi: "Bu odada oyun başlamış.", yeni: "Bu maça başka bir yerden girdin.", yavas: "Çok sık denedin. Bir dakika sonra yeniden dene.", yogun: "Şu an çok oyuncu var. Biraz sonra yeniden dene.", sure: "Oda uzun süre boş kaldığı için kapandı.", net: "Bağlanılamadı. İnternetini kontrol et." };
@@ -91,7 +91,7 @@
       ayril(); var ad = { sudoku: "sudoku", "kelime-avi": "kelimeler", bilgi: "sorular" }[o.id], veri = {}; if (ekran !== "bekle") bekliyor("Hazırlanıyor", "Birkaç saniye sürer.");
       (ad ? fetch("/oyunlar/veri/" + ad + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { veri[ad] = j; }) : Promise.resolve()).then(function () {
         if (ekran !== "bekle") return; sonuc = null;
-        yerel = new KC_KARSI.Mac({ oyun: o.id, sev: AY.sev.indexOf(ic.sev()) >= 0 ? ic.sev() : AY.acik, kisi: [{ ad: "Sen" }, { ad: "Bot", bot: true }], tohum: crypto.getRandomValues(new Int32Array(1))[0], veri: veri, simdi: function () { return Date.now(); }, sonra: function (ms, f) { return setTimeout(f, ms); }, iptal: function (n) { clearTimeout(n); },
+        yerel = new KC_KARSI.Mac({ oyun: o.id, sev: AY.sev.indexOf(ic.sev()) >= 0 ? ic.sev() : AY.acik, kisi: [Object.assign({ ad: "Sen" }, o.kisiEk && o.kisiEk())].concat(AY.bot ? AY.bot.map(function (a, i) { return { ad: a, bot: true, y: i * 5 + Math.floor(Math.random() * 4) }; }) : [{ ad: "Bot", bot: true }]), tohum: crypto.getRandomValues(new Int32Array(1))[0], veri: veri, simdi: function () { return Date.now(); }, sonra: function (ms, f) { return setTimeout(f, ms); }, iptal: function (n) { clearTimeout(n); },
           gonder: function (i, e) { var y = yerel, j = JSON.stringify(e); setTimeout(function () { if (!y || y === yerel) al(JSON.parse(j)); }, 0); }, bitti: function () {} }); yerel.basla();
       }).catch(function () { if (ekran === "bekle") metin(".kr-p", "Oyun dosyası inemedi. İnternete bir kez bağlanıp yeniden dene."); });
     }
@@ -112,7 +112,7 @@
       ic.alan.className = "oy-alan"; clearInterval(tik); tik = setInterval(saniye, 200); don.mac = null; ic.oyna(false); cub.dataset.ad = "";
       if (m.evre === "say") { ic.alt.innerHTML = ""; isle = null; ic.alan.innerHTML = '<div class="kr-say"><p></p><b data-ceviri-yok></b><p></p></div>'; var p = ic.alan.querySelectorAll("p"); p[0].textContent = m.kisi.length > 2 ? "Yarışma başlıyor" : "Sen"; if (m.kisi.length === 2) p[1].textContent = m.kisi[1 - m.ben].ad; else p[1].textContent = m.kisi.length + " kişi"; kal = performance.now() + m.say; saniye.o = 0; saniye(); return cubuk(); }
       if (bag) yaz(A, { kod: bag.kod, kim: bag.kim, oyun: o.id, tur: bag.tur, z: Date.now() });
-      don.mac = { ben: m.ben, kisi: m.kisi, sev: m.sev, s: m.s, yolla: yolla, bot: !!yerel }; ic.oyna(true); isle = o.karsi(don.mac); cubuk(); saniye();
+      don.mac = { ben: m.ben, kisi: m.kisi, sev: m.sev, s: m.s, kal: m.kal, yolla: yolla, bot: !!yerel }; ic.oyna(true); isle = o.karsi(don.mac); cubuk(); saniye();
     }
     function saniye() {
       var ms = kal - performance.now(), e; if (!son) return;
@@ -125,7 +125,7 @@
       l.forEach(function (i, x) { var d = document.createElement("div"), s = document.createElement("small"), b = document.createElement("b"); d.className = (i === son.ben ? "ben" : "") + (son.kop[i] || son.cik[i] ? " yok" : "") + (don.sira === i && ic.durum() === "mac" ? " sira" : ""); if (i === son.ben) s.textContent = "Sen"; else { s.setAttribute("data-ceviri-yok", ""); s.textContent = k[i].ad; } b.setAttribute("data-ceviri-yok", ""); b.textContent = puanYaz(puan[i]); d.appendChild(s); d.appendChild(b); cub.appendChild(d); if (iki && !x && SAATLI[o.id]) { var z = document.createElement("span"); z.className = "kr-z"; z.setAttribute("data-ceviri-yok", ""); cub.appendChild(z); } });
     }
     don.siraYaz = function (i) { don.sira = i; cubuk(); };
-    function serit(t) { var e = document.getElementById("kr-serit"); if (!t) { if (e) e.remove(); return; } if (!e) { e = document.createElement("p"); e.id = "kr-serit"; e.setAttribute("role", "status"); document.body.appendChild(e); } if (e.textContent !== t) e.textContent = t; }
+    function serit(t) { var e = document.getElementById("kr-serit"); if (!t) { if (e) e.remove(); return; } if (!e) { e = document.createElement("p"); e.id = "kr-serit"; e.setAttribute("role", "status"); ic.kok.appendChild(e); } if (e.textContent !== t) e.textContent = t; }
 
     /* ---- sonuç ---- */
     function bitti(m) {

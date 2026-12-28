@@ -95,7 +95,7 @@
   function bilgiYildiz(dogru) { return dogru >= 5 ? 3 : dogru === 4 ? 2 : 1; }
 
   K.KC_BOLUM = {
-    SAY: { "2048": 150, sudoku: 300, hafiza: 150, "kelime-avi": 200, refleks: 100, bilgi: 200 }, VERI: { "2048": "bolum-2048", sudoku: "bolum-sudoku", "kelime-avi": "bolum-kelime", bilgi: "bolum-bilgi" },
+    SAY: { "2048": 150, sudoku: 300, hafiza: 150, "kelime-avi": 200, refleks: 100, bilgi: 200, yilan: 150 }, VERI: { yilan: "bolum-yilan", "2048": "bolum-2048", sudoku: "bolum-sudoku", "kelime-avi": "bolum-kelime", bilgi: "bolum-bilgi" },
     /* bölümler takım takım gösterilir: [takımdaki bölüm sayısı, takım adları] */
     TAKIM: {
       "2048": [15, ["Isınma", "Hamle sınırı", "Küçük tahta", "Taş bloklar", "Buzları kır", "Uzun tahta", "Say ve birleştir", "Geniş tahta", "Dar geçit", "Usta"]],
@@ -103,7 +103,8 @@
       hafiza: [15, ["Isınma", "Sayılı hak", "Yer değiştirenler", "Zamana karşı", "Üçlüler", "Büyük tahta", "Hızlı değişim", "Karışan üçlüler", "Uzun tur", "Usta"]],
       "kelime-avi": [20, ["Isınma", "Düz yazılar", "Çapraz bakış", "Kalabalık tahta", "Tersten oku", "Gizli liste", "Geniş tahta", "Zamana karşı", "Gizli ve ters", "Usta"]],
       refleks: [10, ["Yeşili bekle", "Doğru şekil", "Sırayı hatırla", "Sayıları bul", "Yazı yanıltır", "Kulağını aç", "Çabuk karar", "Tersine sıra", "İki aşama", "Usta"]],
-      bilgi: [20, ["Isınma", "Kolay", "Biraz düşün", "Orta", "Orta üstü", "Zorlu", "Zor", "Çok zor", "Uzman", "Usta"]]
+      bilgi: [20, ["Isınma", "Kolay", "Biraz düşün", "Orta", "Orta üstü", "Zorlu", "Zor", "Çok zor", "Uzman", "Usta"]],
+      yilan: [25, ["Orman yolu", "Çöl geçidi", "Buz gölü", "Eski tapınak", "Karanlık orman", "Son sınav"]]
     },
     b48: B48, hafiza: hafiza, hafizaKur: hafizaKur, hafizaDegis: hafizaDegis, hafizaYildiz: hafizaYildiz, refleks: refleks, refleksDizi: refleksDizi, refleksSira: refleksSira, REFSINIR: REFSINIR, kelime: KEL, sudokuYildiz: sudokuYildiz, bilgiYildiz: bilgiYildiz
   };

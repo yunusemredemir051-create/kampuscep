@@ -11,7 +11,7 @@
   var AYAR = {
     "2048": { en: 2, sure: 180, sev: ["tek"], acik: "tek" }, sudoku: { en: 2, sure: 1200, sev: ["kolay", "orta", "zor", "uzman"], acik: "kolay" },
     hafiza: { en: 2, sure: 900, sev: ["kolay", "orta", "zor"], acik: "orta" }, "kelime-avi": { en: 2, sure: 300, sev: ["kolay", "orta", "zor"], acik: "orta" },
-    refleks: { en: 2, sure: 300, sev: ["tek"], acik: "tek" }, bilgi: { en: 8, sure: 400, sev: ["karisik", "Genel kültür", "Bilim", "Tarih", "Teknoloji", "Coğrafya", "Üniversite hayatı"], acik: "karisik" }
+    refleks: { en: 2, sure: 300, sev: ["tek"], acik: "tek" }, yilan: { en: 8, sure: 150, sev: ["orman", "col", "buz", "tapinak"], acik: "orman", bot: ["Bot Çınar", "Bot Kaya", "Bot Fırtına", "Bot Gölge", "Bot Ateş"] }, bilgi: { en: 8, sure: 400, sev: ["karisik", "Genel kültür", "Bilim", "Tarih", "Teknoloji", "Coğrafya", "Üniversite hayatı"], acik: "karisik" }
   };
   var SAY = 3600, SORU = 20, SIRA = 12000, KILIT = 5000, REF = 3, TUR_COK = 15;
   function tam(x, a, b) { return typeof x === "number" && x >= a && x <= b && Math.floor(x) === x; }
@@ -136,7 +136,28 @@
     bot: function (m, i) { var dg = m.d.l[m.d.i][2].indexOf(1); this.hamle(m, i, { t: "c", n: m.d.i, s: m.r() < 0.6 ? dg : (dg + 1 + Math.floor(m.r() * 3)) % 4 }); }
   };
 
-  function Mac(o) { this.o = o; this.h = {}; if (o.oyun) { var n = o.kisi.length; this.d = { oyun: o.oyun, sev: o.sev, t: o.tohum | 0, n: n, ad: o.kisi.map(function (k) { return { ad: k.ad, av: k.av || "", bot: !!k.bot }; }), bot: o.kisi.map(function (k) { return !!k.bot; }), evre: "say", puan: dizi(n, 0), ek: dizi(n, 0), kop: dizi(n, false), cik: dizi(n, false), z: {} }; this.r = R.rastgele(this.d.t ^ 0x5bd1e995); OY[o.oyun].kur(this); } }
+  /* ---- Yılan ---- ortak alan (yilan/cekirdek.js, Alan). Hakem saniyede 60 adım oynatır, 10 kez yerleri yollar. { t:"y", d: yön, h: hızlan, c: sıra no } ; sayfa yer ya da puan söyleyemez */
+  OY.yilan = {
+    P: [10, 5, 50],
+    kur: function (m) { var Y = K.KC_YILAN; m.d.son = 0; m.d.art = 0; m.d.o = []; m.d.cn = dizi(m.d.n, 0); Y.Alan.kur(m.d, m.d.n, Math.max(0, Y.HARITA.indexOf(m.d.sev))); },
+    basla: function (m) { m.d.son = m.simdi(); m.zaman("tik", 33); },
+    yuv: function (x) { return Math.round(x * 10) / 10; },
+    gor: function (m) { var d = m.d, u = this.yuv; return { h: d.h, en: d.en, boyu: d.boyu, engel: d.engel, yem: d.yem, n: d.n_, y: d.y.map(function (y) { var iz = [], i = K.KC_YILAN.kuyruk(y); for (; i < y.id.length; i += 3) iz.push(Math.round(y.ix[i]), Math.round(y.iy[i])); iz.push(u(y.x), u(y.y)); return { x: u(y.x), y: u(y.y), a: y.a, l: Math.round(y.boy), iz: iz, o: y.o ? 1 : 0, no: y.no }; }) }; },
+    z: { tik: function (m) { OY.yilan.tik(m); } },
+    yedek: function (m) { var u = this.yuv; m.d.y.forEach(function (y) { ["ix", "iy", "id"].forEach(function (a) { y[a] = y[a].slice(y.b).map(u); }); y.b = 0; }); },      // saklanan kopya küçük kalsın
+    tik: function (m) {
+      var d = m.d, Y = K.KC_YILAN, z = m.simdi(), n, P = this.P, u = this.yuv; d.art += Math.min(250, z - d.son); d.son = z; n = Math.floor(d.art * .06); d.art -= n / .06;
+      for (; n > 0; n--) {
+        var ol = []; d.y.forEach(function (y, i) { y.cik = d.cik[i]; if (d.bot[i] && !y.o && (d.n_ + i * 3) % 9 === 0) { var h = Y.Alan.bot(d, i); if (h != null) y.hd = h; } }); Y.Alan.adim(d, ol);
+        ol.forEach(function (o) { if (o[0] === "ye") { var p = o[3] === 8 ? P[1] : P[0]; d.puan[o[1]] += p; o[4] = p; d.deg = 1; } else if (o[0] === "ol" && o[2] >= 0) { d.puan[o[2]] += P[2]; d.deg = 1; } d.o.push(o); });
+        if (d.n_ % 6 === 0) { m.yay({ t: "k", n: d.n_, y: d.y.map(function (y, i) { return [Math.round(y.x * 10), Math.round(y.y * 10), y.a, Math.round(y.boy), (y.o ? 1 : 0) | (d.n_ < y.ko ? 2 : 0) | (y.hz && y.boy > 250 ? 4 : 0) | (d.cik[i] ? 8 : 0), y.no, d.cn[i]]; }), o: d.o }); d.o = []; }
+        if (d.deg && d.n_ % 30 === 0) { d.deg = 0; m.puanYay(); }
+      } m.zaman("tik", 33);
+    },
+    hamle: function (m, i, e) { var y = m.d.y[i]; if (e.t !== "y" || !tam(e.d, -1, 1023)) return; if (tam(e.c, 0, 63)) m.d.cn[i] = e.c; if (!y || y.o) return; y.hd = e.d; y.hz = e.h === 1 ? 1 : 0; }, bot: function () {}
+  };
+
+  function Mac(o) { this.o = o; this.h = {}; if (o.oyun) { var n = o.kisi.length; this.d = { oyun: o.oyun, sev: o.sev, t: o.tohum | 0, n: n, ad: o.kisi.map(function (k) { return { ad: k.ad, av: k.av || "", bot: !!k.bot, y: tam(k.y, 0, 23) ? k.y : 0 }; }), bot: o.kisi.map(function (k) { return !!k.bot; }), evre: "say", puan: dizi(n, 0), ek: dizi(n, 0), kop: dizi(n, false), cik: dizi(n, false), z: {} }; this.r = R.rastgele(this.d.t ^ 0x5bd1e995); OY[o.oyun].kur(this); } }
   Mac.prototype = {
     simdi: function () { return this.o.simdi(); }, rtt: function (i) { return this.o.rtt ? this.o.rtt(i) || 0 : 0; },
     ver: function (i, e) { if (!this.d.bot[i] && !this.d.cik[i]) this.o.gonder(i, e); }, yay: function (e) { for (var i = 0; i < this.d.n; i++) this.ver(i, e); }, puanYay: function () { this.yay({ t: "puan", p: this.d.puan }); },
@@ -160,7 +181,7 @@
       var e = { t: "son", neden: neden, sira: s, kazanan: ber ? -1 : s[0], puan: d.puan, cik: d.cik, dogru: d.dogru }; this.yay(e); this.o.bitti(e);
     },
     kapat: function () { Object.keys(this.h).forEach(function (x) { this.o.iptal(this.h[x]); }, this); this.h = {}; },
-    yedek: function () { this.d.rd = this.r.d; return this.d; },
+    yedek: function () { var O = OY[this.d.oyun]; if (O.yedek) O.yedek(this); this.d.rd = this.r.d; return this.d; },
     yukle: function (d) { this.d = d; this.r = R.rastgele(0); this.r.d = d.rd; Object.keys(d.z).forEach(function (ad) { this.bagla(ad, d.z[ad].t - this.simdi()); }, this); return this; }
   };
   K.KC_KARSI = { AYAR: AYAR, Mac: Mac, SORU: SORU, REF: REF };

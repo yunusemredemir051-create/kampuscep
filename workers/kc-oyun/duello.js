@@ -1,4 +1,4 @@
-// Karşılıklı oyunlar (2048, Sudoku, Hafıza, Kelime Avı, Refleks, Bilgi): odalar, rastgele eşleşme ve hakemlik.
+// Karşılıklı oyunlar (2048, Sudoku, Hafıza, Kelime Avı, Refleks, Bilgi, Yılan): odalar, rastgele eşleşme ve hakemlik.
 //   POST /duello { oyun, sev, tur: "ozel" | "acik" } → { kod }    oda kurar ya da bekleyen rakibin odasını bulur
 //   GET  /duello/KOD (WebSocket)  ilk ileti { t:"gir", kim, ad?, jeton?, cihaz? } ; kim: gizli koltuk anahtarı, kopan oyuncu bununla yerine döner
 //   oda iletileri: { t:"basla" } yalnızca kuran, çok kişilik oyunda · { t:"tekrar" } rövanş · { t:"cik" } · { t:"q", n } nabız cevabı · { t:"esitle" }
@@ -7,6 +7,7 @@
 // Bu maçlar "En iyi 10" tablosuna ve altına yazılmaz.
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
+import "../../oyunlar/yilan/cekirdek.js";
 import "../../oyunlar/karsi.js";
 const { AYAR, Mac } = globalThis.KC_KARSI, HARF = "ABCDEFGHJKLMNPRSTUVYZ23456789";
 const NABIZ = 5000, OLU = 16000, DONUS = 60000, BEKLE = 6e5, TOPLAN = 8000, ODA_COK = 600, SAKLA = 5000;
@@ -62,7 +63,7 @@ export class Duello extends DurableObject {
     const an = String(m.kim || "").slice(0, 60), z = Date.now(); if (an.length < 16) return "sure"; let x = o.k.find(y => y.an === an) || kim && o.k.find(y => y.uid === kim.uid);
     if (x) { x.an = an; const w = x.ws; if (w) { this.ver(x, { t: "hata", m: "yeni" }); x.ws = null; try { w.close(1000, "yeni"); } catch (e) { } } x.ws = ws; x.gz = z; x.kopuk = 0; this.ver(x, { t: "p", n: z }); if (o.mac) { o.mac.kopuk(x.yer, false); this.ver(x, o.mac.durum(x.yer)); } else { this.oda(o); this.hazirMi(o); } return x; }
     if (o.mac || o.bitti) return "basladi"; const A = AYAR[o.oyun]; if (o.k.length >= A.en) return "dolu";
-    x = { an, ws, gz: z, kopuk: 0, rtt: 0, uid: kim && kim.uid || "", ad: kim && kim.ad || this.env.adBak(m.ad) || "Misafir " + (100 + crypto.getRandomValues(new Uint16Array(1))[0] % 900), av: kim && kim.av || "", tekrar: false };
+    x = { an, ws, gz: z, kopuk: 0, rtt: 0, uid: kim && kim.uid || "", ad: kim && kim.ad || this.env.adBak(m.ad) || "Misafir " + (100 + crypto.getRandomValues(new Uint16Array(1))[0] % 900), av: kim && kim.av || "", y: kim && kim.yilan || 0, tekrar: false };
     o.k.push(x); o.soz = Math.max(0, o.soz - 1); o.z = z; this.ver(x, { t: "p", n: z }); this.oda(o); this.hazirMi(o); return x;
   }
   /* iki kişilik oyun ikinci oyuncu gelince; rastgele bilgi yarışması iki kişi olunca 8 saniye bekleyip; arkadaş yarışması kuran deyince başlar */
@@ -77,7 +78,7 @@ export class Duello extends DurableObject {
   }
   baslat(o) {
     clearTimeout(o.top); o.top = null; o.bitti = false; o.k = o.k.filter(x => x.ws); o.k.forEach((x, i) => { x.yer = i; x.tekrar = false; }); const t = crypto.getRandomValues(new Int32Array(1))[0];
-    o.mac = this.motor(o, { oyun: o.oyun, sev: o.sev, tohum: t, kisi: o.k.map(x => ({ ad: x.ad, av: x.av })) }); o.mac.basla(); o.sz = 0; this.sakla(o);
+    o.mac = this.motor(o, { oyun: o.oyun, sev: o.sev, tohum: t, kisi: o.k.map(x => ({ ad: x.ad, av: x.av, y: x.y })) }); o.mac.basla(); o.sz = 0; this.sakla(o);
   }
   koptu(o, x) { x.ws = null; x.kopuk = Date.now(); if (o.mac) o.mac.kopuk(x.yer, true); else this.oda(o); }
   ayril(o, x) { const m = o.mac; x.ws = null; o.k = o.k.filter(y => y !== x); if (m) { m.ayril(x.yer); this.oda(o); } else { if (o.k.length) { this.oda(o); this.hazirMi(o); } } if (!o.k.length) this.sil(o); }

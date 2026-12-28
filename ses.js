@@ -53,6 +53,7 @@
     sekme: function () { temas(250, 0.10); },
     tik: function () { temas(210, 0.07); },
     yildiz: function () { kece(N.D5, 0, 0.24, 0.09); kece(N.Fs5, 0.07, 0.28, 0.08); kece(N.A5, 0.14, 0.5, 0.07); },
+    nota: function (i) { kece([N.D4, N.E4, N.Fs4, N.A4, N.B4, N.D5, N.E5, N.Fs5][i || 0], 0, 0.26, 0.13); },
     tiz: function () { kece(N.A5, 0, 0.3, 0.2); }, kalin: function () { kece(N.A3, 0, 0.4, 0.3); },
     yenile: function () { kece(N.A4, 0, 0.2, 0.07); kece(N.B4, 0.06, 0.2, 0.07); kece(N.E5, 0.12, 0.36, 0.07); }
   };
@@ -61,8 +62,8 @@
   ["touchend", "pointerup", "click", "keydown"].forEach(function (o) { addEventListener(o, ac, { capture: true, passive: true }); });
   window.KC_SES = {
     cal: function (ad, zorla) {
-      if (!acik && !zorla || document.documentElement.classList.contains("ozel-anma")) return; if (!hazir() || !SESLER[ad]) return;
-      try { if (ctx.state !== "running") { ctx.resume().then(function () { SESLER[ad](); }); return; } SESLER[ad](); } catch (e) {}
+      if (!acik && !zorla || document.documentElement.classList.contains("ozel-anma")) return; if (!hazir()) return; var no = /^nota(\d)$/.exec(ad); if (no) ad = "nota"; if (!SESLER[ad]) return;
+      try { if (ctx.state !== "running") { ctx.resume().then(function () { SESLER[ad](no && +no[1]); }); return; } SESLER[ad](no && +no[1]); } catch (e) {}
     },
     titret: function (ms) { if (acik && navigator.vibrate) try { navigator.vibrate(ms || 8); } catch (e) {} },
     acik: function (v) { if (v === undefined) return acik; acik = !!v; try { localStorage.setItem("kc-ses", acik ? "1" : "0"); } catch (e) {} return acik; },

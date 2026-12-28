@@ -38,34 +38,7 @@
     return { puan: s, enAzMs: k.h.length * 55 };
   }
 
-  /* ---- Yılan ---- kayıt: { sa: satır sayısı, h: [adım, yön, adım, yön…] } ; yön 0 yukarı 1 sağ 2 aşağı 3 sol */
-  var YSEV = { yavas: [190, 5], normal: [145, 10], hizli: [108, 15] }, YSU = 13, YYON = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-  function yem(d, r) {
-    var x, y, n = 0, dolu = function () { return d.yil.some(function (p) { return p[0] === x && p[1] === y; }) || d.yem && d.yem.x === x && d.yem.y === y || d.ozel && d.ozel.x === x && d.ozel.y === y; };
-    do { x = Math.floor(r() * YSU); y = Math.floor(r() * d.sa); } while (dolu() && n++ < 900);
-    return { x: x, y: y, g: Math.floor(r() * 8), kal: 7000 };
-  }
-  function yilanKur(r, sev, sa) {
-    var o = Math.floor(sa / 2), d = { sa: sa, puanlik: YSEV[sev][1], yil: [[5, o], [4, o], [3, o], [2, o]], kuyruk: [1, o], yon: 1, skor: 0, sayac: 0, adim: YSEV[sev][0], n: 0, gecen: 0, ozel: null, yem: null, olu: false };
-    d.yem = yem(d, r); return d;
-  }
-  function yilanAdim(d, r, yon) {                             // olan: "" | "yem" | "ozel" | "ikisi" | "olum"
-    if (yon != null) { if (yon === d.yon || (yon + 2) % 4 === d.yon) hata("yon"); d.yon = yon; }
-    d.n++; d.gecen += d.adim; if (d.ozel) { d.ozel.kal -= d.adim; if (d.ozel.kal <= 0) d.ozel = null; }
-    var v = YYON[d.yon], b = [d.yil[0][0] + v[0], d.yil[0][1] + v[1]], ye = b[0] === d.yem.x && b[1] === d.yem.y, oz = d.ozel && b[0] === d.ozel.x && b[1] === d.ozel.y;
-    if (b[0] < 0 || b[1] < 0 || b[0] >= YSU || b[1] >= d.sa || d.yil.some(function (p, i) { return (ye || i < d.yil.length - 1) && p[0] === b[0] && p[1] === b[1]; })) { d.olu = true; return "olum"; }
-    d.yil.unshift(b);
-    if (ye) { d.kuyruk = d.yil[d.yil.length - 1]; d.skor += d.puanlik; d.sayac++; d.adim = Math.max(72, d.adim * 0.975); d.yem = null; d.yem = yem(d, r); if (d.sayac % 5 === 0) d.ozel = yem(d, r); } else d.kuyruk = d.yil.pop();
-    if (oz) { d.skor += d.puanlik * 5; if (!(ye && d.sayac % 5 === 0)) d.ozel = null; }
-    return ye ? (oz ? "ikisi" : "yem") : oz ? "ozel" : "";
-  }
-  function dogrulaYilan(t, sev, k) {
-    if (!YSEV[sev] || !tam(k.sa, 12, 24) || !Array.isArray(k.h) || k.h.length > 60000 || k.h.length % 2) hata("kayit");
-    var r = rastgele(t), d = yilanKur(r, sev, k.sa), i = 0;
-    while (!d.olu) { if (d.n > 150000) hata("uzun"); var y = null; if (i < k.h.length && k.h[i] === d.n) { y = k.h[i + 1]; if (!tam(y, 0, 3)) hata("yon"); i += 2; } yilanAdim(d, r, y); }
-    if (i !== k.h.length) hata("fazla");
-    return { puan: d.skor, enAzMs: d.gecen };
-  }
+  /* Yılan'ın kuralları oyunlar/yilan/cekirdek.js'dedir (sayfada ve sunucuda bu dosyadan sonra yüklenir) */
 
   /* ---- Hafıza ---- kayıt: { h: [kart, kart…], sn } */
   var HSEV = { kolay: [3, 4, 1], orta: [4, 5, 2], zor: [5, 6, 3] }, HCESIT = 20;
@@ -232,8 +205,8 @@
 
   K.KC_KURAL = {
     rastgele: rastgele, karistir: karistir,
-    oyunlar: { "2048": { dogrula: dogrula48 }, yilan: { dogrula: dogrulaYilan }, hafiza: { dogrula: dogrulaHafiza }, "kelime-avi": { dogrula: dogrulaKelime }, refleks: { dogrula: dogrulaRefleks, ters: true }, bilgi: { dogrula: dogrulaBilgi }, sudoku: { dogrula: dogrulaSudoku }, "kampus-kosusu": { dogrula: dogrulaKosu } },
-    yilan: { SU: YSU, YON: YYON, kur: yilanKur, adim: yilanAdim }, hafiza: { SEV: HSEV, kur: hafizaKur, puan: hafizaPuan },
+    oyunlar: { "2048": { dogrula: dogrula48 }, hafiza: { dogrula: dogrulaHafiza }, "kelime-avi": { dogrula: dogrulaKelime }, refleks: { dogrula: dogrulaRefleks, ters: true }, bilgi: { dogrula: dogrulaBilgi }, sudoku: { dogrula: dogrulaSudoku }, "kampus-kosusu": { dogrula: dogrulaKosu } },
+    hafiza: { SEV: HSEV, kur: hafizaKur, puan: hafizaPuan },
     kelime: { SEV: KSEV, kur: kelimeKur, bul: kelimeBul, puan: kelimePuan }, refleks: { bekle: refleksBekle }, bilgi: { puan: bilgiPuan }, sudoku: { kur: sudokuKur, puan: sudokuPuan, coz: sudokuCoz },
     k48: { YON: YON48, ekle: ekle48, kay: kay48, bitti: bitti48 },
     kosu: { S: KS, TUR: KTUR, kur: function () { var d = kosuKur(); d.yer = 0; return d; }, adim: kosuAdim, yuk: kosuYuk }
