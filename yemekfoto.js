@@ -694,6 +694,18 @@
     "yer": "unievi",
     "yerAdi": "Üniversite Evi",
     "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Toyga çorbası",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
+  },
+  {
+    "ad": "Tulumba",
+    "yer": "unievi",
+    "yerAdi": "Üniversite Evi",
+    "rozet": "🏛️ Üniversite Evi"
   }
 ];
 
@@ -724,6 +736,8 @@
       "misket köfte": "unievi-misket-kofte",
       "patlıcan oturtma": "unievi-patlican-oturtma",
       "cacık": "unievi-cacik",
+      "toyga çorbası": "unievi-toyga-corbasi",
+      "tulumba": "unievi-tulumba",
       "tas kebabı": "unievi-tas-kebabi",
       "tas kebap": "unievi-tas-kebabi",
       "yayla çorbası": "unievi-yayla-corbasi",
