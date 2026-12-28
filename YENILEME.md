@@ -24,6 +24,7 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [ ] 8c. Yılan
   - Yapıldı (kc-v412, yayında değil): serbest dönen yılan, 150 bölüm, sonsuz mod (4 harita), 24 yılan, elmas mağazası, günlük görevler, 2–8 kişilik ortak alan. Kaldı: gerçek telefonda deneme, GitHub'daki gerçek Cloudflare aracıyla deneme, Google girişiyle deneme.
   - Yapıldı (kc-v413, yayında değil; site sahibinin 28 Aralık isteği): bölümlerde tek kural (tabakları topla, yuvaya gir), ışıklı kapılar, mantar, kapan, itici taş, gölge yılan, altı güç (her sınıfta aynı, ortak alanda yok), yeni giriş, oyun içi, duraklatma, sonuç ve mağaza ekranları; geçmiş oyunlar hiçbir oyunda gösterilmez; bütün oyunlar için Oyunlar sayfasında tek Google girişi (`oyunlar/kapi.js`). Tarayıcı testleri girişe göre güncellendi, yalnızca GitHub'da çalışır; henüz çalışmadı. İstenen görseller gelirse mantar, kapan, yuva, itici taş, güç küreleri ve kapı çizimlerinin yerine konur (`sahne.js`, `ekdoku`).
+  - Site sahibinin 10 nesne çizimi (`Oyun_Nesneleri_10_PNG.zip`, bilgisayarında İndirilenler klasöründe) 28 Aralık'ta oyuna kondu: `tasarim/oyun/yilan-nesne.py`. Mantarın yandan görünen sapı kesildi.
 - [ ] 8d. Vampir Köylü
 - [?] 8e. Müzik: önce eldeki sesler, kalan kredi ve tahmini kredi listelenir; onaysız üretilmez
 - [ ] 9. Askerî yemek sayfasının kaldırılması, kök klasörün düzeni, kullanılmayan dosyalar (kanıtla; emin olunmayan sorulur)
