@@ -16,6 +16,8 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [~] 6. Araçlar (site sahibi 27 Aralık'ta onayladı; dal `yenileme/6-araclar`, 5. bölümün dalı üstüne kurulu; PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi. Eksik: Android uygulaması dosya kaydedemiyor, resim ve PDF kaydetmek için `_uygulama/` güncellemesi gerekir; o zamana kadar "Siteyi Chrome’da aç" der)
 - [~] 7. Takım temaları ve özel günler (28 Aralık'ta site sahibinin görselleriyle baştan yapıldı: 20 özel gün ve 14 takım; 19 Mayıs'ın yeni görseli bekleniyor; dal `yenileme/7-temalar`, 6. bölümün dalı üstüne kurulu; site sahibinin bakması bekleniyor. PR açılmadı, GitHub testleri çalışmadı, gerçek telefonda denenmedi)
 - [ ] 8a. Oyunlar vitrini, ortak kabuk, karşılıklı oyun altyapısı
+  - Yapıldı (`yenileme/8-oyunlar`, kc-v409, yayında değil): dönen vitrin, düz liste, kapaklar, yedi oyunun mekânı.
+  - Kaldı: arkadaşınla kodla, rastgele rakip, bot önerisi, kopunca geri dönme; Kelime Avı'nın gerçek kapağı (şimdiki geçici).
 - [ ] 8b. 2048, Sudoku, Hafıza, Kelime Avı, Refleks, Bilgi Yarışması bölümleri ve çözülebilirlik testleri
 - [ ] 8c. Yılan
 - [ ] 8d. Vampir Köylü
@@ -29,7 +31,7 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 28 Aralık 2026: site sahibi 148 görseli tek zip olarak verdi (`Sohbet_Gorselleri_Full_HD_Konu_Adli.zip`, site sahibinin bilgisayarında İndirilenler klasöründe; 390 MB olduğu için depoya konmadı).
 Dosya adları listedekinden farklıdır, baştaki sıra numarasıyla tanınır: 001–004 ana sayfa, 005–011 gökyüzü (006 tekrar), 012–018 yurtlar, 019–025 oyun kapakları, 026–036 sayfa sahneleri, 037–040 yurt listesi ve Oyunlar,
 041–060 özel günler (061 tekrar), 062–071 Vampir Köylü, 072–077 Yılan zemin ve nesneleri, 078–089 oyun içi arka planlar, 090–093 hafıza kartları, 094–120 yılanlar, 121–148 takım temaları.
-Kullanılanlar: özel günler (`tasarim/ozel/uret.py`), takım temaları (`tasarim/tema/sehir.py`), ana sayfa ve bölüm sayfaları (`tasarim/sayfa/uret.py`: 002, 004, 026–030, 032, 034–036, 038). Sırada 039–040 ve oyun görselleri (8. madde). Yerine yenisi gelen eski çizimler (`karsilama-ogrenciler`, `ders-notlari`, `ortalama`, `takvim`, `yol-arkadasi`, `rehber`, `sinav-kocum`, `bos-ekran`, `bos-durum`, `yurtlar-kampus`, `ders-sayfasi`) yayından sonra, 9. maddede kullanılmadığı kanıtlanıp silinecek. Eksik dört görsel: `ozel-19-mayis`, `kapak-kelime-avi`, `vampir-gece-telefon`, `vampir-sabah-telefon`.
+Kullanılanlar: özel günler (`tasarim/ozel/uret.py`), takım temaları (`tasarim/tema/sehir.py`), ana sayfa ve bölüm sayfaları (`tasarim/sayfa/uret.py`: 002, 004, 026–030, 032, 034–036, 038). Oyunlar (`tasarim/oyun/uret.py`): 019–024, 039–040, 072, 078–092. Sırada yılanlar (8c) ve Vampir Köylü (8d). Yerine yenisi gelen eski çizimler (`karsilama-ogrenciler`, `ders-notlari`, `ortalama`, `takvim`, `yol-arkadasi`, `rehber`, `sinav-kocum`, `bos-ekran`, `bos-durum`, `yurtlar-kampus`, `ders-sayfasi`) yayından sonra, 9. maddede kullanılmadığı kanıtlanıp silinecek. Eksik dört görsel: `ozel-19-mayis`, `kapak-kelime-avi`, `vampir-gece-telefon`, `vampir-sabah-telefon`.
 Yurt binası görsellerinden 017 ve 018'deki bayrakların ay yıldızı yok; kullanılacaksa düzeltilmeli.
 Aslı `tasarim/gorseller/` altına, sıkıştırılmış kopyası `gorseller/` altına konur. Yemek fotoğrafı çizdirilmez (27 Aralık kararı): site sahibinin yükledikleri kalır, fotoğrafı olmayan yemekte temsili görsel
 durur, fotoğraf `AGENTS.md` 12. bölümdeki tarifle eklenince temsili görsel kendiliğinden kalkar.
