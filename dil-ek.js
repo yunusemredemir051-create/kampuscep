@@ -5,6 +5,31 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Bütün oyunlar|All games|Hemû lîstik|كل الألعاب
+Önceki oyun|Previous game|Lîstika berê|اللعبة السابقة
+Sonraki oyun|Next game|Lîstika paşê|اللعبة التالية
+Oyun vitrini|Game showcase|Vîtrîna lîstikan|واجهة الألعاب
+İnternetin yokken de oynanır, reklam yok.|Works offline too, no ads.|Bê înternet jî tê lîstin, reklam tune.|تُلعب دون إنترنت أيضًا وبلا إعلانات.
+Aynı nesneleri eşleştir.|Match the same objects.|Tiştên wek hev bibîne.|طابق الأشياء المتشابهة.
+İki kart çevir, aynı nesneyi bul.|Flip two cards and find the same object.|Du kartan bizivirîne, heman tiştî bibîne.|اقلب بطاقتين واعثر على الشيء نفسه.
+Anahtar|Key|Mifte|مفتاح
+Deniz kabuğu|Seashell|Qalikê deryayê|صدفة
+Cep saati|Pocket watch|Saeta berîkê|ساعة جيب
+Porselen kuş|Porcelain bird|Çûka porselen|طائر خزفي
+Topaç|Spinning top|Zivirok|بلبل
+Cezve|Coffee pot|Cezwe|ركوة قهوة
+Pusula|Compass|Pûsula|بوصلة
+Eldiven|Mitten|Lepik|قفاز
+Mum|Candle|Find|شمعة
+Araba|Car|Erebe|سيارة
+Fotoğraf makinesi|Camera|Kamera|كاميرا
+Satranç atı|Chess knight|Hespê şetrencê|حصان الشطرنج
+Keman|Violin|Keman|كمان
+Fener|Lantern|Fanos|فانوس
+Kozalak|Pine cone|Gozika çamê|كوز صنوبر
+Nar|Pomegranate|Hinar|رمان
+Çan|Bell|Zengil|جرس
+Büyüteç|Magnifying glass|Zêrebîn|عدسة مكبرة
 en az|at least|herî kêm|على الأقل
 En çok kullandıkların|Your most used|Yên ku tu herî zêde bi kar tînî|الأكثر استخدامًا لديك
 Finaller için|For finals|Ji bo fînalan|للامتحانات النهائية

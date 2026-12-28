@@ -26,20 +26,8 @@
   function enIyi(id, ters) { var r = kayit(id).r, v = Object.keys(r).map(function (x) { return r[x]; }); return v.length ? Math[ters ? "min" : "max"].apply(null, v) : null; }
   var sayi = function (n) { return Math.round(n).toLocaleString("tr-TR"); };
 
-  /* ---- kapaklar: oyunun kendi parçalarından kurulan küçük sahneler ---- */
-  var Y = "/gorseller/yemek/k/";
-  function kapak(id) {
-    var ic = {
-      "2048": '<div class="kp-t">' + [["2", 2], ["16", 16], ["128", 128], ["4", 4], ["64", 64], ["2048", 2048], ["8", 8], ["32", 32], ["512", 512]].map(function (x) { return '<i class="t' + x[1] + '">' + x[0] + "</i>"; }).join("") + "</div>",
-      yilan: '<svg viewBox="0 0 200 150" class="kp-y"><path d="M-10 122H62a18 18 0 0 0 18-18V62a18 18 0 0 1 18-18h26" fill="none" stroke="#36d399" stroke-width="24" stroke-linecap="round"/><path d="M-10 118H60a16 16 0 0 0 16-16V62a22 22 0 0 1 22-22h24" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/><circle cx="124" cy="38" r="4.500" fill="#fff"/><circle cx="124" cy="50" r="4.500" fill="#fff"/><circle cx="125.500" cy="38" r="2.200" fill="#06281d"/><circle cx="125.500" cy="50" r="2.200" fill="#06281d"/></svg><img class="kp-ye" src="' + Y + 'yurt-simit.webp" alt="">',
-      hafiza: '<div class="kp-h"><i></i><i class="on"><img src="' + Y + 'unievi-baklava.webp" alt=""></i><i></i><i class="on"><img src="' + Y + 'unievi-baklava.webp" alt=""></i><i></i><i class="on"><img src="' + Y + 'yurt-cay.webp" alt=""></i></div>',
-      "kelime-avi": '<div class="kp-k"><span></span>' + "KAREÇOYUNÜLİMSBTAPGKŞERİ".slice(0, 20).split("").map(function (h) { return "<i>" + h + "</i>"; }).join("") + "</div>",
-      sudoku: '<div class="kp-s">' + "5 7 3  9  ".slice(0, 9).split("").map(function (h, i) { return "<i" + (i === 4 ? ' class="s"' : i === 5 || i === 6 ? ' class="y"' : "") + ">" + ("5·7·3·49·"[i] === "·" ? "" : "5·7·3·49·"[i]) + "</i>"; }).join("") + "</div>",
-      refleks: '<div class="kp-r"><i></i><b>214<small>ms</small></b></div>',
-      bilgi: '<div class="kp-b"><b>?</b><i></i><i class="d"></i><i></i><i></i></div>'
-    }[id];
-    return '<div class="kp kp-' + id + '" data-ceviri-yok dir="ltr" aria-hidden="true">' + (ic || "") + "</div>";
-  }
+  /* ---- kapak: başlangıç ekranında sahnenin göründüğü boşluk; telefonda çizim sayfanın arkasındadır (oyunlar.css), bilgisayarda soldaki karttır ---- */
+  function kapak(id) { return '<div class="kp" aria-hidden="true"><img src="/gorseller/oyun/' + id + '.webp?v=1" alt="" width="960" height="1440"></div>'; }
 
   function ses(ad) { if (window.KC_SES) KC_SES.cal(ad); }
   function titret(ms) { if (window.KC_SES) KC_SES.titret(ms); }
@@ -63,10 +51,10 @@
     function giris() {
       durum = "giris"; gor(false); if (o.giris) o.giris(); var k = kayit(o.id), r = k.r[sev], d = o.devamVar && o.devamVar();
       ekran.className = "oy-ekran oy-giris";
-      ekran.innerHTML = kapak(o.id) + '<ul class="oy-anlat">' + o.anlat.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + sevSec() +
+      ekran.innerHTML = kapak(o.id) + '<div class="oy-sag"><ul class="oy-anlat">' + o.anlat.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + sevSec() +
         '<dl class="oy-ozet"><div><dt>Rekorun</dt><dd data-ceviri-yok>' + (r == null ? "–" : yaz(r)) + "</dd></div><div><dt>Oynadığın</dt><dd data-ceviri-yok>" + k.n + "</dd></div></dl>" +
-        (d ? '<button type="button" class="kd" data-is="devam">' + IK.oyna + '<span>Kaldığın yerden sürdür</span></button><button type="button" class="kd ikincil" data-is="basla"><span>Yeni oyun</span></button>' : '<button type="button" class="kd" data-is="basla">' + IK.oyna + "<span>Başla</span></button>");
-      if (window.KC_TABLO) { KC_TABLO.hazirla(o.id); var tb = document.createElement("section"); tb.className = "tb"; ekran.appendChild(tb); KC_TABLO.tablo(tb, { id: o.id, ters: !!o.ters, yaz: yaz, seviyeler: o.seviyeler }); }
+        (d ? '<button type="button" class="kd" data-is="devam">' + IK.oyna + '<span>Kaldığın yerden sürdür</span></button><button type="button" class="kd ikincil" data-is="basla"><span>Yeni oyun</span></button>' : '<button type="button" class="kd" data-is="basla">' + IK.oyna + "<span>Başla</span></button>") + "</div>";
+      if (window.KC_TABLO) { KC_TABLO.hazirla(o.id); var tb = document.createElement("section"); tb.className = "tb"; ekran.lastChild.appendChild(tb); KC_TABLO.tablo(tb, { id: o.id, ters: !!o.ters, yaz: yaz, seviyeler: o.seviyeler }); }
     }
     function basla(devam) {
       durum = "oyun"; if (!devam) don.otur(window.KC_TABLO ? KC_TABLO.al(o.id) : null); perde.hidden = true; alan.innerHTML = ""; alt.innerHTML = ""; alan.className = "oy-alan"; gor(true); scrollTo(0, 0);
@@ -88,7 +76,7 @@
       var v = son.map(function (x) { return x.p; }), mx = Math.max.apply(null, v), mn = Math.min.apply(null, v);
       setTimeout(function () {
         kutu.innerHTML = '<p class="oy-son-u">' + (yeni ? "Yeni rekor!" : s.baslik || "Oyun bitti") + '</p><h2 id="oy-kutu-b" class="oy-son-p" data-ceviri-yok>' + yaz(s.puan) + "</h2>" +
-          (yeni ? (eski != null ? '<p class="oy-son-a"><span>Önceki rekorun</span> <b data-ceviri-yok>' + yaz(eski) + "</b></p>" : "") : '<p class="oy-son-a"><span>Rekorun</span> <b data-ceviri-yok>' + yaz(eski) + "</b></p>") +
+          (yeni ? (eski != null ? '<p class="oy-son-a"><span>Önceki rekorun</span> <b data-ceviri-yok>' + yaz(eski) + "</b></p>" : "") : eski == null ? "" : '<p class="oy-son-a"><span>Rekorun</span> <b data-ceviri-yok>' + yaz(eski) + "</b></p>") +
           (s.satirlar ? '<dl class="oy-ozet">' + s.satirlar.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd data-ceviri-yok>" + x[1] + "</dd></div>"; }).join("") + "</dl>" : "") + (s.ek || "") + '<div class="ts" id="oy-ts" hidden></div>' +
           (v.length > 2 ? '<div class="oy-grafik" aria-hidden="true">' + v.map(function (p, i) { return '<i class="' + (i === v.length - 1 ? "son" : "") + '" style="--b:' + (mx === mn ? 60 : 18 + 82 * (o.ters ? (mx - p) / (mx - mn) : (p - mn) / (mx - mn))).toFixed(0) + '%"></i>'; }).join("") + "<small>Son oyunların</small></div>" : "") +
           '<button type="button" class="kd" data-is="basla">' + IK.bastan + '<span>Tekrar oyna</span></button><div class="oy-iki"><button type="button" class="kd ikincil" data-is="giris"><span>' + (o.seviyeler ? "Seviye değiştir" : "Oyun ekranı") + '</span></button><button type="button" class="kd ikincil" data-is="paylas" data-p="' + yaz(s.puan) + '">' + IK.paylas + "<span>Paylaş</span></button></div>";
