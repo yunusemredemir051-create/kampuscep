@@ -142,7 +142,6 @@
     const yurtSelect = document.getElementById("ayar-yurt");
     const bolumInput = document.getElementById("ayar-bolum");
     const avatarGrid = document.getElementById("ayar-avatar-secici");
-    const adminRozet = document.getElementById("ayar-admin-rozet");
 
     const kayitliAd = localStorage.getItem("kc-ad") || "";
     const kayitliYurt = localStorage.getItem("kc-yurt") || "";
@@ -216,7 +215,7 @@
     const adInput = document.getElementById("ayar-ad");
     const yurtSelect = document.getElementById("ayar-yurt");
     const bolumInput = document.getElementById("ayar-bolum");
-    const seciliAvatarBtn = null; const seciliAv = (document.getElementById("ayar-avatar-secici") || {}).dataset;
+    const seciliAv = (document.getElementById("ayar-avatar-secici") || {}).dataset;
 
     const yeniAd = (adInput ? adInput.value : "").trim();
     const yeniYurt = yurtSelect ? yurtSelect.value : "";

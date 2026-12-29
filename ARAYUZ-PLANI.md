@@ -153,7 +153,7 @@ tanıtım sayfaları işletme sahibine güven veren, sade bir satış sayfası.
 ## Adım 12 — Yan sayfalar
 
 **Dosyalar:** yurt kısa sayfaları (`ahmet-kabakli/` … `sare-ana/`), `notlar/**/unite-N.html`, `gizlilik.html`,
-`hakkimizda.html`, `404.html`, `odev/`
+`hakkimizda.html`, `404.html`
 
 WhatsApp'tan gelen kişinin ilk gördüğü sayfalar (yurt sayfaları) hızlı ve net olmalı. Ünite özet sayfaları okuma
 deneyimi için: rahat satır uzunluğu, iyi başlıklar. Bu sayfalar betiklerle üretildiyse, ortak bir CSS dosyası üzerinden
