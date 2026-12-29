@@ -3,7 +3,7 @@ import { Sahne, kartCiz } from "/oyunlar/yalancilar-kahvesi/sahne.js?v=14";
 import * as ses from "/oyunlar/yalancilar-kahvesi/ses3.js?v=10";
 import { SOZLER, SART, DIYALOG } from "/oyunlar/yalancilar-kahvesi/sozler.js?v=9";
 import { Sohbet } from "/oyunlar/yalancilar-kahvesi/konus.js?v=5";
-import { BIYO } from "./biyografi.js?v=1";
+import { BIYO } from "./biyografi.js?v=2";
 import { kur as profilKur } from "./profil.js?v=4";
 const Y = window.KC_YALANCI, K = window.KC_OYUN, S = K.S, IK = K.IK, $ = x => document.getElementById(x), SUNUCU = window.KC_MASA_SUNUCU || "https://kc-oyun.yunusemredemir051.workers.dev", ID = "yalancilar-kahvesi";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])), oku = (a, v) => { try { return localStorage.getItem(a) || v; } catch (e) { return v; } }, yaz = (a, v) => { try { localStorage.setItem(a, v); } catch (e) { } }, bekle = ms => new Promise(r => setTimeout(r, ms));
