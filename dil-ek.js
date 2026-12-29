@@ -1,10 +1,243 @@
-/* KampüsCepte – ek sözlük (dil.js'in devamı).
-   Yalnızca Türkçe dışında bir dil seçiliyken yüklenir; Türkçe kullanan kimse bu dosyayı indirmez.
+/* KampüsCepte – sözlüğün kaynağı. Site bu dosyayı yüklemez: `node tasarim/dil/uret.mjs` her dil için
+   ayrı bir dosya üretir (dil/en.js, dil/ku.js, dil/ar.js) ve öğrenci yalnızca seçtiği dilin dosyasını indirir.
+   Burayı değiştirince betiği çalıştır, dil.js içindeki EK_V sayısını artır; unutulursa testler/ceviri.test.mjs uyarır.
    Yeni metin eklerken DÖRT dili birlikte yaz:  Türkçe|English|Kurdî|العربية
    Aynı Türkçe sözcüğün yere göre anlamı değişiyorsa: "Açık@ses" gibi yaz ve HTML'de üst öğeye data-baglam="ses" koy.
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Menü güncellendi.|The menu has been updated.|Menu hate nûkirin.|تم تحديث القائمة.
+Yenile|Refresh|Nû bike|تحديث
+Ana sayfa|Home|Destpêk|الرئيسية
+Yurtlar|Dorms|Wargeh|السكن الجامعي
+Notlar|Notes|Nîşe|الملاحظات
+Takvim|Calendar|Salname|التقويم
+Yol arkadaşı|Ride buddy|Hevalê rê|رفيق الطريق
+Yolculuk|Rides|Rêwîtî|الرحلات
+Araçlar|Tools|Amûr|الأدوات
+Ayarlar|Settings|Mîheng|الإعدادات
+Siteyi gez ›|Explore the site ›|Malperê bigere ›|تصفّح الموقع ›
+Tüm yurtlar|All dorms|Hemû wargeh|كل السكنات
+Gizlilik|Privacy|Nepenî|الخصوصية
+İyi geceler|Good night|Şevbaş|ليلة سعيدة
+Günaydın|Good morning|Rojbaş|صباح الخير
+İyi günler|Good day|Roj baş|نهارك سعيد
+İyi akşamlar|Good evening|Êvarbaş|مساء الخير
+Menü, not, takvim ve yol arkadaşı cebinde.|Menus, notes, calendar and ride buddies in your pocket.|Menû, nîşe, salname û hevalê rê di bêrîka te de.|القائمة والملاحظات والتقويم ورفيق الطريق في جيبك.
+Güz dönemi|Fall term|Dema payîzê|الفصل الخريفي
+Bahar dönemi|Spring term|Dema biharê|الفصل الربيعي
+Ders dönemi|Term time|Dema dersan|فترة الدراسة
+Sıradaki sınav|Next exam|Azmûna paşê|الامتحان القادم
+Sıradaki tatil|Next holiday|Betlaneya paşê|العطلة القادمة
+gün|days|roj|أيام
+Akademik takvim|Academic calendar|Salnameya akademîk|التقويم الأكاديمي
+Aç|Open|Veke|افتح
+Tüm tarihler|All dates|Hemû dîrok|كل التواريخ
+Sınav, tatil, kayıt|Exams, holidays, registration|Azmûn, betlane, qeyd|الامتحانات والعطل والتسجيل
+Yurt menüsü|Dorm menu|Menûya wargehê|قائمة السكن
+Yurdunu seç, bir dahaki sefere hatırlanır|Pick your dorm; it will be remembered next time|Wargeha xwe hilbijêre, cara din tê bîranîn|اختر سكنك وسيُحفظ في المرة القادمة
+Kahvaltı|Breakfast|Taştê|الإفطار
+Akşam|Dinner|Êvar|العشاء
+Akşam yemeği|Dinner|Xwarina êvarê|وجبة العشاء
+Öğle yemeği|Lunch|Xwarina nîvro|وجبة الغداء
+Menüyle verilir:|Served with the meal:|Bi menûyê re tê dayîn:|تُقدَّم مع الوجبة:
+Ekmek|Bread|Nan|خبز
+Su|Water|Av|ماء
+Gelecek günlerin menüsünü gör|See upcoming menus|Menûya rojên bê bibîne|اعرض قوائم الأيام القادمة
+Gelecek Günlerin Menüsü|Upcoming menus|Menûya Rojên Bê|قوائم الأيام القادمة
+Yarından itibaren menü listesi|Menu list starting tomorrow|Lîsteya menûyê ji sibê û pê ve|قائمة الوجبات ابتداءً من الغد
+Bu ay için kalan başka menü bulunmuyor.|There are no more menus for this month.|Ji bo vê mehê menûyeke din namîne.|لا توجد قوائم أخرى لهذا الشهر.
+Üniversite Evi|University House|Mala Zanîngehê|بيت الجامعة
+Fırat Üni.|Fırat Univ.|Zan. Firatê|جامعة الفرات
+Üniversite Evi hafta sonu yemek vermiyor.|University House does not serve meals on weekends.|Mala Zanîngehê di dawiya hefteyê de xwarin nade.|بيت الجامعة لا يقدّم الوجبات في عطلة نهاية الأسبوع.
+Bu günün menüsü henüz eklenmedi.|Today's menu has not been added yet.|Menûya vê rojê hê nehatiye zêdekirin.|لم تُضَف قائمة هذا اليوم بعد.
+Bugünün menüsü henüz eklenmedi.|Today's menu has not been added yet.|Menûya îroyê hê nehatiye zêdekirin.|لم تُضَف قائمة اليوم بعد.
+Bu yurdun menüsü henüz eklenmedi.|This dorm's menu has not been added yet.|Menûya vê wargehê hê nehatiye zêdekirin.|لم تُضَف قائمة هذا السكن بعد.
+Al götür kahvaltı her gün 10.30'a kadar verilir.|Take-away breakfast is served every day until 10:30.|Taştêya birin-û-biçe her roj heta 10.30 tê dayîn.|تُقدَّم وجبة الإفطار الجاهزة يوميًا حتى الساعة 10:30.
+Menüler yurt panosundaki listeden alınır; değişiklik olabilir. ·|Menus are taken from the dorm notice board and may change. ·|Menû ji lîsteya tabloya wargehê hatine girtin; dibe ku biguherin. ·|تؤخذ القوائم من لوحة إعلانات السكن وقد تتغير. ·
+Sponsorlu alan|Sponsored space|Cihê sponsor|مساحة برعاية
+WhatsApp'tan yaz|Message on WhatsApp|Li WhatsApp'ê binivîse|راسلنا عبر واتساب
+Hızlı erişim|Quick access|Gihîştina bilez|وصول سريع
+Kahvaltı ve akşam menüsü|Breakfast and dinner menu|Menûya taştê û êvarê|قائمة الإفطار والعشاء
+Bölüm ve sınıf seç|Choose department and year|Beş û polê hilbijêre|اختر القسم والسنة
+Sınavlar ve tatiller|Exams and holidays|Azmûn û betlane|الامتحانات والعطل
+Ortalama|GPA|Navînî|المعدل
+4'lük sistem|4.0 scale|Pergala 4'î|نظام 4 نقاط
+Elazığ KYK yurtları|Elazığ KYK dorms|Wargehên KYK yên Xarpêtê|سكنات KYK في إيلازيغ
+Hepsi|All|Hemû|الكل
+Kız|Girls|Keç|بنات
+Kız yurdu · Menü var|Girls' dorm · Menu available|Wargeha keçan · Menû heye|سكن البنات · القائمة متوفرة
+Erkek yurdu · Menü var|Boys' dorm · Menu available|Wargeha kuran · Menû heye|سكن الأولاد · القائمة متوفرة
+Kız yurdu · KYK|Girls' dorm · KYK|Wargeha keçan · KYK|سكن البنات · KYK
+Erkek yurdu · KYK|Boys' dorm · KYK|Wargeha kuran · KYK|سكن الأولاد · KYK
+‹ Tüm yurtlar|‹ All dorms|‹ Hemû wargeh|‹ كل السكنات
+Bugünün menüsü|Today's menu|Menûya îroyê|قائمة اليوم
+Tüm yurtların menüleri|Menus of all dorms|Menûyên hemû wargehan|قوائم جميع السكنات
+KampüsCepte'de başka neler var?|What else is on KampüsCepte?|Li KampüsCepte'yê çi din heye?|ماذا يوجد أيضًا في KampüsCepte؟
+Sınav ve tatil sayaçları|Exam and holiday countdowns|Jimarvanên azmûn û betlaneyan|عدّادات الامتحانات والعطل
+Ünite özetleri ve testler|Unit summaries and quizzes|Kurteyên yekeyan û test|ملخصات الوحدات والاختبارات
+Fırat harf notlarıyla|With Fırat letter grades|Bi notên herfî yên Firatê|بنظام درجات جامعة الفرات
+Geçti|Past|Derbas bû|انتهى
+Tüm bölümler · İnkılap Tarihi, İngilizce, Türk Dili|All departments · Revolution History, English, Turkish|Hemû beş · Dîroka Şoreşê, Îngilîzî, Tirkî|جميع الأقسام · تاريخ الثورة، الإنجليزية، التركية
+Bütün bölümlerin ortak dersleri|Courses shared by all departments|Dersên hevpar ên hemû beşan|المواد المشتركة لجميع الأقسام
+Yabancı Dil (İngilizce)|Foreign Language (English)|Zimanê Biyanî (Îngilîzî)|اللغة الأجنبية (الإنجليزية)
+Türk Dili|Turkish Language|Zimanê Tirkî|اللغة التركية
+Atatürk İlkeleri ve İnkılap Tarihi I|Atatürk's Principles and History of Revolution I|Prensîbên Atatürk û Dîroka Şoreşê I|مبادئ أتاتورك وتاريخ الثورة I
+14 bölüm · özetler, soru çözümü, vize ve final provaları|14 chapters · summaries, practice questions, midterm and final mock exams|14 beş · kurte, çareserkirina pirsan, ceribandinên vîze û finalê|14 فصلاً · ملخصات وحل الأسئلة وتجارب امتحان نصفي ونهائي
+1, 2, 3 ve 4. sınıf · ders programı ve notlar|Years 1–4 · timetable and notes|Polên 1, 2, 3 û 4 · bernameya dersan û nîşe|السنوات 1–4 · الجدول الدراسي والملاحظات
+İktisat|Economics|Aborî|الاقتصاد
+İşletme|Business Administration|Karsazî|إدارة الأعمال
+Mühendislik|Engineering|Endezyarî|الهندسة
+Yakında|Coming soon|Zû tê|قريبًا
+Tüm konu özetleri|All topic summaries|Kurteyên hemû mijaran|ملخصات جميع المواضيع
+Bütün derslerin ünite ünite özetleri tek sayfada|Unit-by-unit summaries of all courses on one page|Kurteyên hemû dersan, yekeyek, di rûpelekê de|ملخصات وحدات جميع المقررات في صفحة واحدة
+‹ Tüm bölümler|‹ All departments|‹ Hemû beş|‹ كل الأقسام
+Fırat Üniversitesi 2026–2027|Fırat University 2026–2027|Zanîngeha Firatê 2026–2027|جامعة الفرات 2026–2027
+Finallere|Until finals|Heta fînalan|حتى النهائيات
+Final sınavları|Final exams|Azmûnên fînalê|الامتحانات النهائية
+Tatiller|Holidays|Betlane|العطل
+Resmi tatil|Official holiday|Betlaneya fermî|عطلة رسمية
+arife günü öğleden sonra başlar|starts on the afternoon of the eve|di nîvroya roja berî cejnê de dest pê dike|تبدأ بعد ظهر يوم الوقفة
+Ders yapılmayan gün|Days without classes|Rojên bê ders|أيام بلا دراسة
+Dersler yokken geliyor; derslere etkisi yok.|It falls outside class time, so classes are not affected.|Dema ders tune ne tê; bandor li dersan nake.|تقع في وقت لا توجد فيه دروس؛ لا تأثير على الدراسة.
+Hafta sonuna denk geliyor; derslere etkisi yok.|It falls on a weekend, so classes are not affected.|Dikeve dawiya hefteyê; bandor li dersan nake.|تصادف عطلة نهاية الأسبوع؛ لا تأثير على الدراسة.
+Yılbaşı|New Year's Day|Sersal|رأس السنة
+Kurban Bayramı ve 19 Mayıs|Eid al-Adha and 19 May|Cejna Qurbanê û 19'ê Gulanê|عيد الأضحى و19 مايو
+30 Ağustos Zafer Bayramı|30 August Victory Day|Cejna Serkeftinê ya 30'ê Tebaxê|عيد النصر 30 أغسطس
+Cumhuriyet Bayramı|Republic Day|Cejna Komarê|عيد الجمهورية
+Ara sınavlar (vizeler)|Midterm exams|Azmûnên navîn (vîze)|الامتحانات النصفية
+Mazeret sınavları|Make-up exams|Azmûnên mazeretê|امتحانات الأعذار
+Bütünleme sınavları|Resit exams|Azmûnên bûtûnlemeyê|امتحانات الإكمال
+Mezuniyet sınavı|Graduation exam|Azmûna mezûniyetê|امتحان التخرج
+Tek ders sınavı|Single-course exam|Azmûna yek dersê|امتحان المقرر الواحد
+Ders kaydı ve harç ödeme|Course registration and fee payment|Qeydkirina dersan û dayîna harcê|تسجيل المقررات ودفع الرسوم
+Bahar ders kaydı ve harç ödeme|Spring course registration and fee payment|Qeydkirina dersan û dayîna harcê ya biharê|تسجيل مقررات الفصل الربيعي ودفع الرسوم
+Güz dönemi dersleri başlıyor|Fall term classes begin|Dersên dema payîzê dest pê dikin|بدء دروس الفصل الخريفي
+Bahar dönemi dersleri başlıyor|Spring term classes begin|Dersên dema biharê dest pê dikin|بدء دروس الفصل الربيعي
+Güz dönemi derslerin sonu|End of fall term classes|Dawiya dersên dema payîzê|نهاية دروس الفصل الخريفي
+Bahar dönemi derslerin sonu|End of spring term classes|Dawiya dersên dema biharê|نهاية دروس الفصل الربيعي
+Ders ekle-bırak|Add/drop courses|Zêdekirin û avêtina dersan|إضافة وحذف المقررات
+Muafiyet ve mazeretli kayıt son gün|Last day for exemption and late registration with excuse|Roja dawî ya mûafiyet û qeyda bi mazeretê|آخر يوم للإعفاء والتسجيل بعذر
+Mazeretli kayıt son gün|Last day for late registration with excuse|Roja dawî ya qeyda bi mazeretê|آخر يوم للتسجيل بعذر
+Geçici izin için son başvuru|Last day to apply for temporary leave|Roja dawî ya serlêdana îznê ya demkî|آخر موعد لطلب الإجازة المؤقتة
+Başarı sıralaması %10 listesi|Top 10% achievement list|Lîsteya %10 ya serkeftinê|قائمة أعلى 10% تحصيلًا
+Tüm takvim|Full calendar|Hemû salname|التقويم الكامل
+Sınavlar|Exams|Azmûn|الامتحانات
+Kayıt ve başvuru|Registration & applications|Qeyd û serlêdan|التسجيل والطلبات
+Sadece gelecek|Upcoming only|Tenê yên bê|القادمة فقط
+Tüm tarihleri telefon takvimine ekle|Add all dates to your phone calendar|Hemû dîrokan li salnameya telefonê zêde bike|أضف كل التواريخ إلى تقويم هاتفك
+Dönem boyunca lazım olacak|You'll need these throughout the term|Di dema termê de lazim dibin|ستحتاجها طوال الفصل
+Her dersin AKTS kredisini ve harf notunu gir.|Enter each course's ECTS credits and letter grade.|Krediya AKTS û nota herfî ya her dersê binivîse.|أدخل رصيد ECTS والدرجة الحرفية لكل مقرر.
+Hesapla|Calculate|Hesab bike|احسب
+Henüz hesaplanmadı|Not calculated yet|Hê nehatiye hesabkirin|لم يُحسب بعد
+Kendi sınavına kaç gün var?|How many days until your exam?|Ji azmûna te re çend roj mane?|كم يومًا تبقّى لامتحانك؟
+Sınav tarihini seç.|Pick the exam date.|Dîroka azmûnê hilbijêre.|اختر تاريخ الامتحان.
+Tarih seçilmedi|No date selected|Dîrok nehatiye hilbijartin|لم يُحدَّد تاريخ
+Bağlantılar|Links|Girêdan|روابط
+Fırat Üniversitesi|Fırat University|Zanîngeha Firatê|جامعة الفرات
+YBS Bölümü|MIS Department|Beşa YBS|قسم نظم المعلومات الإدارية
+☀️ Açık|☀️ Light|☀️ Ronahî|☀️ فاتح
+🌙 Koyu|🌙 Dark|🌙 Tarî|🌙 داكن
+🌓 Otomatik|🌓 Automatic|🌓 Otomatîk|🌓 تلقائي
+Otomatik, telefonunun ayarına göre açık ya da koyu olur.|Automatic follows your phone's setting (light or dark).|Otomatîk li gorî mîhenga telefona te ronahî an tarî dibe.|الوضع التلقائي يتبع إعداد هاتفك (فاتح أو داكن).
+Renk teması|Color theme|Rengê temayê|سمة الألوان
+Türk|Türkiye|Tirk|تركيا
+Uygulama Dili|App language|Zimanê sepanê|لغة التطبيق
+Ayarlar & Profil|Settings & Profile|Mîheng û Profîl|الإعدادات والملف الشخصي
+Hesap bilgilerinizi, dilinizi ve tercihlerinizi buradan yönetin|Manage your account, language and preferences here|Agahiyên hesabê, ziman û vebijarkên xwe li vir birêve bibe|أدِر حسابك ولغتك وتفضيلاتك من هنا
+🌟 Yönetici Hesabı|🌟 Admin account|🌟 Hesabê rêveber|🌟 حساب المشرف
+Yönetici|Admin|Rêveber|المشرف
+🍽️ Tüm Yemekler – Fotoğraf Paneli|🍽️ All meals – photo panel|🍽️ Hemû xwarin – panela wêneyan|🍽️ كل الوجبات – لوحة الصور
+Öğrenci Profili|Student profile|Profîla xwendekar|ملف الطالب
+Adınız / Rumuzunuz|Your name / nickname|Nav / Nasnav|الاسم / اللقب
+Kaldığınız Yurt|Your dorm|Wargeha ku lê dimînî|السكن الذي تقيم فيه
+Yurt Seçiniz|Select dorm|Wargehê hilbijêre|اختر السكن
+Yurtta Kalmıyorum / Evde Kalıyorum|I don't stay in a dorm / I live at home|Ez li wargehê namînim / li malê dimînim|لا أقيم في سكن / أقيم في المنزل
+Bölümünüz / Fakülteniz|Your department / faculty|Beşa te / Fakulteya te|قسمك / كليتك
+Profil Avatarı|Profile avatar|Avatara profîlê|الصورة الرمزية
+Profili Kaydet|Save profile|Profîlê tomar bike|احفظ الملف الشخصي
+Profil bilgileriniz kaydedildi! ✅|Your profile has been saved! ✅|Agahiyên profîla te hatin tomarkirin! ✅|تم حفظ ملفك الشخصي! ✅
+KampüsCepte v2.6 • Fırat Üniversitesi Öğrenci Platformu|KampüsCepte v2.6 • Fırat University student platform|KampüsCepte v2.6 • Platforma xwendekarên Zanîngeha Firatê|KampüsCepte v2.6 • منصة طلاب جامعة الفرات
+Hakkımızda ve iletişim|About & contact|Derbarê me û têkilî|من نحن والتواصل
+Tercihlerini hatırlamak için cihazında küçük kayıtlar tutuyoruz; ileride reklam ortaklarımız çerez kullanabilir.|We keep small records on your device to remember your preferences; our ad partners may use cookies in the future.|Ji bo bîranîna vebijarkên te em li ser cîhaza te tomarên piçûk digirin; di pêşerojê de hevkarên me yên reklamê dikarin çerez bikar bînin.|نحتفظ بسجلات صغيرة على جهازك لتذكّر تفضيلاتك، وقد يستخدم شركاؤنا الإعلانيون ملفات تعريف الارتباط مستقبلًا.
+Ayrıntılar|Details|Hûrgilî|التفاصيل
+Puan ver|Rate|Puan bide|قيّم
+(Senin oyun)|(Your vote)|(Dengê te)|(صوتك)
+Yorumlar|Comments|Şîrove|التعليقات
+Yorumlar yüklenemedi.|Comments could not be loaded.|Şîrove nehatin barkirin.|تعذّر تحميل التعليقات.
+Henüz yorum yok. İlk yorumu sen yap!|No comments yet. Be the first!|Hê şîrove tune. Yekem şîrove ya te be!|لا توجد تعليقات بعد. كن أول من يعلّق!
+Bu menü hakkında ne düşünüyorsun?|What do you think about this menu?|Tu der barê vê menûyê de çi difikirî?|ما رأيك في هذه القائمة؟
+Yanıtını yaz…|Write your reply…|Bersiva xwe binivîse…|اكتب ردك…
+İsmin (isteğe bağlı, boş bırakırsan Anonim)|Your name (optional; blank = Anonymous)|Navê te (bijarte; heke vala bihêlî Nenas)|اسمك (اختياري؛ إن تركته فارغًا يظهر مجهولًا)
+Anonim|Anonymous|Nenas|مجهول
+Yanıtla|Reply|Bersiv bide|رد
+🗑️ Sil|🗑️ Delete|🗑️ Jê bibe|🗑️ حذف
+Beğendim|Like|Min hez kir|أعجبني
+Beğenmedim|Dislike|Min hez nekir|لم يعجبني
+Yorumu beğen|Like comment|Şîroveyê hez bike|أعجبني التعليق
+az önce|just now|demeke berê|قبل لحظات
+şimdi|now|niha|الآن
+Teşekkürler, inceleyeceğiz.|Thank you, we'll look into it.|Spas, em ê binirxînin.|شكرًا، سنراجع الأمر.
+Gönderilemedi, tekrar dener misin?|Could not send. Try again?|Neşand, dîsa biceribîne?|تعذّر الإرسال، هل تحاول مجددًا؟
+Bağlantı kurulamadı, tekrar dener misin?|Could not connect. Try again?|Girêdan çênebû, dîsa biceribîne?|تعذّر الاتصال، هل تحاول مجددًا؟
+Yorum silindi.|Comment deleted.|Şîrove hat jêbirin.|تم حذف التعليق.
+Bu yorumu silmek istediğine emin misin?|Are you sure you want to delete this comment?|Tu piştrast î ku dixwazî vê şîroveyê jê bibî?|هل أنت متأكد من حذف هذا التعليق؟
+Tüm yemekler|All meals|Hemû xwarin|كل الوجبات
+Koyu ve açık mod arasında geç|Switch between dark and light mode|Di navbera moda tarî û ronahî de biguherîne|التبديل بين الوضع الداكن والفاتح
+Yurt seç|Select dorm|Wargehê hilbijêre|اختر السكن
+AKTS kredisi|ECTS credits|Krediya AKTS|رصيد ECTS
+Harf notu|Letter grade|Nota herfî|الدرجة الحرفية
+Dersi sil|Delete course|Dersê jê bibe|احذف المقرر
+Tema|Theme|Tema|السمة
+Örn: Ayşe|e.g. Ayşe|Mînak: Azad|مثال: عائشة
+Örn: Bilgisayar Mühendisliği|e.g. Computer Engineering|Mînak: Endezyariya Komputerê|مثال: هندسة الحاسوب
+Çerez bilgilendirmesi|Cookie notice|Agahdariya çerezan|إشعار ملفات الارتباط
+Her hafta aynı|Same every week|Her hefte yek e|نفسه كل أسبوع
+Bu sınıf için gün ve saati girilmiş ders yok.|No classes with a day and time have been entered for this year.|Ji bo vê polê ders bi roj û demjimêr nehatiye tomarkirin.|لا توجد دروس مُدخلة بيوم وساعة لهذا الصف.
+Bu şube için ders yok.|No classes for this section.|Ji bo vê şaxê ders tune.|لا توجد دروس لهذه الشعبة.
+Şu an sınavda|Exam in progress|Niha di azmûnê de|الامتحان جارٍ الآن
+Şu an tatilde|On break now|Niha di betlaneyê de|في عطلة الآن
+Sınav yarın|Exam tomorrow|Azmûn sibê ye|الامتحان غدًا
+Tatil yarın|Holiday tomorrow|Betlane sibê ye|العطلة غدًا
+Bu gece yılbaşı|New Year's Eve tonight|Îşev sersal e|الليلة رأس السنة
+2026–2027 Güz|2026–2027 Fall|Payîza 2026–2027|خريف 2026–2027
+Seminer Salonu|Seminar Hall|Salona Semînerê|قاعة الندوات
+Algoritma ve Programlamaya Giriş|Introduction to Algorithms and Programming|Destpêka Algorîtma û Bernamekirinê|مدخل إلى الخوارزميات والبرمجة
+Bilgi Sistemleri Güvenliği ve Risk Yönetimi|Information Systems Security and Risk Management|Ewlehiya Pergalên Agahdariyê û Rêveberiya Rîskê|أمن نظم المعلومات وإدارة المخاطر
+Bilişim Hukuku|IT Law|Hiqûqa Agahdariyê|قانون المعلوماتية
+Bilişim Sistemleri ve Teknolojilerine Giriş|Introduction to Information Systems and Technologies|Destpêka Pergalên Agahdariyê û Teknolojiyan|مدخل إلى نظم المعلومات وتقنياتها
+Bilişim Toplumu ve E-Devlet|Information Society and E-Government|Civaka Agahdariyê û E-Dewlet|مجتمع المعلومات والحكومة الإلكترونية
+Finansal Yönetim|Financial Management|Rêveberiya Darayî|الإدارة المالية
+Girişimcilik|Entrepreneurship|Karsazî|ريادة الأعمال
+Grafik Tasarımı ve Animasyon|Graphic Design and Animation|Sêwirana Grafîk û Anîmasyon|التصميم الغرافيكي والرسوم المتحركة
+Mikro İktisat|Microeconomics|Aboriya Mîkro|الاقتصاد الجزئي
+Muhasebe I|Accounting I|Hesabdarî I|المحاسبة I
+Müşteri İlişkileri Yönetimi|Customer Relationship Management|Rêveberiya Têkiliyên Mişteriyan|إدارة علاقات العملاء
+Nesne Tabanlı Programlama II|Object-Oriented Programming II|Bernamesaziya Objeyî II|البرمجة كائنية التوجه II
+İngilizce I|English I|Îngilîzî I|الإنجليزية I
+Pazarlama İlkeleri|Principles of Marketing|Prensîbên Bazarkirinê|مبادئ التسويق
+Proje Yönetimi|Project Management|Rêveberiya Projeyê|إدارة المشاريع
+Sistem Analizi ve Tasarımı|Systems Analysis and Design|Analîz û Sêwirana Pergalê|تحليل النظم وتصميمها
+Sosyal Medya Analizi|Social Media Analysis|Analîza Medyaya Civakî|تحليل وسائل التواصل الاجتماعي
+Stratejik Yönetim|Strategic Management|Rêveberiya Stratejîk|الإدارة الاستراتيجية
+Teknolojik Liderlik ve Motivasyon|Technological Leadership and Motivation|Rêberiya Teknolojîk û Motîvasyon|القيادة التكنولوجية والتحفيز
+Veri Madenciliği|Data Mining|Kanîkariya Daneyan|التنقيب في البيانات
+Veri Tabanı Sistemleri|Database Systems|Pergalên Danegehê|نظم قواعد البيانات
+Veri Tabanına Giriş|Introduction to Databases|Destpêka Danegehê|مدخل إلى قواعد البيانات
+Web Tabanlı Uygulamalar|Web-Based Applications|Sepanên Li ser Webê|تطبيقات الويب
+Yapay Zekâ|Artificial Intelligence|Zekaya Çêkirî|الذكاء الاصطناعي
+Yöneylem Araştırması|Operations Research|Lêkolîna Operasyonan|بحوث العمليات
+İstatistik|Statistics|Îstatîstîk|الإحصاء
+İşletme Matematiği|Business Mathematics|Matematîka Karsaziyê|رياضيات الأعمال
+İşletme Yönetimi|Business Management|Rêveberiya Karsaziyê|إدارة الأعمال
+İşletmeler için Karar Destek Sistemleri|Decision Support Systems for Businesses|Pergalên Piştgiriya Biryarê ji bo Karsaziyan|نظم دعم القرار للمنشآت
+Yarın 30 Ağustos!|Tomorrow is 30 August!|Sibê 30'ê Tebaxê ye!|غدًا 30 آب!
+Zafer Bayramımız kutlu olsun!|Happy Victory Day!|Cejna Serkeftinê pîroz be!|عيد النصر مبارك!
+Sınavlarında başarılar!|Good luck on your exams!|Di azmûnên te de serkeftin!|بالتوفيق في امتحاناتك!
+Notlar ve testler KampüsCepte'de seni bekliyor. Kolay gelsin!|Notes and tests are waiting for you on KampüsCepte. Good luck!|Nîşe û test li KampüsCepte li benda te ne. Serkeftin!|الملاحظات والاختبارات بانتظارك في KampüsCepte. بالتوفيق!
+Vize haftası|Midterm week|Hefteya vîzeyan|أسبوع الامتحانات النصفية
+Final haftası|Finals week|Hefteya finalan|أسبوع الامتحانات النهائية
+Bütünleme haftası|Make-up exam week|Hefteya bütünlemeyê|أسبوع امتحانات الإكمال
 Elmas oyunda toplanır, satılmaz. Altı güç her sınıfta vardır; pahalı yılan daha güçlü değildir.|Diamonds are earned in the game, never sold. All six powers exist in every class; a pricier snake is not stronger.|Elmas di lîstikê de tên berhevkirin, nayên firotin. Her şeş hêz di her polê de hene; marê biha ne bihêztir e.|يُجمع الألماس داخل اللعبة ولا يُباع. القوى الست موجودة في كل فئة، والأفعى الأغلى ليست أقوى.
 12 saniye içinde bir çarpmayı karşılar|Absorbs one crash within 12 seconds|Di nav 12 saniyeyan de lêdanekê digire|يصدّ اصطدامًا واحدًا خلال 12 ثانية
 3 elması topla|Collect 3 diamonds|3 elmasan berhev bike|اجمع 3 ألماسات

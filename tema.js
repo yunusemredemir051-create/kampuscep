@@ -220,7 +220,7 @@
   var TANECIK = null;
   function tanecik() {                                   // telefonun gerçek pikseli boyutunda, gözle seçilmeyen gürültü
     if (TANECIK) return TANECIK;
-    var c = document.createElement("canvas"), N = 256; c.width = c.height = N;
+    var c = document.createElement("canvas"), N = 128; c.width = c.height = N;
     var x = c.getContext("2d"), r = x.createImageData(N, N), d = r.data;
     for (var i = 0; i < d.length; i += 4) { var v = Math.random() - 0.5; d[i] = d[i + 1] = d[i + 2] = v > 0 ? 255 : 0; d[i + 3] = Math.abs(v) * 11; }
     x.putImageData(r, 0, 0);

@@ -95,7 +95,9 @@
   document.getElementById("ad-duzenle").addEventListener("click", ac);
   window.KC_ANASAYFA = { ac: ac, kapat: kapat, acik: function () { return !!p; } };
 
+  document.documentElement.classList.remove("ana-bekle");   /* index.html: menü dolana kadar bekletilen bölümler açılır */
   doldur(); uygula();
+  document.addEventListener("DOMContentLoaded", function () { doldur(); imza = ""; diz(); });    /* notlar.js ve araclar.js bu dosyadan sonra gelir; kartlar dolunca sütunlar bir kez daha seçilir */
   mq.addEventListener ? mq.addEventListener("change", diz) : mq.addListener(diz);
   new MutationObserver(uygula).observe(ana, { childList: true });                               /* ders programı, sınav ve skor kartı sonradan gelir */
   new MutationObserver(function () { if (ana.classList.contains("aktif") && !ana._ad) doldur(); ana._ad = ana.classList.contains("aktif"); }).observe(ana, { attributes: true, attributeFilter: ["class"] });

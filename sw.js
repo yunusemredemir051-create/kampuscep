@@ -1,22 +1,23 @@
 /* KampüsCepte service worker — sayfalar hızlı açılsın, internet yokken de çalışsın.
-   - Sayfalar (HTML): önce internetten; 3 sn içinde cevap gelmezse önbellekteki kopya gösterilir (arkada yenisi iner).
-   - veri.js ve .json dosyaları (menüler, vakitler): her zaman önce internetten — menü hep güncel kalır.
+   - Sayfalar (HTML): önce internetten; 1 sn içinde cevap gelmezse önbellekteki kopya gösterilir (arkada yenisi iner).
+   - veri.js (menüler): önce internetten; 0,8 sn içinde gelmezse son inen menü gösterilir, sonra gelen farklıysa sayfaya haber verilir (bildirim.js "Yenile" der).
+   - .json dosyaları (vakitler): her zaman önce internetten.
    - Sürüm numaralı (?v=) JS ve CSS: önbellekten anında, arkada yenisi iner. Dosyayı değiştirince ?v= numarasını artır.
    - Sürüm numarasız JS: önce internetten, olmazsa önbellekten.
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten.
    - Son açılan sayfalar ve ders notları ayrı kutuda (SAYFA) durur; yeni sürüm yayınlanınca silinmez.
    - Oyun dosyaları ilk ziyarette değil, Oyunlar açılınca iner (oyunlar/ortak.js haber verir). */
-const SURUM = "kc-v446";
+const SURUM = "kc-v447";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
                "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "calisma.js", "ders-calisma.js", "not-istek.js", "not-gonder.js", "notlar.css", "araclar.js", "araclar-ek.js", "araclar.css", "pdf-yap.js", "anasayfa.js", "anasayfa.css", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html", "ders.html"];
 /* Oyunlar internetsiz de açılsın: hepsi (≈5 MB, çoğu kapak ve arka plan görseli) oyunlar bölümü açılınca arkadan iner; biri inmezse öbürleri yine iner */
-const OYUN = ["oyunlar/", "oyunlar/acik.js", "oyunlar/kapi.js", "oyunlar/kapali.html", "oyunlar/oyunlar.css", "oyunlar/ortak.js", "oyunlar/muzik.js", "oyunlar/karsi.js", "oyunlar/karsi-ekran.js", "oyunlar/bolumler.js", "oyunlar/bolum-ekran.js", "oyunlar/refleks/bolum.js", "oyunlar/veri/bolum-2048.json", "oyunlar/veri/bolum-sudoku.json", "oyunlar/veri/bolum-kelime.json", "oyunlar/veri/bolum-bilgi.json", "oyunlar/kurallar.js", "oyunlar/tablo.js", "oyunlar/vitrin.js", "oyunlar/veri/kelimeler.json", "oyunlar/veri/sorular.json", "oyunlar/veri/sudoku.json", "oyunlar/sudoku/", "oyunlar/sudoku/oyun.js", "oyunlar/2048/", "oyunlar/2048/oyun.js", "oyunlar/yilan/", "oyunlar/yilan/oyun.js", "oyunlar/elmas-yilan/", "oyunlar/elmas-yilan/oyun.js", "oyunlar/elmas-yilan/cekirdek.js", "oyunlar/elmas-yilan/sahne.js", "oyunlar/elmas-yilan/dukkan.js", "oyunlar/veri/bolum-yilan.json", "oyunlar/hafiza/", "oyunlar/hafiza/oyun.js", "oyunlar/kelime-avi/", "oyunlar/kelime-avi/oyun.js", "oyunlar/refleks/", "oyunlar/refleks/oyun.js", "oyunlar/bilgi/", "oyunlar/bilgi/oyun.js", "sayfa.css", "dil.js", "dil-ek.js", "geri.js", "ikonlar/logo-128.png"]
+const OYUN = ["oyunlar/", "oyunlar/acik.js", "oyunlar/kapi.js", "oyunlar/kapali.html", "oyunlar/oyunlar.css", "oyunlar/ortak.js", "oyunlar/muzik.js", "oyunlar/karsi.js", "oyunlar/karsi-ekran.js", "oyunlar/bolumler.js", "oyunlar/bolum-ekran.js", "oyunlar/refleks/bolum.js", "oyunlar/veri/bolum-2048.json", "oyunlar/veri/bolum-sudoku.json", "oyunlar/veri/bolum-kelime.json", "oyunlar/veri/bolum-bilgi.json", "oyunlar/kurallar.js", "oyunlar/tablo.js", "oyunlar/vitrin.js", "oyunlar/veri/kelimeler.json", "oyunlar/veri/sorular.json", "oyunlar/veri/sudoku.json", "oyunlar/sudoku/", "oyunlar/sudoku/oyun.js", "oyunlar/2048/", "oyunlar/2048/oyun.js", "oyunlar/yilan/", "oyunlar/yilan/oyun.js", "oyunlar/elmas-yilan/", "oyunlar/elmas-yilan/oyun.js", "oyunlar/elmas-yilan/cekirdek.js", "oyunlar/elmas-yilan/sahne.js", "oyunlar/elmas-yilan/dukkan.js", "oyunlar/veri/bolum-yilan.json", "oyunlar/hafiza/", "oyunlar/hafiza/oyun.js", "oyunlar/kelime-avi/", "oyunlar/kelime-avi/oyun.js", "oyunlar/refleks/", "oyunlar/refleks/oyun.js", "oyunlar/bilgi/", "oyunlar/bilgi/oyun.js", "sayfa.css", "dil.js", "geri.js", "ikonlar/logo-128.png"]
   .concat(["2048", "elmas-yilan", "hafiza", "kelime-avi", "refleks", "bilgi", "sudoku"].flatMap(x => ["", "k/", "zemin/"].map(k => "gorseller/oyun/" + k + x + ".webp")),
     ["zemin/orman", "zemin/col", "zemin/buz", "zemin/tapinak", "parca", "ek", "elmas", "y/0"].concat(Array.from({ length: 24 }, (_, i) => "k/" + i)).map(x => "gorseller/oyun/yilan/" + x + ".webp"),
     ["zemin/sahne", "k/yalancilar-kahvesi", "k/vampir-koylu", "doku/mermer", "doku/mese", "doku/bakir", "doku/kehribar", "doku/kart"].map(x => "gorseller/oyun/" + x + ".webp"),
     ["anahtar", "kabuk", "saat", "kus", "cay", "topac", "cezve", "elma", "pusula", "eldiven", "mum", "araba", "kamera", "at", "keman", "fener", "kozalak", "nar", "can", "mercek"].map(x => "gorseller/oyun/nesne/" + x + ".webp"),
     ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba", "unievi-baklava"].map(x => "gorseller/yemek/k/" + x + ".webp"));
-const SAYFA_BEKLE = 3000, VERI_BEKLE = 5000;
+const SAYFA_BEKLE = 1000, VERI_BEKLE = 5000, MENU_BEKLE = 800;   // zayıf internette son menü yaklaşık 1 saniyede görünsün
 const SAYFA = "kc-sayfa-1", SAYFA_COK = 90;
 /* Öğrencinin "İnternetsiz oku" ile indirdiği dersler (ders-calisma.js yazar); yeni sürümde silinmez */
 const INDIR = "kc-indir-1";
@@ -92,11 +93,17 @@ function ag(e, r, eskileriSil, taze) {
 const yedek = r => caches.match(r).then(o => o || caches.match(r, { ignoreSearch: true }));
 const aciklama = () => new Response(ACIKLAMA, { status: 503, headers: { "content-type": "text/html; charset=utf-8" } });
 /* İnternet cevap vermeden asılı kalırsa ya da sunucu hata dönerse eldeki kopya verilir */
-function agYaDaYedek(e, r, sure, surumlu) {
+/* eski menü gösterildikten sonra internetten başka bir menü gelirse açık sayfaya söyle */
+let yavas = 0;   // sayfa süresinde gelmediyse internet zayıftır: ardından istenen menü için yeniden beklenmez
+function farkBak(e, eski, p) {
+  const yeni = p.then(y => y.ok ? y.clone().text() : null);
+  e.waitUntil(Promise.all([eski.text(), yeni]).then(async ([a, b]) => { if (b === null || a === b) return; const s = await self.clients.get(e.clientId); if (s) s.postMessage({ t: "menu-yeni" }); }).catch(() => {}));
+}
+function agYaDaYedek(e, r, sure, surumlu, haber) {
   const p = ag(e, r, !!surumlu, !surumlu), sayfa = r.mode === "navigate";
   return new Promise(coz => {
     let bitti = false;
-    const bitir = y => { if (!bitti && y) { bitti = true; coz(y); } }, sayac = setTimeout(() => yedek(r).then(bitir), sure);
+    const bitir = y => { if (!bitti && y) { bitti = true; coz(y); } }, sayac = setTimeout(() => { if (sayfa) yavas = Date.now(); return yedek(r).then(o => { if (o && haber && !bitti) farkBak(e, o.clone(), p); bitir(o); }); }, haber && Date.now() - yavas < 10000 ? 0 : sure);
     p.then(async y => { clearTimeout(sayac); bitir(y.status >= 500 ? (await yedek(r)) || (sayfa ? aciklama() : y) : y); })
      .catch(() => { clearTimeout(sayac); yedek(r).then(o => bitir(o || (sayfa ? aciklama() : Response.error()))); });
   });
@@ -109,7 +116,7 @@ self.addEventListener("fetch", e => {
   const yazitipi = u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com";
   if (u.origin !== location.origin && !yazitipi) return;      // Firebase, WhatsApp vb. hiç karışma
 
-  // Sayfalar: önce internet, 3 sn'de gelmezse önbellek (internet cevabı yine de önbelleğe yazılır); ikisi de yoksa açıklama ve "Tekrar dene"
+  // Sayfalar: önce internet, 1 sn'de gelmezse önbellek (internet cevabı yine de önbelleğe yazılır); ikisi de yoksa açıklama ve "Tekrar dene"
   if (r.mode === "navigate") {
     e.respondWith(agYaDaYedek(e, r, SAYFA_BEKLE));
     return;
@@ -125,7 +132,7 @@ self.addEventListener("fetch", e => {
 
   // Menü verisi, JSON ve sürüm numarasız JS: her zaman önce internet, olmazsa önbellek
   if (veri || (kod && !u.searchParams.has("v"))) {
-    e.respondWith(agYaDaYedek(e, r, VERI_BEKLE));
+    const menu = yol.endsWith("/veri.js"); e.respondWith(agYaDaYedek(e, r, menu ? MENU_BEKLE : VERI_BEKLE, false, menu));
     return;
   }
 

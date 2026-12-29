@@ -17,7 +17,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/kc.css?v=9">
 <link rel="stylesheet" href="/yurt-ortak.css?v=4">
-<link rel="stylesheet" href="/yurt.css?v=3">
+<link rel="stylesheet" href="/yurt.css?v=4">
 <!-- PWA -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../ikonlar/apple-touch-icon.png">
@@ -28,14 +28,14 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
-<script src="/tema.js?v=39"></script>
+<script src="/tema.js?v=40"></script>
 <script src="/duyuru.js?v=5" defer></script>
-<script defer src="/ozelgun.js?v=21"></script>
 <script defer src="/hava.js?v=22"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 <!-- /PWA -->
 </head>
 <body>
+<script src="/ozelgun.js?v=21"></script><!-- özel gün şeridi ilk görüntüden önce gelsin, menüyü sonradan aşağı itmesin -->
 <main data-yurt="sare-ana">
   <div class="ust">
     <a class="logo" href="../"><img class="logo-ikon" src="/ikonlar/logo-128.png" alt="" width="34" height="34">KampüsCepte</a>
@@ -110,14 +110,14 @@
 <script src="/yurt-ortak.js?v=3"></script>
 <script src="/yurt.js?v=3"></script>
 <script src="/firebase-ayar.js?v=2"></script>
-<script src="/bildirim.js?v=4"></script>
+<script src="/bildirim.js?v=5"></script>
 <script>/* Yorum ve puanlama (Firebase) sayfa açıldıktan sonra yüklenir, açılışı yavaşlatmaz */
 (function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=40";document.body.appendChild(s)}
 /* yalnızca puan kutusu ekrana yaklaşınca iner: oraya kaydırmayan ziyaretçi günlük doğrulama ve okuma hakkını harcamaz */
 function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
 if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
 <script src="/vitrin.js?v=15"></script>
-<script src="/dil.js?v=53"></script>
+<script src="/dil.js?v=54"></script>
 <script defer src="/skor.js?v=9"></script>
 <script defer src="/geri.js?v=2"></script>
 </body>

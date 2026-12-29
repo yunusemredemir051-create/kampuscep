@@ -72,4 +72,8 @@
     zaman = setTimeout(function () { kapat(k); }, sec.sure || (sec.dugme ? 7000 : tur === "hata" || tur === "uyari" ? 4600 : 2800));
   };
   window.bildir = window.kcBildirim;   // dil.js bu adla çağırır
+  /* sw.js: zayıf internette son menü gösterildi, ardından yenisi indi */
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (e) {
+    if (e.data && e.data.t === "menu-yeni") window.kcBildirim("Menü güncellendi.", "bilgi", { dugme: "Yenile", tikla: function () { location.reload(); } });
+  });
 })();

@@ -70,3 +70,7 @@ footer { margin-top: 22px; text-align: center; color: var(--soluk); font-size: 1
   .yh-p { margin: auto; border-radius: var(--r-4); }
 }
 }
+
+/* Açılışta zıplama olmasın: gün şeridinin yeri baştan ayrılır, menüler dolana kadar altındaki kartlar bekler (betik gelmezse 4 saniyede açılır) */
+.yh-gunler:empty { min-height: 60px; } @media (min-width: 960px) { .yh-gunler:empty { min-height: 76px; } }
+.yh-gunler:empty ~ .yh-iki { visibility: hidden; animation: yh-gel 0s 4s forwards; } @keyframes yh-gel { to { visibility: visible; } }

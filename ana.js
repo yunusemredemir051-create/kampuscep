@@ -60,9 +60,10 @@ function hafizaYaz(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
    ===================================================================== */
 const saat = new Date().getHours();
 const tarihYazi = bugun.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
-document.getElementById("tarih").textContent = tarihYazi;
+const ozelAfis = document.documentElement.classList.contains("ozel");   // özel günde afişin yazısını ozelgun.js çoktan yazdı
+if (!ozelAfis) document.getElementById("tarih").textContent = tarihYazi;
 const dtEl = document.getElementById("detay-tarih"); if (dtEl) dtEl.textContent = tarihYazi;
-document.getElementById("selam").textContent =
+if (!ozelAfis) document.getElementById("selam").textContent =
   saat < 6 ? "İyi geceler" : saat < 12 ? "Günaydın" : saat < 18 ? "İyi günler" : "İyi akşamlar";
 /* Öğün saatleri: yurt kahvaltısı 06.30–12.00 (hafta sonu 12.30'a kadar), akşam 16.00–22.00;
    Üniversite Evi 11.00–13.30 ve 15.00–16.30. Kahvaltı saati bitince akşam yemeği öne gelir. */
