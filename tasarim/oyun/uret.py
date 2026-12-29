@@ -28,6 +28,7 @@ if "kapak" in is_:
         im = ac(no).convert("RGB") if no != -1 else Image.open(os.path.join(KOK, "oyunlar", "yalancilar-kahvesi", "m", "kapak.webp")).convert("RGB")
         if no != -1: yaz(kare(im, 960, 1440), ad, 80)
         yaz(kare(im, 520, 780, x=.47 if no == -1 else .5), "k/" + ad, 82)
+        yaz(kare(im, 180, 270, x=.47 if no == -1 else .5), "mini/" + ad, 80)   # ana sayfadaki üç küçük kapak
 if "zemin" in is_:
     for ad, no in ZEMIN.items():
         a, b = ac(no).convert("RGB"), ac(no + 1).convert("RGB")

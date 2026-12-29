@@ -22,7 +22,7 @@
       kutu.appendChild(d);
     } catch (e) {}
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", kur); else kur();
+  if (document.readyState === "loading" && !document.querySelector("#ana .afis .ust-bilgi")) document.addEventListener("DOMContentLoaded", kur); else kur();
 })();
 
 /* Alt menü: 5 sekme + ortada yükselen "Menü" düğmesi (Takvim, Yolculuk, Araçlar burada) */
@@ -68,5 +68,5 @@
       var ilk = document.querySelector(".sayfa.aktif"); if (ilk) isaret(ilk.id);
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", kur); else kur();
+  if (document.readyState === "loading" && !document.querySelector("nav.yan, nav.alt-menu.bes")) document.addEventListener("DOMContentLoaded", kur); else kur();
 })();

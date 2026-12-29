@@ -11,17 +11,34 @@ Final haftası için kısa rehber. Her satır tek başına uygulanabilir; hiçbi
 | Site hiç açılmıyor | GitHub Pages sorunu | githubstatus.com'a bak. Siteyi daha önce açmış telefonlarda menü, takvim ve son açılan sayfalar internetsiz de açılır |
 | Yayındaki bir değişiklik bozdu | — | O PR'ın sayfasında **Revert** → açılan PR'ı birleştir (`GERI-DONUS.md`) |
 
-## Günlük sınırlar ve hesap (26 Aralık 2026)
+## Günlük sınırlar ve hesap (29 Aralık 2026)
 
-Ücretsiz sınırlar: Firestore 50.000 okuma ve 20.000 yazma/gün · reCAPTCHA 10.000 doğrulama/ay ve bizim koyduğumuz 500/gün ·
-Cloudflare 100.000 istek/gün, çevrim içi masa süresi toplam yaklaşık 28 saat/gün · GitHub Pages ayda 100 GB (esnek sınır).
+Yeni özellikler (müzikler, bölümler, Elmas Yılan, karşılıklı oyun, Vampir Köylü, yeni görseller) sayılarak yeniden hesaplandı.
+Ücretsiz sınırlar (hizmetlerin kendi sayfalarından, 29 Aralık 2026):
 
-| Günlük ziyaretçi | reCAPTCHA (süre 1 saat, bugünkü) | reCAPTCHA (süre 7 gün) | Firestore okuma | GitHub trafiği (aylık) | Çevrim içi masa |
-|---|---|---|---|---|---|
-| 500 | 500+ → **dolar** | ilk gün 500, sonra 100–200 | 4 bin | 15–22 GB | rahat |
-| 2.000 | 2.000+ → **öğlene varmadan dolar** | ilk gün 2.000, sonra 300–600 | 16 bin | 60–90 GB | rahat |
-| 5.000 | dolar | ilk gün 5.000, sonra 700–1.500; aylık 10.000 de aşılır | 40 bin | 150–225 GB → **aşar** | 17 saat |
+| Hizmet | Sınır | Dolunca ne olur |
+|---|---|---|
+| Firestore (yorum, puan, ilan) | 50.000 okuma, 20.000 yazma/gün | Yorumlar durur, menü ve notlar çalışır. Türkiye saatiyle 10.00–11.00 gibi yenilenir |
+| reCAPTCHA (App Check) | 10.000 doğrulama/ay, bizim koyduğumuz 500/gün | Yorum, puan ve Yol Arkadaşı açılmaz |
+| Cloudflare Workers | 100.000 istek/gün | Skor kartı ve oyun sunucusu durur; oyunlar bota karşı ve bölümlerle çalışır. 03.00'te yenilenir |
+| Cloudflare çevrim içi oda süresi | 13.000 GB-sn/gün = bütün odalar toplam 28 saat | Çevrim içi masa, karşılıklı oyun ve Vampir Köylü açılmaz |
+| Cloudflare veritabanı | 5 milyon okuma, 100.000 yazma/gün, 5 GB | "En iyi 10" ve elmas kaydı durur |
+| GitHub Pages | ayda 100 GB (esnek), site en çok 1 GB | GitHub uyarır. Site bugün yaklaşık 0,4 GB |
 
-Bunlar ölçüm değil hesaptır. Varsayımlar: ziyaretçi başına yaklaşık 8 okuma (yerel denemede iki kutu ilk açılışta 9, tekrarında 2), 1–1,5 MB
-trafik (ana sayfanın ilk açılışı 1,1 MB, ortalama PDF 0,44 MB), ziyaretçilerin %3'ünün 20 dakika çevrim içi oynaması. "Süre", bir telefonun
-bir kez doğrulandıktan sonra ne kadar yeniden doğrulanmadığıdır: Firebase → App Check → Uygulamalar → Web → **Token time to live**.
+| Günlük ziyaretçi | Firestore okuma | Cloudflare istek | Oda süresi (28 saat) | GitHub trafiği (100 GB/ay) |
+|---|---|---|---|---|
+| 500 | 4 bin | 5 bin | 4 saat | 15 GB |
+| 2.000 | 16 bin | 20 bin | 15 saat | 60 GB |
+| 5.000 | 40 bin | 50 bin | 32 saat → **aşar** | 150 GB → **aşar** |
+
+- **İlk dolan yine reCAPTCHA'dır**, yeni özelliklerin payı yoktur. Süre 1 saatken 500 ziyaretçide günlük sınır dolar; 7 güne çıkarılınca 500 ziyaretçide
+  ilk gün 500, sonra 100–200; 2.000 ziyaretçide ilk gün 2.000, sonra 300–600 olur. Yer: Firebase → App Check → Uygulamalar → Web → **Token time to live**.
+  ("Süre", bir telefonun bir kez doğrulandıktan sonra ne kadar yeniden doğrulanmadığıdır.)
+- Yeni özellikler Firestore'a hiçbir okuma eklemez: bölümler ve yıldızlar telefonda, elmas ve odalar Cloudflare'de tutulur.
+- Bir müzik 1,1–1,7 MB'tır ama telefona yalnızca bir kez ve yalnızca müzik açıkken iner. Oyunların ilk açılışı: Elmas Yılan 1,1 MB, Yalancılar Kahvesi yaklaşık 5,6 MB.
+- Çeviri dosyası (dil başına yaklaşık 80 KB) yalnızca o dili seçen telefona iner; Türkçe kullanan indirmez.
+- **Yayın günü** değişen dosyalar her telefona bir kez yeniden iner: 2.000 kişide yaklaşık 4 GB, sınırı zorlamaz.
+
+Bunlar ölçüm değil hesaptır. Varsayımlar: ziyaretçi başına yaklaşık 8 Firestore okuması; ziyaretçilerin dörtte biri ilk kez geliyor (yaklaşık 2 MB:
+ana sayfa 0,8 MB, bir PDF 0,44 MB, %30'u bir oyun ve müziği), kalanı 0,6 MB indiriyor; %30'u günde üç puanlı oyun, %5'i iki karşılıklı maç (4 dakika) oynuyor;
+%3'ü 20 dakika Yalancılar Kahvesi masasında; günde 2, 5 ve 10 sınıf Vampir Köylü oynuyor (yarım saat). Oda açık kaldığı sürece süre sayılır, kimse yokken sayılmaz.

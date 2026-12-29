@@ -240,7 +240,7 @@
   function sonuc() { if (A[acik] && A[acik].sonuc) A[acik].sonuc(); }
   function ciz() {
     if (!acik) {
-      kok.innerHTML = '<header class="kh kh-araclar kh-esya"><div class="kh-yazi"><small>Dönem boyunca lazım olacak</small><h1>Araçlar</h1></div><picture><source media="(min-width:821px)" srcset="/gorseller/sayfa/araclar.webp?v=1" width="1000" height="627"><img src="/gorseller/sayfa/araclar-d.webp?v=1" alt="" width="560" height="812"></picture></header><label class="nt-ara ar-bul">' + IK.ara + '<input type="search" data-ara placeholder="Araç ara" aria-label="Araç ara" autocomplete="off" value="' + e(aranan) + '"></label><div id="ar-l">' + listeHtml() + "</div>"; return;
+      kok.innerHTML = '<header class="kh kh-araclar kh-esya"><div class="kh-yazi"><small>Dönem boyunca lazım olacak</small><h1>Araçlar</h1></div><picture><source media="(min-width:821px)" srcset="/gorseller/sayfa/araclar.webp?v=1" width="1000" height="627"><img src="/gorseller/sayfa/araclar-d.webp?v=1" alt="" loading="lazy" width="560" height="812"></picture></header><label class="nt-ara ar-bul">' + IK.ara + '<input type="search" data-ara placeholder="Araç ara" aria-label="Araç ara" autocomplete="off" value="' + e(aranan) + '"></label><div id="ar-l">' + listeHtml() + "</div>"; return;
     }
     if (!A[acik]) { kok.innerHTML = ustu(acik) + bos("Açılıyor…"); return; }
     kok.innerHTML = ustu(acik) + '<div class="ar-ic ar-' + acik + '">' + A[acik].ciz() + "</div>"; sonuc(); if (acik === "pomodoro") pTik();

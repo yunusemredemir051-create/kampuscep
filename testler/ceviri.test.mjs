@@ -15,6 +15,7 @@ w.KC_DIL_EK.satirlar.split("\n").filter(Boolean).forEach((l) => {
   if (gor.has(r[0])) yaz("İki kez yazılmış:", r[0]); gor.add(r[0]);
 });
 w.KC_DIL_EK.kaliplar.forEach((r) => { if (r.length !== 4) yaz("Eksik kalıp:", r[0]); });
+{ const e = (await import("../tasarim/dil/uret.mjs")).eskiler(); if (e.length) yaz("dil/ dosyaları güncel değil, node tasarim/dil/uret.mjs çalıştır:", e.join(", ")); }
 
 /* 2) sayfalar */
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");

@@ -69,7 +69,7 @@
     acik: function (v) { if (v === undefined) return acik; acik = !!v; try { localStorage.setItem("kc-ses", acik ? "1" : "0"); } catch (e) {} return acik; },
     gecikme: function () { return ctx ? ((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000 : 0; },   // sesin hoparlöre varma süresi (ms); tepki ölçülürken düşülür
     guc: function (v) { if (hazir()) ana.gain.setTargetAtTime(0.85 * v, ctx.currentTime, 0.1); },   // oyun müziği çalarken kısa sesler biraz yükselir
-    calisiyor: function () { var c = hazir(); return !!c && c.state === "running"; },
+    calisiyor: function () { if (!ctx && !document.documentElement.classList.contains("uyg")) return false;   /* tarayıcı ilk dokunuştan önce ses çaldırmaz: açılışta ses sistemi boşuna kurulmasın */ var c = hazir(); return !!c && c.state === "running"; },
     adlar: Object.keys(SESLER),
     /* test: çevrimdışı çiz, tepe ve süre döndür */
     _ciz: function (ad) {

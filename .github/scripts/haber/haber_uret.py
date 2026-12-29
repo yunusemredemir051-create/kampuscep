@@ -72,7 +72,7 @@ def mast(aktif=''):
 <nav class="hb-kat" aria-label="Haber kategorileri"><div class="hb-ic"><a href="/haberler/"{" class=\"aktif\"" if aktif == "Tümü" else ""}>Tümü</a>{kat}</div></nav>'''
 
 ALT = '''<footer class="hb-altbilgi"><div class="hb-ic"><b>KampüsCepte Haberler</b><a href="/">Uygulamaya dön</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/iletisim.html">Haber ihbarı ve iletişim</a><a href="/gizlilik.html">Gizlilik</a><a href="/kullanim-kosullari.html">Kullanım koşulları</a></div></footer>'''
-SON = f'<script src="/haberler/veri.js?v={JS_V}"></script>\n<script src="/haber.js?v={JS_V}"></script>\n<script defer src="/geri.js?v=2"></script>\n<script defer src="/dil.js?v=44"></script>\n</body>\n</html>\n'
+SON = f'<script src="/haberler/veri.js?v={JS_V}"></script>\n<script src="/haber.js?v={JS_V}"></script>\n<script defer src="/geri.js?v=2"></script>\n<script defer src="/dil.js?v=55"></script>\n</body>\n</html>\n'
 
 def okuma(n): return max(1, round(len(re.sub(r'<[^>]+>', ' ', ' '.join(n['govde'])).split()) / 200))
 def zaman(n): return f'<time class="hb-zaman" datetime="{n["iso"]}"{(' data-saat="' + n["saat"] + '"') if n.get("saat") else ""}>{n["tarih"]}{(", " + n["saat"]) if n.get("saat") else ""}</time>'
@@ -247,9 +247,16 @@ sec = (sec + [n for n in H if n['kategori'] == 'Üniversite ve Kampüs' and n no
 if sec:
     m0 = sec[0]
     ix = ana_yaz(ix, 'haberler', f'        <a class="kh-m" href="/haberler/{m0["slug"]}.html"><img src="gorseller/haberler/{m0["gorsel"]}" alt="{e(m0["alt"])}" width="{m0["w"]}" height="{m0["h"]}" loading="lazy"><span><small>{m0["kategori"]}</small><b data-ceviri-yok>{m0["baslik"]}</b><time datetime="{m0["iso"]}">{m0["tarih"]}</time></span></a>\n' + ''.join(ana_satir(n) for n in sec[1:]))
+def kucult(g):   # ana sayfadaki küçük rehber kartı 1600 piksellik görseli indirmesin: k/ içindeki 640 piksellik kopya
+    y = R + 'gorseller/haberler/k/' + g
+    if not os.path.exists(y):
+        from PIL import Image, ImageOps
+        os.makedirs(os.path.dirname(y), exist_ok=True)
+        ImageOps.fit(Image.open(R + 'gorseller/haberler/' + g).convert('RGB'), (640, 360), Image.LANCZOS).save(y, 'WEBP', quality=80, method=6)
+    return 'k/' + g
 ORNEK = ['universite-hayatini-keyifli-gecirmek', 'saglikli-kalmanin-7-yolu', 'sinav-kaygisi-10-dakika-yazma', 'pomodoro-teknigi-ders-calisma']
 rs = [n for x in ORNEK for n in REHBER if n['slug'] == x]
-ix = ana_yaz(ix, 'rehber', ''.join(f'        <a class="kh-r" href="/haberler/{n["slug"]}.html"><img src="gorseller/haberler/{n["gorsel"]}" alt="" width="{n["w"]}" height="{n["h"]}" loading="lazy"><b data-ceviri-yok>{n["baslik"]}</b></a>\n' for n in rs))
+ix = ana_yaz(ix, 'rehber', ''.join(f'        <a class="kh-r" href="/haberler/{n["slug"]}.html"><img src="gorseller/haberler/{kucult(n["gorsel"])}" alt="" width="640" height="360" loading="lazy"><b data-ceviri-yok>{n["baslik"]}</b></a>\n' for n in rs))
 if ix != ilk: open(R + 'index.html', 'w', encoding='utf-8').write(ix)
 
 # ---------- Arama/filtre verisi ----------
