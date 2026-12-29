@@ -182,3 +182,124 @@ yakalan|Boran: Hrrr. Bu gece uğursuz.|Paşa: Gördün mü? Kral haklıymış!
 yakalan|Bambu: Ayy. Gözlerim zaten mordu.|Nazlı: Demiştim tatlım. Miyav.
 yakalan|Kocaoğlan: Eee, patim yanlış saydı.|Paşa: Gördün mü? Kral haklıymış!
 yakalan|Rıfkı: Sen de tilkiymişsin, helal.|Bambu: Yaşasın! Panda haklı, panda haklı!
+# --- kadın ve erkek haller: aslank Sultan · kedie Nazmi · tilkik Rukiye · ayik Balkız · kurtk Asena · pandak Pamuk; aynı hayvanın iki hâli aynı masada oturmaz ---
+atti|Asena: "Yoldayım" derken de yemin etmiştin, evdeydin.|Rıfkı: Evim de yolun üstünde dostum.
+atti|Pamuk: Bunu kaynak göstermeden söyledin.|Paşa: Kaynak benim. Sayfa bir.
+atti|Rukiye: Bu kartın etiketini niye söktün canım?|Nazlı: Hediye alınca fiyatı sökülür, bilmiyor musun?
+atti|Balkız: Yavrum sen yalan söyleyince burnunu çekiyorsun.|Bambu: Yemek kokusu geldi, ondan!
+atti|Nazmi: Kanka gözünü kaçırdın.|Asena: Kaçırmadım. Sana bakmaktan sıkıldım.
+atti|Sultan: Yüzüme bak da söyle.|Nazmi: Sultan Hanım, bakınca annem aklıma geliyor.
+atti|Sultan: Sen bu gülüşle bana kaç kere halı sattın?|Rıfkı: Üç. Dördüncüsü kargoda.
+atti|Asena: Bu kart soğumuş. Çoktandır mı saklıyordun?|Kocaoğlan: Kışlık o. Dipten çıkardım.
+atti|Pamuk: Sen bunu çalışmadan mı attın?|Boran: Ben çalışmam. Çalıştırırım.
+atti|Nazmi: Bu ses tonunu biliyorum. Borç isterken yapıyorsun.|Rukiye: Hazır açmışken, üç yüz lira var mı?
+atti|Rukiye: Bunu bana yarı fiyatına yemin ederek satan oldu.|Balkız: O bendim yavrum. Reçeldi, yemin ederim.
+atti|Balkız: Bir şey saklıyorsun. Yine mi yemedin?|Pamuk: Yedim! Makarna yedim. Pişirmeden.
+yalan|Sultan: Geçen de "evi topladım" demiştin.|Nazmi: Topladım. Yatağın altına topladım.
+yalan|Pamuk: Yalanın grup ödevine benziyor, kimse sahip çıkmıyor!|Rukiye: Adımı kapağa yazın yeter canım.
+yalan|Asena: Yakalandın. Oysa ne güzel park etmiştin.|Nazmi: Çekmişler kanka, cezası da var.
+yalan|Balkız: Yalanı yağsız yapmışsın, kuru kalmış.|Boran: Diyetteyim.
+yalan|Rukiye: Bu yalana ben bile kefil olmam.|Paşa: Krala kefil mi gerekir? Neyse, gerekir.
+yalan|Nazmi: Kanka bu yalanı sesli mesajla mı çalıştın?|Kocaoğlan: Üç dakikalıktı. Sonunda uyudum.
+yalan|Sultan: Yalanı da ödevi de son geceye bırakmışsın.|Bambu: Elektrikler kesildi! Köpek de yedi!
+yalan|Pamuk: Hani dürüst esnaftın?|Rıfkı: Dürüst esnafım. Bugün izinliyim.
+yalan|Asena: Bu yalana ehliyet bile vermezler.|Balkız: Direksiyonda iki kere kaldım zaten.
+yanlis|Nazmi: Kanka yanlış numara, bir daha arama.|Boran: Ben aramam. Ben gelirim.
+yanlis|Rukiye: Boşa şüphe. Kargo parası da senden.|Sultan: Kapıda ödeme yaptım, hata bende.
+yanlis|Balkız: Yanıldın yavrum. Aç mısın, ondan mı?|Asena: Son yemeğim simitti. Dündü.
+yanlis|Pamuk: Dört yanlış bir doğruyu götürdü!|Kocaoğlan: Bende doğru da yoktu ki.
+yanlis|Sultan: Yanlış zile bastın evladım.|Pamuk: Kaçayım mı teyze, bekleyeyim mi?
+yanlis|Asena: Ters yöne girdin.|Paşa: Kral girdi mi yön değişir.
+yanlis|Nazmi: Bu özgüven bende yok kanka, bravo.|Balkız: Yaşla geliyor yavrum. Bel ağrısı da geliyor.
+ceza|Balkız: Aç mısın? Aç açına kablo kesilmez.|Bambu: Yok, tokum. Bir tabak yeter.
+ceza|Sultan: Hırkanı giy de öyle kes, cereyan yapıyor.|Nazmi: Kombini bozar Sultan Hanım.
+ceza|Rukiye: Mirası sormak ayıp mı şimdi?|Kocaoğlan: Bir battaniye. Bir de borç.
+ceza|Pamuk: Heyecanlanma, ben hep heyecanlanıyorum, hep kalıyorum.|Asena: Çok yardımcı oldun.
+ceza|Asena: Eldiven ister misin? İkinci el.|Rıfkı: Kaça bırakırsın?
+ceza|Nazmi: Kanka canlı yayın açayım mı?|Pamuk: Saçım kötü, açma sakın!
+dogru|Balkız: Bu yaşta yalan mı söyleyeceğim yavrum?|Rukiye: Yaşınızı da kırk dediydiniz.
+dogru|Pamuk: Gördünüz mü? Bu sefer gerçekten çalıştım!|Nazlı: Bir kerecik olmuş canım, tarih atalım.
+dogru|Nazmi: Kanka ben sana ne yaptım da inanmadın?|Boran: Yüz lira aldın. Martta.
+dogru|Rukiye: Fişini de mi gösterseydim?|Sultan: Göster. Kargoyu da gördüm, kutu büyüktü.
+dogru|Sultan: Otuz yıllık komşuna mı inanmadın?|Kocaoğlan: Merdaneyi aldın, iki yıldır getirmedin.
+dogru|Asena: Doğru söyledim. Bir kere oldu.|Bambu: Takvime yazalım! Kırmızı kalemle!
+yakalan|Nazmi: Kanka hat çekmiyordu.|Asena: Hat çekti. Seni de çekti.
+yakalan|Pamuk: Hocam bir şans daha?|Sultan: Hocan değilim. Şansın da bitti.
+yakalan|Rukiye: Yalan değil, reklam metniydi.|Boran: Alt yazısını da okudum.
+yakalan|Balkız: Dilim sürçtü yavrum.|Nazmi: Dil değil o, kaydırak.
+yakalan|Sultan: Ev hâli bu, olur.|Balkız: Olur tabii. Gel, çay koydum.
+yakalan|Asena: Bu gece uzun olacak.|Pamuk: Kahve yapayım mı? Üçü bir arada var!
+kurtul|Sultan: Aferin. Şimdi elini yıka.|Pamuk: Kırmızıya boyasam da olur mu, tırnaklarım için?
+kurtul|Rukiye: Ucuz kurtuldun! Rengini nasıl seçtin?|Nazmi: Gömleğime uyanı kestim kanka.
+kurtul|Nazmi: Kanka nasıl yaptın onu, anlat!|Boran: Gözümü kapattım. Kimseye söyleme.
+kurtul|Pamuk: Geçtin! Kaç aldın?|Rıfkı: Ucu ucuna. Kanaat notu kullandım.
+kurtuldu|Balkız: Elim ayağım boşaldı yavrum.|Asena: Otur teyze. Su getireyim.
+kurtuldu|Nazmi: Hiç korkmadım kanka, sadece dua ettim.|Sultan: Duayı duyduk. "Anne" diye başlıyordu.
+kurtuldu|Pamuk: Ağlamıyorum, gözüm mor zaten!|Balkız: Gel buraya, burnunu sileyim.
+kurtuldu|Asena: Bitti. Çay var mı?|Rukiye: Var canım. Bardağı ayrı, şekeri ayrı.
+kurtuldu|Rukiye: Canımı kurtardım, küpeme de bir şey olmadı!|Nazlı: Olsaydı keşke. Çok parlıyordu.
+agir|Sultan: Menüye mi bakıyorsun evladım?|Bambu: Ne varmış? Ben köfte alayım!
+agir|Asena: Yeşil yandı.|Balkız: Arkadakiler geçsin yavrum, ben yavaş giderim.
+agir|Pamuk: Bu kadar düşünsem okulu bitirirdim!|Kocaoğlan: Ben okudum. Kitabın üstünde uyudum.
+agir|Rukiye: Ya al ya bırak canım!|Paşa: Kral pazarlık etmez. Kaça demiştin?
+agir|Nazmi: Kanka "yazıyor" görünüyorsun yarım saattir.|Sultan: Gözlüğümü arıyorum. Başımdaymış.
+agir|Balkız: Yavrum, karar veremiyorsan çorba içelim.|Boran: Mercimek mi?
+cok3|Rukiye: Üçünü birden! Toptancı mısın?|Balkız: Misafir gelir diye bol yaptım yavrum.
+cok3|Sultan: Üç kart ha? Dolapta bir şey bırakmadın.|Bambu: Kapağını açık bıraktım, ışığı yansın diye!
+cok3|Pamuk: Üç tane mi? Vize haftası gibi!|Asena: Üst üste gelir. Alışırsın.
+cok3|Nazmi: Kanka ay başı mı, bu ne bolluk?|Rıfkı: Senin maaşın yatmış dostum, teşekkürler.
+esya|Nazmi: Kim attı kanka? Saçım yarım saatlik emek!|Pamuk: Ben! Soldan daha güzel oldu!
+esya|Sultan: Bunu yerden kim toplayacak?|Boran: Yürüyen toplar. Ben oturuyorum.
+esya|Rukiye: Üstümdeki indirimden değildi, tam fiyattı!|Balkız: Getir, sirkeli suya basayım.
+esya|Pamuk: Bu kazak ortak kullanımdı!|Rukiye: Bölüşürsünüz canım. Lekeyi de.
+esya|Asena: Bunu atan evini tarif etsin.|Nazmi: Kanka ben taşındım. Şimdi taşındım.
+gul|Balkız: Yavrum bana mı aldın? Paranı niye harcadın?|Rıfkı: Harcamadım. Bahçenizden kopardım.
+gul|Asena: Bana gül mü? Kask içine sığmaz.|Bambu: Sepetine koyarız! Çorbanın yanına!
+gul|Rukiye: Gül güzel canım. Altını yok muydu?|Nazmi: Vardı kanka. Rüyamda.
+sinir|Sultan: Bir daha kapımı çalan olursa evde yokum!|Asena: Kargonuzu komşuya bırakırız.
+sinir|Pamuk: Hepinizin vizesi aynı güne gelsin!|Boran: Benim vizem yok. Pasaportum da yok.
+sinir|Rukiye: Hepinizi şikâyet sitesine yazacağım!|Paşa: Beş yıldızdan aşağı verme.
+sinir|Balkız: Yedirdiğim börekler boğazınıza dizilsin!|Bambu: Benimki geçti bile! Var mı biraz daha?
+sinir|Nazmi: Hepinizin görüldüsü açık kalsın!|Rıfkı: Benim telefon tuşlu dostum.
+ceza|Nazlı: Ay o surat ne öyle?|Sultan: Bak şimdi ağzımdan bir laf... Misafir var. Sustum.
+ceza|Bambu: Kötü oynuyorsun ama tatlısın.|Sultan: Seni ben var ya... Karnın aç mı senin?
+ceza|Kocaoğlan: Sen bir lokmalıksın be.|Sultan: Terbiyesiz... Neyse. Hanımefendiyim ben.
+ceza|Paşa: Sen bu masaya fazla küçüksün.|Nazmi: Kanka bak şimdi sana bir... Neyse. Karizma bozulmasın.
+ceza|Bambu: Suratın bambu gibi uzadı.|Nazmi: Seni var ya seni... engellerim, o kadar.
+ceza|Boran: Senden atkı bile olmaz.|Nazmi: Tutmayın beni! Tutsanıza kanka, tutun.
+ceza|Nazlı: Gömleğin güzel, oyunun değil.|Rukiye: Sana öyle bir laf ederim ki... Neyse. Müşterisin.
+ceza|Bambu: Suratın bambu gibi uzadı.|Rukiye: Bana bak... Tansiyonuma yazık. Sustum.
+yalan|Boran: Bu blöfle seni sürüye çaycı bile almazlar.|Rukiye: Seni gidi üçkâğıt... Üçkâğıt oynar mısın, diyecektim.
+yalan|Bambu: Blöfün göbeğimden büyük.|Balkız: Ben senin o... Bal ye Balkız, bal ye.
+ceza|Boran: Titreme, ısırmam. Bugün.|Balkız: Bir kepçe vururum ki... tabağına, dolu dolu.
+yalan|Rıfkı: Bu yüzle poker oynama sakın.|Balkız: Ağzımı bozdurma... Kısık ateşteyim, taşmıyorum.
+ceza|Nazlı: Gömleğin güzel, oyunun değil.|Asena: Bak ben kaskı bir çıkarırsam... Takılı kalsın.
+yalan|Paşa: Blöfün de senin gibi, tüy siklet.|Asena: Bir laf söylerim, mahalle... uyur. Uyusun. Sustum.
+ceza|Kocaoğlan: Sen bir lokmalıksın be.|Asena: Seni şimdi... Neyse. Benzine yazık.
+yalan|Nazlı: Fare bile senden iyi saklanır.|Pamuk: Sana öyle bir şey derim ki... Annem dinliyor olabilir.
+yalan|Kocaoğlan: O blöfe arılar bile güler.|Pamuk: Seni gidi... Dilimi ısırdım. Gerçekten ısırdım.
+yalan|Rıfkı: Bu yüzle poker oynama sakın.|Pamuk: Seni hocaya... Neyse, hoca da beni sevmiyor.
+atti|Nazlı: Yüzün kızardı tatlım.|Sultan: Büyüğünle öyle konuşulmaz.
+atti|Bambu: Hmm hmm hmm. Hmm!|Sultan: Sen önce ayakkabını çıkar, öyle konuş.
+atti|Paşa: Gözüme bak. İkisine birden!|Nazmi: Kanka kıskançlık cildi bozar.
+atti|Boran: Bu koku. Yalan kokusu.|Nazmi: Bunu da yazdım, akşam gruba atarım.
+atti|Nazlı: Emin misin canım? Çok mu emin?|Rukiye: Lafın kaça canım? Pazarlık yaparım.
+atti|Kocaoğlan: Hımm. Burnum bir şey diyor.|Rukiye: Bunu sana kim sattıysa kazıklamış.
+atti|Rıfkı: Hmm. Tezgâh kokusu alıyorum.|Balkız: Açsın sen, ondan böyle konuşuyorsun.
+atti|Paşa: Gözüme bak. İkisine birden!|Balkız: Lafını ısıtıp getirmişsin yavrum, bayat bu.
+atti|Kocaoğlan: Hımm. Burnum bir şey diyor.|Asena: Kısa kes. Yolum uzun.
+atti|Rıfkı: Bu numarayı ben icat ettim.|Asena: Kaskım takılı, duymadım.
+atti|Boran: Bu koku. Yalan kokusu.|Pamuk: Bunu öğrenci işlerine şikâyet edeceğim!
+atti|Rıfkı: Bu numarayı ben icat ettim.|Pamuk: Bilmem, o derse gelmemiştim.
+dogru|Rıfkı: Dürüstlük en iyi tuzakmış.|Sultan: Hata bende. Hiç duymamış olun.
+dogru|Bambu: Ben dürüst bir pandayım.|Nazmi: Kanka sildim o dediğimi, görmediniz.
+dogru|Nazlı: Özür dilerken çiçek de getir canım.|Rukiye: Yanlış aldım, değişim yapalım.
+dogru|Boran: Kurda iftira atan rahat uyumaz.|Balkız: Günahını almışım yavrum, bir tabak borcum olsun.
+dogru|Kocaoğlan: Ho ho! Ayı doğru söylemiş!|Asena: Hata bende. Dönüş yapıyorum.
+dogru|Paşa: Ha ha! Özür dilekçeni bekliyorum.|Pamuk: Yanlış şıkkı işaretlemişim, pardon!
+dogru|Sultan: Bana mı? Ben apartman yöneticisiyim!|Kocaoğlan: Hımm. Yanlış koku almışım.
+dogru|Nazmi: Bana mı? Bu masum yüze mi kanka?|Paşa: Kral da yanılır bazen.
+dogru|Rukiye: Bana mı? Ben kuruşu kuruşuna hesap veririm!|Bambu: Ay pardon, yanlış saydım.
+dogru|Balkız: Bana mı dedin? Ben sana süt verdim, ballı süt!|Nazlı: Tüh. Bıyığım yanılttı beni.
+dogru|Asena: Bana mı? Cüzdan bulup sahibine götürdüm ben.|Rıfkı: Kötü yatırım yaptım.
+dogru|Pamuk: Bana mı? Ben kütüphaneye ceza ödeyen kızım!|Boran: Burnum beni yanılttı.

@@ -7,13 +7,15 @@
      (cevaplar burada seçilmez: her lafın cevabı DIYALOG listesinde kendisine bağlıdır)
      hepsi üç kablo da sağlam · domates, yumurta, gul, terlik, pasta, simit, yogurt, cay atılan eşya
      kesmez=12 bu kabloların hepsi duruyor ve hiçbiri kesilmeyecek · keser=12 hepsi duruyor ve biri kesilecek (0 sarı, 1 mavi, 2 yeşil) */
-export const KADIN = { kedi: 1 };
+export const KADIN = { kedi: 1, aslank: 1, tilkik: 1, ayik: 1, kurtk: 1, pandak: 1 };
+/* bir hayvanın öteki hâli (aslan Paşa → aslank Sultan, kedi Nazlı → kedie Nazmi); şartlarda "hedef=kedi" iki hâli de kapsar */
+export const TUR = { aslank: "aslan", kedie: "kedi", tilkik: "tilki", ayik: "ayi", kurtk: "kurt", pandak: "panda" };
 const ESYA = { domates: 1, yumurta: 1, gul: 1, terlik: 1, pasta: 1, simit: 1, yogurt: 1, cay: 1 };
 const KARTD = { G: "gunes", A: "ay", Y: "yildiz" };
 export function tutar(sart, c) {
   if (!sart) return true; const bir = t => {
     if (t === "asla") return false; if (t === "cok2") return c.adet >= 2; if (t === "cok3") return c.adet >= 3; if (t === "erkek") return !!c.hedefKar && !KADIN[c.hedefKar]; if (t === "yine") return (c.yanlisN || 0) >= 2; if (ESYA[t]) return c.esya === t; if (t === "hepsi") return !!c.kablo && !c.kablo.some(Boolean);
-    if (t.length === 1) return c.masa === t; const [a, v] = t.split("="); if (a === "hedef") return c.hedefKar === v;
+    if (t.length === 1) return c.masa === t; const [a, v] = t.split("="); if (a === "hedef") return c.hedefKar === v || TUR[c.hedefKar] === v;
     if (a === "kesmez" || a === "keser") { if (c.niyet == null || !c.kablo) return false; const l = [...v].map(Number); return l.every(n => !c.kablo[n]) && l.includes(c.niyet) === (a === "keser"); }
     return !!(c.an && c.an.includes(t));
   }; return sart.split(" ").every(p => p.split("/").some(bir));
