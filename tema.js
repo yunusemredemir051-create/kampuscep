@@ -500,9 +500,9 @@
 (function () {
   function denetimYukle() {
     var ayar = window.FIREBASE_AYAR ? Promise.resolve() : new Promise(function (tamam, olmadi) {
-      var s = document.createElement("script"); s.src = "/yunusemredemir051-create/kampuscep/onizleme-116/firebase-ayar.js?v=20704"; s.onload = tamam; s.onerror = olmadi; document.head.appendChild(s);
+      var s = document.createElement("script"); s.src = "/yunusemredemir051-create/kampuscep/onizleme-116/firebase-ayar.js?v=21756"; s.onload = tamam; s.onerror = olmadi; document.head.appendChild(s);
     });
-    return ayar.then(function () { return import("/yunusemredemir051-create/kampuscep/onizleme-116/yorum.js?v=400704"); });
+    return ayar.then(function () { return import("/yunusemredemir051-create/kampuscep/onizleme-116/yorum.js?v=401756"); });
   }
   function yenidenBak(b) {
     var y = document.getElementById("kc-engel-yazi"), son = function (m) { y.textContent = m; b.disabled = false; };
