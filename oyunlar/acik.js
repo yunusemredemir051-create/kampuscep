@@ -5,4 +5,4 @@
    sayfaları "Oyunlar kısa bir süre kapalı" ekranına gider; sitenin kalanı aynen çalışır. Bu dosyaya ?v= sayısı eklenmez. */
 window.KC_OYUN_ACIK = true;
 
-if (!window.KC_OYUN_ACIK && !/\/kapali\.html$/.test(location.pathname)) location.replace("/oyunlar/kapali.html");
+if (!window.KC_OYUN_ACIK && !/\/kapali\.html$/.test(location.pathname)) location.replace("/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/kapali.html");

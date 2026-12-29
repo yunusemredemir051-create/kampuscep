@@ -2,15 +2,15 @@
    Grafik düzeyi (duzeyN): 2 yüksek ve 1 orta aynı gerçekçi sahnedir (mekan-tam.js: gerçek salon, gerçek gölge, katman katman kürk); orta düzeyde çözünürlük, gölge sıklığı, kaplama boyu ve kürk katmanı azdır.
    0 düşük, kasan telefonlar içindir ve "hafif" yoldur (hf): hazır salon görüntüsü (mekan.js), az yüzeyli karakter, gölge yerine yumuşak leke. Hafif yola geçiş sahneyi yeniden kurar, bu yüzden maç ortasında yapılmaz.
    kal: gerçekçi yolda düzeyin kendisi (1, 2); hafif yolda 0 ya da 1 (telefon rahatsa daha dolu çizilir). */
-import * as T from "/oyunlar/uc/three.js?v=3";
-import { karakterYukle, karakterHafif, kurkAyar, dokuBoyu } from "/oyunlar/yalancilar-kahvesi/karakter.js?v=12";
-import { hafifKur, Toplu, Golge, ucuz, tp, uzakBosalt, izBosalt, dizinAl, dizinle, uzakBicim } from "/oyunlar/yalancilar-kahvesi/hafif.js?v=3";
-import { ESYALAR, firlat, iz, esyaResmi, kabukOrnek, kirSil, esyaHafif } from "/oyunlar/yalancilar-kahvesi/esya.js?v=7";
-import { Patlama } from "/oyunlar/yalancilar-kahvesi/etki.js?v=7";
-import { kabalas, incelik, Mekan, MASA as MASAY, SOBA } from "/oyunlar/yalancilar-kahvesi/mekan.js?v=7";
-import { MekanTam } from "/oyunlar/yalancilar-kahvesi/mekan-tam.js?v=2";
-import { MasaYuzu, Mobilya, masaHafif, RENK, cayBardagi, cayDalga, cayAdim } from "/oyunlar/yalancilar-kahvesi/masa.js?v=6";
-import { Arka } from "/oyunlar/yalancilar-kahvesi/arka.js?v=8";
+import * as T from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/uc/three.js?v=3";
+import { karakterYukle, karakterHafif, kurkAyar, dokuBoyu } from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/karakter.js?v=12";
+import { hafifKur, Toplu, Golge, ucuz, tp, uzakBosalt, izBosalt, dizinAl, dizinle, uzakBicim } from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/hafif.js?v=3";
+import { ESYALAR, firlat, iz, esyaResmi, kabukOrnek, kirSil, esyaHafif } from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/esya.js?v=7";
+import { Patlama } from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/etki.js?v=7";
+import { kabalas, incelik, Mekan, MASA as MASAY, SOBA } from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/mekan.js?v=7";
+import { MekanTam } from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/mekan-tam.js?v=2";
+import { MasaYuzu, Mobilya, masaHafif, RENK, cayBardagi, cayDalga, cayAdim } from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/masa.js?v=6";
+import { Arka } from "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/arka.js?v=8";
 const RENKLER = {}, rk = c => RENKLER[c] || (RENKLER[c] = new T.Color(c));   // renk yazısı her karede yeniden çözülmez
 const hyp = (a, b, c = 0) => Math.sqrt(a * a + b * b + c * c);   // Math.hypot her çağrıda çöp üretir
 const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1, x)), YAK = x => 1 - Math.pow(1 - x, 3), IKI = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, GERI = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), bekle = ms => new Promise(r => setTimeout(r, ms)), ra = (a, b) => a + Math.random() * (b - a);
@@ -18,7 +18,7 @@ const V = (x, y, z) => new T.Vector3(x, y, z), k01 = x => Math.max(0, Math.min(1
 T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace("color = agxDefaultContrastApprox( color );", "color = agxDefaultContrastApprox( color );\ncolor = pow( color, vec3( 1.16 ) ); color = mix( vec3( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ) ), color, 1.04 );");
 /* kendi sandalyem biraz geride durur; başımı en çok bu kadar çevirebilirim (radyan) */
 const GERI_BEN = .07, YAN = 2.05;
-const M = "/oyunlar/yalancilar-kahvesi/m/", KE = .092, KB = .1288, MY = .7425, SA = 1.17, BS = 1.28, ACI = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // KE×KB kart, MY masa yüzü, SA koltuk uzaklığı, BS bomba ölçeği
+const M = "/yunusemredemir051-create/kampuscep/onizleme-not-final-1/oyunlar/yalancilar-kahvesi/m/", KE = .092, KB = .1288, MY = .7425, SA = 1.17, BS = 1.28, ACI = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // KE×KB kart, MY masa yüzü, SA koltuk uzaklığı, BS bomba ölçeği
 /* her oyuncunun önü aynıdır (kendi uzayında, +x solu): ortada kartları, solunda bombası, onun önünde pensesi, sağında çayı */
 const BOMBA_EV = V(.300, MY, .620), PENSE_EV = V(.172, MY + .012, .735), CAY_EV = V(-.300, MY, .610);
 /* kabloların tutulup kesildiği nokta (bomba uzayı); esya.py'deki eğrinin ortası */
