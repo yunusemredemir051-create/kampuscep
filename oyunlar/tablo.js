@@ -19,17 +19,8 @@
   }
   /* Sitenin neresinden girilmiş olursa olsun (yorum, Yol Arkadaşı, oyun) aynı oturum kullanılır. Firebase'i boşuna indirmemek için önce telefonda kayıtlı bir
      Google oturumu var mı diye bakılır; misafir oturumu sayılmaz. Emin olunamazsa Firebase yüklenip ona sorulur. */
-  function izli(v) { try { if (typeof v === "string") v = JSON.parse(v); } catch (e) { return ""; } return v && v.uid && !v.isAnonymous ? v.uid : ""; }
   function oturumVar() { return window.KC_TABLO_DENEME || oturumum() || oku(GIR, 0) === 1 ? Promise.resolve(true) : kayitli().then(function (u) { return !!u; }); }
-  /* telefonda kayıtlı Google hesabının kimliği; yoksa "", okunamadıysa "?" */
-  function kayitli() {
-    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^firebase:authUser:/.test(k) && izli(localStorage.getItem(k))) return Promise.resolve(izli(localStorage.getItem(k))); } } catch (e) {}
-    return new Promise(function (t) {
-      var z = setTimeout(function () { t("?"); }, 1500), son = function (v) { clearTimeout(z); t(v); }, r, yeni = false; try { r = indexedDB.open("firebaseLocalStorageDb"); } catch (e) { return son("?"); }
-      r.onupgradeneeded = function () { yeni = true; r.transaction.abort(); }; r.onerror = function (e) { if (e && e.preventDefault) e.preventDefault(); son(yeni ? "" : "?"); }; r.onblocked = function () { son("?"); };   // hiç kurulmamışsa boş veritabanı bırakılmaz
-      r.onsuccess = function () { var d = r.result; try { var q = d.transaction("firebaseLocalStorage", "readonly").objectStore("firebaseLocalStorage").getAll(); q.onsuccess = function () { d.close(); son((q.result || []).reduce(function (a, x) { return a || (/^firebase:authUser:/.test(x.fbase_key) ? izli(x.value) : ""); }, "")); }; q.onerror = function () { d.close(); son("?"); }; } catch (e) { d.close(); son(e && e.name === "NotFoundError" ? "" : "?"); } };
-    });
-  }
+  function kayitli() { return KC_KAPI.kayitli(); }         // kapi.js: kimlik, yoksa "", okunamadıysa "?"
   /* Oyun sunucusunun verdiği 90 günlük oturum: Google girişi bir kez doğrulanınca alınır, sonraki açılışlarda Firebase hiç yüklenmeden kullanılır.
      Hangi hesaba ait olduğu (u) yanında durur; sitede başka hesaba geçilmişse bırakılır, yenisi alınır. */
   function oturumum() { var o = oku(OTU, null); return o && /^kco_[0-9a-f]{64}$/.test(o.j || "") && o.u ? o : null; }
@@ -132,7 +123,7 @@
     ac('<div class="ts-bek" aria-label="Sıran hesaplanıyor"><i></i></div>');
     jeton(true).then(function (j) { if (!el.isConnected) return; j ? gonder(j) : misafir(); });
     function misafir() {
-      ac('<button type="button" class="kd ts-gir">' + S('<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.500A3 3 0 0 0 7 10.500M17 6h3v1.500a3 3 0 0 1-3 3M12 14v4M8.500 20h7"/>') + "<span>Skorunu kaydetmek için giriş yap</span></button>"); var b = el.firstChild;
+      ac('<button type="button" class="kd ikincil ts-gir">' + S('<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.500A3 3 0 0 0 7 10.500M17 6h3v1.500a3 3 0 0 1-3 3M12 14v4M8.500 20h7"/>') + "<span>Skorunu kaydetmek için giriş yap</span></button>"); var b = el.firstChild;
       b.onclick = function () { b.disabled = true; girisYap().then(function (ok) { b.disabled = false; if (ok) jeton(true).then(gonder); }); };
     }
     function gonder(j) {
@@ -164,5 +155,5 @@
     for (var i = 0; i < 90; i++) { var s = i % 2 ? 1 : -1, a = -Math.PI / 2 - s * (0.15 + Math.random() * 0.55), h = 520 + Math.random() * 620; P.push({ x: s > 0 ? g + 8 : -8, y: y * 0.62, vx: Math.cos(a) * h * (s > 0 ? 1 : 1), vy: Math.sin(a) * h, r: Math.random() * 6, w: (Math.random() - 0.5) * 12, e: 6 + Math.random() * 6, k: R[i % 5] }); }
     requestAnimationFrame(function f(z) { var dt = Math.min(0.04, (z - once) / 1000), t = (z - t0) / 1000; once = z; x.clearRect(0, 0, g, y); P.forEach(function (p) { p.vy += 1150 * dt; p.vx *= 1 - 0.9 * dt; p.vy *= 1 - 0.5 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.w * dt; x.save(); x.globalAlpha = Math.max(0, Math.min(1, (2.6 - t) * 2)); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.r * 1.7)); x.fillStyle = p.k; x.fillRect(-p.e / 2, -p.e / 3, p.e, p.e / 1.5); x.restore(); }); if (t < 2.6) requestAnimationFrame(f); else c.remove(); });
   }
-  window.KC_TABLO = { hazirla: hazirla, al: al, tablo: tablo, sonuc: sonuc, jeton: jeton, oturumVar: oturumVar, oturumBitti: oturumBitti, giris: girisYap, cikis: cikisYap, fotoAc: fotoAc, fotoBildir: fotoBildir };
+  window.KC_TABLO = { iste: iste, cihaz: cihaz, sunucu: function () { return window.KC_MASA_SUNUCU || SUNUCU; }, hazirla: hazirla, al: al, tablo: tablo, sonuc: sonuc, jeton: jeton, oturumVar: oturumVar, oturumBitti: oturumBitti, giris: girisYap, cikis: cikisYap, hesap: hesap, fotoAc: fotoAc, fotoBildir: fotoBildir };
 })();

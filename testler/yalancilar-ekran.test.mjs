@@ -12,7 +12,7 @@ const s = http.createServer((q, c) => {   /* parça parça okuma (Range): müzik
 let n = 0, kotu = 0; const bak = (k, a) => { n++; if (!k) kotu++; console.log((k ? "✓ " : "✗ ") + a); };
 const b = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required"] });
 async function ac({ w = 640, h = 300, dok = false, gr = "0", uyg = false } = {}) {
-  const c = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", hasTouch: dok, isMobile: dok }); await c.route(/^https:/, r => r.abort()); const p = await c.newPage(); p.hata = []; p.on("pageerror", e => p.hata.push(e.message.slice(0, 160)));
+  const c = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", hasTouch: dok, isMobile: dok }); await c.route(/^https:/, r => r.abort()); const p = await c.newPage(); p.hata = []; p.on("pageerror", e => p.hata.push(e.message.slice(0, 160))); await p.addInitScript(() => { try { localStorage.setItem("kc-oyun-giris", "1"); } catch (e) {} });
   if (uyg) await p.addInitScript(() => { window.__cag = []; const P = ad => new Proxy({}, { get: (_, m) => a => { window.__cag.push(ad + "." + m + (a && a.orientation ? ":" + a.orientation : "")); return Promise.resolve({ remove() { } }); } }); window.Capacitor = { isNativePlatform: () => true, getPlatform: () => "android", Plugins: { ScreenOrientation: P("yon"), SystemBars: P("cubuk"), App: P("app"), StatusBar: P("sb") } }; });
   await p.addInitScript(gr => {
     if (!localStorage.getItem("kc-yalanci-grafik")) localStorage.setItem("kc-yalanci-grafik", gr); localStorage.setItem("kc-ad", "Zeytin");

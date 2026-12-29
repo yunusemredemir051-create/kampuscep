@@ -161,7 +161,7 @@
     if (!hafta) varsayilanHafta();
     var bugun = simdi(), bugunIso = iso(bugun);
     var baslik = (tip ? "Tıp " : p.bolum === "adli" ? "Adli Bilişim " : "YBS ") + p.sinif + ". sınıf";
-    function bosEkran(b, a) { return '<div class="kc-bos"><img src="/gorseller/bos-ekran.webp" alt="" loading="lazy"><b>' + b + "</b>" + (a ? "<p>" + a + "</p>" : "") + "</div>"; }
+    function bosEkran(b, a) { return '<div class="kc-bos"><img src="/gorseller/sayfa/bos.webp?v=1" alt="" loading="lazy"><b>' + b + "</b>" + (a ? "<p>" + a + "</p>" : "") + "</div>"; }
     if (tip && +p.sinif > 3) { kutu.innerHTML = '<div class="kc-pust"><div><h2>Ders programı</h2><div class="alt">' + esc(baslik) + "</div></div></div>" + bosEkran("Klinik staj dönemi", "4–6. sınıfta staj rotasyonları olduğu için haftalık ders programı gösterilmiyor. Takvim ve sınav tarihleri aşağıda."); return; }
     if ((tip && !tipVeri[p.sinif]) || (p.bolum === "adli" && !adliVeri)) {
       kutu.innerHTML = '<div class="kc-bos"><p>Program yükleniyor…</p></div>';
