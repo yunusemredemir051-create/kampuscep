@@ -18,12 +18,12 @@
   function yaz(a, v) { try { v == null ? localStorage.removeItem(a) : localStorage.setItem(a, JSON.stringify(v)); } catch (x) {} }
   function rasgele() { return Array.from(crypto.getRandomValues(new Uint8Array(20))).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
 
-  /* ---- manzara: aynı meydanın gece ve sabah çizimi üst üste durur, gün doğarken yumuşakça geçer ---- */
+  /* ---- manzara: aynı meydanın gece ve sabah çizimi üst üste durur, gün doğarken yumuşakça geçer; dik telefonda dik çizimler (gece-t, sabah-t) ---- */
   function manzara() {
     var m = document.createElement("div"); m.className = "vs"; m.setAttribute("aria-hidden", "true");
-    m.innerHTML = '<div class="vs-k"><img class="vs-g" src="' + G + "gece.webp" + V + '" alt=""><i class="vs-f"></i><i class="vs-f iki"></i><i class="vs-ay"></i><img class="vs-s" alt=""><i class="vs-gn"></i><img class="vs-son" alt=""></div><i class="vs-sis"></i><i class="vs-sis iki"></i><i class="vs-p"></i>';
+    m.innerHTML = '<div class="vs-k"><picture><source media="(max-aspect-ratio: 1/1)" srcset="' + G + "gece-t.webp" + V + '"><img class="vs-g" src="' + G + "gece.webp" + V + '" alt=""></picture><i class="vs-f"></i><i class="vs-f iki"></i><i class="vs-ay"></i><picture><source media="(max-aspect-ratio: 1/1)"><img class="vs-s" alt=""></picture><i class="vs-gn"></i><img class="vs-son" alt=""></div><i class="vs-sis"></i><i class="vs-sis iki"></i><i class="vs-p"></i>';
     document.body.insertBefore(m, document.body.firstChild); gok("gece");
-    setTimeout(function () { var s = m.querySelector(".vs-s"); s.src = G + "sabah.webp" + V; }, 1200);
+    setTimeout(function () { var s = m.querySelector(".vs-s"); s.previousElementSibling.srcset = G + "sabah-t.webp" + V; s.src = G + "sabah.webp" + V; }, 1200);
   }
   function gok(g) { if (R.dataset.gok === g) return; R.dataset.gok = g; if (g === "koy" || g === "vampir") document.querySelector(".vs-son").src = G + g + ".webp" + V; if (window.KC_KOY_SES) KC_KOY_SES.gok(g); }
   function gokten(d) { return d.asama === "son" ? d.sonuc : d.asama === "safak" || d.asama === "tartisma" ? "sabah" : d.asama === "oylama" || d.asama === "karar" ? "aksam" : "gece"; }
