@@ -161,7 +161,7 @@
     if (!hafta) varsayilanHafta();
     var bugun = simdi(), bugunIso = iso(bugun);
     var baslik = (tip ? "Tıp " : p.bolum === "adli" ? "Adli Bilişim " : "YBS ") + p.sinif + ". sınıf";
-    function bosEkran(b, a) { return '<div class="kc-bos"><img src="/gorseller/bos-ekran.webp" alt="" loading="lazy"><b>' + b + "</b>" + (a ? "<p>" + a + "</p>" : "") + "</div>"; }
+    function bosEkran(b, a) { return '<div class="kc-bos"><img src="/gorseller/sayfa/bos.webp?v=1" alt="" loading="lazy"><b>' + b + "</b>" + (a ? "<p>" + a + "</p>" : "") + "</div>"; }
     if (tip && +p.sinif > 3) { kutu.innerHTML = '<div class="kc-pust"><div><h2>Ders programı</h2><div class="alt">' + esc(baslik) + "</div></div></div>" + bosEkran("Klinik staj dönemi", "4–6. sınıfta staj rotasyonları olduğu için haftalık ders programı gösterilmiyor. Takvim ve sınav tarihleri aşağıda."); return; }
     if ((tip && !tipVeri[p.sinif]) || (p.bolum === "adli" && !adliVeri)) {
       kutu.innerHTML = '<div class="kc-bos"><p>Program yükleniyor…</p></div>';
@@ -272,7 +272,8 @@
   function vizeCiz() {
     var k = document.getElementById("kc-vize"); if (!k) return;
     var h = window.KC_VIZE ? KC_VIZE.kart(profil()) : "";
-    k.innerHTML = h; k.hidden = !h;
+    var acik = k.querySelector("details[open]"); k.innerHTML = h; k.hidden = !h;
+    if (acik && k.querySelector("details")) k.querySelector("details").open = true;   /* dakikada bir yenilenirken açık liste kapanmasın */
   }
   function basla() { kartEkle(); ayarEkle(); not(); ciz(); vizeCiz(); setInterval(function () { vizeCiz(); if (!document.hidden) ciz(); }, 60000); document.addEventListener("visibilitychange", function () { if (!document.hidden) ciz(); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", basla); else basla();

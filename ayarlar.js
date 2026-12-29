@@ -121,6 +121,8 @@
     document.querySelectorAll("[data-ayar-ac]").forEach(b => b.addEventListener("click", () => { bekle = false; }));
   }
   let bekle = false;
+  /* Notlar sayfasındaki ilk soru da aynı kaydı kullanır */
+  window.kcBolumYaz = (b, s) => { document.getElementById("ayar-bolum").value = b; bolumMetinGuncelle(); sinifSecenekleri(s); kaydetProfil(true); };
   function satirYaz() {
     const y = (id, v) => { const e = document.getElementById(id); if (e) { e.textContent = v || "Seçilmedi"; e.classList.toggle("bos", !v); } };
     const o = localStorage.getItem("kc-yurt") || "", s = document.getElementById("ayar-yurt"), b = localStorage.getItem("kc-birim") || "";

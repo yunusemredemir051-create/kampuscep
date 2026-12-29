@@ -10,8 +10,8 @@
   var KAR_KODLARI = [71, 73, 75, 77, 85, 86];              // WMO hava kodları: kar yağışı, kar taneleri, kar sağanağı
   var SAKLA = "kc-hava2", SURE = 20 * 60 * 1000;   // "kc-hava2": eski önbellekteki "kar yok" sonucu kullanılmasın
 
-  /* KAR BİRİKİMİ: ana sayfada karşılama kartının alt kenarında, yurt sayfalarında bina çatısında ve Bugün/Yarın
-     düğmesinin üstünde duran kar. Hava durumundan bağımsız, sabit süsleme.
+  /* KAR BİRİKİMİ: ana sayfada karşılama kartının alt kenarında ve sayfaların en altında duran kar.
+     Yurt sayfalarında binanın ve gün düğmelerinin üstündeki kar 27 Aralık 2026'da site sahibinin isteğiyle kaldırıldı. Hava durumundan bağımsız, sabit süsleme.
      14 Aralık 2026'da kapatıldı, 16 Aralık 2026'da site sahibinin isteğiyle geri açıldı. Kapatmak için KAR_BIRIKIMI = false yapılır. Hareketsiz olduğu için
      "hareketi azalt" açık cihazlarda da görünür. */
   /* "Hareketi azalt" açıksa kar taneleri ve kar parçaları sıçramaz; hava yine okunur (karda koyu tema için) */
@@ -567,46 +567,6 @@
     addEventListener("load", olc);
     return api;
   }
-  /* Bina çatısına kar: görselin saydam olmayan ilk pikselleri sütun sütun okunur (çatı, kule, ağaç tepeleri);
-     kar yalnızca yatay ya da az eğimli yüzeylerde tutunur, dik duvarlarda incelir. */
-  function cati(img) {
-    if (img.closest(".kar-bina")) return;
-    var calis = function () {
-      try {
-        var gw = img.clientWidth, gh = img.clientHeight; if (!gw || !gh) return;
-        var c = document.createElement("canvas"), cw = 240, ch = Math.round(cw * img.naturalHeight / img.naturalWidth);
-        c.width = cw; c.height = ch;
-        var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, cw, ch);
-        var v = x.getImageData(0, 0, cw, ch).data, ust = [];
-        for (var i = 0; i < cw; i++) {
-          var y = -1;
-          for (var j = 0; j < ch; j++) if (v[(j * cw + i) * 4 + 3] > 120) { y = j; break; }
-          ust.push(y);
-        }
-        var o = gw / cw, kal = Math.max(5, gw / 17), p = [], dolu0 = [];
-        for (var i2 = 0; i2 < cw; i2++) {
-          var y0 = ust[i2]; if (y0 < 0) { dolu0.push(0); p.push([i2 * o, 0]); continue; }
-          var e = Math.abs((ust[Math.min(cw - 1, i2 + 1)] < 0 ? y0 : ust[Math.min(cw - 1, i2 + 1)]) - (ust[Math.max(0, i2 - 1)] < 0 ? y0 : ust[Math.max(0, i2 - 1)]));
-          var t = kal * Math.max(0, 1 - e / 6) * (0.75 + 0.25 * Math.sin(i2 / 3.1) * Math.sin(i2 / 7.3 + 1));
-          dolu0.push(t); p.push([i2 * o, y0 * o]);
-        }
-        for (var tur = 0; tur < 2; tur++) dolu0 = dolu0.map(function (v0, i3) {   // kalınlık komşularıyla yumuşar: basamak basamak durmaz
-          if (ust[i3] < 0) return 0; var top = 0, ag = 0;
-          for (var u = -3; u <= 3; u++) { var i4 = i3 + u; if (i4 < 0 || i4 >= cw || ust[i4] < 0 || Math.abs(ust[i4] - ust[i3]) > 9) continue; top += dolu0[i4]; ag++; }
-          return top / ag;
-        });
-        var kap = document.createElement("span");
-        kap.className = "kar-bina"; img.parentNode.insertBefore(kap, img); kap.appendChild(img);
-        var k = document.createElement("span");
-        k.className = "kar-cati"; k.setAttribute("aria-hidden", "true"); kap.appendChild(k);
-        var taban = function (i5) { return ust[i5] < 0 ? null : p[i5][1] + 0.6; };
-        var cizici = karTuval(k, Math.round(gw), Math.round(gh), Math.ceil(kal * 2), o, cw, true, taban);
-        var motor = karMotoru(k, o, function (i6) { return ust[i6] < 0 ? null : p[i6][1]; }, dolu0, kal * 2.8, 14, cizici, { domTopak: true });
-        cizici(motor.kalin, motor.ek);
-      } catch (e) {}
-    };
-    if (img.complete && img.naturalWidth) calis(); else img.addEventListener("load", calis, { once: true });
-  }
   /* ---------------- OYUN İPUCU ----------------
      Kullanıcı karla oynanabildiğini bilmeyebilir. Kar ilk kez ekrana girince kısa bir gösterim yapılır:
      küçük bir el işareti kara basar ve karı gerçekten iter (aynı fizik), yanında "Kara dokun, sürükle" yazısı çıkar.
@@ -849,9 +809,7 @@
       ".kar-serit svg{display:block;position:relative}" +
       ".kar-serit canvas,.kar-cati canvas{display:block;pointer-events:none}" +
       ".kar-afis{bottom:-2px}" +
-      ".kar-ust{bottom:calc(100% - 4px)}" +
       ".gun-sec{position:relative}" +
-      ".kar-bina{position:relative;display:inline-block;flex:none;line-height:0}" +
       ".kar-cati{position:absolute;left:0;top:0;pointer-events:none}" +
       ".kar-cati svg{display:block;overflow:visible}" +
       ".kar-serit svg,.kar-cati svg{pointer-events:none}" +
@@ -884,11 +842,8 @@
       ".kar-el.gizle{display:none}";
     document.head.appendChild(css);
     var afis = serit(document.querySelector("#ana .afis"), "kar-afis", 64, 48, 0.3);   // ana sayfa: karşılama kartının alt kenarı
-    var gun = serit(document.querySelector(".gun-sec"), "kar-ust", 26, 21, 0.48, true);   // yurt sayfaları: Bugün/Yarın düğmesinin üstü
-    ipucu(afis || gun, "Kara dokun, sürükle");
+    ipucu(afis, "Kara dokun, sürükle");
     zemin(document.querySelector("main .alt-bilgi") || document.querySelector("main > footer"));   // sayfanın en altı: kar ve kardan adam
-    var bina = document.querySelector(".baslik-g img.yurt-b");                   // yurt sayfaları: bina çatısı
-    if (bina) cati(bina);
   }
   /* Özel günlerin çoğunda (anma günleri, bayramlar, kandiller) kar süsü çizilmez; o günün kendi görünümü vardır. */
   if (KAR_BIRIKIMI && !document.documentElement.classList.contains("ozel-karsiz")) {

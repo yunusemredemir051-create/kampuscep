@@ -44,7 +44,7 @@
   function bosYaz(m) { govde.className = "modal-icerik gm"; govde.innerHTML = '<div class="gm-bos">' + m + "</div>"; }
   function ac() { modal.classList.add("aktif"); document.body.style.overflow = "hidden"; }
 
-  window.aylikMenuAc = function (yurtId, secOgun) {
+  window.aylikMenuAc = function (yurtId, secOgun, ilkGun) {
     if (window.KC_SES) KC_SES.cal("menu");
     var y = yurtlar.find(function (x) { return x.id === yurtId; }), ym = yurtMenuleri[yurtId], bs = tarihAnahtar(bugun);
     baslik.textContent = y ? y.ad : "Yurt"; alt.textContent = "Gelecek günlerin menüsü"; ac();
@@ -53,13 +53,13 @@
     if (!t.length) return bosYaz("Bu ay için kalan başka menü bulunmuyor.");
     (function yaz(o, i) {
       ciz(t.map(function (k) { return { d: T(k), liste: ym[k][o], bos: "Bu öğünün menüsü henüz eklenmedi.", not: o === "aksam" ? ym[k].aksamNotu : "" }; }), "yurt", [["kahvalti", "Kahvaltı"], ["aksam", "Akşam yemeği"]], o, yaz, i);
-    })(secOgun === "kahvalti" ? "kahvalti" : "aksam", 0);
+    })(secOgun === "kahvalti" ? "kahvalti" : "aksam", Math.max(0, t.indexOf(ilkGun)));
   };
-  window.uniEviHaftaAc = function () {
+  window.uniEviHaftaAc = function (ilkGun) {
     var bs = tarihAnahtar(bugun), kapali = typeof uniEviKapali !== "undefined" ? uniEviKapali : {};
     baslik.textContent = "Üniversite Evi"; alt.textContent = "Öğle yemeği menüsü"; ac();
     var t = Array.from(new Set(Object.keys(uniEviMenuleri).concat(Object.keys(kapali)))).filter(function (k) { return /^\d{4}-\d{2}-\d{2}$/.test(k) && k >= bs; }).sort();
     if (!t.length) return bosYaz("Bu hafta için menü henüz yayımlanmadı.");
-    ciz(t.map(function (k) { return { d: T(k), liste: uniEviMenuleri[k], bos: "Yemekhane kapalı" + (kapali[k] ? " · " + kapali[k] : "") }; }), "unievi", null, "", null, 0);
+    ciz(t.map(function (k) { return { d: T(k), liste: uniEviMenuleri[k], bos: "Yemekhane kapalı" + (kapali[k] ? " · " + kapali[k] : "") }; }), "unievi", null, "", null, Math.max(0, t.indexOf(ilkGun)));
   };
 })();

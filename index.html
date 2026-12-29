@@ -23,10 +23,12 @@
 
 <link rel="stylesheet" href="/kc.css?v=9">
 <link rel="stylesheet" href="/ana.css?v=25">
-<link rel="stylesheet" href="/arayuz.css?v=8">
-<link rel="stylesheet" href="/masaustu.css?v=4">
+<link rel="stylesheet" href="/arayuz.css?v=12">
+<link rel="stylesheet" href="/masaustu.css?v=6">
 <link rel="stylesheet" href="/uygulama.css?v=1">
-<link rel="stylesheet" href="/notlar.css?v=2">
+<link rel="stylesheet" href="/notlar.css?v=5"><link rel="stylesheet" href="/araclar.css?v=1">
+<link rel="stylesheet" href="/yurt-ortak.css?v=4">
+<link rel="stylesheet" href="/anasayfa.css?v=1">
 <!-- PWA -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikonlar/apple-touch-icon.png">
@@ -38,11 +40,11 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
-<script src="/tema.js?v=35"></script>
+<script src="/tema.js?v=39"></script>
 <script src="/duyuru.js?v=5" defer></script>
 <script>document.documentElement.classList.add("og-bekle");setTimeout(function(){document.documentElement.classList.remove("og-bekle")},1500)</script><style>.og-bekle .afis{visibility:hidden}</style>
-<script defer src="/ozelgun.js?v=17"></script>
-<script defer src="/hava.js?v=21"></script>
+<script defer src="/ozelgun.js?v=21"></script>
+<script defer src="/hava.js?v=22"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));</script>
 <!-- /PWA -->
 </head>
@@ -115,7 +117,7 @@
     <!-- ================= ANA SAYFA ================= -->
     <section class="sayfa aktif" id="ana">
       <div class="afis">
-        <img src="gorseller/karsilama-ogrenciler.webp" alt="" width="752" height="633" fetchpriority="high">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
         <div class="ust-bilgi">
           <small id="tarih"></small>
           <h1 id="selam"></h1>
@@ -128,19 +130,17 @@
 
       <div class="menu-grid">
         <div class="menu-kart cam yurt-kart">
-          <div class="menu-ust">
-            <div><h2 data-i18n="yurt_menusu">Yurt menüsü</h2><p data-i18n="yurt_sec_aciklama">Yurdunu seç, bir dahaki sefere hatırlanır</p></div>
-            <span class="etiket mavi">KYK</span>
-          </div>
-          <select class="yurt-sec" id="ana-yurt" aria-label="Yurt seç"></select>
+          <div class="yk-ust"><div><h2 data-i18n="yurt_menusu">Yurt menüsü</h2><select class="yurt-sec" id="ana-yurt" aria-label="Yurt seç"></select></div></div>
+          <p class="yh-durum"></p>
           <div class="secici" id="ana-secici">
             <button data-ogun="kahvalti">Kahvaltı</button>
             <button data-ogun="aksam">Akşam</button>
           </div>
-          <p class="ogun-saat" id="ana-saat"></p>
           <ul class="yemekler" id="ana-yemekler"></ul>
+          <p class="ogun-saat" id="ana-saat"></p>
           <div class="menu-not-kutu" id="ana-menu-not"></div>
           <div class="degerlendir" id="dg-ana" data-menu=""></div>
+          <div class="yk-ara"><label class="yh-ara"><svg class="yh-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13z"/><path d="M16 16l4 4"/></svg><input id="ana-yemek-ara" type="search" placeholder="Yemek ara, hangi gün çıkıyor?" aria-label="Yemek ara" autocomplete="off" enterkeyhint="search"></label><ul class="yh-bul" id="ana-yemek-bul" aria-live="polite"></ul></div>
           <button class="aylik-btn" type="button" onclick="aylikMenuAc(anaYurt, anaOgun)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
             Gelecek günlerin menüsünü gör
@@ -162,6 +162,13 @@
         </div>
       </div>
 
+      <div id="ad-devam" hidden></div>
+
+      <section class="ad-arac" id="ad-arac" aria-labelledby="ad-ar">
+        <div class="kh-ust"><h2 id="ad-ar">Araçlar</h2><a href="#araclar">Tümü</a></div>
+        <div class="kl" id="ad-arac-l"></div>
+      </section>
+
       <section class="kc-haber" aria-labelledby="kh-b">
         <div class="kh-ust"><h2 id="kh-b">Kampüsten haberler</h2><a href="/haberler/">Tümü</a></div>
       <!-- haberler:bas -->
@@ -174,7 +181,7 @@
 
       <a class="kc-oyun" href="/oyunlar/">
         <span class="ko-yazi"><b>Oyunlar</b><small>8 oyun, çoğu internetin yokken de çalışır</small></span>
-        <span class="ko-gor" aria-hidden="true" data-ceviri-yok><i class="ko-a">2048</i><i class="ko-b"><svg viewBox="0 0 40 40"><path d="M-4 31h15a6 6 0 0 0 6-6V17a6 6 0 0 1 6-6h4" fill="none" stroke="#36d399" stroke-width="9" stroke-linecap="round"/><circle cx="28" cy="8.700" r="1.700" fill="#fff"/><circle cx="28" cy="13.300" r="1.700" fill="#fff"/></svg></i><i class="ko-c"><img src="gorseller/yemek/k/unievi-baklava.webp" alt="" width="160" height="160" loading="lazy"></i></span>
+        <span class="ko-gor" aria-hidden="true"><img src="/gorseller/oyun/k/2048.webp?v=1" alt="" width="520" height="780" loading="lazy"><img src="/gorseller/oyun/k/elmas-yilan.webp?v=1" alt="" width="520" height="780" loading="lazy"><img src="/gorseller/oyun/k/sudoku.webp?v=1" alt="" width="520" height="780" loading="lazy"></span>
       </a>
 
       <section class="kc-rehber" aria-labelledby="kr-b">
@@ -189,6 +196,8 @@
         </div>
       </section>
 
+      <div class="ad-alt"><button type="button" id="ad-duzenle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ana sayfayı düzenle</button></div>
+
       <div class="vitrin" data-boyut="banner">Sponsorlu alan</div>
 
       <div class="kutular">
@@ -202,7 +211,7 @@
     <!-- ================= YURTLAR ================= -->
     <section class="sayfa" id="yurtlar">
       <div id="yurt-liste-gorunum">
-        <header class="kh"><div class="kh-yazi"><small>Elazığ KYK yurtları</small><h1>Yurtlar</h1></div><img src="gorseller/yurtlar-kampus.webp" alt="" width="840" height="809" loading="lazy"></header>
+        <header class="kh kh-yurtlar"><div class="kh-yazi"><small>Elazığ KYK yurtları</small><h1>Yurtlar</h1></div></header>
         <div class="filtre" id="yurt-filtre">
           <button data-tur="hepsi" class="aktif">Hepsi</button>
           <button data-tur="kiz">Kız</button>
@@ -230,15 +239,15 @@
 
       <div id="yurt-detay" style="display:none">
         <button class="geri" onclick="yurtListeyeDon()">‹ Tüm yurtlar</button>
-        <div class="ust-bilgi gorselli"><div><small id="detay-tur"></small><h1 id="detay-ad"></h1></div><img class="yurt-b" id="detay-gorsel" alt="" loading="lazy"></div>
+        <div class="ust-bilgi gorselli yh-sahne"><div class="yh-resim"></div><div><small id="detay-tur"></small><h1 id="detay-ad"></h1><p class="yh-durum" id="detay-durum"></p></div><span class="yh-bina"><img class="yurt-b" id="detay-gorsel" alt="" width="720" height="433"></span></div>
         <div class="menu-kart cam">
           <div class="menu-ust"><div><h2>Bugünün menüsü</h2></div></div>
           <div class="secici" id="detay-secici" style="margin-top:14px">
             <button data-ogun="kahvalti">Kahvaltı</button>
             <button data-ogun="aksam">Akşam</button>
           </div>
-          <p class="ogun-saat" id="detay-saat"></p>
           <ul class="yemekler" id="detay-yemekler"></ul>
+          <p class="ogun-saat" id="detay-saat"></p>
           <div class="menu-not-kutu" id="detay-menu-not"></div>
           <div class="degerlendir" id="dg-detay" data-menu=""></div>
           <button class="aylik-btn" type="button" onclick="aylikMenuAc(detayYurt ? detayYurt.id : anaYurt, detayYurt ? detayOgun : anaOgun)">
@@ -246,7 +255,7 @@
             Gelecek günlerin menüsünü gör
           </button>
         </div>
-          <section class="menu-kart cam yurt-bilgi-kart" id="detay-bilgi" hidden></section>
+          <details class="menu-kart cam yurt-bilgi-kart yh-hak" id="detay-bilgi" hidden></details>
           <section class="menu-kart cam yurt-bilgi-kart cm-kart" id="detay-camasir" hidden></section>
           <div class="vitrin" data-boyut="mini">Sponsorlu alan</div>
       </div>
@@ -379,7 +388,7 @@
           </div>
 
           <div class="ayar-gorunum" data-ayar-gorunum="sss" hidden>
-            <h3 class="kg">Menüler</h3><div class="sss-liste"><details class="sss-ogesi"><summary>Yemek menüleri ne kadar güncel?</summary><p>Menüler KYK ve Üniversite Evi'nin yayımladığı listelerden hazırlanıyor. Yurt müdürlüğü gün içinde değişiklik yaparsa menü farklı olabilir; bir yanlışlık görürsen İletişim bölümünden haber verebilirsin.</p></details><details class="sss-ogesi"><summary>Yemeklerin fotoğrafları neden bazen çizim?</summary><p>Yemeklerin gerçek fotoğraflarını tek tek ekliyoruz. Fotoğrafı henüz olmayan yemeklerde geçici bir çizim görürsün; fotoğraf eklendiğinde çizimin yerine otomatik geçer.</p></details><details class="sss-ogesi"><summary>“Kişi bu menüye baktı” sayısı neyi gösteriyor?</summary><p>O gün aynı menüyü gören farklı kişi sayısı. Tüm KYK yurtlarında menü aynı olduğu için sayı ortak tutulur; aynı kişi menüyü birkaç kez açsa bir kez sayılır.</p></details><details class="sss-ogesi"><summary>Yemeğe nasıl puan verir, yorum yazarım?</summary><p>Her menünün altındaki değerlendirme alanından yıldız verip yorum yazabilirsin. Uygunsuz bir yorum görürsen yorumun yanındaki bildir düğmesini kullanabilirsin.</p></details></div><h3 class="kg">Profil ve bilgiler</h3><div class="sss-liste"><details class="sss-ogesi"><summary>Yurdumu nasıl değiştiririm?</summary><p>Ayarlar > Profil bölümünde “Kaldığınız Yurt” alanından seçersin. Seçtiğin yurt bir sonraki açılışta hatırlanır.</p></details><details class="sss-ogesi"><summary>Bilgilerim nerede saklanıyor?</summary><p>Adın, yurdun, bölümün ve avatarın yalnızca bu cihazda tutulur. Ayrıntılar için Gizlilik ve çerezler sayfasına bakabilirsin.</p></details></div><h3 class="kg">Uygulama</h3><div class="sss-liste"><details class="sss-ogesi"><summary>KampüsCepte nedir?</summary><p>Elazığ'daki üniversite öğrencileri için yurt ve Üniversite Evi yemek menüleri, ders notları, takvim ve yol arkadaşı gibi araçları tek yerde toplayan ücretsiz bir uygulama.</p></details><details class="sss-ogesi"><summary>Karanlık modu nasıl açarım?</summary><p>Ayarlar > Görünüm bölümünden Açık, Koyu ya da Sistem temasını seçebilirsin. Ana ekranın üstündeki ay simgesi de aynı işi yapar.</p></details><details class="sss-ogesi"><summary>Telefonuma uygulama gibi nasıl eklerim?</summary><p>Tarayıcının menüsünden “Ana ekrana ekle” seçeneğini kullan. Böylece KampüsCepte uygulama gibi tam ekran açılır.</p></details><details class="sss-ogesi"><summary>Bir hata buldum ya da öneri vermek istiyorum.</summary><p>İletişim bölümünden bize yazabilirsin. Menü hatası, öneri ve sorunları okuyup mümkün olan en kısa sürede değerlendiriyoruz.</p></details></div>
+            <h3 class="kg">Menüler</h3><div class="sss-liste"><details class="sss-ogesi"><summary>Yemek menüleri ne kadar güncel?</summary><p>Menüler KYK ve Üniversite Evi'nin yayımladığı listelerden hazırlanıyor. Yurt müdürlüğü gün içinde değişiklik yaparsa menü farklı olabilir; bir yanlışlık görürsen İletişim bölümünden haber verebilirsin.</p></details><details class="sss-ogesi"><summary>Bazı yemeklerde neden temsili görsel var?</summary><p>Yemeklerin gerçek fotoğraflarını tek tek ekliyoruz. Fotoğrafı henüz olmayan yemeklerde o yemeğe benzeyen temsili bir görsel görürsün; gerçek fotoğraf eklenince onun yerine kendiliğinden geçer.</p></details><details class="sss-ogesi"><summary>“Kişi bu menüye baktı” sayısı neyi gösteriyor?</summary><p>O gün aynı menüyü gören farklı kişi sayısı. Tüm KYK yurtlarında menü aynı olduğu için sayı ortak tutulur; aynı kişi menüyü birkaç kez açsa bir kez sayılır.</p></details><details class="sss-ogesi"><summary>Yemeğe nasıl puan verir, yorum yazarım?</summary><p>Her menünün altındaki değerlendirme alanından yıldız verip yorum yazabilirsin. Uygunsuz bir yorum görürsen yorumun yanındaki bildir düğmesini kullanabilirsin.</p></details></div><h3 class="kg">Profil ve bilgiler</h3><div class="sss-liste"><details class="sss-ogesi"><summary>Yurdumu nasıl değiştiririm?</summary><p>Ayarlar > Profil bölümünde “Kaldığınız Yurt” alanından seçersin. Seçtiğin yurt bir sonraki açılışta hatırlanır.</p></details><details class="sss-ogesi"><summary>Bilgilerim nerede saklanıyor?</summary><p>Adın, yurdun, bölümün ve avatarın yalnızca bu cihazda tutulur. Ayrıntılar için Gizlilik ve çerezler sayfasına bakabilirsin.</p></details></div><h3 class="kg">Uygulama</h3><div class="sss-liste"><details class="sss-ogesi"><summary>KampüsCepte nedir?</summary><p>Elazığ'daki üniversite öğrencileri için yurt ve Üniversite Evi yemek menüleri, ders notları, takvim ve yol arkadaşı gibi araçları tek yerde toplayan ücretsiz bir uygulama.</p></details><details class="sss-ogesi"><summary>Karanlık modu nasıl açarım?</summary><p>Ayarlar > Görünüm bölümünden Açık, Koyu ya da Sistem temasını seçebilirsin. Ana ekranın üstündeki ay simgesi de aynı işi yapar.</p></details><details class="sss-ogesi"><summary>Telefonuma uygulama gibi nasıl eklerim?</summary><p>Tarayıcının menüsünden “Ana ekrana ekle” seçeneğini kullan. Böylece KampüsCepte uygulama gibi tam ekran açılır.</p></details><details class="sss-ogesi"><summary>Bir hata buldum ya da öneri vermek istiyorum.</summary><p>İletişim bölümünden bize yazabilirsin. Menü hatası, öneri ve sorunları okuyup mümkün olan en kısa sürede değerlendiriyoruz.</p></details></div>
           </div>
 
           <div class="ayar-gorunum" data-ayar-gorunum="iletisim" hidden>
@@ -390,7 +399,10 @@
     </section>
 
     <footer class="alt-bilgi">
-      <a href="dersler.html">Ders notları</a>
+      <a href="index.html#yurtlar">Yurtlar</a>
+      <a href="dersler.html">Notlar ve çıkmış sorular</a>
+      <a href="oyunlar/">Oyunlar</a>
+      <a href="rehber/">Öğrenci Rehberi</a>
       <a href="hakkimizda.html">Hakkımızda ve iletişim</a>
       <a href="gizlilik.html">Gizlilik ve çerezler</a>
       <span>© 2026 KampüsCepte</span>
@@ -399,31 +411,33 @@
   </main>
 </div>
 
-<script src="veri.js?v=36"></script>
+<script src="veri.js?v=38"></script>
 <script src="/yurtbilgi.js?v=1"></script>
 <script src="/secim.js?v=2"></script>
-<script src="/ana.js?v=14"></script>
-<script src="/not-istek.js?v=1"></script><script src="/notlar.js?v=8"></script>
-<script src="/takvim-izgara.js?v=3"></script>
-<script src="/araclar.js?v=1"></script>
+<script src="/ana.js?v=17"></script>
+<script src="/not-istek.js?v=1"></script><script src="/calisma.js?v=2"></script><script src="/not-gonder.js?v=2"></script>
+<script src="/kitap.js?v=1"></script><script src="/notlar.js?v=13"></script>
+<script src="/takvim-izgara.js?v=4"></script>
+<script src="/araclar.js?v=4"></script>
 <script src="cerez.js?v=4" defer></script>
-<script src="/yemekfoto.js?v=65"></script>
+<script src="/yemekfoto.js?v=68"></script>
 <script src="/firebase-ayar.js?v=2"></script>
-<script src="/ses.js?v=9"></script>
+<script src="/ses.js?v=13"></script>
 <script src="/bildirim.js?v=4"></script>
 <script>/* Yorum ve puanlama (Firebase) sayfa açıldıktan sonra yüklenir, açılışı yavaşlatmaz */
 (function(){var y=false;function f(){if(y)return;y=true;var s=document.createElement("script");s.type="module";s.src="/yorum.js?v=40";document.body.appendChild(s)}
 /* yalnızca puan kutusu ekrana yaklaşınca iner: oraya kaydırmayan ziyaretçi günlük doğrulama ve okuma hakkını harcamaz */
 function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
 if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
-<script src="/dil.js?v=32"></script>
-<script src="/ayarlar.js?v=21"></script>
+<script src="/dil.js?v=52"></script>
+<script src="/ayarlar.js?v=22"></script>
 <script defer src="/skor.js?v=9"></script>
 <script defer src="/yeni.js?v=18"></script>
 <script defer src="/geri.js?v=2"></script>
-<script src="/vize.js?v=11"></script>
+<script src="/vize.js?v=13"></script>
 <script src="/ders-adi.js?v=2"></script>
-<script src="/program.js?v=10"></script>
+<script src="/program.js?v=12"></script>
+<script src="/anasayfa.js?v=1"></script>
 <script src="/vitrin.js?v=15"></script>
 <!-- Aylık Menü Modalı -->
 <div class="modal-perde" id="aylik-modal" onclick="if(event.target===this)aylikMenuKapat()">
@@ -439,7 +453,8 @@ if(document.readyState==="complete")g();else{addEventListener("load",g);addEvent
   </div>
 </div>
 
-<script src="/menu-gun.js?v=1"></script>
+<script src="/menu-gun.js?v=2"></script>
+<script src="/yurt-ortak.js?v=3"></script>
 <script>
 /* Geri sistemi (ana sayfa uygulaması)
    - Önce açık katmanları ve alt ekranları kapatır, sonra bir önceki sekmeye döner (gerçek geçmiş yığını), en son ana sayfa.
@@ -467,6 +482,9 @@ if(document.readyState==="complete")g();else{addEventListener("load",g);addEvent
       [function () { return document.querySelector(".yf-modal-perde"); }, function () { document.querySelector(".yf-modal-perde").remove(); }, "Kapat"],
       [function () { var p = document.querySelector(".kc-sheet-perde.acik"); return p && !p.hidden; }, function () { document.querySelector(".kc-sheet-perde.acik").click(); }, "Kapat"],
       [function () { var av = document.getElementById("av-ekran"); return av && !av.hidden; }, function () { document.getElementById("av-kapat").click(); }, "Kapat"],
+      [function () { return window.KC_ANASAYFA && KC_ANASAYFA.acik(); }, function () { KC_ANASAYFA.kapat(); }, "Kapat"],
+      [function () { return window.KC_NOTGONDER && KC_NOTGONDER.acik(); }, function () { KC_NOTGONDER.kapat(); }, "Kapat"],
+      [function () { return window.KC_NOTLAR && KC_NOTLAR.acik(); }, function () { KC_NOTLAR.kapat(); }, "Kapat"],
       [function () { return window.KC_NOTISTEK && KC_NOTISTEK.acik(); }, function () { KC_NOTISTEK.kapat(); }, "Kapat"],
       [function () { return window.KC_SECIM && KC_SECIM.acik(); }, function () { KC_SECIM.kapat(); }, "Kapat"],
       [function () { var am = document.getElementById("aylik-modal"); return am && am.classList.contains("aktif"); }, function () { aylikMenuKapat(); }, "Kapat"],
@@ -494,6 +512,12 @@ if(document.readyState==="complete")g();else{addEventListener("load",g);addEvent
   var geriZamani = 0;
   removeEventListener("hashchange", adresiAc);
   addEventListener("hashchange", function () { if (Date.now() - geriZamani > 400) adresiAc(); });
+  /* Bu sayfanın bir bölümüne giden bağlantı (alt bölümdeki "Araçlar", "Not gönder"…): geçmişe yazılmaz, yoksa geri tuşu sanılırdı */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href*='#']"); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.target) return;
+    if (a.origin !== location.origin || a.search || !/^\/(index\.html)?$/.test(a.pathname) || !/^#(ana|yurtlar|notlar|takvim|araclar|ayarlar|ortak|secmeli|iibf|muhendislik|saglik|ybs-[1-4]|not-gonder)$/.test(a.hash)) return;
+    e.preventDefault(); history.replaceState(history.state, "", a.hash); scrollTo(0, 0); adresiAc();
+  });
   tuzak();
   addEventListener("popstate", function () {
     geriZamani = Date.now();
@@ -522,6 +546,6 @@ if(document.readyState==="complete")g();else{addEventListener("load",g);addEvent
   guncelle();
 })();
 </script>
-<script src="/altbilgi.js?v=8" defer></script>
+<script src="/altbilgi.js?v=10" defer></script>
 </body>
 </html>

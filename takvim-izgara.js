@@ -27,7 +27,7 @@
       h = '<p class="tk-ne">' + (su ? "Şu an" : "Sıradaki sınav") + '</p><p class="tk-say">' + (su ? "" : "<b>" + g + "</b> <span>gün</span>") + '</p><p class="tk-ad">' + e(o.ad) + '</p><p class="tk-ta">' + e(aralik(o)) + (o.tahmini ? " · tahmini" : "") + "</p>";
       if (o.tur !== "sinav" && !su) h = h.replace("Sıradaki sınav", "Sıradaki tarih");
     }
-    return '<header class="kh kh-takvim"><div class="kh-yazi"><small>' + bg.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) + "</small><h1>Takvim</h1>" + h + '</div><img src="gorseller/takvim.webp" alt="" width="720" height="576"></header>' +
+    return '<header class="kh kh-takvim"><div class="kh-yazi"><small>' + bg.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) + "</small><h1>Takvim</h1>" + h + '</div><img src="/gorseller/sayfa/takvim.webp?v=1" alt="" width="800" height="819"></header>' +
       '<div class="tk-donem"><div><b>' + e(d.baslik) + "</b>" + (d.konu ? "<span>" + e(d.konu) + "</span><br>" : "") + "<span>" + (d.hafta ? "<span>" + e(d.hafta) + "</span> · " : "") + "<span>" + e(d.alt) + "</span></span></div>" + (d.yuzde !== undefined ? '<i><u style="width:' + d.yuzde + '%"></u></i>' : "") + "</div>";
   }
   function tatilNotu(o) {
