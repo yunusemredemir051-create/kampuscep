@@ -24,9 +24,9 @@
 <link rel="stylesheet" href="/kc.css?v=9">
 <link rel="stylesheet" href="/ana.css?v=26">
 <link rel="stylesheet" href="/arayuz.css?v=12">
-<link rel="stylesheet" href="/masaustu.css?v=5">
+<link rel="stylesheet" href="/masaustu.css?v=7">
 <link rel="stylesheet" href="/uygulama.css?v=1">
-<link rel="stylesheet" href="/notlar.css?v=5"><link rel="stylesheet" href="/araclar.css?v=1">
+<link rel="stylesheet" href="/notlar.css?v=6"><link rel="stylesheet" href="/araclar.css?v=1">
 <link rel="stylesheet" href="/yurt-ortak.css?v=4">
 <link rel="stylesheet" href="/anasayfa.css?v=1">
 <!-- PWA -->
@@ -413,19 +413,19 @@
 </div>
 
 <!-- 1) Afiş ve menü: sırayla, hemen çalışır. Buraya yalnızca ilk ekranın ihtiyacı yazılır. -->
-<script fetchpriority="high" src="veri.js?v=36"></script>
+<script fetchpriority="high" src="veri.js?v=38"></script>
 <script src="/yurtbilgi.js?v=1"></script>
 <script src="/secim.js?v=2"></script>
-<script fetchpriority="high" src="/ana.js?v=19"></script>
-<script fetchpriority="high" src="/yemekfoto.js?v=69"></script>
+<script fetchpriority="high" src="/ana.js?v=20"></script>
+<script fetchpriority="high" src="/yemekfoto.js?v=70"></script>
 <script fetchpriority="high" src="/yurt-ortak.js?v=3"></script>
-<script src="/dil.js?v=54"></script>
+<script src="/dil.js?v=55"></script>
 <script src="/yeni.js?v=19"></script>
 <script fetchpriority="high" src="/anasayfa.js?v=2"></script>
 <script>document.documentElement.classList.remove("ana-bekle")</script>
 <!-- 2) Öbür bölümler (Notlar, Takvim, Araçlar, Ayarlar…): defer, menü göründükten sonra bu sırayla çalışır -->
-<script defer fetchpriority="low" src="/not-istek.js?v=1"></script><script defer fetchpriority="low" src="/calisma.js?v=1"></script><script defer fetchpriority="low" src="/not-gonder.js?v=2"></script>
-<script defer fetchpriority="low" src="/notlar.js?v=13"></script>
+<script defer fetchpriority="low" src="/not-istek.js?v=1"></script><script defer fetchpriority="low" src="/calisma.js?v=3"></script><script defer fetchpriority="low" src="/not-gonder.js?v=2"></script>
+<script defer fetchpriority="low" src="/kitap.js?v=1"></script><script defer fetchpriority="low" src="/notlar.js?v=15"></script>
 <script defer fetchpriority="low" src="/takvim-izgara.js?v=5"></script>
 <script defer fetchpriority="low" src="/araclar.js?v=5"></script>
 <script defer fetchpriority="low" src="/firebase-ayar.js?v=2"></script>
@@ -436,7 +436,7 @@
 /* yalnızca puan kutusu ekrana yaklaşınca iner: oraya kaydırmayan ziyaretçi günlük doğrulama ve okuma hakkını harcamaz */
 function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
 if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
-<script defer fetchpriority="low" src="/ayarlar.js?v=23"></script>
+<script defer fetchpriority="low" src="/ayarlar.js?v=24"></script>
 <script defer fetchpriority="low" src="/vize.js?v=14"></script>
 <script defer fetchpriority="low" src="/ders-adi.js?v=2"></script>
 <script defer fetchpriority="low" src="/program.js?v=12"></script>
