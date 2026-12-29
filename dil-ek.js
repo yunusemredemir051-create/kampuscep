@@ -5,6 +5,359 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Kendi rafını kur|Build your own shelf|Refika xwe çêke|رتّب رفّك الخاص
+İçindekiler|Contents|Naverok|المحتويات
+Okumaya devam et|Keep reading|Xwendinê bidomîne|تابع القراءة
+Test çöz|Take the test|Testê çareser bike|حلّ الاختبار
+Sınavı aç|Open the exam|Azmûnê veke|افتح الامتحان
+Bütün not tek dosyada|All notes in one file|Hemû nîşe di yek pelê de|كل الملاحظات في ملف واحد
+Devam|Continue|Bidomîne|متابعة
+Şimdi değil|Not now|Ne niha|ليس الآن
+Elmas oyunda toplanır, satılmaz. Altı güç her sınıfta vardır; pahalı yılan daha güçlü değildir.|Diamonds are earned in the game, never sold. All six powers exist in every class; a pricier snake is not stronger.|Elmas di lîstikê de tên berhevkirin, nayên firotin. Her şeş hêz di her polê de hene; marê biha ne bihêztir e.|يُجمع الألماس داخل اللعبة ولا يُباع. القوى الست موجودة في كل فئة، والأفعى الأغلى ليست أقوى.
+12 saniye içinde bir çarpmayı karşılar|Absorbs one crash within 12 seconds|Di nav 12 saniyeyan de lêdanekê digire|يصدّ اصطدامًا واحدًا خلال 12 ثانية
+3 elması topla|Collect 3 diamonds|3 elmasan berhev bike|اجمع 3 ألماسات
+3 saniye engellerin ve yılanların içinden geçersin|Pass through obstacles and snakes for 3 seconds|3 saniyeyan di nav asteng û maran re derbas dibî|تمر عبر العوائق والأفاعي لمدة 3 ثوانٍ
+5 saniye her şey yavaşlar|Everything slows down for 5 seconds|5 saniyeyan her tişt hêdî dibe|يتباطأ كل شيء لمدة 5 ثوانٍ
+7 saniye tabaklar sana gelir|Plates come to you for 7 seconds|7 saniyeyan firaq tên cem te|تأتي الأطباق إليك لمدة 7 ثوانٍ
+Altın yağmuru|Golden rain|Barana zêr|مطر الذهب
+Atılım|Dash|Êrîş|اندفاع
+Ağır çekim|Slow motion|Hêdîkirin|حركة بطيئة
+Bir kez girmen yeterli, bütün oyunlar açılır. Rekorların, elmasların ve altının hesabında durur.|Sign in once and every game opens. Your records, diamonds and gold stay in your account.|Carekê têketin bes e, hemû lîstik vedibin. Rekor, elmas û zêrê te di hesabê te de dimînin.|يكفي أن تسجّل الدخول مرة واحدة لتُفتح كل الألعاب. تبقى أرقامك وألماسك وذهبك في حسابك.
+Dönen taşların arasından zamanında geç|Time your way through the spinning stones|Di dema rast de di nav kevirên dizivirin re derbas bibe|اعبر بين الحجارة الدوّارة في الوقت المناسب
+Elmas için internet gerekir.|Diamonds need internet.|Ji bo elmasan înternet pêwîst e.|يحتاج الألماس إلى الإنترنت.
+Elmasın şu an yazılamadı.|Your diamonds could not be saved right now.|Elmasên te niha nehatin tomarkirin.|تعذّر حفظ ألماسك الآن.
+Gidip gelen engele dikkat et|Watch the moving obstacle|Hay ji astenga ku diçe û tê hebe|انتبه إلى العائق المتحرك
+Giriş için internete bağlan|Connect to the internet to sign in|Ji bo têketinê bi înternetê ve girê bide|اتصل بالإنترنت لتسجيل الدخول
+Google penceresi açılıyor|Opening the Google window|Paceya Google vedibe|تُفتح نافذة Google
+Gölge yılan geldi|The shadow snake is here|Marê siyê hat|وصلت أفعى الظل
+Gölge yılan peşinde, onu gövdene çarptır|The shadow snake is after you, make it hit your body|Marê siyê li pey te ye, bihêle li laşê te bikeve|أفعى الظل تلاحقك، اجعلها تصطدم بجسمك
+Gölge yılan seni yakaladı|The shadow snake caught you|Marê siyê tu girtî|أمسكت بك أفعى الظل
+Gölge yılanı dağıttın|You broke the shadow snake|Te marê siyê belav kir|بددتَ أفعى الظل
+Gövden kısalır, yer açılır|Your body gets shorter and frees up space|Laşê te kurt dibe, cih vedibe|يقصر جسمك فتتسع المساحة
+Hayalet|Ghost|Giyan|شبح
+Hepsini toplamaya çalış|Try to collect them all|Hewl bide hemûyan berhev bikî|حاول جمعها كلها
+Işıklı kapıdan gir, aynı renktekinden çık|Enter a glowing gate, come out of the one in the same colour|Ji deriyê ronî têkeve, ji yê heman rengî derkeve|ادخل من بوابة مضيئة واخرج من البوابة ذات اللون نفسه
+Işıklı kapılardan 2 kez geç|Go through the glowing gates twice|Du caran di deriyên ronî re derbas bibe|اعبر البوابات المضيئة مرتين
+Kalkan seni korudu|The shield saved you|Mertal tu parastî|حماك الدرع
+Kapanın dişleri çıkınca üstünden geçme|Don't cross a trap while its spikes are out|Dema diranên dafikê derketin di ser re derbas nebe|لا تمر فوق الفخ عندما تبرز أسنانه
+Kapılar yer değiştirir, engeller çoğalır, gölge yılan peşine düşer. Ne kadar dayanabilirsin?|Gates move, obstacles grow, a shadow snake hunts you. How long can you last?|Derî cih diguherin, asteng zêde dibin, marê siyê dikeve pey te. Tu dikarî çiqas li ber xwe bidî?|تتبدل أماكن البوابات وتكثر العوائق وتطاردك أفعى الظل. إلى متى تصمد؟
+Kapılar yer değiştiriyor|The gates are moving|Derî cih diguherin|تتبدل أماكن البوابات
+Kenara ve kendi gövdene çarpma|Don't hit the edge or your own body|Li qiraxê û li laşê xwe nekeve|لا تصطدم بالحافة ولا بجسمك
+Küçülme|Shrink|Biçûkbûn|تقلّص
+Mantarlar seni sektirir, zarar vermez|Mushrooms bounce you, they don't hurt|Kivark te vedigerînin, zirarê nadin|الفطر يرتد بك ولا يؤذيك
+Ne kadar dayanabilirsin?|How long can you last?|Tu dikarî çiqas li ber xwe bidî?|إلى متى تصمد؟
+Oku izle, içine gir|Follow the arrow and go in|Li pey tîrê here, têkeve hundir|اتبع السهم وادخل
+Ona değme, gövdene çarptır|Don't touch it, make it hit your body|Destê xwe nedê, bihêle li laşê te bikeve|لا تلمسها، اجعلها تصطدم بجسمك
+Oynamak için giriş yap|Sign in to play|Ji bo lîstinê têkeve|سجّل الدخول للعب
+Oyun menüsü|Game menu|Menuya lîstikê|قائمة اللعبة
+Oyun menüsüne dön|Back to game menu|Vegere menuya lîstikê|العودة إلى قائمة اللعبة
+Oyunlara dön|Back to games|Vegere lîstikan|العودة إلى الألعاب
+Yuva açıldı|The nest is open|Hêlîn vebû|انفتح العش
+Yuvaya gir|Enter the nest|Têkeve hêlînê|ادخل العش
+İki kat puan|Double points|Du qat puan|نقاط مضاعفة
+İleri fırlar, engelleri kırarsın|You dash ahead and break obstacles|Tu ber bi pêş ve diavêjî û astengan dişkînî|تندفع إلى الأمام وتكسر العوائق
+Şimşekli taşlar seni ileri fırlatır|Lightning stones launch you forward|Kevirên birûskê te ber bi pêş ve diavêjin|حجارة البرق تقذفك إلى الأمام
+Orman|Forest|Daristan|الغابة
+Çöl|Desert|Çol|الصحراء
+Buz gölü|Ice lake|Gola qeşayî|بحيرة الجليد
+24 yılan, 150 bölüm, 8 kişilik alan.|24 snakes, 150 levels, an arena for 8.|24 mar, 150 ast, qada 8 kesan.|24 أفعى و150 مرحلة وساحة لثمانية لاعبين.
+Tapınak|Temple|Perestgeh|المعبد
+Orman yolu|Forest path|Rêya daristanê|درب الغابة
+Çöl geçidi|Desert pass|Derbasgeha çolê|ممر الصحراء
+Eski tapınak|Old temple|Perestgeha kevn|المعبد القديم
+Karanlık orman|Dark forest|Daristana tarî|الغابة المظلمة
+Son sınav|Final trial|Ceribandina dawî|الاختبار الأخير
+Tabakları topla, kendi gövdene ve engellere çarpma.|Collect the plates; don't hit yourself or the obstacles.|Firaqan berhev bike, li laşê xwe û astengan nekeve.|اجمع الأطباق ولا تصطدم بجسمك أو بالعوائق.
+Ara vermeden toplarsan puanın 5 katına kadar çıkar.|Keep collecting without a break for up to 5 times the points.|Heke bê navber berhev bikî, puan heta 5 qatan zêde dibe.|إذا جمعت دون توقف تتضاعف نقاطك حتى 5 مرات.
+Görevleri bitir, elmas kazan. Oyun giderek hızlanır, yeni engeller düşer.|Finish tasks to earn diamonds. The game speeds up and new obstacles fall.|Erkan biqedîne, elmasan qezenc bike. Lîstik bileztir dibe, astengên nû dikevin.|أنهِ المهام واكسب الألماس. تتسارع اللعبة وتسقط عوائق جديدة.
+2–8 kişi aynı alanda. Tabak topla, büyü, rakiplerini gövdene çarptır. Süre bitince en çok puan toplayan kazanır.|2–8 players in one arena. Collect plates, grow, make rivals hit your body. The highest score wins when time runs out.|2–8 kes di heman qadê de. Firaqan berhev bike, mezin bibe, bila hevrik li laşê te bikevin. Dema dem qediya, yê herî zêde puan girtî bi ser dikeve.|من 2 إلى 8 لاعبين في ساحة واحدة. اجمع الأطباق واكبر واجعل خصومك يصطدمون بجسمك. يفوز صاحب أعلى نقاط عند انتهاء الوقت.
+Tabak|Plates|Firaq|الأطباق
+Halka|Rings|Xelek|الحلقات
+Seri|Streak|Rêz|السلسلة
+Elmas|Diamonds|Elmas|الألماس
+Yılan oyun alanı|Snake game area|Qada lîstika mar|ساحة لعبة الأفعى
+Hızlan|Speed up|Bileztir bibe|تسارع
+Bu tarayıcı oyunun görüntüsünü açamıyor. Tarayıcını güncelle ya da başka bir telefonda dene.|This browser can't show the game. Update it or try another phone.|Ev gerok nikare lîstikê nîşan bide. Geroka xwe nû bike an li telefoneke din biceribîne.|لا يستطيع هذا المتصفح عرض اللعبة. حدّثه أو جرّب هاتفًا آخر.
+Parmağını koy, gideceğin yöne sürükle|Put your finger down and drag where you want to go|Tiliya xwe deyne û ber bi aliyê ku diçî ve bikişîne|ضع إصبعك واسحبه نحو الاتجاه الذي تريده
+Fareyle ya da ok tuşlarıyla yön ver|Steer with the mouse or arrow keys|Bi mişk an bişkokên tîran arasta bike|وجّه بالفأرة أو بمفاتيح الأسهم
+Telefonu yan çevir|Turn your phone sideways|Telefonê berwarî bigire|أدر الهاتف أفقيًا
+Hazır olunca yön ver|Steer when you're ready|Dema amade bî arasta bike|وجّه عندما تكون جاهزًا
+Sürükle: yön. Şimşek: hızlan|Drag: steer. Lightning: speed up|Bikişîne: arasta. Birûsk: bilez|اسحب: توجيه. البرق: تسارع
+Fare: yön. Boşluk ya da fare düğmesi: hızlan|Mouse: steer. Space or mouse button: speed up|Mişk: arasta. Valahî an bişkoka mişk: bilez|الفأرة: توجيه. المسافة أو زر الفأرة: تسارع
+Başkasının gövdesine çarpma|Don't hit another snake's body|Li laşê kesekî din nekeve|لا تصطدم بجسم غيرك
+Yakalandın|You got caught|Tu hatî girtin|أُمسك بك
+3 saniye sonra yeniden başlıyorsun|You're back in 3 seconds|Piştî 3 saniyeyan tu ji nû ve dest pê dikî|ستعود بعد 3 ثوانٍ
+Kendi gövdene çarptın|You hit yourself|Tu li laşê xwe ketî|اصطدمت بجسمك
+Engele çarptın|You hit an obstacle|Tu li astengê ketî|اصطدمت بعائق
+Kenara çarptın|You hit the edge|Tu li qeraxê ketî|اصطدمت بالحافة
+Görev tamam|Task done|Erk qediya|اكتملت المهمة
+Seriyi 4’e çıkar|Build a streak of 4|Rêzê bigihîne 4an|أوصل السلسلة إلى 4
+15 saniyede 4 tabak topla|Collect 4 plates in 15 seconds|Di 15 saniyeyan de 4 firaqan berhev bike|اجمع 4 أطباق في 15 ثانية
+Başka tabak 3 saniye kaybettirir|A wrong plate costs 3 seconds|Firaqa din 3 saniyeyan ji te dibe|الطبق الخطأ يكلّفك 3 ثوانٍ
+Karanlıkta yalnızca çevren görünür|In the dark you see only what's near|Di tariyê de tenê dora te xuya dike|في الظلام لا ترى إلا ما حولك
+Koyu kumda yavaşlarsın|Dark sand slows you down|Di xîza tarî de tu hêdî dibî|الرمل الداكن يبطئك
+Kaygan buzda zor dönersin|It's hard to turn on slick ice|Li ser qeşaya şemitok zivirîn dijwar e|يصعب الانعطاف على الجليد الزلق
+Yılanlarım|My snakes|Marên min|أفاعيّ
+Ödülün var|Reward waiting|Xelata te heye|لديك مكافأة
+Sıradan|Common|Asayî|عادية
+Nadir|Rare|Kêmpeyda|نادرة
+Destansı|Epic|Destanî|ملحمية
+Efsane|Legendary|Efsane|أسطورية
+Takılı|In use|Tê bikaranîn|مستخدمة
+Senin@oyun|Yours|Ya te|لك
+Al@oyun|Get|Bistîne|احصل
+Bunu tak|Use this|Vê bi kar bîne|استخدمها
+Alındı|Claimed|Hat standin|تم الاستلام
+Bugünün görevleri|Today's tasks|Erkên îro|مهام اليوم
+Mağaza için internet gerekir.|The shop needs internet.|Ji bo firoşgehê înternet pêwîst e.|يحتاج المتجر إلى الإنترنت.
+Elmas kazanmak için internet gerekir.|You need internet to earn diamonds.|Ji bo qezenckirina elmasan înternet pêwîst e.|تحتاج إلى الإنترنت لكسب الألماس.
+Bugünün elmas sınırına ulaştın.|You've reached today's diamond limit.|Tu gihîştî sînorê elmasan ê îro.|بلغت حد الألماس لهذا اليوم.
+Bu oyun doğrulanamadı, elmas yazılmadı.|This game couldn't be verified, so no diamonds were added.|Ev lîstik nehat piştrastkirin, elmas nehatin nivîsandin.|تعذّر التحقق من هذه اللعبة ولم يُضف ألماس.
+Elmas hesabına ulaşılamadı.|Couldn't reach your diamond account.|Negihîşt hesabê elmasan.|تعذّر الوصول إلى رصيد الألماس.
+Yeni yılanın takıldı|Your new snake is on|Marê te yê nû hat bikaranîn|أفعاك الجديدة قيد الاستخدام
+Elmasın yetmiyor|Not enough diamonds|Elmasên te têrê nakin|الألماس لا يكفي
+Mağazaya şu an ulaşılamıyor.|The shop can't be reached right now.|Niha negihîştin firoşgehê.|يتعذّر الوصول إلى المتجر الآن.
+Toprak@oyun|Earth|Ax|التراب
+Zeytin@oyun|Olive|Zeytûn|الزيتون
+Kum Baklavası|Sand Diamond|Baqlawaya Xîzê|معيّن الرمل
+Kiremit|Terracotta|Kerpîç|القرميد
+Duman@oyun|Smoke|Dûman|الدخان
+Kum Saati|Hourglass|Saeta Xîzê|الساعة الرملية
+Mısır@oyun|Corn|Garis|الذرة
+Gece Mavisi|Midnight Blue|Şîna Şevê|أزرق الليل
+Mercan|Coral|Mercan|المرجان
+Zümrüt Boa|Emerald Boa|Boaya Zimrûd|بوا الزمرد
+Turkuaz Çini|Turquoise Tile|Çîniya Tirkuaz|خزف فيروزي
+Patinalı Bakır|Aged Copper|Sifirê Kevnar|نحاس معتّق
+Kar Tanesi|Snowflake|Kulîlka Berfê|ندفة الثلج
+Ametist|Amethyst|Ametîst|الجمشت
+Yıldız Tozu|Stardust|Toza Stêrkan|غبار النجوم
+Yakut Taç|Ruby Crown|Taca Yaqût|تاج الياقوت
+Alev Tüyü|Flame Feather|Perê Agir|ريش اللهب
+Kaplan|Tiger|Piling|النمر
+Orman Ruhu|Forest Spirit|Giyanê Daristanê|روح الغابة
+Derin Deniz|Deep Sea|Derya Kûr|أعماق البحر
+Anadolu Kilimi|Anatolian Kilim|Berika Anatolyayê|كليم الأناضول
+Saat Ustası|Clockwork|Hostayê Saetan|صانع الساعات
+Buz Ejderi|Ice Dragon|Ejderê Qeşayê|تنين الجليد
+Lav@oyun|Lava|Lava|الحمم
+Bot Çınar|Bot Plane|Bot Çinar|الروبوت تشينار
+Bot Kaya|Bot Rock|Bot Zinar|الروبوت صخرة
+Bot Fırtına|Bot Storm|Bot Bahoz|الروبوت عاصفة
+Bot Gölge|Bot Shadow|Bot Sî|الروبوت ظل
+Bot Ateş|Bot Fire|Bot Agir|الروبوت نار
+Isınma|Warm-up|Germbûn|الإحماء
+Hamle sınırı|Move limit|Sînorê gavan|حد الحركات
+Küçük tahta|Small board|Texteya biçûk|لوحة صغيرة
+Taş bloklar|Stone blocks|Blokên kevirî|كتل حجرية
+Buzları kır|Break the ice|Qeşayê bişkîne|اكسر الجليد
+Uzun tahta|Long board|Texteya dirêj|لوحة طويلة
+Say ve birleştir|Count and merge|Bijmêre û bike yek|عُدّ وادمج
+Geniş tahta|Wide board|Texteya fireh|لوحة واسعة
+Dar geçit|Narrow pass|Derbasgeha teng|ممر ضيق
+Usta|Master|Hosta|محترف
+Rahat|Relaxed|Rihet|مريح
+Orta üstü|Upper medium|Li ser navîn|فوق المتوسط
+Zorlu|Tough|Dijwar|شاق
+Çok zor|Very hard|Pir zor|صعب جدًا
+Sayılı hak|Limited tries|Mafê sînorkirî|محاولات محدودة
+Yer değiştirenler|Shifting cards|Kartên ku cih diguherînin|بطاقات متنقلة
+Zamana karşı|Against the clock|Li dijî demê|ضد الوقت
+Üçlüler|Triples|Sêlî|ثلاثيات
+Büyük tahta|Big board|Texteya mezin|لوحة كبيرة
+Hızlı değişim|Quick swaps|Guherîna bilez|تبديل سريع
+Karışan üçlüler|Shuffling triples|Sêliyên tevlihev|ثلاثيات متبدلة
+Uzun tur|Long round|Gera dirêj|جولة طويلة
+Düz yazılar|Straight words|Peyvên rast|كلمات مستقيمة
+Çapraz bakış|Diagonal look|Nêrîna xaçerê|نظرة قطرية
+Kalabalık tahta|Crowded board|Texteya qerebalix|لوحة مزدحمة
+Tersten oku|Read backwards|Berevajî bixwîne|اقرأ بالعكس
+Gizli liste|Hidden list|Lîsteya veşartî|قائمة مخفية
+Gizli ve ters|Hidden and reversed|Veşartî û berevajî|مخفية ومعكوسة
+Yeşili bekle|Wait for green|Li benda kesk be|انتظر الأخضر
+Doğru şekil|The right shape|Şiklê rast|الشكل الصحيح
+Sırayı hatırla|Remember the order|Rêzê bi bîr bîne|تذكر الترتيب
+Sayıları bul|Find the numbers|Hejmaran bibîne|جد الأرقام
+Yazı yanıltır|Words deceive|Nivîs dixapîne|الكتابة تخدع
+Kulağını aç|Listen closely|Guhê xwe veke|أصغِ جيدًا
+Çabuk karar|Quick decision|Biryara bilez|قرار سريع
+Tersine sıra|Reverse order|Rêza berevajî|ترتيب معكوس
+İki aşama|Two stages|Du qonax|مرحلتان
+Biraz düşün|Think a little|Hinekî bifikire|فكّر قليلًا
+Edebiyat|Literature|Wêje|الأدب
+Sanat ve müzik|Art and music|Huner û muzîk|الفن والموسيقى
+Spor|Sports|Werziş|الرياضة
+Dil ve anlam|Language and meaning|Ziman û wate|اللغة والمعنى
+Bölümler yüklenemedi. İnternete bir kez bağlanıp yeniden dene.|The levels couldn't load. Go online once and try again.|Ast nehatin barkirin. Carekê bikeve înternetê û dîsa biceribîne.|تعذّر تحميل المراحل. اتصل بالإنترنت مرة ثم أعد المحاولة.
+Önceki bölümler|Previous levels|Astên berê|المراحل السابقة
+Sonraki bölümler|Next levels|Astên paşê|المراحل التالية
+Sıradaki bölüm|Next level|Asta din|المرحلة التالية
+Bütün bölümler@oyun|All levels|Hemû ast|كل المراحل
+Bölümü geçtin|Level complete|Te ast derbas kir|اجتزت المرحلة
+Bütün bölümleri bitirdin.|You've finished every level.|Te hemû ast qedandin.|أنهيت كل المراحل.
+Olmadı|Not this time|Nebû|لم تنجح
+Bölümler|Levels|Ast|المراحل
+Serbest|Free play|Azad|لعب حر
+Sonsuz|Endless|Bêdawî|بلا نهاية
+Karşılıklı|Versus|Li hember hev|مواجهة
+Oyun türü|Game mode|Cureyê lîstikê|نوع اللعب
+Bölümden çık|Leave level|Ji astê derkeve|اخرج من المرحلة
+MAVİ|BLUE|ŞÎN|أزرق
+KIRMIZI|RED|SOR|أحمر
+SARI|YELLOW|ZER|أصفر
+YEŞİL|GREEN|KESK|أخضر
+MOR|PURPLE|MOR|بنفسجي
+Yalnızca mavi daireye dokun|Tap only the blue circle|Tenê li çembera şîn bixe|المس الدائرة الزرقاء فقط
+Yalnızca kırmızı kareye dokun|Tap only the red square|Tenê li çargoşeya sor bixe|المس المربع الأحمر فقط
+Yalnızca sarı üçgene dokun|Tap only the yellow triangle|Tenê li sêgoşeya zer bixe|المس المثلث الأصفر فقط
+Yalnızca yeşil altıgene dokun|Tap only the green hexagon|Tenê li şeşgoşeya kesk bixe|المس المسدس الأخضر فقط
+Yalnızca mor yıldıza dokun|Tap only the purple star|Tenê li stêrka mor bixe|المس النجمة البنفسجية فقط
+Yalnızca turuncu baklavaya dokun|Tap only the orange diamond|Tenê li elmasa porteqalî bixe|المس المعيّن البرتقالي فقط
+Aşama|Stage|Qonax|المرحلة
+Kutu|Boxes|Qutî|المربعات
+Hata hakkı|Mistakes left|Mafê şaşiyê|أخطاء مسموحة
+Hazırsan dokun|Tap when ready|Heke amade yî bixe|المس عندما تستعد
+Yazı ile rengi aynıysa dokun|Tap if the word matches its colour|Heke nivîs û reng yek bin bixe|المس إذا طابقت الكلمة لونها
+Yeşil yanınca dokun|Tap when it turns green|Dema kesk bibe bixe|المس عندما يصبح أخضر
+Tiz sesi duyunca dokun|Tap when you hear the high note|Dema dengê zirav bibihîzî bixe|المس عند سماع النغمة الحادة
+Kutuları izle, tersten bas|Watch the boxes, then tap in reverse|Li qutiyan temaşe bike, berevajî bixe|راقب المربعات ثم المسها بالعكس
+Kutuları izle, aynı sırayla bas|Watch the boxes, then repeat the order|Li qutiyan temaşe bike, bi heman rêzê bixe|راقب المربعات ثم كرر الترتيب
+Sayılara sırayla dokun|Tap the numbers in order|Bi rêzê li hejmaran bixe|المس الأرقام بالترتيب
+Telefonunun sesi açık olsun. Hazırsan dokun|Turn your volume up. Tap when ready|Bila dengê telefonê vekirî be. Heke amade yî bixe|شغّل صوت هاتفك. المس عندما تستعد
+Sesin kapalı: ekranda “Tiz” yazınca dokun. Hazırsan başla|Sound is off: tap when “High” appears. Start when ready|Deng girtî ye: dema “Zirav” derkeve bixe. Heke amade yî dest pê bike|الصوت مغلق: المس عندما تظهر كلمة «حاد». ابدأ عندما تستعد
+Dinle|Listen|Guhdarî bike|استمع
+Kalın|Low|Stûr|غليظ
+Tiz|High|Zirav|حاد
+Sınır|Limit|Sînor|الحد
+Biraz yavaş kaldın|A little too slow|Tu hinekî hêdî mayî|كنت بطيئًا قليلًا
+Üç kez erken bastın|You tapped early three times|Te sê caran zû lê xist|ضغطت مبكرًا ثلاث مرات
+Geçen|Passed|Derbasbûyî|ما مرّ
+Yanlışa dokundun|You tapped the wrong one|Te li ya şaş xist|لمست الخطأ
+Birini kaçırdın|You missed one|Te yek ji dest da|فاتك واحد
+Şimdi tersten bas|Now tap in reverse|Niha berevajî bixe|الآن المس بالعكس
+Şimdi sen bas|Your turn|Niha tu bixe|دورك الآن
+Olmadı, bir kez daha izle|Not quite, watch once more|Nebû, carek din temaşe bike|لم تنجح، شاهد مرة أخرى
+Sıra karıştı|Wrong order|Rêz tevlihev bû|اختلط الترتيب
+Yanlış dokunuş 1 saniye götürür|A wrong tap costs 1 second|Lêdana şaş 1 saniyeyê dibe|اللمسة الخاطئة تخصم ثانية
+Bulunan|Found|Hatine dîtin|ما وُجد
+İkiniz de aynı taşlarla başlarsınız. Süre bitince puanı yüksek olan kazanır.|You both start with the same tiles. The higher score wins when time runs out.|Hûn her du bi heman keviran dest pê dikin. Dema wext qediya, yê xwedî puana bilind bi ser dikeve.|تبدآن بالقطع نفسها. عند انتهاء الوقت يفوز صاحب النقاط الأعلى.
+Buzu kır|Break the ice|Qeşayê bişkîne|اكسر الجليد
+Buz, yanında birleştirme yapınca kırılır|Ice breaks when you merge next to it|Qeşa dema li kêlekê bikî yek dişkê|ينكسر الجليد عند الدمج بجواره
+Taş bloklar yerinden oynamaz|Stone blocks never move|Blokên kevirî ji cihê xwe naleqin|الكتل الحجرية لا تتحرك
+Kalan hamle|Moves left|Gavên mayî|الحركات المتبقية
+En büyük|Largest|Ya herî mezin|الأكبر
+Kalan buz|Ice left|Qeşaya mayî|الجليد المتبقي
+Hamlen bitti|Out of moves|Gavên te qediyan|انتهت حركاتك
+Tahta doldu|The board is full|Texte tije bû|امتلأت اللوحة
+Aynı bulmacayı önce bitiren kazanır. Yanlış yazan 5 saniye bekler.|First to finish the same puzzle wins. A wrong number costs a 5-second wait.|Yê ku heman xaçepirsê pêşî biqedîne bi ser dikeve. Yê şaş binivîse 5 saniyeyan disekine.|من ينهي اللغز نفسه أولًا يفوز. من يخطئ ينتظر 5 ثوانٍ.
+Az hata ve az ipucuyla üç yıldız al|Few mistakes and hints earn three stars|Bi kêm şaşî û kêm serişteyan sê stêrkan bistîne|أخطاء وتلميحات أقل تمنحك ثلاث نجوم
+Kaldığın yerden sürecek|Continues where you left off|Dê ji cihê ku te hiştî bidome|سيستمر من حيث توقفت
+Sırayla iki kart açılır. Eşi bulan bir daha oynar.|Take turns flipping two cards. Find a pair and play again.|Bi dorê du kart tên vekirin. Yê cotê bibîne dîsa dilîze.|يُكشف بطاقتان بالتناوب. من يجد زوجًا يلعب مجددًا.
+Kalan hak|Tries left|Mafê mayî|المحاولات المتبقية
+Üçlü|Triples|Sêlî|الثلاثيات
+Açış|Turns|Vekirin|الكشف
+Hakkın bitti|Out of tries|Mafê te qediya|انتهت محاولاتك
+Kartlar yer değiştirdi|The cards swapped places|Kartan cih guhertin|تبدلت أماكن البطاقات
+Aynı tahtada kelimeyi ilk çizen kapar.|On the same board, the first to mark a word takes it.|Li ser heman texteyê, yê ku peyvê pêşî xêz bike distîne.|على اللوحة نفسها، من يحدد الكلمة أولًا يأخذها.
+Kelimeler sağa ve aşağı yazılı|Words run right and down|Peyv ber bi rast û jêr ve ne|الكلمات نحو اليمين والأسفل
+Çapraz kelimeler de var|Some words are diagonal|Peyvên xaçerê jî hene|توجد كلمات قطرية أيضًا
+Ters ve çapraz kelimeler de var|Some words are reversed or diagonal|Peyvên berevajî û xaçerê jî hene|توجد كلمات معكوسة وقطرية أيضًا
+Listede yalnızca ilk harfler görünür|The list shows only first letters|Di lîsteyê de tenê tîpên pêşî xuya dibin|تظهر في القائمة الحروف الأولى فقط
+Yeşile önce dokunan turu alır, üç turu alan kazanır.|First to tap on green takes the round. Three rounds win.|Yê ku pêşî li kesk bixe gerê distîne, yê sê geran bistîne bi ser dikeve.|من يلمس الأخضر أولًا يأخذ الجولة، ومن يأخذ ثلاث جولات يفوز.
+Soru herkese aynı anda gelir, puanı en yüksek olan kazanır.|Everyone gets the question at once. The highest score wins.|Pirs di heman demê de ji her kesî re tê, yê xwedî puana herî bilind bi ser dikeve.|يصل السؤال للجميع في الوقت نفسه، ويفوز صاحب أعلى نقاط.
+Bu kez yetmedi|Not enough this time|Vê carê têr nekir|لم يكفِ هذه المرة
+Gereken|Needed|Pêwîst|المطلوب
+Karşılıklı oyna|Play against others|Li hember hev bilîze|العب ضد الآخرين
+Arkadaşınla|With a friend|Bi hevalê xwe re|مع صديق
+Rastgele rakip|Random opponent|Hevrikê rasthatî|خصم عشوائي
+Arkadaşınla oyna|Play with a friend|Bi hevalê xwe re bilîze|العب مع صديق
+Oda kur, kodu gönder. 2–8 kişi oynayabilirsiniz.|Create a room and send the code. 2–8 people can play.|Odeyekê çêke, kodê bişîne. 2–8 kes dikarin bilîzin.|أنشئ غرفة وأرسل الرمز. يمكن أن يلعب من 2 إلى 8 أشخاص.
+Oda kur, kodu arkadaşına gönder.|Create a room and send the code to your friend.|Odeyekê çêke, kodê ji hevalê xwe re bişîne.|أنشئ غرفة وأرسل الرمز إلى صديقك.
+Oda kur|Create room|Odeyekê çêke|أنشئ غرفة
+Sana kod geldiyse|If you received a code|Heke kod ji te re hatibe|إذا وصلك رمز
+KODU YAZ|ENTER CODE|KODÊ BINIVÎSE|اكتب الرمز
+Uygun bir oyuncu çıkınca maç kendiliğinden başlar.|The match starts as soon as a player is found.|Gava lîstikvanek derkeve maç bixwe dest pê dike.|تبدأ المباراة تلقائيًا عند العثور على لاعب.
+Şu an arayan başka kimse yok. Beklemeye devam edebilir ya da bota karşı oynayabilirsin.|Nobody else is looking right now. You can keep waiting or play against a bot.|Niha kesek din nagere. Tu dikarî li bendê bimînî an li hember botê bilîzî.|لا يوجد من يبحث الآن. يمكنك الانتظار أو اللعب ضد الروبوت.
+Böyle bir oda yok. Kodu kontrol et.|There is no such room. Check the code.|Odeyeke wisa tune. Kodê kontrol bike.|لا توجد غرفة كهذه. تحقق من الرمز.
+Bu oda dolu.|This room is full.|Ev ode tijî ye.|هذه الغرفة ممتلئة.
+Bu odada oyun başlamış.|The game in this room has already started.|Di vê odeyê de lîstik dest pê kiriye.|بدأت اللعبة في هذه الغرفة.
+Bu maça başka bir yerden girdin.|You joined this match from somewhere else.|Tu ji cihekî din ketî vê maçê.|دخلت هذه المباراة من مكان آخر.
+Çok sık denedin. Bir dakika sonra yeniden dene.|Too many attempts. Try again in a minute.|Te pir caran ceriband. Piştî deqeyekê dîsa biceribîne.|محاولات كثيرة. حاول مجددًا بعد دقيقة.
+Şu an çok oyuncu var. Biraz sonra yeniden dene.|There are too many players right now. Try again shortly.|Niha pir lîstikvan hene. Piştî demekê dîsa biceribîne.|يوجد لاعبون كثيرون الآن. حاول مجددًا بعد قليل.
+Oda uzun süre boş kaldığı için kapandı.|The room was closed because it stayed empty for too long.|Ode ji ber ku demeke dirêj vala ma hat girtin.|أُغلقت الغرفة لأنها بقيت فارغة طويلًا.
+Bağlanılamadı. İnternetini kontrol et.|Could not connect. Check your internet.|Girêdan çênebû. Înterneta xwe kontrol bike.|تعذر الاتصال. تحقق من الإنترنت.
+Odaya giriliyor|Joining the room|Têketina odeyê|جارٍ دخول الغرفة
+Birkaç saniye sürer.|This takes a few seconds.|Çend saniyeyan digire.|يستغرق بضع ثوانٍ.
+Oda kodu|Room code|Koda odeyê|رمز الغرفة
+Kodu gönder|Send code|Kodê bişîne|أرسل الرمز
+Odadan çık|Leave room|Ji odeyê derkeve|اخرج من الغرفة
+Arkadaşın katılınca oyun kendiliğinden başlar.|The game starts as soon as your friend joins.|Gava hevalê te tev lê bibe lîstik bixwe dest pê dike.|تبدأ اللعبة تلقائيًا عند انضمام صديقك.
+Herkes geldiyse başlat.|Start when everyone is here.|Heke her kes hatibe dest pê bike.|ابدأ عندما يحضر الجميع.
+En az bir arkadaşın katılmalı.|At least one friend must join.|Herî kêm hevalekî te divê tev lê bibe.|يجب أن ينضم صديق واحد على الأقل.
+Odayı kuran başlatınca oyun açılır.|The game opens when the room owner starts it.|Gava xwediyê odeyê dest pê bike lîstik vedibe.|تُفتح اللعبة عندما يبدأها منشئ الغرفة.
+Maç başka yerde açık|Match open elsewhere|Maç li cihekî din vekirî ye|المباراة مفتوحة في مكان آخر
+Maça dönülemedi|Could not return to the match|Vegera maçê çênebû|تعذرت العودة إلى المباراة
+Maç sona ermiş.|The match is over.|Maç qediya ye.|انتهت المباراة.
+Rakip aranamadı|Could not search for an opponent|Li hevrik nehat gerîn|تعذر البحث عن خصم
+Bağlantın koptu, yeniden bağlanılıyor|Connection lost, reconnecting|Girêdana te qut bû, ji nû ve tê girêdan|انقطع اتصالك، جارٍ إعادة الاتصال
+Bağlantın koptu.|You lost connection.|Girêdana te qut bû.|انقطع اتصالك.
+Rövanş süresi doldu.|The rematch time ran out.|Dema rovanşê qediya.|انتهى وقت مباراة الإعادة.
+Hazırlanıyor|Getting ready|Tê amadekirin|جارٍ التحضير
+Oyun dosyası inemedi. İnternete bir kez bağlanıp yeniden dene.|The game file could not be downloaded. Connect to the internet once and try again.|Pelê lîstikê nehat daxistin. Carekê bi înternetê ve girê bide û dîsa biceribîne.|تعذر تنزيل ملف اللعبة. اتصل بالإنترنت مرة وحاول مجددًا.
+Yarışma birkaç saniye içinde başlıyor.|The quiz starts in a few seconds.|Pêşbirk di çend saniyeyan de dest pê dike.|تبدأ المسابقة خلال ثوانٍ.
+Yarışma başlıyor|The quiz is starting|Pêşbirk dest pê dike|المسابقة تبدأ
+Rakibinin bağlantısı koptu, bekleniyor|Your opponent lost connection, waiting|Girêdana hevrikê te qut bû, li bendê ne|انقطع اتصال خصمك، جارٍ الانتظار
+Kaybettin|You lost|Te winda kir|خسرت
+Rakibin oyundan ayrıldı|Your opponent left the game|Hevrikê te ji lîstikê derket|غادر خصمك اللعبة
+Rakibin ayrıldı.|Your opponent left.|Hevrikê te derket.|غادر خصمك.
+Rövanş için karşı taraf bekleniyor.|Waiting for the other side to accept a rematch.|Ji bo rovanşê li aliyê din tê bendê.|بانتظار الطرف الآخر لمباراة الإعادة.
+Rakibin rövanş istiyor.|Your opponent wants a rematch.|Hevrikê te rovanş dixwaze.|خصمك يريد مباراة إعادة.
+Maçtan çıkmak istiyor musun?|Do you want to leave the match?|Tu dixwazî ji maçê derkevî?|هل تريد الخروج من المباراة؟
+Çıkarsan maçı kaybetmiş sayılırsın.|If you leave, it counts as a loss.|Heke derkevî tu wek windakirî tê hesibandin.|إذا خرجت فستُحتسب خسارة.
+Maçtan çık|Leave match|Ji maçê derkeve|اخرج من المباراة
+Maça dönülüyor|Returning to the match|Vegera maçê|جارٍ العودة إلى المباراة
+Bağlantın koptuğu yerden sürecek.|It will continue from where you left off.|Ji cihê ku qut bûye dê bidome.|ستستمر من حيث انقطعت.
+Hamlen kalmadı, rakibin oynuyor|You have no moves left, your opponent is playing|Tevgera te nema, hevrikê te dilîze|لم تبق لك حركات، خصمك يلعب
+Süre bitince puanı yüksek olan kazanır|Highest score wins when time runs out|Gava dem biqede yê ku puana wî zêde ye bi ser dikeve|يفوز صاحب أعلى نقاط عند انتهاء الوقت
+Yanlış. 5 saniye bekle.|Wrong. Wait 5 seconds.|Şaş. 5 saniyeyan li bendê be.|خطأ. انتظر 5 ثوانٍ.
+Sıra sende|Your turn|Dor a te ye|دورك
+Sıra rakibinde|Opponent's turn|Dor a hevrikê te ye|دور خصمك
+Üç turu alan kazanır|First to three rounds wins|Yê ku sê geran bistîne bi ser dikeve|يفوز من يكسب ثلاث جولات
+Bu tur senin|You took this round|Ev ger a te ye|هذه الجولة لك
+Bu tur rakibinin|Your opponent took this round|Ev ger a hevrikê te ye|هذه الجولة لخصمك
+Rakibin erken bastı|Your opponent tapped too early|Hevrikê te zû lê da|ضغط خصمك مبكرًا
+Rakibin bekleniyor|Waiting for your opponent|Li hevrikê te tê bendê|بانتظار خصمك
+Rakibin|Opponent|Hevrikê te|خصمك
+Öbür oyuncular bekleniyor|Waiting for the other players|Li lîstikvanên din tê bendê|بانتظار اللاعبين الآخرين
+Sıradaki soru geliyor|Next question coming up|Pirsa din tê|السؤال التالي قادم
+Rövanş|Rematch|Rovanş|مباراة إعادة
+Berabere|Draw|Wekhev|تعادل
+Oyuna dön|Back to game|Vegere lîstikê|عد إلى اللعبة
+Bütün oyunlar|All games|Hemû lîstik|كل الألعاب
+Önceki oyun|Previous game|Lîstika berê|اللعبة السابقة
+Sonraki oyun|Next game|Lîstika paşê|اللعبة التالية
+Oyun vitrini|Game showcase|Vîtrîna lîstikan|واجهة الألعاب
+İnternetin yokken de oynanır, reklam yok.|Works offline too, no ads.|Bê înternet jî tê lîstin, reklam tune.|تُلعب دون إنترنت أيضًا وبلا إعلانات.
+Aynı nesneleri eşleştir.|Match the same objects.|Tiştên wek hev bibîne.|طابق الأشياء المتشابهة.
+İki kart çevir, aynı nesneyi bul.|Flip two cards and find the same object.|Du kartan bizivirîne, heman tiştî bibîne.|اقلب بطاقتين واعثر على الشيء نفسه.
+Anahtar|Key|Mifte|مفتاح
+Deniz kabuğu|Seashell|Qalikê deryayê|صدفة
+Cep saati|Pocket watch|Saeta berîkê|ساعة جيب
+Porselen kuş|Porcelain bird|Çûka porselen|طائر خزفي
+Topaç|Spinning top|Zivirok|بلبل
+Cezve|Coffee pot|Cezwe|ركوة قهوة
+Pusula|Compass|Pûsula|بوصلة
+Eldiven|Mitten|Lepik|قفاز
+Mum|Candle|Find|شمعة
+Araba|Car|Erebe|سيارة
+Fotoğraf makinesi|Camera|Kamera|كاميرا
+Satranç atı|Chess knight|Hespê şetrencê|حصان الشطرنج
+Keman|Violin|Keman|كمان
+Fener|Lantern|Fanos|فانوس
+Kozalak|Pine cone|Gozika çamê|كوز صنوبر
+Nar|Pomegranate|Hinar|رمان
+Çan|Bell|Zengil|جرس
+Büyüteç|Magnifying glass|Zêrebîn|عدسة مكبرة
 en az|at least|herî kêm|على الأقل
 En çok kullandıkların|Your most used|Yên ku tu herî zêde bi kar tînî|الأكثر استخدامًا لديك
 Finaller için|For finals|Ji bo fînalan|للامتحانات النهائية
@@ -59,6 +412,7 @@ Yönetmeliğe göre teorik derslerin en az %70’ine, uygulamaların en az %80�
 Bir saat azalt|One hour less|Saetekê kêm bike|ساعة أقل
 Bir saat ekle|One hour more|Saetekê zêde bike|ساعة أكثر
 gün kaldı|days left|roj man|يوم متبقٍ
+Bugün son gün|Today is the last day|Îro roja dawî ye|اليوم هو اليوم الأخير
 Başarılar|Good luck|Serkeftin|بالتوفيق
 Saat (isteğe bağlı)|Time (optional)|Saet (ne mecbûrî)|الساعة (اختياري)
 Sınavı sil|Delete exam|Azmûnê jê bibe|حذف الامتحان
@@ -295,7 +649,7 @@ Derslerim|My courses|Dersên min|موادي
 Bütün dersler|All courses|Hemû ders|كل المواد
 Derslerin|Your courses|Dersên te|موادك
 Derslerini bir kez seç|Pick your courses once|Dersên xwe carekê hilbijêre|اختر موادك مرة واحدة
-Bölümünü ve sınıfını söyle, Notlar bundan sonra senin derslerinle açılsın.|Tell us your department and year, and Notes will open with your courses from now on.|Beş û pola xwe bibêje, ji niha û pê ve Not bi dersên te vebe.|أخبرنا بقسمك وسنتك لتفتح الملاحظات بموادك من الآن فصاعدًا.
+Bölümünü ve sınıfını söyle, kitapların rafta hazır dursun.|Tell us your department and year, and your books will be ready on the shelf.|Beş û pola xwe bêje, bila pirtûkên te li ser refikê amade bin.|أخبرنا بقسمك وسنتك لتكون كتبك جاهزة على الرف.
 Fakülte ve bölüm|Faculty and department|Fakulte û beş|الكلية والقسم
 Final planı|Finals plan|Plana fînalê|خطة النهائي
 Sınav günlerini gir|Enter exam dates|Rojên azmûnê binivîse|أدخل مواعيد الامتحانات
@@ -1961,6 +2315,7 @@ Oyunlar|Games|Lîstik|الألعاب
 6 oyun, internetin yokken de çalışır|6 games that also work offline|6 lîstik, bê înternet jî dixebitin|6 ألعاب تعمل دون إنترنت أيضًا
 Ders arasında birkaç dakikalık mola. İnternetin yokken de oynanır, reklam yok.|A few minutes' break between classes. Works offline, no ads.|Di navbera dersan de çend deqe bêhnvedan. Bê înternet jî tê lîstin, reklam tune.|استراحة لبضع دقائق بين الدروس. تعمل دون إنترنت وبلا إعلانات.
 Oyna|Play|Bilîze|العب
+Elmas Yılan|Diamond Snake|Marê Elmasê|أفعى الألماس
 Yılan|Snake|Mar|الأفعى
 Hafıza Kartları|Memory Cards|Kartên Bîrê|بطاقات الذاكرة
 Kelime Avı|Word Search|Nêçîra Peyvan|البحث عن الكلمات
@@ -1982,6 +2337,10 @@ Puanların yalnızca bu cihazda saklanır.|Your scores are kept only on this dev
 Duraklatıldı|Paused|Hat rawestandin|متوقف مؤقتًا
 Çıkmak istiyor musun?|Do you want to quit?|Tu dixwazî derkevî?|هل تريد الخروج؟
 Oyundan çık|Quit game|Ji lîstikê derkeve|الخروج من اللعبة
+Müzik açık|Music on|Muzîk vekirî|الموسيقى مفعّلة
+Müzik kapalı|Music off|Muzîk girtî|الموسيقى مغلقة
+Efekt açık|Effects on|Efekt vekirî|المؤثرات مفعّلة
+Efekt kapalı|Effects off|Efekt girtî|المؤثرات مغلقة
 Ses açık|Sound on|Deng vekirî|الصوت مفعّل
 Ses kapalı|Sound off|Deng girtî|الصوت مغلق
 Kaldığın yerden sürdür|Resume your game|Ji cihê ku te hiştî bidomîne|تابع لعبتك
@@ -2451,7 +2810,7 @@ Kazandın!|You won!|Te bi ser xist!|فزت!
 Altının|Your gold|Zêrê te|ذهبك
 Yönetici: şikâyetler|Admin: reports|Rêveber: gilî|المشرف: البلاغات
 Şikâyetler alınamadı|Couldn't load reports|Gilî nehatin wergirtin|تعذّر تحميل البلاغات
-Yalancılar Kahvesi’nde seçtiğin adı ve yazdığın mesajları masadaki oyuncular görür. Mesaj yazmak için giriş yapman gerekir; mesajlar masa kapanınca silinir. Biri seni şikâyet ederse masadaki son 20 mesaj, adlar ve maç bilgisi yöneticiye iletilir ve 90 gün sonra silinir. Oyundaki altın yalnızca oyun içinde kullanılır; satın alınamaz, paraya çevrilemez.|In Liars' Coffeehouse, players at your table see the name you choose and the messages you write. You need to sign in to write messages; they are deleted when the table closes. If someone reports you, the last 20 messages at the table, the names and match details are sent to the admin and deleted after 90 days. Gold is only used inside the game; it can't be bought or turned into money.|Di Qehwexaneya Derewînan de lîstikvanên li ser maseyê navê ku tu hildibijêrî û peyamên ku tu dinivîsî dibînin. Ji bo nivîsandina peyamê divê tu têkevî; dema ku mase tê girtin peyam tên jêbirin. Heke kesek te gilî bike, 20 peyamên dawî yên maseyê, nav û agahiyên maçê ji rêveber re tên şandin û piştî 90 rojan tên jêbirin. Zêrê lîstikê tenê di nav lîstikê de tê bikaranîn; nayê kirîn û nabe pere.|في مقهى الكذّابين يرى اللاعبون على طاولتك الاسم الذي تختاره والرسائل التي تكتبها. عليك تسجيل الدخول لكتابة الرسائل، وتُحذف عند إغلاق الطاولة. إذا أبلغ عنك أحد تُرسل آخر 20 رسالة على الطاولة والأسماء ومعلومات المباراة إلى المشرف وتُحذف بعد 90 يومًا. يُستخدم الذهب داخل اللعبة فقط، ولا يمكن شراؤه أو تحويله إلى مال.
+Yalancılar Kahvesi’nde seçtiğin adı ve yazdığın mesajları masadaki oyuncular görür. Mesaj yazmak için giriş yapman gerekir; mesajlar masa kapanınca silinir. Biri seni şikâyet ederse masadaki son 20 mesaj, adlar ve maç bilgisi yöneticiye iletilir ve 90 gün sonra silinir. Oyundaki altın ve elmas yalnızca oyun içinde kullanılır; satın alınamaz, paraya çevrilemez.|In Liars' Coffeehouse, players at your table see the name you choose and the messages you write. You need to sign in to write messages; they are deleted when the table closes. If someone reports you, the last 20 messages at the table, the names and match details are sent to the admin and deleted after 90 days. Gold and diamonds are only used inside the game; they can't be bought or turned into money.|Di Qehwexaneya Derewînan de lîstikvanên li ser maseyê navê ku tu hildibijêrî û peyamên ku tu dinivîsî dibînin. Ji bo nivîsandina peyamê divê tu têkevî; dema ku mase tê girtin peyam tên jêbirin. Heke kesek te gilî bike, 20 peyamên dawî yên maseyê, nav û agahiyên maçê ji rêveber re tên şandin û piştî 90 rojan tên jêbirin. Zêr û elmasên lîstikê tenê di nav lîstikê de tên bikaranîn; nayên kirîn û nabin pere.|في مقهى الكذّابين يرى اللاعبون على طاولتك الاسم الذي تختاره والرسائل التي تكتبها. عليك تسجيل الدخول لكتابة الرسائل، وتُحذف عند إغلاق الطاولة. إذا أبلغ عنك أحد تُرسل آخر 20 رسالة على الطاولة والأسماء ومعلومات المباراة إلى المشرف وتُحذف بعد 90 يومًا. يُستخدم الذهب والألماس داخل اللعبة فقط، ولا يمكن شراؤهما أو تحويلهما إلى مال.
 Önce menüden masadaki adını yaz|First enter your table name in the menu|Pêşî ji menuyê navê xwe yê li ser maseyê binivîse|اكتب أولًا اسمك على الطاولة من القائمة
 Görüntü toparlanıyor|Restoring the picture|Dîmen tê vegerandin|تتم استعادة الصورة
 Google ile ilk girişin: 100 altın hediye|Your first Google sign-in: 100 gold as a gift|Yekem têketina te ya bi Google: 100 zêr diyarî|أول دخول لك عبر Google: هدية 100 قطعة ذهب
@@ -2570,11 +2929,191 @@ Mesafeler karayoluyla yaklaşıktır; adres Fırat Üniversitesi kayıt duyurusu
 Sevdiklerime ekle|Add to favourites|Li bijareyên min zêde bike|أضف إلى المفضلة
 Menüyü paylaş|Share the menu|Menuyê parve bike|مشاركة القائمة
 Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parvekirinê|صورة القائمة للمشاركة
+Vampir Köylü|Vampires and Villagers|Vampîr û Gundî|مصاصو الدماء والقرويون
+Sınıfça telefonlardan oynanır, roller gizlidir.|The whole class plays on phones, roles stay secret.|Tevahiya polê bi telefonan dilîze, rol veşartî ne.|يلعبها الصف كله من الهواتف، والأدوار سرية.
+5–60 kişilik|5–60 players|5–60 kes|5–60 لاعباً
+Vampir|Vampire|Vampîr|مصاص دماء
+Köylü|Villager|Gundî|قروي
+Doktor|Doctor|Doktor|طبيب
+Büyücü|Seer|Efsûnger|عرّاف
+Geceleri öbür vampirlerle ortak birini seçersiniz. Gündüz köylü gibi davran.|At night you and the other vampires pick one person together. By day, act like a villager.|Şevê tu û vampîrên din bi hev re kesekî hildibijêrin. Rojê wek gundiyekî tevbigere.|ليلاً تختار مع بقية مصاصي الدماء شخصاً واحداً. ونهاراً تصرّف كقروي.
+Gündüz vampirleri bulmaya çalış. Gece kimden şüphelendiğini işaretle.|Try to find the vampires by day. At night, mark who you suspect.|Rojê hewl bide vampîran bibînî. Şevê nîşan bide ku tu ji kê guman dikî.|حاول كشف مصاصي الدماء نهاراً. وليلاً حدّد من تشك فيه.
+Her gece bir kişiyi koru. Aynı kişiyi üst üste iki gece koruyamazsın.|Protect one person each night. You cannot protect the same person two nights in a row.|Her şev kesekî biparêze. Tu nikarî du şevan li pey hev heman kesî biparêzî.|احمِ شخصاً كل ليلة. لا يمكنك حماية الشخص نفسه ليلتين متتاليتين.
+Her gece merak ettiğin bir kişinin rolünü öğren.|Each night, learn the role of one person you are curious about.|Her şev rola kesekî ku tu meraq dikî hîn bibe.|اكتشف كل ليلة دور شخص يثير فضولك.
+Bu kodla açık bir oda yok|There is no open room with this code|Bi vê kodê odeyeke vekirî tune|لا توجد غرفة مفتوحة بهذا الرمز
+Bu oyun başlamış, yeni oyuncu alınmıyor|This game has started, no new players can join|Ev lîstik dest pê kiriye, lîstikvanên nû nayên girtin|بدأت هذه اللعبة ولا تقبل لاعبين جدداً
+Oda dolu|The room is full|Ode tije ye|الغرفة ممتلئة
+Hakem odayı kilitledi|The host locked the room|Hakem ode kilît kir|أقفل الحكم الغرفة
+Bu ad odada var, başka bir ad yaz|This name is taken in the room, enter another|Ev nav di odeyê de heye, navekî din binivîse|هذا الاسم مستخدم في الغرفة، اكتب اسماً آخر
+Bu ad kullanılamıyor, başka bir ad yaz|This name cannot be used, enter another|Ev nav nayê bikaranîn, navekî din binivîse|لا يمكن استخدام هذا الاسم، اكتب اسماً آخر
+Hakem seni oyundan çıkardı|The host removed you from the game|Hakem tu ji lîstikê derxistî|أخرجك الحكم من اللعبة
+Oyundan çıktın|You left the game|Tu ji lîstikê derketî|خرجت من اللعبة
+Hakem odayı kapattı|The host closed the room|Hakem ode girt|أغلق الحكم الغرفة
+Hakem odayı kapattı.|The host closed the room.|Hakem ode girt.|أغلق الحكم الغرفة.
+Oyun başka bir sekmede açıldı|The game was opened in another tab|Lîstik di hilpekîneke din de hat vekirin|فُتحت اللعبة في علامة تبويب أخرى
+Çok sık denedin, biraz bekle|Too many tries, wait a little|Te pir caran ceriband, hinekî bisekine|محاولات كثيرة، انتظر قليلاً
+Şu an çok oda açık, biraz sonra dene|Too many rooms are open right now, try again soon|Niha pir ode vekirî ne, piştî demekê biceribîne|هناك غرف كثيرة مفتوحة الآن، حاول بعد قليل
+Oda kurmak için giriş yap|Sign in to open a room|Ji bo vekirina odeyê têkeve|سجّل الدخول لإنشاء غرفة
+Bağlanılamadı, yeniden dene|Could not connect, try again|Girêdan çênebû, dîsa biceribîne|تعذر الاتصال، حاول مجدداً
+Ses ayarları|Sound settings|Mîhengên deng|إعدادات الصوت
+Müzik ve ortam|Music and ambience|Muzîk û hawîrdor|الموسيقى والأجواء
+Adını yaz, köye gir.|Enter your name and join the village.|Navê xwe binivîse, têkeve gund.|اكتب اسمك وادخل القرية.
+Sınıfta, 5–60 kişi, herkes kendi telefonunda.|In class, 5–60 people, everyone on their own phone.|Li polê, 5–60 kes, her kes bi telefona xwe.|في الصف، 5–60 شخصاً، كلٌّ من هاتفه.
+Oyun kodu|Game code|Koda lîstikê|رمز اللعبة
+Adın|Your name|Navê te|اسمك
+Köye gir|Join the village|Têkeve gund|ادخل القرية
+Hakem ol, oda kur|Be the host, open a room|Bibe hakem, ode veke|كن الحكم وأنشئ غرفة
+Hakem odayı kurar ve oyunu yönetir. Rolleri sunucu gizlice dağıtır.|The host opens the room and runs the game. The server deals the roles in secret.|Hakem odeyê vedike û lîstikê birêve dibe. Rolan server bi dizî belav dike.|ينشئ الحكم الغرفة ويدير اللعبة، ويوزع الخادم الأدوار سراً.
+Gece vampirler ortak birini seçer, doktor bir kişiyi korur, büyücü birinin rolünü öğrenir.|At night the vampires pick one person, the doctor protects someone and the seer learns a role.|Şevê vampîr bi hev re kesekî hildibijêrin, doktor kesekî diparêze, efsûnger rola kesekî hîn dibe.|ليلاً يختار مصاصو الدماء شخصاً، ويحمي الطبيب شخصاً، ويكتشف العرّاف دور أحدهم.
+Gündüz konuşur, gizli oyla birini köyden gönderirsiniz.|By day you talk, then send someone away by secret vote.|Rojê hûn diaxivin û bi dengdana veşartî kesekî ji gund dişînin.|نهاراً تتناقشون ثم تُخرجون شخصاً من القرية بتصويت سري.
+Vampirler bitince köy, sayıları kalanlara eşitlenince vampirler kazanır.|The village wins when no vampires are left. The vampires win when they equal the rest.|Dema vampîr neman gund, dema hejmara wan bi yên mayî re wekhev bû vampîr bi ser dikevin.|تفوز القرية عندما ينتهي مصاصو الدماء، ويفوزون هم عندما يتساوى عددهم مع الباقين.
+Oyun kodu 5 harf ya da rakamdır|The game code is 5 letters or digits|Koda lîstikê 5 tîp an hejmar e|رمز اللعبة مكوّن من 5 أحرف أو أرقام
+İnternet bağlantın yok|You are offline|Girêdana te ya înternetê tune|لا يوجد اتصال بالإنترنت
+Bu kişiyi seçemezsin|You cannot pick this person|Tu nikarî vî kesî hilbijêrî|لا يمكنك اختيار هذا الشخص
+Hakem oyunu durdurdu|The host paused the game|Hakem lîstik rawestand|أوقف الحكم اللعبة مؤقتاً
+Hakemin bağlantısı koptu, dönünce oyun sürecek|The host lost connection, the game continues when they return|Girêdana hakem qut bû, dema vegere lîstik dê bidome|انقطع اتصال الحكم، وستستمر اللعبة عند عودته
+Bağlantısı kopan oyuncu bekleniyor|Waiting for a disconnected player|Li benda lîstikvanê ku girêdana wî qut bûye ne|بانتظار لاعب انقطع اتصاله
+Oyuncular|Players|Lîstikvan|اللاعبون
+Elendin, artık izliyorsun. Rolünü söyleme, ipucu verme.|You are out and now watching. Do not reveal your role or give hints.|Tu derketî, êdî temaşe dikî. Rola xwe nebêje, serenaxê nede.|خرجت من اللعبة وأنت الآن متفرج. لا تكشف دورك ولا تعطِ تلميحات.
+Köydesin|You are in the village|Tu li gund î|أنت في القرية
+Hakem başlatınca kartın gelecek.|Your card arrives when the host starts.|Dema hakem dest pê bike karta te dê bê.|ستصلك بطاقتك عندما يبدأ الحكم.
+Kartın geldi|Your card is here|Karta te hat|وصلت بطاقتك
+Kimse görmeden kartını basılı tut.|Press and hold your card where no one can see.|Bêyî ku kes bibîne karta xwe pêl bike û bigire.|اضغط مطولاً على بطاقتك دون أن يراك أحد.
+Basılı tut|Press and hold|Pêl bike û bigire|اضغط مطولاً
+Rolünü görenler|Seen their role|Yên rola xwe dîtine|من رأوا أدوارهم
+Rolümü gördüm|I have seen my role|Min rola xwe dît|رأيت دوري
+Oy verdin|You voted|Te deng da|لقد صوّتَّ
+Seçimini yaptın. Kartların yalnızca basılı tutunca açılır.|You have chosen. Your cards open only while you hold them.|Te hilbijart. Kartên te tenê dema tu pêl dikî vedibin.|لقد اخترت. لا تُفتح بطاقاتك إلا أثناء الضغط عليها.
+Kime oy verdiğini yalnızca hakem görür.|Only the host sees who you voted for.|Tenê hakem dibîne ku te deng da kê.|الحكم وحده يرى لمن صوّتّ.
+Rolün|Your role|Rola te|دورك
+Bu gece|Tonight|Îşev|هذه الليلة
+Seçimini yapanlar|Have chosen|Yên hilbijartine|من اختاروا
+İkinci oylama|Second vote|Dengdana duyem|التصويت الثاني
+Oylama|Voting|Dengdan|التصويت
+Oylar eşit çıktı. Yalnızca bu kişilerden birini seç.|The vote was tied. Pick only one of these people.|Deng wekhev derketin. Tenê yek ji van kesan hilbijêre.|تعادلت الأصوات. اختر واحداً من هؤلاء فقط.
+Oylar eşit çıktı. Yalnızca bu kişiler arasından seçin.|The vote was tied. Choose only among these people.|Deng wekhev derketin. Tenê ji nav van kesan hilbijêrin.|تعادلت الأصوات. اختاروا من بين هؤلاء فقط.
+Kim köyden gitsin? Oylar gizli.|Who should leave the village? Votes are secret.|Kî ji gund here? Deng veşartî ne.|من يغادر القرية؟ التصويت سري.
+Kartında bu geceki görevin yazıyor. Sonra bir isim seç.|Your card shows tonight's task. Then pick a name.|Li ser karta te erka îşev heye. Paşê navekî hilbijêre.|مهمة الليلة مكتوبة على بطاقتك. ثم اختر اسماً.
+Seçimimi onayla|Confirm my choice|Hilbijartina min piştrast bike|تأكيد اختياري
+Oyumu ver|Cast my vote|Dengê xwe bide|أدلِ بصوتي
+Oy verenler|Have voted|Yên deng dane|من صوّتوا
+Sabah oldu|Morning has come|Bû sibe|حل الصباح
+Bu gece sen elendin.|You were eliminated last night.|Îşev tu derketî.|لقد أُقصيت هذه الليلة.
+Bu gece köyden ayrıldı.|Left the village last night.|Îşev ji gund derket.|غادر القرية هذه الليلة.
+Herkes sağ salim|Everyone is safe|Her kes sax û silamet e|الجميع بخير
+Bu gece kimse elenmedi.|No one was eliminated last night.|Îşev kes derneket.|لم يُقصَ أحد هذه الليلة.
+Tartışma|Discussion|Gotûbêj|النقاش
+Kim vampir olabilir? Konuşun, dinleyin, ikna edin.|Who could be a vampire? Talk, listen, persuade.|Kî dikare vampîr be? Biaxivin, guhdarî bikin, îqna bikin.|من قد يكون مصاص دماء؟ تحدثوا واستمعوا وأقنعوا.
+Kim vampir olabilir?|Who could be a vampire?|Kî dikare vampîr be?|من قد يكون مصاص دماء؟
+Köy kararını verdi|The village has decided|Gund biryara xwe da|قررت القرية
+Oylamayla sen elendin.|You were voted out.|Bi dengdanê tu derketî.|أُقصيت بالتصويت.
+Oylamayla köyden gönderildi.|Voted out of the village.|Bi dengdanê ji gund hat şandin.|أُخرج من القرية بالتصويت.
+Köy karar veremedi|The village could not decide|Gund nekarî biryarê bide|لم تستطع القرية أن تقرر
+Kimse gitmedi|No one left|Kes neçû|لم يغادر أحد
+Oylar yine eşit kaldı ya da kimse oy vermedi.|The votes were tied again or no one voted.|Deng dîsa wekhev man an kesî deng neda.|تعادلت الأصوات مجدداً أو لم يصوّت أحد.
+Vampirler kazandı|The vampires won|Vampîr bi ser ketin|فاز مصاصو الدماء
+Köy kazandı|The village won|Gund bi ser ket|فازت القرية
+Burada kal: hakem yeni oyunu kurunca kendiliğinden katılırsın.|Stay here: you join automatically when the host sets up a new game.|Li vir bimîne: dema hakem lîstika nû ava bike tu bixweber tevlî dibî.|ابقَ هنا: ستنضم تلقائياً عندما يبدأ الحكم لعبة جديدة.
+Bu gece onu seçtin.|You picked them tonight.|Îşev te ew hilbijart.|اخترته هذه الليلة.
+Bu gece onu koruyorsun.|You are protecting them tonight.|Îşev tu wî diparêzî.|أنت تحميه هذه الليلة.
+Ondan şüphelendin. Bunu yalnızca hakem görür.|You suspected them. Only the host sees this.|Tu jê ketî gumanê. Vê tenê hakem dibîne.|شككت فيه. الحكم وحده يرى ذلك.
+Öbür vampirler|The other vampires|Vampîrên din|بقية مصاصي الدماء
+seçti:|picked:|hilbijart:|اختار:
+henüz seçmedi|has not picked yet|hê hilnebijartiye|لم يختر بعد
+Tek vampir sensin|You are the only vampire|Tenê vampîr tu yî|أنت مصاص الدماء الوحيد
+Öğrendiklerin|What you learned|Tiştên tu hîn bûyî|ما اكتشفته
+Dün gece koruduğun|Protected last night|Yê te şeva borî parast|من حميته الليلة الماضية
+Oyundan çıkmak için geri düğmesine yeniden dokun|Tap back again to leave the game|Ji bo derketina ji lîstikê dîsa pêl bişkoka paş bike|اضغط زر الرجوع مجدداً للخروج من اللعبة
+Köye dönülüyor|Returning to the village|Vegera gund|العودة إلى القرية
+Tam ekran|Full screen|Dîmendera tije|ملء الشاشة
+Tahta ekranı|Board screen|Dîmendera textê|شاشة السبورة
+Bağlan|Connect|Girê bide|اتصال
+Hakem bekleniyor|Waiting for the host|Li benda hakem in|بانتظار الحكم
+Oyun durduruldu|Game paused|Lîstik hat rawestandin|أُوقفت اللعبة مؤقتاً
+Karekodu okut ya da adresi açıp kodu yaz.|Scan the QR code, or open the address and enter the code.|Karekodê bixwîne an navnîşanê veke û kodê binivîse.|امسح رمز QR أو افتح العنوان واكتب الرمز.
+Kartlar dağıtıldı|The cards are dealt|Kart hatin belavkirin|وُزعت البطاقات
+Kartını kimseye göstermeden basılı tut.|Press and hold your card without showing anyone.|Karta xwe bêyî ku nîşanî kesî bidî pêl bike û bigire.|اضغط مطولاً على بطاقتك دون أن تريها لأحد.
+Herkes telefonuna baksın, kimse konuşmasın.|Eyes on your phones, no talking.|Bila her kes li telefona xwe binêre, kes neaxive.|لينظر الجميع إلى هواتفهم دون كلام.
+Roller dağıtıldı|The roles are dealt|Rol hatin belavkirin|وُزعت الأدوار
+Gece|Night|Şev|الليل
+Sabah|Morning|Sibe|الصباح
+Karar|Decision|Biryar|القرار
+Herkes kartına bakıyor.|Everyone is looking at their card.|Her kes li karta xwe dinêre.|الجميع ينظر إلى بطاقته.
+Vampirler, doktor ve büyücü seçim yapıyor.|The vampires, doctor and seer are choosing.|Vampîr, doktor û efsûnger hildibijêrin.|مصاصو الدماء والطبيب والعرّاف يختارون.
+Gecenin sonucu açıklanıyor.|The night's result is being announced.|Encama şevê tê ragihandin.|تُعلن نتيجة الليل.
+Söz oyuncularda.|The players have the floor.|Gotin ya lîstikvanan e.|الكلمة للاعبين.
+Gizli oylama sürüyor.|Secret voting is under way.|Dengdana veşartî didome.|التصويت السري جارٍ.
+Oylamanın sonucu açıklanıyor.|The vote result is being announced.|Encama dengdanê tê ragihandin.|تُعلن نتيجة التصويت.
+Hakem ekranı gizli|Host screen hidden|Dîmendera hakem veşartî ye|شاشة الحكم مخفية
+Ekranı göster|Show the screen|Dîmenderê nîşan bide|إظهار الشاشة
+Oyunu sen yönet|You run the game|Tu lîstikê birêve bibe|أدِر اللعبة بنفسك
+Rolleri, seçimleri ve oyları yalnızca sen görürsün. Oyuncular giriş yapmadan kodla katılır.|Only you see the roles, choices and votes. Players join with a code, no sign-in.|Rol, hilbijartin û dengan tenê tu dibînî. Lîstikvan bê têketin bi kodê tevlî dibin.|أنت وحدك ترى الأدوار والاختيارات والأصوات. ينضم اللاعبون بالرمز دون تسجيل دخول.
+Oyuncu olarak katıl|Join as a player|Wek lîstikvan tevlî bibe|انضم كلاعب
+Oyun sunucusuna ulaşılamadı, yeniden dene|Could not reach the game server, try again|Negihişt servera lîstikê, dîsa biceribîne|تعذر الوصول إلى خادم اللعبة، حاول مجدداً
+Oda kapandı|The room is closed|Ode hat girtin|أُغلقت الغرفة
+Bağlantın koptu, oyun duraklatıldı. Yeniden bağlanılıyor|You lost connection and the game is paused. Reconnecting|Girêdana te qut bû, lîstik rawestiya. Dîsa tê girêdan|انقطع اتصالك وتوقفت اللعبة. تجري إعادة الاتصال
+Oyunu durdurdun|You paused the game|Te lîstik rawestand|أوقفت اللعبة مؤقتاً
+Kopan oyuncu bekleniyor, dönünce süre kendiliğinden sürer|Waiting for the disconnected player, the clock resumes when they return|Li benda lîstikvanê qutbûyî ne, dema vegere dem bixweber didome|بانتظار اللاعب المنقطع، ويستأنف الوقت تلقائياً عند عودته
+Oyuncular karekodu okutsun ya da kodu yazsın|Players scan the QR code or enter the code|Bila lîstikvan karekodê bixwînin an kodê binivîsin|ليمسح اللاعبون رمز QR أو يكتبوا الرمز
+Tahta ekranını aç|Open the board screen|Dîmendera textê veke|افتح شاشة السبورة
+Deneme oyuncusu ekle|Add a test player|Lîstikvanê ceribandinê lê zêde bike|أضف لاعباً تجريبياً
+Rolleri dağıt ve başlat|Deal the roles and start|Rolan belav bike û dest pê bike|وزّع الأدوار وابدأ
+Odayı kapat|Close the room|Odeyê bigire|أغلق الغرفة
+Oda kilitli, kilidi aç|Room locked, unlock it|Ode kilîtkirî ye, veke|الغرفة مقفلة، افتحها
+Yeni girişi kapat|Lock the room|Têketinên nû bigire|أوقف الانضمام
+deneme|test|ceribandin|تجريبي
+koptu|offline|qut bû|منقطع
+Henüz kimse katılmadı.|No one has joined yet.|Hê kes tevlî nebûye.|لم ينضم أحد بعد.
+Roller|Roles|Rol|الأدوار
+Sayılar kişi sayısına göre kendiliğinden ayarlanıyor.|The numbers adjust to the player count.|Hejmar li gorî hejmara lîstikvanan bixweber têne sazkirin.|تُضبط الأعداد تلقائياً حسب عدد اللاعبين.
+Önerilen sayılara dön|Use the suggested numbers|Vegere hejmarên pêşniyarkirî|العودة إلى الأعداد المقترحة
+Başlamak için en az 5 oyuncu gerekir|At least 5 players are needed to start|Ji bo destpêkê herî kêm 5 lîstikvan pêwîst in|يلزم 5 لاعبين على الأقل للبدء
+Vampir sayısı oyuncuların yarısından az olmalı|Vampires must be fewer than half the players|Divê hejmara vampîran ji nîvê lîstikvanan kêmtir be|يجب أن يكون عدد مصاصي الدماء أقل من نصف اللاعبين
+Rol sayısı oyuncu sayısını geçiyor|There are more roles than players|Hejmara rolan ji ya lîstikvanan zêdetir e|عدد الأدوار أكبر من عدد اللاعبين
+Oyunun geçmişi|Game history|Dîroka lîstikê|سجل اللعبة
+Roller aşağıda. İstersen sınıfa sen açıkla.|The roles are below. You can announce them to the class.|Rol li jêr in. Eger bixwazî tu ji polê re eşkere bike.|الأدوار في الأسفل. يمكنك إعلانها للصف.
+Oylamaya geç|Go to voting|Derbasî dengdanê bibe|انتقل إلى التصويت
+Geceyi bitir|End the night|Şevê biqedîne|أنهِ الليل
+Oylamayı bitir|End the voting|Dengdanê biqedîne|أنهِ التصويت
+Sonraki aşama|Next phase|Qonaxa din|المرحلة التالية
+Sürdür|Resume|Bidomîne|استئناف
+30 saniye|30 seconds|30 çirke|30 ثانية
+Kopanı bekle|Wait for offline|Li benda qutbûyî be|انتظر المنقطع
+Hakem ekranı gizle|Hide host screen|Dîmendera hakem veşêre|إخفاء شاشة الحكم
+Yaşayan|In the game|Yên mayî|الباقون
+Kopan|Offline|Qutbûyî|المنقطعون
+Rolünü gören|Seen their role|Yên rola xwe dîtine|من رأوا أدوارهم
+Seçimini yapan|Have chosen|Yên hilbijartine|من اختاروا
+Oy veren|Have voted|Yên deng dane|من صوّتوا
+Vampirlerin seçimi|The vampires' choice|Hilbijartina vampîran|اختيار مصاصي الدماء
+Oylar|Votes|Deng|الأصوات
+Dün gece|Last night|Şeva borî|الليلة الماضية
+Çıktı|Left|Derket|خرج
+Kartını gördü|Saw the card|Karta xwe dît|رأى بطاقته
+Bekleniyor|Waiting|Tê payîn|بالانتظار
+Oy veren olmadı|No one voted|Kesî deng neda|لم يصوّت أحد
+gönderildi|sent away|hat şandin|أُخرج
+Çıkan|Left|Yê derketî|الخارج
+Vampirler:|Vampires:|Vampîr:|مصاصو الدماء:
+Vampirler seçim yapmadı|The vampires made no choice|Vampîran hilnebijart|لم يختر مصاصو الدماء أحداً
+Korunan:|Protected:|Yê parastî:|المحمي:
+Büyücünün baktığı:|Seen by the seer:|Yê efsûnger lê nêrî:|من رآه العرّاف:
+Kimse elenmedi|No one was eliminated|Kes derneket|لم يُقصَ أحد
+Emin misin? Yeniden dokun|Are you sure? Tap again|Tu piştrast î? Dîsa pêl bike|هل أنت متأكد؟ اضغط مجدداً
+Oyundan çıkarılırsa bu oyuna geri dönemez.|Once removed, they cannot return to this game.|Heke bê derxistin nikare vegere vê lîstikê.|إذا أُخرج فلن يستطيع العودة إلى هذه اللعبة.
+Çoğu internet yokken de oynanır, reklam yok.|Most play offline too, no ads.|Piraniya wan bê înternet jî tên lîstin, reklam tune.|معظمها يعمل دون إنترنت، وبلا إعلانات.
+Odaya katılma karekodu|QR code to join the room|Karekoda tevlîbûna odeyê|رمز QR للانضمام إلى الغرفة
+Oyundan çıkar|Remove from game|Ji lîstikê derxe|أخرجه من اللعبة
 `,
 
   /* {n} = sayı, {a} = metin (sözlükten geçirilir), {b} = metin (aynen). [Türkçe, English, Kurdî, العربية] */
   kaliplar: [
+    ["{n} kişi köyde", "{n} people in the village", "{n} kes li gund in", "{n} في القرية"], ["Gece {n}", "Night {n}", "Şev {n}", "الليلة {n}"], ["{n} oyuncu", "{n} players", "{n} lîstikvan", "{n} لاعبين"],
+    ["{a} azalt", "Decrease: {a}", "Kêm bike: {a}", "إنقاص: {a}"], ["{a} artır", "Increase: {a}", "Zêde bike: {a}", "زيادة: {a}"],
     ["{b}–{c} tarihleri arasında yurdumuzda ({d}) menüsü verilecektir.", "Between {b} and {c} our dorm serves this menu: {d}.", "Di navbera {b} û {c} de li wargeha me ev menu tê dayîn: {d}.", "بين {b} و{c} تُقدَّم في سكننا هذه القائمة: {d}."],
+    ["{n} oyuncu bulundu", "{n} players found", "{n} lîstikvan hatin dîtin", "تم العثور على {n} لاعبين"],
+    ["{n}. oldun", "You came {n}", "Tu bûyî yê {n}.", "حللت في المركز {n}"],
+    ["{n}. soru", "Question {n}", "Pirsa {n}.", "السؤال {n}"],
     ["İlk 10’a {n} puan kaldı", "{n} points to the top 10", "{n} puan ji bo 10ên pêşîn ma", "بقي {n} نقطة لدخول أول 10"],
     ["İlk 10’a {n} ms kaldı", "{n} ms to the top 10", "{n} ms ji bo 10ên pêşîn ma", "بقي {n} مللي ثانية لدخول أول 10"],
     ["Öndekine {n} puan kaldı", "{n} points to the next player", "{n} puan ji bo yê pêş te ma", "بقي {n} نقطة للاعب الذي أمامك"],
@@ -2599,6 +3138,7 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["{n} sana sağlık, başarı ve bol mutluluk getirsin.", "May {n} bring you health, success and happiness.", "Bila {n} ji te re tenduristî, serkeftin û bextewarî bîne.", "نتمنى أن يحمل لك عام {n} الصحة والنجاح والسعادة."],
     ["Ramazan'ın {n}. günü", "Day {n} of Ramadan", "Roja {n}. a Remezanê", "اليوم {n} من رمضان"],
     ["{n}/{m}. gün", "Day {n}/{m}", "Roj {n}/{m}", "اليوم {n}/{m}"],
+    ["{a} {n}. gün", "{a}, day {n}", "{a}, roja {n}.", "{a}، اليوم {n}"],
     ["{n}. gün", "Day {n}", "Roja {n}.", "اليوم {n}"],
     ["Ulusal Egemenlik ve Çocuk Bayramımızın {n}. yılı kutlu olsun.", "Happy {n}th anniversary of National Sovereignty and Children's Day.", "Salvegera {n}. a Cejna Serweriya Neteweyî û Zarokan pîroz be.", "الذكرى {n} لعيد السيادة الوطنية والطفل مباركة."],
     ["Atatürk'ü Anma, Gençlik ve Spor Bayramımızın {n}. yılı kutlu olsun.", "Happy {n}th anniversary of Youth and Sports Day.", "Salvegera {n}. a Cejna Ciwan û Werzişê pîroz be.", "الذكرى {n} لعيد الشباب والرياضة مباركة."],
@@ -2644,7 +3184,7 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["Metin kopyalandı. Şu adrese gönder: {b}", "Text copied. Send it to: {b}", "Nivîs hat kopîkirin. Bişîne vê navnîşanê: {b}", "تم نسخ النص. أرسله إلى: {b}"],
     ["Kopyalanamadı. Bize şu adresten yazabilirsin: {b}", "Could not copy. You can write to us at: {b}", "Nehat kopîkirin. Tu dikarî ji me re binivîsî: {b}", "تعذّر النسخ. يمكنك مراسلتنا على: {b}"],
     ["Kod atölyesi · {n} soru", "Code lab · {n} questions", "Atolyeya kodê · {n} pirs", "ورشة البرمجة · {n} أسئلة"],
-    ["{n} sayfa not", "{n} pages of notes", "{n} rûpel nîşe", "{n} صفحات ملاحظات"],
+    ["{n} sayfa", "{n} pages", "{n} rûpel", "{n} صفحات"], ["{n} / {m} ünite tamam", "{n} / {m} units done", "{n} / {m} yekîne qediyan", "اكتملت {n} / {m} وحدات"], ["{n} / {m} soru", "{n} / {m} questions", "{n} / {m} pirs", "{n} / {m} أسئلة"], ["%{n} doğru", "{n}% correct", "%{n} rast", "{n}% صحيحة"], ["Test sonucu · %{n}", "Test result · {n}%", "Encama testê · %{n}", "نتيجة الاختبار · {n}%"], ["{n} sayfa not", "{n} pages of notes", "{n} rûpel nîşe", "{n} صفحات ملاحظات"],
     ["{n} dk", "{n} min", "{n} deq", "{n} دقيقة"],
     ["{n} dk okuma", "{n} min read", "{n} deq xwendin", "قراءة {n} دقائق"],
     ["Ünite {n}", "Unit {n}", "Unîte {n}", "الوحدة {n}"],
@@ -2691,6 +3231,44 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["{b} KYK Kız Öğrenci Yurdu", "{b} KYK Women's Dorm", "Wargeha Keçan a KYK ya {b}", "سكن {b} للطالبات (KYK)"],
     ["Geri: {a}", "Back: {a}", "Paş: {a}", "رجوع: {a}"],
     ["{n} yıldız", "{n} stars", "{n} stêrk", "{n} نجوم"],
+    ["{n}. bölüm", "Level {n}", "Asta {n}", "المرحلة {n}"],
+    ["{n} / {m} bölüm", "{n} / {m} levels", "{n} / {m} ast", "{n} / {m} مرحلة"],
+    ["{n} sayısına ulaş", "Reach {n}", "Bigihîje {n}", "صِل إلى {n}"],
+    ["{n} kez {m} yap", "Make {m} {n} times", "{n} caran {m} çêke", "اصنع {m} عدد {n} مرات"],
+    ["{n} yapılan", "{n}s made", "{n} çêkirî", "ما صُنع من {n}"],
+    ["{n} buzu da kır", "Break all {n} ice blocks", "Her {n} qeşayan bişkîne", "اكسر كل قطع الجليد ({n})"],
+    ["En çok {n} hamle", "At most {n} moves", "Herî zêde {n} gav", "{n} حركة كحد أقصى"],
+    ["{n} kutuyu doldur", "Fill in {n} cells", "{n} qutiyan tije bike", "املأ {n} خانة"],
+    ["{n} çifti bul", "Find {n} pairs", "{n} cotan bibîne", "جد {n} أزواج"],
+    ["{n} üçlüyü bul", "Find {n} triples", "{n} sêliyan bibîne", "جد {n} ثلاثيات"],
+    ["En çok {n} kez iki kart aç", "Flip two cards at most {n} times", "Herî zêde {n} caran du kartan veke", "اكشف بطاقتين {n} مرة كحد أقصى"],
+    ["En çok {n} kez üç kart aç", "Flip three cards at most {n} times", "Herî zêde {n} caran sê kartan veke", "اكشف ثلاث بطاقات {n} مرة كحد أقصى"],
+    ["{n} saniyen var", "You have {n} seconds", "{n} saniyeyên te hene", "لديك {n} ثانية"],
+    ["Her {n} yanlışta kapalı kartlar yer değiştirir", "Hidden cards swap after every {n} misses", "Piştî her {n} şaşiyan kartên girtî cih diguherînin", "تتبدل البطاقات المغلقة بعد كل {n} أخطاء"],
+    ["{n} kelimeyi bul", "Find {n} words", "{n} peyvan bibîne", "جد {n} كلمات"],
+    ["{n} sorudan en az {m} tanesini bil", "Get at least {m} of {n} questions right", "Ji {n} pirsan herî kêm {m} bersivê rast bide", "أجب عن {m} من {n} أسئلة على الأقل"],
+    ["Yeşil yanınca dokun: ortalama {n} ms ya da daha hızlı", "Tap on green: average {n} ms or faster", "Li kesk bixe: navînî {n} ms an zûtir", "المس عند الأخضر: بمعدل {n} م.ث أو أسرع"],
+    ["Tiz sesi duyunca dokun: ortalama {n} ms ya da daha hızlı", "Tap on the high note: average {n} ms or faster", "Li dengê zirav bixe: navînî {n} ms an zûtir", "المس عند النغمة الحادة: بمعدل {n} م.ث أو أسرع"],
+    ["Yalnızca istenen şekle dokun, {n} şekil geçecek", "Tap only the requested shape, {n} shapes in all", "Tenê li şiklê xwestî bixe, {n} şikil dê derbas bibin", "المس الشكل المطلوب فقط، سيمر {n} شكلًا"],
+    ["Yazı ile rengi aynıysa dokun, {n} yazı geçecek", "Tap if the word matches its colour, {n} words in all", "Heke nivîs û reng yek bin bixe, {n} nivîs dê derbas bibin", "المس إذا طابقت الكلمة لونها، ستمر {n} كلمة"],
+    ["{n} kutuyu yandığı sırayla bas", "Repeat {n} boxes in order", "{n} qutiyan bi rêza ku vêketine bixe", "كرر {n} مربعات بالترتيب"],
+    ["{n} kutuyu yandığının tersi sırayla bas", "Repeat {n} boxes in reverse", "{n} qutiyan berevajî bixe", "كرر {n} مربعات بترتيب معكوس"],
+    ["1’den başlayıp {n} sayıya sırayla dokun, {m} saniyen var", "Tap {n} numbers in order from 1, you have {m} seconds", "Ji 1ê dest pê bike û bi rêzê li {n} hejmaran bixe, {m} saniyeyên te hene", "المس {n} رقمًا بالترتيب بدءًا من 1، لديك {m} ثانية"],
+    ["{n} tabak topla", "Collect {n} plates", "{n} firaqan berhev bike", "اجمع {n} أطباق"],
+    ["{n} tabağı numara sırasıyla topla", "Collect {n} plates in number order", "{n} firaqan bi rêza hejmaran berhev bike", "اجمع {n} أطباق بترتيب الأرقام"],
+    ["Bu tabaktan {n} tane topla", "Collect {n} of this plate", "Ji vê firaqê {n} heban berhev bike", "اجمع {n} من هذا الطبق"],
+    ["{n} halkadan sırayla geç", "Go through {n} rings in order", "Bi rêzê di {n} xelekan re derbas bibe", "اعبر {n} حلقات بالترتيب"],
+    ["{n} saniye ayakta kal, en az {m} tabak topla", "Survive {n} seconds and collect at least {m} plates", "{n} saniyeyan li ser xwe bimîne, herî kêm {m} firaqan berhev bike", "اصمد {n} ثانية واجمع {m} أطباق على الأقل"],
+    ["Süren {n} saniye", "You have {n} seconds", "Dema te {n} saniye ye", "لديك {n} ثانية"],
+    ["Üç yıldız için {n} tabak", "{n} plates for three stars", "Ji bo sê stêrkan {n} firaq", "{n} طبقًا لثلاث نجوم"],
+    ["Üç yıldız için {n} saniye", "{n} seconds for three stars", "Ji bo sê stêrkan {n} saniye", "{n} ثانية لثلاث نجوم"],
+    ["+{n} elmas", "+{n} diamonds", "+{n} elmas", "+{n} ألماس"],
+    ["{n} elmas daha gerekiyor", "{n} more diamonds needed", "Hê {n} elmas pêwîst in", "تحتاج إلى {n} ألماسة أخرى"],
+    ["{n} bölüm geç", "Complete {n} levels", "{n} astan derbas bike", "اجتز {n} مراحل"],
+    ["Sonsuz modda {n} puana ulaş", "Reach {n} points in endless mode", "Di moda bêdawî de bigihîje {n} puanan", "صِل إلى {n} نقطة في الوضع اللانهائي"],
+    ["{n} tabak topla, yuvaya gir", "Collect {n} plates, then enter the nest", "{n} firaqan berhev bike, têkeve hêlînê", "اجمع {n} أطباق ثم ادخل العش"],
+    ["{n} halkadan sırayla geç, yuvaya gir", "Go through {n} rings in order, then enter the nest", "Bi rêzê di {n} xelekan re derbas bibe, têkeve hêlînê", "اعبر {n} حلقات بالترتيب ثم ادخل العش"],
+    ["{n} saniyede bitir", "Finish in {n} seconds", "Di {n} saniyeyan de biqedîne", "أنهِها في {n} ثانية"],
     ["{n} gram", "{n} g", "{n} g", "{n} غ"],
     ["{n} Güneş attı", "played {n} Sun(s)", "{n} Roj avêt", "لعب {n} شمس"], ["{n} Güneş attın", "You played {n} Sun(s)", "Te {n} Roj avêt", "لعبت {n} شمس"],
     ["{n} Ay attı", "played {n} Moon(s)", "{n} Heyv avêt", "لعب {n} قمر"], ["{n} Ay attın", "You played {n} Moon(s)", "Te {n} Heyv avêt", "لعبت {n} قمر"],
@@ -2703,6 +3281,7 @@ Paylaşılacak menü görseli|Menu image to share|Wêneyê menuyê ji bo parveki
     ["{n} yanlış", "{n} wrong", "{n} şaş", "{n} أخطاء"],
     ["{n} kart", "{n} cards", "{n} kart", "{n} بطاقات"],
     ["{n} / {m} ünite", "{n} / {m} units", "{n} / {m} yekîne", "{n} / {m} وحدات"],
+    ["Bitmesine {n} gün kaldı", "{n} days until they end", "{n} roj maye ku biqede", "بقي {n} أيام على الانتهاء"],
     ["{n} gün kaldı", "{n} days left", "{n} roj man", "بقي {n} أيام"],
     ["Yeniden çöz ({n})", "Solve again ({n})", "Dîsa çareser bike ({n})", "حلها مجددًا ({n})"],
     ["İndiriliyor %{n}", "Downloading {n}%", "Tê daxistin %{n}", "جارٍ التنزيل {n}%"],

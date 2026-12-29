@@ -1,0 +1,248 @@
+# Edebiyat 2
+"Saatleri Ayarlama Enstitüsü" romanının yazarı kimdir?|Ahmet Hamdi Tanpınar|Orhan Kemal|Peyami Safa|Kemal Tahir
+"Huzur" romanının yazarı kimdir?|Ahmet Hamdi Tanpınar|Reşat Nuri Güntekin|Yakup Kadri|Refik Halit
+"Kuyucaklı Yusuf" romanının yazarı kimdir?|Sabahattin Ali|Yaşar Kemal|Fakir Baykurt|Orhan Kemal
+"Yaban" romanının yazarı kimdir?|Yakup Kadri Karaosmanoğlu|Halide Edib Adıvar|Ömer Seyfettin|Reşat Nuri Güntekin
+"Sinekli Bakkal" romanının yazarı kimdir?|Halide Edib Adıvar|Yakup Kadri|Hüseyin Rahmi Gürpınar|Peyami Safa
+"Aşk-ı Memnu" romanının yazarı kimdir?|Halit Ziya Uşaklıgil|Mehmet Rauf|Namık Kemal|Recaizade Mahmut Ekrem
+"Eylül" romanının yazarı kimdir?|Mehmet Rauf|Halit Ziya Uşaklıgil|Tevfik Fikret|Cenap Şahabettin
+"Çalıkuşu" romanının yazarı kimdir?|Reşat Nuri Güntekin|Halide Edib Adıvar|Peyami Safa|Refik Halit Karay
+"Kaşağı" hikâyesinin yazarı kimdir?|Ömer Seyfettin|Sait Faik Abasıyanık|Memduh Şevket Esendal|Orhan Kemal
+"Masumiyet Müzesi" romanının yazarı kimdir?|Orhan Pamuk|Elif Şafak|Zülfü Livaneli|Ahmet Ümit
+"Fatih-Harbiye" romanının yazarı kimdir?|Peyami Safa|Tarık Buğra|Orhan Kemal|Kemal Tahir
+"Safahat" adlı şiir kitabı kimindir?|Mehmet Âkif Ersoy|Yahya Kemal Beyatlı|Tevfik Fikret|Ziya Gökalp
+"Kendi Gök Kubbemiz" kitabı hangi şairindir?|Yahya Kemal Beyatlı|Ahmet Haşim|Cahit Sıtkı Tarancı|Nâzım Hikmet
+"Otuz Beş Yaş" şiiri kime aittir?|Cahit Sıtkı Tarancı|Orhan Veli Kanık|Attilâ İlhan|Necip Fazıl Kısakürek
+"İstanbul'u Dinliyorum" şiiri kime aittir?|Orhan Veli Kanık|Yahya Kemal Beyatlı|Cemal Süreya|Edip Cansever
+"Memleketimden İnsan Manzaraları" kimin eseridir?|Nâzım Hikmet|Orhan Veli Kanık|Can Yücel|Ahmed Arif
+"Hasretinden Prangalar Eskittim" kimin kitabıdır?|Ahmed Arif|Cemal Süreya|Turgut Uyar|Attilâ İlhan
+"Kaldırımlar" şiiri kime aittir?|Necip Fazıl Kısakürek|Ahmet Haşim|Cahit Külebi|Ziya Osman Saba
+"Vatan yahut Silistre" oyununun yazarı kimdir?|Namık Kemal|Şinasi|Ziya Paşa|Abdülhak Hamit
+"Şair Evlenmesi" adlı oyunun yazarı kimdir?|Şinasi|Namık Kemal|Ahmet Vefik Paşa|Haldun Taner
+"Araba Sevdası" romanının yazarı kimdir?|Recaizade Mahmut Ekrem|Ahmet Mithat Efendi|Samipaşazade Sezai|Namık Kemal
+"Romeo ve Juliet" kimin eseridir?|William Shakespeare|Molière|Goethe|Dante
+"Savaş ve Barış" romanının yazarı kimdir?|Lev Tolstoy|Fyodor Dostoyevski|Anton Çehov|Maksim Gorki
+"Anna Karenina" romanının yazarı kimdir?|Lev Tolstoy|Ivan Turgenyev|Nikolay Gogol|Aleksandr Puşkin
+"Dönüşüm" adlı eserin yazarı kimdir?|Franz Kafka|Albert Camus|Stefan Zweig|Thomas Mann
+"Satranç" adlı uzun öykünün yazarı kimdir?|Stefan Zweig|Franz Kafka|Hermann Hesse|Heinrich Böll
+"Yabancı" romanının yazarı kimdir?|Albert Camus|Jean-Paul Sartre|André Gide|Marcel Proust
+"Fareler ve İnsanlar" kitabının yazarı kimdir?|John Steinbeck|Ernest Hemingway|Mark Twain|Jack London
+"Yaşlı Adam ve Deniz" kitabının yazarı kimdir?|Ernest Hemingway|John Steinbeck|Herman Melville|William Faulkner
+"Beyaz Diş" romanının yazarı kimdir?|Jack London|Mark Twain|Jules Verne|Charles Dickens
+"Oliver Twist" romanının yazarı kimdir?|Charles Dickens|Jane Austen|Oscar Wilde|Thomas Hardy
+"Denizler Altında Yirmi Bin Fersah" kimin eseridir?|Jules Verne|H. G. Wells|Alexandre Dumas|Daniel Defoe
+"Robinson Crusoe" romanının yazarı kimdir?|Daniel Defoe|Jonathan Swift|Jules Verne|Robert Louis Stevenson
+"Harry Potter" dizisinin yazarı kimdir?|J. K. Rowling|J. R. R. Tolkien|C. S. Lewis|Suzanne Collins
+"Yüzüklerin Efendisi" kimin eseridir?|J. R. R. Tolkien|George R. R. Martin|C. S. Lewis|Ursula K. Le Guin
+# Edebiyat 3
+Türk edebiyatının ilk yerli romanı sayılan eser hangisidir?|Taaşşuk-ı Talat ve Fitnat|İntibah|Araba Sevdası|Sergüzeşt
+"Taaşşuk-ı Talat ve Fitnat"ın yazarı kimdir?|Şemsettin Sami|Namık Kemal|Ahmet Mithat Efendi|Şinasi
+İlk edebî roman sayılan "İntibah" kimindir?|Namık Kemal|Şemsettin Sami|Halit Ziya Uşaklıgil|Nabizade Nâzım
+Köyü konu alan ilk önemli eserlerden "Karabibik" kimindir?|Nabizade Nâzım|Ebubekir Hâzım|Samipaşazade Sezai|Ömer Seyfettin
+Servetifünun döneminin önde gelen şairi kimdir?|Tevfik Fikret|Orhan Veli|Ziya Paşa|Mehmet Emin Yurdakul
+Garip akımının üç şairinden biri kimdir?|Oktay Rifat|Cemal Süreya|İlhan Berk|Ece Ayhan
+Orhan Veli ile birlikte Garip kitabını çıkaran, "Rahatı Kaçan Ağaç"ın şairi kimdir?|Melih Cevdet Anday|Sezai Karakoç|Turgut Uyar|Asaf Hâlet Çelebi
+"Üvercinka" kitabı hangi İkinci Yeni şairine aittir?|Cemal Süreya|Edip Cansever|Turgut Uyar|İlhan Berk
+"Yerçekimli Karanfil" kimin şiir kitabıdır?|Edip Cansever|Cemal Süreya|Behçet Necatigil|Sezai Karakoç
+"Mona Roza" şiiri kime aittir?|Sezai Karakoç|Necip Fazıl Kısakürek|Ahmet Muhip Dıranas|Attilâ İlhan
+"Ben Sana Mecburum" şiiri kime aittir?|Attilâ İlhan|Ümit Yaşar Oğuzcan|Özdemir Asaf|Ahmed Arif
+"Fahriye Abla" şiiri kime aittir?|Ahmet Muhip Dıranas|Cahit Sıtkı Tarancı|Orhan Veli Kanık|Ahmet Kutsi Tecer
+"Lüzumsuz Adam" öykü kitabı kimindir?|Sait Faik Abasıyanık|Ömer Seyfettin|Sabahattin Ali|Haldun Taner
+"Keşanlı Ali Destanı" oyununun yazarı kimdir?|Haldun Taner|Turgut Özakman|Musahipzade Celal|Necati Cumalı
+"Devlet Ana" romanının yazarı kimdir?|Kemal Tahir|Tarık Buğra|Yaşar Kemal|Attilâ İlhan
+"Osmancık" romanının yazarı kimdir?|Tarık Buğra|Kemal Tahir|Feridun Fazıl Tülbentçi|Peyami Safa
+"Anayurt Oteli" romanının yazarı kimdir?|Yusuf Atılgan|Oğuz Atay|Bilge Karasu|Ferit Edgü
+"Aylak Adam" romanının yazarı kimdir?|Yusuf Atılgan|Oğuz Atay|Orhan Pamuk|Leylâ Erbil
+"Bereketli Topraklar Üzerinde" romanının yazarı kimdir?|Orhan Kemal|Yaşar Kemal|Fakir Baykurt|Kemal Bilbaşar
+"Yılanların Öcü" romanının yazarı kimdir?|Fakir Baykurt|Mahmut Makal|Orhan Kemal|Talip Apaydın
+"Bizim Köy" kitabının yazarı kimdir?|Mahmut Makal|Fakir Baykurt|Yaşar Kemal|Reşat Enis
+Orhan Pamuk Nobel Edebiyat Ödülü'nü hangi yıl aldı?|2006|2002|2010|1998
+"Su Kasidesi" kimin eseridir?|Fuzûlî|Bâkî|Nedim|Nef'î
+"Leylâ ile Mecnun" mesnevisiyle tanınan divan şairi kimdir?|Fuzûlî|Nâbî|Şeyh Galip|Bâkî
+"Hüsn ü Aşk" kimin eseridir?|Şeyh Galip|Nedim|Nâbî|Nef'î
+Hicivleriyle tanınan ve "Sihâm-ı Kazâ"nın şairi olan kimdir?|Nef'î|Bâkî|Nedim|Şeyhî
+Lale Devri'nin ünlü şairi kimdir?|Nedim|Nâbî|Fuzûlî|Ahmedî
+"Garibnâme" adlı eserin yazarı kimdir?|Âşık Paşa|Yunus Emre|Mevlânâ|Sultan Veled
+"Vesiletü'n-Necât" (Mevlid) kimin eseridir?|Süleyman Çelebi|Âşık Paşa|Hacı Bayram Velî|Eşrefoğlu Rûmî
+"Atabetü'l-Hakayık" adlı eserin yazarı kimdir?|Edip Ahmet Yüknekî|Yusuf Has Hacib|Kaşgarlı Mahmud|Ahmed Yesevî
+"Divân-ı Hikmet" kime aittir?|Ahmed Yesevî|Yunus Emre|Hacı Bektaş Velî|Kaygusuz Abdal
+"İlahi Komedya" kimin eseridir?|Dante|Petrarca|Boccaccio|Tasso
+"Decameron" kimin eseridir?|Boccaccio|Dante|Petrarca|Machiavelli
+"Faust" kimin eseridir?|Goethe|Schiller|Heine|Brecht
+"Cimri" oyununun yazarı kimdir?|Molière|Racine|Corneille|Voltaire
+"Madame Bovary" romanının yazarı kimdir?|Gustave Flaubert|Honoré de Balzac|Émile Zola|Stendhal
+"Kırmızı ve Siyah" romanının yazarı kimdir?|Stendhal|Balzac|Flaubert|Victor Hugo
+"Germinal" romanının yazarı kimdir?|Émile Zola|Balzac|Maupassant|Proust
+"Ölü Canlar" romanının yazarı kimdir?|Nikolay Gogol|Ivan Turgenyev|Anton Çehov|Lev Tolstoy
+"Babalar ve Oğullar" romanının yazarı kimdir?|Ivan Turgenyev|Fyodor Dostoyevski|Nikolay Gogol|Maksim Gorki
+"Vişne Bahçesi" oyununun yazarı kimdir?|Anton Çehov|Aleksandr Puşkin|Lev Tolstoy|Henrik Ibsen
+"Bir Bebek Evi" (Nora) oyununun yazarı kimdir?|Henrik Ibsen|August Strindberg|Anton Çehov|Bertolt Brecht
+"Yüzyıllık Yalnızlık" romanının yazarı kimdir?|Gabriel García Márquez|Jorge Luis Borges|Pablo Neruda|Mario Vargas Llosa
+"Gurur ve Önyargı" romanının yazarı kimdir?|Jane Austen|Emily Brontë|Virginia Woolf|Mary Shelley
+"Frankenstein" romanının yazarı kimdir?|Mary Shelley|Bram Stoker|Edgar Allan Poe|Emily Brontë
+"Uğultulu Tepeler" romanının yazarı kimdir?|Emily Brontë|Jane Austen|Charlotte Brontë|George Eliot
+"Dorian Gray'in Portresi" kimin romanıdır?|Oscar Wilde|Charles Dickens|Thomas Hardy|James Joyce
+"Ulysses" romanının yazarı kimdir?|James Joyce|Virginia Woolf|Samuel Beckett|T. S. Eliot
+"Godot'yu Beklerken" oyununun yazarı kimdir?|Samuel Beckett|Eugène Ionesco|Bertolt Brecht|Arthur Miller
+"Moby Dick" romanının yazarı kimdir?|Herman Melville|Ernest Hemingway|Mark Twain|Jack London
+"Cesur Yeni Dünya" romanının yazarı kimdir?|Aldous Huxley|George Orwell|Ray Bradbury|H. G. Wells
+"Fahrenheit 451" romanının yazarı kimdir?|Ray Bradbury|Isaac Asimov|Aldous Huxley|Philip K. Dick
+"Vakıf" (Foundation) dizisinin yazarı kimdir?|Isaac Asimov|Arthur C. Clarke|Frank Herbert|Ray Bradbury
+"Dune" romanının yazarı kimdir?|Frank Herbert|Isaac Asimov|Ursula K. Le Guin|Philip K. Dick
+"Mülksüzler" romanının yazarı kimdir?|Ursula K. Le Guin|Margaret Atwood|Doris Lessing|Frank Herbert
+# Sanat ve müzik 2
+Sistine Şapeli'nin tavanını kim resmetti?|Michelangelo|Raffaello|Leonardo da Vinci|Botticelli
+"Davut" heykelinin en ünlüsü hangi sanatçıya aittir?|Michelangelo|Rodin|Donatello|Bernini
+"Çığlık" tablosu kime aittir?|Edvard Munch|Vincent van Gogh|Gustav Klimt|Paul Gauguin
+"Öpücük" adlı altın yaldızlı tablo kime aittir?|Gustav Klimt|Edvard Munch|Henri Matisse|Claude Monet
+"Belleğin Azmi" (eriyen saatler) tablosu kime aittir?|Salvador Dalí|Joan Miró|René Magritte|Pablo Picasso
+Mona Lisa hangi müzede sergilenir?|Louvre|Prado|Uffizi|Hermitage
+Louvre Müzesi hangi şehirdedir?|Paris|Londra|Roma|Madrid
+"Nilüferler" dizisiyle tanınan izlenimci ressam kimdir?|Claude Monet|Edgar Degas|Paul Cézanne|Auguste Renoir
+"Düşünen Adam" heykeli kime aittir?|Auguste Rodin|Michelangelo|Constantin Brâncuși|Alberto Giacometti
+Kırmızı ile sarı karıştırılınca hangi renk elde edilir?|Turuncu|Mor|Yeşil|Kahverengi
+Mavi ile sarı boya karıştırılınca hangi renk elde edilir?|Yeşil|Mor|Turuncu|Gri
+Standart bir gitarda kaç tel vardır?|6|4|7|5
+Müzikte kaç ana nota vardır?|7|5|8|12
+Aşağıdakilerden hangisi vurmalı çalgıdır?|Davul|Keman|Flüt|Obua
+Aşağıdakilerden hangisi üflemeli çalgıdır?|Ney|Ud|Kanun|Kemençe
+Aşağıdakilerden hangisi telli çalgıdır?|Bağlama|Zurna|Def|Kaval
+Bir orkestrayı yöneten kişiye ne denir?|Şef|Solist|Bariton|Libretto
+"Dört Mevsim" adlı keman konçertoları kimindir?|Antonio Vivaldi|Johann Sebastian Bach|Joseph Haydn|Frédéric Chopin
+"Kuğu Gölü" balesinin bestecisi kimdir?|Pyotr İlyiç Çaykovski|Igor Stravinski|Sergey Prokofyev|Ludwig van Beethoven
+Sessiz sinemanın "Şarlo" karakterini kim canlandırdı?|Charlie Chaplin|Buster Keaton|Harold Lloyd|Stan Laurel
+# Sanat ve müzik 3
+"Venüs'ün Doğuşu" tablosu kime aittir?|Sandro Botticelli|Raffaello|Tiziano|Caravaggio
+"Atina Okulu" freski kime aittir?|Raffaello|Michelangelo|Leonardo da Vinci|Giotto
+"Gece Devriyesi" tablosu kime aittir?|Rembrandt|Johannes Vermeer|Rubens|Jan van Eyck
+"İnci Küpeli Kız" tablosu kime aittir?|Johannes Vermeer|Rembrandt|Frans Hals|Diego Velázquez
+"Nedimeler" (Las Meninas) tablosu kime aittir?|Diego Velázquez|Francisco Goya|El Greco|Pablo Picasso
+Kübizmin öncülerinden biri Picasso ile birlikte kimdir?|Georges Braque|Henri Matisse|Salvador Dalí|Claude Monet
+"Campbell Çorba Konserveleri" ile tanınan pop art sanatçısı kimdir?|Andy Warhol|Roy Lichtenstein|Jackson Pollock|Mark Rothko
+"Bu bir pipo değildir" yazılı tablo kime aittir?|René Magritte|Salvador Dalí|Marcel Duchamp|Max Ernst
+Sagrada Família'nın mimarı kimdir?|Antoni Gaudí|Le Corbusier|Frank Gehry|Gustave Eiffel
+Louvre'un cam piramidini tasarlayan mimar kimdir?|I. M. Pei|Norman Foster|Renzo Piano|Zaha Hadid
+Mihri Müşfik Hanım kimdir?|İlk Türk kadın ressamlardan|İlk Türk kadın pilot|İlk Türk kadın hekim|İlk Türk kadın heykeltıraş
+Türk Beşleri hangi alanda tanınır?|Çoksesli müzik|Resim|Tiyatro|Mimarlık
+"Yunus Emre Oratoryosu"nun bestecisi kimdir?|Ahmed Adnan Saygun|Ulvi Cemal Erkin|Cemal Reşit Rey|Necil Kâzım Akses
+"Köçekçe" orkestra süitinin bestecisi kimdir?|Ulvi Cemal Erkin|Ahmed Adnan Saygun|Hasan Ferit Alnar|Cemal Reşit Rey
+"Lüküs Hayat" operetinin bestecisi kimdir?|Cemal Reşit Rey|Muhlis Sabahattin|Ulvi Cemal Erkin|Zeki Müren
+"Sihirli Flüt" operasının bestecisi kimdir?|Wolfgang Amadeus Mozart|Giuseppe Verdi|Richard Wagner|Georges Bizet
+"Carmen" operasının bestecisi kimdir?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini
+"Aida" operasının bestecisi kimdir?|Giuseppe Verdi|Giacomo Puccini|Georges Bizet|Richard Wagner
+"Bahar Ayini" balesinin bestecisi kimdir?|Igor Stravinski|Pyotr İlyiç Çaykovski|Sergey Rahmaninov|Maurice Ravel
+"Boléro" kimin bestesidir?|Maurice Ravel|Claude Debussy|Georges Bizet|Erik Satie
+Noktürnleriyle tanınan Polonyalı besteci kimdir?|Frédéric Chopin|Franz Liszt|Robert Schumann|Johannes Brahms
+Müzikte "piano" terimi ne anlama gelir?|Hafif sesle|Güçlü sesle|Hızlı|Ağır
+Müzikte "forte" terimi ne anlama gelir?|Güçlü sesle|Hafif sesle|Yavaş|Kesik kesik
+Müzikte "allegro" terimi ne anlama gelir?|Hızlı ve canlı|Çok ağır|Hafif sesle|Bağlı
+En kalın erkek sesine ne denir?|Bas|Tenor|Bariton|Alto
+En ince kadın sesine ne denir?|Soprano|Alto|Mezzosoprano|Tenor
+"Susuz Yaz" filminin yönetmeni kimdir?|Metin Erksan|Yılmaz Güney|Lütfi Ö. Akad|Atıf Yılmaz
+"Kış Uykusu" ile Altın Palmiye alan yönetmen kimdir?|Nuri Bilge Ceylan|Zeki Demirkubuz|Semih Kaplanoğlu|Fatih Akın
+Altın Palmiye alan "Yol" filminin senaryosunu kim yazdı?|Yılmaz Güney|Metin Erksan|Ertem Eğilmez|Ömer Lütfi Akad
+Sinemanın öncüsü sayılan ilk halka açık gösterimi yapan kardeşler kimdir?|Lumière kardeşler|Wright kardeşler|Grimm kardeşler|Montgolfier kardeşler
+# Spor 2
+Bir futbol maçı uzatmasız kaç dakikadır?|90|80|100|60
+Futbolda kaleci dışındaki oyuncuların elle oynaması ne sayılır?|Faul|Gol|Taç|Korner
+Basketbolda bir takım sahada kaç oyuncuyla yer alır?|5|6|7|11
+Basketbolda serbest atış kaç sayıdır?|1|2|3|4
+Voleybolda bir set (son set dışında) kaç sayıda biter?|25|21|15|30
+Teniste 40'tan sonra alınan sayı ne kazandırır?|Oyunu|Seti|Maçı|Servis hakkını
+Wimbledon hangi spor dalının turnuvasıdır?|Tenis|Golf|Kriket|Atletizm
+Hentbolda bir takım sahada kaleciyle birlikte kaç kişidir?|7|6|11|5
+Yaz Olimpiyatları kaç yılda bir yapılır?|4|2|5|3
+Futbolda FIFA Dünya Kupası kaç yılda bir düzenlenir?|4|2|3|5
+FIFA Dünya Kupası'nı en çok kazanan ülke hangisidir?|Brezilya|Almanya|İtalya|Arjantin
+Türkiye, 2002 FIFA Dünya Kupası'nı kaçıncı bitirdi?|Üçüncü|İkinci|Dördüncü|Beşinci
+UEFA Kupası'nı kazanan ilk Türk takımı hangisidir?|Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor
+100 metre dünya rekorunun sahibi Usain Bolt hangi ülkedendir?|Jamaika|ABD|Kenya|Kanada
+"Cep Herkülü" lakaplı halterci kimdir?|Naim Süleymanoğlu|Halil Mutlu|Hamza Yerlikaya|Taner Sağır
+Judo hangi ülkede doğmuştur?|Japonya|Çin|Güney Kore|Tayland
+Tekvando hangi ülkede doğmuştur?|Güney Kore|Japonya|Çin|Vietnam
+Satrançta mat edilince oyunun bittiği taş hangisidir?|Şah|Vezir|Kale|Fil
+Tour de France hangi spor dalıyla ilgilidir?|Bisiklet|Motosiklet|Koşu|Kürek
+Formula 1 yarışında "pole pozisyonu" ne demektir?|İlk sıradan başlamak|En hızlı pit duruşu|Yarışı bırakmak|Son sırada olmak
+# Spor 3
+İlk futbol Dünya Kupası hangi yıl yapıldı?|1930|1934|1950|1926
+İlk futbol Dünya Kupası hangi ülkede düzenlendi?|Uruguay|Brezilya|İtalya|Fransa
+Galatasaray UEFA Kupası'nı hangi yıl kazandı?|2000|1998|2002|1996
+Galatasaray UEFA Kupası finalinde hangi takımı yendi?|Arsenal|Leeds United|Mallorca|Real Madrid
+2022 FIFA Dünya Kupası'nı hangi ülke kazandı?|Arjantin|Fransa|Hırvatistan|Brezilya
+2018 FIFA Dünya Kupası'nı hangi ülke kazandı?|Fransa|Hırvatistan|Belçika|Almanya
+Modern olimpiyatların kurucusu sayılan kişi kimdir?|Pierre de Coubertin|Jules Rimet|Avery Brundage|Henri Delaunay
+Modern Olimpiyat Oyunları ilk kez hangi yıl yapıldı?|1896|1900|1886|1912
+2016 Yaz Olimpiyatları hangi şehirde yapıldı?|Rio de Janeiro|Londra|Tokyo|Pekin
+2012 Yaz Olimpiyatları hangi şehirde yapıldı?|Londra|Pekin|Atina|Rio de Janeiro
+2008 Yaz Olimpiyatları hangi şehirde yapıldı?|Pekin|Atina|Sidney|Londra
+Tokyo 2020 Olimpiyatları hangi yıl yapıldı?|2021|2020|2022|2019
+Tokyo 2020'de okçulukta altın madalya kazanan Türk sporcu kimdir?|Mete Gazoz|Busenaz Sürmeneli|Taha Akgül|Rıza Kayaalp
+Tokyo 2020'de boksta altın madalya kazanan Türk sporcu kimdir?|Busenaz Sürmeneli|Buse Naz Çakıroğlu|Mete Gazoz|Yasemin Adar
+Naim Süleymanoğlu kaç olimpiyat altın madalyası kazandı?|3|2|4|1
+A Millî Kadın Voleybol Takımı'nın yaygın adı nedir?|Filenin Sultanları|Potanın Perileri|Altın Kızlar|Ay Yıldızlılar
+A Millî Kadın Basketbol Takımı'nın yaygın adı nedir?|Potanın Perileri|Filenin Sultanları|12 Dev Adam|Bizim Kızlar
+"12 Dev Adam" hangi dalın millî takımıdır?|Basketbol|Voleybol|Hentbol|Futbol
+Türkiye 2010 FIBA Dünya Şampiyonası'nda kaçıncı oldu?|İkinci|Birinci|Üçüncü|Dördüncü
+Tenis Grand Slam turnuvalarından toprak kortta oynanan hangisidir?|Roland Garros|Wimbledon|ABD Açık|Avustralya Açık
+Dekatlon kaç dalda yarışılan bir atletizm dalıdır?|10|7|5|12
+Heptatlon kaç dalda yarışılan bir atletizm dalıdır?|7|5|8|10
+Triatlonda hangi üç dal vardır?|Yüzme, bisiklet, koşu|Koşu, atlama, atma|Yüzme, kürek, koşu|Kayak, atıcılık, koşu
+Biatlon hangi iki sporu birleştirir?|Kayaklı koşu ve atıcılık|Yüzme ve koşu|Bisiklet ve koşu|Binicilik ve eskrim
+Ragbide sayı yapılan ve topun yere bastırıldığı hareketin adı nedir?|Try|Touchdown|Slam|Strike
+Beyzbolda topu atan oyuncuya ne denir?|Atıcı (pitcher)|Vurucu (batter)|Tutucu (catcher)|Oyun kurucu
+Bir standart olimpik havuz kaç metre uzunluğundadır?|50|25|100|33
+Maraton koşusu adını hangi ülkedeki bir yerden alır?|Yunanistan|İtalya|Mısır|İspanya
+Satrançta aynı anda iki taşın oynatıldığı hamle hangisidir?|Rok|Geçerken alma|Terfi|Şah çekme
+Formula 1'de siyah-beyaz damalı bayrak ne anlama gelir?|Yarış bitti|Yarış durdu|Tehlike var|Yol ver
+# Dil ve anlam 2
+"İvedi" sözcüğünün anlamı nedir?|Acele|Yavaş|Değerli|Eski
+"Yapıt" sözcüğünün eş anlamlısı hangisidir?|Eser|Yazı|Konu|Bina
+"Olanak" sözcüğünün eş anlamlısı hangisidir?|İmkân|Engel|İhtimal|Olay
+"Sorun" sözcüğünün eş anlamlısı hangisidir?|Mesele|Cevap|Çözüm|Sonuç
+"Anımsamak" ne demektir?|Hatırlamak|Unutmak|Anlamak|Anlatmak
+"Cömert" sözcüğünün zıt anlamlısı hangisidir?|Cimri|Zengin|Yoksul|Nazik
+"Kurak" sözcüğünün zıt anlamlısı hangisidir?|Sulak|Sıcak|Çorak|Engin
+"Somut" sözcüğünün zıt anlamlısı hangisidir?|Soyut|Katı|Belirgin|Sade
+"Etekleri zil çalmak" deyimi ne anlatır?|Çok sevinmek|Çok korkmak|Acele etmek|Üşümek
+"Küplere binmek" deyimi ne anlatır?|Çok öfkelenmek|Zengin olmak|Çok gülmek|Kaybolmak
+"Kulak misafiri olmak" ne demektir?|Konuşulanı istemeden duymak|Eve konuk gelmek|Dinlememek|Kulağı ağrımak
+"Ağzı kulaklarına varmak" ne anlatır?|Çok sevinmek|Çok konuşmak|Susamak|Şaşırmak
+"Göz boyamak" deyimi ne anlatır?|Aldatıcı biçimde iyi göstermek|Resim yapmak|Çok beğenmek|Uyumak
+"Damlaya damlaya ... olur" atasözündeki eksik sözcük hangisidir?|göl|deniz|dere|sel
+"Sakla samanı, gelir ..." atasözü nasıl biter?|zamanı|dumanı|harmanı|yabanı
+Türk alfabesinde kaç harf vardır?|29|28|26|30
+Türk alfabesinde kaç ünlü (sesli) harf vardır?|8|6|7|21
+Aşağıdakilerden hangisinin yazımı doğrudur?|Herkes|Herkez|Her kes|Herkeş
+Aşağıdakilerden hangisinin yazımı doğrudur?|Yalnız|Yanlız|Yalınız|Yannız
+Aşağıdakilerden hangisinin yazımı doğrudur?|Hiçbir|Hiç bir|Hiçbi|Hiç-bir
+# Dil ve anlam 3
+Aşağıdakilerden hangisinin yazımı doğrudur?|Orijinal|Orjinal|Orijnal|Orginal
+Aşağıdakilerden hangisinin yazımı doğrudur?|Kılavuz|Klavuz|Kılağuz|Klağuz
+Aşağıdakilerden hangisinin yazımı doğrudur?|Şoför|Şöför|Şöfor|Şofor
+Aşağıdakilerden hangisinin yazımı doğrudur?|Tıraş|Traş|Tiraş|Tıraşş
+Aşağıdakilerden hangisinin yazımı doğrudur?|Egzoz|Egzos|Eksoz|Egsoz
+Aşağıdakilerden hangisinin yazımı doğrudur?|Laboratuvar|Labaratuar|Laboratuar|Labaratuvar
+Aşağıdakilerden hangisinin yazımı doğrudur?|Ya da|Yada|Ya-da|Yâda
+Aşağıdakilerden hangisinin yazımı doğrudur?|Sürpriz|Süpriz|Sürpiriz|Supriz
+Aşağıdakilerden hangisinin yazımı doğrudur?|Birkaç|Bir kaç|Birkâç|Bir-kaç
+Aşağıdakilerden hangisinin yazımı doğrudur?|Antrenman|Antreman|Antirenman|Antrenmen
+"Mütevazı" sözcüğünün anlamı nedir?|Alçak gönüllü|Kibirli|Paralel|Tartışmalı
+"Muvazi" sözcüğünün anlamı nedir?|Paralel|Alçak gönüllü|Dengeli|Uygun
+"Tahayyül" sözcüğünün anlamı nedir?|Hayal etme|Dayanma|Değişme|Karar verme
+"Mütereddit" sözcüğünün anlamı nedir?|Kararsız|Cesur|Üzgün|Kesin
+"Nadide" sözcüğünün anlamı nedir?|Az bulunan, değerli|Çok eski|Kırılgan|Sıradan
+"Münzevi" kime denir?|Toplumdan uzak yaşayana|Çok konuşana|Yöneticiye|Gezgine
+"Çorak toprak" nasıl topraktır?|Verimsiz|Nemli|Verimli|Killi
+"Pabucu dama atılmak" deyimi ne anlatır?|Gözden düşmek|Zengin olmak|Yola çıkmak|Şaşırmak
+"İpe un sermek" deyimi ne anlatır?|Bahane bulup işi savsaklamak|Çok çalışmak|Yemek yapmak|Güvenmek
+"Dananın kuyruğu kopmak" deyimi ne anlatır?|Beklenen gerginliğin gerçekleşmesi|Hayvan satmak|İşin unutulması|Çok üzülmek
+"Kitap" sözcüğüne "-ı" eki gelince "kitabı" olması hangi ses olayıdır?|Ünsüz yumuşaması|Ünsüz benzeşmesi|Ünlü düşmesi|Ünlü daralması
+"Burun" sözcüğünün "burnu" olması hangi ses olayıdır?|Ünlü düşmesi|Ünsüz yumuşaması|Ünlü daralması|Ünsüz türemesi
+"Sokakta" sözcüğünde ekin "-ta" olması hangi ses olayıdır?|Ünsüz benzeşmesi|Ünsüz yumuşaması|Ünlü düşmesi|Kaynaşma
+Bir varlığı karşılayan sözcük türü hangisidir?|İsim|Fiil|Zarf|Bağlaç
+"Çok güzel konuştu" cümlesinde "güzel" sözcüğünün türü nedir?|Zarf|Sıfat|İsim|Zamir
+"Mavi araba" tamlamasında "mavi" sözcüğünün türü nedir?|Sıfat|Zarf|Fiil|Edat
+Esperanto nedir?|Yapay bir dil|Ölü bir dil|Bir yazı türü|Bir lehçe
+Ana dili konuşuru en çok olan dil hangisidir?|Mandarin Çincesi|İngilizce|İspanyolca|Hintçe
+Kiril alfabesini kullanan dil hangisidir?|Rusça|Fince|Macarca|Lehçe
+Brezilya'nın resmî dili hangisidir?|Portekizce|İspanyolca|Fransızca|Brezilyaca

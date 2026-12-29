@@ -46,19 +46,14 @@ a { color: inherit; }
 
 /* Ünite kartları */
 .baslik { font-size: 17px; font-weight: 700; margin: 26px 0 12px; }
-.uniteler { display: grid; gap: 12px; }
-.unite { padding: 16px; }
-.unite-ust { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
 .no { width: 46px; height: 46px; border-radius: var(--r-2); flex: none; display: grid; place-items: center; font-weight: 700; font-size: 13px; line-height: 1.1; text-align: center; }
 .no b { display: block; font-size: 18px; }
 .no.c0 { background: var(--mavi-acik); color: var(--mavi); } .no.c1 { background: var(--turuncu-acik); color: var(--turuncu); }
 .no.c2 { background: var(--yesil-acik); color: var(--yesil); } .no.c3 { background: var(--pembe-acik); color: var(--pembe); }
 .no.c4 { background: var(--mor-acik); color: var(--mor); }
-.unite h2 { margin: 0; font-size: 17px; letter-spacing: -.3px; line-height: 1.3; }
 .meta { color: var(--soluk); font-size: 13px; font-weight: 600; margin-top: 3px; }
 .ilerleme { height: 6px; border-radius: var(--r-hap); background: color-mix(in srgb,var(--yazi) 7%,transparent); overflow: hidden; margin: -4px 0 14px; }
 .ilerleme div { height: 100%; background: var(--yesil); border-radius: var(--r-hap); }
-.unite .butonlar .btn { flex: 1; min-width: 130px; }
 .unite-istat { margin: 12px 0 12px; }
 
 
@@ -267,19 +262,6 @@ body { overflow-x: hidden; }
 .ls-sekme button { padding: 11px 6px; border-radius: var(--r-2); font-size: 13.5px; }
 .ls-sekme button.aktif { background: var(--dolgu); color:var(--vurgu-yazi); box-shadow: var(--golge); }
 .baslik { font-size: 19px; letter-spacing: -.5px; margin: 22px 2px 12px; }
-.unite { padding: 18px; border-radius: var(--r-3); position: relative; overflow: hidden; }
-.unite::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--ak, var(--mavi)); }
-.unite:nth-child(5n+1) { --ak: var(--mavi); } .unite:nth-child(5n+2) { --ak: var(--turuncu); } .unite:nth-child(5n+3) { --ak: var(--yesil); } .unite:nth-child(5n+4) { --ak: var(--pembe); } .unite:nth-child(5n+5) { --ak: var(--mor); }
-.unite .no { width: 54px; height: 54px; border-radius: var(--r-3); color: #fff !important; box-shadow: var(--golge); font-size: 10.5px; }
-.unite .no b { font-size: 21px; letter-spacing: -.5px; margin-top: 1px; }
-.unite .no.c0 { background: var(--dolgu); } .unite .no.c1 { background: #ff7a2b; }
-.unite .no.c2 { background: #16b67a; } .unite .no.c3 { background: #f2557f; } .unite .no.c4 { background: #8b5cf6; }
-.unite h2 { font-size: 17.5px; letter-spacing: -.4px; }
-.unite .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
-.unite .meta span { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: var(--r-hap); background: color-mix(in srgb,var(--yazi) 6%,transparent); color: var(--soluk); }
-.unite .meta span.ok { background: var(--yesil-acik); color: #0c6e4b; }
-.unite .butonlar .btn { border-radius: var(--r-2); padding: 13px 14px; }
-.unite .butonlar .btn.ana { flex: 1 0 100%; background: var(--dolgu); border-color: transparent; box-shadow: var(--golge); font-size: 15px; }
 .pv-kart { position: relative; } .pv-kart-link { transition: transform .15s; } .pv-kart-link:active { transform: scale(.985); }
 .koc-kart { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 16px; border-radius: var(--r-3); text-decoration: none; color:var(--vurgu-yazi); position: relative; overflow: hidden; isolation: isolate;
   background: var(--dolgu); box-shadow: var(--golge); }
@@ -299,28 +281,8 @@ body { overflow-x: hidden; }
 .pv-ikon { width: 52px; height: 52px; border-radius: var(--r-3); box-shadow: var(--golge); }
 
 /* ===================== Ünite değerlendirme (yeni) ===================== */
-.u2 { padding: 16px 16px 14px; }
-.u2::before { display: none; }
-.u2-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.u2-no { font-size: 12px; font-weight: 700; color: var(--mavi); letter-spacing: .2px; }
-.u2-durum { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: var(--r-hap); background: color-mix(in srgb,var(--yazi) 6%,transparent); color: var(--soluk); white-space: nowrap; }
-.u2-durum.devam { background: var(--mavi-acik); color: var(--mavi); }
-.u2-durum.tamam { background: var(--yesil-acik); color: var(--yesil); }
-.u2-durum.tekrar { background: var(--turuncu-acik); color: #b65a14; }
-.u2 h2 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -.3px; }
-.u2-acik { margin: 6px 0 0; color: var(--soluk); font-size: 13.5px; line-height: 1.5; font-weight: 600; }
-.u2-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--soluk); }
-.u2-meta span + span::before { content: "·"; margin-right: 12px; opacity: .6; }
-.u2-basari { color: var(--yazi); }
 .u2-cubuk { display: flex; height: 6px; border-radius: var(--r-hap); background: color-mix(in srgb,var(--yazi) 7%,transparent); overflow: hidden; margin-top: 10px; }
 .u2-cubuk i { display: block; height: 100%; } .u2-cubuk .d { background: var(--yesil); } .u2-cubuk .y { background: var(--pembe); opacity: .75; }
-.u2 .unite-istat { margin: 10px 0 12px; gap: 12px; }
-.u2 .unite-istat > div { font-size: 11.5px; }
-.u2 .unite-istat b { font-size: 13px; }
-.u2 .ck-yildiz button svg { width: 18px; height: 18px; }
-.u2-butonlar { display: flex; flex-wrap: wrap; gap: 8px; }
-.u2-butonlar .btn { flex: 1 1 0; min-width: 0; padding: 11px 10px; font-size: 13.5px; }
-.u2-butonlar .u2-ana { flex: 1 0 100%; padding: 13px 14px; font-size: 15px; box-shadow: none; }
 
 /* Soru çözme ekranı */
 .tu-ust { position: sticky; top: var(--ust-pay); z-index: 6; background: color-mix(in srgb, var(--zemin) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -412,8 +374,8 @@ body { overflow-x: hidden; }
 
 html[data-tema="koyu"] .tu-geri.iyi, html[data-tema="koyu"] .tu-senin.iyi { color: #5fe0ad; }
 html[data-tema="koyu"] .tu-geri.kotu, html[data-tema="koyu"] .tu-senin, html[data-tema="koyu"] .tu-etiket { color: #ff8fae; }
-html[data-tema="koyu"] .u2-durum.tekrar, html[data-tema="koyu"] .tu-yarim { color: #ffb27a; }
-html[data-tema="koyu"] .u2-durum.tamam, html[data-tema="koyu"] .tu-bosluk { color: #5fe0ad; }
+html[data-tema="koyu"] .tu-yarim { color: #ffb27a; }
+html[data-tema="koyu"] .tu-bosluk { color: #5fe0ad; }
 html[data-tema="koyu"] .tu-soru .sik.secili .harf { background: var(--dolgu); color:var(--vurgu-yazi); }
 /* Reklam alanları AdSense onaylanana kadar gizli; onaydan sonra bu satırı sil */
 .vitrin { display: none !important; }
@@ -441,7 +403,7 @@ html:not([data-tema="koyu"]) .cz-dogru dt { color: #0b7a50; } html:not([data-tem
 .pv-inc { padding: 18px 16px; border-radius: 22px; scroll-margin-top: 12px; }
 /* Yıldızlar: boş olan yalnızca çerçeve, verilen puan dolu sarı (iki modda da) */
 html[data-tema] .ck-yildiz button svg, .ck-yildiz button svg { fill: none !important; stroke: color-mix(in srgb, var(--soluk) 75%, transparent) !important; stroke-width: 1.8; } html[data-tema] .ck-yildiz button.dolu svg, html[data-tema] .ck-yildiz button.benim svg, .ck-yildiz button.dolu svg, .ck-yildiz button.benim svg { fill: #f7a91b !important; stroke: #f7a91b !important; }
-html body .u2 .u2-butonlar .btn:not(.ana), html body .ck-kart .ck-butonlar .btn { background: var(--kart-2); border: 1px solid var(--cam-kenar); color: var(--yazi); }
+html body .ck-kart .ck-butonlar .btn { background: var(--kart-2); border: 1px solid var(--cam-kenar); color: var(--yazi); }
 .tu-soru, .pv-soru { background: var(--kart); border: 1px solid var(--cam-kenar); } .tu-soru .sik, .pv-soru .sik, .pv-inc .sik { background: var(--kart-2); border-color: var(--cam-kenar); }
 html .sik.secili, html[data-tema] .tu-soru .sik.secili, html[data-tema] .pv-soru .sik.secili { background: var(--mavi-acik); border-color: var(--mavi); box-shadow: none; }
 html .sik.dogru, html[data-tema] .sik.dogru.dogru.dogru { border-color: var(--yesil); background: color-mix(in srgb, var(--yesil) 15%, var(--kart)); }
@@ -462,13 +424,13 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EN48D4XWNB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var u=false;try{if(/[?&]kaynak=uygulama/.test(location.search)||window.Capacitor)sessionStorage.setItem("kc-uyg","1");u=sessionStorage.getItem("kc-uyg")==="1"}catch(e){}gtag("config","G-EN48D4XWNB",{nereden:u?"uygulama":"web"})})();</script>
 <style>body{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.alt-menu,.yan{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}</style>
-<link rel="stylesheet" href="/arayuz.css?v=8">
-<script src="/tema.js?v=35"></script>
+<link rel="stylesheet" href="/arayuz.css?v=12">
+<script src="/tema.js?v=39"></script>
 <script src="/duyuru.js?v=5" defer></script>
-<script defer src="/ozelgun.js?v=17"></script>
+<script defer src="/ozelgun.js?v=21"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));</script>
 <!-- /PWA -->
-<link rel="stylesheet" href="/masaustu.css?v=5">
+<link rel="stylesheet" href="/masaustu.css?v=6">
 <link rel="stylesheet" href="/uygulama.css?v=1">
 <link rel="stylesheet" href="/notlar.css?v=5">
 </head>
@@ -491,7 +453,8 @@ html[data-tema="koyu"] .sik.dogru.dogru .harf, html[data-tema="koyu"] .sik.yanli
 
 <script src="kodatolye.js?v=5"></script>
 <script src="/not-istek.js?v=1"></script>
-<script src="/ders-calisma.js?v=1"></script>
+<script src="/calisma.js?v=2"></script><script src="/kitap.js?v=1"></script>
+<script src="/ders-calisma.js?v=2"></script>
 <script>
 /* =====================================================================
    Ders sayfası: ders.html?d=ybs/1/bilisim-sistemleri
@@ -578,7 +541,7 @@ document.addEventListener("click", e => {
 function yonlendir() {
   const om = location.hash.match(/^#oku-(tam|\d+|c-[\w-]+)$/), bl = om && belge(om[1]);
   if (bl) { okuAc(om[1], bl); return; }
-  if (window.KC_OKUYUCU && KC_OKUYUCU.acik()) { KC_OKUYUCU.kapat(); okuGecmis = false; if (!location.hash) return; }
+  if (window.KC_OKUYUCU && KC_OKUYUCU.acik()) { KC_OKUYUCU.kapat(); okuGecmis = false; if (!location.hash) { okunduTazele(); return; } }
   sonDers();
   clearInterval(pvZaman); P = null; pvFiltre = "hepsi";
   const m = location.hash.match(/^#test-(\d+)$/);
@@ -596,6 +559,11 @@ function yonlendir() {
   else if (u) testAc(u);
   else { const sm = location.hash.match(/^#(ozet|cikmis|test|prova)$/); if (sm) sekmeSec(sm[1]); listeCiz(); }   // Notlar'daki final planının bağlantıları
   window.scrollTo({ top: 0 });
+}
+/* Okuyucudan dönünce biten ünitenin işareti ve ilerleme yenilenir; sayfa yerinden oynamaz, odak notun düğmesinde kalır */
+function okunduTazele() {
+  if (!ICERIK.querySelector(".ic")) return; const a = document.activeElement, k = a && a.closest && a.closest("[data-kart]"), y = scrollY;
+  listeCiz(); scrollTo({ top: y }); const b = k && ICERIK.querySelector(`[data-kart="${k.dataset.kart}"] a[data-oku]`); if (b && b.offsetParent) b.focus({ preventScroll: true });
 }
 function listeyeDon(yerine) { history[yerine ? "replaceState" : "pushState"]("", "", location.pathname + location.search); yonlendir(); }
 
@@ -622,34 +590,35 @@ function listeCiz() {
   const ck = (ders.cikmis || []).length;
   if ((listeSekme === "cikmis" && !ck) || (listeSekme === "prova" && !pv && !dn) || (listeSekme === "test" && !toplam) || (listeSekme === "atolye" && !at) || (listeSekme === "ozet" && !oz)) listeSekme = "unite";
   /* Her derste aynı sıra; derste olmayan bölümün sekmesi çıkmaz */
-  const sek = [...(oz ? [["ozet", "Özet"]] : []), ...(ders.uniteler.length ? [["unite", "Notlar"]] : []), ...(ck ? [["cikmis", "Çıkmış sorular"]] : []), ...(toplam ? [["test", "Test"]] : []), ...(pv + dn ? [["prova", "Provalar"]] : []), ...(at ? [["atolye", "Atölye"]] : [])];
-  const cozulen = ders.uniteler.reduce((t, u) => { const k = oku(anahtar(u.no)); return t + (k ? k.cevap || 0 : 0); }, 0);
+  const sek = [...(ders.uniteler.length ? [["unite", "Notlar"]] : []), ...(oz ? [["ozet", "Özet"]] : []), ...(ck ? [["cikmis", "Çıkmış sorular"]] : []), ...(toplam ? [["test", "Test"]] : []), ...(pv + dn ? [["prova", "Provalar"]] : []), ...(at ? [["atolye", "Atölye"]] : [])];
+  const un = ders.uniteler.filter(u => !ozetMi(u) && u.sinav !== "ek"), biten = un.filter(u => KC_CALISMA.uniteBitti(dersYolu, u.no)).length;
   if (!sek.some(x => x[0] === listeSekme) && sek.length) listeSekme = sek[0][0];
   let h = `
-    <header class="kh ds-kh${ders.ad.length > 20 ? " uzun" : /^\S{12,}$/.test(ders.ad) ? " tek-kelime" : ""}"><div class="kh-yazi"><small>${ders.sinif ? ders.sinif + ". sınıf" : `<span>${ders.bolum}</span>`}</small><h1>${ders.ad}</h1></div><img src="gorseller/ders-sayfasi.webp" alt="" class="dibe"></header>
-    <div class="ds-ust"><div><p class="ds-ozet">${[uniteSay ? uniteSay + " ünite" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : "", dizin.s ? dizin.s + " sayfa not" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
-      ${dizin.g ? `<p class="ds-ozet">Güncelleme: ${guncel()}</p>` : ""}</div>
-      <button type="button" class="ds-fav" aria-pressed="${favMi()}" aria-label="${favMi() ? "Favorilerden çıkar" : "Favorilere ekle"}">${ikonKalp}</button></div>
-    ${cozulen ? (() => { const oz = ders.uniteler.filter(u => soruSayisi(u)).map(uniteOzet), dg = oz.reduce((t, o) => t + o.dogru, 0), bt = oz.filter(o => o.kod === "tamam").length; return `<div class="ds-ilerle"><p><b>${bt} / ${oz.length} ünite tamam</b><span>%${Math.round(dg / cozulen * 100)} doğru</span></p><i><u style="width:${Math.round(cozulen / toplam * 100)}%"></u></i></div>`; })() : ""}
-    ${sek.length > 1 || ders.koc ? `<div class="ks ds-sek" role="tablist">${sek.map(([k, ad]) => `<button role="tab" data-ls="${k}" aria-selected="${listeSekme === k}" class="${listeSekme === k ? "aktif" : ""}"><span>${ad}</span></button>`).join("")}${ders.koc ? `<a href="${ders.koc}">Sınav Koçum</a>` : ""}</div>` : ""}
-    ${ders.koc && listeSekme === "unite" ? kocKart() : ""}`;
+    <header class="kh ds-kap">${KC_KITAP.ciz(dersYolu, ders.ad, un.length ? biten / un.length * 100 : 0)}
+      <div class="ds-ic">${ders.sinif ? `<small>${ders.sinif}. sınıf</small>` : ""}<h1>${ders.ad}</h1>
+        <p class="ds-ozet">${[dizin.s ? dizin.s + " sayfa not" : "", toplam ? toplam + " soru" : "", pv + dn ? pv + dn + " prova" : "", ck ? ck + " çıkmış sınav" : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
+        ${un.length ? `<div class="ds-ilerle"><i><u style="width:${Math.round(biten / un.length * 100)}%"></u></i><p>${biten} / ${un.length} ünite tamam</p></div>` : ""}</div>
+      <button type="button" class="ds-fav" aria-pressed="${favMi()}" aria-label="${favMi() ? "Favorilerden çıkar" : "Favorilere ekle"}">${ikonKalp}</button></header>
+    ${sek.length > 1 || ders.koc ? `<div class="ds-sek" role="tablist">${sek.map(([k, ad]) => `<button role="tab" data-ls="${k}" aria-selected="${listeSekme === k}"><span>${ad}</span></button>`).join("")}${ders.koc ? `<a href="${ders.koc}">Sınav Koçum</a>` : ""}</div>` : ""}
+    `;
   if (listeSekme === "atolye") h += KodAtolye.listeHtml();
   else if (listeSekme === "prova") h += (pv ? pvProvaHtml() : "") + (dn ? pvDenemeHtml() : "");
   else if (listeSekme === "test") h += testSekme();
   else if (listeSekme === "cikmis") h += cikmisHtml();
   else if (listeSekme === "ozet") h += ozetHtml();
-  else h += `<button type="button" class="dc-indir" hidden>${ikonIndir}<span></span></button>` + unitelerHtml();
+  else h += unitelerHtml() + (ders.koc ? kocKart() : "") + `<button type="button" class="dc-indir" hidden>${ikonIndir}<span></span></button>`;
   if (window.KC_NOTISTEK) h += `<div class="baslik">Eksik ya da yanlış mı var?</div>${KC_NOTISTEK.satirlar(ders.ad)}`;
   h += `<div class="vitrin">Sponsorlu alan</div>`;
   ICERIK.innerHTML = h;
   if (listeSekme === "atolye") KodAtolye.listeBagla(ICERIK, listeCiz);
   if (ICERIK.querySelector("[data-ck]")) cikmisBagla();
-  ICERIK.querySelectorAll("[data-ls]").forEach(b => b.onclick = () => { const y = scrollY; sekmeSec(b.dataset.ls); listeCiz(); scrollTo({ top: y }); ICERIK.querySelector(".ds-sek .aktif").focus({ preventScroll: true }); });
-  const kutu = ICERIK.querySelector(".ds-sek"), secili = kutu && kutu.querySelector(".aktif"); if (secili) kutu.scrollLeft = secili.offsetLeft - (kutu.clientWidth - secili.offsetWidth) / 2;
+  ICERIK.querySelectorAll(".ic-b").forEach(b => b.onclick = () => satirAc(b));
+  ICERIK.querySelectorAll("[data-ls]").forEach(b => b.onclick = () => { const y = scrollY; sekmeSec(b.dataset.ls); listeCiz(); scrollTo({ top: y }); ICERIK.querySelector('.ds-sek [aria-selected="true"]').focus({ preventScroll: true }); });
+  const kutu = ICERIK.querySelector(".ds-sek"), secili = kutu && kutu.querySelector('[aria-selected="true"]'); if (secili) kutu.scrollLeft = secili.offsetLeft - (kutu.clientWidth - secili.offsetWidth) / 2;
   ICERIK.querySelector(".ds-fav").onclick = e => favDegis(e.currentTarget);
   indirBagla();
   /* Seçili sekme dar ekranda görünür kalsın; çeviri yazıları genişlettiği için bir kez de sonra bakılır */
-  const sekmeGor = () => { const sk = ICERIK.querySelector(".ds-sek .aktif"), kap = sk && sk.parentElement; if (!kap || kap.scrollWidth <= kap.clientWidth) return; const a = sk.getBoundingClientRect(), k = kap.getBoundingClientRect(); if (a.left < k.left || a.right > k.right) kap.scrollLeft += a.left + a.width / 2 - k.left - k.width / 2; };
+  const sekmeGor = () => { const sk = ICERIK.querySelector('.ds-sek [aria-selected="true"]'), kap = sk && sk.parentElement; if (!kap || kap.scrollWidth <= kap.clientWidth) return; const a = sk.getBoundingClientRect(), k = kap.getBoundingClientRect(); if (a.left < k.left || a.right > k.right) kap.scrollLeft += a.left + a.width / 2 - k.left - k.width / 2; };
   sekmeGor(); setTimeout(sekmeGor, 900);
 }
 /* SINAV KOÇUM giriş kartı (ders.json: "koc": "koc.html") */
@@ -658,43 +627,42 @@ function kocKart() {
   let st = null; try { st = JSON.parse(localStorage.getItem("kc-koc:" + kid)); } catch (e) {}
   const ogr = st && st.konu ? Object.keys(st.konu).filter(n => +n <= kn && st.konu[n].gecti).length : 0;
   const alt = !st || !st.seviye ? (ders.koc_alt || "Seviye tespitiyle başla · sana özel plan, anlatım, alıştırma ve gerçek sınav simülasyonu") : ogr + " / " + kn + " konu öğrenildi · kaldığın yerden devam et";
-  return `<a class="koc-kart" href="${ders.koc}"><img class="koc-g" src="gorseller/sinav-kocum.webp" alt="" width="810" height="840">
+  return `<a class="koc-kart" href="${ders.koc}"><img class="koc-g" src="/gorseller/sayfa/koc.webp?v=1" alt="" width="800" height="776">
     <div><b>Sınav Koçum</b><span>${alt}</span>${st && st.seviye ? `<i class="koc-cubuk"><em style="width:${Math.round(Math.min(ogr, kn) / kn * 100)}%"></em></i>` : ""}</div><span class="koc-ok">›</span></a>`;
 }
+/* İÇİNDEKİLER: her not tek satırdır, dokununca altında yapılacaklar açılır (aynı anda bir satır açık durur).
+   data-ck açılan bölümdedir: indirme ve puan sayıları ancak satır açılınca okunur. */
+const ikonTamam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+const ikonAc = '<svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+let acikSatir = {};
+function satirAc(b) {
+  const k = b.closest("[data-kart]"), ac = b.getAttribute("aria-expanded") !== "true", ust = b.getBoundingClientRect().top;
+  ICERIK.querySelectorAll(".ic-s").forEach(x => { const a = ac && x === k; x.classList.toggle("ac", a); x.querySelector(".ic-b").setAttribute("aria-expanded", a); x.querySelector(".ic-p").hidden = !a; });
+  acikSatir[listeSekme] = ac ? k.dataset.kart : "";
+  scrollBy(0, b.getBoundingClientRect().top - ust);   // üstteki açık satır kapanınca dokunulan satır yerinde kalsın
+}
+/* k: kart adı · bas: soldaki numara ya da görsel · ck: sayaç kimliği · ic: açılınca görünenler */
+function satirHtml({ k, bas, ad, alt, sag, ck, ic, bitti }) {
+  const a = acikSatir[listeSekme] === String(k);
+  return `<article class="ic-s${a ? " ac" : ""}${bitti ? " bitti" : ""}" data-kart="${k}">
+      <h3><button type="button" class="ic-b" aria-expanded="${a}">${bas}<span class="ic-ad"><b data-ceviri-yok>${ad}</b>${alt ? `<small>${alt}</small>` : ""}</span>${bitti ? `<span class="ic-tik" role="img" aria-label="Bitti">${ikonTamam}</span>` : sag ? `<span class="ic-sag">${sag}</span>` : ""}${ikonAc}</button></h3>
+      <div class="ic-p" data-ck="${ck}"${a ? "" : " hidden"}>${ic}</div></article>`;
+}
+/* Puan, indirme ve tarih; sayıları cikmis.js doldurur. data-ck kimlikleri değişmez, yoksa eski sayılar kaybolur */
+const altHtml = (yol, dosya, ad) => `<div class="ic-alt"><div class="ck-istat"><div><span class="ck-yildiz">${[1,2,3,4,5].map(n => `<button type="button" aria-label="${n} yıldız">${ikonYildiz}</button>`).join("")}</span><b class="ck-ort">–</b><span class="ck-oy"></span></div></div>
+        <div class="ic-in"><a class="ck-indir" href="${yol}" download="${ad}">${ikonIndir}<span>PDF indir</span></a><span class="ic-say"><b class="ck-say">…</b> indirme</span>${dizin.g ? `<time>${guncel(dosya)}</time>` : ""}</div></div>`;
+const okuYazi = k => { const s = oku("kc-oku:" + dersYolu + ":" + k); return s && s.s > 1 && s.s < s.n ? "Okumaya devam et" : "Notu aç"; };
 function cikmisHtml() {
-  const indir = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
-  const goz = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const yildiz = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
   const GR = [["vize", "Vize"], ["final", "Final"], ["but", "Bütünleme"], ["diger", "Diğer sınavlar"]];
-  let h = "";
-  GR.forEach(([tk, tad]) => {
-  const grup = ders.cikmis.filter(c => (c.tur || "diger") === tk);
-  if (!grup.length) return;
-  h += `<div class="baslik">${tad} <span style="color:var(--soluk);font-weight:700">· ${grup.length}</span></div><div class="ck-liste">`;
-  grup.forEach(c => {
-    const yol = klasor + (c.pdf || c.gorsel), dosya = "KampusCepte-" + (c.pdf || c.gorsel).split("/").pop().split("?")[0];
-    h += `
-      <article class="ck-kart cam" data-ck="${c.id}" data-kart="c-${c.id}">
-        <a class="ck-onizle" href="${yol}" data-oku="c-${c.id}" target="_blank" rel="noopener"><img src="${klasor + c.gorsel}" alt="${c.ad}" loading="lazy"></a>
-        <div>
-          <span class="ck-rozet${c.cevapsiz ? " ck-klasik" : ""}"><span>${c.cevapsiz ? "Klasik" : "Cevaplı"}</span> · <span>${c.soru} soru</span></span>
-          <h2 data-ceviri-yok>${c.ad}</h2>
-          <div class="ck-alt">${c.alt}</div>
-          <div class="ck-alt">${dizin.g ? `<span>Güncelleme: ${guncel(c.pdf || c.gorsel)}</span>` : ""}<span class="nk-kal">${kalan("c-" + c.id)}</span></div>
-          <div class="ck-istat">
-            <div>${indir}<b class="ck-say">…</b> indirme</div>
-            <div><b class="ck-ort">–</b><span class="ck-yildiz">${[1,2,3,4,5].map(n => `<button aria-label="${n} yıldız">${yildiz}</button>`).join("")}</span><span class="ck-oy"></span></div>
-          </div>
-          <div class="ck-butonlar">
-            <a class="btn ana" href="${yol}" data-oku="c-${c.id}" target="_blank" rel="noopener">${goz}Aç</a>
-            <a class="btn ck-indir" href="${yol}" download="${dosya}">${indir}İndir</a>
-          </div>
-        </div>
-      </article>`;
-  });
-  h += `</div>`;
-  });
-  return h;
+  return GR.map(([tk, tad]) => {
+    const grup = ders.cikmis.filter(c => (c.tur || "diger") === tk); if (!grup.length) return "";
+    return `<h2 class="ic-bas">${tad}</h2><div class="ic">` + grup.map(c => {
+      const d = c.pdf || c.gorsel, yol = klasor + d;
+      return satirHtml({ k: "c-" + c.id, ck: c.id, ad: c.ad, bas: `<img class="ic-g" src="${klasor + c.gorsel}" alt="" loading="lazy" width="44" height="60">`,
+        alt: `<span>${c.soru} soru</span> · <span>${c.cevapsiz ? "Klasik" : "Cevaplı"}</span>`,
+        ic: `<p class="ic-acik" data-ceviri-yok>${c.alt}</p><p class="nk-kal">${kalan("c-" + c.id)}</p><div class="ic-d"><a class="btn ana" href="${yol}" data-oku="c-${c.id}" target="_blank" rel="noopener">Sınavı aç</a></div>` + altHtml(yol, d, "KampusCepte-" + d.split("/").pop().split("?")[0]) });
+    }).join("") + "</div>";
+  }).join("");
 }
 let ckYuklendi = false;
 function cikmisBagla() {
@@ -708,54 +676,20 @@ function cikmisBagla() {
 const ikonKalp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z"/></svg>';
 const ikonIndir = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 const ikonYildiz = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
-/* İndirme sayısı ve puan (cikmis.js doldurur); data-ck kimlikleri değişmez, yoksa eski sayılar kaybolur */
-const istatHtml = () => `<div class="ck-istat unite-istat">
-          <div>${ikonIndir}<b class="ck-say">…</b> indirme</div>
-          <div><b class="ck-ort">–</b><span class="ck-yildiz">${[1,2,3,4,5].map(n => `<button aria-label="${n} yıldız">${ikonYildiz}</button>`).join("")}</span><span class="ck-oy"></span></div>
-        </div>`;
-const notMeta = (sayfa, dosya, k, on = "", son = "") => `<div class="u2-meta">${on}<span>${sayfa} sayfa not</span>${son}</div>${dizin.g ? `<p class="nk-gun">Güncelleme: ${guncel(dosya)}</p>` : ""}<p class="nk-kal">${kalan(k)}</p>`;
-/* Notun kapaklı tek PDF'i (ders.json "tam"): üniteleri tek tek açmak istemeyenler için */
+const dosyaAdi = ek => "KampusCepte-" + (ders.ad || "not").replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]+/g, "-") + ek + ".pdf";
+const notKimlik = ek => ("not-" + dersYolu.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + ek).slice(0, 60);
+/* Bütün not tek PDF'te (ders.json "tam"): üniteleri tek tek açmak istemeyenler için */
 function tamKart() {
   const yol = klasor + ders.tam.pdf;
-  return `<div class="baslik">Bütün not</div><article class="unite cam u2 nk nk-tam${dizin.k ? "" : " kapaksiz"}" data-kart="tam" data-ck="${("not-" + dersYolu.replace(/[^a-z0-9]+/g, "-") + "-tam").slice(0, 60)}">
-        ${dizin.k ? `<a class="nk-kapak" href="${yol}" data-oku="tam" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${klasor}kapak.webp" alt="" width="400" height="566"></a>` : ""}
-        <div class="nk-ic"><h2 data-ceviri-yok>${ders.ad}</h2>
-        ${notMeta(ders.tam.sayfa, ders.tam.pdf, "tam")}
-        ${istatHtml()}</div>
-        <div class="u2-butonlar">
-          <a class="btn ana" href="${yol}" data-oku="tam" target="_blank" rel="noopener">${ikonPdf}Notu aç</a>
-          <a class="btn ck-indir" href="${yol}" download="KampusCepte-${ders.ad.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]+/g, "-")}.pdf">${ikonIndir}İndir</a>
-        </div>
-      </article>`;
+  return `<div class="ic ic-tam">` + satirHtml({ k: "tam", ck: notKimlik("tam"), ad: "Bütün not tek dosyada", bas: dizin.k ? `<img class="ic-g" src="${klasor}kapak.webp" alt="" loading="lazy" width="44" height="60">` : `<i>${ikonPdf}</i>`, alt: `<span>${ders.tam.sayfa} sayfa not</span>`,
+    ic: `<p class="nk-kal">${kalan("tam")}</p><div class="ic-d"><a class="btn ana" href="${yol}" data-oku="tam" target="_blank" rel="noopener">${okuYazi("tam")}</a></div>` + altHtml(yol, ders.tam.pdf, dosyaAdi("")) }).replace("<b data-ceviri-yok>", "<b>") + "</div>";
 }
 function uniteKart(u) {
-  const o = uniteOzet(u), t = o.t, ozet = ozetMi(u);
-  const nid = ("not-" + dersYolu.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + u.no).slice(0, 60);
-  const ndosya = "KampusCepte-" + (ders.ad || "not").replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]+/g, "-") + "-Unite-" + u.no + ".pdf";
-  const testYazi = o.kod === "yok" ? "Teste başla" : o.kod === "devam" ? `Teste devam et · ${o.cevap}/${t}` : "Sonucu gör";
-  const ek = (t && o.kod !== "yok" ? 1 : 0) + (u.ozet ? 1 : 0) + (u.atolye && u.atolye.length && window.KodAtolye ? 1 : 0);
-  return `
-      <article class="unite cam u2 nk" data-kart="${u.no}" data-ck="${nid}">
-        <div class="u2-ust">
-          <span class="u2-no">${ozet ? "Özet" : "Ünite " + u.no}</span>
-          ${t ? `<span class="u2-durum ${o.kod}">${o.ad}</span>` : ""}
-        </div>
-        <h2 data-ceviri-yok>${u.ad}</h2>
-        ${u.aciklama ? `<p class="u2-acik">${u.aciklama}</p>` : ""}
-        ${notMeta(u.sayfa, u.pdf, u.no, t ? `<span>${t} soru</span>` : "", o.kod !== "yok" && t ? `<span class="u2-basari">%${o.basari} başarı</span>` : "")}
-        ${t && o.kod !== "yok" ? `<div class="u2-cubuk" aria-hidden="true"><i class="d" style="width:${o.dogru / t * 100}%"></i><i class="y" style="width:${o.yanlis / t * 100}%"></i></div>` : ""}
-        ${istatHtml()}
-        <div class="u2-butonlar">
-          <a class="btn ana" href="${klasor + u.pdf}" data-oku="${u.no}" target="_blank" rel="noopener">${ikonPdf}Notu aç</a>
-          ${t && !ek ? `<a class="btn" href="#test-${u.no}">${testYazi}</a>` : ""}
-          <a class="btn ck-indir${t || ek ? " nk-indir" : ""}" href="${klasor + u.pdf}" download="${ndosya}" aria-label="İndir">${ikonIndir}<span>İndir</span></a>
-        </div>
-        ${ek ? `<div class="u2-butonlar nk-ek">
-          ${t ? `<a class="btn" href="#test-${u.no}">${testYazi}</a>` : ""}
-          ${u.ozet ? `<a class="btn" href="${klasor + u.ozet}">Konu özeti</a>` : ""}
-          ${u.atolye && u.atolye.length && window.KodAtolye ? `<a class="btn" href="#atolye-b${u.no}">Kod atölyesi · ${u.atolye.length} soru</a>` : ""}
-        </div>` : ""}
-      </article>`;
+  const o = uniteOzet(u), t = o.t, yol = klasor + u.pdf, atl = u.atolye && u.atolye.length && window.KodAtolye;
+  return satirHtml({ k: u.no, ck: notKimlik(u.no), ad: u.ad, bas: ozetMi(u) ? `<i>${ikonOzet}</i>` : `<i>${u.no}</i>`, sag: `${u.sayfa} sayfa`, bitti: KC_CALISMA.uniteBitti(dersYolu, u.no),
+    ic: `${u.aciklama ? `<p class="ic-acik" data-ceviri-yok>${u.aciklama}</p>` : ""}<p class="nk-kal">${kalan(u.no)}</p>
+        <div class="ic-d"><a class="btn ana" href="${yol}" data-oku="${u.no}" target="_blank" rel="noopener">${okuYazi(u.no)}</a>${t ? `<a class="btn" href="#test-${u.no}">${o.kod === "yok" ? "Test çöz" : o.kod === "devam" ? `Teste devam et · ${o.cevap}/${t}` : `Test sonucu · %${o.basari}`}</a>` : ""}</div>
+        ${u.ozet || atl ? `<div class="ic-d">${u.ozet ? `<a class="btn" href="${klasor + u.ozet}">Konu özeti</a>` : ""}${atl ? `<a class="btn" href="#atolye-b${u.no}">Kod atölyesi · ${u.atolye.length} soru</a>` : ""}</div>` : ""}` + altHtml(yol, u.pdf, dosyaAdi("-Unite-" + u.no)) });
 }
 /* Özet sekmesi: sınav özeti kartı, hızlı tekrar bölümü ve konu özeti sayfaları */
 const ozetListe = () => ders.uniteler.filter(u => ozetMi(u) || u.sinav === "ek" || u.ozet);
@@ -763,21 +697,24 @@ function ozetHtml() {
   const l = ozetListe(), kart = l.filter(ozetMi), hizli = l.filter(u => u.sinav === "ek"), konu = l.filter(u => u.ozet);
   const ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   const satir = (u, adres, oku_) => `<a class="kl-s" href="${adres}"${oku_ ? ` data-oku="${u.no}"` : ""}><span class="kl-or"><b data-ceviri-yok>${u.ad}</b><small>${oku_ ? u.sayfa + " sayfa not" : "Ünite " + u.no}</small></span>${ok}</a>`;
-  return (kart.length ? `<div class="baslik">Sınav özeti</div>${kart.map(uniteKart).join("")}` : "") +
-    (hizli.length ? `<div class="baslik">Hızlı tekrar</div><div class="kl">${hizli.map(u => satir(u, klasor + u.pdf, 1)).join("")}</div>` : "") +
-    (konu.length ? `<div class="baslik">Konu özetleri</div><div class="kl">${konu.map(u => satir(u, klasor + u.ozet)).join("")}</div>` : "");
+  if (kart.length && acikSatir.ozet === undefined) acikSatir.ozet = String(kart[0].no);
+  return (kart.length ? `<h2 class="ic-bas">Sınav özeti</h2><div class="ic">${kart.map(uniteKart).join("")}</div>` : "") +
+    (hizli.length ? `<h2 class="ic-bas">Hızlı tekrar</h2><div class="kl">${hizli.map(u => satir(u, klasor + u.pdf, 1)).join("")}</div>` : "") +
+    (konu.length ? `<h2 class="ic-bas">Konu özetleri</h2><div class="kl">${konu.map(u => satir(u, klasor + u.ozet)).join("")}</div>` : "");
 }
 function unitelerHtml() {
   const l = ders.uniteler.filter(u => !ozetMi(u)), GA = { vize: "Vize konuları", final: "Final konuları", ek: "Ek · hızlı tekrar" };
-  let h = ders.tam ? tamKart() : "", son;
+  /* İlk açılışta sıradaki ünite açık gelir: son okunan bitmediyse o, bittiyse bitmeyen ilk ünite */
+  if (acikSatir.unite === undefined) {
+    const s = oku("kc-son-ders") || {}, acik = u => !KC_CALISMA.uniteBitti(dersYolu, u.no), u = l.find(u => s.d === dersYolu && String(s.o) === String(u.no) && acik(u)) || l.find(acik);
+    acikSatir.unite = u ? String(u.no) : "";
+  }
+  let h = "", son;
   l.forEach((u, i) => {
-    if (!i || u.sinav !== son) {
-      son = u.sinav;
-      h += `${i ? "</div>" : ""}<div class="baslik">${son ? `${GA[son] || son} <span style="color:var(--soluk);font-weight:700">· ${l.filter(x => x.sinav === son).length}</span>` : "Üniteler"}</div><div class="uniteler">`;
-    }
+    if (!i || u.sinav !== son) { son = u.sinav; h += `${i ? "</div>" : ""}<h2 class="ic-bas">${son ? GA[son] || son : "İçindekiler"}</h2><div class="ic">`; }
     h += uniteKart(u);
   });
-  return h + (l.length ? "</div>" : "");
+  return h + (l.length ? "</div>" : "") + (ders.tam ? tamKart() : "");
 }
 
 /* ===================== TEST (Ünite değerlendirme) =====================
@@ -1463,7 +1400,7 @@ yukle();
 <script src="cerez.js?v=4" defer></script>
 <script defer src="/geri.js?v=2"></script>
 <script>try{if(localStorage.getItem("kc-yurt")==="ev")document.documentElement.classList.add("yurtsuz")}catch(e){}</script>
-<script src="/altbilgi.js?v=11" defer></script>
-<script defer src="/dil.js?v=48"></script>
+<script src="/altbilgi.js?v=10" defer></script>
+<script defer src="/dil.js?v=52"></script>
 </body>
 </html>

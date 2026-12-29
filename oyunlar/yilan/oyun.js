@@ -1,4 +1,4 @@
-/* Yılan: kampüs yemeklerini topla. Hareket kare kare değil, akıcıdır (konum iki hücre arasında ara değerle çizilir). */
+/* Yılan (sade): kampüs yemeklerini topla. Bölümlü, elmaslı olan ayrı oyundur: ../elmas-yilan. Hareket kare kare değil, akıcıdır (konum iki hücre arasında ara değerle çizilir). */
 (function () {
   "use strict";
   var K = KC_OYUN, Y = KC_KURAL.yilan, SU = Y.SU, D, kayit, cv, cx, dpr, h, SA, yil, kuyruk, yon, sira, yem, ozel, skor, sayac, adim, birik, once, id = 0, olu, sevi, renk = {};
@@ -11,9 +11,9 @@
     basla: basla, dur: function () { cancelAnimationFrame(id); id = 0; }, surdur: function () { once = performance.now() + 350; dongu(once); }
   });
   function basla(sev) {
-    oyun.alan.innerHTML = '<canvas class="yl" aria-label="Yılan"></canvas>'; oyun.alan.classList.add("yl-alan");
+    oyun.alan.innerHTML = '<canvas class="ys" aria-label="Yılan"></canvas>';
     var ok = function (y, d) { return '<button type="button" data-y="' + y + '" aria-label="' + { u: "Yukarı", d: "Aşağı", l: "Sol", r: "Sağ" }[y] + '">' + K.S('<path d="' + d + '"/>') + "</button>"; };
-    oyun.alt.innerHTML = '<div class="yl-tus" dir="ltr">' + ok("l", "M15 5l-7 7 7 7") + "<div>" + ok("u", "M5 15l7-7 7 7") + ok("d", "M5 9l7 7 7-7") + "</div>" + ok("r", "M9 5l7 7-7 7") + "</div>";
+    oyun.alt.innerHTML = '<div class="ys-tus" dir="ltr">' + ok("l", "M15 5l-7 7 7 7") + "<div>" + ok("u", "M5 15l7-7 7 7") + ok("d", "M5 9l7 7 7-7") + "</div>" + ok("r", "M9 5l7 7-7 7") + "</div>";
     cv = oyun.alan.firstChild; cx = cv.getContext("2d");
     var al = function (x) { cv.style.color = "var(" + x + ")"; return getComputedStyle(cv).color; };
     renk = { govde: al("--dolgu"), a: al("--kart"), b: al("--kart-2") };
@@ -31,7 +31,7 @@
     var y = null; if (sira.length) { var s = sira.shift(); y = Y.YON.findIndex(function (v) { return v[0] === s[0] && v[1] === s[1]; }); kayit.push(D.n, y); }
     var o = Y.adim(D, oyun.rnd, y); if (o === "olum") { yon = Y.YON[D.yon]; bit(); return; }
     al2(); if (!o) return;
-    if (o !== "ozel") { K.ses("sekme"); K.titret(10); } if (o !== "yem") { K.ses("yildiz"); K.titret(20); } cubuk();
+    if (o === "yem") { K.ses("sekme", "ye"); K.titret(10); } else { K.ses("yildiz", "guc"); K.titret(20); } cubuk();
   }
   function bit() { olu = performance.now(); K.ses("hata"); K.titret(60); oyun.bitir({ puan: skor, kayit: { sa: SA, h: kayit }, baslik: "Çarptın", satirlar: [["Boy", yil.length], ["Yemek", sayac]], bekle: 800 }); }
   function dongu(z) {
