@@ -6,7 +6,7 @@
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten.
    - Son açılan sayfalar ve ders notları ayrı kutuda (SAYFA) durur; yeni sürüm yayınlanınca silinmez.
    - Oyun dosyaları ilk ziyarette değil, Oyunlar açılınca iner (oyunlar/ortak.js haber verir). */
-const SURUM = "kc-v430";
+const SURUM = "kc-v438";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
                "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "calisma.js", "ders-calisma.js", "not-istek.js", "not-gonder.js", "notlar.css", "araclar.js", "araclar-ek.js", "araclar.css", "pdf-yap.js", "anasayfa.js", "anasayfa.css", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html", "ders.html"];
 /* Oyunlar internetsiz de açılsın: hepsi (≈5 MB, çoğu kapak ve arka plan görseli) oyunlar bölümü açılınca arkadan iner; biri inmezse öbürleri yine iner */
