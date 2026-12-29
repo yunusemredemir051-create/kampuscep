@@ -1,0 +1,157 @@
+# grup | varsayılan boyut | arka plan | tür | öncelik    (satır: dosya | nerede | istem | [boyut] | [ek görsel])
+@Ana sayfa | T | dolu | sahne | 1
+ana-gunduz-telefon | Ana sayfanın üst sahnesi, telefon, açık mod | A wide Anatolian university campus on a clear winter morning seen from a gentle rise: stone path with footprints in thin snow leading to warm sandstone faculty buildings, bare poplars, two students with backpacks walking away in the midground, the snowy hills of Elazig behind them. Fresh pale sunlight, long soft shadows. Subject in the lower two thirds, calm empty sky in the upper third for a heading.
+ana-gunduz-bilgisayar | Ana sayfanın üst sahnesi, bilgisayar, açık mod | The same winter morning campus as the previous image, same buildings, light and students, recomposed as a wide panorama: path and students right of centre, sandstone buildings and poplars spreading across the right half, open snowy field and calm sky on the left 45 percent for a heading. | Y
+ana-gece-telefon | Ana sayfanın üst sahnesi, telefon, koyu mod | The same campus and camera position as the daytime phone image, now early night: windows glowing warm amber, iron street lamps lighting the snowy path, deep natural blue-grey sky with a few stars, two students under a lamp, breath visible in the cold. Upper third dark and calm for a heading.
+ana-gece-bilgisayar | Ana sayfanın üst sahnesi, bilgisayar, koyu mod | The same campus and camera position as the daytime desktop image, now early night: warm amber windows, street lamps, blue-grey sky with a few stars, students under a lamp right of centre. Left 45 percent dark and calm for a heading. | Y
+
+@Yurt sayfaları: gökyüzü katmanları | T | dolu | sahne | 1
+gok-kahvalti-telefon | Yurt sayfasında kahvaltı saatlerinde binanın arkası, telefon | Empty early morning sky layer only: soft peach and pale blue light, thin high clouds, low misty Anatolian hills on the bottom fifth. No buildings, no people, no foreground objects.
+gok-kahvalti-bilgisayar | Aynı katman, bilgisayar | The same early morning sky layer as the phone version, as a wide panorama: peach to pale blue light, thin clouds, low misty hills along the bottom fifth. No buildings or people. | Y
+gok-aksam-telefon | Yurt sayfasında akşam yemeği saatlerinde, telefon | Empty late afternoon sky layer only: low golden sun out of frame on the left, warm layered clouds, darkening hills on the bottom fifth. No buildings, no people.
+gok-aksam-bilgisayar | Aynı katman, bilgisayar | The same golden late afternoon sky layer as the phone version, as a wide panorama with darkening hills along the bottom fifth. No buildings or people. | Y
+gok-gece-telefon | Yurt sayfasında gece ve koyu modda, telefon | Empty clear night sky layer only: deep blue-grey sky, sparse realistic stars, faint moonlit cloud, dark hills with a few distant town lights on the bottom fifth. No buildings, no people.
+gok-gece-bilgisayar | Aynı katman, bilgisayar | The same clear night sky layer as the phone version, as a wide panorama with dark hills and a few distant town lights along the bottom fifth. No buildings or people. | Y
+
+@Yurt binaları | Y | şeffaf | bina | 1
+yurt-bina-ahmet-kabakli | Ahmet Kabaklı sayfasının üst sahnesi ve yurt listesi | A tall cream and beige dormitory block of about eleven storeys with dark burgundy cornices and vertical burgundy bands, rows of small square windows, a low stone garden wall and a row of small cypress trees in front. | | yurtlar/ahmet-kabakli
+yurt-bina-fethi-sekin | Fethi Sekin sayfası ve yurt listesi | A large U-shaped white and grey dormitory complex of about ten storeys around a green courtyard with winding path, pines and wooden gazebos, vertical green glass strips on the side wings, white garden wall, red gate posts and a small gatehouse with a red tiled roof. | | yurtlar/fethi-sekin
+yurt-bina-firat | Elazığ Fırat Yurdu sayfası ve yurt listesi | A low dormitory with a coral pink upper floor, both sides of the facade covered in dense green ivy, stone base, black wrought iron double gate with gold details in the middle, two classic lanterns and one flagpole with the correct Turkish flag. | | yurtlar/firat
+yurt-bina-harput | Harput Yurdu sayfası ve yurt listesi | Two cream dormitory buildings with vertical blue glass panels standing behind a wide modern entrance portal with cream columns and a dark red base, stairs on both sides, small security booth in the centre, spruce trees and a street lamp. | | yurtlar/harput
+yurt-bina-izzetpasa | İzzetpaşa Yurdu sayfası ve yurt listesi | A four storey beige dormitory with dark green arched bands around the windows, a dark metal roof terrace, a black spiral fire escape, a glass entrance under a dark red canopy, low wall with a pink stripe and a black sliding gate. | | yurtlar/izzetpasa
+yurt-bina-omer-bilginoglu | Ömer Bilginoğlu Yurdu sayfası ve yurt listesi | A five storey dormitory with a tall white central tower with a brown vertical window strip, mustard yellow side wings, glazed top corners, steps to a glass door, benches, stone gate pillars with lanterns and one big pine tree on the right. | | yurtlar/omer-bilginoglu
+yurt-bina-sare-ana | Sare Ana Yurdu sayfası ve yurt listesi | A four storey terracotta and beige dormitory with blue tinted windows and rounded corner balconies, leafy trees, a colourful patterned bus shelter with small pyramid roofs in front, stone wall and a dark metal sliding gate. | | yurtlar/sare-ana
+
+@Oyun kapakları | T | dolu | sahne | 1
+kapak-yilan | Oyunlar vitrini ve Elmas Yılan açılışı | A large realistic emerald snake with fine wet scales curling through a mossy forest floor, head raised toward the viewer, a glowing raw-cut diamond in the foreground, giant ferns, sunbeams through mist.
+kapak-sade-yilan | Oyunlar vitrini ve sade Yılan açılışı | Vertical cover for a simple classic snake game, clean premium 3D render, seen from almost directly above. A cheerful glossy golden-orange snake with a smooth round body, two big friendly white eyes and no scales winds in right-angled turns over a dark teal checkerboard tray. Its head points at a fresh Turkish simit on a small white plate; around the board there are small white plates with baklava, a glass of Turkish tea, a green apple and a boiled egg. Soft daylight from the upper left, gentle contact shadows, simple and tidy, very few objects, instantly readable at small size. Head, simit and the main curves sit in the upper half; the lower third is only the calm checkerboard with one or two plates for buttons. No text, letters, numbers, logos or watermarks. | ham
+kapak-2048 | Oyunlar vitrini ve 2048 açılışı | A stonemason's table where smooth cube blocks of marble, oak, copper and amber merge into one larger glowing amber cube, fine dust in the light. The blocks are completely blank.
+kapak-sudoku | Oyunlar vitrini ve Sudoku açılışı | A nine by nine carved walnut board seen in dramatic perspective inside an old observatory library, blank ivory tiles, one tile being lifted by light, brass telescope and dusty shelves behind. All tiles are blank.
+kapak-hafiza | Oyunlar vitrini ve Hafıza açılışı | An antique cabinet of curiosities with ornate cards floating open in mid air, a brass key, a seashell and a small bird figurine revealed behind them, warm lamp light, velvet and old wood.
+kapak-kelime-avi | Oyunlar vitrini ve Kelime Avı açılışı | Vertical cover for a word search game, premium cinematic 3D render, rich real materials. An old letterpress print shop at night: a wooden tray seen from a low angle is filled with a neat grid of worn wooden type blocks, each block carries one clearly carved capital letter. A large brass magnifying glass lies over the grid and under it six blocks on one diagonal line glow in warm amber light and spell K A M P Ü S, one letter per block, in reading order from upper left to lower right. Ink rollers, metal tools and a cast iron printing press in soft darkness behind, floating dust in one warm light beam. The glowing diagonal and the magnifying glass sit in the upper half; the lower third becomes dark and calm for buttons. No other words, no logo, no watermark, no interface elements. | ham
+kapak-refleks | Oyunlar vitrini ve Refleks açılışı | A hand in the last instant before catching a falling glowing glass sphere, frozen motion, tiny sparks and dust, dark workshop with a single hard light, tense and dynamic.
+kapak-bilgi | Oyunlar vitrini ve Bilgi Yarışması açılışı | A grand circular wooden amphitheatre with one empty lit podium, a floating brass globe and open blank books orbiting it, warm spotlights cutting through haze.
+kapak-vampir-koylu | Oyunlar vitrini ve Vampir Köylü açılışı | A remote Anatolian stone village at midnight under a huge moon, fog flowing between the houses, one lit window, a tall cloaked figure seen from behind on the road, villagers with lanterns far away. Suspenseful, no blood.
+
+@Sayfa sahneleri | T | şeffaf | nesne | 2
+notlar-telefon | Notlar sayfasının üstü, telefon | A tall stack of worn textbooks and an open blank notebook, a pencil and a folded pair of glasses resting on top, one loose sheet lifting in the air, vertical composition.
+notlar-bilgisayar | Notlar sayfasının üstü, bilgisayar | The same books, open blank notebook, pencil and glasses spread into a wide low arrangement, loose blank sheets lifting to the right. | Y
+araclar-telefon | Araçlar sayfasının üstü, telefon | A vertical arrangement of a brass sand timer, a wooden ruler, a mechanical kitchen timer with blank dial and a small abacus on a folded grey cloth.
+araclar-bilgisayar | Araçlar sayfasının üstü, bilgisayar | The same sand timer, ruler, blank-dial timer and abacus in a wide low arrangement with a paper planner with empty pages. | Y
+takvim-telefon | Takvim sayfasının üstü, telefon | A thick wooden desk calendar with blank pages curling, a red wax marker lying beside it and a small potted snowdrop, vertical composition.
+takvim-bilgisayar | Takvim sayfasının üstü, bilgisayar | The same blank-page desk calendar, wax marker and snowdrop in a wide low arrangement with a pocket watch without numerals. | Y
+kocum | Sınav Koçum sayfası | A study desk corner: warm lamp, steaming tea in a Turkish tulip glass, open blank notebook with coloured page markers, a small mountain made of stacked books with a tiny flag on top. | K
+yol-arkadasi | Yol Arkadaşı sayfası | A plain yellow taxi without any sign text at the curb with its trunk open and two different suitcases and backpacks beside it, soft evening light. | Y
+rehber | Öğrenci Rehberi sayfası | A brass compass on a folded campus map without any writing, a small backpack and a dorm key on a plain leather tag. | K
+bos-durum | Sonuç bulunamadı ve boş liste ekranları | An empty open wooden drawer with one lost pencil inside, quiet and gentle light. | K
+
+@Yurt listesi ve Oyunlar sayfası | T | dolu | sahne | 2
+yurtlar-telefon | Yurtlar listesinin üstü, telefon | A long wooden dormitory canteen table by a big window at dusk, steaming plain white soup bowls and fresh bread in the foreground, blurred students eating together in the background, warm light. Upper third calm.
+yurtlar-bilgisayar | Yurtlar listesinin üstü, bilgisayar | The same canteen table, bowls, window and dusk light as a wide scene, food on the right half, calm blurred window on the left. | Y
+oyunlar-telefon | Oyunlar vitrininin arkası, telefon | An empty round dark wooden stage with a soft pool of light, heavy curtains in the shadows and light haze, nothing on the stage, room for game covers in the centre.
+oyunlar-bilgisayar | Oyunlar vitrininin arkası, bilgisayar | The same empty round wooden stage and curtains as a very wide view, light pool in the centre, dark calm sides. | Y
+
+@Özel günler (tarih sırasıyla) | Y | dolu | ozel | 2
+ozel-yilbasi | Yılbaşı | A snowy Elazig street at night with strings of warm bulbs, steaming salep cups on a wooden stall, fireworks far behind the hills.
+ozel-mirac | Miraç Kandili | The golden Dome of the Rock and the old walls of Jerusalem under a vast starry night, one soft column of light through high clouds. Reverent, no people.
+ozel-sinav | Vize, final ve bütünleme haftaları | A quiet library at blue dawn with one lamp still on, blank notes, tea glass and a coat over the chair, first sunlight touching the desk.
+ozel-berat | Berat Kandili | A stone mosque courtyard with an ablution fountain reflecting the full moon, a row of small oil lamps, an old olive tree. No people.
+ozel-deprem | 6 Şubat anması | Realistic documentary-style memorial artwork, natural colours, real weight and scale, believable people and materials. Not a cartoon, not a toy, not glossy. The first grey dawn after the great earthquake of 6 February 2023 in south-eastern Turkey. A collapsed concrete apartment block fills the right side: tilted floor slabs, bent steel rods, dust, broken window frames, a torn curtain, light snow on everything. On the rubble a group of rescue workers in orange vests and white helmets, miners with headlamps and ordinary volunteers in winter coats stand completely still; one rescuer raises a closed fist high, the sign for silence while they listen for a voice from below. In front of the ruins a small fire burns in a barrel and a few people wrapped in blankets wait, seen from behind. One work lamp cuts through the dust, cold blue-grey air, breath visible, snowy mountains faint in the distance. In the foreground a single red carnation lies on a piece of broken concrete. Heavy, silent, respectful, full of grief and solidarity. No bodies, no blood, no injured people, no recognisable faces. Main subject right of centre and inside the middle square so the picture can also be cropped for phones; the left 40 percent stays calm and darker for a heading. No text, letters, numbers, logos or watermarks anywhere. | ham
+ozel-ramazan-giris | Ramazan'a hoş geldin, ilk sahur | A drummer in traditional clothes seen from behind walking down a narrow old Harput street before dawn with a large davul, thin crescent, warm lit windows.
+ozel-ramazan | Ramazan ayı | An iftar table on a stone terrace at sunset: dates, water, soup, round pide bread and a copper lantern, town and minaret silhouettes below, thin crescent.
+ozel-kadir | Kadir Gecesi | A closed ornate book on a carved walnut rahle in a dark mosque, one beam of soft light from a high window with floating dust, kilim texture. No writing visible.
+ozel-ramazan-bayrami | Ramazan Bayramı | A silver bowl of wrapped candies without labels, Turkish coffee cups and cologne bottle without label on a lace cloth in a sunny living room, spring blossoms at the window.
+ozel-23-nisan | 23 Nisan | Children seen from behind running up a green hill with paper kites and correct Turkish flags, bright spring sky, tulips in the foreground.
+ozel-anneler | Anneler Günü | A knitted shawl on a wooden chair by a sunny window, a vase of fresh pink peonies, two tea glasses, tender morning light. No people.
+ozel-kurban | Kurban Bayramı | A calm healthy ram standing on a high green meadow at golden hour, distant village and mosque silhouette. No ropes, no blades, no butchering.
+ozel-19-mayis | 19 Mayıs | Realistic documentary-style memorial artwork, natural colours, real weight and scale, believable people and materials. Not a cartoon, not a toy, not glossy. Early morning of 19 May 1919 at the Samsun shore on the Black Sea: the old steamship Bandirma with one tall funnel and thin smoke lies at anchor in golden mist on the right, a small rowing boat approaches the wooden pier. In the foreground a group of young people of today, girls and boys in sports clothes, seen from behind, stand on the same pier and hold up one large correct Turkish flag (red, white crescent and five-pointed star) towards the ship, so past and present meet in one picture. First sunlight breaks through the clouds, wet planks reflect it, gulls in the air. Mood: hope, energy, a new beginning. No recognisable faces, no portrait. Main subject right of centre and inside the middle square so the picture can also be cropped for phones; the left 40 percent stays calm and darker for a heading. No text, letters, numbers, logos or watermarks anywhere. | ham
+ozel-babalar | Babalar Günü | A worn leather armchair, folded newspaper without text, wristwatch without numerals, reading glasses and a fresh tea on a side table, warm late light. No people.
+ozel-15-temmuz | 15 Temmuz anması | Realistic documentary-style memorial artwork, natural colours, real weight and scale, believable people and materials. Not a cartoon, not a toy, not glossy. The night of 15 July 2016 on the Bosphorus Bridge in Istanbul. A huge crowd of ordinary civilians, women and men, young and old, seen from behind and from the side, fills the road and stands shoulder to shoulder in front of a halted military tank on the right. One man stands on top of the tank holding a very large correct Turkish flag (red, white crescent and five-pointed star) that waves over everybody; many smaller correct Turkish flags in the crowd, hands raised, phone lights glowing. The lit suspension tower and cables of the bridge rise behind them, the dark strait and the city lights below, haze in the headlights of the tank, dramatic warm light against a deep blue night. Mood: courage, unity, determination and respect for the fallen. No shooting, no explosion, no blood, no injured people, no soldiers in focus, no party symbols, no recognisable faces. Main subject right of centre and inside the middle square so the picture can also be cropped for phones; the left 40 percent stays calm and darker for a heading. No text, letters, numbers, logos or watermarks anywhere. | ham
+ozel-mevlid | Mevlid Kandili | The green dome of the Prophet's Mosque in Medina seen through an arch at night, fresh pink roses on a marble ledge in the foreground, soft light. No people.
+ozel-30-agustos | 30 Ağustos | Kocatepe hill at sunrise, silhouettes of horsemen far away on the ridge with a correct Turkish flag, golden dust, wide steppe. No fighting.
+ozel-cumhuriyet | 29 Ekim | An Ankara boulevard of the 1920s at dusk decorated with correct Turkish flags, lantern procession seen from behind, the first parliament building, warm festive light.
+ozel-10-kasim | 10 Kasım anması | Anitkabir at first light under a grey November sky, wet stone reflecting its columns, one correct Turkish flag at half-mast, a single red carnation on the step. Silent, muted colours. No portrait, no people.
+ozel-ogretmenler | 24 Kasım | A sunlit village classroom: wooden desks, clean blackboard without writing, a globe, a small bunch of wild flowers on the teacher's table.
+ozel-regaip | Regaip Kandili | The old Harput Grand Mosque with its leaning brick minaret on a starry winter night, thin crescent, small lamps along the stone path. No people.
+
+@Vampir Köylü | T | dolu | sahne | 2
+vampir-gece-telefon | Gece aşaması, telefon (elindeki vampir-gece-bilgisayar görselini ekleyip çizdir) | The same Anatolian mountain village square as the attached wide night picture: keep the same stone houses, well, crooked old tree, moon and fog, but recompose it as a tall phone picture. The well and the tree stand in the lower third, the houses behind them in the middle, a huge moon and a dark calm sky fill the upper half where text will be placed. One flickering lantern, low fog on the ground, dark forest behind. Empty square, suspenseful, no people, no blood. Premium cinematic 3D render, real materials, same light and colours as the attached picture. No text, letters, numbers, logos or watermarks. | ham
+vampir-gece-bilgisayar | Gece aşaması, bilgisayar ve tahta ekranı | The same village square, houses, well, tree and moon as a wide view with dark calm space across the upper middle. | Y
+vampir-sabah-telefon | Sabah aşaması, telefon (yeni çizilen vampir-gece-telefon görselini ekleyip çizdir) | Exactly the same tall village square picture as the attached night phone picture, with the same camera, same crop and every house, the well and the tree in exactly the same position; only the time changes to sunrise. Golden light on the stone walls, the moon is gone, soft warm sky, fog dissolving, thin chimney smoke, a few birds, dew on the ground. The upper half stays calm for text. Empty square, relieved and fresh mood, no people. No text, letters, numbers, logos or watermarks. | ham
+vampir-sabah-bilgisayar | Sabah aşaması, bilgisayar ve tahta (gece görselini ekleyip çizdir) | Exactly the same village square and camera as the attached night desktop image, now sunrise with golden light, dissolving fog, chimney smoke and birds. Keep every building, the well and the tree in the same position. | Y
+vampir-son-koy | Köy kazandı ekranı | The same village square on a bright morning after the danger is over: long shared breakfast table, colourful cloths on the balconies, villagers seen from behind embracing, warm light. | Y
+vampir-son-vampir | Vampirler kazandı ekranı | The same village square in deep blue night, every window dark, several tall cloaked silhouettes standing on the rooftops in front of the moon, fog. No blood. | Y
+rol-vampir | Rol kartı | Portrait of an elegant pale vampire noble in a dark high-collared velvet coat, faint red reflection in the eyes, subtle fangs, candlelit castle hall behind. Framed by a carved dark silver border. No blood.
+rol-koylu | Rol kartı | Portrait of a kind weathered Anatolian villager in a wool vest holding a lantern, stone houses and evening light behind. Framed by a carved oak border, same frame shape as the vampire card.
+rol-doktor | Rol kartı | Portrait of a calm village doctor in a long old-fashioned coat with a leather medicine bag, glass bottles and lamp light behind. Framed by a carved brass border, same frame shape as the vampire card. No medical logos.
+rol-buyucu | Rol kartı | Portrait of a mysterious village seer in a deep green hooded cloak, hands around a softly glowing crystal, dried herbs hanging behind. Framed by a carved copper border, same frame shape as the vampire card.
+rol-arka | Rol kartının arka yüzü | Card back: symmetrical carved dark wood panel with a silver moon inlay in the centre and thin vine carving, same frame shape as the role cards. No figures.
+
+@Yılan: haritalar ve nesneler | K | dolu | harita | 2
+yilan-harita-orman | Yılan zemini: orman | Forest floor: moss, fallen leaves, small roots and damp soil, low contrast
+yilan-harita-col | Yılan zemini: çöl | Desert floor: rippled sand with half-buried worn stone slabs, low contrast
+yilan-harita-buz | Yılan zemini: buz | Frozen lake surface: dark translucent ice with fine cracks and patches of snow, low contrast
+yilan-harita-tapinak | Yılan zemini: tapınak | Ancient temple floor: large worn basalt tiles with moss in the joints and faint carved lines, low contrast
+yilan-elmas | Oyunda toplanan elmas | One raw-cut brilliant blue-white diamond with real refraction and small internal rainbows, three-quarter view. | nesne
+yilan-engeller | Haritalardaki engeller | Six separate objects seen from directly above in a tidy three by two grid with wide gaps: mossy boulder, tree stump, broken column drum, cactus, ice block, thorn bush. | nesne
+
+@Oyun içi arka planlar | T | dolu | zemin | 3
+zemin-2048-telefon | 2048 içi, telefon | A stonemason's workshop at late afternoon, tools hanging on the walls, marble dust in the light, empty clean stone table in the middle.
+zemin-2048-bilgisayar | 2048 içi, bilgisayar | The same stonemason's workshop as a wide room with an empty stone table in the middle. | Y
+zemin-sudoku-telefon | Sudoku içi, telefon | An old observatory library at night, brass telescope and dark shelves at the edges, empty walnut desk in the middle.
+zemin-sudoku-bilgisayar | Sudoku içi, bilgisayar | The same observatory library as a wide room with an empty walnut desk in the middle. | Y
+zemin-hafiza-telefon | Hafıza içi, telefon | An antique shop interior with velvet, clocks without numerals and brass lamps at the edges, empty green felt table in the middle.
+zemin-hafiza-bilgisayar | Hafıza içi, bilgisayar | The same antique shop as a wide room with an empty green felt table in the middle. | Y
+zemin-kelime-telefon | Kelime Avı içi, telefon | An old print shop with a cast iron press and paper rolls at the edges, empty sheet of blank cream paper in the middle.
+zemin-kelime-bilgisayar | Kelime Avı içi, bilgisayar | The same print shop as a wide room with an empty blank paper sheet in the middle. | Y
+zemin-refleks-telefon | Refleks içi, telefon | A dark watchmaker's workshop with gears and glass domes softly lit at the edges, empty matte black surface in the middle.
+zemin-refleks-bilgisayar | Refleks içi, bilgisayar | The same watchmaker's workshop as a wide room with an empty matte black surface in the middle. | Y
+zemin-bilgi-telefon | Bilgi Yarışması içi, telefon | A round wooden amphitheatre stage in warm haze, empty seats at the edges, calm open centre.
+zemin-bilgi-bilgisayar | Bilgi Yarışması içi, bilgisayar | The same amphitheatre as a wide view with a calm open centre. | Y
+
+@Hafıza kartları | K | dolu | nesne2 | 3
+hafiza-arka | Hafıza kartının arka yüzü | A square card back: dark green embossed leather with a thin brass inlay star pattern in the centre, rounded corners.
+hafiza-nesne-1 | Hafıza kart yüzleri, 1–12 | Twelve separate small objects in a tidy four by three grid with wide equal gaps: brass key, seashell, pocket watch without numerals, porcelain bird, tulip tea glass, wooden top, copper coffee pot, red apple, compass, wool mitten, candle, paper boat. | Y | | seffaf
+hafiza-nesne-2 | Hafıza kart yüzleri, 13–24 | Twelve separate small objects in a tidy four by three grid with wide equal gaps: old camera without logo, chess knight, violin, lantern, pine cone, sunglasses, blank dice, feather, toy car, pomegranate, bell, magnifying glass. | Y | | seffaf
+
+@Takım temaları | T | dolu | tema | 3
+gs | Galatasaray | deep red and warm yellow | Istanbul's Galata Tower and the European shore of the Bosphorus at sunset, tiled rooftops, gulls
+fb | Fenerbahçe | navy blue and golden yellow | Kadikoy shore in Istanbul at blue hour, the Haydarpasa station silhouette, a ferry with yellow lights, calm sea
+bjk | Beşiktaş | black, white and silver | the Besiktas waterfront and Dolmabahce clock tower on a snowy black and white night, wet cobblestones
+ts | Trabzonspor | claret and sky blue | Sumela monastery on its cliff above misty Black Sea forest, with a line of rough blue sea light
+amed | Amedspor | green, red and white | the black basalt walls of Diyarbakir and the Ten-Eyed Bridge over the Tigris, green gardens, red evening light
+erzincan | Erzincanspor | black and red | Girlevik waterfall partly frozen under the dark Munzur mountains, red dawn light on the snow
+elazig | Elazığspor | claret and white | Harput castle on its rock in snow at dusk, claret sky, Lake Hazar far below
+antep | Gaziantep FK | red and black | the Gaziantep castle above the coppersmith bazaar at night, hammered copper reflecting red light
+bursa | Bursaspor | green and white | the Green Tomb of Bursa with snowy Uludag behind, cypress trees, clean morning light
+malatya | Yeni Malatyaspor | yellow and black | apricot orchards full of ripe fruit below the dark Beydagi mountains, strong yellow sunset
+erzurum | Erzurumspor | blue and white | the Twin Minaret Madrasa of Erzurum in deep snow with the Palandoken slopes behind, cold blue light
+urfa | Şanlıurfaspor | green and yellow | the Balikligol pool of Sanliurfa with arched stone buildings and green trees, yellow afternoon light
+aydin | Aydınspor | black, white and gold | the ancient Tetrapylon of Aphrodisias at night, white marble lit in gold, dark fig and olive trees
+afyon | Afyonspor | purple and white | the Afyonkarahisar castle rock rising above fields of purple and white poppies at dawn
+
+@Yılanlar (ucuzdan pahalıya) | Y | şeffaf | yilan | 3
+yilan-01-toprak | Toprak · sıradan | matte earth brown scales with darker saddle marks, amber eyes
+yilan-02-zeytin | Zeytin · sıradan | dull olive green scales, pale belly edge, black eyes
+yilan-03-kum | Kum · sıradan | sandy beige keeled scales with faint tan diamonds, golden eyes
+yilan-04-kiremit | Kiremit · sıradan | terracotta red scales with thin cream rings, brown eyes
+yilan-05-duman | Duman · sıradan | smoky grey scales with charcoal zigzag, pale grey eyes
+yilan-06-bugday | Buğday · sıradan | wheat yellow and orange corn-snake blotches, red-brown eyes
+yilan-07-gece | Gece · sıradan | glossy blue-black scales with subtle sheen, dark eyes
+yilan-08-findik | Fındık · sıradan | hazelnut and cream hourglass bands, copper eyes
+yilan-09-mercan | Mercan · nadir | glossy coral red, cream and black bands, black eyes
+yilan-10-zumrut | Zümrüt · nadir | vivid emerald tree-boa scales with white lightning marks, yellow eyes
+yilan-11-turkuaz | Turkuaz · nadir | glazed turquoise ceramic scales with fine crackle, white eyes
+yilan-12-bakir | Bakır · nadir | hammered copper scales with green patina in the gaps, orange eyes
+yilan-13-kar | Kar · nadir | snow white velvet scales with frost crystals, ice blue eyes
+yilan-14-ametist | Ametist · nadir | faceted translucent amethyst crystal scales, violet eyes
+yilan-15-kaplan | Kaplan · nadir | orange and black tiger-striped short fur over scales, green eyes
+yilan-16-lav | Lav · destansı | cracked black basalt scales with glowing molten lava between them, burning eyes
+yilan-17-okyanus | Okyanus · destansı | flowing deep sea water held in snake form, tiny bubbles and light caustics inside, pearl eyes
+yilan-18-kilim | Kilim · destansı | woven Anatolian kilim body in madder red, indigo and cream wool, geometric motifs, button eyes
+yilan-19-saat | Saat · destansı | brass clockwork segments with visible gears and rivets, glowing amber glass eyes
+yilan-20-orman | Orman · destansı | living bark, moss, tiny ferns and mushrooms forming the body, firefly eyes
+yilan-21-buz-ejderi | Buz Ejderi · efsane | clear blue glacial ice plates with small dorsal spikes and inner glow, white eyes
+yilan-22-altin-hukumdar | Altın Hükümdar · efsane | engraved solid gold scales inlaid with rubies, small crown ridge, ruby eyes
+yilan-23-galaksi | Galaksi · efsane | body filled with a deep natural starfield and dust clouds under glass scales, star eyes
+yilan-24-anka | Anka · efsane | layered phoenix feathers in ember red and gold with glowing tips, fiery eyes

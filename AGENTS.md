@@ -79,6 +79,8 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `GERI-DONUS.md` | Geri dönüş noktaları (`yedek/` dalları) ve değişiklikleri geri alma yolları |
 | `tasarim/` | Üretim kaynakları: 3B modeller, logo, sözler, onaylı tasarım görselleri. Site bunları yüklemez, silinmez |
 | `GUVENLIK-RAPORU.md`, `ACIL-DURUM.md`, `KARARLAR.md`, `ARAYUZ-PLANI.md` | Güvenlik denetimi ve maddelerin durumu · bir hizmet durursa yapılacaklar · verilmiş kararların günlüğü · eski arayüz planı (Ek'lerin tanımı) |
+| `YENILEME.md`, `istekler/buyuk-yenileme.md` | Büyük yenilemenin iş listesi ve site sahibinin istek metni. Bu işte istek metni, buradaki eski arayüz kurallarından önce gelir |
+| `tasarim/gorsel-promptlari/` | Çizdirilecek görsellerin listesi (`liste.txt`) ve promptları. `promptlar.md` elle düzenlenmez, `uret.py` üretir |
 | `testler/`, `.github/workflows/denetim.yml` | Otomatik testler. Her PR'da GitHub'ın sunucusunda çalışır (bkz. 10. bölüm) |
 | `sw.js` | Service worker (önbellek). `SURUM` sabiti var |
 | `firebase/firestore.rules` | Firestore güvenlik kuralları (16 Kasım 2026'da Firebase konsolundaki yayındaki sürümden kopyalandı). Depodaki dosya Firebase'e **otomatik yüklenmez**; değişiklikler site sahibi tarafından konsoldan yayınlanır. Kuralı değiştiren PR, konsola yapıştırılacak tam metni ve neyin değiştiğini açıkça yazar |
@@ -272,6 +274,8 @@ Birden fazla görsel gönderilirse hepsini aynı işte yap, `?v=` ve `SURUM`'u y
 4. `node testler/dersler.test.mjs` hepsinin aynı olduğunu söyler.
 
 ## 13. Durum ve açık işler (26 Aralık 2026)
+
+**Sürmekte olan iş: büyük yenileme.** Sıra ve durum `YENILEME.md`'de; yeni oturum oradan sürdürür. Site sahibi onaylamadan hiçbir PR birleştirilmez, yayın gününü o söyler.
 
 Finaller 4 Ocak 2027'de başlıyor. Finallere hazırlık beş PR'da: güvenlik, dayanıklılık, oyun, notlar, temizlik (bu sırayla yayınlanır).
 Güvenlikte açık kalanlar: O-5, O-6, D-8, D-9 (`GUVENLIK-RAPORU.md`).
