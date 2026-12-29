@@ -19,7 +19,7 @@ export const BIYO = {
   panda: { rol: "Masanın neşesi", soz: 3,
     hikaye: "Kahveye bambu sormaya girdi, oyuna oturdu, bir daha kalkmadı. Yalan söylerken gülmesini tutamaz. Kızınca annesine söyler.",
     sever: "Bambu, pasta ve sarılmak", korkar: "Annesinin kızmasından", huy: "Kartları parmaklarıyla sayar" },
-  aslank: { rol: "Misafir odasını kilitleyen ev hanımı", soz: 0,
+  aslank: { rol: "Misafir odası bekçisi", soz: 0,
     hikaye: "Üç çocuk, kırk kaktüs ve koca bir apartman yönetir. Misafir odasının anahtarı boynundadır, o odaya bugüne dek misafir girmedi. Yalanı, kırılan vazodan tanır.",
     sever: "Dizi saati ve ütülü örtü", korkar: "Halıya çay dökülmesinden", huy: "Boşuna yanan ışığı kapatır" },
   kedie: { rol: "Jöleli, havalı delikanlı", soz: 0,
