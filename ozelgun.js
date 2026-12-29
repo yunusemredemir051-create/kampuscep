@@ -16,7 +16,7 @@
     try { return (localStorage.getItem("kc-birim") || (localStorage.getItem("kc-bolum") === "tip" ? "Tıp" : "")) === "Tıp"; }
     catch (e) { return false; }
   }
-  const IMG = "/gorseller/ozel/", GV = "?v=2";   // görseller tasarim/ozel/uret.py ile üretilir: <gün>.webp bilgisayar, <gün>-t.webp telefon
+  const IMG = "/gorseller/ozel/", GV = "?v=3";   // görseller tasarim/ozel/uret.py ile üretilir: <gün>.webp bilgisayar, <gün>-t.webp telefon
   /* sus: günün hareketli süsü (açılışta bir kez ya da afişte); anma: hareketsiz ve sade */
   const TUR = {
     milli:   { sus: "konfeti", renkler: ["#e30a17", "#ffffff", "#ff5a6a"] },
@@ -158,10 +158,10 @@
       h: ["#33171c", "#33171c"], duzen: "alta", y: 55 },
     "10-kasim": { s: [220, 5], a: ["#2b2f38", "#d9dde6"], d: ["#23262e", "#fff", "#e6e8ee", "#14161b"], i: ["#5d636f", "#aeb4c0"], m: ["#e6e8ee", "#14161b"], n: ["#0c0e12", "#9aa0ac"],
       h: ["#1f2228", "#5c5f69"], duzen: "uste", y: 45 },
-    "deprem": { s: [30, 6], a: ["#3a332c", "#e2d8cc"], d: ["#332d27", "#fff", "#e8dfd4", "#1a1613"], i: ["#766a5d", "#c4b7a7"], m: ["#e8dfd4", "#1a1613"], n: ["#13100d", "#ab9f92"],
-      h: ["#25262d", "#62636d"], duzen: "uste", y: 70 },
+    "deprem": { s: [216, 7], a: ["#2f3640", "#d5dbe4"], d: ["#2b313b", "#fff", "#dfe4ec", "#14181f"], i: ["#5f6a7a", "#b3bdcb"], m: ["#dfe4ec", "#14181f"], n: ["#0e1116", "#9aa4b2"],
+      h: ["#1f242d", "#525a69"], duzen: "uste", y: 78 },
     "15-temmuz": { s: [222, 30], a: ["#1d2f5e", "#b9c8ee"], d: ["#1d2f5e", "#fff", "#c22a38", "#fff"], i: ["#b3121f", "#ff7f89"], m: ["#c22a38", "#fff"], n: ["#0a1430", "#a3b0d4"],
-      h: ["#172136", "#565e74"], duzen: "uste", y: 30 },
+      h: ["#0f142b", "#0f142b"], duzen: "alta", y: 8 },
     "ogretmenler": { s: [150, 26], a: ["#1f5b43", "#aee6cb"], d: ["#245c45", "#fff", "#b8e8d0", "#0f2e21"], i: ["#b9790c", "#ffd978"], m: ["#ffd978", "#1d4a37"], n: ["#173b2d", "#b4d3c4"],
       h: ["#33231a", "#33231a"], duzen: "alta", y: 45 },
     "regaip": { s: [188, 42], a: ["#0a5f6c", "#86e0ea"], d: ["#0b6673", "#fff", "#f2cf7a", "#0a2d35"], i: ["#a8760c", "#f2cf7a"], m: ["#f2cf7a", "#0b3a44"], n: ["#062a33", "#93bfc7"],
@@ -185,7 +185,7 @@
     "23-nisan": { s: [203, 82], a: ["#0a64b5", "#8fd0ff"], d: ["#0b6cc4", "#fff", "#ffd23f", "#0b3766"], i: ["#e0491f", "#ff9a6b"], m: ["#ffd23f", "#0b4a8f"], n: ["#0b57a8", "#c4e2ff"],
       h: ["#20391a", "#20391a"], duzen: "alta", y: 50 },
     "19-mayis": { s: [212, 18], a: ["#c01424", "#ff929b"], d: ["#cf1628", "#fff", "#e5273a", "#fff"], i: ["#1b3a63", "#cfe0f7"], m: ["#e5273a", "#fff"], n: ["#14253f", "#b2c1d8"],
-      h: ["#5a0a15", "#5a0a15"], duzen: "alta", y: 50 },
+      h: ["#2a2523", "#2a2523"], duzen: "alta", y: 22 },
     "30-agustos": { s: [30, 44], a: ["#8c2410", "#ffbd8f"], d: ["#97230f", "#fff", "#e8b23a", "#3a1206"], i: ["#a87410", "#e8b23a"], m: ["#e8b23a", "#4a1206"], n: ["#3a1008", "#d9b09c"],
       h: ["#322a37", "#65636f"], duzen: "uste", y: 55 },
     "yilbasi": { s: [354, 30], a: ["#8f1c2c", "#ffc890"], d: ["#97202f", "#fff", "#f2b45c", "#2a1208"], i: ["#9a6410", "#ffc890"], m: ["#f2b45c", "#2a1208"], n: ["#2b1013", "#d3aeb0"],
@@ -199,7 +199,7 @@
   const ISIK = {
     "cumhuriyet": [[50, -14, 135, 44, "214,20,40", .2, .5], [106, 106, 85, 36, "255,120,60", .16, .22], [20, 54, 80, 32, "255,255,255", .8, 0]],
     "10-kasim": [[50, -16, 130, 42, "120,130,150", .12, .16]],
-    "deprem": [[50, -16, 130, 42, "190,170,140", .14, .13]],
+    "deprem": [[50, -16, 130, 42, "150,166,192", .14, .13]],
     "15-temmuz": [[-6, -8, 110, 46, "40,70,160", .18, .42], [106, 106, 80, 34, "194,42,56", .12, .28]],
     "ogretmenler": [[-8, 0, 95, 46, "50,140,100", .22, .38], [106, 62, 80, 42, "255,217,120", .32, .15]],
     "regaip": [[84, 6, 62, 30, "242,207,122", .34, .22], [-6, 62, 100, 50, "12,140,160", .22, .42]],
@@ -264,6 +264,8 @@
 
   /* anma: ortalı, sessiz, hareketsiz */
   html.oz.ozel-anma:not(.rz) body #ana>.afis .ust-bilgi{padding:28px 24px 0;text-align:center}
+  html.oz.ozel-anma.oz-deprem:not(.rz) body #ana>.afis .ust-bilgi{padding-bottom:22px}   /* iller enkazın üstüne binmesin */
+  html.oz.ozel-anma.oz-alta:not(.rz) body #ana>.afis .ust-bilgi{margin:-34px 0 0;padding:0 24px 26px}
   html.oz.ozel-anma:not(.rz) body .oz-sayi{margin-bottom:14px;font-weight:500;font-size:46px;letter-spacing:.02em}
   html.oz.ozel-anma:not(.rz) body #ana>.afis .ust-bilgi h1{font-weight:700;font-size:23px;line-height:1.2;letter-spacing:-.015em}
   .ozel-iller{display:block;margin-top:14px;padding-top:14px;border-top:1px solid #ffffff2e;font-size:13px;line-height:1.7;color:#ffffffb8}

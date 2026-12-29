@@ -29,7 +29,8 @@
   var sayi = function (n) { return Math.round(n).toLocaleString("tr-TR"); };
 
   /* ---- kapak: başlangıç ekranında sahnenin göründüğü boşluk; telefonda çizim sayfanın arkasındadır (oyunlar.css), bilgisayarda soldaki karttır ---- */
-  function kapak(id) { return '<div class="kp" aria-hidden="true"><img src="/gorseller/oyun/' + id + '.webp?v=1" alt="" width="960" height="1440"></div>'; }
+  var KV = { "yilan": 3, "kelime-avi": 2 };   // kapağı değişen oyunun görsel sürümü; oyunlar.css ve oyunlar/index.html ile aynı
+  function kapak(id) { return '<div class="kp" aria-hidden="true"><img src="/gorseller/oyun/' + id + '.webp?v=' + (KV[id] || 1) + '" alt="" width="960" height="1440"></div>'; }
 
   var M = window.KC_MUZIK || null;                              // müzik ve kayıtlı efektler (muzik.js); yüklenmeyen sayfada yok
   function ses(ad, efekt, hiz) { if (efekt && M && M.efekt(efekt, hiz)) return; if (window.KC_SES) KC_SES.cal(ad); }

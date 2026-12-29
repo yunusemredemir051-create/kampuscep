@@ -5,7 +5,7 @@
   "use strict";
   var kok = document.querySelector(".vt"); if (!kok) return;
   var satir = [].slice.call(document.querySelectorAll(".og-l [data-o]")), n = satir.length, ray = kok.querySelector(".vt-ray");
-  ray.innerHTML = satir.map(function (s, i) { return '<a class="vt-k" href="' + s.getAttribute("href") + '" data-i="' + i + '" tabindex="-1" draggable="false"><img src="/gorseller/oyun/k/' + s.dataset.o + '.webp?v=1" alt="" width="520" height="780" draggable="false"' + (i > 1 && i < n - 1 ? ' loading="lazy"' : "") + "></a>"; }).join("");
+  ray.innerHTML = satir.map(function (s, i) { return '<a class="vt-k" href="' + s.getAttribute("href") + '" data-i="' + i + '" tabindex="-1" draggable="false"><img src="' + s.querySelector("img").getAttribute("src") + '" alt="" width="520" height="780" draggable="false"' + (i > 1 && i < n - 1 ? ' loading="lazy"' : "") + "></a>"; }).join("");
   var kart = [].slice.call(ray.children), ad = kok.querySelector("h2"), alt = kok.querySelector(".vt-p"), oyna = kok.querySelector(".vt-oyna"), orta = -1;
   var az = matchMedia("(prefers-reduced-motion: reduce)").matches, duz = az || (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2 || /[?&]duz/.test(location.search);
   function sec(i, sessiz) {
