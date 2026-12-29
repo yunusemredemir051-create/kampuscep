@@ -20,8 +20,10 @@ const kartBekleyen = () => { const s = oku("kc-kart:" + dersYolu) || {}, g = dcG
 function testSekme() {
   const y = yanlisListe().length, k = kartListe().length, b = k ? kartBekleyen().length : 0;
   const s = (h, ad, alt, em) => `<a class="kl-s" href="${h}"><span class="kl-or"><b>${ad}</b><small>${alt}</small></span><em>${em}</em>${dcOk}</a>`;
-  return `${k ? `<div class="kl dc-ust">${s("#kart", "Bilgi kartları", "Soruyu gör, cevabı düşün, kartı çevir", b ? b + " kart" : "Bugünlük bitti")}${y ? s("#yanlis", "Yanlış yaptığın sorular", "Doğru cevabı ve nedenini gör", y + " soru") : ""}</div>` : ""}
-    <div class="baslik">Ünite testleri</div><div class="kl">${ders.uniteler.filter(soruSayisi).map(u => { const o = uniteOzet(u);
+  /* Doğru oranı: çözülen bütün soruların içinde */
+  const oz = ders.uniteler.filter(soruSayisi).map(uniteOzet), cz = oz.reduce((t, o) => t + o.cevap, 0), dg = oz.reduce((t, o) => t + o.dogru, 0), tp = oz.reduce((t, o) => t + o.t, 0);
+  return `${cz ? `<div class="dc-oran"><p><b>${cz} / ${tp} soru</b><span>%${Math.round(dg / cz * 100)} doğru</span></p><i><u style="width:${Math.round(cz / tp * 100)}%"></u></i></div>` : ""}${k ? `<div class="kl dc-ust">${s("#kart", "Bilgi kartları", "Soruyu gör, cevabı düşün, kartı çevir", b ? b + " kart" : "Bugünlük bitti")}${y ? s("#yanlis", "Yanlış yaptığın sorular", "Doğru cevabı ve nedenini gör", y + " soru") : ""}</div>` : ""}
+    <h2 class="ic-bas">Ünite testleri</h2><div class="kl">${ders.uniteler.filter(soruSayisi).map(u => { const o = uniteOzet(u);
       return `<a class="kl-s" href="#test-${u.no}"><span class="kl-or"><b data-ceviri-yok>${u.ad}</b><small><span>${ozetMi(u) ? "Özet" : "Ünite " + u.no}</span> · <span>${o.t} soru</span></small></span><em class="dc-${o.kod}">${o.kod === "yok" ? "" : o.kod === "devam" ? o.cevap + "/" + o.t : "%" + o.basari}</em>${dcOk}</a>`; }).join("")}</div>`;
 }
 

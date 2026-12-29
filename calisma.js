@@ -1,4 +1,4 @@
-/* KampüsCepte — çalışma ilerlemesi, yanlışlar ve final planı (Notlar sayfası, notlar.js ile birlikte).
+/* KampüsCepte — çalışma ilerlemesi, yanlışlar ve final planı (Notlar sayfası ve ders.html).
    Yalnızca bu cihazdaki kayıtları okur: kc-test:<ders>:<ünite> (testler), kc-oku:<ders>:<belge> (okunan sayfa).
    Kendi kayıtları: kc-final { "<ders>": "2027-01-06" } sınav günleri · kc-plan-ok { "<ders>|<iş>": 1 } elle işaretlenen işler.
    Plan her gün kalan işlerden yeniden kurulur: bitirilen iş çıkar, kaçırılan iş önündeki günlere dağılır. */
@@ -47,5 +47,5 @@
     });
     return Object.keys(g).map(Number).sort(function (x, y) { return x - y; }).map(function (n) { return { gun: n, isler: g[n] }; });
   }
-  window.KC_CALISMA = { ilerleme: ilerleme, yanlislar: yanlislar, plan: plan, isaretle: isaretle, bugun: bugun, gunNo: gunNo, sinavlar: function () { return oku("kc-final") || {}; }, sinavYaz: function (v) { yaz("kc-final", v); }, oku: oku, yaz: yaz };
+  window.KC_CALISMA = { uniteBitti: uniteBitti, ilerleme: ilerleme, yanlislar: yanlislar, plan: plan, isaretle: isaretle, bugun: bugun, gunNo: gunNo, sinavlar: function () { return oku("kc-final") || {}; }, sinavYaz: function (v) { yaz("kc-final", v); }, oku: oku, yaz: yaz };
 })();

@@ -43,7 +43,8 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `gorseller/sayfa/`, `tasarim/sayfa/uret.py` | Ana sayfa ve bölüm sayfalarının üst görselleri (Yurtlar, Notlar, Araçlar, Takvim, ders sayfası, Sınav Koçum, Yol Arkadaşı, Rehber, boş ekran); site sahibinin çizimlerinden betikle üretilir, değişince adresteki `?v=` artırılır. Klasik temada kampüs 06.00–18.00 arası açık modda gündüz (yazı lacivert), diğer hâllerde gecedir; saatler `ana.js`deki selamla aynıdır (`tema.js` → `data-gunduz`, `arayuz.css` → `--kampus`) |
 | `tema.js`, `gorseller/tema/sahne/`, `tasarim/tema/uret.py`, `tasarim/tema/sehir.py` | 14 takım temasında karşılama kartı ve sayfa arkası o takımın şehridir: site sahibinin çizimlerinden `sehir.py` üretir, değişince `tema.js` içindeki `SV` artırılır; `uret.py`nin kumaşı küçük kartlarda kalır. Koyu mod ve takım temaları (aynı belirteçleri değiştirir). Her temanın sahnesi `uret.py` ile çizilir: `<id>.webp` karşılama kartı, `-t` aynası (Arapça), `-k`/`-a` sayfa arkası (koyu/açık), `-s` tema düğmesi. Betik her görselin sol kenar rengini yazar; değişirse `tema.js` içindeki `SOL` tablosu da güncellenir ve `?v=` artırılır. Yalnızca seçilen temanın görseli iner. Karşılama yazısının arkasında beyaza karşıtlık en az 4,5 olmalıdır |
 | `veri.js` | Menüler, yurtlar, dersler, takvim — **içerik verisi** |
-| `ders.html`, `dersler.html` | Ders listesi ve ders sayfası (üniteler, test, çıkmış sorular, provalar) |
+| `ders.html`, `dersler.html` | Ders listesi ve ders sayfası: üstte dersin kitabı ve ilerleme, altında "İçindekiler". Her ünite tek satırdır, dokununca açılır (okuma, test, puan, PDF, indirme sayısı); aynı anda bir satır açık durur. Puan ve indirme sayısı yalnızca satır açılınca okunur. `data-ck` kimlikleri değiştirilmez, eski puanlar onlara bağlıdır |
+| `kitap.js`, `gorseller/kitap/`, `tasarim/kitap/uret.py` | Derslerin kitap kapakları. Rengi ve simgesi `kitap.js`'deki `KAPAK` tablosundadır; `KC_KITAP.ciz(yol, ad, pay)` çizer, `pay` kırmızı şeridin boyudur (biten ünite oranı). Bez ve ahşap dokusunu `uret.py` üretir |
 | `koc.html`, `koc/` | Sınav Koçum |
 | `magaza.html`, `sponsorlar.js`, `sponsor/`, `reklam/` | Sponsor mağazaları ve sponsorluk tanıtım sayfaları |
 | `yol-arkadasi/` | Taksi paylaşımı (Firebase girişli) |
@@ -70,7 +71,7 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `notlar/arama.json`, `notlar/arama_uret.py` | Notların içinde arama. Not eklenince ya da değişince `python notlar/arama_uret.py` ile yeniden üretilir, elle yazılmaz; yalnızca aramaya dokununca iner |
 | `not-gonder.js`, `workers/kc-not/` | "Not gönder" penceresi ve sunucusu (dosya denetimi, günlük sınır, 30 günlük gizli inceleme bağlantısı). Notlar kendiliğinden yayınlanmaz. `SUNUCU` boşken düğme hazır e-posta açar. Kurulum `workers/kc-not/KURULUM.md`; bildirim `posta.gs` (Google Apps Script), çünkü alan adının DNS'i Cloudflare'de değildir. Test: `node workers/kc-not/test.mjs` |
 | `notlar/dizin.json`, `notlar/dizin_uret.py`, `notlar/**/kapak.webp` | Kartlardaki sayfa sayısı ve güncelleme tarihi. Not eklenip commit edildikten sonra `python notlar/dizin_uret.py` ile yeniden üretilir, elle yazılmaz. `kapak.webp` bütün notun ilk sayfasıdır |
-| `notlar.js`, `menu-gun.js`, `takvim-izgara.js` | Notlar listesi ve arama · gelecek günlerin menüsü · takvim |
+| `notlar.js`, `menu-gun.js`, `takvim-izgara.js` | Notlar sayfası: kaldığın yer, Derslerim rafı, bütün dersler (fakülte fakülte açılır) ve arama; notu olmayan ders gösterilmez · gelecek günlerin menüsü · takvim |
 | `araclar.js`, `araclar-ek.js`, `araclar.css`, `pdf-yap.js` | Araçlar: liste, arama, en çok kullanılanlar ve beş temel araç · araç açılınca inen diğer araçlar (ders programı, plan, PDF, kaynakça, karekod, bütçe, masraf, hatırlatıcı, birim) · görünüm · fotoğraftan PDF (`not-gonder.js` de kullanır). Bilgiler yalnızca cihazda (`kc-araclar`, `kc-pomo`, `kc-metin`), PDF ve fotoğraf hiçbir yere gönderilmez. Yeni araç `AD` ve `GRUP` listelerine yazılır, `KC_ARACLAR.ekle` ile tanımlanır; dosyalar `sw.js`'deki `TEMEL` listesinde olduğu için internetsiz açılır. Final planı Notlar ile ortaktır (`kc-final`) |
 | `testler/kod-test.mjs`, `firebase/test/` | Kullanıcı metninde kod çalışmadığının testi (`node testler/kod-test.mjs`) ve Firestore kural testleri (emülatörde, `npm test`) |
 | `dil.js`, `dil-ek.js`, `testler/ceviri.test.mjs` | Tek çeviri sistemi. Yeni metin dört dilde birlikte `dil-ek.js`'e eklenir; yayından önce `node testler/ceviri.test.mjs` "temiz" vermelidir |
@@ -289,7 +290,8 @@ Birden fazla görsel gönderilirse hepsini aynı işte yap, `?v=` ve `SURUM`'u y
 1. `notlar/<grup>/<ders>/` klasörüne PDF'ler ve `ders.json` (var olan bir ders örnek alınır). PDF'ler kayıpsız sıkıştırılmış olmalı.
 2. `notlar.js`'deki gruba, `dersler.html`'e ve `sitemap.xml`'e aynı ders eklenir; adın çevirisi `dil-ek.js`'e yazılır.
 3. Commit'ten sonra `python notlar/dizin_uret.py` ve `python notlar/arama_uret.py` çalıştırılır (karttaki sayfa sayısı ve tarih).
-4. `node testler/dersler.test.mjs` hepsinin aynı olduğunu söyler.
+4. `kitap.js`'deki `KAPAK` tablosuna dersin rengi ve simgesi yazılır (yazılmazsa genel bir kapak görünür).
+5. `node testler/dersler.test.mjs` hepsinin aynı olduğunu söyler.
 
 ## 13. Durum ve açık işler (26 Aralık 2026)
 
