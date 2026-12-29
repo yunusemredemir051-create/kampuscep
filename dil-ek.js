@@ -5,6 +5,14 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Kendi rafını kur|Build your own shelf|Refika xwe çêke|رتّب رفّك الخاص
+İçindekiler|Contents|Naverok|المحتويات
+Okumaya devam et|Keep reading|Xwendinê bidomîne|تابع القراءة
+Test çöz|Take the test|Testê çareser bike|حلّ الاختبار
+Sınavı aç|Open the exam|Azmûnê veke|افتح الامتحان
+Bütün not tek dosyada|All notes in one file|Hemû nîşe di yek pelê de|كل الملاحظات في ملف واحد
+Devam|Continue|Bidomîne|متابعة
+Şimdi değil|Not now|Ne niha|ليس الآن
 Elmas oyunda toplanır, satılmaz. Altı güç her sınıfta vardır; pahalı yılan daha güçlü değildir.|Diamonds are earned in the game, never sold. All six powers exist in every class; a pricier snake is not stronger.|Elmas di lîstikê de tên berhevkirin, nayên firotin. Her şeş hêz di her polê de hene; marê biha ne bihêztir e.|يُجمع الألماس داخل اللعبة ولا يُباع. القوى الست موجودة في كل فئة، والأفعى الأغلى ليست أقوى.
 12 saniye içinde bir çarpmayı karşılar|Absorbs one crash within 12 seconds|Di nav 12 saniyeyan de lêdanekê digire|يصدّ اصطدامًا واحدًا خلال 12 ثانية
 3 elması topla|Collect 3 diamonds|3 elmasan berhev bike|اجمع 3 ألماسات
@@ -641,7 +649,7 @@ Derslerim|My courses|Dersên min|موادي
 Bütün dersler|All courses|Hemû ders|كل المواد
 Derslerin|Your courses|Dersên te|موادك
 Derslerini bir kez seç|Pick your courses once|Dersên xwe carekê hilbijêre|اختر موادك مرة واحدة
-Bölümünü ve sınıfını söyle, Notlar bundan sonra senin derslerinle açılsın.|Tell us your department and year, and Notes will open with your courses from now on.|Beş û pola xwe bibêje, ji niha û pê ve Not bi dersên te vebe.|أخبرنا بقسمك وسنتك لتفتح الملاحظات بموادك من الآن فصاعدًا.
+Bölümünü ve sınıfını söyle, kitapların rafta hazır dursun.|Tell us your department and year, and your books will be ready on the shelf.|Beş û pola xwe bêje, bila pirtûkên te li ser refikê amade bin.|أخبرنا بقسمك وسنتك لتكون كتبك جاهزة على الرف.
 Fakülte ve bölüm|Faculty and department|Fakulte û beş|الكلية والقسم
 Final planı|Finals plan|Plana fînalê|خطة النهائي
 Sınav günlerini gir|Enter exam dates|Rojên azmûnê binivîse|أدخل مواعيد الامتحانات
@@ -3176,7 +3184,7 @@ Oyundan çıkar|Remove from game|Ji lîstikê derxe|أخرجه من اللعبة
     ["Metin kopyalandı. Şu adrese gönder: {b}", "Text copied. Send it to: {b}", "Nivîs hat kopîkirin. Bişîne vê navnîşanê: {b}", "تم نسخ النص. أرسله إلى: {b}"],
     ["Kopyalanamadı. Bize şu adresten yazabilirsin: {b}", "Could not copy. You can write to us at: {b}", "Nehat kopîkirin. Tu dikarî ji me re binivîsî: {b}", "تعذّر النسخ. يمكنك مراسلتنا على: {b}"],
     ["Kod atölyesi · {n} soru", "Code lab · {n} questions", "Atolyeya kodê · {n} pirs", "ورشة البرمجة · {n} أسئلة"],
-    ["{n} sayfa not", "{n} pages of notes", "{n} rûpel nîşe", "{n} صفحات ملاحظات"],
+    ["{n} sayfa", "{n} pages", "{n} rûpel", "{n} صفحات"], ["{n} / {m} ünite tamam", "{n} / {m} units done", "{n} / {m} yekîne qediyan", "اكتملت {n} / {m} وحدات"], ["{n} / {m} soru", "{n} / {m} questions", "{n} / {m} pirs", "{n} / {m} أسئلة"], ["%{n} doğru", "{n}% correct", "%{n} rast", "{n}% صحيحة"], ["Test sonucu · %{n}", "Test result · {n}%", "Encama testê · %{n}", "نتيجة الاختبار · {n}%"], ["{n} sayfa not", "{n} pages of notes", "{n} rûpel nîşe", "{n} صفحات ملاحظات"],
     ["{n} dk", "{n} min", "{n} deq", "{n} دقيقة"],
     ["{n} dk okuma", "{n} min read", "{n} deq xwendin", "قراءة {n} دقائق"],
     ["Ünite {n}", "Unit {n}", "Unîte {n}", "الوحدة {n}"],
