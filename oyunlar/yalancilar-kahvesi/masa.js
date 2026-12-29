@@ -5,8 +5,8 @@ const hyp = (a, b, c = 0) => Math.sqrt(a * a + b * b + c * c);   // Math.hypot h
 let HF = false; export const masaHafif = a => { HF = a; if (kalip && kalip.hf !== a) kalip = null; };
 const V = (x, y, z) => new T.Vector3(x, y, z), ra = (a, b) => a + Math.random() * (b - a), MY = .7425, BOY = 1024, CAP = .732;
 /* oyuncuların renkleri: örtü, tabak kenarı ve sandalye derisi */
-export const RENK = { aslan: "#8e1b2f", kedi: "#6a2a93", tilki: "#17694a", ayi: "#24427f", kurt: "#59616f", panda: "#e6dcc4" };
-const DERI = { aslan: "#4a0f16", kedi: "#371246", tilki: "#0f3a2a", ayi: "#142447", kurt: "#2c3038", panda: "#7c6f58" };
+export const RENK = { aslan: "#8e1b2f", kedi: "#6a2a93", tilki: "#17694a", ayi: "#24427f", kurt: "#59616f", panda: "#e6dcc4", aslank: "#0f5a4c", kedie: "#2b2f3a", tilkik: "#b98420", ayik: "#9b2f45", kurtk: "#c4501f", pandak: "#8a74bd" };
+const DERI = { aslan: "#4a0f16", kedi: "#371246", tilki: "#0f3a2a", ayi: "#142447", kurt: "#2c3038", panda: "#7c6f58", aslank: "#0a3129", kedie: "#15181f", tilkik: "#5c3f10", ayik: "#4d1522", kurtk: "#1b2435", pandak: "#463a63" };
 const GR = "varying vec3 yP; varying float vAo; float bR = 0.; vec3 bN = vec3(0.); float h3(vec3 p){ p = fract(p * vec3(.1031,.1030,.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); } float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }\n";
 /* ceviz, pirinç, deri: desen yüzey noktasından hesaplanır, yakından bulanıklaşmaz. Köşe rengi köşelerin karanlığıdır */
 function malz(tur, dik) {

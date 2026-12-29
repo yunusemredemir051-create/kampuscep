@@ -2492,6 +2492,75 @@ Bu cihaz 3 boyutlu görüntüyü açamadı. Diğer uygulamaları kapat ya da tar
 Oyunun dosyaları inemedi. İnternetini kontrol et, sonra tekrar dene.|The game files couldn't download. Check your internet, then try again.|Pelên lîstikê nehatin daxistin. Înternetê xwe kontrol bike, paşê dîsa biceribîne.|تعذر تنزيل ملفات اللعبة. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.
 Sahne kurulurken bir hata oldu. Tekrar dene, düzelmezse Ayarlar'dan grafiği Düşük yap.|Something went wrong while building the scene. Try again; if it keeps happening, set Graphics to Low in Settings.|Dema avakirina dîmenê çewtiyek çêbû. Dîsa biceribîne; ger rast nebe, ji Mîhengan grafîkê bike Nizm.|حدث خطأ أثناء إعداد المشهد. أعد المحاولة، وإن استمر الخطأ فاجعل الرسوم منخفضة من الإعدادات.
 Karakterini seç|Choose your character|Karakterê xwe hilbijêre|اختر شخصيتك
+Erkekler|Men|Mêr|رجال
+Kadınlar|Women|Jin|نساء
+Kadın ya da erkek|Women or men|Jin an mêr|نساء أو رجال
+Sevdiği|Loves|Hez dike|يحب
+Korktuğu|Fears|Ditirse|يخاف
+Huyu|Habit|Xûy|عادته
+Bu karakterle oyna|Play as this character|Bi vî karakterî bilîze|العب بهذه الشخصية
+Önceki karakter|Previous character|Karakterê berê|الشخصية السابقة
+Sonraki karakter|Next character|Karakterê din|الشخصية التالية
+Tahtı sandalyeden kral|A king with a chair for a throne|Şahê ku textê wî kursî ye|ملك عرشه كرسي
+Ormandan kahveye taşındığından beri kral olduğunu anlatıyor, dinleyen de inanan da kendisi. Yelesine her sabah yarım saat fön çeker. Bağırınca camlar titrer, kablo keserken kendi eli.|He moved from the forest to the café and has been announcing he is king ever since, to an audience of one: himself. He blow-dries his mane for half an hour every morning. When he shouts the windows shake; when he cuts a wire, his own hand does.|Ji daristanê hatiye qehwexaneyê û ji wê rojê ve dibêje ez şah im; tenê ew bi xwe bawer dike. Her sibe nîv saetê porê xwe ziwa dike. Dema diqîre cam dilerizin, dema kabloyê dibire destê wî dilerize.|انتقل من الغابة إلى المقهى ومنذ ذلك اليوم يعلن أنه الملك، ولا يصدقه إلا هو. يجفف لبدته نصف ساعة كل صباح. إذا صرخ اهتز الزجاج، وإذا قطع سلكًا اهتزت يده.
+Alkış ve ıhlamur|Applause and linden tea|Li çepikan xistin û çaya îhlamurê|التصفيق وشاي الزيزفون
+Rüzgârlı havada yelesinin bozulmasından|Wind ruining his mane|Ji bayê ku porê wî xera bike|من ريح تفسد لبدته
+Fermanla konuşur|Speaks in royal decrees|Bi fermanan diaxive|يتكلم بالمراسيم
+Kahvenin en süslüsü|The best dressed in the café|Ya herî xemilandî ya qehwexaneyê|أكثر من في المقهى أناقة
+Masaya oturmadan önce aynaya, kart atmadan önce ojesine bakar. Herkese canım der, kimseye inanmaz. Dokuz canından kaçının kaldığını soranlara gülümser.|She checks the mirror before sitting down and her nails before playing a card. She calls everyone darling and believes no one. Ask how many of her nine lives are left and she just smiles.|Berî ku rûne li neynikê, berî ku kartê bavêje li neynûkên xwe dinêre. Ji herkesî re dibêje canim, bi kesî bawer nake. Dema dipirsin ji neh canên wê çend mane, tenê dikene.|تنظر إلى المرآة قبل أن تجلس وإلى أظافرها قبل أن ترمي ورقة. تنادي الجميع يا عزيزي ولا تصدق أحدًا. وإن سألتها كم بقي من أرواحها التسع ابتسمت.
+Balık ve iltifat|Fish and compliments|Masî û pesindan|السمك والمديح
+Yeni sürülmüş ojesinin bozulmasından|Smudging fresh nail polish|Ji xerabûna ojeya nû|من تلف طلاء أظافرها الجديد
+Kabloyu bile elbisesine göre seçer|Picks even the wire to match her dress|Kabloyê jî li gorî kincê xwe hildibijêre|تختار حتى السلك بما يناسب فستانها
+Her şeyi satan esnaf|The shopkeeper who sells everything|Dikandarê ku her tiştî difiroşe|تاجر يبيع كل شيء
+Üç kere battı, dördüncü dükkânını açtı. Halı da satar köprü de, yeter ki müşteri soru sormasın. Veresiye defteri, yalanlarından bile kalındır.|He went bankrupt three times and opened a fourth shop. He sells rugs and bridges alike, as long as the customer asks no questions. His credit book is even thicker than his lies.|Sê caran îflas kir, dikana çaremîn vekir. Xalîçeyê jî difiroşe pirê jî, bes bila mişterî nepirse. Deftera wî ya deynan ji derewên wî jî stûrtir e.|أفلس ثلاث مرات وفتح دكانه الرابع. يبيع السجاد والجسور معًا، بشرط ألا يسأل الزبون. ودفتر ديونه أسمك حتى من أكاذيبه.
+Pazarlık ve saf müşteri|Haggling and trusting customers|Bazar û mişteriyê saf|المساومة والزبون الطيب
+İade isteyenden|Anyone asking for a refund|Ji kesê ku dixwaze vegerîne|ممن يطلب إرجاع البضاعة
+Her lafa fiyat biçer|Puts a price on every word|Ji her gotinê re buhayekî dibêje|يضع سعرًا لكل كلمة
+Masanın ağır abisi|The table's gentle heavyweight|Kekê giran ê maseyê|الأخ الثقيل على الطاولة
+Yılın beş ayı uyur, kalanında acıkır. Az konuşur, yavaş konuşur, ama burnu yalanı kapıdan alır. Kızınca gözünü kapatıp bal düşünür.|He sleeps five months a year and is hungry for the rest. He speaks little and slowly, but his nose catches a lie at the door. When angry, he closes his eyes and thinks of honey.|Salê pênc mehan radizê, yên mayî birçî ye. Kêm diaxive, hêdî diaxive, lê pozê wî derewê ji derî digire. Dema hêrs dibe çavên xwe digire û hingiv difikire.|ينام خمسة أشهر في السنة ويجوع في الباقي. يتكلم قليلًا وببطء، لكن أنفه يلتقط الكذبة من الباب. وإذا غضب أغمض عينيه وفكر في العسل.
+Bal, sonra yine bal|Honey, then more honey|Hingiv, paşê dîsa hingiv|العسل ثم العسل
+Aç karnına uyumaktan|Going to sleep hungry|Ji razana bi zikê birçî|من النوم جائعًا
+Cebinde hep yiyecek taşır|Always keeps food in his pocket|Her tim di berîka xwe de xwarinê digire|يحمل الطعام دائمًا في جيبه
+Karizmasını bozmayan yalnız kurt|The lone wolf who never loses his cool|Gurê tenê yê ku karîzmaya xwe xera nake|الذئب الوحيد الذي لا يفقد هيبته
+Sürüden ayrıldı, karizmasından ayrılmadı. Sözü kısa, çayı demli sever. Hiç korkmadığını söyler; o zaman patileri niye ıslak, sormayın.|He left the pack but kept the cool. He likes his words short and his tea strong. He says he is never afraid, so do not ask why his paws are wet.|Ji kerî veqetiya, ji karîzmaya xwe veneqetiya. Gotina kin û çaya tarî hez dike. Dibêje ez qet natirsim; nepirsin çima lepên wî şil in.|ترك القطيع ولم يترك هيبته. يحب الكلام القصير والشاي الثقيل. يقول إنه لا يخاف أبدًا، فلا تسألوا لماذا كفاه مبتلتان.
+Dolunay ve demli çay|A full moon and strong tea|Heyva çardeşevî û çaya tarî|البدر والشاي الثقيل
+Birinin ona tatlı demesinden|Being called sweet|Ji kesê ku jê re bibêje şîrîn|من أن يقول له أحد إنه لطيف
+Herkesin yalanını koklar|Sniffs out everyone's lies|Derewa herkesî bêhn dike|يشم كذب الجميع
+Masanın neşesi|The joy of the table|Kêfa maseyê|بهجة الطاولة
+Kahveye bambu sormaya girdi, oyuna oturdu, bir daha kalkmadı. Yalan söylerken gülmesini tutamaz. Kızınca annesine söyler.|He walked in to ask for bamboo, sat down to play and never got up. He cannot help giggling when he lies. When upset, he tells his mum.|Hat qehwexaneyê ku bambuyê bipirse, li lîstikê rûnişt û êdî ranebû. Dema derewan dike nikare kenê xwe bigire. Dema hêrs dibe ji diya xwe re dibêje.|دخل المقهى يسأل عن الخيزران، فجلس يلعب ولم يقم بعدها. لا يستطيع كتم ضحكته حين يكذب. وإذا غضب أخبر أمه.
+Bambu, pasta ve sarılmak|Bamboo, cake and hugs|Bambu, paste û hembêz|الخيزران والكعك والعناق
+Annesinin kızmasından|Making his mum angry|Ji hêrsa diya xwe|من غضب أمه
+Kartları parmaklarıyla sayar|Counts the cards on his fingers|Kartan bi tiliyên xwe dihejmêre|يعد الأوراق على أصابعه
+Misafir odası bekçisi|Guardian of the guest room|Nobedara odeya mêvanan|حارسة غرفة الضيوف
+Üç çocuk, kırk kaktüs ve koca bir apartman yönetir. Misafir odasının anahtarı boynundadır, o odaya bugüne dek misafir girmedi. Yalanı, kırılan vazodan tanır.|She runs three children, forty cactuses and an entire apartment building. The guest room key hangs around her neck, and no guest has ever been inside. She learned to spot lies from broken vases.|Sê zarokan, çil kaktusan û apartmanekê bi rê ve dibe. Mifteya odeya mêvanan di stûyê wê de ye, heta îro mêvan neketiye wê odeyê. Derewê ji guldankên şikestî nas dike.|تدير ثلاثة أولاد وأربعين صبارة وعمارة كاملة. مفتاح غرفة الضيوف معلق في رقبتها ولم يدخلها ضيف حتى اليوم. تعلمت كشف الكذب من المزهريات المكسورة.
+Dizi saati ve ütülü örtü|TV drama hour and ironed tablecloths|Saeta rêzefîlman û sifreya ûtûkirî|موعد المسلسل والمفارش المكوية
+Halıya çay dökülmesinden|Tea spilled on the carpet|Ji rijandina çayê ya li ser xalîçeyê|من انسكاب الشاي على السجادة
+Boşuna yanan ışığı kapatır|Turns off every light left on|Ronahiya ku badilhewa vêdikeve vedimirîne|تطفئ كل ضوء مشتعل بلا داعٍ
+Jöleli, havalı delikanlı|The slick one with the hair gel|Xortê bi jole û bi hewa|الشاب الأنيق ذو الجل
+Güne aynada başlar, günü aynada bitirir. Telefonu, motoru ve gömleği taksitlidir; havası peşin. Üç yıldır spora pazartesi başlıyor.|His day starts and ends at the mirror. His phone, motorbike and shirt are on instalments; the attitude is fully paid. He has been starting the gym on Monday for three years.|Roja xwe li ber neynikê dest pê dike û li ber neynikê diqedîne. Telefon, motor û kirasê wî bi taksîtan in; hewaya wî pêşîn e. Sê sal in dibêje ez ê duşemê dest bi sporê bikim.|يبدأ يومه أمام المرآة وينهيه أمامها. هاتفه ودراجته وقميصه بالتقسيط، أما الغرور فمدفوع نقدًا. منذ ثلاث سنوات يبدأ الرياضة يوم الاثنين.
+Kendi fotoğrafları|Photos of himself|Wêneyên xwe|صوره هو
+Birinin saçına dokunmasından|Someone touching his hair|Ji kesê ku dest bide porê wî|من أن يلمس أحد شعره
+Herkese kanka der|Calls everyone bro|Ji herkesî re dibêje kanka|ينادي الجميع يا صاحبي
+İndirim avcısı|The bargain hunter|Nêçîrvana daxistinan|صيادة التخفيضات
+Pazarın kapanış saatini ezbere bilir, etiketin altındaki etiketi gözüyle söker. Altınlarını un kavanozunda saklar. Bomba bile olsa önce fiyatını sorar.|She knows by heart when the market closes and can see the price tag beneath the price tag. She keeps her gold in the flour jar. Even with a bomb, she asks the price first.|Saeta girtina bazarê ji ber dizane, etîketa di bin etîketê de bi çavan dibîne. Zêrên xwe di kûpê ard de vedişêre. Bombe be jî pêşî buhayê wê dipirse.|تحفظ موعد إغلاق السوق وترى السعر المخفي تحت السعر. تخبئ ذهبها في مرطبان الطحين. وحتى لو كانت قنبلة تسأل عن ثمنها أولًا.
+Üç al iki öde|Buy three, pay for two|Sisêyan bistîne, pereyê duduyan bide|اشترِ ثلاثة وادفع ثمن اثنين
+Kampanyanın dün bitmiş olmasından|The sale having ended yesterday|Ji kampanyaya ku duh qediyaye|من عرض انتهى أمس
+Bütün fişlerini saklar|Keeps every receipt|Hemû fîşên xwe vedişêre|تحتفظ بكل الفواتير
+Herkesi doyuran teyze|The auntie who feeds everyone|Meta ku herkesî têr dike|الخالة التي تطعم الجميع
+Kahveye tencereyle gelir, kimseyi aç göndermez. Kimin tok olduğuna o karar verir. Mavi tarif defterinde ölçü yoktur, her sayfada göz kararı yazar.|She arrives with a pot and sends no one home hungry. She decides who is full. Her blue recipe book has no measurements; every page says judge by eye.|Bi beroşê tê qehwexaneyê, kesî birçî naşîne. Kî têr e, ew biryarê dide. Di deftera wê ya şîn de pîvan tune, li her rûpelê nivîsiye bi çavan bipîve.|تأتي إلى المقهى بقدرها ولا ترسل أحدًا جائعًا. هي من يقرر من شبع. دفتر وصفاتها الأزرق بلا مقادير، وفي كل صفحة مكتوب بالنظر.
+Boşalmış tabak görmek|Seeing an empty plate|Dîtina firaxa vala|رؤية طبق فارغ
+Dibi tutan yemekten|Food burning in the pot|Ji xwarina ku binê wê dişewite|من طعام يلتصق بالقدر
+Saklama kaplarını geri ister|Always wants her containers back|Qabên xwe paşde dixwaze|تطلب علب الطعام دائمًا
+Az konuşan gece kuryesi|The night courier of few words|Kuryeya şevê ya kêmaxêv|ساعية الليل قليلة الكلام
+Geceleri motoruyla şehri dolaşır, hangi köpeğin hangi sokakta beklediğini bilir. Üç cümleyi geçerse mesai yazar. Gizlice bir sokak kedisine bakar, sorsan kabul etmez.|She rides through the city at night and knows which dog waits on which street. Anything past three sentences counts as overtime. She secretly looks after a stray cat and would never admit it.|Bi şev bi motora xwe li bajêr digere, dizane kîjan kûçik li kîjan kolanê ye. Heke ji sê hevokan derbas bibe mesaî dinivîse. Bi dizî li pisîkeke kolanê dinêre, bipirsî qebûl nake.|تجوب المدينة ليلًا بدراجتها وتعرف أي كلب ينتظر في أي شارع. ما زاد على ثلاث جمل تحسبه عملًا إضافيًا. ترعى قطة شارع سرًا ولا تعترف بذلك.
+Boş yol ve sıcak çorba|Empty roads and hot soup|Riya vala û şorba germ|طريق خالٍ وحساء ساخن
+Yanlış yazılmış adresten|A badly written address|Ji navnîşana şaş|من عنوان مكتوب خطأ
+Zile en çok üç kere basar|Rings the bell three times at most|Herî zêde sê caran li zengil dixe|تقرع الجرس ثلاث مرات على الأكثر
+Yurtta kalan öğrenci|The student living in a dorm|Xwendekara ku li wargehê dimîne|طالبة تسكن في السكن الجامعي
+Dört kişilik odanın üst ranzasında yaşar. Kettle'da makarna, yumurta ve umut haşlar. Her dönem erken çalışmaya başlayacağını söyler, sınavdan önceki gece kahvede görülür.|She lives on the top bunk of a four-person room. She boils pasta, eggs and hope in a kettle. Every term she promises to study early, and every exam eve she is seen at the café.|Di odeya çar kesan de li ranzaya jorîn dijî. Di kettleyê de meqerne, hêk û hêvî dikelîne. Her demsal dibêje ez ê zû dest bi xebatê bikim, şeva berî îmtîhanê li qehwexaneyê ye.|تعيش على السرير العلوي في غرفة لأربعة. تسلق في الغلاية المعكرونة والبيض والأمل. تعد كل فصل بأن تدرس مبكرًا، وتُرى في المقهى ليلة الامتحان.
+Yatan kredi ve annesinin sarması|Loan day and her mum's stuffed vine leaves|Roja krediyê û dolmeya diya xwe|يوم نزول القرض وورق عنب أمها
+Yoklamadan|Roll call|Ji yoklamayê|من تفقد الحضور
+Dolaptaki yoğurduna adını yazar|Writes her name on her yoghurt|Navê xwe li ser mastê xwe dinivîse|تكتب اسمها على زباديها في الثلاجة
 Bota karşı oyna|Play against bots|Li dijî botan bilîze|العب ضد الروبوتات
 Arkadaşlarınla|With friends|Bi hevalan re|مع أصدقائك
 Rastgele eşleş|Random match|Hevrikê rasthatî|مباراة عشوائية
