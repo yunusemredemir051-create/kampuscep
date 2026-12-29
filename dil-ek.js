@@ -1858,6 +1858,11 @@ Yalancı!|Liar!|Derewîn!|كذّاب!
 Ceza|Penalty|Ceza|العقوبة
 Joker|Joker|Joker|الجوكر
 Arkadaşlarınla oyna|Play with friends|Bi hevalan re bilîze|العب مع أصدقائك
+1 yumurta + 25 g sucuk|1 egg + 25 g sucuk|1 hêk + 25 g sucûk|بيضة واحدة + 25 غ سجق
+1 yumurta + 25 g kaşar|1 egg + 25 g kashar cheese|1 hêk + 25 g penîrê kaşer|بيضة واحدة + 25 غ جبن قشقوان
+Yarım ekmek|Half a loaf|Nîv nan|نصف رغيف
+Sandviç ekmeği|Sandwich bread|Nanê sandwîçê|خبز ساندويتش
+1 dilim|1 slice|1 perçe|شريحة واحدة
 1 yumurta + 30 g peynir|1 egg + 30 g cheese|1 hêk + 30 g penîr|بيضة واحدة + 30 غ جبن
 porsiyon|portion|porsiyon|حصة
 1 yumurta|1 egg|1 hêk|بيضة واحدة
