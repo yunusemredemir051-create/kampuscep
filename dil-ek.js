@@ -1741,6 +1741,9 @@ Bu cihaz 3 boyutlu görüntüyü açamadı. Diğer uygulamaları kapat ya da tar
 Oyunun dosyaları inemedi. İnternetini kontrol et, sonra tekrar dene.|The game files couldn't download. Check your internet, then try again.|Pelên lîstikê nehatin daxistin. Înternetê xwe kontrol bike, paşê dîsa biceribîne.|تعذر تنزيل ملفات اللعبة. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.
 Sahne kurulurken bir hata oldu. Tekrar dene, düzelmezse Ayarlar'dan grafiği Düşük yap.|Something went wrong while building the scene. Try again; if it keeps happening, set Graphics to Low in Settings.|Dema avakirina dîmenê çewtiyek çêbû. Dîsa biceribîne; ger rast nebe, ji Mîhengan grafîkê bike Nizm.|حدث خطأ أثناء إعداد المشهد. أعد المحاولة، وإن استمر الخطأ فاجعل الرسوم منخفضة من الإعدادات.
 Karakterini seç|Choose your character|Karakterê xwe hilbijêre|اختر شخصيتك
+Erkekler|Men|Mêr|رجال
+Kadınlar|Women|Jin|نساء
+Kadın ya da erkek|Women or men|Jin an mêr|نساء أو رجال
 Sevdiği|Loves|Hez dike|يحب
 Korktuğu|Fears|Ditirse|يخاف
 Huyu|Habit|Xûy|عادته

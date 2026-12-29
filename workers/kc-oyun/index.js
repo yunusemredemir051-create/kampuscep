@@ -33,7 +33,7 @@ const JWK = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@syst
 // Yalancılar Kahvesi'nin puanı oyun kaydından değil, maçı yöneten masadan gelir; bu yüzden dogrula her gönderimi reddeder
 const OYUNLAR = { ...globalThis.KC_KURAL.oyunlar, "yalancilar-kahvesi": { dogrula() { throw new Error("masadan"); } } };
 const BILET_GUN = 30, ILK = 10;
-const BASLANGIC = 100, HEDIYE = 100, KAR = ["aslan", "kedi", "tilki", "ayi", "kurt", "panda"], KAHVE = "yalancilar-kahvesi";
+const BASLANGIC = 100, HEDIYE = 100, KAR = ["aslan", "kedi", "tilki", "ayi", "kurt", "panda", "aslank", "kedie", "tilkik", "ayik", "kurtk", "pandak"], KAHVE = "yalancilar-kahvesi";
 const ODUL = [20, 25, 30, 40, 45, 50, 60], HAFTALIK = 100, trGun = (z = Date.now()) => Math.floor((z + 3 * 36e5) / 864e5), trHafta = g => Math.floor((g + 3) / 7);        // Türkiye bütün yıl UTC+3
 const OTURUM_GUN = 90, OTURUM_COK = 10, OT_RE = /^kco_[0-9a-f]{64}$/;
 const AKTAR_AY = 7000, AKTAR_GUN = 10;
