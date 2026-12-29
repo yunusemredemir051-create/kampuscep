@@ -33,11 +33,11 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [~] 8e. Müzik: önce eldeki sesler, kalan kredi ve tahmini kredi listelenir; onaysız üretilmez
   - Vampir Köylü yapıldı (kc-v415, yayında değil, 28 Aralık 2026'da onaylandı): 5 müzik ve 4 doğa sesi birer kez üretildi, 2.364 kredi. Asıl kayıtlar `tasarim/oyun/vampir-ses/`, hazırlayan `tasarim/oyun/vampir-ses.py`. Tarzı site sahibi beğendi. Öbür yedi oyun yapıldı (kc-v416, yayında değil): 7 müzik ve 17 kısa ses birer kez üretildi, 5.001 kredi. Asıl kayıtlar `tasarim/oyun/oyun-ses/`, hazırlayan `tasarim/oyun/oyun-ses.py`, çalan `oyunlar/muzik.js`; müzik ve efekt ayrı ayrı kapanır. Sesleri site sahibi onayladı (29 Aralık 2026), değiştirilmez. Kaldı: gerçek telefonda deneme, GitHub'daki çeviri ve güvenlik testleri. Yeni ses dosyaları da `.ses` biçiminde olmalı: indirme yöneticileri mp3'ü yakalayıp sayfaya boş cevap veriyor.
 - [~] 9. Askerî yemek sayfasının kaldırılması, kök klasörün düzeni, kullanılmayan dosyalar (kanıtla; emin olunmayan sorulur)
-  - Yapıldı (kc-v432, yayında değil, `yenileme/9-temizlik`): askerî yemek sayfası, on kullanılmayan dosya, `yemekfoto.js`'deki hiç açılmayan panel, `ana.css`'deki 266 kural. 40 ekran eski hâliyle aynı çıktı.
+  - Yapıldı (**29 Aralık 2026'da canlıya çıktı**, PR 144): askerî yemek sayfası, on kullanılmayan dosya, `yemekfoto.js`'deki hiç açılmayan panel, `ana.css`'deki 266 kural. 40 ekran eski hâliyle aynı çıktı.
   - Kaldı: kök klasörün düzeni ve aynı işi yapan kodların birleştirilmesi (bütün sayfaları değiştirdiği için `yenileme/9-kitaplik` onaylandıktan sonra ayrı taslakta). `gorseller/reklam/5-notlar-banner.jpg` ve `odev/` sayfası site sahibinin kararıyla 29 Aralık 2026'da silindi.
 - [~] 10. Hız ve sağlamlık, ücretsiz sınır hesabı
-  - Yapıldı (kc-v448, yayında değil, `yenileme/10-hiz`, 9. dalın üstüne kurulu): ana sayfa 2037 KB'tan 831 KB'a indi, açılışta zıplama 1,18'den 0,03'ün altına; çeviriler dile göre; zayıf internette son menü yaklaşık 1,2 saniyede. Sınır hesabı `ACIL-DURUM.md`. Kaldı: gerçek telefonda ölçüm.
-- 29 Aralık 2026 akşamı 1–8. bölümler ve kitaplık (143) `main`'e girdi, **canlıda**. Yukarıdaki "yayında değil" notları o tarihten öncesine aittir. Canlıda olmayanlar: 9 (PR 144) ve 10.
+  - Yapıldı (kc-v448, **29 Aralık 2026'da canlıya çıktı**, PR 145): ana sayfa 2037 KB'tan 831 KB'a indi, açılışta zıplama 1,18'den 0,03'ün altına; çeviriler dile göre; zayıf internette son menü yaklaşık 1,2 saniyede. Sınır hesabı `ACIL-DURUM.md`. Kaldı: gerçek telefonda ölçüm.
+- 29 Aralık 2026 akşamı 1–8. bölümler ve kitaplık (143) `main`'e girdi, **canlıda**. Yukarıdaki "yayında değil" notları o tarihten öncesine aittir. 9 (144) ve 10 (145) da aynı gece yayınlandı; geri dönüş `yedek/temizlik-hiz-oncesi`. Kalan: 2. bölüm, 9'un ikinci yarısı, 11 ve teslim denetimi.
 - [ ] 11. Bütün testler
 - [ ] Teslim: istek metni baştan okunur, her madde tek tek işaretlenir
 

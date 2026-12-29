@@ -9,7 +9,8 @@ geri döndürülebilir. **Bu dallar asla silinmez, üzerine yazılmaz, `push --f
 | `yedek/oyunlar-oncesi` | 25 Aralık 2026 (commit `e65a1c98`) | Oyunlar yayına girmeden önceki tam site |
 | `yedek/final-oncesi` | 26 Aralık 2026 (commit `046d902c`) | Final hazırlığından (güvenlik, dayanıklılık, oyun görüntüsü, notlar, temizlik) önceki tam site |
 | `yedek/notlar-tasarimi-oncesi` | 26 Aralık 2026 (commit `9759d548`) | Notlar bölümünün yeni tasarımından önceki tam site |
-| `yedek/buyuk-yenileme-oncesi` | 27 Aralık 2026 (commit `b07744bf`) | Büyük yenilemeden (`istekler/buyuk-yenileme.md`) önceki tam site |
+| `yedek/temizlik-hiz-oncesi` | 29 Aralık 2026 (commit `48f914f5`) | Temizlik (144) ve hız (145) yayına girmeden önceki tam site |
+| `yedek/yenileme-yayini-oncesi` | 29 Aralık 2026 (commit `fccbc35c`) | Büyük yenileme (yurt sayfaları, ana sayfa, Notlar, Araçlar, temalar, Oyunlar, kitaplık) yayına girmeden önceki tam site |
 | `yedek/tasarim-2-oncesi` | 23 Aralık 2026 (commit `c135e2d`) | "Sahne" tasarım dilinden (koyu zemin, 3D nesneler) önceki, mor temalı site |
 
 Firestore güvenlik kurallarının o günkü hâli de bu dalda: `firebase/firestore.rules`. Kullanıcı verileri (yorumlar, puanlar,
