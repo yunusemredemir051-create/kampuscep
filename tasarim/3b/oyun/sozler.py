@@ -8,7 +8,7 @@ for l in open(B+'/replikler.txt',encoding='utf-8'):
     if q:T['%s-%s-%d'%(k,d,len(x))]=q[0]
 o='/* Karakterlerin sözleri (tasarim/3b/oyun/replikler.txt dosyasından üretilir: python3 tasarim/3b/oyun/sozler.py).\n   Ses dosyaları aynı sırayla adlandırılır: ses/<karakter>-<durum>-<sıra>.mp3, sıra 1’den başlar. SART: sözün söylenebilmesi için tutması gereken şart (anlamları konus.js’te). */\nexport const SOZLER = {\n'+',\n'.join('  %s: {\n%s\n  }'%(k,',\n'.join('    %s: %s'%(d,json.dumps(x,ensure_ascii=False)) for d,x in v.items())) for k,v in S.items())+'\n};\nexport const SART = '+json.dumps(T,ensure_ascii=False,separators=(',',':'))+';\n'
 # diyalog.txt: her lafın kendi cevabı. [an, atan, durum, sıra, cevaplayan, durum, sıra]
-AD={'Paşa':'aslan','Nazlı':'kedi','Rıfkı':'tilki','Kocaoğlan':'ayi','Boran':'kurt','Bambu':'panda'};D=[]
+AD={'Paşa':'aslan','Nazlı':'kedi','Rıfkı':'tilki','Kocaoğlan':'ayi','Boran':'kurt','Bambu':'panda','Sultan':'aslank','Nazmi':'kedie','Rukiye':'tilkik','Balkız':'ayik','Asena':'kurtk','Pamuk':'pandak'};D=[]
 def bul(p):
     a,t=p.split(': ',1);k=AD[a]
     for d,x in S[k].items():
