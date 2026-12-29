@@ -652,7 +652,7 @@
   /* ek sözlük: yalnızca Türkçe dışında bir dil gerekince indirilir */
   const EK_ADRES = (function () {
     const b = document.currentScript && document.currentScript.src;
-    return (b ? b.replace(/dil\.js.*$/, "") : "/") + "dil-ek.js?v=52";
+    return (b ? b.replace(/dil\.js.*$/, "") : "/") + "dil-ek.js?v=53";
   })();
   let ekDurum = 0;                              // 0 yok, 1 iniyor, 2 hazır
   function ekYukle() {
