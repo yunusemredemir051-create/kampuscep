@@ -90,7 +90,6 @@ akademik takvim, ders/vize programı, Yol Arkadaşı (taksi paylaşımı), spons
 | `oyunlar/uc/three.js`, `tasarim/3b/oyun/` | İki oyunun ortak 3D kitaplığı ve model kaynakları (CC0 beden ağı + özgün betikler). 3D dosyalar yalnızca oyun açılınca iner; `sw.js`'deki `OYUN` listesine **eklenmez** |
 | `haberler/`, `haber.js`, `haber.css`, `haber-sayac.js`, `haber-populer.js` | Haberler bölümü (haber sayfaları, okunma sayacı, en çok okunanlar). Yeni haber, var olan bir haber sayfası örnek alınarak eklenir; sitemap'e de yazılır |
 | `kc-firebase.js`, `kc-oturum.js` | Firebase'i açan tek ortak dosya: App Check **her zaman** `getAuth`'tan önce başlar, sayfalar kendi `initializeApp`/`getAuth` satırını yazmaz. `kc-oturum.js` yalnızca hesap gerçekten geçersizse (silinmiş, kapatılmış, jetonu geri alınmış) oturumun silinmesine izin verir; App Check ya da ağ hatası oturumu silmez. Oyunlar ayrıca sunucudan 90 günlük oyun oturumu alır (`/oturum`, `/cikis`; sunucuda yalnızca özeti durur). Testi: `testler/giris-test.mjs` |
-| `askeri-yemek-*/` | Askerî öğrencilere özel bağlantılı yemek listesi (sitemap'te yok) |
 | `hesap-silme/`, `iletisim.html`, `kullanim-kosullari.html` | Hesap ve veri silme (Google Play şartı), iletişim, kullanım koşulları |
 | `ACIL-DURUM.md`, `oyunlar/acik.js` | Bir hizmet durunca ya da sınır dolunca yapılacaklar ve ziyaretçi hesabı · oyunları tek satırla kapatma ayarı (`?v=` eklenmez). Dayanıklılık testi: `node testler/dayaniklilik.test.mjs` (1–5 ile tek bölüm) |
 | `GERI-DONUS.md` | Geri dönüş noktaları (`yedek/` dalları) ve değişiklikleri geri alma yolları |
@@ -270,12 +269,10 @@ Yemek fotoğrafları `yemekfoto.js` ile menüdeki yemek adına bağlanır. Her f
    Menüde aynı yemek farklı yazılıyorsa (ör. "tarhana çorbası" / "tarhana çorba") her yazım için ayrı satır
    ekle, hepsi aynı dosyayı göstersin. Menüdeki gerçek yazımı `veri.js`'teki menülerden kontrol et.
    Var olan satırları silme ya da değiştirme.
-5. **Katalog:** Yemek `TUM_KATALOG` listesinde yoksa aynı biçimde bir kayıt ekle
-   (`ad`, `yer`, `yerAdi`, `rozet` alanları; mevcut kayıtları örnek al).
-6. **Önbelleği yenile:** `yemekfoto.js` değiştiği için onu yükleyen **bütün** `.html` dosyalarındaki
+5. **Önbelleği yenile:** `yemekfoto.js` değiştiği için onu yükleyen **bütün** `.html` dosyalarındaki
    `yemekfoto.js?v=N` numarasını bir artır (hepsi aynı numara olmalı) ve `sw.js` içindeki
    `SURUM` değerini bir artır (`kc-v307` → `kc-v308` gibi). Bunu yapmazsan kullanıcılar yeni fotoğrafı görmez.
-7. **Kontrol:** `yemekfoto.js`'de sözdizimi hatası olmadığından emin ol (`node --check yemekfoto.js`
+6. **Kontrol:** `yemekfoto.js`'de sözdizimi hatası olmadığından emin ol (`node --check yemekfoto.js`
    varsa çalıştır). Sonra site sahibine "Ana sayfada <yer> menüsünde <yemek> fotoğrafına bak" de.
 
 Birden fazla görsel gönderilirse hepsini aynı işte yap, `?v=` ve `SURUM`'u yalnızca bir kez artır.

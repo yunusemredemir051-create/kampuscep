@@ -275,16 +275,6 @@ if (window.KC_SECIM) KC_SECIM.bagla(anaSec, { baslik: "Yurdunu seç" });   /* yu
 function tarihAnahtar(d) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
-const uniGunler = Object.keys(uniEviMenuleri).sort().filter(k => T(k) >= ekle(bugun, -1) || k === tarihAnahtar(bugun));
-function uniEviGoster(anahtar) {
-  document.querySelectorAll("#unievi-gunler button").forEach(b => b.classList.toggle("aktif", b.dataset.gun === anahtar));
-  const d = T(anahtar), g = fark(bugun, d);
-  document.getElementById("unievi-bilgi").textContent =
-    (g === 0 ? "Bugün" : g === 1 ? "Yarın" : gunAdi(d)) + " · " + kisa(d) + " öğle menüsü";
-  const liste = uniEviMenuleri[anahtar];
-  if (liste) listeYaz("unievi-yemekler", liste);
-  else document.getElementById("unievi-yemekler").innerHTML = '<li class="bos-menu" style="list-style:none">Bu gün için menü yayımlanmadı.</li>';
-}
 /* Üniversite Evi: yalnızca bugünün menüsü gösterilir */
 (function () {
   const d = bugun, hs = d.getDay() === 0 || d.getDay() === 6;
@@ -333,14 +323,6 @@ function yurtAc(id) {
   window.scrollTo({ top: 0 });
 }
 /* Yurt hakkında: adres, telefon, ulaşım (yurtbilgi.js) */
-const YB_IK = {
-  konum: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
-  otobus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v2M16 18v2"/><circle cx="8" cy="14.5" r=".8" fill="currentColor"/><circle cx="16" cy="14.5" r=".8" fill="currentColor"/></svg>',
-  ucak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
-  bina: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>',
-  harita: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>'
-};
 function yurtBilgiYaz(id) {
   const kutu = document.getElementById("detay-bilgi");
   const b = typeof yurtBilgi !== "undefined" ? yurtBilgi[id] : null;

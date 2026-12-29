@@ -22,7 +22,7 @@
 
 
 <link rel="stylesheet" href="/kc.css?v=9">
-<link rel="stylesheet" href="/ana.css?v=25">
+<link rel="stylesheet" href="/ana.css?v=26">
 <link rel="stylesheet" href="/arayuz.css?v=12">
 <link rel="stylesheet" href="/masaustu.css?v=5">
 <link rel="stylesheet" href="/uygulama.css?v=1">
@@ -414,13 +414,13 @@
 <script src="veri.js?v=36"></script>
 <script src="/yurtbilgi.js?v=1"></script>
 <script src="/secim.js?v=2"></script>
-<script src="/ana.js?v=17"></script>
+<script src="/ana.js?v=18"></script>
 <script src="/not-istek.js?v=1"></script><script src="/calisma.js?v=1"></script><script src="/not-gonder.js?v=2"></script>
 <script src="/notlar.js?v=12"></script>
 <script src="/takvim-izgara.js?v=4"></script>
 <script src="/araclar.js?v=4"></script>
 <script src="cerez.js?v=4" defer></script>
-<script src="/yemekfoto.js?v=68"></script>
+<script src="/yemekfoto.js?v=69"></script>
 <script src="/firebase-ayar.js?v=2"></script>
 <script src="/ses.js?v=13"></script>
 <script src="/bildirim.js?v=4"></script>
@@ -430,7 +430,7 @@
 function g(){var k=document.querySelectorAll(".degerlendir");if(!("IntersectionObserver" in window)||!k.length)return f();var o=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:"250px 0px"});k.forEach(function(x){o.observe(x)})}
 if(document.readyState==="complete")g();else{addEventListener("load",g);addEventListener("DOMContentLoaded",function(){setTimeout(g,2500)})}})();</script>
 <script src="/dil.js?v=51"></script>
-<script src="/ayarlar.js?v=22"></script>
+<script src="/ayarlar.js?v=23"></script>
 <script defer src="/skor.js?v=9"></script>
 <script defer src="/yeni.js?v=18"></script>
 <script defer src="/geri.js?v=2"></script>
@@ -479,7 +479,6 @@ if(document.readyState==="complete")g();else{addEventListener("load",g);addEvent
   function adimlar() {
     return [
       [function () { return document.querySelector(".yf-buyuk"); }, function () { document.querySelector(".yf-buyuk").remove(); }, "Kapat"],
-      [function () { return document.querySelector(".yf-modal-perde"); }, function () { document.querySelector(".yf-modal-perde").remove(); }, "Kapat"],
       [function () { var p = document.querySelector(".kc-sheet-perde.acik"); return p && !p.hidden; }, function () { document.querySelector(".kc-sheet-perde.acik").click(); }, "Kapat"],
       [function () { var av = document.getElementById("av-ekran"); return av && !av.hidden; }, function () { document.getElementById("av-kapat").click(); }, "Kapat"],
       [function () { return window.KC_ANASAYFA && KC_ANASAYFA.acik(); }, function () { KC_ANASAYFA.kapat(); }, "Kapat"],
