@@ -199,6 +199,7 @@ Her PR'da `.github/workflows/denetim.yml` hepsini çalıştırır; kırmızıysa
 | `node testler/giris-test.mjs` | Tek giriş (Firebase paketi gerekir, dosyanın başında yazar) |
 | `cd firebase/test && npm test` | Firestore güvenlik kuralları |
 | `workers/kc-oyun/test*.mjs` | Oyun sunucusu: altın, tablo, masa, oda, mikrofon, kötüye kullanım |
+| `node testler/yalancilar-ses-test.mjs` | Yalancılar Kahvesi: her sözün ve salon sohbetinin ses dosyası ile ağız hareketi yerinde mi |
 | `node testler/yalancilar-test.mjs 1000`, `yalancilar-soz-test.mjs 1000` | Yalancılar Kahvesi kuralları ve konuşmaları |
 
 ## 11. Site sahibiyle çalışma

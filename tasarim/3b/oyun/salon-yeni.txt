@@ -1,4 +1,4 @@
-# Arka masadaki müşteriler ve garson: masa | konuşan: söz | … (HENÜZ SESLENDİRİLMEDİ). Kişiler ses3.js’teki SOHBET listesindekilerdir.
+# Arka masadaki müşteriler ve garson: masa | konuşan: söz | … (sesleri: ses/salon-<kişi>-<sıra>.mp3; sıra 6’dan başlar, garson “gars” 1’den). Kişiler ses3.js’teki SOHBET listesindekilerdir.
 masat|Hüso: [annoyed] Boş yapma, at zarı!|Mustafa: [indignant] Boş yapan sensin, pulun üç turdur kapıda!|Hüso: [grumbling] Kapıda değil o, misafirlikte.
 masat|Mustafa: [annoyed] Dur bir, telefonum çaldı.|Hüso: [suspicious] Yenilirken hep telefonun çalıyor senin.|Mustafa: [laughs] Hanım hissediyor, ne yapayım.
 masat|Hüso: [proudly] Ben bu oyunu otuz yıldır oynuyorum.|Mustafa: [mocking] Belli. Otuz yıldır aynı hatayı yapıyorsun.

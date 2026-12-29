@@ -1,6 +1,6 @@
 /* Yalancılar Kahvesi arayüzü: menü, bekleme odası, masa ekranı. Oyun yalnızca yatay oynanır. Bota karşı oyunda motor sayfada çalışır; arkadaşlarla oyunda olaylar sunucudan gelir. */
 import { Sahne, kartCiz } from "/oyunlar/yalancilar-kahvesi/sahne.js?v=14";
-import * as ses from "/oyunlar/yalancilar-kahvesi/ses3.js?v=10";
+import * as ses from "/oyunlar/yalancilar-kahvesi/ses3.js?v=11";
 import { SOZLER, SART, DIYALOG } from "/oyunlar/yalancilar-kahvesi/sozler.js?v=9";
 import { Sohbet } from "/oyunlar/yalancilar-kahvesi/konus.js?v=5";
 import { BIYO } from "./biyografi.js?v=2";

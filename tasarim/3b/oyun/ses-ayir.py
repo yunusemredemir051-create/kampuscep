@@ -1,7 +1,7 @@
 # durum dosyaları → tek tek replik mp3. Kesim yeri: iki repliğin zaman damgaları arasındaki en sessiz an.
 import json,glob,re,subprocess,os,sys,numpy as np
 B=os.path.dirname(os.path.abspath(__file__));REP=B+'/replikler.txt';CIK=B+'/../../../oyunlar/yalancilar-kahvesi/ses/';SR=44100
-YENI={'b47l5WS1bJzXvX7liOcZ':'aslank','DMdobxyLFDGdvukf5Z6e':'kedie','fM0UmX0B08tG6kSsMe7F':'tilkik','5Sv4oz4UmgctrUXTqWne':'ayik','BLExd2LwoKfxbWYcyi16':'kurtk','Hr3W7yWIljG9YBJn39oK':'pandak'}
+YENI={'b47l5WS1bJzXvX7liOcZ':'aslank','DMdobxyLFDGdvukf5Z6e':'kedie','fM0UmX0B08tG6kSsMe7F':'tilkik','5Sv4oz4UmgctrUXTqWne':'ayik','9nu9B4zyoRSUNfwDafvh':'kurtk','Hr3W7yWIljG9YBJn39oK':'pandak'}
 VO={'DsbR47WNEv8o9x37ib9X':'aslan','gyxPK6bLXQAkBSCeAKvk':'kedi','xtPlXcRNvdlUVw2QsITM':'tilki','MbiwVON41USRcducQWYe':'kurt','DUnzBkwtjRWXPr6wRbmL':'panda'};VO.update({'XmFgs2aylXbnDgtLS1E3':'ayi','yMOyFeqyzAfjY7SYkSxO':'patron','nhdKQlPtAiGaPMemdVVb':'garson'})   # kullanım: python3 ses-ayir.py sonuc1.txt sonuc2.txt …  (creative_get_flow_run_status çıktıları; ham/ klasörü çalışma yerinde)
 VO.update(YENI)
 os.makedirs('ham',exist_ok=True)
@@ -27,6 +27,7 @@ for f in sys.argv[1:]:
         if not os.path.exists(h):
             for u in(YE.get(m['generation_id']),m.get('master_url'),m.get('url')):
                 if u and subprocess.run(['curl','-sSf','-o',h,u]).returncode==0:break
+        if all(os.path.exists(CIK+L[(k,s)]+'.mp3') for s in seg):continue   # hepsi zaten kesilmiş
         x=np.frombuffer(subprocess.run(['ffmpeg','-v','0','-i',h,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32)
         W=[];ic=0
         for w in m['words']:
@@ -54,7 +55,7 @@ for f in sys.argv[1:]:
             if len(v)<1500:print('SESSİZ',k,s,round(a/SR,2),round(b/SR,2),[(w['text'],w['start'],w['end']) for w in W[-6:]]);continue
             y=y[max(0,v[0]-1300):v[-1]+3500].copy();y[:200]*=np.linspace(0,1,200);y[-1800:]*=np.linspace(1,0,1800)
             r=np.sqrt(np.mean(y[np.abs(y)>.01]**2));y*=min(.16/r,.95/np.abs(y).max());n=L[(k,s)]
-            subprocess.run(['ffmpeg','-v','0','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a','64k','-ar','32000',CIK+n+'.mp3'],input=y.astype(np.float32).tobytes());rapor.append((n,round(len(y)/SR,2),len(s)))
+            subprocess.run(['ffmpeg','-v','0','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a','80k','-ar','32000',CIK+n+'.mp3'],input=y.astype(np.float32).tobytes());rapor.append((n,round(len(y)/SR,2),len(s)))
 D={};var=set(x[:-4] for x in os.listdir(CIK) if x.endswith('.mp3'));eks=[]
 for (k,s),n in L.items():
     k,d,i=n.split('-')
