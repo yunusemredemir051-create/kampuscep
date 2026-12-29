@@ -18,3 +18,19 @@ class_name = "Salon"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Tablo", "Masa", "Salon"]
+
+[[durable_objects.bindings]]
+name = "DUELLO"
+class_name = "Duello"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Duello"]
+
+[[durable_objects.bindings]]
+name = "KOY"
+class_name = "Koy"
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Koy"]
