@@ -458,6 +458,7 @@ function adresiAc() {
   const h = location.hash.slice(1);
   if (h === "admin") return; // Yönetici girişi kontrolü, sekmeyi değiştirme
 
+  if (h === "not-gonder") { sayfaAc("notlar"); if (window.KC_NOTGONDER) KC_NOTGONDER.ac(); else window.notGonderAc = 1; return; }
   if (h === "ortak") { sayfaAc("notlar"); ortakAc(); return; }
   if (h === "secmeli") { sayfaAc("notlar"); secmeliAc(); return; }
   if (h === "iibf" || h === "muhendislik" || h === "saglik") { sayfaAc("notlar"); notAc(h); return; }

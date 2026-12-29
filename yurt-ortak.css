@@ -75,16 +75,6 @@ html body .yurt-kart .secici button.aktif, html body #detay-secici button.aktif 
 /* Telefonda o saatte geçerli olan yemek önce gelir: 10.30–16.30 arası Üniversite Evi, diğer saatlerde ve Üniversite Evi kapalıyken yurt */
 .menu-grid > .menu-kart:nth-child(2):has(.bos-menu), .menu-grid.yurt-once > .menu-kart:nth-child(2) { order: 1; }
 @media (min-width: 960px) {
-  /* iki sütun: solda Üniversite Evi, sınav, program, dönem, oyunlar; sağda yurt menüsü. Kartların altında boşluk kalmaz */
-  html.web #ana.aktif { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(9, auto) 1fr; gap: 0 20px; }
-  html.web #ana.aktif > *, html.web #ana.aktif .menu-kart { margin-bottom: 20px; } html.web #ana > * { grid-column: 1 / -1; } html.web #ana > .menu-grid { display: contents; }
-  html.web #ana > .afis { grid-row: 1; } html.web #ana > .kutular { grid-row: 2; } html.web #ana > #kc-skor { grid-row: 3; }
-  html.web #ana .menu-grid > .menu-kart:nth-child(2) { grid-column: 1; grid-row: 4; align-self: start; } html.web #ana .menu-grid > .yurt-kart { grid-column: 2; grid-row: 4 / 11; align-self: start; }
-  html.web #ana > #kc-vize { grid-column: 1; grid-row: 5; } html.web #ana > #kc-program { grid-column: 1; grid-row: 6; } html.web #ana > .durum { grid-column: 1; grid-row: 7; } html.web #ana > .kc-oyun { grid-column: 1; grid-row: 8; }
-  html.web #ana > :is(#kc-vize, #kc-program, .durum, .kc-oyun) { align-self: start; margin-top: 0; }
-  html.web #ana > .kc-haber { grid-row: 11; } html.web #ana > .kc-rehber { grid-row: 12; } html.web #ana > .vitrin { grid-row: 13; }
-  /* Üniversite Evi kapalıyken sol sütun kısa kalır: haberler oraya geçer */
-  html.web #ana:has(.menu-kart:nth-child(2) .bos-menu) > .kc-haber { display: block; grid-column: 1; grid-row: 9 / 11; margin-top: 8px; } html.web #ana:has(.menu-kart:nth-child(2) .bos-menu) .kh-m img { height: 270px; } html.web #ana:has(.menu-kart:nth-child(2) .bos-menu) .kh-m b { font-size: 22px; }
   #yurt-detay .yh-sahne { height: 300px; padding: 44px 48px; } #yurt-detay .yh-sahne h1 { max-width: 9em; font-size: 46px; line-height: 1; } #yurt-detay .yh-sahne > .yh-bina { left: auto; right: 40px; bottom: 6px; width: 430px; transform: none; } #yurt-detay .yh-durum { font-size: 17px; }
   html.web #ana .yurt-kart .yk-ust .sc-dugme { font-size: 27px; }
 }

@@ -72,7 +72,7 @@ def mast(aktif=''):
 <nav class="hb-kat" aria-label="Haber kategorileri"><div class="hb-ic"><a href="/haberler/"{" class=\"aktif\"" if aktif == "Tümü" else ""}>Tümü</a>{kat}</div></nav>'''
 
 ALT = '''<footer class="hb-altbilgi"><div class="hb-ic"><b>KampüsCepte Haberler</b><a href="/">Uygulamaya dön</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/iletisim.html">Haber ihbarı ve iletişim</a><a href="/gizlilik.html">Gizlilik</a><a href="/kullanim-kosullari.html">Kullanım koşulları</a></div></footer>'''
-SON = f'<script src="/haberler/veri.js?v={JS_V}"></script>\n<script src="/haber.js?v={JS_V}"></script>\n<script defer src="/geri.js?v=2"></script>\n<script defer src="/dil.js?v=17"></script>\n</body>\n</html>\n'
+SON = f'<script src="/haberler/veri.js?v={JS_V}"></script>\n<script src="/haber.js?v={JS_V}"></script>\n<script defer src="/geri.js?v=2"></script>\n<script defer src="/dil.js?v=44"></script>\n</body>\n</html>\n'
 
 def okuma(n): return max(1, round(len(re.sub(r'<[^>]+>', ' ', ' '.join(n['govde'])).split()) / 200))
 def zaman(n): return f'<time class="hb-zaman" datetime="{n["iso"]}"{(' data-saat="' + n["saat"] + '"') if n.get("saat") else ""}>{n["tarih"]}{(", " + n["saat"]) if n.get("saat") else ""}</time>'
@@ -224,7 +224,7 @@ if REHBER:
                    + ''.join(kart(n) for n in REHBER if n['rehber'] == g and n is not on) + '</div></section>' for g in REHBER_SIRA)
     govde = f'''{mast_rehber()}
 <main class="hb-sayfa rh"><div class="hb-ic">
-  <header class="rh-bas"><h1>Öğrenci Rehberi</h1><p>Ders, sağlık, yurt ve öğrenci işleri için kaynaklı, uygulanabilir yazılar.</p><img src="/gorseller/rehber.webp" alt="" width="840" height="700"></header>
+  <header class="rh-bas"><h1>Öğrenci Rehberi</h1><p>Ders, sağlık, yurt ve öğrenci işleri için kaynaklı, uygulanabilir yazılar.</p><img src="/gorseller/sayfa/rehber.webp?v=1" alt="" width="800" height="792"></header>
   <article class="rh-one">{gorsel(on, True)}<div>{etiket(on)}<h2 class="hb-baslik" data-ceviri-yok>{bag(on)}</h2><p class="hb-spot" data-ceviri-yok>{on["ozet"]}</p>{meta(on)}</div></article>
   {grup}
 </div></main>'''
