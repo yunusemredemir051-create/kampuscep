@@ -80,5 +80,6 @@ if (!ESKI && /[234]/.test(BOL)) {
   }
 }
 /* 9) çıkış her yerde geçerli */
-if (!ESKI && BOL.includes("1")) { const p = await ac(OYUN, 1500); await p.evaluate(() => KC_TABLO.cikis()); bak(await oturum(p) === "", "Çıkış yap: oturum her yerde kapanır"); await p.close(); const o = await ac(OYUN, 3000); bak(await o.evaluate(() => location.pathname === "/oyunlar/" && !!document.querySelector(".kapi")), "çıkıştan sonra yeniden giriş istenir"); await o.close(); }
+if (!ESKI && BOL.includes("1")) { const p = await ac(OYUN, 1500); await Promise.all([p.waitForURL(x => x.pathname === "/oyunlar/", { waitUntil: "domcontentloaded", timeout: 15000 }), p.evaluate(() => { KC_TABLO.cikis(); })]);   /* çıkınca sayfa Oyunlar'a döner, okuma ondan sonra yapılır */
+  bak(await oturum(p) === "", "Çıkış yap: oturum her yerde kapanır"); await p.close(); const o = await ac(OYUN, 3000); bak(await o.evaluate(() => location.pathname === "/oyunlar/" && !!document.querySelector(".kapi")), "çıkıştan sonra yeniden giriş istenir"); await o.close(); }
 await b.close(); s.close(); console.log(n - kotu + "/" + n + " geçti"); process.exit(kotu ? 1 : 0);
