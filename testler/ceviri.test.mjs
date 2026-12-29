@@ -28,7 +28,7 @@ const U = "http://localhost:" + sunucu.address().port + "/";
 
 /* ders içeriği, kişi ve yer adları çevrilmez */
 const ICERIK = "[data-ceviri-yok],[translate=no],[data-yalniz-tr],.kc-ders b,.kc-ders small,.u2 h3,.ck-ad,.ck-alt,.ck-kart h3,.kod,pre,code,.nt-konu,.soru-metin,.sik,.tu-aciklama,.hb-gundem a";
-const AYNI = /^(KampüsCepte|KYK|kcal|Protein|Pomodoro|Avatar|Zeybek|Pilot|Final|English.*|Kurdî|YBS|Mini Terminal|Brownie|Baklava|Tulumba|Ayran|Lahmacun|Labne|Mücver|Menemen|Şekerpare|Kadayıf|PDF|Google|WhatsApp|Torku.*|Lavi.*|[ABCDF]{2}|.*spor|.*FK|Galatasaray|Fenerbahçe|Beşiktaş|Ahmet Kabaklı|Fethi Sekin|Sare Ana|İzzetpaşa|Harput|Ömer Bilginoğlu|Elazığ Fırat|Elazığ|~?[\d.,]+ ?(km|kg|g|ml)|\S+@\S+|(Prof|Doç|Dr|Öğr|Arş)\..*|\d+\. haber: .*|Rahmi Doğanay|.*(Sokak|Sk\.|Cad).*)$/;
+const AYNI = /^(KampüsCepte|KYK|kcal|Protein|Pomodoro|Avatar|Zeybek|Pilot|Final|English.*|Kurdî|YBS|Mini Terminal|Brownie|Baklava|Tulumba|Ayran|Lahmacun|Labne|Mücver|Menemen|Şekerpare|Kadayıf|PDF|Google|WhatsApp|Torku.*|Lavi.*|[ABCDF]{2}( – [ABCDF]{2})?|.*spor|.*FK|Galatasaray|Fenerbahçe|Beşiktaş|Ahmet Kabaklı|Fethi Sekin|Sare Ana|İzzetpaşa|Harput|Ömer Bilginoğlu|Elazığ Fırat|Elazığ|~?[\d.,]+ ?(km|kg|g|ml)|\S+@\S+|(Prof|Doç|Dr|Öğr|Arş)\..*|\d+\. haber: .*|Rahmi Doğanay|.*(Sokak|Sk\.|Cad).*)$/;
 const adim = [
   ["Ana sayfa", "index.html"],
   ["Yurtlar", "index.html#yurtlar", () => { yurtAc("ahmet-kabakli"); }, () => aylikMenuAc("ahmet-kabakli", "kahvalti")],
