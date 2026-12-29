@@ -3,8 +3,10 @@
 import assert from "node:assert/strict";
 import "../oyunlar/yalancilar-kahvesi/kural.js";
 const Y = globalThis.KC_YALANCI, N = +process.argv[2] || 1000;
+/* masada her hayvandan bir kişi, kadın ya da erkek hâliyle */
+const dortlu = () => { const v = new Set(); return [...Y.KAR].sort(() => Math.random() - .5).filter(k => !v.has(Y.tur(k)) && v.add(Y.tur(k))).slice(0, 4); };
 function mac(bot = [1, 1, 1, 1], ek) {
-  const S = [], O = []; let sn = 0; const kar = [...Y.KAR].sort(() => Math.random() - .5).slice(0, 4);
+  const S = [], O = []; let sn = 0; const kar = dortlu();
   const o = new Y.Oyun({ koltuk: kar.map((k, i) => ({ ad: Y.AD[k], kar: k, bot: !!bot[i] })), gonder: (i, e) => O.push([i, JSON.parse(JSON.stringify(e))]), sonra: (ms, f) => S.push([sn + ms, S.length + Math.random(), f]), bitti: s => { o.son_ = s; } });
   o.yurut = (n = 1) => { while (n-- && S.length) { S.sort((a, b) => a[0] - b[0]); const [z, , f] = S.shift(); sn = z; f(); } return S.length; }; o.olay = O; o.saat = () => sn; if (ek) ek(o); o.basla(); return o;
 }
