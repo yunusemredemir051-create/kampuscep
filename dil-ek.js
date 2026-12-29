@@ -6,6 +6,8 @@
    Çevrilmemesi gereken yere data-ceviri-yok koy. Yayından önce: node testler/ceviri.test.mjs */
 window.KC_DIL_EK = {
   satirlar: `
+Vampir Köylü’ye kodla katıl|Join Vampires and Villagers with a code|Bi kodê tevlî Vampîr û Gundî bibe|انضم إلى مصاصي الدماء والقرويين برمز
+Oyuncular giriş yapmaz, yalnızca odayı kuran yapar|Players don’t sign in, only the person opening the room does|Lîstikvan têketinê nakin, tenê yê ku odeyê vedike dike|اللاعبون لا يسجّلون الدخول، بل من ينشئ الغرفة فقط
 Menü güncellendi.|The menu has been updated.|Menu hate nûkirin.|تم تحديث القائمة.
 Yenile|Refresh|Nû bike|تحديث
 Ana sayfa|Home|Destpêk|الرئيسية
