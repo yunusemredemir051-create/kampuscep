@@ -2134,6 +2134,9 @@ Bu cihaz 3 boyutlu görüntüyü açamadı. Diğer uygulamaları kapat ya da tar
 Oyunun dosyaları inemedi. İnternetini kontrol et, sonra tekrar dene.|The game files couldn't download. Check your internet, then try again.|Pelên lîstikê nehatin daxistin. Înternetê xwe kontrol bike, paşê dîsa biceribîne.|تعذر تنزيل ملفات اللعبة. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.
 Sahne kurulurken bir hata oldu. Tekrar dene, düzelmezse Ayarlar'dan grafiği Düşük yap.|Something went wrong while building the scene. Try again; if it keeps happening, set Graphics to Low in Settings.|Dema avakirina dîmenê çewtiyek çêbû. Dîsa biceribîne; ger rast nebe, ji Mîhengan grafîkê bike Nizm.|حدث خطأ أثناء إعداد المشهد. أعد المحاولة، وإن استمر الخطأ فاجعل الرسوم منخفضة من الإعدادات.
 Karakterini seç|Choose your character|Karakterê xwe hilbijêre|اختر شخصيتك
+Erkekler|Men|Mêr|رجال
+Kadınlar|Women|Jin|نساء
+Kadın ya da erkek|Women or men|Jin an mêr|نساء أو رجال
 Sevdiği|Loves|Hez dike|يحب
 Korktuğu|Fears|Ditirse|يخاف
 Huyu|Habit|Xûy|عادته
@@ -2170,7 +2173,7 @@ Kahveye bambu sormaya girdi, oyuna oturdu, bir daha kalkmadı. Yalan söylerken 
 Bambu, pasta ve sarılmak|Bamboo, cake and hugs|Bambu, paste û hembêz|الخيزران والكعك والعناق
 Annesinin kızmasından|Making his mum angry|Ji hêrsa diya xwe|من غضب أمه
 Kartları parmaklarıyla sayar|Counts the cards on his fingers|Kartan bi tiliyên xwe dihejmêre|يعد الأوراق على أصابعه
-Misafir odasını kilitleyen ev hanımı|The lady who locks the guest room|Kebaniya ku odeya mêvanan kilît dike|ربة البيت التي تقفل غرفة الضيوف
+Misafir odası bekçisi|Guardian of the guest room|Nobedara odeya mêvanan|حارسة غرفة الضيوف
 Üç çocuk, kırk kaktüs ve koca bir apartman yönetir. Misafir odasının anahtarı boynundadır, o odaya bugüne dek misafir girmedi. Yalanı, kırılan vazodan tanır.|She runs three children, forty cactuses and an entire apartment building. The guest room key hangs around her neck, and no guest has ever been inside. She learned to spot lies from broken vases.|Sê zarokan, çil kaktusan û apartmanekê bi rê ve dibe. Mifteya odeya mêvanan di stûyê wê de ye, heta îro mêvan neketiye wê odeyê. Derewê ji guldankên şikestî nas dike.|تدير ثلاثة أولاد وأربعين صبارة وعمارة كاملة. مفتاح غرفة الضيوف معلق في رقبتها ولم يدخلها ضيف حتى اليوم. تعلمت كشف الكذب من المزهريات المكسورة.
 Dizi saati ve ütülü örtü|TV drama hour and ironed tablecloths|Saeta rêzefîlman û sifreya ûtûkirî|موعد المسلسل والمفارش المكوية
 Halıya çay dökülmesinden|Tea spilled on the carpet|Ji rijandina çayê ya li ser xalîçeyê|من انسكاب الشاي على السجادة
