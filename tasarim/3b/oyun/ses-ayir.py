@@ -1,7 +1,9 @@
 # durum dosyaları → tek tek replik mp3. Kesim yeri: iki repliğin zaman damgaları arasındaki en sessiz an.
 import json,glob,re,subprocess,os,sys,numpy as np
 B=os.path.dirname(os.path.abspath(__file__));REP=B+'/replikler.txt';CIK=B+'/../../../oyunlar/yalancilar-kahvesi/ses/';SR=44100
+YENI={'b47l5WS1bJzXvX7liOcZ':'aslank','DMdobxyLFDGdvukf5Z6e':'kedie','fM0UmX0B08tG6kSsMe7F':'tilkik','5Sv4oz4UmgctrUXTqWne':'ayik','BLExd2LwoKfxbWYcyi16':'kurtk','Hr3W7yWIljG9YBJn39oK':'pandak'}
 VO={'DsbR47WNEv8o9x37ib9X':'aslan','gyxPK6bLXQAkBSCeAKvk':'kedi','xtPlXcRNvdlUVw2QsITM':'tilki','MbiwVON41USRcducQWYe':'kurt','DUnzBkwtjRWXPr6wRbmL':'panda'};VO.update({'XmFgs2aylXbnDgtLS1E3':'ayi','yMOyFeqyzAfjY7SYkSxO':'patron','nhdKQlPtAiGaPMemdVVb':'garson'})   # kullanım: python3 ses-ayir.py sonuc1.txt sonuc2.txt …  (creative_get_flow_run_status çıktıları; ham/ klasörü çalışma yerinde)
+VO.update(YENI)
 os.makedirs('ham',exist_ok=True)
 nor=lambda s:re.sub(r'\s+',' ',re.sub(r'\[[^\]]*\]','',s)).strip()
 L={};say={}

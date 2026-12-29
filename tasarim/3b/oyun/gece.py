@@ -195,7 +195,7 @@ def boya5(k,p,X,N,C):
     if ad=='elbise':
         re=k.Re(X);e=sm(-.0004,.0004,re);g=sm(-.0004,.0004,k.Rg(X));o_=list(ten_boya(k,X,N,st['ten']));y=list(kumas(KADIFE,st['j'],X,N));bi=sm(.0100,.0088,re);s_=list(kumas(SATEN,st['j'],X,N));s_[0]=s_[0]*.55;y=kr_(y,s_,bi);dk=np.exp(-((re-.0104)/.0005)**2);y[0]=y[0]*(1-.5*dk)[:,None];x=np.abs(X[:,0]);pn=np.exp(-((x-(.058+.012*np.sin((X[:,2]-k.hz)*9)))/.0006)**2);y[0]=y[0]*(1-.35*pn*(1-bi))[:,None];y[1]=y[1]-.25*pn;l=list(kumas(SATEN,st['eld'],X,N));l[2]=l[2]+.10;q=kr_(kr_(o_,l,g),y,e);kn=np.exp(-((re+.0008)/.0012)**2);q[0]=q[0]*(1-.45*kn)[:,None];return q
     if ad=='eldiven':
-        if k.tur=='kedi':q=list(kumas(SATEN,st['eld'],X,N));q[2]=q[2]+.10;return q
+        if k.tur=='kedi' and 'eld' in st:q=list(kumas(SATEN,st['eld'],X,N));q[2]=q[2]+.10;return q
         r=k.r_;f=np.zeros((n,3))
         for a in('Left','Right'):y=np.sign(X[:,0])==np.sign(k.K[a+'Hand']['bas'][0]);f[y]=nor(A(k.K[a+'HandMiddle3']['bas'])-A(k.K[a+'Hand']['bas']))
         f=f-(f*N).sum(1)[:,None]*N;f/=np.maximum(np.linalg.norm(f,axis=1),1e-6)[:,None];T_=.6*tel(X,f,.0006,.008,10)+.4*tel(X,f,.0012,.012,8);uc=np.full(n,9.)

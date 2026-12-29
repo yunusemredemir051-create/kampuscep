@@ -1,8 +1,8 @@
 /* Oturan karakterin hareketi. Hazır animasyon yoktur: el hedefleri, baş, bakış ve yüz ifadeleri yumuşak yaylarla hedefe gider;
    kollar iki kemikli ters kinematikle çözülür. Çene, kulak, kaş ve göz kapakları ayrı kemiktir; konuşurken ağız sesin şiddetini izler. Bu yüzden hareketler birbirine karışır ve hiçbir geçiş zıplamaz.
    Karakter uzayı: +z öne (masaya) bakar, y yukarı, +x karakterin soluna düşer. */
-import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, Vector4, MeshStandardMaterial, MeshLambertMaterial, SphereGeometry, Mesh, Group, MathUtils, TextureLoader, SRGBColorSpace, RepeatWrapping } from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=30617";
-import { etcDoku, Iz, karakterMal, uzakMal, uzakDoku, dizinAl, dizinle, parcalariBirlestir } from "./hafif.js?v=30617";
+import { GLTFLoader, MeshoptDecoder, Vector3, Quaternion, Matrix4, Vector4, MeshStandardMaterial, MeshLambertMaterial, SphereGeometry, Mesh, Group, MathUtils, TextureLoader, SRGBColorSpace, RepeatWrapping } from "/yunusemredemir051-create/kampuscep/onizleme-116/oyunlar/uc/three.js?v=30704";
+import { etcDoku, Iz, karakterMal, uzakMal, uzakDoku, dizinAl, dizinle, parcalariBirlestir } from "./hafif.js?v=30704";
 const hyp = (a, b, c = 0) => Math.sqrt(a * a + b * b + c * c);   // Math.hypot her çağrıda çöp üretir
 /* Kare içindeki geçici yön ve dönüşler havuzdan gelir, her karede yeni nesne doğmaz (telefonda çöp toplama takılması olmaz).
    Havuz yalnızca guncelle() sürerken açıktır; kareden kareye saklanacak değer KV / KQ ile alınır. */
@@ -56,6 +56,8 @@ function dokulu(u, o, kurk, kurumlu = 1) {
 /* Kürk: yüz ağının üst üste binen ince katmanları. Her katman deriden biraz daha uzakta, tel uçlarına doğru seyrelir; maske mavi kanalı kürksüz yerleri (burun, dudak, göz çevresi) korur. */
 const KURK_KAT = 8, KURK = { aslan: .0070, kedi: .0070, tilki: .0100, ayi: .0135, kurt: .0125, panda: .0140 };
 /* göz çukurunun eğimi (radyan): kapaklar bu eksende kapanır (bas2.py T.egim ile aynı) */
+/* bir hayvanın iki hâli kürk, göz çukuru ve deri renginde aynıdır */
+const TR = a => (globalThis.KC_YALANCI && KC_YALANCI.TUR[a]) || a;
 const EGIM = { kedi: .262, kurt: .297, ayi: -.052, panda: -.087, tilki: .349, aslan: .157 };
 export const kurkAyar = { kat: 10 };
 function kurkMal(u, map, mask, k, uzun) {
@@ -67,7 +69,7 @@ function kurkMal(u, map, mask, k, uzun) {
       .replace("#include <opaque_fragment>", "float kn = pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 2.5); outgoingLight += diffuseColor.rgb * kn * kat * 0.5;\n#include <opaque_fragment>");
   }; return m;
 }
-export const DOKULU = { aslan: 1, kedi: 1, tilki: 1, ayi: 1, kurt: 1, panda: 1 };                                     // yeni yöntemle modellenenler
+export const DOKULU = { aslan: 1, kedi: 1, tilki: 1, ayi: 1, kurt: 1, panda: 1, aslank: 1, kedie: 1, tilkik: 1, ayik: 1, kurtk: 1, pandak: 1 };                                     // yeni yöntemle modellenenler
 const HASARU = () => ({ kurum: { value: 0 }, vurgu: { value: 0 }, hasar: { value: 0 }, kor: { value: 0 }, hzm: { value: 0 }, ...lekeU() });
 /* arka masalardakiler: küçük doku, kendi ışığını biraz taşıyan ucuz malzeme. ton: kürk ve kıyafet rengi kayması */
 async function hafifMalzeme(ad, t, ton) {
@@ -75,7 +77,7 @@ async function hafifMalzeme(ad, t, ton) {
   return { u: HASARU(), hafif: true, yuz: M(y, k), beden: M(b, e), goz: M(g, "#ffffff"), ic: v("#ffffff"), sac: v(k), alt: v(e) };
 }
 async function dokuluMalzeme(ad, t) {
-  const [y, ym, b, bm, g, tl] = await Promise.all([doku(t + ad + "-yuz.webp?v=30617", 1), doku(t + ad + "-yuz-m.webp?v=30617"), doku(t + ad + "-beden.webp?v=30617", 1), doku(t + ad + "-beden-m.webp?v=30617"), doku(t + ad + "-goz.webp?v=30617", 1), doku(t + "tel.webp", 0, 1)]), u = HASARU();
+  const [y, ym, b, bm, g, tl] = await Promise.all([doku(t + ad + "-yuz.webp?v=30704", 1), doku(t + ad + "-yuz-m.webp?v=30704"), doku(t + ad + "-beden.webp?v=30704", 1), doku(t + ad + "-beden-m.webp?v=30704"), doku(t + ad + "-goz.webp?v=30704", 1), doku(t + "tel.webp", 0, 1)]), u = HASARU();
   return { u, ym, y, yuz: dokulu(u, { map: y, roughnessMap: ym, bumpMap: ym, bumpScale: 2.2 }, 1), beden: dokulu(u, { map: b, roughnessMap: bm, bumpMap: bm, bumpScale: 2.6 }, 0), goz: dokulu(u, { map: g, roughness: 1, envMapIntensity: .2 }, 3, 0), ic: dokulu(u, { vertexColors: true, roughness: .34, envMapIntensity: .5 }, 4, 0), sac: dokulu(u, { vertexColors: true, map: tl, roughness: .86, bumpMap: tl, bumpScale: 2 }, 2), alt: dokulu(u, { vertexColors: true, roughness: .88 }, 0) };
 }
 /* bilek en çok bu kadar bükülür (radyan); istenen yön daha dikse ön kola yaklaştırılır */
@@ -93,10 +95,10 @@ export const EL = { kenar: [.42, -.06, -.06, -.04, 0], rahat: [.25, .28, .34, .4
 
 export async function karakterYukle(ad, taban) { const [g, m] = await Promise.all([yukle.loadAsync(taban + ad + ".glb?v=" + (DOKULU[ad] ? 7 : 1)), DOKULU[ad] ? dokuluMalzeme(ad, taban) : null]); return new Karakter(ad, g.scene, m); }
 /* oyuncuların telefon modeli: tek ağ, tek atlas. kal 0: 8 bin, 1: 15 bin üçgen */
-export async function karakterHafif(ad, taban, kal) { const [g, a] = await Promise.all([yukle.loadAsync(taban + "h/" + ad + "-h.glb?v=10617"), etcDoku(taban + "h/" + ad + "-h", 0, { v: "?v=10617", an: 2 })]); return new Karakter(ad, g.scene, { tek: 1, kal, map: a, u: HASARU() }); }
+export async function karakterHafif(ad, taban, kal) { const [g, a] = await Promise.all([yukle.loadAsync(taban + "h/" + ad + "-h.glb?v=10704"), etcDoku(taban + "h/" + ad + "-h", 0, { v: "?v=10704", an: 2 })]); return new Karakter(ad, g.scene, { tek: 1, kal, map: a, u: HASARU() }); }
 /* salondaki insan, telefon modeli */
-export async function uzakYukle(ad, taban, ton) { const [g, a] = await Promise.all([yukle.loadAsync(taban + "h/" + ad + "-u.glb?v=10617"), uzakDoku(ad, taban)]); g.scene.userData.govde = g.scene.userData.govde || [0, 0]; return new Karakter(ad, g.scene, { tek: 1, kal: 1, map: a, uzak: ton || ["#ffffff", "#ffffff"], u: HASARU() }); }
-export async function hafifYukle(ad, taban, ton) { const [g, m] = await Promise.all([yukle.loadAsync(taban + "arka/" + ad + ".glb?v=20617"), hafifMalzeme(ad, taban + "arka/", ton)]); return new Karakter(ad, g.scene, m); }
+export async function uzakYukle(ad, taban, ton) { const [g, a] = await Promise.all([yukle.loadAsync(taban + "h/" + ad + "-u.glb?v=10704"), uzakDoku(ad, taban)]); g.scene.userData.govde = g.scene.userData.govde || [0, 0]; return new Karakter(ad, g.scene, { tek: 1, kal: 1, map: a, uzak: ton || ["#ffffff", "#ffffff"], u: HASARU() }); }
+export async function hafifYukle(ad, taban, ton) { const [g, m] = await Promise.all([yukle.loadAsync(taban + "arka/" + ad + ".glb?v=20704"), hafifMalzeme(ad, taban + "arka/", ton)]); return new Karakter(ad, g.scene, m); }
 /* yalnızca kendisinin olan biçim, iskelet ve dokuları ekran kartının belleğinden çıkarır; ortak malzemelere dokunmaz */
 export function bellektenSil(kok) { const D = new Set(); kok.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.skeleton) { o.skeleton.dispose(); for (const m of [].concat(o.material || [])) for (const n of ["map", "emissiveMap", "roughnessMap", "bumpMap", "gMap"]) if (m[n]) D.add(m[n]); } }); D.forEach(x => x.dispose()); }
 const BASU = [["Thumb3", "Thumb2", .010], ["Index3", "Index2", .009], ["Middle3", "Middle2", .009], ["Ring3", "Ring2", .009], ["Pinky3", "Pinky2", .008], ["Index2", "", .012], ["Middle2", "", .012], ["Pinky2", "", .011], ["Index1", "", .018], ["Middle1", "", .020], ["Pinky1", "", .017], ["Thumb2", "", .013]];
@@ -118,7 +120,7 @@ export class Karakter {
     const e = s => V(s * .20, .775, .40); this.L = { p: new Yay3(e(1), .16), f: new Yay3(V(-.25, -.05, 1), .14), n: new Yay3(V(0, -1, 0), .14), k: EL.masa.map(x => new Yay(x, .10)), dir: new Yay(.35, .2), kal: 0, z: 0, din: true }; this.R = { p: new Yay3(e(-1), .16), f: new Yay3(V(.25, -.05, 1), .14), n: new Yay3(V(0, -1, 0), .14), k: EL.masa.map(x => new Yay(x, .10)), dir: new Yay(.35, .2), kal: 0, z: 0, din: true };
     this.kt = new Yay(0, .24); this.sl = new Yay(0, .30); this.uz = new Yay(0, .26); this.mkZ = 2; this.mkS = 0; this.y = { egil: new Yay(.05, .28), yan: new Yay(0, .30), don: new Yay(0, .30), cok: new Yay(0, .35), by: new Yay(0, .17), bp: new Yay(0, .17), br: new Yay(0, .22), omuz: new Yay(0, .2) };
     this.L.it = V(); this.R.it = V(); this.olcum(); this.bak = new Yay3(V(0, 1.0, 1.0), .15); this.goz_ = new Yay3(V(0, 1, 1), .045); this.mf = {}; this.kb = {}; this.sesG = 0; this.kulT = 2; this.t = Math.random() * 50; this.dy = new Yay(0, .10); this.dp = new Yay(0, .10); this.kirpZ = 2; this.kirp = 0; this.konus = 0; this.canli = true; this.titre = 0; this.gul = 0; this.ziplaG = Math.random() * 6;
-    this.basAg = tek ? [{ set visible(v) { this.k.basGoster(v); }, k: this }] : ["yuz", "kafa", "goz", "ic", "sac"].map(n => this.ag[n]).filter(Boolean); this.kurk = []; if (dk && !dk.hafif && !tek) { const a = this.ag.yuz, n = KURK_KAT; for (let i = 1; i <= n; i++) { const x = a.clone(); x.material = kurkMal(dk.u, dk.y, dk.ym, i / n, KURK[ad]); x.skeleton = a.skeleton; x.bindMatrix = a.bindMatrix; x.bindMatrixInverse = a.bindMatrixInverse; x.morphTargetInfluences = a.morphTargetInfluences; x.castShadow = false; x.receiveShadow = true; x.frustumCulled = false; x.name = "kurk" + i; dizinle(x, null, dz.kurk); a.parent.add(x); this.kurk.push(x); } this.basAg.push(...this.kurk); this.kurkKat(kurkAyar.kat); }
+    this.basAg = tek ? [{ set visible(v) { this.k.basGoster(v); }, k: this }] : ["yuz", "kafa", "goz", "ic", "sac"].map(n => this.ag[n]).filter(Boolean); this.kurk = []; if (dk && !dk.hafif && !tek) { const a = this.ag.yuz, n = KURK_KAT; for (let i = 1; i <= n; i++) { const x = a.clone(); x.material = kurkMal(dk.u, dk.y, dk.ym, i / n, KURK[TR(ad)]); x.skeleton = a.skeleton; x.bindMatrix = a.bindMatrix; x.bindMatrixInverse = a.bindMatrixInverse; x.morphTargetInfluences = a.morphTargetInfluences; x.castShadow = false; x.receiveShadow = true; x.frustumCulled = false; x.name = "kurk" + i; dizinle(x, null, dz.kurk); a.parent.add(x); this.kurk.push(x); } this.basAg.push(...this.kurk); this.kurkKat(kurkAyar.kat); }
     sahne.traverse(o => { if (o.isSkinnedMesh && o.material.userData.qz) { const i = 0, k = o.skeleton.bones[i]; o.material.userData.qz.value.multiplyMatrices(k.matrixWorld, o.skeleton.boneInverses[i]); } }); if (tek) { const o = this.tekAg, m = new Matrix4().multiplyMatrices(o.skeleton.bones[0].matrixWorld, o.skeleton.boneInverses[0]); if (dk.uzak) o.material = uzakMal(dk.map, dk.uzak); else { this.iz = new Iz(o.geometry, m, 1024); const M = karakterMal(dk.map, this.iz.t, dk.u); this.tekD.forEach(q => { q.material = M; }); } } this.lekeN = 0; this.takili = [];
     if (dk && dk.hafif && this.ag.goz && this.ag.alt && parcalariBirlestir(sahne, this.ag, dz, 3.6)) this.basAg = [this.ag.yuz]; const yz = this.ag.yuz; this.mi = yz && yz.morphTargetDictionary || {}; this.ifade("sakin"); this.otur();
   }
@@ -244,7 +246,7 @@ export class Karakter {
     let kp = k(F("kp", (Z.kp || 0), .08), -.45, 1), ak = k(F("ak", (Z.ak || 0), .08), -.45, 1); const bp = gp * (kp < 0 ? .15 : .50); kp = Math.max(kp, kr); ak = Math.max(ak, kr * .5); if ((this.kulT -= dt) < 0) { this.kulT = 1.2 + Math.random() * 4; this.kulS = Math.random() < .5 ? "L" : "R"; this.kulV = 1; } if (this.kulV > 0) this.kulV = Math.max(0, this.kulV - dt / .32);
     const ks = F("ks", (Z.ks || 0) + kg * .22 * Math.sin(t * 3.1) * Math.sin(t * 1.7) + kn * .10 * o_, .10), ke = F("ke", Z.ke || 0, .10), ko = F("ko", Z.ko || 0, .10), ku = F("ku", Math.max(b.Dil ? -.45 : -1, Z.ku || 0) + gl * .2, .13);
     for (const [s, y] of [["L", 1], ["R", -1]]) {
-      if (b["UK" + s]) { const eg = b.Dil ? EGIM[this.ad] || 0 : 0, ex = V(Math.cos(eg), y * Math.sin(eg), 0), kq = a => bq.clone().multiply(Q().setFromAxisAngle(ex, a)); this.kur("UK" + s, kq(kp * .66 + bp * (1 - Math.max(0, kp))).multiply(d["UK" + s].q)); this.kur("AK" + s, kq(-ak * .58 + bp * .6).multiply(d["AK" + s].q)); }
+      if (b["UK" + s]) { const eg = b.Dil ? EGIM[TR(this.ad)] || 0 : 0, ex = V(Math.cos(eg), y * Math.sin(eg), 0), kq = a => bq.clone().multiply(Q().setFromAxisAngle(ex, a)); this.kur("UK" + s, kq(kp * .66 + bp * (1 - Math.max(0, kp))).multiply(d["UK" + s].q)); this.kur("AK" + s, kq(-ak * .58 + bp * .6).multiply(d["AK" + s].q)); }
       const Ks = b["Kas" + s]; if (Ks) { const yk = ks + (s === "R" ? ko * 1.4 : -ko * .35); Ks.position.copy(d["Kas" + s].y); this.kur("Kas" + s, rx(-yk * .16, 0, y * ke * (b.Dil ? .34 : .42)).multiply(d["Kas" + s].q)); const w = V(-y * ke * .004, yk * .013 - Math.max(0, ke) * (b.Dil ? .011 : .006), Math.max(0, yk) * .002).applyQuaternion(d.Head.q.clone().invert()); Ks.position.add(w.divideScalar(this.olc || 1)); }
       if (b["Kulak" + s]) { const sn = this.kulS === s ? Math.sin(this.kulV * Math.PI * 2) * .16 : 0; this.kur("Kulak" + s, rx(-ku * .10 - Math.max(0, -ku) * .30, y * Math.max(0, -ku) * .35 + sn, -y * (Math.max(0, -ku) * .50 - Math.max(0, ku) * .06) + sn * .6).multiply(d["Kulak" + s].q)); }
     }

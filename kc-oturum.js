@@ -2,7 +2,7 @@
    Firebase, sayfa açılırken kayıtlı hesabı sunucuya sorar ve ağ kopması dışında HANGİ hata gelirse gelsin oturumu telefondan siler. App Check anahtarı alınamayınca
    (günlük sınır, zayıf internet) gelen "yetkisiz" cevabı da böyleydi. Aşağıdaki süzgeç yalnızca bu iki sorguda çalışır: hesabın gerçekten kapandığını söyleyen cevaplar
    aynen geçer, ötekiler kitaplığa "ağ hatası" olarak bildirilir. Böylece oturum yalnızca "Çıkış yap" ile ya da hesap geçersizse kapanır. Yetkiyi yine sunucu denetler. */
-import { app } from "./kc-firebase.js?v=10617";
+import { app } from "./kc-firebase.js?v=10704";
 import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const SORGU = /^https:\/\/(?:identitytoolkit\.googleapis\.com\/v1\/accounts:(lookup)|securetoken\.googleapis\.com\/v1\/(token))\b/;

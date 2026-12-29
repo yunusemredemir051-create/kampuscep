@@ -1,5 +1,5 @@
 /* Oyunlar için Google girişi. Yalnızca gerektiğinde yüklenir; girişin kendisi yorum.js'deki googleGiris ile aynı yolu izler. App Check ve oturum kc-oturum.js'te başlar. */
-import { auth, cikis } from "../kc-oturum.js?v=10617";
+import { auth, cikis } from "../kc-oturum.js?v=10704";
 import { GoogleAuthProvider, signInWithPopup, signInWithCredential, linkWithPopup, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const yerel = () => { const C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication); };
