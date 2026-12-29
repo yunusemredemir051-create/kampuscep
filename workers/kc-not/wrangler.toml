@@ -1,0 +1,14 @@
+# "Not gönder" sunucusu. Kurulum: KURULUM.md
+# POSTA_URL ve POSTA_ANAHTAR gizli değişkendir; Cloudflare panelinden girilir, buraya yazılmaz.
+name = "kc-not"
+main = "index.js"
+compatibility_date = "2026-12-01"
+keep_vars = true
+
+[[durable_objects.bindings]]
+name = "KUTU"
+class_name = "Kutu"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Kutu"]

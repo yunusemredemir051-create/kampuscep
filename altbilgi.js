@@ -39,7 +39,7 @@
         '<div class="ka-slogan">Kampüs hayatın cebinde.</div>' +
         "<p>Elazığ'daki üniversite öğrencileri için yemek menüleri, ders notları, takvim ve araçlar tek yerde.</p></div>" +
       L([["index.html#yurtlar", "Yurtlar", "ka-yurt"], ["index.html#notlar", "Notlar ve çıkmış sorular"], ["index.html#araclar", "Araçlar"], ["index.html#takvim", "Takvim"], ["oyunlar/", "Oyunlar"]]) +
-      L([["rehber/", "Öğrenci Rehberi"], ["mailto:iletisim@kampuscepte.com.tr?subject=Not%20g%C3%B6nderiyorum&body=Ders%3A%20%0D%0AKonu%3A%20%0D%0A%0D%0ANotunu%20bu%20e-postaya%20ekle.", "Not gönder"], ["", "Uygulamayı indir"], ["reklam/", "Reklam ver"], ["iletisim.html", "İletişim"]]) +
+      L([["rehber/", "Öğrenci Rehberi"], ["index.html#not-gonder", "Not gönder"], ["", "Uygulamayı indir"], ["reklam/", "Reklam ver"], ["iletisim.html", "İletişim"]]) +
     "</div>" +
     '<div class="ka-yurtlar ka-yurt"><b>Yurt menüleri</b>' + [["ahmet-kabakli", "Ahmet Kabaklı"], ["fethi-sekin", "Fethi Sekin"], ["sare-ana", "Sare Ana"], ["izzetpasa", "İzzetpaşa"], ["harput", "Harput"], ["omer-bilginoglu", "Ömer Bilginoğlu"], ["firat", "Elazığ Fırat"]].map(function (x) { return Y(x[0] + "/", x[1]); }).join("") + "</div>" +
     '<div class="ka-alt"><span>© ' + yil + " KampüsCepte · Elazığ · Notlar ücretsizdir, para ile satılamaz.</span>" +

@@ -6,16 +6,22 @@
    - Görseller, PDF'ler ve yazı tipleri: önce önbellekten.
    - Son açılan sayfalar ve ders notları ayrı kutuda (SAYFA) durur; yeni sürüm yayınlanınca silinmez.
    - Oyun dosyaları ilk ziyarette değil, Oyunlar açılınca iner (oyunlar/ortak.js haber verir). */
-const SURUM = "kc-v441";
+const SURUM = "kc-v433";
 const TEMEL = ["./", "index.html", "veri.js", "cerez.js", "tema.js", "favicon.svg", "manifest.webmanifest",
-               "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "not-istek.js", "notlar.css", "araclar.js", "anasayfa.js", "anasayfa.css", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html", "ders.html"];
-/* Oyunlar internetsiz de açılsın: hepsi (≈0,5 MB) oyunlar bölümü açılınca arkadan iner; biri inmezse öbürleri yine iner */
-const OYUN = ["oyunlar/", "oyunlar/acik.js", "oyunlar/kapali.html", "oyunlar/oyunlar.css", "oyunlar/ortak.js", "oyunlar/kurallar.js", "oyunlar/tablo.js", "oyunlar/veri/kelimeler.json", "oyunlar/veri/sorular.json", "oyunlar/veri/sudoku.json", "oyunlar/sudoku/", "oyunlar/sudoku/oyun.js", "oyunlar/2048/", "oyunlar/2048/oyun.js", "oyunlar/yilan/", "oyunlar/yilan/oyun.js", "oyunlar/hafiza/", "oyunlar/hafiza/oyun.js", "oyunlar/kelime-avi/", "oyunlar/kelime-avi/oyun.js", "oyunlar/refleks/", "oyunlar/refleks/oyun.js", "oyunlar/bilgi/", "oyunlar/bilgi/oyun.js", "sayfa.css", "dil.js", "dil-ek.js", "geri.js", "ikonlar/logo-128.png"]
-  .concat(["unievi-baklava", "unievi-elma", "unievi-mercimek-corbasi", "yurt-beyaz-peynir", "yurt-cay", "yurt-cikolatali-kek", "yurt-domates-salatalik", "yurt-ekmek-arasi-kofte", "yurt-etsiz-kuru-fasulye", "yurt-haslanmis-yumurta", "yurt-karisik-kizartma", "yurt-karisik-pizza", "yurt-karisik-salata", "yurt-patates-kizartma", "yurt-sekerpare", "yurt-simit", "yurt-tavuk-cop-sis", "yurt-tulumba", "yurt-yogurt", "yurt-zeytin"].map(x => "gorseller/yemek/k/" + x + ".webp"));
+               "ikonlar/ikon-192.png", "ikonlar/ikon-512.png", "kc.css", "ana.css", "arayuz.css", "ders-adi.js", "bildirim.js", "ses.js", "secim.js", "notlar.js", "kitap.js", "gorseller/kitap/bez.webp", "gorseller/kitap/ahsap.webp", "calisma.js", "ders-calisma.js", "not-istek.js", "not-gonder.js", "notlar.css", "araclar.js", "araclar-ek.js", "araclar.css", "pdf-yap.js", "anasayfa.js", "anasayfa.css", "menu-gun.js", "takvim-izgara.js", "masaustu.css", "uygulama.css", "yazitipi/manrope-latin.woff2", "yazitipi/manrope-latin-ext.woff2", "yazitipi/montserrat-latin.woff2", "yazitipi/montserrat-latin-ext.woff2", "kodatolye.js", "vize.js", "dersler.html", "gizlilik.html", "hakkimizda.html", "404.html", "ders.html"];
+/* Oyunlar internetsiz de açılsın: hepsi (≈5 MB, çoğu kapak ve arka plan görseli) oyunlar bölümü açılınca arkadan iner; biri inmezse öbürleri yine iner */
+const OYUN = ["oyunlar/", "oyunlar/acik.js", "oyunlar/kapi.js", "oyunlar/kapali.html", "oyunlar/oyunlar.css", "oyunlar/ortak.js", "oyunlar/muzik.js", "oyunlar/karsi.js", "oyunlar/karsi-ekran.js", "oyunlar/bolumler.js", "oyunlar/bolum-ekran.js", "oyunlar/refleks/bolum.js", "oyunlar/veri/bolum-2048.json", "oyunlar/veri/bolum-sudoku.json", "oyunlar/veri/bolum-kelime.json", "oyunlar/veri/bolum-bilgi.json", "oyunlar/kurallar.js", "oyunlar/tablo.js", "oyunlar/vitrin.js", "oyunlar/veri/kelimeler.json", "oyunlar/veri/sorular.json", "oyunlar/veri/sudoku.json", "oyunlar/sudoku/", "oyunlar/sudoku/oyun.js", "oyunlar/2048/", "oyunlar/2048/oyun.js", "oyunlar/yilan/", "oyunlar/yilan/oyun.js", "oyunlar/elmas-yilan/", "oyunlar/elmas-yilan/oyun.js", "oyunlar/elmas-yilan/cekirdek.js", "oyunlar/elmas-yilan/sahne.js", "oyunlar/elmas-yilan/dukkan.js", "oyunlar/veri/bolum-yilan.json", "oyunlar/hafiza/", "oyunlar/hafiza/oyun.js", "oyunlar/kelime-avi/", "oyunlar/kelime-avi/oyun.js", "oyunlar/refleks/", "oyunlar/refleks/oyun.js", "oyunlar/bilgi/", "oyunlar/bilgi/oyun.js", "sayfa.css", "dil.js", "dil-ek.js", "geri.js", "ikonlar/logo-128.png"]
+  .concat(["2048", "elmas-yilan", "hafiza", "kelime-avi", "refleks", "bilgi", "sudoku"].flatMap(x => ["", "k/", "zemin/"].map(k => "gorseller/oyun/" + k + x + ".webp")),
+    ["zemin/orman", "zemin/col", "zemin/buz", "zemin/tapinak", "parca", "ek", "elmas", "y/0"].concat(Array.from({ length: 24 }, (_, i) => "k/" + i)).map(x => "gorseller/oyun/yilan/" + x + ".webp"),
+    ["zemin/sahne", "k/yalancilar-kahvesi", "k/vampir-koylu", "doku/mermer", "doku/mese", "doku/bakir", "doku/kehribar", "doku/kart"].map(x => "gorseller/oyun/" + x + ".webp"),
+    ["anahtar", "kabuk", "saat", "kus", "cay", "topac", "cezve", "elma", "pusula", "eldiven", "mum", "araba", "kamera", "at", "keman", "fener", "kozalak", "nar", "can", "mercek"].map(x => "gorseller/oyun/nesne/" + x + ".webp"),
+    ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba", "unievi-baklava"].map(x => "gorseller/yemek/k/" + x + ".webp"));
 const SAYFA_BEKLE = 3000, VERI_BEKLE = 5000;
 const SAYFA = "kc-sayfa-1", SAYFA_COK = 90;
-/* 3 boyutlu oyunun ?v= numaralı model, kaplama ve ses dosyaları kendi kutusunda durur: site yenilenince silinmez, ikinci açılışta internetten inmez. Yalnızca oyuna girilince dolar; dosyanın yeni sürümü gelince eskisi silinir */
-const UC = "kc-uc-1", ucMu = u => u.origin === location.origin && u.searchParams.has("v") && /^\/oyunlar\/yalancilar-kahvesi\/(m|ses)\/.+\.(glb|webp|mp3)$/.test(u.pathname);
+/* Öğrencinin "İnternetsiz oku" ile indirdiği dersler (ders-calisma.js yazar); yeni sürümde silinmez */
+const INDIR = "kc-indir-1";
+/* 3 boyutlu oyunun ?v= numaralı model, kaplama ve ses dosyaları ile oyunların müzikleri kendi kutusunda durur: site yenilenince silinmez, ikinci açılışta internetten inmez. Yalnızca oyuna girilince dolar; dosyanın yeni sürümü gelince eskisi silinir */
+const UC = "kc-uc-1", ucMu = u => u.origin === location.origin && u.searchParams.has("v") && /^\/oyunlar\/(yalancilar-kahvesi\/(m|ses)|vampir-koylu\/ses|ses)\/.+\.(glb|webp|mp3|ses)$/.test(u.pathname);
 /* Sayfa açılamadığında beyaz ekran yerine */
 const ACIKLAMA = '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bağlantı kurulamadı – KampüsCepte</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#0b1020;color:#f4f6ff;font:500 16px/1.6 system-ui,sans-serif;text-align:center}main{max-width:380px}h1{font-size:24px;line-height:1.25;margin:0 0 10px}p{margin:0 0 22px;color:#b9c1dc}a,button{display:inline-block;box-sizing:border-box;min-height:48px;padding:12px 20px;margin:4px;border:0;border-radius:12px;font:700 16px/24px system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#4f63ff;color:#fff}a{background:#1d2540}</style></head><body><main><h1>Bu sayfa şu an açılamıyor</h1><p>İnternet bağlantın kopmuş ya da sunucu cevap vermiyor olabilir. Daha önce açtığın sayfalar, menü ve takvim internetsiz de çalışır.</p><button onclick="location.reload()">Tekrar dene</button><a href="/">Ana sayfa</a></main></body></html>';
 
@@ -23,7 +29,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(SURUM).then(c => c.addAll(TEMEL).then(() => kabuk(c))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(tasi().catch(() => {}).then(() => caches.keys()).then(k => Promise.all(k.filter(x => x !== SURUM && x !== SAYFA && x !== UC).map(x => caches.delete(x))))
+  e.waitUntil(tasi().catch(() => {}).then(() => caches.keys()).then(k => Promise.all(k.filter(x => x !== SURUM && x !== SAYFA && x !== UC && x !== INDIR).map(x => caches.delete(x))))
     .then(() => self.clients.claim()));
 });
 /* Ana sayfa ve ders sayfasının kullandığı ?v= numaralı dosyalar: sayfa bunları az önce indirdiği için tarayıcının kendi kopyasından alınır */
@@ -35,7 +41,7 @@ async function kabuk(c) {
 /* Eski sürümün kutusu silinmeden: oyun dosyaları yeni kutuya, açılmış sayfa ve notlar SAYFA kutusuna alınır (yeniden indirilmez) */
 async function tasi() {
   const yeni = await caches.open(SURUM), sayfa = await caches.open(SAYFA), oyun = new Set(OYUN.map(x => new URL(x, self.registration.scope).pathname));
-  for (const ad of (await caches.keys()).filter(x => x !== SURUM && x !== SAYFA && x !== UC && x.startsWith("kc-"))) {
+  for (const ad of (await caches.keys()).filter(x => x !== SURUM && x !== SAYFA && x !== UC && x !== INDIR && x.startsWith("kc-"))) {
     const c = await caches.open(ad);
     for (const r of await c.keys()) {
       const yol = new URL(r.url).pathname, hedef = oyun.has(yol) ? yeni : sayfaMi(r.url) ? sayfa : null;

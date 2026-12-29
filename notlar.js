@@ -1,8 +1,9 @@
 /* KampüsCepte — Ders notları sayfası (index.html #notlar).
-   Tek süzgeç: arama, sınıf ve dönem. Bölüm süzgeci yoktur; seçilen sınıfın derslerinin altında ortak ve seçmeli dersler her zaman görünür.
+   Tek sayfa bir kitaplıktır: arama, kaldığın yer, "Derslerim" rafı, altında fakülte fakülte bütün dersler. Kitap kapakları kitap.js'ten gelir.
+   Bölüm ve sınıf yalnızca öğrenci derslerini seçmek isteyince sorulur; hiçbir bölüm varsayılan değildir.
    YBS dersleri veri.js içindeki ybsDersleri'nden gelir. Ortak, seçmeli ve diğer bölüm dersleri aşağıdaki listelerdedir.
-   Ünite adları aramada dersler.html'den okunur. Sayfa sayısı ve güncelleme tarihi notlar/dizin.json'dan gelir (notlar/dizin_uret.py üretir).
-   Cihazda tutulanlar: kc-son-ders (kaldığın yer, ders.html yazar) · kc-fav-ders (favoriler: [{ d: "iibf/genel-muhasebe", ad }]) */
+   notlar/dizin.json derste ne olduğunu (dizin_uret.py), notlar/arama.json notların içindeki kelimeleri (arama_uret.py) verir; ikincisi yalnızca aramaya dokununca iner.
+   Cihazda tutulanlar: kc-son-ders (kaldığın yer, ders.html yazar) · kc-fav-ders · kc-derslerim [yol] · kc-nt-soruldu · çalışma kayıtları calisma.js'de */
 (function () {
   "use strict";
   var kok = document.getElementById("nt"); if (!kok) return;
@@ -41,93 +42,216 @@
   /* Aramada büyük/küçük harf ve Türkçe karakter farkı gözetilmez: "istatıstık", "Istatistik" ve "istatistik" aynı sonucu verir */
   var sade = function (s) { return String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
 
-  var bugunAy = new Date().getMonth(), prof = typeof akademikProfil === "function" ? akademikProfil() : { bolum: "genel" };
+  var bugunAy = new Date().getMonth(), C = window.KC_CALISMA, oku = C.oku, yazK = C.yaz;
+  var profil = function () { return typeof akademikProfil === "function" ? akademikProfil() : { bolum: "genel", birim: "", sinif: "1" }; }, prof = profil();
   var sinif = hafizaOku("secilenSinif") || (prof.bolum === "ybs" ? prof.sinif : "1"), donem = hafizaOku("secilenDonem") || (bugunAy >= 1 && bugunAy <= 6 ? "2" : "1");
-  var unite = null, yukleniyor = false, dizin = {}, acikGrup = { ortak: 1 };
-  var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  var dizin = {}, acikGrup = {}, icerik = null, yukleniyor = false, sozluk = null;
+  var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"], GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
   var tarih = function (t) { var x = String(t).split("-"); return +x[2] + " " + AYLAR[x[1] - 1] + " " + x[0]; };
   var yolu = function (link) { var m = /^ders\.html\?d=([a-z0-9\-\/]+)$/.exec(link || ""); return m ? m[1] : ""; };
-  var fav = []; try { fav = (JSON.parse(localStorage.getItem("kc-fav-ders")) || []).filter(function (x) { return x && /^[a-z0-9\-\/]+$/.test(x.d || ""); }); } catch (x) {}
+  var YOL = /^[a-z0-9\-\/]+$/, TIK = S('<path d="M5 12.500l4.500 4.500L19 7.500"/>'), X = S('<path d="M6 6l12 12M18 6L6 18"/>');
+  var fav = (oku("kc-fav-ders") || []).filter(function (x) { return x && YOL.test(x.d || ""); });
   var favMi = function (y) { return fav.some(function (x) { return x.d === y; }); };
 
-  function satir(d, ust) {
-    var y = yolu(d.link), k = dizin[y], alt = ust || d.alt || [d.gun && d.saat ? d.gun + " " + d.saat : "", d.hoca].filter(Boolean).join(" · ") || d.kod || "";
-    var parca = function (t) { return e(t).split(" · ").map(function (x) { return "<span>" + x + "</span>"; }).join(" · "); };
-    var ic = '<span class="kl-or"><b' + (ust ? "" : " data-ders") + ">" + e(d.ad) + "</b>" + (alt ? "<small>" + parca(alt) + "</small>" : "") +
-      (k ? '<small class="nt-bilgi">' + (k.s ? "<span>" + k.s + " sayfa not</span> · " : "") + "<span>Güncelleme: " + tarih(k.g) + "</span></small>" : "") + "</span>";
-    if (!d.link) return '<div class="kl-s nt-yok">' + ic + "<em>Yakında</em></div>";
-    if (!y) return '<a class="kl-s" href="' + e(d.link) + '">' + ic + OK + "</a>";
-    var f = favMi(y);
-    return '<div class="nt-s"><a class="kl-s" href="' + e(d.link) + '">' + ic + '</a><button type="button" class="nt-fav" data-fav="' + y + '" data-ad="' + e(d.ad) + '" aria-pressed="' + f + '" aria-label="' + (f ? "Favorilerden çıkar" : "Favorilere ekle") + '">' + KALP + "</button></div>";
+  /* Bütün dersler tek sözlükte: yol → { ad, alt, yer, link }. Notu olmayan ("Yakında") dersler hiçbir listede gösterilmez */
+  var FAK = { iibf: "İktisadi ve İdari Bilimler Fakültesi", muhendislik: "Mühendislik Fakültesi", saglik: "Sağlık Bilimleri Fakültesi" }, HEPSI = {}, YBS = [];
+  var kat = function (l, yer) { l.forEach(function (x) { var y = yolu(x.link); if (y && !HEPSI[y]) HEPSI[y] = { ad: x.ad, alt: x.alt, ara: [x.ara, x.kod, x.hoca].filter(Boolean).join(" "), link: x.link, yer: yer }; }); };
+  kat(ORTAK, "Ortak ders"); kat(SECMELI, "Seçmeli ders"); kat(IIBF, FAK.iibf); kat(MUH, FAK.muhendislik); kat(SAGLIK, FAK.saglik);
+  var ortakMi = function (d) { return /\?d=(ortak|secmeli)\//.test(d.link || ""); };
+  [1, 2, 3, 4].forEach(function (s) { (ybsDersleri[s] || []).forEach(function (x) { if (x.link && !ortakMi(x) && !YBS.some(function (y) { return y.link === x.link; })) YBS.push(x); }); kat(ybsDersleri[s] || [], "YBS · " + s + ". sınıf"); });
+  var ybsDonem = function (s, dn) { return (ybsDersleri[s] || []).filter(function (d) { return d.link && String(d.donem || 1) === dn; }); };
+
+  /* "Derslerim": öğrencinin seçtikleri; seçmediyse YBS öğrencisinin o dönemki dersleri, öbür bölümlerde boş */
+  function benim() {
+    var l = oku("kc-derslerim"); if (Array.isArray(l)) return l.filter(function (y) { return HEPSI[y]; });
+    return prof.bolum === "ybs" ? ybsDonem(prof.sinif, donem).map(function (d) { return yolu(d.link); }).filter(function (y, i, t) { return HEPSI[y] && t.indexOf(y) === i; }) : [];
   }
-  function devam() {
-    var s = null; try { s = JSON.parse(localStorage.getItem("kc-son-ders")); } catch (x) {}
-    if (!s || !/^[a-z0-9\-\/]+$/.test(s.d || "")) return "";
+  var kuruluyor = false;   /* "Derslerimi seç"e basınca açılan bölüm ve sınıf sorusu */
+
+  var ayir = function (l) { return l.filter(Boolean).map(function (x) { return "<span>" + x + "</span>"; }).join(" · "); };
+  /* Her derste aynı düzen: özet, tam not, çıkmış sorular, test, prova (yalnızca derste olanlar) */
+  function neVar(y, alt) {
+    var k = dizin[y]; if (!k) return alt ? ayir(e(alt).split(" · ")) : "";
+    return ayir([k.z ? "Özet" : "", k.s ? k.s + " sayfa not" : "", k.c ? k.c + " çıkmış sınav" : "", k.t ? k.t + " soru" : "", k.p ? k.p + " prova" : ""]);
+  }
+  var pay = function (y) { var i = C.ilerleme(y, dizin[y]); return i ? i.biten / i.toplam * 100 : 0; };
+  function raf(l) {
+    return '<div class="rf-kap"><ul class="rf">' + l.filter(function (y) { return HEPSI[y]; }).map(function (y) { return '<li><a href="' + e(HEPSI[y].link) + '">' + KC_KITAP.ciz(y, HEPSI[y].ad, pay(y)) + "</a></li>"; }).join("") + "</ul></div>";
+  }
+  /* Arama sonucundaki ders satırı */
+  function satir(y) {
+    var d = HEPSI[y]; if (!d) return ""; var f = favMi(y);
+    return '<div class="nt-s"><a class="kl-s" href="' + e(d.link) + '">' + KC_KITAP.ciz(y, d.ad, 0, 1) + '<span class="kl-or"><b data-ders>' + e(d.ad) + "</b><small>" + ayir(e(d.yer).split(" · ")) + "</small><small>" + neVar(y, d.alt) + "</small></span></a>" +
+      '<button type="button" class="nt-fav" data-fav="' + y + '" data-ad="' + e(d.ad) + '" aria-pressed="' + f + '" aria-label="' + (f ? "Favorilerden çıkar" : "Favorilere ekle") + '">' + KALP + "</button></div>";
+  }
+  function devam(kitapli) {
+    var s = oku("kc-son-ders"); if (!s || !YOL.test(s.d || "")) return "";
     var o = !s.u && /^(tam|\d+|c-[\w-]+)$/.test(s.o || "") ? s.o : "";
-    return '<a class="nt-devam" href="ders.html?d=' + s.d + (s.u ? "#test-" + (+s.u) : o ? "#oku-" + o : "") + '"><span><small>Kaldığın yerden devam et</small><b data-ceviri-yok>' + e(s.ad) + "</b>" + (s.u ? "<em>Ünite " + (+s.u) + "</em>" : o ? "<em><span>" + (/^\d/.test(o) ? "Ünite " + o : o === "tam" ? "Ders notları" : "Çıkmış sorular") + "</span> · <span>Sayfa " + (+s.s || 1) + "</span></em>" : "") + "</span>" + OK + "</a>";
+    var kit = kitapli === true && HEPSI[s.d];
+    return '<a class="' + (kit ? "nt-kal" : "nt-devam") + '" href="ders.html?d=' + s.d + (s.u ? "#test-" + (+s.u) : o ? "#oku-" + o : "") + '">' + (kit ? KC_KITAP.ciz(s.d, s.ad, pay(s.d), 1) : "") + '<span><small>Kaldığın yerden devam et</small><b data-ceviri-yok>' + e(s.ad) + "</b>" + (s.u ? "<em>Ünite " + (+s.u) + "</em>" : o ? "<em><span>" + (/^\d/.test(o) ? "Ünite " + o : o === "tam" ? "Ders notları" : "Çıkmış sorular") + "</span> · <span>Sayfa " + (+s.s || 1) + "</span></em>" : "") + "</span>" + (kit ? '<i class="nt-kal-ok">' + OK + "</i>" : OK) + "</a>";
   }
   window.KC_DEVAM = devam;   /* ana sayfadaki "kaldığın yer" kartı */
-  function favoriler() { return fav.length ? grup("Favorilerin", "", fav.map(function (x) { return { ad: x.ad, link: "ders.html?d=" + x.d }; })) : ""; }
-  /* Başlığına dokununca açılan ders grubu: uzun sayfayı kaydırmadan istenen fakülteye gidilir */
-  function katli(k, ad, l, ic) { return '<details class="nt-gr" id="nt-' + k + '" data-k="' + k + '"' + (acikGrup[k] ? " open" : "") + "><summary><span><b>" + ad + "</b><small>" + l.length + " ders</small></span>" + OK + "</summary>" + (ic || '<div class="nt-l">' + l.map(function (d) { return satir(d); }).join("") + "</div>") + "</details>"; }
-  var ortakMi = function (d) { return /\?d=(ortak|secmeli)\//.test(d.link || ""); };
-  function grup(ad, alt, l) { return '<h2 class="kg">' + ad + "</h2>" + (alt ? '<p class="nt-alt">' + alt + "</p>" : "") + '<div class="kl">' + l.map(function (d) { return satir(d); }).join("") + "</div>"; }
-  function liste() {
-    var l = (ybsDersleri[sinif] || []).filter(function (d) { return String(d.donem || 1) === donem && !ortakMi(d); });
-    l = l.filter(function (d) { return d.link; }).concat(l.filter(function (d) { return !d.link; }));
-    var sinifH = l.length ? grup(sinif + ". sınıf dersleri", "Yönetim Bilişim Sistemleri", l) : '<div class="kb"><h3>' + sinif + '. sınıf dersleri</h3><p>Bu dönemin dersleri yakında eklenecek.</p></div>';
-    var ybsMi = prof.bolum === "ybs", hepsi = [], gor = {};
-    [1, 2, 3, 4].forEach(function (x) { (ybsDersleri[x] || []).forEach(function (d) { if (d.link && !ortakMi(d) && !gor[d.link]) { gor[d.link] = 1; hepsi.push(d); } }); });
-    /* Bölümü Yönetim Bilişim Sistemleri olan öğrenciye önce kendi sınıfı açılır; öbür herkese bu bölüm de fakülteler gibi kapalı bir gruptur */
-    var ybsH = ybsMi ? "" : katli("ybs", "Yönetim Bilişim Sistemleri", hepsi, '<div class="nt-ybs">' + sinifSec() + '</div><div class="nt-l">' + (l.length ? l.map(function (d) { return satir(d); }).join("") : '<p class="nt-bosluk">Bu dönemin dersleri yakında eklenecek.</p>') + "</div>");
-    var ortakH = '<h2 class="kg">Ortak ve fakülte dersleri</h2>' + katli("ortak", "Ortak dersler", ORTAK) + katli("secmeli", "Seçmeli dersler", SECMELI) + katli("iibf", "İktisadi ve İdari Bilimler Fakültesi", IIBF) + ybsH + katli("muhendislik", "Mühendislik Fakültesi", MUH) + katli("saglik", "Sağlık Bilimleri Fakültesi", SAGLIK);
-    return (ybsMi ? sinifSec() + sinifH + ortakH : ortakH) + '<a class="kd ikincil" href="dersler.html">Bütün konu özetleri</a><h2 class="kg">Eksik ya da yanlış mı var?</h2>' + (window.KC_NOTISTEK ? KC_NOTISTEK.satirlar() : "");
+
+  /* ---- Derslerim ---- */
+  var bolumSec = "", sinifSecili = "1";
+  var sinifSay = function (b) { var f = (window.KC_BOLUM_LISTESI || []).filter(function (x) { return x[1].indexOf(b) >= 0; })[0]; return b === "Tıp" ? 6 : /^(Diş Hekimliği|Eczacılık|Veteriner)$/.test(b) ? 5 : f && /MYO/.test(f[0]) ? 2 : 4; };
+  function kurulum() {
+    var n = sinifSay(bolumSec), s = [], i; for (i = 1; i <= n; i++) s.push('<button type="button" data-ks="' + i + '" aria-pressed="' + (sinifSecili === String(i)) + '"' + (sinifSecili === String(i) ? ' class="aktif"' : "") + ">" + i + ".</button>");
+    return '<section class="nt-kur" aria-labelledby="nt-kb"><h2 id="nt-kb">Derslerini bir kez seç</h2><p>Bölümünü ve sınıfını söyle, kitapların rafta hazır dursun.</p>' +
+      '<button type="button" class="sc-dugme' + (bolumSec ? "" : " bos") + '" data-is="bolum"><span>' + (bolumSec ? e(bolumSec) : "Fakülte ve bölüm") + "</span>" + S('<path d="M6 9l6 6 6-6"/>') + "</button>" +
+      '<div class="nt-kss"><span id="nt-ksb">Sınıf</span><div class="ks" role="group" aria-labelledby="nt-ksb">' + s.join("") + '</div></div><button type="button" class="kd" data-is="kur"' + (bolumSec ? "" : " disabled") + '>Devam</button><button type="button" class="kd ikincil" data-is="atla">Şimdi değil</button></section>';
   }
+  function planHtml(b) {
+    var t = C.sinavlar(), l = b.filter(function (y) { return t[y] && C.gunNo(t[y]) >= C.bugun(); }).map(function (y) { return { d: y, t: t[y] }; });
+    var ust = function (d) { return '<div class="nt-pu"><h2>Final planı</h2><button type="button" data-is="sinav">' + d + "</button></div>"; };
+    if (!l.length) return '<section class="nt-plan">' + ust("Sınav günlerini gir") + "<p>Sınav günlerini yaz, bugün hangi üniteye çalışacağın burada çıksın.</p></section>";
+    var p = C.plan(l, dizin), bg = C.bugun(), ilk = p.filter(function (x) { return x.gun === bg; })[0], sonra = p.filter(function (x) { return x.gun > bg; });
+    var yakin = l.slice().sort(function (x, y) { return x.t < y.t ? -1 : 1; })[0], kalan = C.gunNo(yakin.t) - bg;
+    var is = function (x) {
+      var ad = x.tur === "unite" ? "Ünite " + x.no : x.tur === "cikmis" ? "Çıkmış sorular" : x.tur === "prova" ? "Provalar" : "Özet", u = icerik && icerik[x.d] && x.no && icerik[x.d][x.no];
+      return '<li><button type="button" class="nt-tik" data-plan="' + x.id + '" aria-label="Bitti olarak işaretle">' + TIK + '</button><a href="ders.html?d=' + x.d + (x.no ? "#oku-" + x.no : "#" + x.tur) + '"><b data-ders>' + e(HEPSI[x.d].ad) + "</b><small><span>" + ad + "</span>" + (u && x.tur === "unite" ? ' · <span data-ceviri-yok>' + e(u[0]) + "</span>" : "") + "</small></a></li>";
+    };
+    var gun = function (n) { var g = new Date(n * 864e5); return g.getUTCDate() + " " + AYLAR[g.getUTCMonth()] + " " + GUNLER[g.getUTCDay()]; };
+    return '<section class="nt-plan">' + ust("Sınav günleri") + '<p><span data-ders>' + e(HEPSI[yakin.d].ad) + "</span>: <b>" + (kalan ? kalan + " gün kaldı" : "Sınav bugün") + "</b></p>" +
+      (ilk ? '<h3>Bugün</h3><ul>' + ilk.isler.map(is).join("") + "</ul>" : '<p class="nt-pt">Bugünün işi kalmadı.</p>') +
+      (sonra.length ? '<details' + (acikGrup.plan ? " open" : "") + ' data-k="plan"><summary>Sonraki günler' + OK + "</summary>" + sonra.map(function (g) { return "<h3>" + gun(g.gun) + "</h3><ul>" + g.isler.map(is).join("") + "</ul>"; }).join("") + "</details>" : "") + "</section>";
+  }
+  function yanlisHtml() {
+    var l = C.yanlislar().filter(function (x) { return HEPSI[x.d]; }); if (!l.length) return "";
+    return '<h2 class="kg">Yanlış yaptığın sorular</h2><div class="kl">' + l.slice(0, 5).map(function (x) { return '<a class="kl-s" href="ders.html?d=' + x.d + '#yanlis"><span class="kl-or"><b data-ders>' + e(HEPSI[x.d].ad) + "</b></span><em>" + x.n + " yanlış</em>" + OK + "</a>"; }).join("") + "</div>";
+  }
+  function benimHtml() {
+    var b = benim(), f = fav.map(function (x) { return x.d; }).filter(function (y) { return HEPSI[y] && b.indexOf(y) < 0; });
+    var ders = b.length ? '<div class="nt-bas"><h2>Derslerim</h2><button type="button" data-is="duzenle">Düzenle</button></div>' + raf(b)
+      : kuruluyor ? kurulum() : '<div class="nt-bos"><div><h2>Kendi rafını kur</h2><p>Bu dönem aldığın dersleri seç, hepsi burada dursun.</p></div><button type="button" class="kd" data-is="sec">Derslerimi seç</button></div>';
+    return devam(true) + ders + (f.length ? '<div class="nt-bas"><h2>Favorilerin</h2></div>' + raf(f) : "") + (b.length ? planHtml(b) : "") + yanlisHtml() + '<div id="nt-inen"></div>';
+  }
+
+  /* ---- Bütün dersler ---- */
+  /* Başlığına dokununca o fakültenin rafı açılır */
+  function katli(k, ad, l, ic) { return '<details class="nt-fk" id="nt-' + k + '" data-k="' + k + '"' + (acikGrup[k] ? " open" : "") + "><summary><b>" + ad + "</b><small>" + l.length + " ders</small>" + OK + "</summary>" + (ic || raf(l.map(function (d) { return yolu(d.link); }))) + "</details>"; }
   function sinifSec() {
     var b = function (k, v, ad, s) { return '<button type="button" data-' + k + '="' + v + '" aria-pressed="' + s + '"' + (s ? ' class="aktif"' : "") + ">" + ad + "</button>"; };
     return '<div class="nt-sec"><div class="ks" role="group" aria-label="Sınıf">' + ["1", "2", "3", "4"].map(function (x) { return b("sinif", x, x + ". sınıf", x === sinif); }).join("") + '</div><div class="ks" role="group" aria-label="Dönem">' + b("donem", "1", "Güz", donem === "1") + b("donem", "2", "Bahar", donem === "2") + "</div></div>";
   }
+  function hepsiHtml() {
+    var l = ybsDonem(sinif, donem).filter(function (d) { return !ortakMi(d); });
+    return '<div class="nt-bas"><h2>Bütün dersler</h2></div><div class="nt-grl">' + katli("ortak", "Ortak dersler", ORTAK) + katli("secmeli", "Seçmeli dersler", SECMELI) + katli("iibf", FAK.iibf, IIBF) +
+      katli("ybs", "Yönetim Bilişim Sistemleri", YBS, '<div class="nt-ybs">' + sinifSec() + "</div>" + (l.length ? raf(l.map(function (d) { return yolu(d.link); })) : '<p class="nt-bosluk">Bu dönemin dersleri yakında eklenecek.</p>')) +
+      katli("muhendislik", FAK.muhendislik, MUH) + katli("saglik", FAK.saglik, SAGLIK) + '<a class="nt-fk-a" href="dersler.html"><b>Bütün konu özetleri</b>' + OK + "</a></div>";
+  }
+
+  /* ---- Arama: ders, konu, hoca ve notun içi. Sonuç çıkmazsa en yakın yazılışlar denenir ---- */
+  function uzaklik(a, b, en) {
+    if (Math.abs(a.length - b.length) > en) return 9; var o = [], i, j, s, y; for (j = 0; j <= b.length; j++) o[j] = j;
+    for (i = 1; i <= a.length; i++) { s = i - 1; o[0] = i; var az = i; for (j = 1; j <= b.length; j++) { y = o[j]; o[j] = Math.min(o[j] + 1, o[j - 1] + 1, s + (a[i - 1] === b[j - 1] ? 0 : 1)); s = y; if (o[j] < az) az = o[j]; } if (az > en) return 9; }
+    return o[b.length];
+  }
+  function yakin(k) {
+    if (k.length < 4) return k; var en = k.length < 7 ? 1 : 2, iyi = k, u = en + 1;
+    /* Yarım yazılan kelime de bulunsun: sözcüğün aynı uzunluktaki başı da karşılaştırılır */
+    for (var i = 0; i < sozluk.length && u > 1; i++) { var w = sozluk[i], tam = uzaklik(k, w, en), bas = w.length > k.length ? uzaklik(k, w.slice(0, k.length), en) : 9, z = Math.min(tam, bas); if (z < u) { u = z; iyi = tam === z ? w : w.slice(0, k.length); } }
+    return iyi;
+  }
+  function sozlukKur() {
+    var s = {}, ekle = function (t) { sade(t).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) s[w] = 1; }); };
+    /* Önce ders ve hoca adları, sonra konu adları, en son not içeriği: eşit uzaklıkta öndeki kazanır */
+    Object.keys(HEPSI).forEach(function (y) { ekle(HEPSI[y].ad + " " + HEPSI[y].ara); }); if (icerik) { Object.keys(icerik).forEach(function (d) { for (var n in icerik[d]) ekle(icerik[d][n][0]); }); Object.keys(icerik).forEach(function (d) { for (var n in icerik[d]) icerik[d][n][1].split(" ").forEach(function (w) { if (w.length > 3) s[w] = 1; }); }); }
+    sozluk = Object.keys(s);
+  }
+  function bul(k) {
+    var uyar = function (m) { return k.every(function (x) { return m.indexOf(x) >= 0; }); }, r = { ders: [], konu: [], ic: [] };
+    Object.keys(HEPSI).forEach(function (y) { if (uyar(sade(HEPSI[y].ad + " " + HEPSI[y].ara))) r.ders.push(y); });
+    if (icerik) Object.keys(icerik).forEach(function (d) { if (!HEPSI[d]) return; for (var n in icerik[d]) { var u = icerik[d][n], ad = sade(u[0]); if (uyar(ad)) r.konu.push([d, n]); else if (r.ders.indexOf(d) < 0 && uyar(ad + " " + u[1])) r.ic.push([d, n]); } });
+    r.n = r.ders.length + r.konu.length + r.ic.length; return r;
+  }
   function sonuc(q) {
-    var k = sade(q).split(/\s+/).filter(Boolean), uyar = function (m) { m = sade(m); return k.every(function (x) { return m.indexOf(x) >= 0; }); }, d = [], gor = {};
-    ORTAK.forEach(function (x) { d.push([x, "Ortak ders"]); }); SECMELI.forEach(function (x) { d.push([x, "Seçmeli ders"]); }); IIBF.forEach(function (x) { d.push([x, "İktisadi ve İdari Bilimler Fakültesi"]); }); MUH.forEach(function (x) { d.push([x, "Mühendislik Fakültesi"]); }); SAGLIK.forEach(function (x) { d.push([x, "Sağlık Bilimleri Fakültesi"]); });
-    [1, 2, 3, 4].forEach(function (s) { (ybsDersleri[s] || []).forEach(function (x) { d.push([x, "YBS · " + s + ". sınıf"]); }); });
-    d = d.filter(function (x) { if (!uyar(x[0].ad + " " + (x[0].kod || "") + " " + (x[0].hoca || "") + " " + (x[0].ara || "")) || (x[0].link && gor[x[0].link])) return false; if (x[0].link) gor[x[0].link] = 1; return true; });
-    var u = (unite || []).filter(function (x) { return uyar(x.ad); }).slice(0, 25);
-    var h = (d.length ? '<h2 class="kg">Dersler</h2><div class="kl">' + d.map(function (x) { return satir(x[0], x[1]); }).join("") + "</div>" : "") +
-      (u.length ? '<h2 class="kg">Konular</h2><div class="kl">' + u.map(function (x) { return satir(x, x.ders); }).join("") + "</div>" : "");
-    return h || '<div class="kb"><img class="kb-g" src="/gorseller/bos-ekran.webp" alt="" loading="lazy"><h3>Sonuç bulunamadı</h3><p>Ders adını, hocayı ya da konuyu farklı yazmayı dene.</p><button type="button" class="kd ikincil" data-ni="istek" data-ders="' + e(q) + '">Not isteği gönder</button></div>';
+    var k = sade(q).split(/\s+/).filter(Boolean), r = bul(k), not = "";
+    if (!r.n && icerik) { if (!sozluk) sozlukKur(); var y = k.map(yakin); if (y.join(" ") !== k.join(" ")) { r = bul(y); if (r.n) not = '<p class="nt-yakin" role="status"><span>Yazdığına en yakın sonuçlar</span>: <b data-ceviri-yok>' + e(y.join(" ")) + "</b></p>"; } }
+    var unite = function (l) { return '<div class="kl">' + l.map(function (x) { return '<a class="kl-s" href="ders.html?d=' + x[0] + "#oku-" + x[1] + '"><span class="kl-or"><b data-ceviri-yok>' + e(icerik[x[0]][x[1]][0]) + "</b><small data-ders>" + e(HEPSI[x[0]].ad) + "</small></span>" + OK + "</a>"; }).join("") + "</div>"; };
+    var h = (r.ders.length ? '<h2 class="kg">Dersler</h2><div class="kl">' + r.ders.map(function (y) { return satir(y); }).join("") + "</div>" : "") +
+      (r.konu.length ? '<h2 class="kg">Konular</h2>' + unite(r.konu.slice(0, 20)) : "") + (r.ic.length ? '<h2 class="kg">Notların içinde geçenler</h2>' + unite(r.ic.slice(0, 20)) : "");
+    if (h) return not + h;
+    if (!icerik && yukleniyor) return '<p class="nt-yakin" role="status">Notların içinde aranıyor…</p>';
+    return '<div class="kb"><img class="kb-g" src="/gorseller/sayfa/bos.webp?v=1" alt="" loading="lazy"><h3>Sonuç bulunamadı</h3><p>Ders adını, hocayı ya da konuyu farklı yazmayı dene.</p><button type="button" class="kd ikincil" data-ni="istek" data-ders="' + e(q) + '">Not isteği gönder</button></div>';
   }
-  function uniteYukle() {
-    if (unite || yukleniyor) return; yukleniyor = true;
-    fetch("dersler.html").then(function (r) { return r.text(); }).then(function (t) {
-      var d = new DOMParser().parseFromString(t, "text/html"); unite = [];
-      d.querySelectorAll("section.ders").forEach(function (s) {
-        var a = s.querySelector("h2 a"); if (!a) return;
-        s.querySelectorAll("ol > li").forEach(function (li) { var b = li.querySelector("a"); unite.push({ ad: li.textContent.trim(), ders: a.textContent.trim(), link: (b || a).getAttribute("href") }); });
-      });
-      govde();
-    }).catch(function () { yukleniyor = false; });
+  function icerikYukle() {
+    if (icerik || yukleniyor) return; yukleniyor = true;
+    fetch("notlar/arama.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { icerik = j; sozluk = null; }).catch(function () {}).then(function () { yukleniyor = false; govde(); });
   }
+
+  /* ---- Pencereler: ders seçimi ve sınav günleri ---- */
+  var pen = null, eskiOdak = null;
+  function penKapat() { if (!pen) return; pen.remove(); pen = null; document.body.style.overflow = ""; removeEventListener("keydown", tus, true); try { eskiOdak && eskiOdak.focus({ preventScroll: true }); } catch (x) {} }
+  function tus(x) {
+    if (x.key === "Escape") { x.preventDefault(); x.stopPropagation(); return penKapat(); } if (x.key !== "Tab") return;
+    var l = pen.querySelectorAll("button,input"), i = [].indexOf.call(l, document.activeElement); if (i < 0 || (x.shiftKey ? i === 0 : i === l.length - 1)) { x.preventDefault(); l[x.shiftKey ? l.length - 1 : 0].focus(); }
+  }
+  function pencere(baslik, metin, ic, tamam) {
+    penKapat(); eskiOdak = document.activeElement; pen = document.createElement("div"); pen.className = "sc-perde nt-pen";
+    pen.innerHTML = '<form class="sc" role="dialog" aria-modal="true" aria-labelledby="nt-pb"><div class="sc-ust"><h3 id="nt-pb">' + baslik + '</h3><button type="button" class="sc-x" aria-label="Kapat">' + X + '</button></div><div class="nt-pi"><p>' + metin + "</p>" + ic + '</div><div class="nt-pa"><button type="submit" class="kd">Kaydet</button></div></form>';
+    pen.addEventListener("click", function (x) { if (x.target === pen || x.target.closest(".sc-x")) penKapat(); });
+    pen.querySelector("form").addEventListener("submit", function (x) { x.preventDefault(); var f = x.target; tamam(f); eskiOdak = null; penKapat(); govde(); });
+    addEventListener("keydown", tus, true); document.body.appendChild(pen); document.body.style.overflow = "hidden"; pen.querySelector(".sc-x").focus({ preventScroll: true });
+  }
+  function dersSec() {
+    var b = benim(), fk = ((window.KC_BOLUM_LISTESI || []).filter(function (x) { return x[1].indexOf(prof.birim) >= 0; })[0] || [""])[0];
+    var once = /İktisadi/.test(fk) ? "iibf" : /Mühendislik|Teknoloji|Fen/.test(fk) ? "muhendislik" : /Sağlık|Tıp|Diş|Eczacılık|Veteriner/.test(fk) ? "saglik" : "";
+    var g = [["iibf", FAK.iibf, IIBF], ["ybs", "Yönetim Bilişim Sistemleri", YBS], ["muhendislik", FAK.muhendislik, MUH], ["saglik", FAK.saglik, SAGLIK]], ilk = g.filter(function (x) { return x[0] === (prof.bolum === "ybs" ? "ybs" : once); });
+    g = ilk.concat([["ortak", "Ortak dersler", ORTAK], ["secmeli", "Seçmeli dersler", SECMELI]], g.filter(function (x) { return ilk.indexOf(x) < 0; }));
+    pencere("Derslerini seç", "Bu dönem aldıklarını işaretle, istediğin zaman değiştirirsin.", g.map(function (x) {
+      return '<fieldset><legend>' + x[1] + "</legend>" + x[2].map(function (d) { var y = yolu(d.link); return '<label class="nt-o"><input type="checkbox" value="' + y + '"' + (b.indexOf(y) >= 0 ? " checked" : "") + "><span data-ders>" + e(d.ad) + "</span><i>" + TIK + "</i></label>"; }).join("") + "</fieldset>";
+    }).join(""), function (f) { yazK("kc-derslerim", [].map.call(f.querySelectorAll("input:checked"), function (i) { return i.value; })); yazK("kc-nt-soruldu", 1); });
+  }
+  function sinavSec() {
+    var t = C.sinavlar(), v = {}, b = benim(); if (window.KC_VIZE && KC_VIZE.sinavlar) KC_VIZE.sinavlar(prof).forEach(function (x) { v[x.d] = x.t; });
+    pencere("Sınav günleri", "Bilmediğini boş bırak, sonra eklersin.", b.map(function (y) { return '<label class="nt-g"><span data-ders>' + e(HEPSI[y].ad) + '</span><input type="date" name="' + y + '" value="' + e(t[y] || v[y] || "") + '"></label>'; }).join(""), function (f) {
+      var s = C.sinavlar(); [].forEach.call(f.querySelectorAll("input"), function (i) { if (/^\d{4}-\d\d-\d\d$/.test(i.value)) s[i.name] = i.value; else delete s[i.name]; }); C.sinavYaz(s); icerikYukle();
+    });
+  }
+  window.KC_NOTLAR = { acik: function () { return !!pen; }, kapat: penKapat, ad: function (y) { return HEPSI[y] ? HEPSI[y].ad : ""; }, benim: function () { return benim().map(function (y) { return HEPSI[y].ad; }); } };
+
   var ara;
-  function govde() { var q = ara.value.trim(); document.getElementById("nt-g").innerHTML = q.length > 1 ? sonuc(q) : devam() + favoriler() + liste(); }
-  kok.innerHTML = '<header class="kh"><div class="kh-yazi"><small>Not, çıkmış soru, prova</small><h1>Ders notları</h1></div><img src="gorseller/ders-notlari.webp" alt="" width="720" height="606" loading="lazy"></header>' +
+  function govde() {
+    var q = ara.value.trim(), g = document.getElementById("nt-g"), a = q.length > 1; kok.classList.toggle("araniyor", a);
+    g.innerHTML = a ? sonuc(q) : benimHtml() + hepsiHtml() + (window.KC_NOTGONDER ? KC_NOTGONDER.kart() : "") + '<h2 class="kg">Eksik ya da yanlış mı var?</h2>' + (window.KC_NOTISTEK ? KC_NOTISTEK.satirlar() : "");
+    if (!a) inenler();
+  }
+  /* İnternetsiz okumak için indirilen dersler (ders sayfasındaki "İnternetsiz oku" düğmesi) */
+  function inenler() {
+    if (!window.caches) return; caches.has("kc-indir-1").then(function (v) { return v ? caches.open("kc-indir-1").then(function (c) { return c.keys(); }) : []; }).then(function (l) {
+      var d = {}; l.forEach(function (r) { var m = /\/notlar\/([a-z0-9\-\/]+)\/ders\.json$/.exec(new URL(r.url).pathname); if (m && HEPSI[m[1]]) d[m[1]] = 1; });
+      var k = document.getElementById("nt-inen"), s = Object.keys(d); if (k) k.innerHTML = s.length ? '<h2 class="kg">Telefonuna indirdiklerin</h2><div class="kl">' + s.map(function (y) { return '<div class="nt-s"><a class="kl-s" href="' + e(HEPSI[y].link) + '"><span class="kl-or"><b data-ders>' + e(HEPSI[y].ad) + '</b><small>İnternetsiz açılır</small></span></a><button type="button" class="nt-fav nt-sil" data-sil="' + y + '" aria-label="İndirilen notu sil">' + X + "</button></div>"; }).join("") + "</div>" : "";
+    }).catch(function () {});
+  }
+  function inenSil(y) { caches.open("kc-indir-1").then(function (c) { return c.keys().then(function (l) { return Promise.all(l.filter(function (r) { return new URL(r.url).pathname.indexOf("/notlar/" + y + "/") >= 0; }).map(function (r) { return c.delete(r); })); }); }).then(inenler); }
+
+  kok.innerHTML = '<header class="kh kh-esya"><div class="kh-yazi"><small>Not, çıkmış soru, prova</small><h1>Ders notları</h1></div><picture><source media="(min-width:821px)" srcset="/gorseller/sayfa/notlar.webp?v=1" width="1000" height="597"><img src="/gorseller/sayfa/notlar-d.webp?v=1" alt="" width="560" height="865"></picture></header>' +
     '<label class="nt-ara">' + ARA + '<input type="search" placeholder="Ders, konu ya da hoca ara" autocomplete="off" enterkeyhint="search"></label>' +
     '<div id="nt-g"></div>';
-  ara = kok.querySelector("input");
-  ara.addEventListener("focus", uniteYukle); ara.addEventListener("input", function () { uniteYukle(); govde(); });
+  ara = kok.querySelector("input"); var araZ = 0;
+  ara.addEventListener("focus", icerikYukle); ara.addEventListener("input", function () { icerikYukle(); clearTimeout(araZ); araZ = setTimeout(govde, 90); });
+  var ISLER = {
+    bolum: function () { KC_SECIM.ac({ baslik: "Bölümünü seç", ara: "Bölüm ara", ekle: true, secili: bolumSec, gruplar: (window.KC_BOLUM_LISTESI || []).map(function (f) { return { ad: f[0], ogeler: f[1].map(function (b) { return { d: b, ad: b }; }) }; }), sec: function (d) { bolumSec = d; if (+sinifSecili > sinifSay(d)) sinifSecili = "1"; govde(); } }); },
+    sec: function () { if (prof.birim) return dersSec(); kuruluyor = true; govde(); var k = kok.querySelector(".nt-kur [data-is]"); if (k) k.focus({ preventScroll: true }); },
+    kur: function () { if (!bolumSec) return; kuruluyor = false; if (window.kcBolumYaz) kcBolumYaz(bolumSec, sinifSecili); prof = profil(); yazK("kc-nt-soruldu", 1); if (prof.bolum === "ybs") { sinif = prof.sinif; hafizaYaz("secilenSinif", sinif); } govde(); dersSec(); },
+    atla: function () { yazK("kc-nt-soruldu", 1); kuruluyor = false; govde(); }, duzenle: dersSec, sinav: sinavSec
+  };
   kok.addEventListener("click", function (x) {
-    var b = x.target.closest("[data-sinif],[data-donem],[data-fav]"); if (!b) return;
-    if (b.dataset.fav) {
-      var y = b.dataset.fav, sec = '[data-fav="' + y + '"]', once = b.getBoundingClientRect().top;
-      fav = favMi(y) ? fav.filter(function (f) { return f.d !== y; }) : [{ d: y, ad: b.dataset.ad }].concat(fav);
-      try { localStorage.setItem("kc-fav-ders", JSON.stringify(fav)); } catch (h) {}
+    var b = x.target.closest("[data-sinif],[data-donem],[data-fav],[data-is],[data-ks],[data-plan],[data-sil]"); if (!b) return; var v = b.dataset;
+    if (v.is) return ISLER[v.is](); if (v.sil) return inenSil(v.sil);
+    if (v.plan) { C.isaretle(v.plan); govde(); var ilk = kok.querySelector("[data-plan]"); if (ilk) ilk.focus({ preventScroll: true }); return; }
+    if (v.ks) { sinifSecili = v.ks; govde(); kok.querySelector('[data-ks="' + sinifSecili + '"]').focus({ preventScroll: true }); return; }
+    if (v.fav) {
+      var y = v.fav, sec = '[data-fav="' + y + '"]', once = b.getBoundingClientRect().top;
+      fav = favMi(y) ? fav.filter(function (f) { return f.d !== y; }) : [{ d: y, ad: v.ad }].concat(fav); yazK("kc-fav-ders", fav);
       var sira = [].indexOf.call(kok.querySelectorAll(sec), b), eski = kok.querySelectorAll(sec).length; govde();
       /* Favoriler listesi yukarıda büyüyüp küçülürken dokunulan satır yerinde kalsın */
       var l = kok.querySelectorAll(sec), yeni = l[Math.max(0, sira + l.length - eski)]; if (yeni) { scrollBy(0, yeni.getBoundingClientRect().top - once); yeni.focus({ preventScroll: true }); }
       return;
     }
-    if (b.dataset.sinif) { sinif = b.dataset.sinif; hafizaYaz("secilenSinif", sinif); } else { donem = b.dataset.donem; hafizaYaz("secilenDonem", donem); }
-    var s = b.dataset.sinif ? '[data-sinif="' + sinif + '"]' : '[data-donem="' + donem + '"]'; govde(); kok.querySelector(s).focus({ preventScroll: true });
+    if (v.sinif) { sinif = v.sinif; hafizaYaz("secilenSinif", sinif); } else { donem = v.donem; hafizaYaz("secilenDonem", donem); }
+    var s = v.sinif ? '[data-sinif="' + sinif + '"]' : '[data-donem="' + donem + '"]'; govde(); kok.querySelector(s).focus({ preventScroll: true });
   });
   kok.addEventListener("toggle", function (x) { var k = x.target.dataset && x.target.dataset.k; if (k) acikGrup[k] = x.target.open; }, true);
   /* Adres çubuğundaki #ortak, #secmeli ve #ybs-2 bağlantıları (ana.js adresiAc) */
@@ -138,6 +262,11 @@
     setTimeout(git, 60); if (document.readyState !== "complete") window.addEventListener("load", function () { setTimeout(git, 60); }, { once: true });
   };
   govde();
+  /* Bölüm Ayarlar'dan değişince ve ders sayfasından geri dönünce liste tazelenir */
+  var sayfa = document.getElementById("notlar"), gor = sayfa.classList.contains("aktif");
+  new MutationObserver(function () { var a = sayfa.classList.contains("aktif"); if (a && !gor) { prof = profil(); govde(); if (Object.keys(C.sinavlar()).length) icerikYukle(); } gor = a; }).observe(sayfa, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("pageshow", function (x) { if (x.persisted) { fav = oku("kc-fav-ders") || []; govde(); } });
+  if (gor && Object.keys(C.sinavlar()).length) icerikYukle();
   fetch("notlar/dizin.json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { dizin = j; govde(); }).catch(function () {});
   if (typeof notIstek !== "undefined" && notIstek) kcNotlar(notIstek[0], notIstek[1]);
 })();
