@@ -163,9 +163,9 @@
 
   var AD = [["orman", "Orman"], ["col", "Çöl"], ["buz", "Buz gölü"], ["tapinak", "Tapınak"]], DUNYA = [0, 1, 2, 3, 0, 3];
   var oyun = KC_OYUN.kur({
-    id: "elmas-yilan", ad: "Elmas Yılan", seviyeler: AD, serbest: "Sonsuz", bolumBilet: true, anlat: ["Kapılar yer değiştirir, engeller çoğalır, gölge yılan peşine düşer. Ne kadar dayanabilirsin?"],
+    id: "elmas-yilan", ad: "Elmas Yılan", menu: true, kisayol: D.kisayol, seviyeler: AD, serbest: "Sonsuz", bolumBilet: true, anlat: ["Kapılar yer değiştirir, engeller çoğalır, gölge yılan peşine düşer. Ne kadar dayanabilirsin?"],
     karsiAnlat: "2–8 kişi aynı alanda. Tabak topla, büyü, rakiplerini gövdene çarptır. Süre bitince en çok puan toplayan kazanır.", kisiEk: function () { return { y: D.takili() }; },
-    giris: function () { A = null; s = null; acik = false; bitince = null; dongu(false); if (sahne) { sahne.bitir(); sahne = null; } yatay(false); }, vitrin: function (el, don, y) { D.vitrin(el, don, y.sekme === "bolum" ? DUNYA[Math.floor(y.n / 25)] : Math.max(0, Y.HARITA.indexOf(don.seviyem()))); }, durBilgi: durBilgi,
+    giris: function () { A = null; s = null; acik = false; bitince = null; dongu(false); if (sahne) { sahne.bitir(); sahne = null; } yatay(false); }, vitrin: function (el, don, y) { D.vitrin(el, don, DUNYA[Math.floor(y.n / 25)]); }, durBilgi: durBilgi,
     basla: function (sev) { basla(Y.sonsuzKur(oyun.oturum.t, sev, D.guc()), Y.HARITA.indexOf(sev)); }, dur: function () { acik = false; dongu(false); }, surdur: function () { acik = true; hizla(false); if (!bekler) { bekler = true; yazi("Hazır olunca yön ver"); } dongu(true); },
     bolum: { gorev: gorev, yildizlar: yildizlar, basla: function (n, V) { basla(Y.bolumKur(V[n]), V[n].h); } }, karsi: karsi
   });

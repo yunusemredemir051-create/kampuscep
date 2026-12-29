@@ -10,6 +10,7 @@
 
   function kur(ic) {
     var o = ic.o, id = o.id, K = KC_OYUN, B = KC_BOLUM, SAY = B.SAY[id], TK = B.TAKIM[id], veri = null, iniyor = null, sec = null, takim = 0;
+    function haritaAc() { takim = Math.floor((sec == null ? sirada() : sec) / TK[0]); ic.harita(); }
     function al() { var s = oku()[id]; s = typeof s === "string" && /^[0-3]*$/.test(s) ? s : ""; return s.slice(0, SAY); }
     function y(n) { return +(al()[n] || 0); }
     function sirada() { var s = al(); for (var i = 0; i < SAY; i++) if (!+(s[i] || 0)) return i; return SAY - 1; }
@@ -46,9 +47,9 @@
     }
     ic.kok.addEventListener("click", function (e) {
       var b = e.target.closest("[data-bo]"); if (!b || b.disabled) return; var is = b.dataset.bo, n = +b.dataset.n; K.ses("tik");
-      if (is === "oyna") yukle().then(function () { ic.basla(sec); }); else if (is === "sonraki") ic.basla(n); else if (is === "harita") { takim = Math.floor(sec / TK[0]); ic.harita(); } else if (is === "takim") { takim = n; ic.harita(); } else if (is === "sec") { sec = n; ic.giris(); }
+      if (is === "oyna" && sec == null) sec = sirada(); if (is === "oyna") yukle().then(function () { if (b.isConnected) ic.basla(sec); }, function () { kcBildirim("Bölümler yüklenemedi. İnternete bir kez bağlanıp yeniden dene.", "uyari"); }); else if (is === "sonraki") ic.basla(n); else if (is === "harita") haritaAc(); else if (is === "takim") { takim = n; ic.harita(); } else if (is === "sec") { sec = n; ic.giris(); }
     });
-    return { giris: giris, harita: harita, sonuc: sonuc, basla: function (n) { sec = n; o.bolum.basla(n, veri); }, sirada: sirada, secili: function () { return sec == null ? sirada() : sec; } };
+    return { giris: giris, harita: harita, ac: haritaAc, yukle: yukle, sonuc: sonuc, basla: function (n) { sec = n; o.bolum.basla(n, veri); }, sirada: sirada, secili: function () { return sec == null ? sirada() : sec; } };
   }
   window.KC_BOLUM_EKRAN = { kur: kur };
 })();
