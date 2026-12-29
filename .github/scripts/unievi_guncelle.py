@@ -237,6 +237,12 @@ def foto_anahtarlari(yol):
     return {k for k in re.findall(r'"([^"]+)":', m.group(1))} if m else None
 
 
+def menu_henuz_yok(h):
+    """Gün panelleri var ama hepsinde 'menü eklenmemiş' yazıyorsa True (menü daha yayımlanmamış)."""
+    paneller = re.findall(r'<section[^>]*class="[^"]*\bfm-panel\b[^"]*"[^>]*>(.*?)</section>', h, re.S)
+    return bool(paneller) and all("eklenmemi" in tr_kucuk(duz(p)) for p in paneller)
+
+
 # ---------------------------------------------------------------- ana akış
 
 def hedef_hafta(bugun):
@@ -279,6 +285,13 @@ def main():
     gunler = ayristir(h, bugun)
     log("Okunan günler:", json.dumps(gunler, ensure_ascii=False, indent=1))
     if not gunler:
+        if menu_henuz_yok(h):
+            # Üniversite haftalık sayfayı açmış ama yemekleri henüz girmemiş ("Bu gün için menü eklenmemiş").
+            # Bu bir hata değil: iş başarıyla biter, sonraki zamanlanmış çalıştırma (2 saatte bir) yeniden dener.
+            log("Üniversite bu haftanın menüsünü henüz yayımlamamış (sayfada 'menü eklenmemiş' yazıyor). "
+                "veri.js'e dokunulmadı; sonraki çalıştırmada yeniden denenecek.")
+            ozet_yaz(["## Üniversite Evi menüsü", "- Menü henüz yayımlanmamış; sonraki çalıştırmada yeniden denenecek."])
+            return
         raise SystemExit("HATA: Menü ayrıştırılamadı — sitenin yapısı değişmiş olabilir. veri.js'e dokunulmadı.")
 
     yeni_menu, yeni_besin = dict(eski_menu), dict(eski_besin)

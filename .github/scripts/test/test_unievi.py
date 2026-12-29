@@ -27,6 +27,14 @@ class Okuma(unittest.TestCase):
         self.assertEqual(sorted(self.gunler), ["2026-11-16", "2026-11-18", "2026-11-20"])
         self.assertEqual(self.gunler["2026-11-16"]["yemekler"], ["Antep tava", "Makarna", "Mercimek çorbası", "Yoğurt"])
 
+    def test_menu_henuz_yayimlanmamis(self):
+        # 12 Aralık 2026: sayfa açık ama her günde "Bu gün için menü eklenmemiş" yazıyordu; bu bir hata sayılmamalı.
+        bos = ('<section class="fm-panel"><div class="fm-heading"><small>14 Aralık 2026 Pazartesi Menüsü</small></div>'
+               '<p>Bu gün için menü eklenmemiş.</p></section>') * 2
+        self.assertTrue(u.menu_henuz_yok(bos))
+        self.assertFalse(u.menu_henuz_yok(open(ORNEK, encoding="utf-8").read()))
+        self.assertFalse(u.menu_henuz_yok("<html>yapı değişmiş</html>"))
+
     def test_besin_degerleri(self):
         self.assertEqual(self.gunler["2026-11-16"]["y"][1], [355, 10.7, 47.4, 13.5])
         self.assertEqual(self.gunler["2026-11-18"]["y"][0], [480, 50, None, 30])   # karbonhidrat yazmıyor
