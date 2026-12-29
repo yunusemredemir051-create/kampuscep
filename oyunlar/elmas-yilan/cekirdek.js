@@ -241,5 +241,5 @@
   var FIYAT = [0, 60, 80, 100, 120, 140, 220, 260, 300, 340, 380, 420, 600, 680, 760, 840, 920, 1000, 1400, 1600, 1800, 2000, 2200, 2400];
   var ELMAS = { yildiz: 2, gunSonsuz: 40, gorev: [["tabak", 30, 10], ["bolum", 3, 10], ["puan", 1000, 15]] };      // görev: [kimlik, hedef, ödül], her gün yenilenir
   K.KC_YILAN = { kuyruk: kuyruk, SN: SN, GOV: GOV, TUR: TUR, HARITA: HARITA, AZAMI: AZAMI, FIYAT: FIYAT, ELMAS: ELMAS, sin: si, cos: co, yer: yer, parca: parca, yuru: yuru, yilan: yilan, sinir: sinir, gec: gec, gecitte: gecitte, agiz: agiz, kapan: kapan, geciteUzak: geciteUzak, yildizlar: yildizlar, GUC: GUC, SARJ: SARJ, SURE: SURE, sonsuzKur: sonsuzKur, bolumKur: bolumKur, adim: adim, yildiz: yildiz, yazici: yazici, oynat: oynat, dogrula: dogrula, dogrulaBolum: dogrulaBolum, Pilot: Pilot, pilotOyna: pilotOyna, Alan: Alan };
-  if (R && R.oyunlar) R.oyunlar.yilan = { dogrula: dogrula, tablo: "yilan-2" };                                   // eski kare kare Yılan'ın puanları "yilan" adıyla durur, yenileriyle karışmaz
+  if (R && R.oyunlar) R.oyunlar["elmas-yilan"] = { dogrula: dogrula };
 })(typeof globalThis !== "undefined" ? globalThis : window);

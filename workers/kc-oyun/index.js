@@ -24,7 +24,7 @@
 //   POST /cikar  { ad }                  → yalnızca yönetici (Firebase hesabındaki admin yetki kaydı; bkz. firebase/yonetici/OKU.md): oyuncuyu tablodan çıkarır, yeniden yazmasını engeller
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
-import "../../oyunlar/yilan/cekirdek.js";
+import "../../oyunlar/elmas-yilan/cekirdek.js";
 import yilanBolum from "../../oyunlar/veri/bolum-yilan.json";
 import kelimeler from "../../oyunlar/veri/kelimeler.json";
 import sorular from "../../oyunlar/veri/sorular.json";
@@ -38,7 +38,7 @@ const IZIN = ["https://kampuscepte.com.tr", "https://www.kampuscepte.com.tr"];
 const JWK = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 // Yalancılar Kahvesi'nin puanı oyun kaydından değil, maçı yöneten masadan gelir; bu yüzden dogrula her gönderimi reddeder
 const OYUNLAR = { ...globalThis.KC_KURAL.oyunlar, "yalancilar-kahvesi": { dogrula() { throw new Error("masadan"); } } };
-const TB = o => OYUNLAR[o].tablo || o, YILAN = globalThis.KC_YILAN;          // kuralı değişen oyunun puanları yeni adla tutulur (yilan → yilan-2), eskileri silinmez ama karışmaz
+const YILAN = globalThis.KC_YILAN;
 const BILET_GUN = 30, ILK = 10;
 const BASLANGIC = 100, HEDIYE = 100, KAR = ["aslan", "kedi", "tilki", "ayi", "kurt", "panda"], KAHVE = "yalancilar-kahvesi";
 const ODUL = [20, 25, 30, 40, 45, 50, 60], HAFTALIK = 100, trGun = (z = Date.now()) => Math.floor((z + 3 * 36e5) / 864e5), trHafta = g => Math.floor((g + 3) / 7);        // Türkiye bütün yıl UTC+3
@@ -128,12 +128,12 @@ export class Tablo extends DurableObject {
   /* günlük yazma hakkı ücretsiz planda sınırlıdır: tek bağlantı günde en çok 3000 bilet ve 400 yeni misafir kaydı açabilir (yurtların ortak bağlantısına yeter) */
   gunSinir(ip, ne, enCok) { const g = trGun(); if (this.gunNo !== g) { this.gunNo = g; this.gunSay = new Map(); } const a = ne + ip, n = (this.gunSay.get(a) || 0) + 1; if (n > enCok) throw red("yavas", 429); this.gunSay.set(a, n); }
   sira(oyun, uid) {
-    const o = TB(oyun), s = this.tek("SELECT puan, zaman FROM skor WHERE oyun=? AND uid=?", o, uid); if (!s) return null;
+    const o = oyun, s = this.tek("SELECT puan, zaman FROM skor WHERE oyun=? AND uid=?", o, uid); if (!s) return null;
     const y = OYUNLAR[oyun].ters ? "<" : ">";
     return { puan: s.puan, sira: this.tek(`SELECT COUNT(*) n FROM skor WHERE oyun=? AND (puan ${y} ? OR puan = ? AND zaman < ?)`, o, s.puan, s.puan, s.zaman).n + 1 };
   }
   ilk(oyun, uid) {
-    return this.sql.exec(`SELECT s.uid, s.puan, s.sev, k.ad, CASE WHEN f.id IS NULL THEN k.av ELSE 'foto:' || f.id END av FROM skor s JOIN kisi k ON k.uid = s.uid LEFT JOIN foto f ON f.uid = s.uid WHERE s.oyun=? ORDER BY s.puan ${OYUNLAR[oyun].ters ? "ASC" : "DESC"}, s.zaman ASC LIMIT ${ILK}`, TB(oyun))
+    return this.sql.exec(`SELECT s.uid, s.puan, s.sev, k.ad, CASE WHEN f.id IS NULL THEN k.av ELSE 'foto:' || f.id END av FROM skor s JOIN kisi k ON k.uid = s.uid LEFT JOIN foto f ON f.uid = s.uid WHERE s.oyun=? ORDER BY s.puan ${OYUNLAR[oyun].ters ? "ASC" : "DESC"}, s.zaman ASC LIMIT ${ILK}`, oyun)
       .toArray().map((x, i) => ({ sira: i + 1, ad: x.ad, av: x.av, puan: x.puan, sev: x.sev, ...(uid && x.uid === uid ? { ben: true } : {}) }));
   }
   kalan(oyun, puan, sira, ilk) { if (sira && sira <= ILK || ilk.length < ILK) return 0; const s = ilk[ILK - 1].puan; return puan == null ? null : OYUNLAR[oyun].ters ? puan - s + 1 : s - puan + 1; }
@@ -150,7 +150,7 @@ export class Tablo extends DurableObject {
   oturumBak(ozet) { const z = Date.now(), o = this.tek("SELECT uid, bit FROM oturum WHERE ozet=? AND bit>?", ozet, z); if (!o) return ""; if (o.bit < z + (OTURUM_GUN - 7) * 864e5) this.sql.exec("UPDATE oturum SET bit=? WHERE ozet=?", z + OTURUM_GUN * 864e5, ozet); return o.uid; }
   cikis(g, kim) { if (kim && kim.ozet) this.sql.exec("DELETE FROM oturum WHERE ozet=?", kim.ozet); return { tamam: true }; }
   tablo({ oyun }, kim) {
-    const ilk = this.ilk(oyun, kim && kim.uid), c = { ilk, sayi: this.tek("SELECT COUNT(*) n FROM skor WHERE oyun=?", TB(oyun)).n };
+    const ilk = this.ilk(oyun, kim && kim.uid), c = { ilk, sayi: this.tek("SELECT COUNT(*) n FROM skor WHERE oyun=?", oyun).n };
     if (kim) { const k = this.tek("SELECT ad, av FROM kisi WHERE uid=?", kim.uid), s = this.sira(oyun, kim.uid); c.ben = { ad: k && k.ad, av: k && k.av, foto: this.fotoNo(kim.uid), altin: this.altinBak(kim.uid), ...(s || {}), kalan: this.kalan(oyun, s && s.puan, s && s.sira, ilk) }; if (kim.yonetici) c.yonetici = true; }
     return c;
   }
@@ -224,7 +224,7 @@ export class Tablo extends DurableObject {
   masaKisi(kim, mis) { if (!kim && !mis) return null; if (kim && this.tek("SELECT 1 FROM yasak WHERE uid=?", kim.uid)) return null; const p = this.profil(kim, mis); const u = kim ? kim.uid : mis; return { uid: u, ad: p.ad, av: this.avatar(u, p.av), uye: !!kim && !!p.ad, yilan: (this.tek("SELECT tak FROM yl WHERE uid=?", u) || { tak: 0 }).tak }; /* ortak alanda görünen yılan: sayfa söylemez */ }
   /* Her bilet bir kez kullanılır; hatalı kayıt da bileti yakar. Yılan'da aynı oyun hem tabloya hem elmas hesabına gider: ikisi birer kez, hangi sırayla gelirse gelsin */
   biletAl(id, oyun, is, z) {
-    const iki = oyun === "yilan", b = typeof id === "string" && this.tek("SELECT oyun, tohum, verildi, basladi FROM bilet WHERE id=? AND oyun IN (?,?)", id, oyun, iki ? oyun + "+" + is : oyun);
+    const iki = oyun === "elmas-yilan", b = typeof id === "string" && this.tek("SELECT oyun, tohum, verildi, basladi FROM bilet WHERE id=? AND oyun IN (?,?)", id, oyun, iki ? oyun + "+" + is : oyun);
     if (!b || !b.basladi || z - b.verildi > BILET_GUN * 864e5) throw red("bilet", 409);
     if (iki && b.oyun === oyun) this.sql.exec("UPDATE bilet SET oyun=? WHERE id=?", oyun + "+" + (is === "puan" ? "elmas" : "puan"), id); else this.sql.exec("DELETE FROM bilet WHERE id=?", id); return b;
   }
@@ -252,7 +252,7 @@ export class Tablo extends DurableObject {
   yilan(g, kim, mis) {
     if (!kim && !mis) throw red("giris", 401); const uid = kim ? kim.uid : mis, E = YILAN.ELMAS, z = Date.now(); if (kim && mis) this.ylTasi(uid, mis); let kazanc = 0, sinir = false;
     if (g.is === "bolum" || g.is === "sonsuz") {
-      const bol = g.is === "bolum", B = bol && Number.isInteger(g.n) ? yilanBolum[g.n] : null, k = g.kayit && typeof g.kayit === "object" ? g.kayit : {}; if (bol && !B) throw red("gecersiz", 422); this.ylGuc([uid], k); const b = this.biletAl(g.bilet, "yilan", "elmas", z); let s;
+      const bol = g.is === "bolum", B = bol && Number.isInteger(g.n) ? yilanBolum[g.n] : null, k = g.kayit && typeof g.kayit === "object" ? g.kayit : {}; if (bol && !B) throw red("gecersiz", 422); this.ylGuc([uid], k); const b = this.biletAl(g.bilet, "elmas-yilan", "elmas", z); let s;
       try { s = bol ? YILAN.dogrulaBolum(B, k) : YILAN.dogrula(b.tohum, String(g.sev), k); } catch (e) { throw red("gecersiz", 422); } if (s.enAzMs > z - b.basladi + 2500 || bol && !s.gecti) throw red("gecersiz", 422);
       const y = this.ylGun(uid); y.tabak += s.ye; if (bol) { y.bolum++; kazanc = this.ylBolum(uid, g.n, s.yildiz, s.elmas); } else { y.puan = Math.max(y.puan, s.puan); kazanc = Math.max(0, Math.min(s.elmas, E.gunSonsuz - y.sonsuz)); sinir = s.elmas > kazanc; y.sonsuz += kazanc; } this.ylGunYaz(uid, y); if (kazanc) this.ylVer(uid, kazanc);
     } else if (g.is === "gorev") {
@@ -267,11 +267,11 @@ export class Tablo extends DurableObject {
   bitir({ oyun, sev, bilet, kayit }, kim) {
     if (!kim) throw red("giris", 401); if (this.tek("SELECT 1 FROM yasak WHERE uid=?", kim.uid)) throw red("yasak", 403);
     if (!this.tek("SELECT 1 FROM kisi WHERE uid=?", kim.uid)) throw red("adYok", 409);
-    const z = Date.now(); if (oyun === "yilan") this.ylGuc([kim.uid], kayit && typeof kayit === "object" ? kayit : {}); const b = this.biletAl(bilet, oyun, "puan", z);
+    const z = Date.now(); if (oyun === "elmas-yilan") this.ylGuc([kim.uid], kayit && typeof kayit === "object" ? kayit : {}); const b = this.biletAl(bilet, oyun, "puan", z);
     let s; try { s = OYUNLAR[oyun].dogrula(b.tohum, String(sev), kayit && typeof kayit === "object" ? kayit : {}, { kelimeler, sorular, sudoku }); } catch (e) { throw red("gecersiz", 422); }
     if (!Number.isSafeInteger(s.puan) || s.puan < 0 || s.enAzMs > z - b.basladi + 2500) throw red("gecersiz", 422);
     const ters = OYUNLAR[oyun].ters, eski = this.sira(oyun, kim.uid), yeni = (ters || s.puan > 0) && (!eski || (ters ? s.puan < eski.puan : s.puan > eski.puan));
-    if (yeni) this.sql.exec("INSERT INTO skor (oyun, uid, puan, sev, zaman) VALUES (?,?,?,?,?) ON CONFLICT(oyun, uid) DO UPDATE SET puan=excluded.puan, sev=excluded.sev, zaman=excluded.zaman", TB(oyun), kim.uid, s.puan, String(sev), z);
+    if (yeni) this.sql.exec("INSERT INTO skor (oyun, uid, puan, sev, zaman) VALUES (?,?,?,?,?) ON CONFLICT(oyun, uid) DO UPDATE SET puan=excluded.puan, sev=excluded.sev, zaman=excluded.zaman", oyun, kim.uid, s.puan, String(sev), z);
     const y = this.sira(oyun, kim.uid), ilk = this.ilk(oyun, kim.uid);
     return { puan: s.puan, yeni, enIyi: y && y.puan, sira: y && y.sira, onceki: eski && eski.sira, ilk10: !!y && y.sira <= ILK, girdi: yeni && y.sira <= ILK && (!eski || eski.sira > ILK || y.sira < eski.sira), kalan: this.kalan(oyun, y && y.puan, y && y.sira, ilk), ilk };
   }

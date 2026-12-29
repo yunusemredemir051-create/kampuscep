@@ -2306,6 +2306,7 @@ Oyunlar|Games|Lîstik|الألعاب
 6 oyun, internetin yokken de çalışır|6 games that also work offline|6 lîstik, bê înternet jî dixebitin|6 ألعاب تعمل دون إنترنت أيضًا
 Ders arasında birkaç dakikalık mola. İnternetin yokken de oynanır, reklam yok.|A few minutes' break between classes. Works offline, no ads.|Di navbera dersan de çend deqe bêhnvedan. Bê înternet jî tê lîstin, reklam tune.|استراحة لبضع دقائق بين الدروس. تعمل دون إنترنت وبلا إعلانات.
 Oyna|Play|Bilîze|العب
+Elmas Yılan|Diamond Snake|Marê Elmasê|أفعى الألماس
 Yılan|Snake|Mar|الأفعى
 Hafıza Kartları|Memory Cards|Kartên Bîrê|بطاقات الذاكرة
 Kelime Avı|Word Search|Nêçîra Peyvan|البحث عن الكلمات

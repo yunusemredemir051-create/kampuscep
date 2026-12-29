@@ -4,7 +4,7 @@
    Rastgelelik oyun.rnd() ile üretilir, bitir({ kayit }) hamleleri taşır: sunucu oyunu baştan oynatıp puanı kendisi hesaplar (kurallar.js).
      kur({ id, ad, anlat:[…], seviyeler:[[id, ad], …], ters: true (düşük olan iyi), birim, yaz(p),
            basla(seviye, devam), dur(), surdur(), devamVar(), giris() })
-     vitrin(el) verilirse girişin üstünü oyun kendisi çizer (Yılan'ın yüzen yılanı), durBilgi() duraklatma penceresinin üstüne yazılır
+     vitrin(el) verilirse girişin üstünü oyun kendisi çizer (Elmas Yılan'ın yüzen yılanı), durBilgi() duraklatma penceresinin üstüne yazılır
      karsi(mac) verilirse karşılıklı oyun (karsi-ekran.js), bolum: {…} verilirse bölümler (bolum-ekran.js) de çıkar; giriş sayfası o zaman üç sekmedir
      → { alan, alt, cubuk([[ad, değer], …]), bitir({ puan, baslik, satirlar, kaydetme }), seviye() } */
 (function () {
@@ -18,7 +18,6 @@
   /* ---- kayıt ---- */
   var A = "kc-oyunlar";
   function oku() { try { return JSON.parse(localStorage.getItem(A)) || {}; } catch (e) { return {}; } }
-  var ESKI = { yilan: /^(yavas|normal|hizli)$/ };              // kuralı değişen oyunun eski rekorları cihazda durur ama yenileriyle karışmaz
   function kayit(id) { var k = oku()[id] || {}; return { n: k.n || 0, r: k.r || {}, s: k.s || [] }; }
   function isle(id, sev, puan, ters) {                       // yeni rekorsa true
     var h = oku(), k = kayit(id), o = k.r[sev], yeni = o == null || (ters ? puan < o : puan > o);
@@ -26,7 +25,7 @@
     h[id] = k; try { localStorage.setItem(A, JSON.stringify(h)); } catch (e) {}
     return yeni && (ters || puan > 0);
   }
-  function enIyi(id, ters) { var r = kayit(id).r, v = Object.keys(r).filter(function (x) { return !ESKI[id] || !ESKI[id].test(x); }).map(function (x) { return r[x]; }); return v.length ? Math[ters ? "min" : "max"].apply(null, v) : null; }
+  function enIyi(id, ters) { var r = kayit(id).r, v = Object.keys(r).map(function (x) { return r[x]; }); return v.length ? Math[ters ? "min" : "max"].apply(null, v) : null; }
   var sayi = function (n) { return Math.round(n).toLocaleString("tr-TR"); };
 
   /* ---- kapak: başlangıç ekranında sahnenin göründüğü boşluk; telefonda çizim sayfanın arkasındadır (oyunlar.css), bilgisayarda soldaki karttır ---- */
@@ -59,7 +58,7 @@
     function sekmeler() { return '<div class="ks bo-sk" role="group" aria-label="Oyun türü">' + [["bolum", "Bölümler"], ["serbest", o.serbest || "Serbest"], ["karsi", "Karşılıklı"]].map(function (x) { return '<button type="button" data-sekme="' + x[0] + '" aria-pressed="' + (x[0] === sekme) + '" class="' + (x[0] === sekme ? "aktif" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>"; }
     function anlat() { return '<ul class="oy-anlat">' + o.anlat.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
     function harita() { durum = "harita"; gor(false); tuzakKur(); ekran.className = "oy-ekran oy-giris har"; ekran.innerHTML = kapak(o.id) + '<div class="oy-sag"></div>'; bol.harita(ekran.lastChild); }
-    /* oyunun kendi sayfası (Yılan'ın mağazası): giriş ekranının içinde açılır, geri tuşu girişe döner */
+    /* oyunun kendi sayfası (Elmas Yılan'ın mağazası): giriş ekranının içinde açılır, geri tuşu girişe döner */
     function sayfa(f, ad) { durum = "harita"; gor(false); tuzakKur(); ekran.className = "oy-ekran oy-giris har ozg"; ekran.innerHTML = '<div class="oy-sag"></div>'; ekran.scrollTop = 0; document.querySelector(".oy-ust h1").textContent = ad || o.ad; f(ekran.lastChild); }
     function ekYaz() { if (o.vitrin) o.vitrin(q("oy-vl"), don, { sekme: sekme, n: bol ? bol.secili() : 0 }); if (o.bolumBilet && window.KC_TABLO) KC_TABLO.hazirla(o.id); if (!o.ek) return; var e = document.createElement("div"), s = ekran.querySelector(".oy-sag"); e.className = "oy-ek"; s.insertBefore(e, s.children[bol ? 1 : 0]); o.ek(e, don); }
     function giris() {

@@ -42,7 +42,7 @@
   var vKv = null, vC = null, vH = 0;
   function vitrin(el, d, h) {
     vH = h; if (!vKv || !vC || !vC.var) { vKv = document.createElement("canvas"); vKv.setAttribute("aria-hidden", "true"); vC = null; }
-    don = d; serEl = el; el.innerHTML = '<div class="vl-u"><h2>Yılan</h2></div><button type="button" class="yl-ser" data-baglam="oyun"><span class="vl-n"><b>' + AD[c.tak] + "</b>" + gucAdi(c.tak) + '</span><em data-ceviri-yok>' + TAS + "<span data-e>" + K.sayi(c.elmas) + '</span></em><span class="vl-d"><span>Yılanlarım</span><i class="yl-sg" hidden>Ödülün var</i></span></button>'; el.insertBefore(vKv, el.firstChild); if (!vC) vC = canli(vKv, function () { return { no: c.tak, h: vH }; }); else vC.boyut();
+    don = d; serEl = el; el.innerHTML = '<div class="vl-u"><h2>Elmas Yılan</h2></div><button type="button" class="yl-ser" data-baglam="oyun"><span class="vl-n"><b>' + AD[c.tak] + "</b>" + gucAdi(c.tak) + '</span><em data-ceviri-yok>' + TAS + "<span data-e>" + K.sayi(c.elmas) + '</span></em><span class="vl-d"><span>Yılanlarım</span><i class="yl-sg" hidden>Ödülün var</i></span></button>'; el.insertBefore(vKv, el.firstChild); if (!vC) vC = canli(vKv, function () { return { no: c.tak, h: vH }; }); else vC.boyut();
     el.querySelector(".yl-ser").onclick = function () { K.ses("tik"); ac(); }; seritYaz(); if (!vitrin.z || Date.now() - vitrin.z > 20000) { vitrin.z = Date.now(); iste({ is: "bak" }).catch(function () {}); }
   }
 

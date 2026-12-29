@@ -1,5 +1,5 @@
 // Karşılıklı oyunların kural testi: sanal saatle bot maçları oynatılır, sızıntı ve hile denenir.   node testler/karsi-test.mjs [oyun başına maç=60]
-import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import "../oyunlar/kurallar.js"; import "../oyunlar/yilan/cekirdek.js"; import "../oyunlar/karsi.js";
+import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import "../oyunlar/kurallar.js"; import "../oyunlar/elmas-yilan/cekirdek.js"; import "../oyunlar/karsi.js";
 const V = Object.fromEntries(["kelimeler", "sorular", "sudoku"].map(x => [x, JSON.parse(readFileSync(new URL("../oyunlar/veri/" + x + ".json", import.meta.url)))])), { AYAR, Mac } = globalThis.KC_KARSI, N = +(process.argv[2] || 60), tamam = m => console.log("✓ " + m);
 /* sanal saat */
 function dunya(o, tohum = 1) {

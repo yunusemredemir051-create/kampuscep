@@ -1,4 +1,4 @@
-/* Oyunların müziği ve kayıtlı kısa sesleri (Yılan, 2048, Hafıza, Kelime Avı, Refleks, Bilgi, Sudoku). Dosyalar oyunlar/ses/*.ses, hazırlayan tasarim/oyun/oyun-ses.py.
+/* Oyunların müziği ve kayıtlı kısa sesleri (Yılan ile Elmas Yılan (ikisi yilan*.ses), 2048, Hafıza, Kelime Avı, Refleks, Bilgi, Sudoku). Dosyalar oyunlar/ses/*.ses, hazırlayan tasarim/oyun/oyun-ses.py.
    .ses = 8 baytlık işaret (KCSES1) + mp3: bilgisayardaki indirme yöneticileri mp3'ü yakalayıp sayfaya boş cevap verdiği için.
    Müzik yalnızca açıkken ve oyun başlayınca iner; duraklatınca durur, kaldığı yerden sürer. Müzik (kc-oyun-muzik) ve efekt (kc-ses) ayrı ayrı kapanır.
    ortak.js çağırır: kur(id), cal(), kis() oyun bitince kısık, dur(); oyunlar K.ses("yedek", "efekt", hız) der: kayıt inmediyse koddaki yedek ses çalar. */
@@ -39,7 +39,7 @@
   }
   function hedefle(h) { hedef = h; sus = false; if (h && hazir()) { uyan(); efektIndir(); } uygula(); }
   window.KC_MUZIK = {
-    kur: function (x) { id = DONGU[x] ? x : ""; },
+    kur: function (x) { x = x === "elmas-yilan" ? "yilan" : x; id = DONGU[x] ? x : ""; },
     cal: function () { if (id) hedefle(1); }, kis: function () { if (id) hedefle(2); }, dur: function () { if (id) hedefle(0); },
     sus: function (v) { if (!id || sus === !!v) return; sus = !!v; uygula(); },                      // Refleks'in ses bölümünde müzik susar
     acik: function (v) { if (v === undefined) return acik; acik = !!v; try { localStorage.setItem(A, acik ? "1" : "0"); } catch (e) {} if (id) uygula(); return acik; },

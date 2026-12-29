@@ -4,7 +4,7 @@
    Her dünyanın 25. bölümünde gölge yılan peşine düşer. Dizilişler simetriktir, gelişigüzel serpilmez.
    Her bölümü otomatik oyuncu (cekirdek.js, Pilot) gücünü kullanmadan baştan sona oynar; bitiremediği, üç elmasına ulaşamadığı ya da süresinde yetişemediği dizilim atılır. */
 import { writeFileSync } from "node:fs"; import { Worker, isMainThread, workerData, parentPort } from "node:worker_threads"; import os from "node:os";
-const kok = new URL("../../../", import.meta.url); await import(new URL("oyunlar/kurallar.js", kok)); await import(new URL("oyunlar/yilan/cekirdek.js", kok));
+const kok = new URL("../../../", import.meta.url); await import(new URL("oyunlar/kurallar.js", kok)); await import(new URL("oyunlar/elmas-yilan/cekirdek.js", kok));
 const Y = KC_YILAN, R = KC_KURAL, SAY = 150, TAKIM = 25, HAR = [0, 1, 2, 3, 0, 3], TAS = [[0, 1, 5], [3, 0, 5], [4, 0, 4], [2, 0, 2], [0, 1, 5], [2, 5, 2]];
 const ara = (a, b, t) => a + (b - a) * t, k2 = (x, y) => x * x + y * y, yv = Math.round, bosEn = (o, x, y, pay) => o.every(e => Y.parca(x, y, e) > (e[3] + pay) ** 2);
 /* dünyanın içinde dizilişlerin sırası: açık alan → tek duvar → odalar … */

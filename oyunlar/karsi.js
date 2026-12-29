@@ -11,7 +11,7 @@
   var AYAR = {
     "2048": { en: 2, sure: 180, sev: ["tek"], acik: "tek" }, sudoku: { en: 2, sure: 1200, sev: ["kolay", "orta", "zor", "uzman"], acik: "kolay" },
     hafiza: { en: 2, sure: 900, sev: ["kolay", "orta", "zor"], acik: "orta" }, "kelime-avi": { en: 2, sure: 300, sev: ["kolay", "orta", "zor"], acik: "orta" },
-    refleks: { en: 2, sure: 300, sev: ["tek"], acik: "tek" }, yilan: { en: 8, sure: 150, sev: ["orman", "col", "buz", "tapinak"], acik: "orman", bot: ["Bot Çınar", "Bot Kaya", "Bot Fırtına", "Bot Gölge", "Bot Ateş"] }, bilgi: { en: 8, sure: 400, sev: ["karisik", "Genel kültür", "Bilim", "Tarih", "Teknoloji", "Coğrafya", "Üniversite hayatı"], acik: "karisik" }
+    refleks: { en: 2, sure: 300, sev: ["tek"], acik: "tek" }, "elmas-yilan": { en: 8, sure: 150, sev: ["orman", "col", "buz", "tapinak"], acik: "orman", bot: ["Bot Çınar", "Bot Kaya", "Bot Fırtına", "Bot Gölge", "Bot Ateş"] }, bilgi: { en: 8, sure: 400, sev: ["karisik", "Genel kültür", "Bilim", "Tarih", "Teknoloji", "Coğrafya", "Üniversite hayatı"], acik: "karisik" }
   };
   var SAY = 3600, SORU = 20, SIRA = 12000, KILIT = 5000, REF = 3, TUR_COK = 15;
   function tam(x, a, b) { return typeof x === "number" && x >= a && x <= b && Math.floor(x) === x; }
@@ -136,14 +136,14 @@
     bot: function (m, i) { var dg = m.d.l[m.d.i][2].indexOf(1); this.hamle(m, i, { t: "c", n: m.d.i, s: m.r() < 0.6 ? dg : (dg + 1 + Math.floor(m.r() * 3)) % 4 }); }
   };
 
-  /* ---- Yılan ---- ortak alan (yilan/cekirdek.js, Alan). Hakem saniyede 60 adım oynatır, 10 kez yerleri yollar. { t:"y", d: yön, h: hızlan, c: sıra no } ; sayfa yer ya da puan söyleyemez */
-  OY.yilan = {
+  /* ---- Elmas Yılan ---- ortak alan (elmas-yilan/cekirdek.js, Alan). Hakem saniyede 60 adım oynatır, 10 kez yerleri yollar. { t:"y", d: yön, h: hızlan, c: sıra no } ; sayfa yer ya da puan söyleyemez */
+  OY["elmas-yilan"] = {
     P: [10, 5, 50],
     kur: function (m) { var Y = K.KC_YILAN; m.d.son = 0; m.d.art = 0; m.d.o = []; m.d.cn = dizi(m.d.n, 0); Y.Alan.kur(m.d, m.d.n, Math.max(0, Y.HARITA.indexOf(m.d.sev))); },
     basla: function (m) { m.d.son = m.simdi(); m.zaman("tik", 33); },
     yuv: function (x) { return Math.round(x * 10) / 10; },
     gor: function (m) { var d = m.d, u = this.yuv; return { h: d.h, en: d.en, boyu: d.boyu, engel: d.engel, g: d.g, yem: d.yem, n: d.n_, y: d.y.map(function (y) { var iz = [], i = K.KC_YILAN.kuyruk(y); for (; i < y.id.length; i += 3) iz.push(Math.round(y.ix[i]), Math.round(y.iy[i])); iz.push(u(y.x), u(y.y)); return { x: u(y.x), y: u(y.y), a: y.a, l: Math.round(y.boy), iz: iz, o: y.o ? 1 : 0, no: y.no }; }) }; },
-    z: { tik: function (m) { OY.yilan.tik(m); } },
+    z: { tik: function (m) { OY["elmas-yilan"].tik(m); } },
     yedek: function (m) { var u = this.yuv; m.d.y.forEach(function (y) { ["ix", "iy", "id"].forEach(function (a) { y[a] = y[a].slice(y.b).map(u); }); y.b = 0; }); },      // saklanan kopya küçük kalsın
     tik: function (m) {
       var d = m.d, Y = K.KC_YILAN, z = m.simdi(), n, P = this.P, u = this.yuv; d.art += Math.min(250, z - d.son); d.son = z; n = Math.floor(d.art * .06); d.art -= n / .06;

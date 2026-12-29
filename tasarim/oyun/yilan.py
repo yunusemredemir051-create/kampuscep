@@ -1,5 +1,5 @@
 """Yılan oyununun görselleri: site sahibinin çizimlerinden oyunun kullandığı kopyaları üretir.
-   python tasarim/oyun/yilan.py <kaynak klasör>          (çıktı: gorseller/oyun/yilan/ ve oyunlar/yilan/yilan-olcu.json)
+   python tasarim/oyun/yilan.py <kaynak klasör>          (çıktı: gorseller/oyun/yilan/ ve oyunlar/elmas-yilan/yilan-olcu.json)
    y/<sıra>.webp   yılanın düz hâli, soldan sağa kuyruk-gövde-baş-dil; sahne.js gövdeyi yola sarar, orta kısmı aynalayarak uzatır
    k/<sıra>.webp   mağaza listesindeki küçük resim
    zemin/<harita>  dört haritanın zemini · parca.webp: 4×4 kareye dizilmiş engeller, elmas ve yemler (yemler gorseller/temsili'nden)

@@ -7,7 +7,7 @@
 // Bu maçlar "En iyi 10" tablosuna ve altına yazılmaz.
 import { DurableObject } from "cloudflare:workers";
 import "../../oyunlar/kurallar.js";
-import "../../oyunlar/yilan/cekirdek.js";
+import "../../oyunlar/elmas-yilan/cekirdek.js";
 import "../../oyunlar/karsi.js";
 const { AYAR, Mac } = globalThis.KC_KARSI, HARF = "ABCDEFGHJKLMNPRSTUVYZ23456789";
 const NABIZ = 5000, OLU = 16000, DONUS = 60000, BEKLE = 6e5, TOPLAN = 8000, ODA_COK = 600, SAKLA = 5000;
