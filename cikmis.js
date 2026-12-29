@@ -1,10 +1,10 @@
 /* KampüsCepte — Çıkmış sorular: indirme sayacı ve 5 yıldızlı puanlama (Firestore: cikmisSorular).
    Her indirme ayrı sayılır (aynı kişi 5 kez indirirse 5); sunucu kişi başına 10 saniyede en fazla 1 sayıma izin verir. Puan Google hesabıyla verilir; her kişinin tek oyu vardır, değiştirebilir. */
-import { app, auth } from "./kc-oturum.js?v=12153";
+import { app, auth } from "./kc-oturum.js?v=10617";
 import { signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, collection, query, where, getAggregateFromServer, sum, count, increment, serverTimestamp, writeBatch }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { giris as googleGiris, girisli as googleMu } from "./oyunlar/hesap.js?v=72153";
+import { giris as googleGiris, girisli as googleMu } from "./oyunlar/hesap.js?v=70617";
 
 const db = getFirestore(app);
 /* kayıtlı oturum beklenmeden misafir oturumu açılmaz: Google girişinin üstüne yazılırdı */

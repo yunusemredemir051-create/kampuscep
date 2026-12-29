@@ -2,7 +2,7 @@
    Puanlama & Yıldızlar: Tüm KYK yurtları için tek ortak havuzda toplanır.
    Yorumlar: Her yurda özel olarak ayrılır.
    Sitede yönetici paneli yoktur; moderasyon Firebase konsolundan yapılır. */
-import { app, auth } from "./kc-oturum.js?v=12153";
+import { app, auth } from "./kc-oturum.js?v=10617";
 import { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithCredential,
          linkWithPopup, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, deleteDoc, addDoc, onSnapshot, query, where,
@@ -1007,10 +1007,17 @@ new MutationObserver(ml => {
 
 /* Banlı Google hesabı: site ve uygulama bu cihazda tamamen kapanır (tema.js · kcEngel). Yönetici hiçbir zaman engellenmez. */
 async function engelDenetle(u) {
-  if (!u || u.isAnonymous || !window.kcEngel) return;
-  if (yoneticiMi()) { window.kcEngel(false); return; }
-  try { const s = await getDoc(doc(db, "engelliler", u.uid)); window.kcEngel(s.exists()); } catch (e) {}
+  if (!u || u.isAnonymous || !window.kcEngel) return "giris";
+  if (yoneticiMi()) { window.kcEngel(false); return "acik"; }
+  try { const s = await getDoc(doc(db, "engelliler", u.uid)); window.kcEngel(s.exists()); return s.exists() ? "engelli" : "acik"; } catch (e) { return "hata"; }
 }
+/* Engel ekranındaki "Yeniden kontrol et" (tema.js): çıkış yapmış kişi önce Google ile girer. Döner: acik | engelli | giris | hata */
+window.kcEngelBak = async () => {
+  await auth.authStateReady();
+  if (!googleMu() && !(await googleGiris())) return "giris";
+  await yetkiOku(auth.currentUser);
+  return engelDenetle(auth.currentUser);
+};
 
 onAuthStateChanged(auth, async u => {
   ben = u;

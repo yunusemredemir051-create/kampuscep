@@ -16,7 +16,7 @@ if (kutu && H.length && window.FIREBASE_AYAR) {
     if (!sayi) {
     /* Kitaplık yalnızca burada iner: Google cevap vermezse haber sayfası beklemez */
     let app, getFirestore, collection, query, orderBy, limit, getDocs;
-    try { [{ app }, { getFirestore, collection, query, orderBy, limit, getDocs }] = await Promise.all([import("./kc-firebase.js?v=12153"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]); } catch (e) { return; }
+    try { [{ app }, { getFirestore, collection, query, orderBy, limit, getDocs }] = await Promise.all([import("./kc-firebase.js?v=10617"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]); } catch (e) { return; }
     sayi = {};
     try {
       const s = await getDocs(query(collection(getFirestore(app), "haberOkunma"), orderBy("okunma", "desc"), limit(60)));

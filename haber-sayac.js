@@ -10,7 +10,7 @@ if (slug && window.FIREBASE_AYAR) {
   (async () => {
     /* Kitaplık yalnızca burada iner: Google cevap vermezse haber sayfası beklemez */
     let app, auth, signInAnonymously, getFirestore, doc, getDoc, increment, serverTimestamp, writeBatch;
-    try { [{ app, auth }, { signInAnonymously }, { getFirestore, doc, getDoc, increment, serverTimestamp, writeBatch }] = await Promise.all([import("./kc-oturum.js?v=12153"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]); } catch (e) { return; }
+    try { [{ app, auth }, { signInAnonymously }, { getFirestore, doc, getDoc, increment, serverTimestamp, writeBatch }] = await Promise.all([import("./kc-oturum.js?v=10617"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]); } catch (e) { return; }
     const db = getFirestore(app), ref = doc(db, "haberOkunma", slug);
     let n = 0;
     try { const s = await getDoc(ref); n = (s.exists() && s.data().okunma) || 0; } catch (e) {}
