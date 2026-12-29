@@ -35,7 +35,9 @@ Durumlar: `[ ]` başlamadı · `[~]` sürüyor · `[x]` bitti (yayında demek de
 - [~] 9. Askerî yemek sayfasının kaldırılması, kök klasörün düzeni, kullanılmayan dosyalar (kanıtla; emin olunmayan sorulur)
   - Yapıldı (kc-v432, yayında değil, `yenileme/9-temizlik`): askerî yemek sayfası, on kullanılmayan dosya, `yemekfoto.js`'deki hiç açılmayan panel, `ana.css`'deki 266 kural. 40 ekran eski hâliyle aynı çıktı.
   - Kaldı: kök klasörün düzeni ve aynı işi yapan kodların birleştirilmesi (bütün sayfaları değiştirdiği için `yenileme/9-kitaplik` onaylandıktan sonra ayrı taslakta). `gorseller/reklam/5-notlar-banner.jpg` ve `odev/` sayfası site sahibinin kararıyla 29 Aralık 2026'da silindi.
-- [ ] 10. Hız ve sağlamlık, ücretsiz sınır hesabı
+- [~] 10. Hız ve sağlamlık, ücretsiz sınır hesabı
+  - Yapıldı (kc-v448, yayında değil, `yenileme/10-hiz`, 9. dalın üstüne kurulu): ana sayfa 2037 KB'tan 831 KB'a indi, açılışta zıplama 1,18'den 0,03'ün altına; çeviriler dile göre; zayıf internette son menü yaklaşık 1,2 saniyede. Sınır hesabı `ACIL-DURUM.md`. Kaldı: gerçek telefonda ölçüm.
+- 29 Aralık 2026 akşamı 1–8. bölümler ve kitaplık (143) `main`'e girdi, **canlıda**. Yukarıdaki "yayında değil" notları o tarihten öncesine aittir. Canlıda olmayanlar: 9 (PR 144) ve 10.
 - [ ] 11. Bütün testler
 - [ ] Teslim: istek metni baştan okunur, her madde tek tek işaretlenir
 
