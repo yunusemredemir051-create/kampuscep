@@ -61,7 +61,7 @@
     var k = KAPAK[yol] || [adlar[t % adlar.length], "kitap"], r = RENK[k[0]];
     /* Uzun kelimeli adlarda yazı küçülür, kelime ortasından bölünmez */
     var uzun = Math.max.apply(null, String(ad).split(/\s+/).map(function (x) { return x.length; }));
-    return '<span class="kp' + (kucuk ? " kp-k" : "") + '"' + (kucuk ? ' aria-hidden="true"' : "") + ' style="--bez:' + r[0] + ";--yz:" + r[1] + ";--yb:" + Math.min(.13, 1.27 / uzun).toFixed(3) + '"><i class="kp-c"></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SIMGE[k[1]] + "</svg>" +
+    return '<span class="kp' + (kucuk ? " kp-k" : "") + '"' + (kucuk ? ' aria-hidden="true"' : "") + ' style="--bez:' + r[0] + ";--yz:" + r[1] + ";--yb:" + Math.min(.13, 1.17 / uzun).toFixed(3) + '"><i class="kp-c"></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SIMGE[k[1]] + "</svg>" +
       (kucuk ? "" : "<b data-ders>" + kac(ad) + "</b>") + (pay ? '<em style="--p:' + Math.round(pay) + '"></em>' : "") + "</span>";
   }
   window.KC_KITAP = { ciz: ciz, dersler: Object.keys(KAPAK) };
