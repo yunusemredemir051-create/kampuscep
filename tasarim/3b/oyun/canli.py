@@ -46,11 +46,11 @@ class Canli(Kisi):
         ei=np.exp(-((ax-t['yn'][0])**2+(z-.075)**2)/.0018)*sm(.0,-.05,y);alt=sm(bz+.030,bz-.004,z)
         kz=t['kls'][2];kx=t['kls'][1]
         if u=='aslan':C=kar(C,ac,np.maximum(bur*sm(.030,-.004,z-bz-t['brn'][1]*.55),sm(.05,.02,z)*sm(0,-.05,y)*.9));C=kar(C,ac,.75*np.exp(-((ax-gx)**2+(z-gz+gr*1.5)**2)/.0006)*(y<-.04));C=kar(C,ko,.45*np.exp(-(ax/.022)**2)*sm(gz,gz+.05,z)*(y<0))
-        if u=='kedi':C=kar(C,ko,sm(.02,-.02,((x-.078)/.075)**2+((z-.190)/.100)**2+((y-.0)/.150)**2-1+.22*np.sin(z*60+x*40)+.26*np.sin(y*75+z*38+1.)+.12*np.sin(y*170-z*90)));C=kar(C,lin('#6a564c'),sm(.006,-.006,((x+.085)/.055)**2+((z-.215)/.075)**2-1+.2*np.sin(z*70)));C=kar(C,ac,bur*alt)
+        if u=='kedi':C=kar(C,ko,sm(.02,-.02,((x-.078)/.075)**2+((z-.190)/.100)**2+((y-.0)/.150)**2-1+.22*np.sin(z*60+x*40)+.26*np.sin(y*75+z*38+1.)+.12*np.sin(y*170-z*90)));C=kar(C,lin('#6a564c' if not r.get('hal') else '#4a4e58'),sm(.006,-.006,((x+.085)/.055)**2+((z-.215)/.075)**2-1+.2*np.sin(z*70)));C=kar(C,ac,bur*alt)
         if u=='tilki':m=np.maximum(bur*sm(.012,-.010,z-bz-.004),sm(.022,-.012,z-.088-.35*(ax-.05)-.12*(y+.05))*sm(.055,-.02,y));C=kar(C,ac,m);C=kar(C,ko,sm(kz+t['kls'][3]*.42,kz+t['kls'][3]*.62,z));C=kar(C,ac,.6*np.exp(-((ax-gx*.72)**2+(z-gz-gr*1.55)**2)/.00022)*(y<-.04))
         if u=='ayi':C=kar(C,ac,bur*sm(.030,-.004,z-bz-t['brn'][1]*.50));C=kar(C,ko,.5*sm(.16,.24,z))
         if u=='kurt':m=np.maximum(bur*sm(.016,-.012,z-bz-.012),sm(.030,-.014,z-.095-.45*(ax-.05))*sm(.05,-.02,y));C=kar(C,ko,.85*sm(gz+.01,gz+.055,z)*np.exp(-(ax/.045)**2)+.5*sm(.20,.24,z));C=kar(C,ac,m);C=kar(C,ac,.8*np.exp(-((ax-gx*.80)**2+(z-gz-gr*1.7)**2)/.00022)*(y<-.03));C=kar(C,ko,.55*np.exp(-(ax/.012)**2)*sm(-.10,-.13,y)*sm(bz+.01,bz+.03,z))
-        if u=='panda':q=((ax-gx-.008)*.85+(z-gz+.010)*.52);v=(-(ax-gx-.008)*.52+(z-gz+.010)*.85);C=kar(C,ko,sm(.12,-.12,(q/.036)**2+(v/.052)**2-1)*(y<-.03));C=kar(C,ko,sm(kz-.012,kz+.002,z+.55*(ax-kx))*sm(kx-.052,kx-.036,ax))
+        if u=='panda':q=((ax-gx-.008)*.85+(z-gz+.010)*.52);v=(-(ax-gx-.008)*.52+(z-gz+.010)*.85);C=kar(C,ko,sm(.12,-.12,(q/(.047 if r.get('hal') else .036))**2+(v/(.062 if r.get('hal') else .052))**2-1)*(y<-.03));C=kar(C,ko,sm(kz-.012,kz+.002,z+.55*(ax-kx))*sm(kx-.052,kx-.036,ax))
         # kulak içi
         if t['kl']=='yuvar':m=A([kx-.004,.018,kz+.014]);d=np.sqrt((ax-m[0])**2+(z-m[2])**2);C=kar(C,lin(r['kic']),.9*sm(t['kls'][0]*.74,t['kls'][0]*.60,d)*sm(-.2,-.6,N[:,1]))
         else:C=kar(C,lin(r['kic']),.9*sm(kz+.004,kz+.022,z)*sm(.30,.62,-N[:,1]+.0*ax)*sm(kx-.02,kx-.005,ax)*sm(.0,.02,.012-y+.02)*(1-sm(kz+t['kls'][3]*.62,kz+t['kls'][3]*.80,z)))

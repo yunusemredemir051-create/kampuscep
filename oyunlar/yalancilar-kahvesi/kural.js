@@ -8,7 +8,11 @@
   /* olaylardan sonra animasyonlar bitsin diye beklenen süre (ms) */
   var BEKLE = { basla: 2200, dagit: 3000, at: 2250, kart: 230, itiraz: 2250, ac: 3900, acKart: 820, kesti: 3700, patladi: 8300, son: 3900 }, AYAZ = [23800, 19600, 24800];   // kart, acKart: her ek kart için eklenen süre · son: son kablo sahnesi. Konuşma ve jestler beklenmez; oyun sürerken oynar
   /* botun huyu. kusku: şüphe eşiğine ek (küçük: daha kuşkucu) · durust: elinde doğru kart varken doğru oynama yüzdesi · cok: birden fazla kart atma isteği (yüzde) */
-  var KISI = { aslan: { kusku: .02, durust: 60, cok: 58 }, kedi: { kusku: .01, durust: 66, cok: 40 }, tilki: { kusku: -.03, durust: 48, cok: 50 }, ayi: { kusku: .08, durust: 82, cok: 24 }, kurt: { kusku: -.10, durust: 70, cok: 34 }, panda: { kusku: .05, durust: 74, cok: 44 } };
+  var KISI = { aslan: { kusku: .02, durust: 60, cok: 58 }, kedi: { kusku: .01, durust: 66, cok: 40 }, tilki: { kusku: -.03, durust: 48, cok: 50 }, ayi: { kusku: .08, durust: 82, cok: 24 }, kurt: { kusku: -.10, durust: 70, cok: 34 }, panda: { kusku: .05, durust: 74, cok: 44 },
+    aslank: { kusku: -.06, durust: 70, cok: 36 }, kedie: { kusku: .04, durust: 50, cok: 60 }, tilkik: { kusku: -.05, durust: 54, cok: 46 }, ayik: { kusku: .07, durust: 84, cok: 26 }, kurtk: { kusku: -.08, durust: 66, cok: 38 }, pandak: { kusku: .03, durust: 62, cok: 50 } };
+  /* bir hayvanın öteki hâli → hayvanı. Masada her hayvandan bir kişi oturur: aslan varken aslank gelmez */
+  var TUR = { aslank: "aslan", kedie: "kedi", tilkik: "tilki", ayik: "ayi", kurtk: "kurt", pandak: "panda" };
+  function tur(k) { return TUR[k] || k; }
   function rnd(n) { if (G.crypto && G.crypto.getRandomValues) { var a = new Uint32Array(1), s = Math.floor(4294967296 / n) * n; do G.crypto.getRandomValues(a); while (a[0] >= s); return a[0] % n; } return Math.floor(Math.random() * n); }
   function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
@@ -122,5 +126,5 @@
     return { itiraz: false, at: at.slice(0, 3), zor: g.son ? zor : .1 + (D.length ? 0 : .5) };
   }
   P.durdur = function () { this.iptal = true; };
-  G.KC_YALANCI = { Oyun: Oyun, botKarar: botKarar, yalanOlasiligi: yalanOlasiligi, KABLO: KABLO, KAR: ["aslan", "kedi", "tilki", "ayi", "kurt", "panda"], AD: { aslan: "Paşa", kedi: "Nazlı", tilki: "Rıfkı", ayi: "Kocaoğlan", kurt: "Boran", panda: "Bambu" }, KART: { G: "Güneş", A: "Ay", Y: "Yıldız", J: "Joker" } };
+  G.KC_YALANCI = { Oyun: Oyun, botKarar: botKarar, yalanOlasiligi: yalanOlasiligi, KABLO: KABLO, KAR: ["aslan", "kedi", "tilki", "ayi", "kurt", "panda", "aslank", "kedie", "tilkik", "ayik", "kurtk", "pandak"], ERKEK: ["aslan", "kedie", "tilki", "ayi", "kurt", "panda"], KADIN: ["aslank", "kedi", "tilkik", "ayik", "kurtk", "pandak"], TUR: TUR, tur: tur, AD: { aslank: "Sultan", kedie: "Nazmi", tilkik: "Rukiye", ayik: "Balkız", kurtk: "Asena", pandak: "Pamuk", aslan: "Paşa", kedi: "Nazlı", tilki: "Rıfkı", ayi: "Kocaoğlan", kurt: "Boran", panda: "Bambu" }, KART: { G: "Güneş", A: "Ay", Y: "Yıldız", J: "Joker" } };
 })(typeof globalThis !== "undefined" ? globalThis : window);
