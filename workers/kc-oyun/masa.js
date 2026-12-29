@@ -70,11 +70,13 @@ export class Masa extends DurableObject {
     return cevap;
   }
   /* bekleme odası */
-  bosKar(haric) { const d = new Set([...this.k.filter(y => y !== haric).map(y => y.kar), ...this.botlar]); return Y.KAR.filter(k => !d.has(k)); }
+  /* boş karakterler: masada her hayvandan bir kişi. Önbellekteki eski sayfa yeni altı karakteri tanımaz (gir iletisinde y yoktur); öyle biri varken yalnızca eski altısı dağıtılır */
+  bosKar(haric) { const d = new Set([...this.k.filter(y => y !== haric).map(y => Y.tur(y.kar)), ...this.botlar.map(Y.tur)]), eski = this.k.some(y => y.eski); return Y.KAR.filter(k => !d.has(Y.tur(k)) && !(eski && Y.TUR[k])); }
+  uyum() { if (this.k.some(y => y.eski)) { this.k.forEach(y => { y.kar = Y.tur(y.kar); }); this.botlar = this.botlar.map(Y.tur); } }
   odada(x, m) {
     const kr = this.kuran === x.an && this.tur === "ozel";
     if (m.t === "hazir") { x.hazir = !!m.v; return this.liste(); }
-    if (m.t === "kar" && Y.KAR.includes(m.kar) && !this.k.some(y => y !== x && y.kar === m.kar)) { const eski = x.kar, i = this.botlar.indexOf(m.kar); x.kar = m.kar; if (i >= 0) this.botlar[i] = eski; return this.liste(); }
+    if (m.t === "kar" && Y.KAR.includes(m.kar) && !this.k.some(y => y !== x && Y.tur(y.kar) === Y.tur(m.kar))) { const eski = x.kar, i = this.botlar.findIndex(b => Y.tur(b) === Y.tur(m.kar)); x.kar = m.kar; if (i >= 0) this.botlar[i] = Y.tur(eski) === Y.tur(m.kar) ? this.botlar[i] : eski; this.uyum(); return this.liste(); }
     if (!kr) return; if (m.t === "botEkle" && this.k.length + this.botlar.length < 4) { const b = this.bosKar(); this.botlar.push(b[crypto.getRandomValues(new Uint8Array(1))[0] % b.length]); return this.liste(); }
     if (m.t === "botSil" && Number.isInteger(m.i) && this.botlar[m.i]) { this.botlar.splice(m.i, 1); return this.liste(); }
     if (m.t === "at-disari") { const y = Number.isInteger(m.i) && this.k[m.i]; if (!y || y === x) return; this.k = this.k.filter(q => q !== y); this.ver(y, { t: "hata", m: "atildi" }); try { y.ws && y.ws.close(1000, "atildi"); } catch (e) { } y.ws = null; return this.liste(); }
@@ -95,10 +97,10 @@ export class Masa extends DurableObject {
   halGonder(x) { if (!this.oyun || x.yer == null) return; this.ver(x, { t: "masa", yer: x.yer, kod: this.kod, tur: this.tur }); this.ver(x, { ...this.oyun.durum(x.yer), izler: this.izler }); this.ver(x, this.kimlik()); this.k.forEach(o => { if (o !== x && o.mik) this.ver(x, { t: "mik", kim: o.yer, v: true }); }); }
   gir(ws, m, kim) {
     const an = String(m.kim || "").slice(0, 60), z = Date.now(); if (an.length < 16) return "sure"; let x = this.k.find(y => y.an === an) || kim && this.k.find(y => y.uid === kim.uid);   // uygulaması kapanan oyuncu aynı hesapla ya da aynı cihazla koltuğuna döner
-    if (x) { if (this.kuran === x.an) this.kuran = an; x.an = an; if (x.ws) { this.ver(x, { t: "hata", m: "yeni" }); try { x.ws.close(1000, "yeni"); } catch (e) {} } this.mikKapa(x); x.mz = 0; x.ws = ws; x.gz = z; x.arka = 0; x.kopuk = 0; x.cikti = false; if (!this.oyun && kim && kim.ad) { x.ad = kim.ad; x.av = kim.av || ""; } if (this.oyun) { clearTimeout(this.bosta); this.oyun.botYap(x.yer, false); this.halGonder(x); this.kimlikler(); this.dinleyen(x); } else this.liste(); return x; }
+    if (x) { if (this.kuran === x.an) this.kuran = an; x.an = an; if (!this.oyun) { x.eski = m.y !== 2; this.uyum(); } if (x.ws) { this.ver(x, { t: "hata", m: "yeni" }); try { x.ws.close(1000, "yeni"); } catch (e) {} } this.mikKapa(x); x.mz = 0; x.ws = ws; x.gz = z; x.arka = 0; x.kopuk = 0; x.cikti = false; if (!this.oyun && kim && kim.ad) { x.ad = kim.ad; x.av = kim.av || ""; } if (this.oyun) { clearTimeout(this.bosta); this.oyun.botYap(x.yer, false); this.halGonder(x); this.kimlikler(); this.dinleyen(x); } else this.liste(); return x; }
     if (this.oyun) return "basladi"; if (this.k.length >= 4) return "dolu"; if (this.k.length + this.botlar.length >= 4) this.botlar.pop();   // gerçek oyuncu gelince bot yerini verir
-    const bos = this.bosKar(), kar = Y.KAR.includes(m.kar) ? m.kar : Y.KAR[0]; x = { an, ws, gz: z, arka: 0, kopuk: 0, hazir: false, uid: kim && kim.uid, uye: !!(kim && kim.uye), kn: kim && kim.kn, ad: kim && kim.ad || misafirAd(m.ad) || "Misafir " + (100 + crypto.getRandomValues(new Uint16Array(1))[0] % 900), av: kim && kim.av || "", kar: bos.includes(kar) ? kar : bos[0] };
-    if (!this.k.length) this.sureKur(6e5); this.k.push(x); if (!this.kuran || !this.k.some(y => y.an === this.kuran)) this.kuran = an;
+    const bos = this.bosKar(), kar = Y.KAR.includes(m.kar) ? m.kar : Y.KAR[0]; x = { an, ws, gz: z, arka: 0, kopuk: 0, hazir: false, uid: kim && kim.uid, uye: !!(kim && kim.uye), kn: kim && kim.kn, ad: kim && kim.ad || misafirAd(m.ad) || "Misafir " + (100 + crypto.getRandomValues(new Uint16Array(1))[0] % 900), av: kim && kim.av || "", eski: m.y !== 2, kar: bos.includes(kar) ? kar : bos.includes(Y.tur(kar)) ? Y.tur(kar) : bos[0] };
+    if (!this.k.length) this.sureKur(6e5); this.k.push(x); this.uyum(); if (!this.kuran || !this.k.some(y => y.an === this.kuran)) this.kuran = an;
     if (this.tur === "acik") { if (this.k.length === 4) { clearTimeout(this.zaman); this.zaman = setTimeout(() => this.baslat(), 1500); } else if (!this.zaman) { this.dolum = z + ACIK_BEKLE; this.zaman = setTimeout(() => this.baslat(), ACIK_BEKLE); } }
     this.liste(); return x;
   }
