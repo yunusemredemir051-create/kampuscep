@@ -323,7 +323,7 @@
   }
 
   /* sözlük: yalnızca seçilen dilin dosyası iner (tasarim/dil/uret.mjs üretir; değişince EK_V artırılır) */
-  const EK_V = 55, EK_KOK = (function () {
+  const EK_V = 56, EK_KOK = (function () {
     const b = document.currentScript && document.currentScript.src;
     return b ? b.replace(/dil\.js.*$/, "") : "/";
   })();
