@@ -952,6 +952,7 @@ Konu özeti|Summary|Kurteya mijarê|ملخص
 Notu aç|Open notes|Nîşeyê veke|فتح الملاحظات
 Sınav Koçum|My Exam Coach|Rahênerê min ê azmûnê|مدرب الامتحان
 Seviye tespitiyle başla · sana özel plan, anlatım, alıştırma ve gerçek sınav simülasyonu|Start with a level check, then get your own plan, lessons, practice and a realistic exam simulation|Bi destnîşankirina astê dest pê bike · plana taybet, vegotin, rahênan û sîmulasyona azmûnê|ابدأ بتحديد المستوى ثم احصل على خطة خاصة وشرح وتمارين ومحاكاة لامتحان حقيقي
+Test|Quiz|Pirs û test|اختبار
 Çoktan seçmeli|Multiple choice|Bijarte|اختيار من متعدد
 Doğru – Yanlış|True or false|Rast – Şaş|صح أو خطأ
 Boşluk doldurma|Fill in the blank|Dagirtina valahiyê|املأ الفراغ
