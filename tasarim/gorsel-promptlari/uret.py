@@ -20,6 +20,8 @@ for s in (K / "liste.txt").read_text(encoding="utf-8").splitlines():
         grup = dict(ad=p[0], boy=p[1], arka=p[2], tur=p[3], onc=int(p[4])); continue
     t = grup["tur"]; p += [""] * (6 - len(p))
     boy = p[3] if p[3] in BOY else grup["boy"]
+    if p[-1] == "ham" or "ham" in p[3:]:                     # olduğu gibi kullanılan istem: ortak üslup eklenmez
+        boy = grup["boy"]; koy(p[0], p[1], p[2] + " " + ORAN[boy], boy, "dolu"); continue
     if t == "tema":
         for ek, b, d in (("telefon", "T", "Landmark in the lower third, large calm area above and in the middle for cards."),
                          ("bilgisayar", "Y", "Landmark on the right third, calm darker area on the left and centre for content.")):
