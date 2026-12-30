@@ -19,7 +19,7 @@
     var ws = null, bag = null, yerel = null, isle = null, son = null, oda = null, ekran = "", kal = 0, tik = 0, arama = 0, puan = [], sonuc = null, bitis = 0;
     var KISI = K.S('<circle cx="9" cy="8.500" r="3.500"/><path d="M3 19.500c.6-3.500 3-5 6-5s5.400 1.500 6 5M16 5.500a3.200 3.200 0 0 1 0 6M17.500 14.800c2 .6 3.200 2.100 3.500 4.700"/>'), ZAR = K.S('<path d="M4 8h4l8 8h4M4 16h4l2.200-2.200M13.800 10.200L16 8h4M17.500 5.500L20 8l-2.500 2.500M17.500 13.500L20 16l-2.500 2.500"/>');
     function dugmeler() { return '<h2 class="kr-b">Karşılıklı oyna</h2><div class="oy-iki kr-ac"><button type="button" class="kd ikincil" data-kr="arkadas">' + KISI + '<span>Arkadaşınla</span></button><button type="button" class="kd ikincil" data-kr="rastgele">' + ZAR + "<span>Rastgele rakip</span></button></div>"; }
-    function pencere(ad, h) { ekran = ad; kutu.innerHTML = h; ic.perde.hidden = false; kutu.scrollTop = 0; if (ic.durum() === "giris") ic.durum("oda"); ic.tuzak(); }
+    function pencere(ad, h) { ekran = ad; kutu.innerHTML = h; ic.perde.hidden = false; kutu.scrollTop = 0; if (ic.durum() === "giris" || ic.durum() === "harita") ic.durum("oda"); ic.tuzak(); }
     function kapa() { clearTimeout(arama); ekran = ""; ic.perde.hidden = true; }
     function metin(s, t) { var e = kutu.querySelector(s); if (e && e.textContent !== t) e.textContent = t; }
     function vazgec(bitti) { ayril(); kapa(); ic.durum("giris"); if (bitti !== true) ic.giris(); }

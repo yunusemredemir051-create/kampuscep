@@ -25,10 +25,10 @@ sec = [x for x in is_ if x in KAPAK]   # yalnızca bazı kapaklar: python tasari
 if "kapak" in is_:
     for ad, no in KAPAK.items():
         if sec and ad not in sec or no != -1 and not glob.glob(os.path.join(sys.argv[1], f"{no:03d}_*.png" if isinstance(no, int) else no + "_*.png")): continue
-        im = ac(no).convert("RGB") if no != -1 else Image.open(os.path.join(KOK, "oyunlar", "yalancilar-kahvesi", "m", "kapak.webp")).convert("RGB")
+        im = ac(no).convert("RGB") if no != -1 else Image.open(os.path.join(KOK, "tasarim", "oyun", "yalancilar-kahvesi-kapak.webp")).convert("RGB")
         if no != -1: yaz(kare(im, 960, 1440), ad, 80)
-        yaz(kare(im, 520, 780, x=.47 if no == -1 else .5), "k/" + ad, 82)
-        yaz(kare(im, 180, 270, x=.47 if no == -1 else .5), "mini/" + ad, 80)   # ana sayfadaki üç küçük kapak
+        yaz(kare(im, 520, 780, x=.5), "k/" + ad, 82)
+        yaz(kare(im, 180, 270, x=.5), "mini/" + ad, 80)   # ana sayfadaki üç küçük kapak
 if "zemin" in is_:
     for ad, no in ZEMIN.items():
         a, b = ac(no).convert("RGB"), ac(no + 1).convert("RGB")

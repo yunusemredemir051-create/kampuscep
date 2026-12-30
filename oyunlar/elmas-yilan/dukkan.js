@@ -34,16 +34,18 @@
       if (!S) return; if (!kv.isConnected) { if (++bos > 90) { S.bitir(); S = null; return; } sonZ = z; requestAnimationFrame(kare); return; } bos = 0; requestAnimationFrame(kare); if (document.hidden) { sonZ = z; return; }
       var g = y_(), dt = Math.min(.05, (z - sonZ) / 1000), kes = false; sonZ = z; if (g.h !== h) { h = g.h; S.harita(h); } if (g.no !== no) { no = g.no; S.yilan(no); sis.length = 0; dogur(); kes = true; }
       if (olu) { olu += dt; q.olu = Math.min(1, olu / 1.2); if (olu > 1.9) { dogur(); kes = true; } } else if (!tz) { bir += dt * 60; while (bir >= 1) { bir--; yuz(); if (n % 200 === 170 || n % 200 === 120) sis.push(0); if (olum && n > 560) { olu = .001; S.olum(q); } } } for (var i = sis.length - 1; i >= 0; i--) { sis[i] += dt * 400; if (sis[i] > 330) sis.splice(i, 1); }
-      q.oran = bir; q.hiz = 3.3; S.ciz({ engel: [], yilanlar: [q], n: 0, kam: { x: y.x - 105, y: 5000 }, kes: kes, gorus: 300 }, dt);
+      q.oran = bir; q.hiz = 3.3; S.ciz({ engel: [], yilanlar: [q], n: 0, kam: { x: y.x - 105 - (g.sag || 0) * (g.gorus || 300) * kv.clientWidth / (kv.clientHeight || 1), y: 5000 + (g.alt || 0) * (g.gorus || 300) * kv.clientHeight / (kv.clientWidth || 1) * .82 }, kes: kes, gorus: g.gorus || 300 }, dt);
     }
     if (S) requestAnimationFrame(kare); return { get var() { return !!S; }, boyut: function () { if (S) S.boyut(); } };
   }
-  /* giriş ekranının üstü: takılı yılan seçili dünyada yüzer; dokununca yılanlar açılır */
+  /* menünün arkası: takılı yılan sıradaki bölümün dünyasında tam ekran yüzer. Yatayda sağda, dikeyde üstte durur ki yazılar üstüne binmesin */
+  function kisayol() { return '<button type="button" class="yl-ser">' + K.S('<path d="M18.500 6.500c0-1.700-1.300-2.700-3-2.700H9.200a3.700 3.700 0 0 0 0 7.400h5.600a4.500 4.500 0 0 1 0 9H5.500M18.500 6.500l2.700 1.300M18.500 6.500l2-1.700"/>') + '<span>Yılanlarım</span><i class="yl-sg" role="img" aria-label="Ödülün var" hidden></i></button>'; }
   var vKv = null, vC = null, vH = 0;
   function vitrin(el, d, h) {
     vH = h; if (!vKv || !vC || !vC.var) { vKv = document.createElement("canvas"); vKv.setAttribute("aria-hidden", "true"); vC = null; }
-    don = d; serEl = el; el.innerHTML = '<div class="vl-u"><h2>Elmas Yılan</h2></div><button type="button" class="yl-ser" data-baglam="oyun"><span class="vl-n"><b>' + AD[c.tak] + "</b>" + gucAdi(c.tak) + '</span><em data-ceviri-yok>' + TAS + "<span data-e>" + K.sayi(c.elmas) + '</span></em><span class="vl-d"><span>Yılanlarım</span><i class="yl-sg" hidden>Ödülün var</i></span></button>'; el.insertBefore(vKv, el.firstChild); if (!vC) vC = canli(vKv, function () { return { no: c.tak, h: vH }; }); else vC.boyut();
-    el.querySelector(".yl-ser").onclick = function () { K.ses("tik"); ac(); }; seritYaz(); if (!vitrin.z || Date.now() - vitrin.z > 20000) { vitrin.z = Date.now(); iste({ is: "bak" }).catch(function () {}); }
+    don = d; serEl = el.parentNode; el.appendChild(vKv); if (!vC) vC = canli(vKv, function () { var g = vKv.clientWidth > vKv.clientHeight; return { no: c.tak, h: vH, gorus: g ? 380 : 330, sag: !g ? -.2 : document.documentElement.dir === "rtl" ? -.32 : .2, alt: g ? 0 : .19 }; }); else vC.boyut();
+    var e = document.createElement("button"); e.type = "button"; e.className = "mn-e"; e.setAttribute("aria-label", "Yılanlarım"); e.innerHTML = TAS + "<b data-e data-ceviri-yok>" + K.sayi(c.elmas) + "</b>"; serEl.appendChild(e);
+    e.onclick = serEl.querySelector(".yl-ser").onclick = function () { K.ses("tik"); ac(); }; seritYaz(); if (!vitrin.z || Date.now() - vitrin.z > 20000) { vitrin.z = Date.now(); iste({ is: "bak" }).catch(function () {}); }
   }
 
   /* ---- mağaza ---- üstte seçilen yılan canlı yüzer; yedi saniyede bir ölüm efekti de görünür */
@@ -62,5 +64,5 @@
       iste(is === "gorev" ? { is: is, i: +d.dataset.i } : { is: is, no: sec }).then(function (v) { K.ses(is === "tak" ? "basari" : "yildiz"); if (is === "al") { K.titret(30); kcBildirim("Yeni yılanın takıldı", "ok"); } yaz(); }, function (h) { kcBildirim(h.kod === "yetmez" ? "Elmasın yetmiyor" : h.kod === "yavas" ? "Çok sık denedin. Bir dakika sonra yeniden dene." : "Mağazaya şu an ulaşılamıyor.", "uyari"); yaz(); });
     };
   }, "Yılanlarım"); }
-  window.KC_YL_DUKKAN = { AD: AD, takili: function () { return c.tak; }, vitrin: vitrin, GUC: GUC, IKON: IKON, guc: function () { return c.tak % 6; }, bolum: function (n, ot, k) { return gonder({ is: "bolum", n: n }, ot, k, true); }, sonsuz: function (sev, ot, k, var_) { return gonder({ is: "sonsuz", sev: sev }, ot, k, var_ > 0); } };
+  window.KC_YL_DUKKAN = { AD: AD, takili: function () { return c.tak; }, vitrin: vitrin, kisayol: kisayol, GUC: GUC, IKON: IKON, guc: function () { return c.tak % 6; }, bolum: function (n, ot, k) { return gonder({ is: "bolum", n: n }, ot, k, true); }, sonsuz: function (sev, ot, k, var_) { return gonder({ is: "sonsuz", sev: sev }, ot, k, var_ > 0); } };
 })();

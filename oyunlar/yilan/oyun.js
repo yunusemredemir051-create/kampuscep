@@ -5,7 +5,7 @@
   var YEM = ["yurt-simit", "unievi-elma", "yurt-cay", "yurt-haslanmis-yumurta", "yurt-karisik-pizza", "yurt-domates-salatalik", "yurt-sekerpare", "yurt-tulumba"].map(function (a) { var i = new Image(); i.src = "/gorseller/yemek/k/" + a + ".webp"; return i; });
   var BAK = new Image(); BAK.src = "/gorseller/yemek/k/unievi-baklava.webp";
   var oyun = K.kur({
-    id: "yilan", ad: "Yılan",
+    id: "yilan", ad: "Yılan", menu: true,
     anlat: ["Kaydırarak ya da tuşlarla yön ver.", "Yemekleri topla; her lokmada hızlanırsın.", "Baklava kısa süre kalır, beş kat puan verir."],
     varsayilan: "normal", seviyeler: [["yavas", "Yavaş"], ["normal", "Normal"], ["hizli", "Hızlı"]],
     basla: basla, dur: function () { cancelAnimationFrame(id); id = 0; }, surdur: function () { once = performance.now() + 350; dongu(once); }
