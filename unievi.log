@@ -1,0 +1,372 @@
+Not: UNIEVI_VEKIL_URL tanımlı değil, yalnızca doğrudan bağlantı denenecek.
+Sayfa doğrudan yoldan indirildi (201990 bayt).
+Atlandı: 2027-01-01 — yalnızca 0 yemek okundu, eksik olabilir.
+Okunan günler: {
+ "2026-12-28": {
+  "yemekler": [
+   "Et kavurma",
+   "Pirinç pilavı",
+   "Toyga çorbası",
+   "Tulumba"
+  ],
+  "y": [
+   [
+    339,
+    19.6,
+    21.7,
+    16.3
+   ],
+   [
+    326,
+    4.1,
+    49.1,
+    12.6
+   ],
+   [
+    115,
+    3.3,
+    12.4,
+    5.8
+   ],
+   [
+    430,
+    6.5,
+    70.2,
+    13.7
+   ]
+  ],
+  "t": [
+   1210,
+   33.5,
+   153.4,
+   48.4
+  ]
+ },
+ "2026-12-29": {
+  "yemekler": [
+   "Etli patates",
+   "Bulgur pilavı",
+   "Turşu",
+   "Yoğurt"
+  ],
+  "y": [
+   [
+    250,
+    10.1,
+    26.5,
+    11.5
+   ],
+   [
+    291,
+    6.5,
+    37.2,
+    12.9
+   ],
+   [
+    22,
+    1.3,
+    2,
+    1
+   ],
+   [
+    64,
+    3,
+    4.5,
+    3.8
+   ]
+  ],
+  "t": [
+   627,
+   20.9,
+   70.2,
+   29.2
+  ]
+ },
+ "2026-12-30": {
+  "yemekler": [
+   "Antep tava",
+   "Makarna",
+   "Mercimek çorbası",
+   "Tahin helva"
+  ],
+  "y": [
+   [
+    400,
+    20,
+    10,
+    10
+   ],
+   [
+    355,
+    10.7,
+    47.4,
+    13.5
+   ],
+   [
+    183,
+    7.9,
+    22.8,
+    6.7
+   ],
+   [
+    212,
+    3.4,
+    17,
+    14.5
+   ]
+  ],
+  "t": [
+   1150,
+   42,
+   97.2,
+   44.7
+  ]
+ },
+ "2026-12-31": {
+  "yemekler": [
+   "Etli nohut",
+   "Pirinç pilavı",
+   "Turşu",
+   "Yoğurt"
+  ],
+  "y": [
+   [
+    350,
+    17.4,
+    38.2,
+    14.2
+   ],
+   [
+    326,
+    4.1,
+    49.1,
+    12.6
+   ],
+   [
+    22,
+    1.3,
+    2,
+    1
+   ],
+   [
+    64,
+    3,
+    4.5,
+    3.8
+   ]
+  ],
+  "t": [
+   762,
+   25.8,
+   93.8,
+   31.6
+  ]
+ },
+ "2027-01-04": {
+  "yemekler": [
+   "Etli kuru fasulye",
+   "Tel şehriyeli pirinç pilavı",
+   "Turşu",
+   "Yoğurt"
+  ],
+  "y": [
+   [
+    336,
+    19.1,
+    27.8,
+    16.5
+   ],
+   [
+    326,
+    4.1,
+    49.1,
+    12.6
+   ],
+   [
+    22,
+    1.3,
+    2,
+    1
+   ],
+   [
+    64,
+    3,
+    4.5,
+    3.8
+   ]
+  ],
+  "t": [
+   748,
+   27.5,
+   83.4,
+   33.9
+  ]
+ },
+ "2027-01-05": {
+  "yemekler": [
+   "Hamburger köfte",
+   "Makarna",
+   "Terbiyeli havuç çorbası",
+   "Tulumba tatlısı"
+  ],
+  "y": [
+   [
+    309,
+    15.4,
+    15.5,
+    20.6
+   ],
+   [
+    355,
+    10.7,
+    47.4,
+    13.5
+   ],
+   [
+    183,
+    7.9,
+    22.8,
+    6.7
+   ],
+   [
+    430,
+    6.5,
+    70.2,
+    13.7
+   ]
+  ],
+  "t": [
+   1277,
+   40.5,
+   155.9,
+   54.5
+  ]
+ },
+ "2027-01-06": {
+  "yemekler": [
+   "Tavuk kavurma",
+   "Bulgur pilavı",
+   "Mercimek çorbası",
+   "Havuç tarator"
+  ],
+  "y": [
+   [
+    385,
+    35,
+    16.3,
+    20
+   ],
+   [
+    291,
+    6.5,
+    37.2,
+    12.9
+   ],
+   [
+    183,
+    7.9,
+    22.8,
+    6.7
+   ],
+   [
+    64,
+    3,
+    4.5,
+    3.8
+   ]
+  ],
+  "t": [
+   923,
+   52.4,
+   80.8,
+   43.4
+  ]
+ },
+ "2027-01-07": {
+  "yemekler": [
+   "Etli taze fasulye",
+   "Garnitürlü pirinç pilavı",
+   "Tarhana çorbası",
+   "Yoğurt"
+  ],
+  "y": [
+   [
+    222,
+    11.1,
+    17.9,
+    11.8
+   ],
+   [
+    326,
+    4.1,
+    49.1,
+    12.6
+   ],
+   [
+    183,
+    7.9,
+    22.8,
+    6.7
+   ],
+   [
+    64,
+    3,
+    4.5,
+    3.8
+   ]
+  ],
+  "t": [
+   795,
+   26.1,
+   94.3,
+   34.9
+  ]
+ },
+ "2027-01-08": {
+  "yemekler": [
+   "Tas kebap",
+   "Arpa şehriyeli bulgur pilavı",
+   "Ezogelin çorbası",
+   "Tahin helva"
+  ],
+  "y": [
+   [
+    237,
+    17.6,
+    4.3,
+    16.6
+   ],
+   [
+    291,
+    6.5,
+    37.2,
+    12.9
+   ],
+   [
+    115,
+    1.8,
+    12.8,
+    6.3
+   ],
+   [
+    212,
+    3.4,
+    17,
+    14.5
+   ]
+  ],
+  "t": [
+   855,
+   29.3,
+   71.3,
+   50.3
+  ]
+ }
+}
+## Üniversite Evi menüsü
+- Okunan gün: 9 (2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-04, 2027-01-05, 2027-01-06, 2027-01-07, 2027-01-08)
+- Yeni eklenen: 2027-01-04, 2027-01-05, 2027-01-06, 2027-01-07, 2027-01-08
+- Sitede değişen günler:
+  - 2026-12-30: ['Antep tava', 'Makarna', 'Mercimek çorbası', 'Mevsim salata'] → ['Antep tava', 'Makarna', 'Mercimek çorbası', 'Tahin helva']
+- Fotoğrafı olmayan yemekler (sitede çizim görünür, fotoğraf sonra eklenebilir): Antep tava, Arpa şehriyeli bulgur pilavı, Etli kuru fasulye, Etli nohut, Etli taze fasulye, Ezogelin çorbası, Garnitürlü pirinç pilavı, Hamburger köfte, Havuç tarator, Tel şehriyeli pirinç pilavı, Terbiyeli havuç çorbası, Tulumba tatlısı, Turşu
+veri.js güncellendi.
