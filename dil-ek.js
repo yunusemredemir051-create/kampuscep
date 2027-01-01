@@ -1181,6 +1181,38 @@ Ezme|Spicy tomato dip|Ezme|سلطة إزمه الحارّة
 Yoğurt|Yoghurt|Mast|لبن زبادي
 Turşu|Pickles|Tirşî|مخلل
 Kısır|Kısır (bulgur salad)|Kisir|كيسير (سلطة برغل)
+Baget kızartma|Fried drumsticks|Baget sorkirî|أفخاذ دجاج مقلية
+Etli karışık kuru dolma|Mixed dried vegetable dolma with meat|Dolmeya hişk a têkel bi goşt|محشي خضار مجففة مشكلة باللحم
+Etli lahana sarması|Cabbage rolls with meat|Pêçana kelemê bi goşt|ملفوف محشي باللحم
+Fırın patates|Oven-baked potatoes|Kartolên firinê|بطاطس بالفرن
+Fırında dizme köfte|Oven-baked layered köfte|Kufteyên rêzkirî yên firinê|كفتة مصفوفة بالفرن
+Fırında makarna|Baked pasta|Makarneya firinê|معكرونة بالفرن
+Fırında tavuk incik|Oven-baked chicken drumsticks|Çîpê mirîşkê yê firinê|سيقان دجاج بالفرن
+Harput köfte|Harput köfte|Kufteya Xarpêtê|كفتة خربوط
+Kakaolu kek|Cocoa cake|Keka bi kakao|كعكة بالكاكاو
+Karnabahar yemeği|Cauliflower stew|Xwarina gulkelemê|يخنة قرنبيط
+Karışık kıymalı musakka|Mixed moussaka with minced meat|Musaqaya têkel bi goştê hûrkirî|مسقعة مشكلة باللحم المفروم
+Karışık mevsim kızartma|Mixed seasonal fried vegetables|Sorkiriya têkel a demsalê|مقالي موسمية مشكلة
+Karışık mevsim sebze kızartma|Mixed seasonal fried vegetables|Sebzeyên demsalê yên sorkirî|خضار موسمية مقلية مشكلة
+Kuru fasulye|White bean stew|Fasûlyeyên hişk|فاصولياء بيضاء
+Kuru karışık dolma|Mixed dried vegetable dolma|Dolmeya hişk a têkel|محشي خضار مجففة مشكلة
+Patates oturtma|Potatoes with minced meat|Kartol bi goştê hûrkirî|بطاطس باللحم المفروم
+Peynirli poğaça|Cheese pogaca (savoury bun)|Poxaçeya bi penîr|بوغاتشا بالجبن
+Portakal|Orange|Pirteqal|برتقال
+Poğaça|Pogaca (savoury bun)|Poxaçe|بوغاتشا
+Rus salatası|Russian salad|Seleteya Rûsî|سلطة روسية
+Sebzeli tavuk biftek|Chicken steak with vegetables|Bifteka mirîşkê bi sebze|ستيك دجاج بالخضار
+Tahinli pekmez|Grape molasses with tahini|Dims bi tehîn|دبس بالطحينة
+Tavuk külbastı|Grilled chicken cutlet|Kulbastiya mirîşkê|شريحة دجاج مشوية
+Yoğurtlu kış kabağı|Winter squash with yoghurt|Kundirê zivistanê bi mast|قرع شتوي باللبن
+Yoğurtlu patlıcan söğürme|Roasted aubergine with yoghurt|Bacanê reş ê biraştî bi mast|باذنجان مشوي باللبن
+Yoğurtlu ıspanak|Spinach with yoghurt|Spînax bi mast|سبانخ باللبن
+Zeytinyağlı brokoli|Broccoli in olive oil|Brokolî bi zeyta zeytûnê|بروكلي بزيت الزيتون
+Zeytinyağlı karışık sebze|Mixed vegetables in olive oil|Sebzeyên têkel bi zeyta zeytûnê|خضار مشكلة بزيت الزيتون
+Zeytinyağlı kuru dolma|Dried vegetable dolma in olive oil|Dolmeya hişk bi zeyta zeytûnê|محشي خضار مجففة بزيت الزيتون
+Zeytinyağlı pırasa|Leeks in olive oil|Pirasa bi zeyta zeytûnê|كراث بزيت الزيتون
+portakal|orange|pirteqal|برتقال
+Çiğ köfte|Çiğ köfte (spiced bulgur patties)|Çîg kufte|تشي كفتة
 Pembe sultan|Beetroot with yoghurt|Pembe sultan (silka sor bi mast)|شمندر باللبن
 Lahmacun|Lahmacun|Lehmecûn|لحم بعجين
 Tulumba|Tulumba (syrup pastry)|Tulumbe|بلح الشام
