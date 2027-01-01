@@ -416,7 +416,7 @@
 
   function seceneklereAyir(yazi) {
     const k = kucuk(yazi);
-    if (k.includes("zeytin") || k === "siyah / yeşil zeytin") {
+    if (k.includes("zeytin") && !k.includes("zeytinyağlı")) {   /* "Siyah / yeşil zeytin" tek kalemdir; zeytinyağlı yemekler ayrı seçenektir */
       return [yazi];
     }
     if (!yazi.includes("/")) return [yazi];
@@ -468,7 +468,8 @@
     ["dolma", /dolma|sarma/],
     ["patates", /patates|kızartma/],
     ["ispanak", /ıspanak|pazı|semizotu/],
-    ["sebze", /karnabahar|pırasa|brokoli|kabak|lahana|türlü|sebze/],
+    ["tavuk", /tavuk (biftek|külbastı)/],
+    ["sebze", /karnabahar|pırasa|brokoli|kaba[kğ]|lahana|türlü|sebze/],
     ["bezelye", /bezelye/],
     ["taze-fasulye", /taze fasulye|bamya/],
     ["baklagil", /fasulye|barbunya|börülce|mercimek yemeği/],
